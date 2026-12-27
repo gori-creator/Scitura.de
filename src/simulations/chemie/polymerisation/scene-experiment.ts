@@ -278,6 +278,12 @@ function drawData(v: View, r: Rect, s: ExpView): void {
     g.stroke();
     g.restore();
   }
+  // vor dem Start: blasse Vorschau des Verlaufs (nicht, wenn die Zahlenwerte ausgeblendet sind)
+  if (s.t <= 0 && s.numbers) {
+    if (s.cmp > 0) polyline(v, ax, curve(s.cmp, EXP_HOURS), withAlpha(v.th.series[1]!, 0.3), { width: 2, dash: [7, 5] });
+    polyline(v, ax, curve(s.w, EXP_HOURS), withAlpha(v.th.series[0]!, 0.3), { width: 2.2 });
+    label(v, v.lang === 'de' ? 'Vorschau' : 'Preview', (ax.left + ax.right) / 2, ax.top + 14, { size: 11.5, color: v.th.muted, align: 'center', halo: true });
+  }
   if (s.cmp > 0) polyline(v, ax, curve(s.cmp, s.t), v.th.series[1]!, { width: 2.2, dash: [7, 5] });
   polyline(v, ax, curve(s.w, s.t), v.th.series[0]!, { width: 2.6 });
   const xNow = conversionAt(TK, s.w, s.t * 3600);

@@ -956,7 +956,7 @@ export default defineSimulation({
         g.shadowOffsetY = 3;
         g.drawImage(scaledSprite(img, iw, ih, surface.dpr), x - MASS_IMG.cx * k, imgTop, iw, ih);
         g.restore();
-        g.font = `700 ${w > 30 ? 10 : 9}px ${ctx.theme.font}`;
+        g.font = `700 ${w > 30 ? 12 : 11}px ${ctx.theme.font}`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         g.lineWidth = 3;
@@ -1003,7 +1003,7 @@ export default defineSimulation({
       g.fill();
       g.fillStyle = 'rgba(0,0,0,0.16)';
       g.fillRect(x - w / 2 + 2, top + h - 3.5, w - 4, 2);
-      text(g, label, x, y + cap * 0.35, { font: `700 ${w > 40 ? 10.5 : 9.5}px ${ctx.theme.font}`, color: '#3d2a06' });
+      text(g, label, x, y + cap * 0.35, { font: `700 ${w > 40 ? 12 : 11}px ${ctx.theme.font}`, color: '#3d2a06' });
     }
 
     function drawStand(rod: number, armY: number, armTo: number, tableY: number, side: 1 | -1): void {
@@ -1152,7 +1152,7 @@ export default defineSimulation({
         g.fillStyle = dark ? '#8a94a3' : '#4a5361';
         roundRect(g, q.x - 4, q.sup - 1, 8, 5, 1.5);
         g.fill();
-        drawSpring(q.x, q.sup, topMass, sm ? 12 : 14, sm ? 8 : 10);
+        drawSpring(q.x, q.sup, topMass, sm ? 12 : 14, sm ? 11 : 14);
         const hl = i === 0 && !ctx.locked ? (drag?.kind === 'mass' ? 1 : hoverKind === 'mass' ? 0.6 : 0.25) : 0;
         drawMass(q.x, yc, q.mw, q.mh, g0.hook, `${fmt.num(q.m * 1000, 0)} g`, hl);
         // Zeiger am Maßstab (nur Pendel A)
@@ -1566,6 +1566,25 @@ export default defineSimulation({
         if (last >= i0 && (last - i0) % stride !== 0) pts.push([hist.t[last]!, valueOf(key, ys[last]!, vs[last]!, m, D)]);
         return pts;
       };
+      // Blasse Vorschau nur vor dem Start und nie, wenn Werte verdeckt oder gesperrt sind
+      const preview = !ctx.locked && !ctx.hidden && p.per && !ctx.clock.playing && scrub === null && t === 0;
+      if (preview) {
+        const ahead = (isB: boolean): [number, number][] => {
+          const m = isB ? mB() : p.m;
+          const D = isB ? DB() : p.D;
+          let st = isB ? sB : sA;
+          const pts: [number, number][] = [];
+          const n0 = 600;
+          const sub = Math.ceil(W / n0 / 0.002);
+          for (let i = 0; i <= n0; i++) {
+            pts.push([(i * W) / n0, valueOf(key, st[0], st[1], m, D)]);
+            for (let k = 0; k < sub; k++) st = step(st, m, D, p.damp, W / n0 / sub);
+          }
+          return pts;
+        };
+        if (p.cmp) plot.polyline(ahead(true), { color, width: 1.6, dash: [2, 4], alpha: 0.45 });
+        plot.polyline(ahead(false), { color, width: 2, dash: [6, 5], alpha: 0.4 });
+      }
       if (p.cmp) plot.polyline(curve(true), { color, width: 2, dash: [6, 4], alpha: 0.75 });
       plot.polyline(curve(false), { color, width: 2.6 });
       // Periodendauer markieren (nur y, Pendel A)
@@ -1635,6 +1654,7 @@ export default defineSimulation({
       if (!fits(base)) base = valA >= 0 ? pyv + fsz + 6 : pyv - 8;
       base = clamp(base, r.y + fsz + 2, r.y + r.h - 4);
       if (showValue) plot.textPx(lx0, base, label, { color, size: fsz, weight: 'bold', align: 'left' });
+      if (preview && key === graphs()[0]) richText(ctx.lang === 'de' ? 'Vorschau' : 'Preview', r.x + r.w - 8, r.y + r.h - 8, 11, theme.muted, 'right', true, 600);
       plot.end();
       g.save();
       g.strokeStyle = theme.grid;

@@ -171,6 +171,8 @@ export interface ChartOptions {
   fmtY: (v: number) => string;
   /** Waagrechte Linien mit Beschriftung (z. B. Entladeschluss). */
   hLines?: { y: number; label: string; color: string }[];
+  /** Blasse, gestrichelte Vorschau des erwarteten Verlaufs mit Beschriftung. */
+  preview?: { points: readonly (readonly [number, number])[]; color: string; label: string };
   /** Senkrechte Markierung (aktueller Wert). */
   marker?: number;
   /** Punkt, der gerade läuft (größer gezeichnet). */
@@ -269,6 +271,17 @@ export function drawChart(g: CanvasRenderingContext2D, t: Theme, r: Box, o: Char
   g.beginPath();
   g.rect(left - 2, top - 6, right - left + 4, bottom - top + 8);
   g.clip();
+  const pre = o.preview && o.preview.points.length > 1 ? o.preview : null;
+  if (pre) {
+    g.strokeStyle = withAlpha(pre.color, 0.35);
+    g.lineWidth = 2;
+    g.lineJoin = 'round';
+    g.setLineDash([6, 5]);
+    g.beginPath();
+    pre.points.forEach(([x, y], i) => (i ? g.lineTo(px(x), py(y)) : g.moveTo(px(x), py(y))));
+    g.stroke();
+    g.setLineDash([]);
+  }
   for (const s of o.series) {
     if (s.points.length < 2) continue;
     g.strokeStyle = s.color;
@@ -295,6 +308,10 @@ export function drawChart(g: CanvasRenderingContext2D, t: Theme, r: Box, o: Char
     g.fill();
   }
   g.restore();
+  if (pre) {
+    const mid = pre.points[Math.floor(pre.points.length * 0.45)]!;
+    subText(g, pre.label, px(mid[0]), Math.max(top + size, py(mid[1]) - size), { size: Math.max(11, size), family: t.font, weight: 600, color: t.muted, halo: cardFill(t), haloWidth: 4 });
+  }
   return { px, py };
 }
 

@@ -87,7 +87,7 @@ export function drawRulesScene(g: CanvasRenderingContext2D, o: RulesSceneOptions
     const visible = new Set(r.steps.slice(0, Number.isFinite(o.shown) ? o.shown : r.steps.length).map((s) => s.element));
     const stepOf = (el: string) => r.steps.find((s) => s.element === el);
     // Größe so wählen, dass Formel mit Beschriftung passt
-    let size = Math.min(54, top.h * 0.34);
+    let size = Math.min(72, top.h * (narrow ? 0.3 : 0.36));
     while (size > 18 && formulaWidth(g, o.formula, size, t.font) > top.w - 40) size -= 1;
     const w = formulaWidth(g, o.formula, size, t.font);
     const baseY = top.y + Math.max(top.h * 0.6, 30 + size * 1.5);
@@ -233,8 +233,8 @@ function drawNoteCard(g: CanvasRenderingContext2D, o: RulesSceneOptions, b: Box)
   subText(g, title.charAt(0).toUpperCase() + title.slice(1), b.x + 16, b.y + 20, { size: 13, family: t.font, weight: 700, color: t.text, align: 'left' });
   const fb = o.species ? FALLBACK[o.species.id] : undefined;
   const hasPic = !!o.img || !!fb;
-  const picW = hasPic ? Math.min(b.w * 0.36, b.h - 40, 140) : 0;
-  const textW = b.w - 32 - (hasPic ? picW + 10 : 0);
+  let picW = hasPic ? Math.min(b.w * 0.36, b.h - 40, 140) : 0;
+  let textW = b.w - 32 - (hasPic ? picW + 10 : 0);
   const body =
     note ??
     (o.result && o.result.ok
@@ -245,6 +245,14 @@ function drawNoteCard(g: CanvasRenderingContext2D, o: RulesSceneOptions, b: Box)
         ? 'Tippe eine Formel ein, z. B. H2SO4 oder NH4+.'
         : 'Type a formula, e.g. H2SO4 or NH4+.');
   let size = 12.5;
+  // hohe Karte: Bild groß unter den Text statt klein daneben
+  const full = wrapLines(g, body, b.w - 32, `500 ${size}px ${t.font}`);
+  const textEnd = 42 + full.length * size * 1.35;
+  const stacked = hasPic && b.h - textEnd >= 100;
+  if (stacked) {
+    textW = b.w - 32;
+    picW = b.w - 24;
+  }
   let rows = wrapLines(g, body, textW, `500 ${size}px ${t.font}`);
   while (rows.length * size * 1.35 > b.h - 40 && size > 9.5) {
     size -= 0.5;
@@ -252,7 +260,7 @@ function drawNoteCard(g: CanvasRenderingContext2D, o: RulesSceneOptions, b: Box)
   }
   rows.forEach((line, i) => subText(g, line, b.x + 16, b.y + 42 + i * size * 1.35, { size, family: t.font, weight: 500, color: note ? t.text : t.muted, align: 'left' }));
   if (!hasPic || picW < 40) return;
-  const pic: Box = { x: b.x + b.w - picW - 12, y: b.y + 30, w: picW, h: b.h - 40 };
+  const pic: Box = stacked ? { x: b.x + 12, y: b.y + textEnd, w: picW, h: b.h - textEnd - 10 } : { x: b.x + b.w - picW - 12, y: b.y + 30, w: picW, h: b.h - 40 };
   if (o.img) {
     g.save();
     g.beginPath();

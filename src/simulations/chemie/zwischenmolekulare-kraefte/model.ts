@@ -645,7 +645,7 @@ export function makeTask(n: number): ImfTask {
       return {
         kind,
         level,
-        text: L(`Welche Kräfte sind zwischen den Molekülen von ${s.name.de} (${pretty(s.f)}) am stärksten?`, `Which forces are strongest between the particles of ${s.name.en} (${pretty(s.f)})?`),
+        text: L(`Welche Kräfte sind zwischen den Teilchen von ${s.name.de} (${pretty(s.f)}) am stärksten?`, `Which forces are strongest between the particles of ${s.name.en} (${pretty(s.f)})?`),
         choices: forces.map((f) => FORCE_NAMES[f]),
         answer: forces.indexOf(m) + 1,
         solution: L(`${FORCE_NAMES[m].de}. ${FORCE_EXPLAIN[m].de}`, `${FORCE_NAMES[m].en}. ${FORCE_EXPLAIN[m].en}`),

@@ -32,6 +32,8 @@
   --chemistry-soft: #f2e9fb;
   --informatics: #0b7285;
   --informatics-soft: #e3f4f7;
+  --biology: #2f7a34;
+  --biology-soft: #e7f5e6;
 
   --success: #1d7a46;
   --warning-bg: #fff6db;
@@ -166,6 +168,8 @@
     --chemistry-soft: #2a1d3d;
     --informatics: #5fd0e0;
     --informatics-soft: #10303a;
+  --biology: #7fd481;
+  --biology-soft: #16331a;
     --success: #56d59f;
     --focus: #f59f00;
     --warning-bg: #3a2f10;
@@ -282,6 +286,8 @@
   --chemistry-soft: #2a1d3d;
   --informatics: #5fd0e0;
   --informatics-soft: #10303a;
+  --biology: #7fd481;
+  --biology-soft: #16331a;
   --success: #56d59f;
   --focus: #f59f00;
   --warning-bg: #3a2f10;
@@ -723,6 +729,11 @@ em .hat::after {
   color: var(--informatics);
 }
 
+.badge--subject-biologie {
+  background: var(--biology-soft);
+  color: var(--biology);
+}
+
 .subject-mathematik {
   --accent: var(--math);
   --accent-soft: var(--math-soft);
@@ -741,6 +752,11 @@ em .hat::after {
 .subject-informatik {
   --accent: var(--informatics);
   --accent-soft: var(--informatics-soft);
+}
+
+.subject-biologie {
+  --accent: var(--biology);
+  --accent-soft: var(--biology-soft);
 }
 
 /* ---------- Header ---------- */

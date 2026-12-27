@@ -43,6 +43,28 @@ So lassen sich alle Werte auf Winkel zwischen $0^\circ$ und $90^\circ$ zurückf�
 
 Eine waagrechte Gerade $y = c$ mit $-1 < c < 1$ schneidet den Einheitskreis in **zwei** Punkten. Deshalb hat $\sin\alpha = c$ zwischen $0^\circ$ und $360^\circ$ zwei Lösungen: $\alpha_1$ (Taschenrechner: $\sin^{-1}$) und $\alpha_2 = 180^\circ - \alpha_1$. Für $\cos\alpha = c$ schneidet eine senkrechte Gerade $x = c$, und es gilt $\alpha_2 = 360^\circ - \alpha_1$. Bei $c = \pm 1$ gibt es nur eine Lösung. Wegen der Periode kommen zu jeder Lösung noch alle Vielfachen von $360^\circ$ hinzu.
 
+## Die Ansichten
+
+Unter **Thema** wählst du eine Ansicht:
+
+- **Vom Dreieck zum Kreis:** Ein rechtwinkliges Dreieck mit der Hypotenuse 1 hat die Gegenkathete $\sin\alpha$ und die Ankathete $\cos\alpha$. Verlängerst du die Hypotenuse auf $r$, werden alle Seiten $r$-mal so lang, die Verhältnisse bleiben gleich. Über 90° hinaus gibt es kein solches Dreieck mehr; dann liefern die Koordinaten von $P$ die Werte. [Dreieck](?mode=tri) · [r = 2](?mode=tri&hr=2)
+- **Bogenmaß:** Den Radius legst du wie einen Faden auf den Kreis. Darunter liegt derselbe Bogen gerade ausgestreckt. [Bogenmaß](?mode=arc)
+- **Besondere Winkel:** Die exakten Werte für 45° folgen aus dem halben Quadrat, die für 30° und 60° aus dem halben gleichseitigen Dreieck. Der Kranz zeigt alle 16 besonderen Winkel. [45°](?mode=exact) · [30°](?mode=exact&bs=30) · [Kranz](?mode=exact&bs=all&ew=135)
+- **Über 360° und negativ:** Eine Spirale zeigt, wie oft gedreht wurde. $\alpha$ und $\alpha + k \cdot 360^\circ$ haben denselben Punkt. [750°](?mode=turns&aw=750) · [−330°](?mode=turns&aw=-330)
+- **Tangens und Steigung:** Die Tangente $x = 1$ und die Tangenskurve mit ihren Polstellen. Die Straße zeigt $\tan\alpha$ als Steigung: 100 % entsprechen 45°. [Tangenskurve](?mode=tan&ta=55) · [Straße](?mode=tan&tv=ramp)
+- **Sinus und Kosinus am Kreis, Symmetrien, Gleichung lösen:** wie unten beschrieben.
+- **Üben:** Beim Thema „Winkel finden“ tippst du auf den passenden Punkt. Beim Thema „Aufgaben“ rechnest du in zwei Niveaus; Antworten wie „5π/6“, „wurzel3/2“ oder „0,87“ sind erlaubt. [Winkel finden](?mode=quiz&q=1) · [Aufgaben](?mode=train&an=1)
+
+## Bedienung
+
+Regler und Beispiele stellen die Werte ein. Den Punkt $P$, den Bogen und das obere Ende der Straße kannst du auch ziehen. „Abspielen“ bewegt Punkt, Faden, Zeiger oder Auto. Mit „Lösungen im Bild“ blendest du die Ergebnisse aus und schätzt zuerst selbst.
+
+## Grenzen des Modells
+
+- Die Werte mit „≈“ sind gerundet.
+- Die Straße ist maßstäblich gezeichnet: 100 m waagerecht, die Höhe entsprechend der Prozentzahl. Gemessen wird die waagerechte Strecke, nicht die Länge der Fahrbahn.
+- Im Bogenmaß-Bild ist der Radius 1; bei anderen Radien gilt $b = x \cdot r$.
+
 ## Ausprobieren
 
 1. Starte die **Animation**. Verfolge die Höhe von $P$ und den Punkt auf der Sinuskurve: Wie entsteht aus der Kreisbewegung die Sinuskurve? Auf breiten Bildschirmen verbindet eine waagerechte Hilfslinie die beiden Punkte.
@@ -124,13 +146,50 @@ $\sin\alpha < 0$ und $\cos\alpha > 0$: IV. Quadrant. Der Bezugswinkel ist $45^\c
 
 </details>
 
+### Aufgabe 7: Bogenlänge
+
+Ein Kreis hat den Radius 6 cm. Wie lang ist der Bogen zum Winkel 150°? [Zum Vergleich: Bogenmaß](?mode=arc&bx=2.62&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$x = 150^\circ \cdot \frac{\pi}{180^\circ} = \frac{5\pi}{6}$, also $b = x \cdot r = \frac{5\pi}{6} \cdot 6\,\text{cm} = 5\pi\,\text{cm} \approx 15{,}71\,\text{cm}$.
+
+</details>
+
+### Aufgabe 8: Umdrehungen
+
+Welcher Winkel zwischen 0° und 360° gehört zum selben Punkt wie $\alpha = -330^\circ$? [Aufgabe laden](?mode=turns&aw=-330&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$-330^\circ + 360^\circ = 30^\circ$. Damit ist $\sin(-330^\circ) = \sin 30^\circ = \frac{1}{2}$. [Überprüfen](?mode=turns&aw=-330)
+
+</details>
+
+### Aufgabe 9: Steigung
+
+Eine Straße hat 12 % Steigung. Wie groß ist der Steigungswinkel? [Aufgabe laden](?mode=tan&tv=ramp&pz=12&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$\tan\alpha = 0{,}12$, also $\alpha = \tan^{-1}(0{,}12) \approx 6{,}8^\circ$. [Überprüfen](?mode=tan&tv=ramp&pz=12)
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Übergang von der Trigonometrie im rechtwinkligen Dreieck zu den trigonometrischen Funktionen (meist Klasse 9/10).
 - **Am Beamer:** Die Animation mit niedriger Geschwindigkeit (z. B. 10 °/s) laufen lassen und die Klasse vorhersagen lassen, wann der Sinus sein Maximum erreicht.
 - **Symmetrien statt Auswendiglernen:** In der Ansicht „Symmetrien“ läuft die Animation weiter, der gespiegelte Punkt läuft mit. Im Graphen zeigen die Höhenlinien, wann die Werte gleich sind und wann sie sich nur im Vorzeichen unterscheiden.
 - **Üben:** Die Aufgaben sind nummeriert. Gleiche Nummer heißt gleiche Aufgabe, so kann die ganze Klasse an derselben Aufgabe arbeiten. Ungerade Nummern fragen nach einem Winkel, gerade nach Werten mit Vorzeichen. Die Punkte lassen sich auch mit der Tastatur wählen.
+- **Vom Dreieck zum Kreis:** Zuerst $r$ verändern lassen und vermuten, was mit den Quotienten passiert. Dann $\alpha$ über 90° schieben.
 - **Häufige Stolpersteine:**
+  - Die Länge der Gegenkathete wird mit dem Sinus verwechselt, auch wenn die Hypotenuse nicht 1 ist.
+  - 100 % Steigung wird für eine senkrechte Wand (90°) gehalten.
+  - Ein negativer Winkel wird für einen „ungültigen“ Winkel gehalten.
   - Sinus und Kosinus gibt es „nur im Dreieck“, also nur für Winkel unter 90°.
   - Das Bogenmaß wird als bloße andere Einheit gesehen, ohne die geometrische Bedeutung als Bogenlänge.
   - Die Vorzeichen in den Quadranten werden auswendig gelernt statt am Kreis abgelesen.

@@ -47,6 +47,28 @@ This way all values can be traced back to angles between $0^\circ$ and $90^\circ
 
 A horizontal line $y = c$ with $-1 < c < 1$ meets the unit circle in **two** points. That is why $\sin\alpha = c$ has two solutions between $0^\circ$ and $360^\circ$: $\alpha_1$ (calculator: $\sin^{-1}$) and $\alpha_2 = 180^\circ - \alpha_1$. For $\cos\alpha = c$ a vertical line $x = c$ cuts the circle, and $\alpha_2 = 360^\circ - \alpha_1$. For $c = \pm 1$ there is only one solution. Because of the period, all multiples of $360^\circ$ can be added to each solution.
 
+## The views
+
+Choose a view under **Topic**:
+
+- **From the triangle to the circle:** a right triangle with hypotenuse 1 has the opposite side $\sin\alpha$ and the adjacent side $\cos\alpha$. If you lengthen the hypotenuse to $r$, all sides grow by the factor $r$ and the ratios stay the same. Beyond 90° there is no such triangle; then the coordinates of $P$ give the values. [Triangle](?mode=tri) · [r = 2](?mode=tri&hr=2)
+- **Radians:** you lay the radius along the circle like a thread. Below, the same arc is straightened out. [Radians](?mode=arc)
+- **Special angles:** the exact values for 45° come from half a square, those for 30° and 60° from half an equilateral triangle. The ring shows all 16 special angles. [45°](?mode=exact) · [30°](?mode=exact&bs=30) · [Ring](?mode=exact&bs=all&ew=135)
+- **Beyond 360° and negative:** a spiral shows how far it has turned. $\alpha$ and $\alpha + k \cdot 360^\circ$ give the same point. [750°](?mode=turns&aw=750) · [−330°](?mode=turns&aw=-330)
+- **Tangent and gradient:** the tangent line $x = 1$ and the tangent curve with its poles. The road shows $\tan\alpha$ as a gradient: 100% means 45°. [Tangent curve](?mode=tan&ta=55) · [Road](?mode=tan&tv=ramp)
+- **Sine and cosine, symmetries, solving equations:** as described below.
+- **Practice:** in “find the angle” you tap the matching point. In “exercises” you calculate at two levels; answers such as “5π/6”, “sqrt3/2” or “0.87” are accepted. [Find the angle](?mode=quiz&q=1) · [Exercises](?mode=train&an=1)
+
+## Controls
+
+Sliders and examples set the values. You can also drag point $P$, the arc and the top end of the road. “Play” moves the point, the thread, the pointer or the car. Switch off “Solutions in the picture” to hide the results and estimate first.
+
+## Limits of the model
+
+- Values with “≈” are rounded.
+- The road is drawn to scale: 100 m horizontally and the height according to the percentage. The horizontal distance is measured, not the length of the road surface.
+- In the radian picture the radius is 1; for other radii $b = x \cdot r$ applies.
+
 ## Explore
 
 1. Start the **animation**. Follow the height of $P$ and the point on the sine curve: how does the circular motion create the sine curve? On wide screens a horizontal helper line connects the two points.
@@ -128,13 +150,50 @@ $\sin\alpha < 0$ and $\cos\alpha > 0$: 4th quadrant. The reference angle is $45^
 
 </details>
 
+### Exercise 7: Arc length
+
+A circle has radius 6 cm. How long is the arc for an angle of 150°? [For comparison: radians](?mode=arc&bx=2.62&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$x = 150^\circ \cdot \frac{\pi}{180^\circ} = \frac{5\pi}{6}$, so $b = x \cdot r = \frac{5\pi}{6} \cdot 6\,\text{cm} = 5\pi\,\text{cm} \approx 15.71\,\text{cm}$.
+
+</details>
+
+### Exercise 8: Turns
+
+Which angle between 0° and 360° gives the same point as $\alpha = -330^\circ$? [Load exercise](?mode=turns&aw=-330&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$-330^\circ + 360^\circ = 30^\circ$. So $\sin(-330^\circ) = \sin 30^\circ = \frac{1}{2}$. [Check](?mode=turns&aw=-330)
+
+</details>
+
+### Exercise 9: Gradient
+
+A road has a gradient of 12%. What is the angle of inclination? [Load exercise](?mode=tan&tv=ramp&pz=12&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$\tan\alpha = 0.12$, so $\alpha = \tan^{-1}(0.12) \approx 6.8^\circ$. [Check](?mode=tan&tv=ramp&pz=12)
+
+</details>
+
 ## Ideas for the classroom
 
 - **Use:** the step from trigonometry in right triangles to trigonometric functions (usually grades 9/10).
 - **On the projector:** run the animation slowly (e.g. 10 °/s) and let the class predict when the sine reaches its maximum.
 - **Symmetries instead of memorising:** in the “Symmetries” view the animation keeps running and the reflected point moves along. In the graph, the height lines show when the values are equal and when they only differ in sign.
 - **Practice:** the tasks are numbered. The same number means the same task, so the whole class can work on the same one. Odd numbers ask for an angle, even ones for values with signs. The points can also be chosen with the keyboard.
+- **From triangle to circle:** let the class change $r$ and predict what happens to the ratios, then move $\alpha$ past 90°.
 - **Common pitfalls:**
+  - The length of the opposite side is mistaken for the sine even when the hypotenuse is not 1.
+  - A 100% gradient is taken for a vertical wall (90°).
+  - A negative angle is seen as “invalid”.
   - Sine and cosine exist “only in the triangle”, i.e. only for angles below 90°.
   - Radians are seen as just another unit, without their geometric meaning as arc length.
   - The signs in the quadrants are memorised instead of read off the circle.
