@@ -11,7 +11,7 @@ export const PRESETS = [
   { id: 'train-line', label: L('Kekse ohne versteckte Schicht', 'Cookies without a hidden layer'), values: val({ mode: 'training', ds: 'kekse', n1: 0, n2: 0, ak: 'tanh', lr: '1', sd: 1, ep: '300' }) },
   { id: 'train-tomato', label: L('Tomaten ohne versteckte Schicht', 'Tomatoes without a hidden layer'), values: val({ mode: 'training', ds: 'tomaten', n1: 0, n2: 0, ak: 'tanh', lr: '1', sd: 1, ep: '30' }) },
   { id: 'train-river', label: L('Flussufer: kurvige Grenze', 'River bank: winding border'), values: val({ mode: 'training', ds: 'ufer', n1: 4, n2: 0, ak: 'tanh', lr: '1', sd: 1, ep: '300' }) },
-  { id: 'train-jump', label: L('Lernrate 30: Das Training springt', 'Rate 30: training jumps around'), values: val({ mode: 'training', ds: 'kekse', n1: 4, n2: 0, ak: 'tanh', lr: '30', sd: 1, ep: '100' }) },
+  { id: 'train-jump', label: L('Lernrate 30: Das Training bleibt hängen', 'Rate 30: training gets stuck'), values: val({ mode: 'training', ds: 'kekse', n1: 4, n2: 0, ak: 'tanh', lr: '30', sd: 1, ep: '100' }) },
   { id: 'weight', label: L('Ein Gewicht: bergab ins tiefste Tal', 'One weight: downhill into the deepest valley'), values: val({ mode: 'gewicht', gw: 1, gl: '10', gs: '0' }) },
   { id: 'weight-stuck', label: L('Ein Gewicht: im falschen Tal', 'One weight: in the wrong valley'), values: val({ mode: 'gewicht', gw: -1, gl: '10', gs: '30' }) },
   { id: 'weight-jump', label: L('Ein Gewicht: zu große Schritte', 'One weight: steps too large'), values: val({ mode: 'gewicht', gw: 1, gl: '100', gs: '10' }) },

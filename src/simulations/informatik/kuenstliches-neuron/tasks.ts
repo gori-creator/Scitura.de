@@ -238,7 +238,7 @@ export function makeTask(n: number): NeuronTask {
     }
     case 7: {
       const rate = [0.5, 0.1, 1][int(0, 2)]!;
-      const nn = neuronOf(int(-2, 2) / 2, int(-2, 2) / 2, int(1, 3) / 2);
+      const nn = neuronOf(int(-2, 2) / 2, int(-2, 2) / 2, int(-2, 2) / 2);
       const x = [int(2, 9) / 10, int(1, 9) / 10];
       const out = neuronOutput(nn, x);
       const row: NeuronExample = { id: 'q', x, t: out ? 0 : 1 };
@@ -277,7 +277,7 @@ export function makeTask(n: number): NeuronTask {
         ...base,
         question: both((l) => (l === 'de' ? `Trenngerade mit ${values(nn, 'de')}. Bei welchem x₂ schneidet sie die x₂-Achse?` : `Dividing line with ${values(nn, 'en')}. At which x₂ does it cross the x₂ axis?`)),
         answer: at,
-        solution: both((l) => `${l === 'de' ? 'Auf der x₂-Achse ist x₁ = 0, also' : 'On the x₂ axis x₁ = 0, so'} ${num(b)[l]} · x₂ = ${num(nn.s)[l]}, x₂ = ${num(nn.s)[l]} : ${num(b)[l]} = ${num(at)[l]}`),
+        solution: both((l) => `${l === 'de' ? 'Auf der x₂-Achse ist x₁ = 0, also' : 'On the x₂ axis x₁ = 0, so'} ${num(b)[l]} · x₂ = ${num(nn.s)[l]}, x₂ = ${num(nn.s)[l]} ${l === 'de' ? ':' : '÷'} ${num(b)[l]} = ${num(at)[l]}`),
       };
     }
     case 10: {

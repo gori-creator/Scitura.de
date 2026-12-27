@@ -158,6 +158,8 @@ export default defineSimulation({
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
+    /** „Weiter“ im verdeckten Zustand angetippt: Meldung statt wortlos nichts. */
+    let blocked = false;
     const source = (): string => String(p.pr).trim() || sampleOf(String(p.bs)).source[lang];
     const inputs = (): number[] => (String(p.ei).trim() ? parseInputs(String(p.ei)) : String(p.pr).trim() ? [] : sampleOf(String(p.bs)).input);
     const result = () => runProgram(source(), inputs());
@@ -175,8 +177,8 @@ export default defineSimulation({
     const step = (): number => intOf(p.st, first(), length());
     const form = () => p.fm as CellForm;
     const buildState = (): BuildState => ({ part: (PARTS as readonly string[]).includes(String(p.tl)) ? (p.tl as PartId) : 'sw', form: form(), hidden: veiled() });
-    const cycleState = (): CycleState => ({ step: step(), t: clockT === null ? 1 : Math.min(1, clockT / (STEP_TIME.zyklus * 0.75)), form: form(), hidden: veiled() });
-    const programState = (): ProgramState => ({ source: source(), run: result(), done: step(), edit: Boolean(p.ed) && p.mode === 'programm', line: intOf(p.zl, 1, splitAsm(source()).length) - 1, hidden: veiled() });
+    const cycleState = (): CycleState => ({ step: step(), t: clockT === null ? 1 : Math.min(1, clockT / (STEP_TIME.zyklus * 0.75)), form: form(), hidden: veiled(), blocked });
+    const programState = (): ProgramState => ({ source: source(), run: result(), done: step(), edit: Boolean(p.ed) && p.mode === 'programm', line: intOf(p.zl, 1, splitAsm(source()).length) - 1, hidden: veiled(), blocked });
     const memoryState = (): MemoryState => ({ cell: intOf(p.ze, 0, 31), after: Boolean(p.nl), form: form(), hidden: veiled() });
     const raceState = (): RaceState => ({ memory: Number(p.zm), work: Number(p.zr), hidden: veiled() });
 
@@ -191,6 +193,12 @@ export default defineSimulation({
     }
     function goTo(k: number): void {
       const next = Math.max(first(), Math.min(length(), k));
+      // Verdeckt nicht weiter: Der nächste Stand wäre die Lösung
+      if (veiled() && hasSteps(p) && next > step()) {
+        blocked = true;
+        ctx.announce(message());
+        return;
+      }
       if (String(p.st) !== String(next)) ctx.set({ st: String(next) });
       ctx.announce(message());
     }
@@ -289,6 +297,7 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
+        blocked = false;
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         const flow = ['mode', 'bs', 'pr', 'ei', 'ed'];
@@ -311,6 +320,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'first' || id === 'prev' || id === 'next' || id === 'last' || id === 'cycle') {
           ctx.clock.pause();
           clockT = null;
@@ -332,6 +342,11 @@ export default defineSimulation({
         // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
         if (!hasSteps(p) || veiled() || length() === 0) {
           ctx.clock.pause();
+          if (hasSteps(p) && veiled()) {
+            blocked = true;
+            ctx.announce(message());
+            refresh();
+          }
           return;
         }
         if (clockT === null) {
@@ -351,11 +366,15 @@ export default defineSimulation({
         } else if (p.mode === 'zyklus' && !prefersReducedMotion()) ctx.requestRender();
       },
       resetTime() {
+        blocked = false;
         clockT = null;
         if (hasSteps(p)) goTo(first());
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];
