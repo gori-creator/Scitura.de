@@ -57,7 +57,7 @@ export function canMessage(v: Tv, s: CanState): Message {
 }
 
 const PHOTOS: Record<Topic, Photo[]> = {
-  amp: [{ key: 'laptop', caption: 'pLaptop' }, { key: 'server', caption: 'pRack' }, { key: 'chip', caption: 'pChipQ' }],
+  amp: [{ key: 'laptop', caption: 'pLaptop' }, { key: 'server', caption: 'pRack' }, { key: 'chip', caption: 'pChip' }],
   such: [{ key: 'labyrinth', caption: 'pMaze' }, { key: 'lupe', caption: 'pLupe' }, { key: 'schloss', caption: 'pTry' }],
   stoer: [{ key: 'kryostat', caption: 'pCryo' }, { key: 'kuehlschrank', caption: 'pFridge' }, { key: 'quantenchip', caption: 'pChipQ' }],
   eignung: [{ key: 'laptop', caption: 'pLaptop' }, { key: 'server', caption: 'pRack' }, { key: 'kryostat', caption: 'pCryo' }],

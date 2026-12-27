@@ -117,6 +117,7 @@ export const STRINGS = {
     pLetter: 'Brief: Eine Nachricht braucht einen Träger',
     pLock: 'Zahlenschloss: gemeinsames Geheimnis nur mit zusätzlichem Kanal',
     pChipQ: 'Qubits auf einem Chip: nur ein Schema',
+    pChip: 'Gewöhnlicher Chip: rechnet mit Bits, nicht mit Qubits',
 
     /* Was Quantencomputer können */
     kTitle: 'Was Quantencomputer können',
@@ -342,6 +343,7 @@ export const STRINGS = {
     pLetter: 'Letter: a message needs a carrier',
     pLock: 'Combination lock: a shared secret still needs another channel',
     pChipQ: 'Qubits on a chip: a schematic only',
+    pChip: 'Ordinary chip: works with bits, not with qubits',
 
     kTitle: 'What quantum computers can do',
     k_amp: '2ⁿ amplitudes',

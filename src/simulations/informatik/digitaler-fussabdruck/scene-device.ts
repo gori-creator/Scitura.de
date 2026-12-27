@@ -1,6 +1,6 @@
 /** Ansicht „Herstellung und Nutzung“: Summe der Emissionen über zwölf Jahre für zwei Nutzungsdauern. */
 import { type Rect } from '../../../sim-core';
-import { text, type View } from './common';
+import { measure, text, type View } from './common';
 import { DEVICES } from './data';
 import { SPAN, stairs, type DeviceView, type Plan } from './model';
 import { badColor, footer, kgText, mainColor, stepper, titleRow, valueTag, type Message, type Tv } from './parts';
@@ -74,7 +74,13 @@ function drawChart(v: View, r: Rect, s: DeviceState): void {
   drawLine(v, a, stairs(made, s.b), mainColor(v), same ? 6 : 3);
   drawLine(v, a, stairs(made, s.a), badColor(v), 2.6, [7, 4]);
   // Endwerte mit Hintergrund, deutlich unter der Linie
-  const label = (p: Plan, color: string) => valueTag(v, kgText(v, p.total), a.area.x + a.area.w - 4, a.py(p.total) + 36, color);
+  const label = (p: Plan, color: string) => {
+    // Nur wenn rechts der letzten Stufe Platz ist, sonst läge das Schild auf der Linie (die Tabelle nennt den Wert auch)
+    const lastStep = Math.floor((SPAN - 1e-9) / p.years) * p.years;
+    const room = a.px(SPAN) - a.px(lastStep) - 8;
+    if (measure(v, kgText(v, p.total), 13, 700) + 10 > room) return;
+    valueTag(v, kgText(v, p.total), a.area.x + a.area.w - 4, a.py(p.total) + 36, color);
+  };
   if (!same) label(s.a, badColor(v));
   label(s.b, mainColor(v));
 }
