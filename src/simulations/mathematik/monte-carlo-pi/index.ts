@@ -618,7 +618,7 @@ export default defineSimulation({
           calcCard(v, l.card, {
             title: ctx.t(m === 'needle' ? 'calcNeedle' : m === 'area' ? 'calcArea' : 'calcCircle'),
             calc: m === 'needle' ? `2 ${times} ${fmt.num(p.len, 1)} ${times} ${nn} ${by} ${kk}` : m === 'area' ? `${kk} ${by} ${nn}` : `4 ${times} ${kk} ${by} ${nn}`,
-            result: `${head} ${exact ? '=' : '≈'} ${value}`,
+            result: `${head} ≈ ${value}`,
           });
           if (queue > 0 || rings.length) ctx.requestRender();
         }

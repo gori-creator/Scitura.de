@@ -49,7 +49,7 @@ Mit den Knöpfen setzt du 1, 10, 100 oder 1000 Punkte, mit **Abspielen** läuft 
 
 - Der Computer erzeugt Pseudozufallszahlen. Für diesen Zweck sind sie gut genug.
 - Der Trichter zeigt, wo etwa 95 % der Schätzwerte liegen. Er beruht auf einer Näherung und ist für kleine $n$ grob.
-- Gezeichnet werden höchstens die ersten 120 000 Punkte bzw. 1200 Nadeln; gezählt wird weiter.
+- Gezeichnet werden höchstens die ersten 120 000 Punkte bzw. 400 Nadeln; gezählt wird weiter.
 - In „Wie genau?“ wird die Trefferzahl direkt aus der passenden Zufallsverteilung (Binomialverteilung) gezogen, nicht Punkt für Punkt.
 - Die Teiche sind gezeichnete Modelle. Die wahre Fläche wird aus genau dieser Form berechnet.
 

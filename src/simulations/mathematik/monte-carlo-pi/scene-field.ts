@@ -7,7 +7,7 @@ import { needleCrosses, underParabola, insideQuarterCircle } from './model';
 import { badge, label, marker, tone, type View } from './ui';
 
 /** So viele Nadeln bzw. Hölzer werden höchstens gezeichnet. */
-export const MAX_NEEDLES = 1200;
+export const MAX_NEEDLES = 400;
 /** Linienabstand im Einheitsquadrat (vier Streifen). */
 export const SPACING = 0.25;
 /** Dauer des Fallens samt Aufschlag in ms. */

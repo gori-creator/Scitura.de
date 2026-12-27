@@ -53,7 +53,7 @@ The buttons add 1, 10, 100 or 1000 points; **Play** runs the experiment. “Star
 
 - The computer produces pseudo-random numbers. They are good enough here.
 - The funnel shows where about 95 % of the estimates lie. It is an approximation and rough for small $n$.
-- At most the first 120,000 points or 1200 needles are drawn; counting continues.
+- At most the first 120,000 points or 400 needles are drawn; counting continues.
 - In “How accurate?” the number of hits is drawn directly from the matching distribution (binomial), not point by point.
 - The ponds are drawn models. The true area is computed from exactly that shape.
 

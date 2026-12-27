@@ -30,20 +30,28 @@ export function drawSpread(v: View, r: Rect, s: SpreadState, data: number[][]): 
   const num = v.fmt.num(s.n, 0);
   const inner = card(v, top, v.say(`${RUNS} Schätzungen mit je ${num} Punkten`, `${RUNS} estimates, ${num} points each`));
   const values = data[idx]!.slice(0, shown);
-  const bins = 55;
-  const counts = new Array<number>(bins).fill(0);
-  const binOf = (x: number) => Math.min(bins - 1, Math.max(0, Math.floor(((x - LO) / (HI - LO)) * bins)));
-  for (const x of values) counts[binOf(x)]!++;
-  const all = new Array<number>(bins).fill(0);
-  for (const x of data[idx]!) all[binOf(x)]!++;
+  // Schätzwerte liegen auf Vielfachen von 4 : n. Die Klassen passen dazu, sonst entstehen künstliche Spitzen.
+  const binW = Math.max(0.04, 4 / s.n);
+  const first = Math.ceil(LO / binW - 1e-9);
+  const bins = Math.floor(HI / binW + 1e-9) - first + 1;
+  const binOf = (x: number) => Math.min(bins - 1, Math.max(0, Math.round(x / binW) - first));
+  const tally = (list: readonly number[]) => {
+    const out = new Array<number>(bins).fill(0);
+    for (const x of list) out[binOf(x)]!++;
+    return out;
+  };
+  const counts = tally(values);
+  const all = tally(data[idx]!);
   const max = Math.max(1, ...all);
   const axisY = inner.y + inner.h - 44;
   const px = (x: number) => inner.x + 8 + ((x - LO) / (HI - LO)) * (inner.w - 16);
   const barH = Math.max(0, axisY - inner.y - 24);
   for (let i = 0; i < bins; i++) {
     if (!counts[i]) continue;
-    const x0 = px(LO + (i / bins) * (HI - LO));
-    const x1 = px(LO + ((i + 1) / bins) * (HI - LO));
+    const mid = (first + i) * binW;
+    const half = Math.min(binW, 0.12) / 2;
+    const x0 = px(mid - half);
+    const x1 = px(mid + half);
     const hh = (counts[i]! / max) * barH;
     const grad = g.createLinearGradient(0, axisY - hh, 0, axisY);
     grad.addColorStop(0, th.series[0]!);

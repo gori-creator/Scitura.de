@@ -1,6 +1,6 @@
 /** „Üben“: Aufgabenkarte mit Antwort, Skizze zu den Angaben und Lösungsweg. */
 import { pointInPolygon, seededRandom, withAlpha, type Rect } from '../../../sim-core';
-import { pondOutline } from './model';
+import { pondOutline, polygonArea } from './model';
 import type { Sketch, Task } from './tasks';
 import { badge, card, chip, label, marker, para, tone, wrap, type View } from './ui';
 
@@ -104,7 +104,11 @@ function sketch(v: View, r: Rect, s: Sketch): void {
     g.fillStyle = tone(th.series[2]!, th.dark ? -0.35 : 0.4);
     g.fillRect(q.x, top, side, h);
     g.beginPath();
-    pondOutline(1).forEach(([x, y], i) => {
+    // Teich so groß zeichnen, wie es zur Trefferzahl der Aufgabe passt
+    const base = pondOutline(1);
+    const grow = Math.min(1.25, Math.sqrt((s.share * 8000) / polygonArea(base)));
+    const outline = base.map(([x, y]): [number, number] => [50 + (x - 48) * grow, 40 + (y - 41) * grow]);
+    outline.forEach(([x, y], i) => {
       const px = q.x + (x / 100) * side;
       const py = top + h - (y / 80) * h;
       if (i) g.lineTo(px, py);
@@ -116,7 +120,6 @@ function sketch(v: View, r: Rect, s: Sketch): void {
     g.strokeStyle = tone(th.series[3]!, 0.4);
     g.lineWidth = 3;
     g.stroke();
-    const outline = pondOutline(1);
     for (const [x, y, inside] of matched(70, Math.round(70 * s.share), (x, y) => pointInPolygon(x * 100, y * 80, outline))) {
       g.beginPath();
       marker(g, q.x + x * side, top + h - y * h, Math.max(1.8, side / 90), inside);
@@ -187,6 +190,9 @@ function sketch(v: View, r: Rect, s: Sketch): void {
       const hx = (Math.cos(a) * len) / 2;
       const hy = (Math.sin(a) * len) / 2;
       const cross = Math.floor((cy - Math.abs(hy) - q.y) / gap) !== Math.floor((cy + Math.abs(hy) - q.y) / gap);
+      // Grenzfälle auslassen: Ob eine Nadel kreuzt, soll man deutlich sehen
+      const unclear = [cy - Math.abs(hy), cy + Math.abs(hy)].some((y) => Math.abs((y - q.y) / gap - Math.round((y - q.y) / gap)) * gap < 5);
+      if (unclear) continue;
       const slot = cross ? 0 : 1;
       if (!want[slot]) continue;
       want[slot]!--;
