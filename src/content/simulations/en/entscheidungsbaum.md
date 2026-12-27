@@ -65,7 +65,7 @@ A tree may just have remembered the examples. Only a test shows whether it also 
 
 [Test with new animals](?mode=testen) · [Trial with the training data](?mode=testen&dt=train&st=99)
 
-The animal tree sorts all 12 training animals correctly. Of the 6 new animals only 4 are correct. The accuracy is 4 : 6, about 67%.
+The animal tree sorts all 12 training animals correctly. Of the 6 new animals only 4 are correct. The accuracy is 4 ÷ 6, about 67%.
 
 | Animal | The tree says | Correct is | Why? |
 |---|---|---|---|

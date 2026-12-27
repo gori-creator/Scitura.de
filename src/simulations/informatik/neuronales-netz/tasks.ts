@@ -269,14 +269,14 @@ export function makeTask(n: number): NetTask {
         table: { heads: [txt('Punkt', 'point'), txt('Ausgabe', 'output'), txt('Soll', 'target')], rows: rows.map((q, i) => [`P${i + 1}`, `n:${q.y}`, String(q.t)]) },
         question: txt('Berechne den mittleren quadratischen Fehler dieser zwei Punkte.', 'Calculate the mean squared error of these two points.'),
         answer: mse,
-        solution: both((l) => `(${rows.map((q) => `(${num(q.y)[l]} − ${q.t})²`).join(' + ')}) : 2 = (${rows.map((q) => num((q.y - q.t) ** 2)[l]).join(' + ')}) : 2 = ${num(mse)[l]}`),
+        solution: both((l) => `(${rows.map((q) => `(${num(q.y)[l]} − ${q.t})²`).join(' + ')}) ${l === 'de' ? ':' : '÷'} 2 = (${rows.map((q) => num((q.y - q.t) ** 2)[l]).join(' + ')}) ${l === 'de' ? ':' : '÷'} 2 = ${num(mse)[l]}`),
       };
     }
     case 10: {
       // Früh aufhören: Epoche mit dem kleinsten Testfehler
       const low = int(1, 3);
       const epochs = [10, 30, 100, 300, 1000];
-      let test = 0.12 + int(0, 4) / 100;
+      let test = 0.2 + int(0, 4) / 100;
       const min = test;
       const tests = epochs.map(() => 0);
       for (let i = low; i < 5; i++) {
@@ -324,7 +324,7 @@ export function makeTask(n: number): NetTask {
             ? `Baue ein Netz mit zwei versteckten Schichten und zusammen ${neurons} versteckten Neuronen, das ${size} Gewichte und Bias-Werte hat.`
             : `Build a network with two hidden layers and ${neurons} hidden neurons in total that has ${size} weights and bias values.`,
         ),
-        solution: both((l) => `${netName(sizes)}: ${count(sizes, l)}`),
+        solution: both((l) => `${l === 'de' ? 'z. B.' : 'e.g.'} ${netName(sizes)}: ${count(sizes, l)}`),
       };
     }
   }

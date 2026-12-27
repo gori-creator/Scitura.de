@@ -58,11 +58,14 @@ export interface CycleState {
   t: number;
   form: CellForm;
   hidden: boolean;
+  /** „Weiter“ wurde im verdeckten Zustand angetippt. */
+  blocked?: boolean;
 }
 export const PHASES: readonly MachinePhase[] = ['fetch', 'decode', 'execute'];
 
 /** Meldung zu einem Teilschritt. */
 export function cycleMessage(v: Tv, run: Run, s: CycleState): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   const m = run.micro[Math.min(run.micro.length, s.step) - 1]!;
   const { step } = m;
@@ -139,8 +142,8 @@ export function drawCycle(v: View, r: Rect, s: CycleState, run: Run): void {
   titleRow(v, v.tr(v.compact ? 'cTitleShort' : 'cTitle'), r.w, s.hidden ? '' : v.tr(v.compact ? 'cCountShort' : 'cCount', { b: m.cycle + 1, i: m.index + 1, n: run.cycles[m.cycle]!.steps.length }));
   const pad = 8;
   const msg = cycleMessage(v, run, s);
-  // Beim Abspielen kommt der Wert erst am Ende an
-  const state = s.hidden ? run.cycles[m.cycle]!.before : s.t < 0.85 ? m.step.before : m.step.after;
+  // Beim Abspielen kommt der Wert erst am Ende an. Verdeckt immer der Stand vor dem ersten Befehl.
+  const state = s.hidden ? run.cycles[0]!.before : s.t < 0.85 ? m.step.before : m.step.after;
   const opt = { step: shown, t: s.t >= 1 ? 0.55 : s.t, form: s.form };
   if (v.compact) {
     const w = r.w - 2 * pad;
