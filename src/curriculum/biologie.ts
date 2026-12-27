@@ -120,7 +120,21 @@ export const biologie: Subject = {
       topics: [
         topic('herz-kreislauf', L('Herz und Blutkreislauf', 'Heart and circulation'), [
           // Nr. 5
-          planned('herz-kreislauf', L('Herz und Blutkreislauf', 'Heart and blood circulation'), [5, 10]),
+          {
+            id: 'herz-kreislauf',
+            status: 'ready',
+            slug: L('herz-und-blutkreislauf', 'heart-and-blood-circulation'),
+            title: L('Herz und Blutkreislauf', 'Heart and blood circulation'),
+            summary: L(
+              'Sieh dem Herzen beim Schlagen zu, begleite ein Blutkörperchen durch Lunge und Körper, vergleiche Arterie, Vene und Kapillare und finde heraus, was sich bei Belastung ändert. Mit Druckkurven und Aufgaben.',
+              'Watch the heart beat, follow a blood cell through lungs and body, compare artery, vein and capillary and find out what changes during exercise. With pressure curves and tasks.',
+            ),
+            grades: [5, 12],
+            keywords: L(
+              ['Herz', 'Blutkreislauf', 'Lungenkreislauf', 'Körperkreislauf', 'Vorhof', 'Herzkammer', 'Herzklappen', 'Segelklappe', 'Taschenklappe', 'Systole', 'Diastole', 'Arterie', 'Vene', 'Kapillare', 'Puls', 'Schlagvolumen', 'Herzminutenvolumen', 'Blutdruck', 'Aorta', 'Muskelpumpe'],
+              ['heart', 'circulation', 'pulmonary circuit', 'systemic circuit', 'atrium', 'ventricle', 'heart valves', 'systole', 'diastole', 'artery', 'vein', 'capillary', 'pulse', 'stroke volume', 'cardiac output', 'blood pressure', 'aorta', 'muscle pump'],
+            ),
+          },
         ]),
       ],
     }),
