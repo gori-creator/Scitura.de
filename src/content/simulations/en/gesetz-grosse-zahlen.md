@@ -17,7 +17,34 @@ Conversely, this is used to **estimate** unknown probabilities: for a drawing pi
 
 ### The funnel
 
-The green funnel shows the range $p \pm 1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}}$. After $n$ throws, the relative frequency lies inside it in about 95 % of all runs. It gets narrower as $n$ grows – four times as many throws make it half as wide.
+The green funnel shows the range $p \pm 1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}}$. After $n$ throws the relative frequency of about 95 % of all runs lies inside it. It gets narrower as $n$ grows – half as wide for four times as many throws.
+
+### Experience and theorem (for older students)
+
+The **empirical** law is an observation: frequencies settle down. The **mathematical** theorem (Bernoulli) says more precisely: the probability that $h_n$ differs from $p$ by more than a fixed amount tends to $0$ as $n \to \infty$. It does not say that every further throw brings it closer.
+
+## Controls
+
+- **Topic** chooses the view. In runs you throw with the buttons or press **Play**.
+- **Series no.** always gives the same random sequence, so a shared link shows the same.
+- The table shows the latest throws; hits are circled in yellow.
+
+## The views
+
+- **One run** and **20 runs:** relative frequency against the number of throws.
+- **Count or relative gap?** The gap of the count from $\frac n2$ typically grows like $\sqrt n$, the gap of the relative frequency from $0.5$ shrinks like $\frac{1}{\sqrt n}$.
+- **Does the coin have a memory?** Counts what follows 2 to 5 heads. Guess first, then count.
+- **Real or made up?** Two sequences of 50 tosses. Real chance has surprisingly long runs.
+- **Fair or loaded?** A die is fair or loaded towards the six. Decide after 30, 300 and 3000 throws.
+- **Sum of two dice:** sums with $\frac1{36}$ to $\frac6{36}$.
+- **Practice:** “Counts and estimates”, “Basics” and “Advanced”.
+
+## Limits of the model
+
+- The simulation uses pseudo-randomness and ideal objects. For the drawing pin $p$ is a chosen model value.
+- The “made-up” sequence is a model: it changes with 65 % and never has more than three equal results. Not every person writes like that, and a single pair can mislead.
+- The loaded die only favours the six (and shows the one less often). Judging by eye is no proof; older students learn the hypothesis test for this. With six bars, even a fair die sometimes has one outside the grey variation.
+- For the hospital we simplify: each baby is a boy with 50 % (in reality about 51 %).
 
 ## Try it
 
@@ -27,7 +54,12 @@ The green funnel shows the range $p \pm 1.96 \cdot \sqrt{\dfrac{p(1-p)}{n}}$. Af
 4. Estimate the drawing pin's probability without showing it first. [Drawing pin](?exp=tack&showP=0)
 5. Switch off the logarithmic axis. What can you see better, what worse? [Linear axis](?logScale=0)
 6. **20 runs:** as in a class, 20 people throw at the same time. At first the curves are far apart; as n grows they move together. How many stay inside the funnel? [Coin](?mode=many&exp=coin) · [Die](?mode=many&exp=die)
-7. **Practice:** how often do you expect an outcome? Roughly how large is the probability for the drawing pin? [Practice](?mode=quiz&q=1)
+7. **Count or relative gap?** Which curve calms down? [Compare the gaps](?mode=gap)
+8. **Memory:** guess, then count. [After 3 heads](?mode=memory)
+9. **Real or made up?** [Which sequence is real?](?mode=fake)
+10. **Fair or loaded?** [Check the die](?mode=fair)
+11. **Sum of two dice:** [Two dice](?mode=sum)
+12. **Practice:** how often do you expect an outcome? Roughly how large is the probability for the drawing pin? [Practice](?mode=quiz&q=1) · [Basics](?mode=quiz&nv=1&q=1) · [Advanced](?mode=quiz&nv=2&q=1)
 
 ## Exercises
 
@@ -44,7 +76,7 @@ You expect about $600 \cdot \frac{1}{6} = 100$ sixes. $92$ sixes are **not** sus
 
 ### Exercise 2: Estimating the drawing pin
 
-Throw the drawing pin 1000 times without showing the probability. Give an estimate for $p$ ("point up") and then compare it with the set value (switch on "Show probability p" for this). [Load exercise](?exp=tack&showP=0&pTack=0.6&_hide=1)
+Throw the drawing pin 1000 times without showing the probability. Give an estimate for $p$ ("point up") and then compare it with the set value (tap "Reveal" and switch on "Show probability p" for this). [Load exercise](?exp=tack&showP=0&pTack=0.6&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -86,14 +118,54 @@ Expected: $n \cdot p = 600 \cdot \frac{1}{6} = 100$. Usually it is not exactly $
 
 </details>
 
+### Task 6: Memory
+
+Count what follows 3 heads in the coin series. [Load the task](?mode=memory&mt=g&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+Heads and tails come about equally often, about 50 % each. The tosses are independent.
+
+</details>
+
+### Task 7: Two sequences
+
+Which of the two sequences was really tossed? Explain. [Load the task](?mode=fake&g=1&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+Sequence A. It has a run of six equal results, sequence B at most three and changes very often. Long runs are normal for real chance.
+
+</details>
+
+### Task 8: Fair or loaded?
+
+Check the die with 30 and with 3000 throws. [Load the task](?mode=fair&g=1&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+The die is loaded (six with 24 %). After 30 throws this can hardly be seen; after 3000 the six is clearly above the usual variation.
+
+</details>
+
+## Related simulations
+
+[Monte Carlo method](../monte-carlo-pi/) · [Monty Hall problem](../monty-hall-problem/) · [Galton board](../galton-board/) · [Tree diagrams](../tree-diagram-path-rules/)
+
 ## Ideas for the classroom
 
 - **Use:** About grades 6 to 8 (Laplace experiments: relative frequency and the empirical law of large numbers). The drawing pin is the classic example of a probability that can only be determined by experiment.
 - **Images:** Die, coin, drawing pin and table are shown as photos; if an image is missing, the simulation draws a replacement graphic.
 - **Whole class:** the part “20 runs” shows what happens when every person in the class throws their own run. Good for the question why single results scatter a lot but the average does not.
-- **Practice:** odd tasks ask for the expected number $n \cdot p$, even ones for estimating a probability from a run (its curve is drawn).
+- **Practice:** in “Counts and estimates” odd tasks ask for the expected number $n \cdot p$, even ones for an estimate from a run. “Basics” and “Advanced” add eight task types each.
 - **Common stumbling blocks:**
   - Gambler's fallacy ("now the six is due").
   - "600 throws give exactly 100 sixes."
   - The probability is equated with the relative frequency of a short series of trials.
+  - “The differences even out.”
+  - “The law holds just the same for short series.”
+  - “The more throws, the more certain it is exactly $\frac16$.”
 - **Funnel:** The limits are based on the normal approximation and are only rough for small $n$ – in lower secondary school the interpretation "almost all runs lie inside" is enough.
