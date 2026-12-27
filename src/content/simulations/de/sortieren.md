@@ -49,7 +49,7 @@ Im ersten Durchlauf sind es n − 1 Vergleiche, im zweiten n − 2 und so weiter
 
 $$ (n-1) + (n-2) + \dots + 1 = \frac{n(n-1)}{2}. $$
 
-Bei n = 5 sind das 4 + 3 + 2 + 1 = 10 Vergleiche. Bei Bubble Sort ohne Abbruch und bei Selection Sort ist diese Zahl **immer** gleich, egal wie die Zahlen liegen. Bei Verdopplung von n wächst sie auf das **Vierfache**: Das nennt man **quadratisches Wachstum**.
+Bei n = 5 sind das 4 + 3 + 2 + 1 = 10 Vergleiche. Bei Bubble Sort ohne Abbruch und bei Selection Sort ist diese Zahl **immer** gleich, egal wie die Zahlen liegen. Bei Verdopplung von n wächst sie auf etwa das **Vierfache**: Das nennt man **quadratisches Wachstum**.
 
 Die Zahl der Vertauschungen hängt von den **Fehlständen** ab: Ein Fehlstand ist ein Paar, das in falscher Reihenfolge steht (links größer als rechts). Jede Vertauschung zweier Nachbarn beseitigt genau einen Fehlstand, und jede Verschiebung beim Insertion Sort auch.
 

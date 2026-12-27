@@ -66,7 +66,7 @@ export function drawCost(v: View, r: Rect, s: CostState): void {
   text(v, v.tr('costTitle', { alg: ALGO_NAME[s.algo][v.lang] }), r.x + pad, r.y + pad + 14, { size: wide ? 16 : 14.5, weight: 700 });
   text(v, v.tr('costSub', { what: moveName }), r.x + pad, r.y + pad + 33, { size: 12.5, color: v.th.muted });
 
-  const top = r.y + pad + 46;
+  const top = r.y + pad + 52;
   const chartBox: Rect = wide
     ? { x: r.x + pad, y: top, w: Math.round(r.w * 0.6), h: r.y + r.h - pad - top }
     : { x: r.x + pad, y: top, w: r.w - 2 * pad, h: Math.round((r.y + r.h - top - pad) * 0.52) };
@@ -75,7 +75,7 @@ export function drawCost(v: View, r: Rect, s: CostState): void {
     : { x: r.x + pad, y: chartBox.y + chartBox.h + 8, w: r.w - 2 * pad, h: r.y + r.h - pad - (chartBox.y + chartBox.h + 8) };
 
   // --- Diagramm ---------------------------------------------------------
-  const L = 44;
+  const L = 52;
   const B = 34;
   const plot: Rect = { x: chartBox.x + L, y: chartBox.y + 8, w: chartBox.w - L - (wide ? 20 : 14), h: chartBox.h - B - 8 };
   const all = COST_KINDS.flatMap((k) => s.curves[k].map((p) => p.v));
@@ -112,7 +112,7 @@ export function drawCost(v: View, r: Rect, s: CostState): void {
   g.fillStyle = v.th.text;
   g.fillText(v.tr('axisN'), plot.x + plot.w / 2, plot.y + plot.h + 20);
   g.save();
-  g.translate(chartBox.x + 11, plot.y + plot.h / 2);
+  g.translate(chartBox.x + 7, plot.y + plot.h / 2);
   g.rotate(-Math.PI / 2);
   g.textBaseline = 'middle';
   g.fillText(moveName, 0, 0);
