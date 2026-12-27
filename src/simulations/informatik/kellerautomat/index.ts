@@ -167,7 +167,7 @@ export default defineSimulation({
       badCode = false;
       verdict = judge(own, goal());
       ctx.set({ cb: encodeRules(own) });
-      if (verdict.kind === 'ok' && before !== 'ok') ctx.announce(verdictText({ tr }, verdict, goal()).text);
+      if (verdict.kind === 'ok' && before !== 'ok' && !ctx.isHidden('res')) ctx.announce(verdictText({ tr }, verdict, goal()).text);
       rebuild();
       refresh();
     }
@@ -367,7 +367,9 @@ export default defineSimulation({
         note = '';
         store({ rules: own.rules, finals: own.finals.includes(q) ? own.finals.filter((f) => f !== q) : [...own.finals, q] });
       } else if (id === 'bwatch') {
-        const w = verdict.kind === 'wrong' || verdict.kind === 'limit' ? verdict.word : (goal().inputs[0] ?? '').repeat(2) + (goal().inputs[1] ?? '').repeat(2);
+        // Verdeckt nicht das Gegenbeispiel einsetzen, es ist die Lösung
+        const [a = '', b = ''] = goal().inputs;
+        const w = ctx.isHidden('res') ? a + b : verdict.kind === 'wrong' || verdict.kind === 'limit' ? verdict.word : (goal().inputs[0] ?? '').repeat(2) + (goal().inputs[1] ?? '').repeat(2);
         setValues({ mode: 'lauf', m: 'eigen', w });
       } else if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
       refresh();
@@ -395,7 +397,7 @@ export default defineSimulation({
       if (m === 'ueben') return set(tr('qScore', { k: score.right, n: score.total, s: score.streak }), null, null, null);
       if (m === 'aufbau') return set(tupleLines(fixed(), ctx.lang).map(([s, v]) => (v ? `${s} = ${v}` : '')).filter(Boolean).join('; '), null, null, null);
       if (m === 'eigen') return set(note || (badCode ? tr('badCode') : ''), null, null, verdictText({ tr }, verdict, goal()).text);
-      const result = () => tr(run.status === 'accept' ? 'accepted' : 'rejected');
+      const result = () => (run.status === 'limit' ? tr('stopped', { n: run.steps.length - 1 }) : tr(run.status === 'accept' ? 'accepted' : 'rejected'));
       if (m === 'selbst') {
         const c = selfConfig();
         return set(self.message || tr('selfScore', { k: self.right, n: self.total }), stateName(c.q), c.stack, self.done ? result() : null);
@@ -403,7 +405,7 @@ export default defineSimulation({
       if (m === 'grenze' && p.gz === 'dea') {
         const lim = limitDea(Number(p.zk), p.ds as Strategy);
         const pg = pigeonhole(lim.d);
-        return set(tr('deaPair', { u: powers('a'.repeat(pg.i)), w: powers('a'.repeat(pg.j)), z: lim.names[pg.after[pg.i]!]! }), null, null, powers(pg.word));
+        return set(ctx.isHidden('res') ? null : tr('deaPair', { u: powers('a'.repeat(pg.i)), w: powers('a'.repeat(pg.j)), z: lim.names[pg.after[pg.i]!]! }), null, null, powers(pg.word));
       }
       const c = config();
       set(sentence(), stateName(c.q), c.stack, result());

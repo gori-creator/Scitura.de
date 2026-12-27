@@ -191,7 +191,7 @@ describe('Getränkeautomat', () => {
     expect(money(50, de.fmt)).toBe('50 ct');
     expect(money(100, de.fmt)).toBe('1 €');
     expect(money(150, de.fmt)).toBe('1,50 €');
-    expect(money(150, new Formatter('en'))).toBe('1.50 €');
+    expect(money(150, new Formatter('en'))).toBe('€1.50');
     const a = drinks(150);
     expect(drinkLabels(a, 'de', de.fmt).inputs).toEqual(['50 ct', '1 €', '2 €', 'Abbruch']);
     expect(drinkText(de, a, '')).toContain('1,50 €');

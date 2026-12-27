@@ -142,6 +142,8 @@ export default defineSimulation({
     let hits: { id: string; r: Rect; label?: string }[] = [];
     let keySig = '';
     let clockT = 0;
+    /** Teilmengen verdeckt: gesperrtes „Weiter“ angetippt, Meldung statt wortlos nichts. */
+    let blocked = false;
     const rolls = { all: 0, good: 0 };
     // Selbermachen
     let pick: Mask = 0;
@@ -181,7 +183,7 @@ export default defineSimulation({
     function say(): void {
       const m = mode();
       if (m === 'lauf') ctx.announce(p.gs ? guessText(tv, { ex: ex(), word: word(), hidden: hidden() }, guess()).text : runText(tv, { ex: ex(), word: word(), pos: at(), hidden: hidden() }).text);
-      else if (m === 'menge') ctx.announce(stepText(tv, ex(), subsetSteps(ex().nfa)[at()]!).text);
+      else if (m === 'menge') ctx.announce(hidden() ? tr(blocked ? 'locked' : 'sHidden') : stepText(tv, ex(), subsetSteps(ex().nfa)[at()]!).text);
       else if (m === 'vergleich') ctx.announce(compareText(tv, { ex: ex(), word: word(), pos: at(), hidden: hidden() }).text);
       else ctx.announce(ownText(tv, { n: own, word: word(), pos: at(), note: '', hidden: hidden() }).text);
     }
@@ -189,6 +191,12 @@ export default defineSimulation({
       const next = Math.max(0, Math.min(end(), k));
       feedback = null;
       pick = 0;
+      // Verdeckt nicht weiter: Jeder Schritt füllt eine Zelle der Lösung
+      blocked = mode() === 'menge' && hidden() && next > at();
+      if (blocked) {
+        say();
+        return;
+      }
       if (next === at()) return;
       ctx.set({ k: String(next) });
       say();
@@ -226,6 +234,7 @@ export default defineSimulation({
     /* ---------------- Zeiger ---------------- */
     function tap(id: string): void {
       const num = Number(id.replace(/^\D+/, ''));
+      blocked = false;
       if (id === 'adda' || id === 'addb') {
         if (word().length < MAX_WORD) ctx.set({ w: word() + id.slice(3), k: String(word().length + 1), gp: '' });
       } else if (id === 'del') ctx.set({ w: word().slice(0, -1), k: String(Math.max(0, word().length - 1)), gp: '' });
@@ -302,7 +311,7 @@ export default defineSimulation({
         sizes = `${tr('nea')}: ${stateCount(tv, nfa.states.length)}, ${tr('dea')}: ${stateCount(tv, data.sets.length)}`;
         if (m === 'menge') {
           const step = subsetSteps(nfa)[at()]!;
-          info = `${ex().title[lang]}: ${tr('sProgress', { k: at() + 1, n: subsetSteps(nfa).length })}`;
+          info = `${ex().title[lang]}${hidden() ? '' : `: ${tr('sProgress', { k: at() + 1, n: subsetSteps(nfa).length })}`}`;
           result = stepText(tv, ex(), step).text;
         } else {
           const w = word();
@@ -325,6 +334,7 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
+        blocked = false;
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (source === 'input') {
@@ -356,6 +366,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         ctx.clock.pause();
         const guessing = mode() === 'lauf' && p.gs;
         if (id === 'first') goTo(0);
@@ -382,6 +393,12 @@ export default defineSimulation({
           ctx.clock.pause();
           return;
         }
+        if (m === 'menge' && hidden()) {
+          ctx.clock.pause();
+          goTo(at() + 1);
+          refresh();
+          return;
+        }
         // Am Ende gedrückt: noch einmal von vorn
         if (at() >= end() && clockT === 0) ctx.set({ k: '0' });
         clockT += Math.min(dt, 0.2);
@@ -396,10 +413,14 @@ export default defineSimulation({
       },
       resetTime() {
         clockT = 0;
+        blocked = false;
         ctx.set({ k: '0', gp: '' });
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];
@@ -416,7 +437,7 @@ export default defineSimulation({
         const r: Rect = { x: 0, y: 0, w: surface.width, h: surface.height };
         const m = mode();
         if (m === 'lauf') drawRun(v, r, { ex: ex(), word: word(), pos: at(), guess: p.gs ? guess() : null, rolls, hidden: hidden() });
-        else if (m === 'menge') drawSubset(v, r, { ex: ex(), at: at(), self: p.sm, pick, feedback, hidden: hidden() });
+        else if (m === 'menge') drawSubset(v, r, { ex: ex(), at: at(), self: p.sm, pick, feedback, hidden: hidden(), blocked });
         else if (m === 'vergleich') drawCompare(v, r, { ex: ex(), word: word(), pos: at(), n: Number(p.n), hidden: hidden() });
         else if (m === 'eigen') drawOwn(v, r, { n: own, cell, word: word(), pos: at(), note, hidden: hidden() });
         else drawQuiz(v, r, { n: Number(p.qn), task, answer: String(p.qa), verdict: qVerdict, tries: qTries, score });

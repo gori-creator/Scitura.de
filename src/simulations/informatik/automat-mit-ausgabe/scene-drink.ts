@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { banner, buttonRow, measure, panel, paragraph, text, type View } from './common';
-import { coinWays, DRINK_KEYS, drinkLabels, EPS, incoming, inputWord, ledger, money, runMealy, zName, type Drinks, type Labels, type Ledger } from './model';
+import { coinWays, DRINK_KEYS, drinkLabels, EPS, incoming, ledger, money, runMealy, zName, type Drinks, type Labels, type Ledger } from './model';
 import { drawGraph, drawTable } from './parts';
 import { drawTile } from './tiles';
 
@@ -14,13 +14,18 @@ export interface DrinkState {
   word: string;
   /** Fortschritt der letzten Eingabe (0…1) für Münze und Flasche. */
   t: number;
-  /** Kassenbuch und Karte verdeckt (Aufgaben-Links). */
+  /** Zustand, Ausgabe, Kassenbuch und Karte verdeckt (Aufgaben-Links). */
   hidden: boolean;
 }
 
 /** Letzte Eingabe als Satz. */
-export function drinkText(v: Pick<View, 'tr' | 'fmt'>, a: Drinks, word: string): string {
+export function drinkText(v: Pick<View, 'tr' | 'fmt' | 'lang'>, a: Drinks, word: string, hidden = false): string {
   if (!word) return v.tr('gStart', { p: money(a.price, v.fmt) });
+  if (hidden) {
+    // Verdeckt: nur die Eingaben nennen (höchstens die letzten fünf)
+    const { inputs } = drinkLabels(a, v.lang, v.fmt);
+    return v.tr('gVeiled', { w: (word.length > 5 ? '… ' : '') + [...word.slice(-5)].map((c) => inputs[DRINK_KEYS.indexOf(c)]!).join(', ') });
+  }
   const l = ledger(a, word);
   const last = word[word.length - 1]!;
   if (last === 'r') return l.last ? v.tr('gCancel', { r: money(l.last.change, v.fmt) }) : v.tr('gCancelNone');
@@ -38,7 +43,7 @@ export function memoryText(v: Pick<View, 'tr' | 'fmt' | 'lang'>, a: Drinks, word
   const l = ledger(a, word);
   const labels = drinkLabels(a, v.lang, v.fmt);
   const ways = coinWays(l.state);
-  const names = ways.map((w) => inputWord(w, a.m.d.alphabet, labels.inputs).replace(/(ct|€) /g, '$1, '));
+  const names = ways.map((w) => [...w].map((c) => labels.inputs[DRINK_KEYS.indexOf(c)]!).join(', '));
   const outs = [...new Set(incoming(a.m, l.state).map((e) => (e.out === null ? EPS : labels.outputs[e.out]!)))];
   return {
     ways: v.tr(!l.state ? 'gZero' : ways.length > 1 ? 'gWays' : 'gWay', { z: zName(l.state), s: money(l.credit, v.fmt), w: names.join(v.tr('or')) }),
@@ -91,7 +96,8 @@ function machine(v: View, r: Rect, s: DrinkState): void {
   g.strokeStyle = withAlpha(th.text, 0.3);
   g.stroke();
   g.restore();
-  const credit = money(l.credit, v.fmt);
+  const veiled = s.hidden && !!s.word;
+  const credit = veiled ? '?' : money(l.credit, v.fmt);
   if (flat) {
     text(v, v.tr('gCredit'), r.x + 10 + dw / 2, r.y + 25, { size: 12, align: 'center', color: th.muted });
     text(v, credit, r.x + 10 + dw / 2, r.y + r.h - 22, { size: 20, weight: 700, mono: true, align: 'center' });
@@ -111,7 +117,7 @@ function machine(v: View, r: Rect, s: DrinkState): void {
   g.fillStyle = withAlpha(th.text, th.dark ? 0.2 : 0.14);
   g.fill();
   g.clip();
-  const out = s.word ? l.last : null;
+  const out = s.word && !veiled ? l.last : null;
   const drop = (1 - s.t) * -trayH;
   if (out?.drink) drawTile(v, { x: tray.x + 6, y: tray.y + 4 + drop, w: Math.min(56, tray.w * 0.3), h: trayH - 8 }, 'flasche');
   if (out?.change) {
@@ -125,7 +131,7 @@ function machine(v: View, r: Rect, s: DrinkState): void {
       }
   }
   g.restore();
-  if (!out) text(v, s.word ? `${v.tr('gOut')}: ${EPS}` : v.tr('gOut'), tray.x + tray.w / 2, tray.y + tray.h / 2 + 1, { size: 13, align: 'center', base: 'middle', color: th.muted });
+  if (!out) text(v, s.word ? `${v.tr('gOut')}: ${veiled ? '?' : EPS}` : v.tr('gOut'), tray.x + tray.w / 2, tray.y + tray.h / 2 + 1, { size: 13, align: 'center', base: 'middle', color: th.muted });
 }
 
 function coinButtons(v: View, x: number, y: number, w: number, labels: Labels): number {
@@ -145,10 +151,12 @@ const ROW_H = 24 + 38;
 /** Diagramm (beschriftet ist der letzte Übergang) und darunter die Tafelzeile des Zustands. */
 function diagram(v: View, r: Rect, s: DrinkState, labels: Labels): void {
   const run = runMealy(s.a.m, s.word);
-  const now = run.path[run.path.length - 1]!;
-  const active = s.word ? { from: run.path[run.path.length - 2]!, sym: DRINK_KEYS.indexOf(s.word[s.word.length - 1]!) } : null;
+  // Verdeckt: weder Zustand noch Übergang markieren, darunter steht die Startzeile
+  const veiled = s.hidden && !!s.word;
+  const now = veiled ? null : run.path[run.path.length - 1]!;
+  const active = s.word && !veiled ? { from: run.path[run.path.length - 2]!, sym: DRINK_KEYS.indexOf(s.word[s.word.length - 1]!) } : null;
   drawGraph(v, { ...r, h: r.h - ROW_H - 4 }, s.a.m, labels, { current: now, active, onlyActive: true, inset: Math.min(70, r.w * 0.14) });
-  drawTable(v, r.x, r.y + r.h - ROW_H, r.w, s.a.m, labels, { only: now, current: now, rowH: 38 });
+  drawTable(v, r.x, r.y + r.h - ROW_H, r.w, s.a.m, labels, { only: now ?? 0, current: now, rowH: 38 });
 }
 
 /** Kassenbuch als Gleichung; gibt die Höhe zurück. */
@@ -191,8 +199,8 @@ export function drawDrink(v: View, r: Rect, s: DrinkState): void {
   const x = r.x + pad;
   const w = r.w - 2 * pad;
   const labels = drinkLabels(s.a, v.lang, v.fmt);
-  const msg = drinkText(v, s.a, s.word);
-  const tone = ledger(s.a, s.word).last?.drink && s.word ? 'ok' : 'plain';
+  const msg = drinkText(v, s.a, s.word, s.hidden);
+  const tone = ledger(s.a, s.word).last?.drink && s.word && !s.hidden ? 'ok' : 'plain';
 
   const flying = (to: { x: number; y: number }) => {
     const i = DRINK_KEYS.indexOf(s.word[s.word.length - 1] ?? '');
