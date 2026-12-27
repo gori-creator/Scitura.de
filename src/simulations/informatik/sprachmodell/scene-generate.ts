@@ -67,10 +67,17 @@ export function genRows(v: Words, d: GenData, hidden: boolean): DistRow[] {
 }
 
 /** Glücksrad: Feldgrößen wie die Wahrscheinlichkeiten, Zeiger bei r (Start oben). */
-export function wheel(v: View, cx: number, cy: number, rad: number, ps: readonly number[], r: number | null): void {
+export function wheel(v: View, cx: number, cy: number, rad: number, ps: readonly number[], r: number | null, veiled = false): void {
   const g = v.g;
   let a = -Math.PI / 2;
   g.save();
+  if (veiled) {
+    // Verdeckt: ohne Felder, sonst sähe ein volles Rad wie „100 %“ für das erste Wort aus
+    g.beginPath();
+    g.arc(cx, cy, rad, 0, Math.PI * 2);
+    g.fillStyle = withAlpha(v.th.muted, 0.14);
+    g.fill();
+  }
   ps.forEach((p, i) => {
     const next = a + p * 2 * Math.PI;
     g.beginPath();
@@ -112,6 +119,7 @@ export function wheel(v: View, cx: number, cy: number, rad: number, ps: readonly
     g.stroke();
   }
   g.restore();
+  if (veiled) text(v, '?', cx, cy - rad * 0.4, { size: 26, weight: 700, color: v.th.muted, align: 'center' });
 }
 
 export function drawGenerate(v: View, r: Rect, s: GenState): void {
@@ -137,13 +145,13 @@ export function drawGenerate(v: View, r: Rect, s: GenState): void {
   const lw = wide ? Math.round(w * 0.55) : w;
   const rx = wide ? x + lw + 16 : x;
   const rw = wide ? w - lw - 16 : w;
-  const ps = s.hidden ? [1] : d.shown.cands.map((c) => c.count / total(d.shown.cands));
+  const ps = s.hidden ? [] : d.shown.cands.map((c) => c.count / total(d.shown.cands));
   const needR = d.k > 0 && !s.hidden;
   const rText = needR ? v.tr('genRandom', { r: v.lang === 'de' ? d.shown.r.toFixed(2).replace('.', ',') : d.shown.r.toFixed(2) }) : v.tr('genRandomNone');
 
   const drawWheelBlock = (top: number, bw: number, bx: number, maxH: number): number => {
     const rad = Math.max(40, Math.min(wide ? 96 : 72, (maxH - 24 - 36) / 2, bw / 2 - 24));
-    wheel(v, bx + bw / 2, top + rad + 18, rad, ps, needR ? d.shown.r : null);
+    wheel(v, bx + bw / 2, top + rad + 18, rad, ps, needR ? d.shown.r : null, s.hidden);
     text(v, rText, bx + bw / 2, top + 2 * rad + 52, { size: 13, weight: 600, align: 'center', max: bw });
     return 2 * rad + 58;
   };
