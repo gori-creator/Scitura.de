@@ -607,7 +607,12 @@ export default defineSimulation({
       // liegt die Nulllinie knapp darunter, rückt die Schrift unter die Zahlen der Achse
       const zeroAt = plot.rect.y + (yhi / (yhi - ylo)) * plot.rect.h;
       const endY = zeroAt - plot.rect.y > -4 && zeroAt - plot.rect.y < 32 ? zeroAt - plot.rect.y + 20 : 18;
-      plot.text(rising ? 0 : xmax, yhi, tx('endergonisch (ΔG > 0)', 'endergonic (ΔG > 0)'), { color: t.series[1], size: 11, weight: 'bold', align: rising ? 'left' : 'right', baseline: 'top', offset: rising ? [8, 24] : [-6, endY] });
+      // die gestrichelte Linie bei T soll nicht durch die Schrift laufen
+      const lineX = plot.rect.x + (T / xmax) * plot.rect.w;
+      const edge = rising ? plot.rect.x + 8 : plot.rect.x + plot.rect.w - 6;
+      const crosses = rising ? lineX > edge - 4 && lineX < edge + 134 : lineX < edge + 4 && lineX > edge - 134;
+      const endX = !crosses ? (rising ? 8 : -6) : rising ? lineX + 8 - plot.rect.x : lineX - 8 - plot.rect.x - plot.rect.w;
+      plot.text(rising ? 0 : xmax, yhi, tx('endergonisch (ΔG > 0)', 'endergonic (ΔG > 0)'), { color: t.series[1], size: 11, weight: 'bold', align: rising ? 'left' : 'right', baseline: 'top', offset: rising ? [endX, 24] : [endX, endY] });
       if (!hidden) {
         plot.segment([0, d.dH], [xmax, deltaG(d, xmax)], { color: t.series[0], width: 3.5 });
         plot.point(0, d.dH, { color: t.series[3], radius: 5 });
