@@ -200,7 +200,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `e-funktion` | A | – | – | – | |
 | `einheiten` | A | – | – | – | |
 | `einheitskreis` | C | Kein Kasten mit Werten, Übung halb leer | Wertekarte neben Kreis und Kurve, Riesenrad als Beispiel | fertig | [943](https://github.com/gori-creator/Scitura.de/pull/943) |
-| `exponentielles-wachstum` | B | „Teich voll“ liegt auf der Kurve, die Faktoren liegen auf der Achse | Beschriftung freistellen | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
+| `exponentielles-wachstum` | B | „Teich voll“ liegt auf der Kurve, die Faktoren liegen auf der Achse | Beschriftung freistellen | fertig | [991](https://github.com/gori-creator/Scitura.de/pull/991) |
 | `extremwert-parabel` | A | – | – | – | |
 | `extremwertprobleme` | B | Formel beim Rettungsschwimmer am Kartenrand abgeschnitten | Formel verkleinern oder umbrechen | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `flaechen-zerlegen` | A | – | – | – | |
