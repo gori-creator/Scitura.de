@@ -1203,14 +1203,14 @@ export const mathematik: Subject = {
             slug: L('exponentielles-wachstum', 'exponential-growth'),
             title: L('Exponentielles Wachstum und Zerfall', 'Exponential growth and decay'),
             summary: L(
-              'Seerosen auf dem Teich, Zinseszins und Zerfall: Exponentielles Wachstum im Vergleich mit linearem Wachstum. Eine Exponentialfunktion wird an Messwerte angepasst, und Übungsaufgaben trainieren das Rechnen.',
-              'Water lilies on a pond, compound interest and decay: exponential growth compared with linear growth. An exponential function is fitted to measurements, and practice tasks train the calculations.',
+              'Seerosen, Zinseszins, Zerfall und gefaltetes Papier: Exponentielles Wachstum mit Wachstumsfaktor, Vergleich mit linearem Wachstum, Zielzeit mit dem Logarithmus, Messwerte anpassen und Üben.',
+              'Water lilies, compound interest, decay and folded paper: exponential growth with its growth factor, compared with linear growth, finding the time with the logarithm, fitting measurements and practice.',
             ),
             grades: [10, 11],
             kmk: ['M-L3', 'M-K3', 'M-K4'],
             keywords: L(
-              ['exponentielles Wachstum', 'Wachstumsfaktor', 'Verdopplungszeit', 'Halbwertszeit', 'Zinseszins', 'Zerfall', 'Exponentialfunktion', 'logarithmische Skala'],
-              ['exponential growth', 'growth factor', 'doubling time', 'half-life', 'compound interest', 'decay', 'exponential function', 'logarithmic scale'],
+              ['exponentielles Wachstum', 'Wachstumsfaktor', 'Verdopplungszeit', 'Halbwertszeit', 'Zinseszins', 'Zerfall', 'Exponentialfunktion', 'logarithmische Skala', 'Papier falten', 'Prozentrechnung', 'Exponentialgleichung', 'Logarithmus', 'linear oder exponentiell'],
+              ['exponential growth', 'growth factor', 'doubling time', 'half-life', 'compound interest', 'decay', 'exponential function', 'logarithmic scale', 'paper folding', 'percentages', 'exponential equation', 'logarithm', 'linear or exponential'],
             ),
             thumb: 'growth',
           },

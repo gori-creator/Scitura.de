@@ -1713,6 +1713,22 @@ Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zuge
 | kreiszahl-pi | `holz` | `src/assets/sims/kreiszahl-pi/holz.webp` (aus `quader-volumen/holz.webp`) | 512 × 512 | „Messen im Alltag“: Tischplatte unter Gegenstand und Maßband (gekachelt) | gezeichnete Bretter |
 | kreiszahl-pi | `asphalt` | `src/assets/sims/kreiszahl-pi/asphalt.webp` (aus `kreisbewegung/asphalt.webp`) | 768 × 768 | „Umfang: Rad abrollen“: Fahrbahn (gekachelt) | graue Fläche |
 
+## Exponentielles Wachstum: neue Ansichten (27.12.2026)
+
+Kopien vorhandener Fotos (Prompts bei den Vorlagen), auf den sichtbaren Inhalt zugeschnitten und auf höchstens 480 px verkleinert.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| exponentielles-wachstum | `taxi` | `src/assets/sims/exponentielles-wachstum/taxi.webp` (aus `proportional/taxi.webp`) | 480 × 175, transparent | „Linear oder exponentiell?“: Taxifahrt | gezeichnet |
+| exponentielles-wachstum | `candle` | `src/assets/sims/exponentielles-wachstum/kerze.webp` (aus `linsen/kerze.webp`) | 192 × 480, transparent | ebenso: Kerze | gezeichnet |
+| exponentielles-wachstum | `pig` | `src/assets/sims/exponentielles-wachstum/sparschwein.webp` (aus `objekte-klassen/sparschwein.webp`) | 480 × 399, transparent | ebenso: Sparschwein | gezeichnet |
+| exponentielles-wachstum | `house` | `src/assets/sims/exponentielles-wachstum/haus.webp` (aus `waermekraftmaschine/haus.webp`) | 480 × 424, transparent | ebenso: Kleinstadt; „Papier falten“: Höhe „Haus“ | gezeichnet |
+| exponentielles-wachstum | `mountain` | `src/assets/sims/exponentielles-wachstum/berg.webp` (aus `standardmodell/berg.webp`) | 480 × 320, transparent | „Papier falten“: Höhe „Zugspitze“ | gezeichnet |
+| exponentielles-wachstum | `moon` | `src/assets/sims/exponentielles-wachstum/mond.webp` (aus `laser/mond.webp`) | 445 × 456, transparent | „Papier falten“: Höhe „Mond“ | gezeichnet |
+| exponentielles-wachstum | `book` | `src/assets/sims/exponentielles-wachstum/buch.webp` (aus `sprachmodell/buch.webp`) | 480 × 308, transparent | „Linear oder exponentiell?“: Papier falten; „Papier falten“: Höhe „Heft“ | gezeichnet |
+| exponentielles-wachstum | `car` | `src/assets/sims/exponentielles-wachstum/auto.webp` (aus `aenderungsrate/auto.webp`) | 480 × 206, transparent | „Linear oder exponentiell?“: Gebrauchtwagen | gezeichnet |
+| exponentielles-wachstum | `coins` | `src/assets/sims/exponentielles-wachstum/muenzen.webp` (aus `handlungsreisender/muenzen.webp`) | 371 × 366, transparent | ebenso: Sparbuch | gezeichnet |
+
 ## Mathematik Runde 7: Innenwinkelsumme (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 20. Beim Einbau genau 18 × 18 Kästchen ausgeschnitten (Linie bei 13 bis vor die Linie bei 502 bzw. 498; das Foto ist fast, aber nicht ganz gleichmäßig: 27,2 bzw. 26,9 px je Kästchen) und auf 504 × 504 gebracht, also 28 px je Kästchen. So lässt sich die Kachel nahtlos wiederholen.
