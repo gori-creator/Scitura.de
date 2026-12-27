@@ -226,7 +226,7 @@ export function table(v: View, x: number, y: number, w: number, head: readonly s
     let cx = x;
     row.forEach((c, i) => {
       const cw = (w * widths[i]!) / total;
-      line(v, c, i ? cx + cw / 2 : cx + 8, y + k * rowH + rowH - 6, cw - (i ? 4 : 12), {
+      line(v, c, i ? cx + cw / 2 : cx + 8, y + k * rowH + Math.floor(rowH / 2) + 5, cw - (i ? 4 : 12), {
         size: k ? 13 : 12,
         weight: k ? 500 : 700,
         color: k ? v.th.text : v.th.muted,
