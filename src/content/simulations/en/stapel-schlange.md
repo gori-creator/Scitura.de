@@ -365,7 +365,7 @@ Two special cases: if the queue is **empty**, adding has to make `start` point t
 | queue as a ring | O(1) | O(1) |
 | queue as a list with `start` and `end` | O(1) | O(1) |
 
-**O(1)** means: the effort stays the same even when n grows. **O(n)** means: it grows at most like n. More in [Running time and O notation](../running-time/). The ring has one drawback: its size is fixed. Once it is full, nothing else fits in.
+**O(1)** means: the effort stays the same even when n grows. **O(n)** means: it grows at most like n. More in [Running time and big-O notation](../running-time/). The ring has one drawback: its size is fixed. Once it is full, nothing else fits in.
 
 ## Stacks you already know
 

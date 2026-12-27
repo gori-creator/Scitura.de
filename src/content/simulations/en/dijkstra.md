@@ -166,7 +166,7 @@ Output: **[7, 6, 3, 2, 0]**. That is the path H, G, D, C, A, in other words back
 
 ## How much work is it?
 
-Let n be the number of nodes and m the number of edges. **O notation** is an **upper bound for the growth**, not an exact number of steps. There is more in [Running time and O notation](../running-time/).
+Let n be the number of nodes and m the number of edges. **O notation** is an **upper bound for the growth**, not an exact number of steps. There is more in [Running time and big-O notation](../running-time/).
 
 - **Simple version** (as above): for every choice `nearest` looks at all n nodes. With n choices these are about n · n comparisons. The edges come on top. The effort is **O(n²)**.
 - **With a good priority queue** (a **heap**, a tree-like ordered structure) and an **adjacency list**: the effort is **O((n + m) · log n)**.
@@ -276,7 +276,7 @@ Choose one of six topics at the top under **View**.
 | “You always continue along the shortest next edge.” | The smallest distance from the start is chosen. | [After F comes B](?mode=tabelle&tz=1&ts=14) |
 | “Negative edges always make everything wrong.” | With −2 the result is still right. | [Weight −2](?mode=grenzen&kw=-2&kg=j) |
 | “Dijkstra always works.” | With −3 the result is wrong. | [Weight −3](?mode=grenzen&kw=-3&kg=n) |
-| “A surcharge on every edge does not change the best path.” | Paths with more edges become more expensive. | [Surcharge](?mode=grenzen&kw=-4&kp=1&kg=n) |
+| “A surcharge on every edge does not change the best path.” | Paths with more edges become more expensive by a larger amount. | [Surcharge](?mode=grenzen&kw=-4&kp=1&kg=n) |
 
 ## Tasks
 
@@ -431,7 +431,7 @@ Real navigation systems calculate with millions of crossings. They use shortcuts
 
 ## For teachers
 
-**Use:** Intended for years 9 to 13. “Navigation” and “Terrain” work well as an introduction. “Table” and “Reading the path” suit the main phase. “Limits” is good for arguing and giving reasons. **Sequence:** First the everyday question and fewest edges versus smallest sum (tasks 4, 5). Then the table (1, 2, 3, 6, 8). Then terrain and A* (7, 10), and finally limits and comparisons (9, 11 to 14).
+**Use:** Intended for grades 9 to 13. “Navigation” and “Terrain” work well as an introduction. “Table” and “Reading the path” suit the main phase. “Limits” is good for arguing and giving reasons. **Sequence:** First the everyday question and fewest edges versus smallest sum (tasks 4, 5). Then the table (1, 2, 3, 6, 8). Then terrain and A* (7, 10), and finally limits and comparisons (9, 11 to 14).
 
 **Differentiation:** Learners with little prior knowledge lay out networks with string and work in “Navigation”. Fast groups justify why the smallest distance is final or program a version that stops at the goal.
 
