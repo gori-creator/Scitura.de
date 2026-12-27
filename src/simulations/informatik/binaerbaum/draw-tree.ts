@@ -44,7 +44,8 @@ export function drawTree(v: View, r: Rect, t: Tree, o: TreeOptions = {}): void {
   const pos = (p: Path) => ({ x: x0 + (col.get(p)! + 0.5) * dx, y: r.y + (p.length + 0.5) * rowH });
 
   if (o.ruler)
-    for (let i = 0; i < height(t); i++) {
+    // Leerer Baum: die Ebenen schon zeigen, damit klar ist, wo gleich etwas wächst
+    for (let i = 0; i < (height(t) || depth); i++) {
       const y = r.y + (i + 0.5) * rowH;
       text(v, o.ruler(i + 1), r.x + 8, y, { size: 12, weight: 700, base: 'middle', color: v.th.muted });
       g.save();
