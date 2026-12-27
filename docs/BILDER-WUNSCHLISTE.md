@@ -11172,3 +11172,19 @@ Zweig `bilder/r208-<lauf>`, Steckbrief `docs/biologie/steckbriefe/raeuber-beute.
 4. > An old open leather-bound ledger with blank yellowed pages
 
 **Titelbild** `raeuber-beute.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a fox and a hare on a meadow, above them two smooth wave-shaped curves, the second one shifted to the right
+
+## Runde 194 · Biologie: Bild für `meiose` · offen (27.12.2026)
+
+Zweig `bilder/r194-<lauf>`, Steckbrief `docs/biologie/steckbriefe/meiose.md`. Zellen, Chromosomen, Spindel und alle Zahlen zeichnet die Simulation selbst; höchstens ein Foto.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no people“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `lilienbluete.webp` | 512 × 384 | deckend | Lernmaterial bzw. Ansicht „Ablauf“: klassisches Präparat (Staubbeutel) | keine (Ansicht ist vollständig gezeichnet) |
+
+**Prompts**
+
+1. > Close-up of an open lily flower showing six stamens with large pollen-covered anthers and the pistil, blurred green background
+
+**Titelbild** `meiose.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: one large translucent cell dividing into four smaller cells, each containing small blue and magenta chromosomes with swapped segments

@@ -78,7 +78,21 @@ export const biologie: Subject = {
           // Nr. 6
           planned('mitose', L('Mitose und Zellzyklus', 'Mitosis and the cell cycle'), [9, 12]),
           // Nr. 7
-          planned('meiose', L('Meiose', 'Meiosis'), [9, 12]),
+          {
+            id: 'meiose',
+            slug: L('meiose', 'meiosis'),
+            title: L('Meiose', 'Meiosis'),
+            summary: L(
+              'Wie aus einer Zelle vier Keimzellen mit halbem Chromosomensatz werden: beide Reifeteilungen, Neukombination, Crossing-over und Fehlverteilung.',
+              'How one cell becomes four gametes with half the chromosomes: both meiotic divisions, recombination, crossing over and nondisjunction.',
+            ),
+            status: 'ready',
+            grades: [9, 12],
+            keywords: L(
+              ['Meiose', 'Reifeteilung', 'Keimzellen', 'Spermien', 'Eizelle', 'Polkörperchen', 'Crossing-over', 'Rekombination', 'homologe Chromosomen', 'Chromatiden', 'diploid', 'haploid', 'Trisomie 21', 'Fehlverteilung'],
+              ['meiosis', 'meiotic division', 'gametes', 'sperm', 'egg cell', 'polar body', 'crossing over', 'recombination', 'homologous chromosomes', 'chromatids', 'diploid', 'haploid', 'trisomy 21', 'nondisjunction'],
+            ),
+          },
         ]),
         topic('vererbung', L('Vererbung', 'Heredity'), [
           // Nr. 8
