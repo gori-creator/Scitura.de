@@ -1,5 +1,5 @@
 /** Zwölf Aufgabenarten auf zwei Niveaus, aus der Aufgabennummer reproduzierbar erzeugt. */
-import { formatNumber, seededRandom } from '../../../sim-core';
+import { formatNumber, seededRandom, joinThousands } from '../../../sim-core';
 import { braggAngle, comptonLambda, comptonShift, CRYSTALS, E_CHARGE, ELEMENTS, HC, lambdaMin, lambdaOf, ANODES, efficiency, LAMBDA_C, moseleyZ, muOf, transmission, halfValue, type Energy } from './model';
 import type { ImageKey } from './tiles';
 
@@ -325,6 +325,7 @@ export function makeTask(n: number): Task {
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 
 export function checkTask(task: Task, answer: string): Verdict {
+  answer = joinThousands(answer, task.answer);
   const s = String(answer).trim();
   if (task.options) {
     const i = /^\d$/.test(s) ? Number(s) - 1 : -1;

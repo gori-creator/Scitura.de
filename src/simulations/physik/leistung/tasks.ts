@@ -3,6 +3,7 @@
  * Die Reihenfolge wechselt zwischen Grundniveau und erhöhtem Niveau. Die Skizzen zeigen nur die
  * gegebenen Zahlen, nie das Ergebnis.
  */
+import { joinThousands } from '../../../sim-core';
 import { DEVICES, EFFICIENCY, ETA_GRID, ETA_HYDRO, PRICE_KWH, PS, energyKWh, hydroPower, liftTime, power, work, type DeviceId, type EffId } from './physics';
 import type { ImageKey } from './tiles';
 
@@ -424,6 +425,7 @@ export function makeTask(n: number): PowerTask {
 
 /** Antwort prüfen: null bei unlesbarer Eingabe. */
 export function checkTask(task: PowerTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const s = input
     .trim()
     .replace(/\s/g, '')

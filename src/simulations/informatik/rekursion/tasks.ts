@@ -4,7 +4,7 @@
  * Alle Ergebnisse stammen aus dem Interpreter, der auch den Code ausführt.
  * Art 12 lässt eine Funktion reparieren; die Antwort ist dann „1 2 1 3“.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { traceCalls } from '../../../sim-core/info';
 import { fibCalls, lineCount, minMoves, STACK_LIMIT } from './model';
 import { txt, type FigureId, type Txt } from './programs';
@@ -388,7 +388,7 @@ export function checkTask(task: RecTask, raw: string): Verdict {
     return p ? (judgeFix(task.fix, p) ? 'wrong' : 'ok') : 'invalid';
   }
   // Tausenderpunkt oder Leerzeichen stören nicht, sonst nur ganze Zahlen
-  const s = raw.trim().replace(/^(\d{1,3})[. ](\d{3})$/, '$1$2');
+  const s = joinThousands(raw, task.answer).trim().replace(/^(\d{1,3})[. ](\d{3})$/, '$1$2');
   if (!/^\d+$/.test(s)) return 'invalid';
   const x = Number(s);
   if (task.options) return x < 1 || x > task.options.length ? 'invalid' : x - 1 === task.answer ? 'ok' : 'wrong';

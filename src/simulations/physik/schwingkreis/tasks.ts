@@ -1,5 +1,5 @@
 /** Zwölf Aufgabenarten auf zwei Niveaus, aus der Aufgabennummer reproduzierbar erzeugt. */
-import { formatNumber, seededRandom } from '../../../sim-core';
+import { formatNumber, seededRandom, joinThousands } from '../../../sim-core';
 import { CONCEPTS_ADVANCED, CONCEPTS_BASIC, type Concept, type Txt } from './concepts';
 import { capacitanceFor, criticalResistance, fieldEnergy, maxCurrent, resonanceFrequency, STATIONS, switchOff, thomsonPeriod } from './model';
 import type { ImageKey } from './tiles';
@@ -238,6 +238,7 @@ export function makeTask(nr: number): LcTask {
 
 /** Antwort prüfen: null bei unlesbarer Eingabe. */
 export function checkTask(task: LcTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const s = input
     .trim()
     .replace(/\s/g, '')
