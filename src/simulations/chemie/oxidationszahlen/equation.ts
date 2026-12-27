@@ -7,7 +7,7 @@
  */
 import { drawImageFit, roundRect, subText, withAlpha } from '../../../sim-core';
 import { checkBalance, drawTestTube, oxidationByRules, oxidationText, type Equation, type HalfEquation, type RedoxEquation, type RedoxMedium, type Term } from '../../../sim-core/chem';
-import { drawEquationFit, fmtFormula, termFormula, type Annotation } from './formula-draw';
+import { drawEquationFit, equationWidth, fmtFormula, termFormula, type Annotation } from './formula-draw';
 import { EQ_STEPS, halfAt, skeleton, STEP_TITLE, SUBSTANCE_COLORS, type Reaction } from './model';
 import type { OxStyle } from './rules';
 import { arrow, card, drawLines, inBox, roleColors, type Box, type CardLine, type Lang, type Theme } from './util';
@@ -61,7 +61,7 @@ export function drawEquationScene(g: CanvasRenderingContext2D, o: EquationSceneO
   const hits: EquationHits = { steps: [] };
   const work: Box = narrow ? { x: box.x, y: box.y, w: box.w, h: box.h * 0.5 } : { x: box.x + box.w * 0.37 + 2, y: box.y, w: box.w * 0.63 - 2, h: box.h };
   const left: Box = narrow ? { x: box.x, y: work.y + work.h + 8, w: box.w, h: box.h - work.h - 8 } : { x: box.x, y: box.y, w: box.w * 0.37 - 6, h: box.h };
-  const sceneH = narrow ? left.h * 0.5 : left.h * 0.44;
+  const sceneH = narrow ? left.h * 0.42 : left.h * 0.44;
   const scene: Box = narrow ? { x: left.x, y: left.y + left.h - sceneH, w: left.w, h: sceneH } : { x: left.x, y: left.y, w: left.w, h: sceneH };
   const stepsBox: Box = narrow ? { x: left.x, y: left.y, w: left.w, h: left.h - sceneH - 8 } : { x: left.x, y: left.y + sceneH + 8, w: left.w, h: left.h - sceneH - 8 };
 
@@ -190,8 +190,8 @@ function drawStepList(g: CanvasRenderingContext2D, o: EquationSceneOptions, b: B
   const rc = roleColors(t);
   card(g, t, b, rc.unknown);
   subText(g, de ? 'Schritte (antippen)' : 'Steps (tap)', b.x + 18, b.y + 20, { size: 13, family: t.font, weight: 700, color: t.text, align: 'left' });
-  const rowH = Math.min(28, (b.h - 32) / EQ_STEPS);
-  const fs = Math.max(9.5, Math.min(12.5, rowH * 0.5));
+  const rowH = Math.min(28, (b.h - 30) / EQ_STEPS);
+  const fs = Math.max(11, Math.min(12.5, rowH * 0.5));
   for (let i = 1; i <= EQ_STEPS; i++) {
     const y = b.y + 28 + (i - 1) * rowH;
     const row: Box = { x: b.x + 10, y, w: b.w - 20, h: rowH - 2 };
@@ -205,14 +205,14 @@ function drawStepList(g: CanvasRenderingContext2D, o: EquationSceneOptions, b: B
       g.restore();
     }
     // Nummer im Kreis
-    const r = Math.min(9, rowH * 0.34);
+    const r = Math.min(10, Math.max(8.5, rowH * 0.4));
     g.save();
     g.fillStyle = active ? rc.unknown : done ? withAlpha(rc.ok, 0.85) : withAlpha(t.muted, 0.3);
     g.beginPath();
     g.arc(row.x + 12, y + row.h / 2, r, 0, Math.PI * 2);
     g.fill();
     g.restore();
-    subText(g, done ? '✓' : String(i), row.x + 12, y + row.h / 2 + r * 0.42, { size: r * 1.2, family: t.font, weight: 700, color: t.bg });
+    subText(g, done ? '✓' : String(i), row.x + 12, y + row.h / 2, { size: Math.max(11, r * 1.25), family: t.font, weight: 700, color: t.bg });
     let title = STEP_TITLE[i - 1]![lang];
     if (i === 4 && (o.medium === 'none' || o.medium === 'oxide')) title = de ? 'Ladung prüfen' : 'Check the charge';
     if (i === 5 && o.medium === 'oxide') title = de ? 'Sauerstoff mit O²⁻ ausgleichen' : 'Balance oxygen with O²⁻';
@@ -365,6 +365,8 @@ function drawWork(g: CanvasRenderingContext2D, o: EquationSceneOptions, b: Box):
       color: withAlpha(t.text, 0.8),
       termColor: (term) => (term.formula.electron ? rc.electron : null),
       struck: (term, side) => struck.has(`${side}:${termFormula(term)}`),
+      // zweizeilig: Hoch- und Tiefstellungen brauchen Abstand
+      lineGap: (size - 2) * 1.9,
     });
     y = r1.lastY + size * 2.4;
     if (o.hide) {
@@ -377,9 +379,11 @@ function drawWork(g: CanvasRenderingContext2D, o: EquationSceneOptions, b: Box):
       });
       y += 20;
     } else {
+      // Kasten nur so hoch wie die Gleichung (eine oder zwei Zeilen)
+      const twoLines = equationWidth(g, s.eq, 10, t.font, 700) > w - 4;
       g.save();
       g.fillStyle = withAlpha(rc.ok, t.dark ? 0.16 : 0.08);
-      roundRect(g, x - 6, y - size * 1.35, w + 4, size * 2.0 + (o.narrow ? size * 1.6 : 0), 8);
+      roundRect(g, x - 6, y - size * 1.35, w + 4, size * 2.0 + (twoLines ? size * 1.6 : 0), 8);
       g.fill();
       g.restore();
       const r2 = drawEquationFit(g, t, s.eq, { x, w: w - 4 }, y, { size: size + 1, min: 10, family: t.font, color: t.text, weight: 700, align: 'center' });
