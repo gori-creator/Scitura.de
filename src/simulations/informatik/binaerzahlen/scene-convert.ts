@@ -149,14 +149,16 @@ function drawStrip(env: Env, strip: NonNullable<ReturnType<typeof stripFor>>, x:
 }
 
 /** Zeichnet die Tabelle; liefert die Höhe, die sie tatsächlich braucht. */
-function drawTable(env: Env, rows: RowDraw[], x: number, y: number, w: number, availH: number, current: number, plan: Plan, done: boolean): void {
+function drawTable(env: Env, rows: RowDraw[], total: number, x: number, y: number, w: number, availH: number, current: number, plan: Plan, done: boolean): void {
   const { g, theme } = env;
-  if (rows.length === 0) return;
+  if (total === 0) return;
   const minRow = 22;
   const maxVisible = Math.max(3, Math.floor(availH / minRow));
   const hidden = Math.max(0, rows.length - maxVisible);
   const visible = rows.slice(hidden);
-  const rowH = Math.max(minRow, Math.min(38, availH / (visible.length + (hidden ? 1 : 0))));
+  // Zeilenhöhe nach der fertigen Tabelle, damit sie beim Füllen nicht springt
+  const slots = hidden ? visible.length + 1 : Math.min(total, maxVisible);
+  const rowH = Math.max(minRow, Math.min(38, availH / slots));
   const widest = rows.reduce((m, r) => Math.max(m, r.text.length + (r.tail ? r.tail.length + 5 : 0) + (r.note ? r.note.length + 1 : 0) + (r.right ? r.right.length + 4 : 0)), 8);
   const size = Math.max(12, Math.min(19, Math.min(rowH * 0.6, (w - 24) / (widest * 0.6 + 0.6))));
   g.font = monoFont(size);
@@ -214,6 +216,26 @@ function drawTable(env: Env, rows: RowDraw[], x: number, y: number, w: number, a
     if (r.right) mono(env, r.right, x + w - 8, ty, { size: Math.max(12, size - 1), weight: 600, color: theme.series[0]!, align: 'right', base: 'middle' });
     ry += rowH;
   });
+  // noch leere Zeilen als blasse Platzhalter: So sieht man von Anfang an, was entsteht
+  if (!hidden) {
+    const barW = Math.min(w - 90, widest * cw * 0.8);
+    for (let i = rows.length; i < slots; i++, ry += rowH) {
+      const bh = Math.min(rowH - 10, size * 1.15);
+      const by = ry + (rowH - 2 - bh) / 2;
+      g.save();
+      g.fillStyle = withAlpha(theme.text, theme.dark ? 0.1 : 0.06);
+      roundRect(g, x + 8 + size * 1.3, by, barW, bh, 5);
+      g.fill();
+      if (plan.kind === 'divide' || plan.kind === 'nibbles') {
+        g.strokeStyle = withAlpha(theme.series[3]!, 0.45);
+        g.lineWidth = 1.5;
+        g.setLineDash([4, 3]);
+        roundRect(g, x + 8 + size * 1.3 + barW + 10, by, Math.max(cw * 1.9, 26), bh, 5);
+        g.stroke();
+      }
+      g.restore();
+    }
+  }
   if (done && plan.kind === 'divide' && visible.length > 1) {
     const ax = Math.min(x + w - 14, boxLeft + 16);
     drawArrow(env, ax, boxBottom, ax, boxTop, theme.series[2]!, 3);
@@ -308,7 +330,7 @@ export function drawConvert(env: Env, s: ConvScene): void {
   const bottom = H - pad - sentH - 8;
   const tableH = Math.max(40, bottom - y - barH - 6);
   const rows = rowsFor(conv.plan, st.shown, env.lang);
-  drawTable(env, rows, pad, y, leftW, tableH, st.shown - 1, conv.plan, st.done);
+  drawTable(env, rows, conv.plan.rows.length, pad, y, leftW, tableH, st.shown - 1, conv.plan, st.done);
   const by = bottom - barH;
   const accent = bar!.final ? theme.series[2]! : undefined;
   drawPanel(env, pad, by, leftW, barH, accent);

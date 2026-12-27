@@ -238,7 +238,7 @@ export default defineSimulation({
     { key: 'info', label: L('Bild', 'Picture') },
     { key: 'pixels', label: L('Pixel', 'Pixels') },
     { key: 'depth', label: L('Bit je Pixel', 'Bits per pixel') },
-    { key: 'size', label: L('Speicher', 'Storage') },
+    { key: 'size', label: L('Speicher', 'Storage'), spoiler: true },
   ],
   presets: [
     { id: 'smiley', label: L('Smiley: 64 Pixel = 64 Bit = 8 Byte', 'Smiley: 64 pixels = 64 bits = 8 bytes'), values: bitsPreset('smiley') },
@@ -532,6 +532,7 @@ export default defineSimulation({
         tr,
         hit: (id, r, label) => hits.push({ id, r, label }),
         still: false,
+        hideSize: ctx.isHidden('size'),
         compact: surface.width < 560,
         image: (key) => ctx.images.get(key) ?? null,
       };
