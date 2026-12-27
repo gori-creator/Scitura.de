@@ -1276,32 +1276,81 @@ export default defineSimulation({
       );
       chart.grid({ minor: false });
       chart.axes();
+      // Aktueller Punkt und sein Wert (gezeichnet unten); hier schon berechnet, damit Namen ihnen ausweichen
+      const X = byR ? r : v;
+      const over = F > lim * (1 + 1e-9);
+      const label = forceText(F * k);
+      const right = chart.px(X) < chart.rect.x + chart.rect.w - 80;
+      // Punkt dicht über der Rechtsachse: Wert links darüber (rechts darüber läuft die Kurve)
+      const low = chart.py(0) - chart.py(Math.min(F, yMax)) < 26 && chart.px(X) - chart.rect.x > 95;
+      // Freie Plätze für Beschriftungen (Auto): Kurve, Punkt, Wert und Achsbeschriftung sind belegt
+      const g = surface.g;
+      const textWidth = (s: string, size: number, weight: number) => measureSubText(g, s, { size, family: theme.font, weight, color: theme.text });
+      const blocked: Rect[] = [];
+      const curve: [number, number][] = [];
+      const lineYs: number[] = [];
+      const hitCount = (b: Rect) => {
+        const area = blocked.reduce((sum, q) => sum + Math.max(0, Math.min(b.x + b.w, q.x + q.w) - Math.max(b.x, q.x)) * Math.max(0, Math.min(b.y + b.h, q.y + q.h) - Math.max(b.y, q.y)), 0);
+        const onCurve = curve.filter(([x, y]) => x > b.x - 3 && x < b.x + b.w + 3 && y > b.y - 3 && y < b.y + b.h + 3).length;
+        return area + onCurve * 20;
+      };
       // Grenzlinien
       if (car) {
+        const curveAt = (x: number) => (byR ? (m * v * v) / Math.max(1e-6, x) / k : (m * x * x) / r / k);
+        let last: [number, number] | null = null;
+        for (let i = 0; i <= 600; i++) {
+          const x = (xMax * i) / 600;
+          const q: [number, number] = [chart.px(x), chart.py(Math.min(yMax * 1.5, curveAt(x)))];
+          // steile Stücke auffüllen, damit kein Feld zwischen zwei Stützpunkten durchrutscht
+          if (last) for (let j = 1, n = Math.ceil(Math.abs(q[1] - last[1]) / 4); j < n; j++) curve.push([last[0], last[1] + ((q[1] - last[1]) * j) / n]);
+          curve.push(q);
+          last = q;
+        }
         // ausgewählte Fahrbahn zuerst beschriften, andere nur, wenn Platz ist
         const taken: number[] = [];
         const order = [p.road as RoadId, ...ROAD_ORDER.filter((id) => id !== p.road)];
-        // Platz der Achsbeschriftung („v in m/s“ bzw. „r in m“) rechts über der Rechtsachse: Fahrbahn-Namen,
-        // die dort hineinreichen würden, rücken auf ihrer Linie nach links neben sie.
-        const g = surface.g;
+        // Platz der Achsbeschriftung („v in m/s“ bzw. „r in m“) rechts über der Rechtsachse
         g.save();
         g.font = `600 13px ${theme.font}`;
         const axisW = g.measureText(ctx.t(byR ? 'axisR' : 'axisV')).width;
         g.restore();
         const axisY = chart.py(0);
         const axisLeft = chart.rect.x + chart.rect.w - 6 - axisW;
+        blocked.push({ x: axisLeft - 3, y: axisY - 24, w: axisW + 9, h: 22 });
+        blocked.push({ x: chart.px(X) - 9, y: chart.py(Math.min(F, yMax * 1.02)) - 9, w: 18, h: 18 });
+        if (!ctx.hidden) {
+          const lw = textWidth(label, 12, 700);
+          const lx = chart.px(X) + (low || !right ? -9 - lw : 9);
+          const ly = chart.py(Math.min(F, yMax)) + (low ? -4 - 14 : 6);
+          blocked.push({ x: lx, y: ly, w: lw, h: 15 });
+        }
         for (const id of order) {
           const fl = maxFriction(ROADS[id], p.mc) / k;
           const sel = id === p.road;
           chart.hline(fl, { color: sel ? theme.text : theme.muted, width: sel ? 2 : 1, dash: sel ? [] : [4, 4], alpha: sel ? 0.9 : 0.6 });
           const py = chart.py(fl);
+          lineYs.push(py);
           if (taken.some((q) => Math.abs(q - py) < 14)) continue;
+          // Name rechts auf der Linie; ist dort schon etwas, weiter links auf derselben Linie
+          const w = textWidth(ctx.t(id), 11, sel ? 700 : 600);
+          const end = chart.px(xMax) - 4;
+          const boxAt = (x: number): Rect => ({ x: x - w, y: py - 16, w, h: 14 });
+          const spots = [end, axisLeft - 8];
+          for (let x = axisLeft - 30; x - w > chart.rect.x + 50; x -= 16) spots.push(x);
+          let at = end;
+          let best = Infinity;
+          spots.forEach((x, i) => {
+            const s = hitCount(boxAt(x)) + i * 0.01;
+            if (s < best) {
+              best = s;
+              at = x;
+            }
+          });
+          // weniger wichtige Namen lieber weglassen, als sie auf die Kurve zu setzen
+          if (!sel && best >= 20) continue;
           taken.push(py);
-          // Läuft die Linie selbst durch die Achsbeschriftung, weicht diese ohnehin nach oben aus: dann bleibt der Name rechts
-          const lineInLabel = py > axisY - 6 - 13 - 3 && py < axisY - 6 + 3;
-          const nearAxis = !lineInLabel && py - 3 > axisY - 6 - 13 - 10 && py - 3 - 12 < axisY + 4;
-          const dx = nearAxis ?Math.max(0, chart.px(xMax) - 4 - (axisLeft - 8)) : 0;
-          chart.text(xMax, fl, ctx.t(id), { color: sel ? theme.text : theme.muted, size: 11, weight: sel ? 'bold' : '600', align: 'right', baseline: 'bottom', offset: [-4 - dx, -3] });
+          blocked.push(boxAt(at));
+          chart.text(xMax, fl, ctx.t(id), { color: sel ? theme.text : theme.muted, size: 11, weight: sel ? 'bold' : '600', align: 'right', baseline: 'bottom', offset: [at - chart.px(xMax), -3] });
         }
       } else {
         chart.hline(lim, { color: theme.text, width: 2, alpha: 0.85 });
@@ -1311,6 +1360,35 @@ export default defineSimulation({
         chart.text(left ? 0 : xMax, lim, ctx.t('breakLine'), { color: theme.text, size: 11, weight: 'bold', align: left ? 'left' : 'right', baseline: 'bottom', offset: [left ? 8 : -4, -3] });
       }
       const clip = yMax * 1.5;
+      // Name der Grenzmarke: neben der senkrechten Linie, auf der kurvenfreien Seite (v: rechts, r: links), mit Untergrund
+      const markName = (name: string, at: number, side: 1 | -1) => {
+        const w = textWidth(name, 11, 600);
+        const x = chart.px(at);
+        const y0 = chart.py(0);
+        const h = y0 - chart.py(lim);
+        let spot: Rect | null = null;
+        let best = Infinity;
+        [side, -side].forEach((dir, i) => {
+          [0.5, 0.65, 0.35, 0.8, 0.2, 1.3, 1.6, 2, 2.6].forEach((f, j) => {
+            const box: Rect = { x: dir > 0 ? x + 5 : x - 5 - w, y: y0 - Math.max(9, h * f) - 7, w, h: 14 };
+            if (box.x < chart.rect.x + 2 || box.x + box.w > chart.rect.x + chart.rect.w - 2 || box.y < chart.rect.y + 16 || box.y + box.h > y0 - 2) return;
+            const onLine = [...lineYs, chart.py(lim)].some((ly) => ly > box.y - 1 && ly < box.y + box.h + 1);
+            const s = hitCount(box) + (onLine ? 8 : 0) + i * 3 + j * 0.1;
+            if (s < best) {
+              best = s;
+              spot = box;
+            }
+          });
+        });
+        if (!spot) return;
+        const b = spot as Rect;
+        g.save();
+        g.fillStyle = withAlpha(theme.bg, 0.92);
+        roundRect(g, b.x - 2, b.y, b.w + 4, b.h, 4);
+        g.fill();
+        g.restore();
+        chart.textPx(b.x, b.y + 7, name, { color: theme.muted, size: 11, weight: '600', align: 'left', baseline: 'middle', halo: false });
+      };
       if (!byR) {
         chart.fn((x) => Math.min(clip, (m * x * x) / r / k), { color: fColor(), width: 3, from: 0, to: xMax });
         // Grenzgeschwindigkeit
@@ -1318,7 +1396,7 @@ export default defineSimulation({
         // Grenzmarke im Aufgabenmodus ausgeblendet (Lösung von Aufgabe 2 und 3)
         if (vb <= xMax && !ctx.hidden) {
           chart.segment([vb, 0], [vb, lim], { color: theme.muted, width: 1.4, dash: [4, 4] });
-          if (car) chart.text(vb, 0, 'v_max', { color: theme.muted, size: 11, weight: '600', align: 'center', baseline: 'bottom', offset: [0, -4] });
+          if (car) markName('v_max', vb, 1);
         }
       } else {
         // F_Z(r) bei fester Geschwindigkeit (Hyperbel)
@@ -1336,20 +1414,14 @@ export default defineSimulation({
           const rmin = minRadius(mu(), v);
           if (rmin <= xMax && !ctx.hidden) {
             chart.segment([rmin, 0], [rmin, lim], { color: theme.muted, width: 1.4, dash: [4, 4] });
-            chart.text(rmin, 0, 'r_min', { color: theme.muted, size: 11, weight: '600', align: 'center', baseline: 'bottom', offset: [0, -4] });
+            markName('r_min', rmin, -1);
           }
         }
       }
       // aktueller Punkt mit Hilfslinien
-      const X = byR ? r : v;
-      const over = F > lim * (1 + 1e-9);
       chart.segment([X, 0], [X, F], { color: fColor(), width: 1.2, dash: [3, 3], alpha: 0.7 });
       chart.segment([0, F], [X, F], { color: fColor(), width: 1.2, dash: [3, 3], alpha: 0.7 });
       chart.point(X, Math.min(F, yMax * 1.02), { color: over ? fColor() : theme.text, radius: 6 });
-      const label = forceText(F * k);
-      const right = chart.px(X) < chart.rect.x + chart.rect.w - 80;
-      // Punkt dicht über der Rechtsachse: Wert links darüber (rechts darüber läuft die Kurve)
-      const low = chart.py(0) - chart.py(Math.min(F, yMax)) < 26 && chart.px(X) - chart.rect.x > 95;
       if (!ctx.hidden) chart.text(X, Math.min(F, yMax), label, { color: fColor(), size: 12, weight: 'bold', align: low || !right ? 'right' : 'left', baseline: low ? 'bottom' : 'top', offset: [low || !right ? -9 : 9, low ? -4 : 6] });
       chart.end();
     }

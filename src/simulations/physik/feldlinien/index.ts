@@ -739,15 +739,30 @@ export default defineSimulation({
       g.globalAlpha *= a;
       // Kraftpfeil (Länge ∝ |E|, gekappt)
       if (m > 1 && !near) {
-        const { len, capped } = arrowLen(m, G);
+        const full = arrowLen(m, G);
         const ux = ex / m;
         const uy = -ey / m;
+        // Liegt eine Ladung in Pfeilrichtung, endet der Pfeil davor (sonst verdeckt er sie)
+        const room = Math.min(
+          Infinity,
+          ...cs.map((c) => {
+            const dx = X(G, c.x * 100) - x;
+            const dy = Y(G, c.y * 100) - y;
+            const along = dx * ux + dy * uy;
+            return along > 0 && Math.abs(dx * uy - dy * ux) < 16 ? along - 18 : Infinity;
+          }),
+        );
+        const cut = full.len > Math.max(room, 20);
+        const len = cut ? Math.max(room, 20) : full.len;
+        const capped = full.capped || cut;
+        // Zeichen „länger als gezeichnet“ über den Pfeil: unter den Ladungen steht ihr Name
+        const side = ux > 0 ? -1 : 1;
         g.save();
         g.shadowColor = withAlpha(orange(), 0.5);
         g.shadowBlur = 6;
         arrowPx(x, y, x + ux * len, y + uy * len, orange(), G.sm ? 3 : 3.6, G.sm ? 10 : 12);
         g.restore();
-        if (capped) textAt('≫', x + ux * (len + 12), y + uy * (len + 12), 13, orange(), 'center', 800, haloCol());
+        if (capped) textAt('≫', x + ux * (cut ? len - 6 : len + 12) - (cut ? side * uy * 13 : 0), y + uy * (cut ? len - 6 : len + 12) + (cut ? side * ux * 13 : 0), 13, orange(), 'center', 800, haloCol());
         if (p.val) {
           const lab = `E = ${n(Math.round(m), 0)} N/C`;
           const size = G.sm ? 10.5 : 12;
@@ -766,6 +781,10 @@ export default defineSimulation({
             [x - pw / 2, y + r0Probe + 10],
             [x + 16, y - ph / 2],
             [x - pw - 16, y - ph / 2],
+            [x - pw / 2, y + 44],
+            [x - pw / 2, y - ph - 60],
+            [x - pw - 4, y + 44],
+            [x + 4, y + 44],
           ];
           const probeBox: Rect = { x: x - 30, y: y - 24, w: 42, h: 36 };
           let best: Rect | null = null;
