@@ -257,7 +257,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `sekante-tangente` | B | Sekante und Tangente anlegen ohne Karte | Karte mit Rechnung zum Differenzenquotienten | fertig | [950](https://github.com/gori-creator/Scitura.de/pull/950) |
 | `signifikanztest` | A | – | – | – | |
 | `sin-cos-tan-dreieck` | A | – | – | – | |
-| `sinusfunktion` | C | Nur der Graph | Karte mit Kenngrößen und ein echtes Beispiel (Riesenrad, Ton) | fertig | [940](https://github.com/gori-creator/Scitura.de/pull/940) |
+| `sinusfunktion` | C | Nur der Graph | Karte mit Kenngrößen und ein echtes Beispiel (Riesenrad, Ton) | fertig | [996](https://github.com/gori-creator/Scitura.de/pull/996) |
 | `sinussatz-kosinussatz` | A | – | – | – | |
 | `skalar-vektorprodukt` | A | – | – | – | |
 | `spiegelung` | A | – | – | – | |
