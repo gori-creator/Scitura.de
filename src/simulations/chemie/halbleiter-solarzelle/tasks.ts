@@ -3,7 +3,7 @@
  * grundlegendem, die anderen auf erhöhtem Niveau. Zahlen wechseln mit der
  * Aufgabennummer (reproduzierbar). Rechenwerte wie im Modell.
  */
-import { seededRandom } from '../../../sim-core';
+import { seededRandom, joinThousands } from '../../../sim-core';
 import { cutoffWavelength, lightCurrent, MATERIALS, openCircuitVoltage, photonEnergy, photonSplit, thermalVoltage, type Localized } from './model';
 
 export const TASK_COUNT = 12;
@@ -233,6 +233,7 @@ export function makeTask(n: number): QuizTask {
 
 /** Antwort prüfen: Auswahl als Nummer, Zahl mit Toleranz */
 export function checkTask(task: QuizTask, raw: string): 'ok' | 'wrong' | 'invalid' {
+  raw = joinThousands(raw, task.answer);
   let s = raw.trim().replace(/\s+/g, '').replace('−', '-').replace(',', '.');
   if (task.unit) s = s.replace(task.unit, '');
   s = s.replace(/(nm|eV|mV|A|V|W|%)$/i, '');

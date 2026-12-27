@@ -4,6 +4,7 @@
  * Wechselwirkung (zwei Wagen stoßen sich ab).
  */
 
+import { joinThousands } from '../../../sim-core';
 import { BALANCE_ITEMS, MYTH_ITEMS, type Concept } from './concepts';
 
 export const G = 9.81;
@@ -478,6 +479,7 @@ export function parseAnswer(input: string): number | null {
 
 /** Prüft eine Eingabe; null bei leerer oder unlesbarer Eingabe. */
 export function checkTask(task: NewtonTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const x = parseAnswer(input);
   if (x === null) return null;
   if (task.tol === 0) return x === task.answer;

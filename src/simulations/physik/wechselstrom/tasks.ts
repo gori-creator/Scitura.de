@@ -1,5 +1,5 @@
 /** Zwölf Aufgabenarten auf zwei Niveaus, aus der Aufgabennummer reproduzierbar erzeugt. */
-import { formatNumber, seededRandom } from '../../../sim-core';
+import { formatNumber, seededRandom, joinThousands } from '../../../sim-core';
 import { CONCEPTS_ADVANCED, CONCEPTS_BASIC, type Concept, type Txt } from './concepts';
 import { capacitiveReactance, compensate, deg, generatorPeak, inductiveReactance, line, peakOfSine, period, resonanceFrequency, series, transformer } from './model';
 import type { ImageKey } from './tiles';
@@ -337,6 +337,7 @@ export function makeTask(n: number): Task {
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 
 export function checkTask(task: Task, answer: string): Verdict {
+  answer = joinThousands(answer, task.answer);
   const s = String(answer).trim();
   if (task.options) {
     const i = /^\d$/.test(s) ? Number(s) - 1 : -1;
