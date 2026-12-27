@@ -52,13 +52,13 @@ function drawSketch(v: View, r: Rect, s: NeuronState): void {
   const { n, x, scene } = s;
   const wide = !v.compact;
   const boxW = wide ? 152 : 122;
-  const outW = wide ? 116 : 88;
+  const outW = wide ? 116 : 80;
   const boxH = Math.min(wide ? 58 : 60, (r.h - 24) / 3);
   const gap = Math.min(26, (r.h - 3 * boxH) / 2);
   const top = r.y + (r.h - 3 * boxH - 2 * gap) / 2;
   const cy = r.y + r.h / 2;
-  const rad = wide ? 46 : 33;
-  const cx = wide ? r.x + 292 : r.x + 206;
+  const rad = wide ? 46 : 32;
+  const cx = wide ? r.x + 292 : r.x + 202;
   const out = neuronOutput(n, x);
   const ox = r.x + r.w - outW;
   // Weg zur Ausgabe

@@ -387,8 +387,8 @@ export const STRINGS = {
     sTap: 'Cell {a}: {w}. Look closer',
 
     fTitle: 'Who is waiting for whom?',
-    fDiff: 'Von Neumann: {a} ticks, Harvard: {b}. That saves {s} %. In the von Neumann computer the arithmetic unit is idle {p} % of the time.',
-    fSame: 'Both are equally fast: calculating takes so long that the bus is free in time. The arithmetic unit is idle {p} % of the time.',
+    fDiff: 'Von Neumann: {a} ticks, Harvard: {b}. That saves {s}%. In the von Neumann computer the arithmetic unit is idle {p}% of the time.',
+    fSame: 'Both are equally fast: calculating takes so long that the bus is free in time. The arithmetic unit is idle {p}% of the time.',
     fNeumann: 'Von Neumann',
     fHarvard: 'Harvard',
     fNeumannLong: 'Von Neumann: one path for everything',

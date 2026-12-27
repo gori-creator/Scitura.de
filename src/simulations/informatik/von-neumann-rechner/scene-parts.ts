@@ -59,7 +59,7 @@ export function register(v: View, r: Rect, name: string, value: string, o: { act
   g.restore();
   const weight = v.compact ? 600 : 700;
   let small = 11;
-  while (small > 10 && measure(v, name, small, weight) > r.w - 4) small -= 0.25;
+  while (small > 10 && measure(v, name, small, weight) > r.w - 6) small -= 0.25;
   text(v, name, r.x + r.w / 2, r.y + 13, { size: small, weight, align: 'center', color: v.th.muted });
   let size = r.h > 60 ? 20 : 14.5;
   while (size > 11 && measure(v, value, size, 700, true) > r.w - 6) size -= 0.5;
