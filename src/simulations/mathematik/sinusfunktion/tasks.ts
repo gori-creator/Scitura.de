@@ -267,7 +267,8 @@ const builders: Record<TaskType, (r: Rnd) => Built> = {
   },
   shiftB: (r) => {
     const b = pick(r, [2, 3, 4]);
-    const m = pick(r, [1, 0.5, 2]);
+    // nicht 2: sin(bx − 2π) wäre um eine ganze Periode verschoben, also unverändert
+    const m = pick(r, [1, 0.5, 1.5]);
     const sign = pick(r, [1, -1]);
     const c = (sign * m * PI) / b;
     const inner = both((l) => `${b}x ${sign > 0 ? '−' : '+'} ${piText(m * PI, l)}`);

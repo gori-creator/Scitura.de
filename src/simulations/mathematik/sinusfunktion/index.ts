@@ -1,4 +1,5 @@
 import { defineSimulation, ease, formatPiFraction, Plot, prefersReducedMotion, roundRect, seededRandom, Surface, TaskSheet, term, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { holdFormulas } from './notation';
 import { drawCards, isWide, keep, splitLayout, type Card, type Row } from './cards';
 import { drawMinis, drawWheel, wheelFits, type Mini } from './scene';
 import {
@@ -648,14 +649,14 @@ export default defineSimulation({
         sheet.draw(W, H, {
           n: p.an,
           advanced: p.nv === '2',
-          question: task.question[lang],
+          question: holdFormulas(task.question[lang]),
           choices: task.choices?.map((c) => c[lang]) ?? null,
           unit: task.unit[lang],
           answer: String(p.ans),
           badInput: verdict?.got === null && String(p.ans).trim() !== '',
           verdict: verdict && verdict.got !== null ? verdict.ok : null,
           tries,
-          solution: task.solution[lang],
+          solution: holdFormulas(task.solution[lang]),
           score,
           figure: (r) => drawSketch(v, r, task.sketch),
         });
