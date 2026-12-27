@@ -465,7 +465,19 @@ export function drawEnzyme(v: View, b: Rect, o: { blocked: boolean; tint: string
   g.bezierCurveTo(b.x + bw * 1.0, top + bh * 0.7, b.x + bw * 0.86, top + bh, b.x + bw * 0.5, top + bh);
   g.bezierCurveTo(b.x + bw * 0.12, top + bh, b.x + bw * 0.0, top + bh * 0.7, b.x + bw * 0.04, top + bh * 0.2);
   g.closePath();
-  g.fillStyle = withAlpha(o.tint, v.th.dark ? 0.4 : 0.26);
+  // räumlich: Schatten und Verlauf von hell (oben links) nach kräftig (unten)
+  g.save();
+  g.shadowColor = withAlpha('#000000', v.th.dark ? 0.55 : 0.22);
+  g.shadowBlur = 14;
+  g.shadowOffsetY = 6;
+  g.fillStyle = v.th.bg;
+  g.fill();
+  g.restore();
+  const body = g.createRadialGradient(b.x + bw * 0.28, top + bh * 0.2, bw * 0.04, b.x + bw * 0.5, top + bh * 0.45, bw * 0.62);
+  body.addColorStop(0, mixColor(o.tint, v.th.bg, v.th.dark ? 0.55 : 0.86));
+  body.addColorStop(0.55, mixColor(o.tint, v.th.bg, v.th.dark ? 0.5 : 0.7));
+  body.addColorStop(1, mixColor(o.tint, v.th.bg, v.th.dark ? 0.3 : 0.45));
+  g.fillStyle = body;
   g.fill();
   g.strokeStyle = o.tint;
   g.lineWidth = 2.2;

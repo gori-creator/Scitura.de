@@ -140,7 +140,10 @@ export function cardTitle(v: View, r: Rect, title: string, accent?: string): num
     roundRect(v.g, r.x + 12, r.y + 12, 4, size + 2, 2);
     v.g.fill();
   }
-  label(v, title, r.x + (accent ? 22 : 14), r.y + 13 + size / 2 + 1, { size, weight: 650 });
+  // zu lange Überschrift verkleinern (mindestens 11 px), damit sie in der Karte bleibt
+  const x = r.x + (accent ? 22 : 14);
+  const fit = Math.min(1, (r.x + r.w - 8 - x) / measure(v, title, size, 650));
+  label(v, title, x, r.y + 13 + size / 2 + 1, { size: Math.max(11, size * fit), weight: 650 });
   return r.y + 13 + size + 10;
 }
 
