@@ -2,7 +2,7 @@
  * Ansicht „Üben“: Aufgabe, gegebenenfalls Programm oder Tabelle, Antworten zum
  * Antippen oder Zahl im Eingabefeld, danach der Lösungsweg.
  */
-import { withAlpha, type Rect } from '../../../sim-core';
+import type { Rect } from '../../../sim-core';
 import { drawCodePanel } from '../../../sim-core/info';
 import { box, card, paragraph, text, wrap, type View } from './common';
 import { rowString, type Task } from './tasks';
@@ -107,7 +107,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   } else {
     y += paragraph(v, v.tr('qHowNum'), qx, y, w, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 6;
     if (s.answer.trim()) {
-      box(v, { x: qx, y, w: Math.min(w, 220), h: 38 }, { color: withAlpha(accent, 1), fill: 0.1, line: 2 });
+      box(v, { x: qx, y, w: Math.min(w, 220), h: 38 }, { color: accent, fill: 0.1, line: 2 });
       text(v, v.tr('qYour', { a: s.answer.trim() }), qx + 10, y + 19, { size: 15, weight: 700, mono: true, base: 'middle' });
       y += 46;
     }
