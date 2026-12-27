@@ -38,10 +38,10 @@ Stand je Simulation nach Wellen (`docs/INFORMATIK-PLAN.md`). Maßstab: `QUALITAE
 |---|---|---|---|---|
 | 18 | `rekursion` | B A D F | Verdeckt lief „Nächster Schritt“ unsichtbar weiter, jetzt gesperrt mit Meldung; Einzahl und Mehrzahl; Aufgabenart 7 eindeutig |  |
 | 19 | `merge-sort` | B A D F | In Aufgabe 8 verriet der Regler die gesuchte Zahl; verdeckte Kästen lesen sich ohne Zahl vor |  |
-| 19a | `quicksort` | – | | |
-| 6a | `bubble-sort` | – | | |
-| 6b | `selection-sort` | – | | |
-| 6c | `insertion-sort` | – | | |
+| 19a | `quicksort` | B A D F | In Aufgabe 8 verriet der Regler die gesuchte Zahl; verdeckte Kästen lesen sich ohne Zahl vor |  |
+| 6a | `bubble-sort` | B A D F | Englisches Lernmaterial sprachlich geglättet |  |
+| 6b | `selection-sort` | B A D F | Aufgaben zur Stabilität zeigen die passende Fassung des Verfahrens; keine widersprüchlichen Meldungen |  |
+| 6c | `insertion-sort` | B A D F | Aufgaben zur Stabilität zeigen die passende Fassung des Verfahrens; keine widersprüchlichen Meldungen |  |
 | 20 | `laufzeit` | B A D F | Verdeckt verrieten die Punkte im Diagramm das Ergebnis |  |
 | 21 | `listen` | B A D F | Verdeckt verriet der Vergleichstext die Lösung; Tausendertrennzeichen in Antworten erlaubt |  |
 | 22 | `stapel-schlange` | B A D F | Verdeckt verrieten Rückgängig, Bauen und Vergleich die Lösung |  |

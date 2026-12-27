@@ -318,7 +318,7 @@ There are 1 · 2 · 3 · 4 · 5 · 6 · 7 = **5040** orders of seven values.
 
 ### How many values fit in?
 
-Each level holds twice as many nodes as the one above: 1, 2, 4, 8, … A tree of height h holds at most 2^h − 1 values. With height 10 that is 1023 values. That is why a **balanced** tree with 1023 values needs at most 10 nodes per search. A chain needs up to 1023.
+Each level holds twice as many nodes as the one above: 1, 2, 4, 8, … A tree of height h holds at most 2^h − 1 values. With height 10 that is 1023 values. “Balanced” here means: as flat as possible. That is why a **balanced** tree with 1023 values needs at most 10 nodes per search. A chain needs up to 1023.
 
 ## Comparison with array and list
 
@@ -346,7 +346,7 @@ No structure always wins. The list adds at the front at once but searches for a 
 
 Searching: flat tree and sorted array O(log n), list and chain O(n). Inserting: list O(1), flat tree O(log n), array and chain O(n). Finding the smallest value: array O(1), flat tree O(log n), list and chain O(n).
 
-**O notation** gives an **upper bound for the growth**. It is not an exact number of steps. **O(log n)** means: the effort grows at most like the logarithm. If you double n, about one step is added. **O(n)** means: it grows at most like n. More in [Running time and O notation](../running-time/).
+**O notation** gives an **upper bound for the growth**. It is not an exact number of steps. **O(log n)** means: the effort grows at most like the logarithm. If you double n, about one step is added. **O(n)** means: it grows at most like n. More in [Running time and big-O notation](../running-time/).
 
 In a search tree the effort depends on the height. That is why there are trees that balance themselves while inserting and deleting, for example **AVL trees** and **red-black trees**. They are only mentioned here.
 

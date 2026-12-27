@@ -8,7 +8,7 @@ In a class some people are friends, others are not. You draw a dot for each pers
 
 Such a picture of dots and lines is a **graph**. A network of streets, the stations of an underground, web pages with links or cables between computers can be described in the same way. A graph only records **what is connected to what**. It leaves out colours, distances on paper and the shape of the lines.
 
-[Friendships](?mode=modell&mk=freunde) · [Who follows whom?](?mode=modell&mk=folgen) · [Roads](?mode=modell&mk=strassen)
+[Friendships](?mode=modell&mk=freunde) · [Who follows whom?](?mode=modell&mk=folgen&me=AB+BA+CB+DC+DE+FA) · [Roads](?mode=modell&mk=strassen&me=AB4+AF7+BC3+BF2+CD6+EF3)
 
 ## The technical terms
 
@@ -49,7 +49,7 @@ Sometimes each edge carries a number, for example the length in kilometres or th
 
 In the example “roads”, A–F is 7 km long. The detour A–B–F is 4 + 2 = 6 km. It uses two edges instead of one and is shorter all the same. So **fewest edges** and **shortest distance** are not the same thing.
 
-[Arrows: “follows”](?mode=modell&mk=folgen) · [B also follows C](?mode=modell&mk=folgen&me=AB+BA+CB+BC+DC+DE+FA) · [Road map](?mode=modell&mk=strassen) · [New road, 2 km](?mode=modell&mk=strassen&mg=2)
+[Arrows: “follows”](?mode=modell&mk=folgen&me=AB+BA+CB+DC+DE+FA) · [B also follows C](?mode=modell&mk=folgen&me=AB+BA+CB+BC+DC+DE+FA) · [Road map](?mode=modell&mk=strassen&me=AB4+AF7+BC3+BF2+CD6+EF3) · [New road, 2 km](?mode=modell&mk=strassen&mg=2&me=AB4+AF7+BC3+BF2+CD6+EF3)
 
 ## Matrix and list
 
@@ -223,7 +223,7 @@ Depth-first search often also arises from a function that calls itself. Then the
 
 With the **adjacency list** each node is removed once and each edge is looked at from both ends. The effort is **O(n + m)**. With the **matrix** you have to go through the whole row for each node: **O(n²)**.
 
-**O notation** is an **upper bound for the growth**, not an exact number of steps. The short program above starts at the beginning of the neighbour list every time in `next_free`. For the bound O(n + m) you record for each node how far you have already looked. Removing at the front must also be cheap. More about O notation in [Running time and O notation](../running-time/).
+**O notation** is an **upper bound for the growth**, not an exact number of steps. The short program above starts at the beginning of the neighbour list every time in `next_free`. For the bound O(n + m) you record for each node how far you have already looked. Removing at the front must also be cheap. More about O notation in [Running time and big-O notation](../running-time/).
 
 ## Minimum spanning tree
 
@@ -290,7 +290,7 @@ Breadth-first search counts edges. If the edges have weights, such as kilometres
 
 Choose one of six topics at the top under **View**.
 
-- **Modelling:** Choose the “Situation”. Tap two nodes to draw or delete an edge. Matrix and list change with it. For roads you set the “Length of the next road”. [Try it](?mode=modell&mk=strassen&mg=9)
+- **Modelling:** Choose the “Situation”. Tap two nodes to draw or delete an edge. Matrix and list change with it. For roads you set the “Length of the next road”. [Try it](?mode=modell&mk=strassen&mg=9&me=AB4+AF7+BC3+BF2+CD6+EF3)
 - **Matrix and list:** Fill in the matrix for the graph, or draw the graph for the matrix. “New graph” gives another example. [Try it](?mode=matrix&mz=7)
 - **Searching:** Choose method, graph and start. Tap the node that is discovered next, or the button for a finished node. “Play” shows the whole run. [Try it](?mode=suche&sa=tiefe&sg=netz&sv=E)
 - **Spanning tree:** Choose Kruskal or Prim. Tap the number on the edge that the method takes next. [Try it](?mode=spannbaum&pa=kruskal&pz=5)
@@ -304,7 +304,7 @@ Choose one of six topics at the top under **View**.
 | Idea | What is right | Disproved in |
 |---|---|---|
 | “The drawing is the graph.” | Only what is connected matters. Matrix and list describe the same graph. | [From the matrix](?mode=matrix&mr=graph&mz=2) |
-| “Every relation works in both directions.” | An arrow gives only one entry, a friendship two. | [“follows”](?mode=modell&mk=folgen) |
+| “Every relation works in both directions.” | An arrow gives only one entry, a friendship two. | [“follows”](?mode=modell&mk=folgen&me=AB+BA+CB+DC+DE+FA) |
 | “Depth-first search also finds the path with the fewest edges.” | It does not guarantee that. To H there are 6 edges instead of 3. | [Depth-first](?mode=suche&sa=tiefe&sg=netz&ss=15) |
 | “For the spanning tree you simply take the cheapest edges.” | Edges that close a cycle are skipped. | [Kruskal](?mode=spannbaum&pa=kruskal&pz=1&ps=5) |
 | “Prim and Kruskal give different networks.” | With different weights the same tree, in another order. | [Prim](?mode=spannbaum&pa=prim&pz=1&ps=7) |
