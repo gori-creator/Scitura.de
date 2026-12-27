@@ -37,7 +37,7 @@ export function axes(v: View, r: Rect, o: PlotOptions): Plot {
   const th = v.th;
   const yt = ticks(o.y[0], o.y[1], Math.max(2, Math.floor((r.h - 40) / 30)));
   const left = Math.max(...yt.map((y) => measure(v, v.fmt.num(y, 1), 12))) + 8;
-  const top = o.yName ? 18 : 6;
+  const top = o.yName ? 24 : 6;
   const bottom = o.xName ? 32 : 18;
   const area: Rect = { x: r.x + left, y: r.y + top, w: Math.max(10, r.w - left - 10), h: Math.max(10, r.h - top - bottom) };
   const px = (x: number) => area.x + ((x - o.x[0]) / (o.x[1] - o.x[0])) * area.w;

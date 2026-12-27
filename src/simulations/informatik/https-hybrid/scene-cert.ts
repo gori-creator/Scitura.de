@@ -20,7 +20,7 @@ export function certLines(v: Pick<View, 'tr'>, s: CertState): string[] {
   const res = checkCert(s.input, s.fraud);
   return [
     v.tr('cFor', { name: hostName(v, res.certName) }),
-    v.tr('cUntil', { d: s.input.valid ? '31.12.2027' : '31.03.2027' }),
+    v.tr('cUntil', { d: v.tr(s.input.valid ? 'dateLater' : 'dateOver') }),
     v.tr('cBy', { a: v.tr(s.input.issuer ? 'issuerKnown' : 'issuerUnknown') }),
     v.tr('cKey'),
   ];

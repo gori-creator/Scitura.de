@@ -261,6 +261,11 @@ describe('Handgerechnetes Lehrbuchbeispiel', () => {
     expect(procsFrom({ ...rowValues(DEFAULT_ROWS.slice(0, 4)) })).toEqual(book);
   });
 
+  it('zählt Umschaltungen auch ohne Kosten', () => {
+    const run = simulate(book, { alg: 'rr', q: 2 });
+    expect([run.end, run.switches, metrics(run).lost]).toEqual([18, 8, 0]);
+  });
+
   it('rechnet Umschaltkosten ein', () => {
     const run = simulate(book, { alg: 'rr', q: 1, cost: 1 });
     expect([run.end, run.switches, metrics(run).lost]).toEqual([31, 13, 13]);

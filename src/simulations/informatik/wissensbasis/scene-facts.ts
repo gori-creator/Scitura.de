@@ -208,7 +208,7 @@ export function drawFacts(v: View, r: Rect, s: FactState): void {
     ry += Math.ceil(shown.length / perRow) * (ch + 3) + 6;
   }
   if (sel) {
-    ry += explanation(v, rx, ry, rw, sel, s);
+    ry += explanation(v, rx, ry, rw, sel, s) + (wide ? 0 : 6);
     if (sel.lit.p === 'vorfahre' && !PARENTS.some(([a, b]) => a === sel.lit.a[0] && b === sel.lit.a[1])) {
       const m = { text: v.tr('fBackwards', { a: formula({ p: 'elternteil', a: sel.lit.a }, show), b: formula(sel.lit, show) }), tone: 'no' as const };
       if (ry < r.h - 90 || !wide) ry += banner(v, rx, ry, rw, m) + 6;

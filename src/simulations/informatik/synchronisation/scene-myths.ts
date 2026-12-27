@@ -66,7 +66,8 @@ function evidence(v: View, x: number, y: number, w: number, s: MythState): numbe
     const account = v.tr('account');
     box(v, { x, y, w: half, h });
     line(v, v.tr('mThought'), x + 8, y + 19, half - 14, { size: 13, weight: 700 });
-    codePanel(v, x + 4, y + 28, half - 8, lines([`${account} = ${account} + 10`]), mainColor(v));
+    // Auf dem Handy bricht die Zeile um, statt über den Kasten zu laufen
+    paragraph(v, `${account} = ${account} + 10`, x + 10, y + 30, half - 18, { size: 12.5, mono: true });
     box(v, { x: x + half + 8, y, w: half, h }, { stroke: threadColor(v, 0) });
     line(v, v.tr('mReally'), x + half + 16, y + 19, half - 14, { size: 13, weight: 700 });
     codePanel(v, x + half + 12, y + 28, half - 8, lines([`${old} = ${account}`, `${old} = ${old} + 10`, `${account} = ${old}`]), mainColor(v));
