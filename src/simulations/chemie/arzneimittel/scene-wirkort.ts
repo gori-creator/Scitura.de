@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawSmallCharge, drawSphere } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, noteBox, paragraph, split, T, wrap, type View } from './common';
+import { card, cardTitle, clipTo, label, measure, noteBox, paragraph, split, T, wrap, type View } from './common';
 import { drawAssBall, drawEnzyme, drawMembraneView, drawSiteIcon, drawSubstrate, drawTimeline, type TimelineItem } from './devices';
 import { activeEnzyme, CANDIDATES_PER_DRUG, ENZYME_BLOCKED, ENZYME_RENEW_HALF, PKS_ASS, SITES, STAGES, TOTAL_YEARS, unchargedCount, unchargedFraction, type Site } from './model';
 
@@ -152,12 +152,19 @@ function drawEnzymeSide(v: View, r: Rect, s: WirkState, accent: string): void {
       v.g.fill();
     }
     v.g.restore();
-    label(v, s.hide ? '?' : `${v.fmt.num(frac * 100, 0)} %`, x0 + 8, y + bh / 2, { size: 12.5, weight: 700, halo: true });
+    const pct = s.hide ? '?' : `${v.fmt.num(frac * 100, 0)} %`;
+    // deckende Plakette, damit die Zahl auf dem farbigen Balken lesbar bleibt
+    v.g.save();
+    roundRect(v.g, x0 + 4, y + 3, measure(v, pct, 12.5, 700) + 10, bh - 6, 5);
+    v.g.fillStyle = withAlpha(v.th.bg, 0.94);
+    v.g.fill();
+    v.g.restore();
+    label(v, pct, x0 + 9, y + bh / 2, { size: 12.5, weight: 700 });
     y += bh + 12;
   }
   const lines = [
     s.given
-      ? T(v, `Die Acetylgruppe sitzt dauerhaft in der Tasche. Nach ${v.fmt.num(s.hours, 0)} h bildet die Zelle schon wieder neue Enzyme (Halbwertszeit ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, Modellwert). Blutplättchen können das nicht: Bei ihnen hält die Hemmung an, bis neue Blutplättchen gebildet sind (Tage).`, `The acetyl group stays in the pocket. After ${v.fmt.num(s.hours, 0)} h the cell already makes new enzymes (half-life ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, model value). Platelets cannot: in them the block lasts until new platelets are made (days).`)
+      ? T(v, `Die Acetylgruppe sitzt dauerhaft in der Tasche. ${s.hours < 1 ? 'Ab jetzt bildet die Zelle nach und nach' : `Nach ${v.fmt.num(s.hours, 0)} h hat die Zelle schon wieder`} neue Enzyme${s.hours < 1 ? '' : ' gebildet'} (Halbwertszeit ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, Modellwert). Blutplättchen können das nicht: Bei ihnen hält die Hemmung an, bis neue Blutplättchen gebildet sind (Tage).`, `The acetyl group stays in the pocket. ${s.hours < 1 ? 'From now on the cell gradually makes' : `After ${v.fmt.num(s.hours, 0)} h the cell has already made`} new enzymes (half-life ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, model value). Platelets cannot: in them the block lasts until new platelets are made (days).`)
       : T(v, 'Das Enzym baut aus Arachidonsäure Prostaglandin (Schmerz, Fieber, Entzündung) und Thromboxan (Blutplättchen verkleben). Tippe auf „ASS geben“.', 'The enzyme turns arachidonic acid into prostaglandin (pain, fever, inflammation) and thromboxane (platelets stick together). Press “Give ASA”.'),
   ];
   const noteH = r.h > 330 ? 54 : 0;

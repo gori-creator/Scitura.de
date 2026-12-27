@@ -8471,6 +8471,15 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 | `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
 | `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
 
+- `src/assets/sims/zwischenmolekulare-kraefte/labortisch.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/zwischenmolekulare-kraefte/heizplatte.webp` – Kopie aus `src/assets/sims/teilchenmodell/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/kochsalz.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/essig.webp` – Kopie aus `src/assets/sims/rotkohl/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/ethanol.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/propangasflasche.webp` – Kopie aus `src/assets/sims/alkane/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/laborflasche.webp` – Kopie aus `src/assets/sims/rotkohl/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/tropfflasche.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/kunststoffe/labortisch.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
 - `src/assets/sims/redox-elektronen/labortisch.webp` – Kopie aus `src/assets/sims/neutralisation/`, Prompt dort.
 - `src/assets/sims/redox-elektronen/natrium-chlor.webp` – Kopie aus `src/assets/sims/ionenbindung/`, Prompt dort.
 - `src/assets/sims/redoxreihe/labortisch.webp` – Kopie aus `src/assets/sims/neutralisation/`, Prompt dort.
@@ -8488,6 +8497,11 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original.
 | `konfidenzintervall` | `clipboard` | `src/assets/sims/konfidenzintervall/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 512 × 384 | Spiel und Üben (Umfrage, Prüfung) | gezeichnetes Klemmbrett |
 | `konfidenzintervall` | `dice` | `src/assets/sims/konfidenzintervall/wuerfel.webp` (aus `verteilungen/wuerfel.webp`) | wie dort | Üben: Würfelaufgabe | gezeichnete Würfel |
 
+### Zellen unter dem Mikroskop (zelle-mikroskop)
+
+Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/sims/zelle-mikroskop/`. Mikroskop, Sehfelder, Zellen und Organellen zeichnet die Simulation selbst. Weitere Bilder sind in Runde 191 bestellt (`docs/BILDER-WUNSCHLISTE.md`).
+
+- `src/assets/sims/zelle-mikroskop/wasserpest.webp` – Kopie aus `src/assets/sims/zellatmung-fotosynthese/`, Prompt dort (Schlüssel `wasserpest`; kleines Bild in der Karte zum Präparat Wasserpest-Blatt; Ersatz: gezeichneter Spross).
 ## Biologie: Osmose (`osmose`, 26.12.2026)
 
 Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 192.

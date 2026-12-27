@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Texte und Schlüssel wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus der Rechenlogik.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { caesar, count, factorial } from '../../../sim-core/info';
 import { columnNumbers, columnOrder, columnar, counts, decrypt, encrypt, railFence, skytale, txt, type Arrangement, type Lang, type Txt } from './model';
 import type { ImageKey } from './tiles';
@@ -344,7 +344,7 @@ export const numberAnswer = (task: TransTask, lang: Lang): number => task.answer
 
 /** Antwort prüfen: Auswahl als Nummer 1 … n, sonst eine ganze Zahl. */
 export function checkTask(task: TransTask, input: string, lang: Lang): 'ok' | 'wrong' | 'invalid' {
-  const s = input.trim();
+  const s = joinThousands(input, task.answer).trim();
   if (!/^\d{1,6}$/.test(s)) return 'invalid';
   const x = Number(s);
   if (task.options) {

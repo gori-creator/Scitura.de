@@ -29,7 +29,22 @@ export const biologie: Subject = {
       topics: [
         topic('zellaufbau', L('Aufbau der Zelle', 'Cell structure'), [
           // Nr. 1
-          planned('zelle-mikroskop', L('Zellen unter dem Mikroskop', 'Cells under the microscope'), [5, 11]),
+          {
+            id: 'zelle-mikroskop',
+            status: 'ready',
+            slug: L('zellen-mikroskop', 'cells-microscope'),
+            title: L('Zellen unter dem Mikroskop', 'Cells under the microscope'),
+            summary: L(
+              'Mikroskopiere Zwiebelhaut, Wasserpest, Mundschleimhaut und Bakterien, vergleiche Zellen und ordne Größen.',
+              'Look at onion skin, waterweed, cheek cells and bacteria, compare cells and order sizes.',
+            ),
+            keywords: L(
+              ['Mikroskop', 'Zelle', 'Zellorganellen', 'Zellkern', 'Pflanzenzelle', 'Tierzelle', 'Bakterium', 'Vergrößerung', 'Sehfeld'],
+              ['microscope', 'cell', 'organelles', 'nucleus', 'plant cell', 'animal cell', 'bacterium', 'magnification', 'field of view'],
+            ),
+            grades: [5, 11],
+            kmk: [],
+          },
         ]),
         topic('stofftransport', L('Membran und Stofftransport', 'Membranes and transport'), [
           // Nr. 2
@@ -90,7 +105,21 @@ export const biologie: Subject = {
       topics: [
         topic('zellteilung', L('Zellteilung', 'Cell division'), [
           // Nr. 6
-          planned('mitose', L('Mitose und Zellzyklus', 'Mitosis and the cell cycle'), [9, 12]),
+          {
+            id: 'mitose',
+            status: 'ready',
+            slug: L('mitose', 'mitosis'),
+            title: L('Mitose und Zellzyklus', 'Mitosis and the cell cycle'),
+            summary: L(
+              'Eine Zelle teilt sich stufenlos vom Zellkern bis zu zwei Tochterzellen: Chromosomen und Chromatiden zählen, Uhr des Zellzyklus, Zwiebelwurzel auszählen, Tier- und Pflanzenzelle vergleichen. Mit Aufgaben.',
+              'A cell divides step by step from one nucleus to two daughter cells: count chromosomes and chromatids, clock of the cell cycle, count an onion root, compare animal and plant cells. With tasks.',
+            ),
+            grades: [9, 12],
+            keywords: L(
+              ['Mitose', 'Zellteilung', 'Zellzyklus', 'Chromosom', 'Chromatid', 'Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase', 'Spindel', 'Centriolen', 'Zellplatte', 'DNA-Gehalt', 'S-Phase', 'Kontrollpunkt', 'Zwiebelwurzel'],
+              ['mitosis', 'cell division', 'cell cycle', 'chromosome', 'chromatid', 'interphase', 'prophase', 'metaphase', 'anaphase', 'telophase', 'spindle', 'centrioles', 'cell plate', 'DNA content', 'S phase', 'checkpoint', 'onion root tip'],
+            ),
+          },
           // Nr. 7
           planned('meiose', L('Meiose', 'Meiosis'), [9, 12]),
         ]),

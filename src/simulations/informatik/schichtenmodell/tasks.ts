@@ -3,7 +3,7 @@
  * erhöhtem Niveau. Fälle und Zahlen wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import {
   DST_IP,
   ETH_HEADER,
@@ -318,7 +318,7 @@ export function makeTask(n: number): LayerTask {
 }
 
 export function checkTask(task: LayerTask, answer: string): 'ok' | 'wrong' | 'invalid' {
-  const s = answer.trim().replace(/\s*(%|B|Byte|bytes)$/i, '');
+  const s = joinThousands(answer, task.answer).trim().replace(/\s*(%|B|Byte|bytes)$/i, '');
   if (!/^\d{1,3}(\.\d{3})?$|^\d{1,5}$/.test(s)) return 'invalid';
   const v = Number(s.replace('.', ''));
   if (task.options) return v >= 1 && v <= task.options.length ? (v - 1 === task.answer ? 'ok' : 'wrong') : 'invalid';
