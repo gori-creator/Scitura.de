@@ -30,7 +30,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     y += 18;
   }
   // Lange Strukturformeln dürfen an Bindungen umbrechen, nicht in Atomgruppen.
-  const formulaBreaks = (value: string) => value.replace(/([₂₃₄₅A-Z)])–(?=[A-Z(])/g, '$1– ');
+  const formulaBreaks = (value: string) => value.replace(/([₂₃₄₅A-Z)])–(?=[A-Z(])/g, '$1–\u200b');
   y += paragraph(v, formulaBreaks(loc(v, s.task.question)), x0, y, w, { size: 15, weight: 500 }) + 10;
   if (s.task.options) {
     label(v, v.tr('qHow'), x0, y + 6, { size: 12, color: v.th.muted });

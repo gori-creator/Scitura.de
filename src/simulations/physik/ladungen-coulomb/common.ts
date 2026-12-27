@@ -2,7 +2,7 @@
  * Gemeinsame Zeichenhilfen: Text, Absätze, Meldung, Tabellen, Kugeln
  * und die Aufteilung der Bühne. Farben kommen nur aus dem Farbschema (`th`).
  */
-import { measureSubText, MINUS, roundRect, subText, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
+import { keepTogether, measureSubText, MINUS, roundRect, subText, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
 import { photos, type ImageKey } from './tiles';
 
 export type Lang = 'de' | 'en';
@@ -109,7 +109,7 @@ export function measure(v: View, s: string, size = 13, weight = 400): number {
 export function wrap(v: View, s: string, width: number, size = 13, weight = 400): string[] {
   const lines: string[] = [];
   let line = '';
-  for (const word of s.split(' ')) {
+  for (const word of keepTogether(s).split(' ')) {
     const next = line ? `${line} ${word}` : word;
     if (line && measure(v, next, size, weight) > width) {
       lines.push(line);
