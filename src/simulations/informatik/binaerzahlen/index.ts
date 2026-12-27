@@ -78,6 +78,7 @@ export default defineSimulation({
     {
       key: 'n',
       type: 'number',
+      spoiler: true,
       label: L('Zahl (dezimal)', 'Number (decimal)'),
       min: 0,
       max: 65535,

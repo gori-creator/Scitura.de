@@ -62,10 +62,12 @@ function drawLights(v: View, r: Rect, c: RGB): void {
   g.setLineDash([]);
   g.restore();
   // Werte außen an den Kreisen
-  const lab = (s: string, x: number, y: number) => text(v, s, x, y, { size: 13, weight: 700, align: 'center', base: 'middle', color: 'rgba(255,255,255,0.92)', mono: true });
-  lab(`R ${c.r}`, pts[0][0] - rad * 0.85, pts[0][1] - rad * 0.86);
-  lab(`G ${c.g}`, pts[1][0] + rad * 0.85, pts[1][1] - rad * 0.86);
-  lab(`B ${c.b}`, pts[2][0], Math.min(r.y + r.h - 12, pts[2][1] + rad + 14));
+  const lab = (s: string, x: number, y: number, align: CanvasTextAlign) => text(v, s, x, y, { size: 13, weight: 700, align, base: 'middle', color: 'rgba(255,255,255,0.92)', mono: true });
+  lab(`R ${c.r}`, pts[0][0] - rad * 0.68 - 4, pts[0][1] - rad * 0.88, 'right');
+  lab(`G ${c.g}`, pts[1][0] + rad * 0.68 + 4, pts[1][1] - rad * 0.88, 'left');
+  // unter dem Kreis; ohne Platz im unteren Teil des Kreises, nie auf dem Umriss
+  const below = pts[2][1] + rad + 13;
+  lab(`B ${c.b}`, pts[2][0], below <= r.y + r.h - 9 ? below : pts[2][1] + rad - 15, 'center');
 }
 
 /** Vergrößertes Bildschirmpixel: drei Leuchtstreifen und die gemischte Farbe. */

@@ -5,12 +5,12 @@
  * wertet sie aus. Die Rückmeldung nennt bei falschen Ziffern den Grund; nach
  * der richtigen Antwort oder dem zweiten Versuch erscheint der Rechenweg.
  */
-import { drawBitLamps } from '../../../sim-core/info';
-import { drawBanner, drawPanel, drawWrapped, isNarrow, label, mono, padOf, wrapLines, type Env } from './common';
+import { drawCard, roundRect, withAlpha } from '../../../sim-core';
+import { DIGITS, drawBitLamps, monoFont } from '../../../sim-core/info';
+import { drawBanner, drawPanel, drawWrapped, fitSize, isNarrow, label, mono, padOf, wrapLines, type Env } from './common';
 import { lampGrid } from './scene-lamps';
-import { drawStackTile } from './tiles';
+import { drawSideTile, drawStackTile } from './tiles';
 import { placeValues, power, type Task, type Verdict } from './model';
-import { DIGITS } from '../../../sim-core/info';
 
 export interface PracticeState {
   task: Task;
@@ -33,11 +33,14 @@ export function verdictSentence(v: Verdict, lang: 'de' | 'en'): string {
 export function drawPractice(env: Env, s: PracticeState): void {
   const { g, W, H, theme } = env;
   const narrow = isNarrow(env);
-  const pad = padOf(env);
+  const edge = padOf(env);
+  // Karte um die ganze Aufgabe, darin der Inhalt mit etwas Luft
+  drawCard(g, { x: edge / 2, y: edge / 2, w: W - edge, h: H - edge }, theme, theme.series[0]!);
+  const pad = edge + (narrow ? 6 : 8);
   // Breite Bühne: links Aufgabe und Rückmeldung, rechts eine Merkhilfe (verrät die Lösung nicht)
   const split = !narrow && W >= 720;
   const maxW = split ? Math.round((W - 2 * pad) * 0.56) : Math.min(W - 2 * pad, 820);
-  if (split) drawHelp(env, s.task.type, pad + maxW + 24, pad, W - pad - (pad + maxW + 24), H - pad - 56);
+  if (split) drawHelp(env, s.task.type, pad + maxW + 24, pad, W - pad - (pad + maxW + 24), H - 2 * pad);
   let y = pad;
   const lv = s.task.level === 1 ? env.tx('Grundniveau', 'Basic level') : env.tx('erhöhtes Niveau', 'Advanced level');
   label(env, `${env.tx('Aufgabe', 'Task')} ${s.qn} · ${lv}`, pad, y, { size: narrow ? 13 : 15, weight: 700, color: theme.series[0]! });
@@ -62,14 +65,30 @@ export function drawPractice(env: Env, s: PracticeState): void {
   g.fillStyle = theme.muted;
   y = drawWrapped(env, s.task.format[env.lang], pad, y, maxW, narrow ? 18 : 20) + 2;
 
+  // Antwortfeld: füllt sich beim Tippen
   const ans = s.answer.trim();
+  const boxH = narrow ? 46 : 54;
+  const color = s.verdict?.status === 'correct' ? theme.series[2]! : s.verdict?.status === 'wrong' ? theme.series[1]! : theme.series[0]!;
+  y += 4;
+  g.save();
+  g.fillStyle = withAlpha(color, ans ? (theme.dark ? 0.2 : 0.09) : 0.04);
+  roundRect(g, pad, y, maxW, boxH, 10);
+  g.fill();
+  g.strokeStyle = withAlpha(color, ans ? 1 : 0.55);
+  g.lineWidth = ans ? 2 : 1.5;
+  if (!ans) g.setLineDash([6, 4]);
+  g.stroke();
+  g.restore();
   if (ans) {
-    mono(env, `${env.tx('Deine Antwort', 'Your answer')}: ${ans}`, pad, y, { size: narrow ? 14 : 16, weight: 600 });
-    y += narrow ? 24 : 28;
+    const cap = env.tx('Deine Antwort', 'Your answer');
+    label(env, cap, pad + 14, y + boxH / 2 - 8, { size: 13 });
+    g.font = `500 13px ${theme.font}`;
+    const room = maxW - 44 - g.measureText(cap).width;
+    mono(env, ans, pad + maxW - 14, y + boxH / 2 + 1, { size: fitSize(g, ans, room, narrow ? 22 : 26, 11, (n) => monoFont(n, 700)), weight: 700, align: 'right', base: 'middle' });
   } else {
-    label(env, env.tx('Tippe deine Antwort unten ein und wähle „Prüfen“.', 'Type your answer below and choose “Check”.'), pad, y, { size: narrow ? 13 : 14 });
-    y += narrow ? 24 : 28;
+    label(env, env.tx('Antwort unten eintippen, dann „Prüfen“', 'Type your answer below, then “Check”'), pad + 14, y + boxH / 2 - 8, { size: 13 });
   }
+  y += boxH + 12;
 
   const bsize = narrow ? 13 : 15;
   if (s.verdict) {
@@ -90,18 +109,29 @@ export function drawPractice(env: Env, s: PracticeState): void {
         g.textAlign = 'left';
         g.textBaseline = 'top';
         lines.forEach((l, i) => g.fillText(l, pad + 12, y + 9 + i * lh));
+        y += h + 8;
       }
     }
+  }
+
+  // Freier Platz: am Handy die Merkhilfe, am PC ein Foto aus dem Alltag
+  const free = H - edge - 56 - y;
+  if (!split) {
+    if (!s.verdict && free >= 230) drawHelp(env, s.task.type, pad, y, W - 2 * pad, Math.min(free, 330));
+  } else if (free >= 110) {
+    const ph = Math.min(150, free - 10);
+    drawSideTile(env, 'abakus', pad, H - edge - 52 - ph, ph, 150);
   }
 
   // Verlauf der letzten Aufgaben: ✓ richtig im ersten Versuch, ✗ nicht
   const last = s.history.slice(-10);
   const cw = 22;
-  const x0 = W / 2 - (last.length * cw) / 2 + cw / 2;
+  const mid = split ? pad + maxW / 2 : W / 2;
+  const x0 = mid - (last.length * cw) / 2 + cw / 2;
   last.forEach((ok, i) => {
-    mono(env, ok ? '✓' : '✗', x0 + i * cw, H - 16, { size: 15, weight: 700, color: ok ? theme.series[2]! : theme.series[1]!, align: 'center', base: 'middle' });
+    mono(env, ok ? '✓' : '✗', x0 + i * cw, H - edge - 10, { size: 15, weight: 700, color: ok ? theme.series[2]! : theme.series[1]!, align: 'center', base: 'middle' });
   });
-  if (last.length) label(env, env.tx('Letzte Aufgaben', 'Recent tasks'), W / 2, H - 42, { size: 11, align: 'center' });
+  if (last.length) label(env, env.tx('Letzte Aufgaben', 'Recent tasks'), mid, H - edge - 36, { size: 12, align: 'center' });
 }
 
 /**
