@@ -50,7 +50,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `freie-enthalpie` | B | Dicht, aber ordentlich; beim Regler verdeckt eine Zahl die Achse · Ü | Beschriftung freistellen | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
 | `galvanische-zelle` | B | Ansicht 2: Hinweis liegt über den Teilchen, Diagramme am Anfang leer | Hinweis verschieben, Vorschaukurve | fertig | [957](https://github.com/gori-creator/Scitura.de/pull/957) |
 | `gefahrstoffe` | B | Ansicht 3 unten leer | Platz nutzen | fertig | [980](https://github.com/gori-creator/Scitura.de/pull/980) |
-| `gleichgewicht` | B | Karten in Ansicht 1 und 4 halb leer · Ü | Karten passend zum Inhalt | fertig auf `ansicht/loeslichkeit` | |
+| `gleichgewicht` | B | Karten in Ansicht 1 und 4 halb leer · Ü | Karten passend zum Inhalt | fertig | [1004](https://github.com/gori-creator/Scitura.de/pull/1004) |
 | `haber-bosch` | B | Druckangaben liegen auf den Kurven · Ü | Beschriftung an den Rand | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `halbleiter-solarzelle` | A | – | – | bleibt | |
 | `hess` | B | Stoffnamen liegen auf den Linien, Ansicht 2 rechts leer | Namen über die Linien setzen | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
@@ -70,15 +70,15 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `leitfaehigkeitstitration` | B | Anzeige und Name des Messgeräts überdecken sich · Ü | Texte freistellen | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `leuchtmittel` | B | Ansicht 3: Lampe nur als Kreis | Echte Lampe zeigen | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
 | `loesen-diffusion` | B | Diagramm am Anfang leer, Zylinder flach · Ü | Gefäße plastisch, Beschriftung freistellen (Diagramm füllt sich von selbst) | fertig | [966](https://github.com/gori-creator/Scitura.de/pull/966) |
-| `loeslichkeitsprodukt` | B | Karten halb leer · Ü | Karten passend zum Inhalt | fertig auf `ansicht/loeslichkeit` | |
+| `loeslichkeitsprodukt` | B | Karten halb leer · Ü | Karten passend zum Inhalt | fertig | [1004](https://github.com/gori-creator/Scitura.de/pull/1004) |
 | `luft` | C | Ansicht 1 und 6 fast leer, Kerzenversuch nur als Rahmen | Luft als Gasglas mit Teilchen, Kerze unter echtem Glas | fertig | [944](https://github.com/gori-creator/Scitura.de/pull/944) |
 | `massenerhaltung` | B | Ansicht 2 schlicht · Ü | Gefäß und Waage wie in Ansicht 1 | fertig | [966](https://github.com/gori-creator/Scitura.de/pull/966) |
 | `massenspektrometrie` | B | Ansicht 2 und 4 mit freien Flächen · Ü | Platz nutzen | fertig | [967](https://github.com/gori-creator/Scitura.de/pull/967) |
 | `metallbindung` | A | – | – | bleibt | |
 | `metallgewinnung` | B | Konverter schlicht, Recycling nur Pfeile · Ü | Konverter plastisch, Fotos im Kreislauf | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
 | `molares-volumen` | C | Ballons klein, Karten halb leer · Ü | Größere Ballons vor Himmel, Waage auf dem Labortisch | fertig | [941](https://github.com/gori-creator/Scitura.de/pull/941) |
-| `molekuelgeometrie` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | fertig auf `ansicht/loeslichkeit` | |
-| `nachhaltigkeit` | B | Ansicht 1 unten leer | Platz nutzen | fertig auf `ansicht/loeslichkeit` | |
+| `molekuelgeometrie` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | fertig | [1004](https://github.com/gori-creator/Scitura.de/pull/1004) |
+| `nachhaltigkeit` | B | Ansicht 1 unten leer | Platz nutzen | fertig | [1004](https://github.com/gori-creator/Scitura.de/pull/1004) |
 | `nachweise` | C | Dünnes Glas auf leerer Fläche · Ü | Laborszene mit Ständer, Flaschen und Brenner | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
 | `naehrstoffe` | A | – | – | bleibt | |
 | `nanomaterialien` | B | Ansicht 4 und 5 mit freien Flächen, Skala überdeckt | Skala entzerren, Flasche größer | fertig | [967](https://github.com/gori-creator/Scitura.de/pull/967) |
@@ -89,7 +89,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `oxidation-alkohole` | C | Glas und Formel klein, sonst leer · Ü | Brenner, Kupferdraht und Glas groß auf dem Labortisch | fertig | [946](https://github.com/gori-creator/Scitura.de/pull/946) |
 | `oxidationszahlen` | B | Karten in Ansicht 1 und 4 halb leer | Platz nutzen | fertig | [978](https://github.com/gori-creator/Scitura.de/pull/978) |
 | `periodensystem` | B | Ansicht 5: Zeile am oberen Rand überdeckt Zahlen | Zeile versetzen | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
-| `ph-wert` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | fertig auf `ansicht/loeslichkeit` | |
+| `ph-wert` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | fertig | [1004](https://github.com/gori-creator/Scitura.de/pull/1004) |
 | `polaritaet` | B | Ladungszeichen überdecken sich vereinzelt · Ü | Abstände | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
 | `polykondensation` | B | Ansicht 3: Kolben nur als Umriss | Glasgeräte plastisch | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
 | `polymerisation` | B | Ansicht 1 und 2: Formeln klein, Platz leer | Formeln größer, Fotos der Produkte | fertig | [1003](https://github.com/gori-creator/Scitura.de/pull/1003) |
