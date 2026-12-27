@@ -11258,6 +11258,24 @@ Zweig `bilder/r208-<lauf>`, Steckbrief `docs/biologie/steckbriefe/raeuber-beute.
 
 **Titelbild** `raeuber-beute.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a fox and a hare on a meadow, above them two smooth wave-shaped curves, the second one shifted to the right
 
+## Runde 196 · Biologie: Bilder für `dna-replikation` · offen (27.12.2026)
+
+Zweig `bilder/r196-<lauf>`, Steckbrief `docs/biologie/steckbriefe/dna-replikation.md`. Helix, Stränge, Enzyme, Röhrchen mit Banden und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `erdbeer-dna.webp` | 384 × 512 | transparent | Lernmaterial/Doppelhelix, echte DNA-Fäden | gezeichnete Helix |
+| 2 | `zentrifuge.webp` | 512 × 384 | transparent | Meselson und Stahl, neben den Röhrchen | gezeichnete Röhrchen |
+
+**Prompts**
+
+1. > A glass test tube with reddish strawberry pulp liquid at the bottom, a clear alcohol layer on top and whitish stringy DNA threads floating at the boundary, two fresh strawberries beside the tube
+2. > A laboratory benchtop centrifuge with the lid open, showing the rotor with empty tube holders
+
+**Titelbild** `dna-replikation.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a large right-handed DNA double helix opening into two strands at one end, each strand being completed with a new strand in a second colour
+
 ## Runde 194 · Biologie: Bild für `meiose` · offen (27.12.2026)
 
 Zweig `bilder/r194-<lauf>`, Steckbrief `docs/biologie/steckbriefe/meiose.md`. Zellen, Chromosomen, Spindel und alle Zahlen zeichnet die Simulation selbst; höchstens ein Foto.

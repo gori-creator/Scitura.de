@@ -157,7 +157,21 @@ export const biologie: Subject = {
         ]),
         topic('molekulargenetik', L('Molekulargenetik', 'Molecular genetics'), [
           // Nr. 9
-          planned('dna-replikation', L('DNA: Aufbau und Verdopplung', 'DNA: structure and replication'), [9, 12]),
+          {
+            id: 'dna-replikation',
+            status: 'ready',
+            slug: L('dna-replikation', 'dna-replication'),
+            title: L('DNA: Aufbau und Verdopplung', 'DNA: structure and replication'),
+            summary: L(
+              'Drehbare Doppelhelix, Basen paaren, laufende Replikationsgabel mit Leit- und Folgestrang, Meselson-Stahl-Versuch, Größen der DNA und Aufgaben.',
+              'Rotatable double helix, pairing bases, a running replication fork with leading and lagging strand, the Meselson–Stahl experiment, sizes of DNA and tasks.',
+            ),
+            keywords: L(
+              ['DNA', 'Doppelhelix', 'Basenpaarung', 'Nukleotid', 'Replikation', 'semikonservativ', 'Okazaki', 'Polymerase', 'Meselson-Stahl', 'Chargaff', 'Chromosom'],
+              ['DNA', 'double helix', 'base pairing', 'nucleotide', 'replication', 'semiconservative', 'Okazaki', 'polymerase', 'Meselson–Stahl', 'Chargaff', 'chromosome'],
+            ),
+            grades: [9, 12],
+          },
           // Nr. 10
           planned('proteinbiosynthese', L('Vom Gen zum Protein', 'From gene to protein'), [9, 12]),
         ]),
