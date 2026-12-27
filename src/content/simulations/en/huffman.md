@@ -51,7 +51,7 @@ Altogether that is **23 bits**. A **fixed length** gives every character the sam
 
 **Calculation trick:** Add the numbers in all new nodes: 2 + 4 + 6 + 11 = 23. That is exactly the number of bits.
 
-The **average code length** tells you how many bits a character needs on average: 23 : 11 is about **2.09 bits**.
+The **average code length** tells you how many bits a character needs on average: 23 ÷ 11 is about **2.09 bits**.
 
 **Ties:** If several trees have the same number, you may choose. In ABRAKADABRA you can, after the first step, also join B with the node made of D and K. Then the codes are A = 0, R = 10, B = 110, D = 1110, K = 1111. The codes look different and even have different lengths, but it is **23 bits** again. [The other tree](?mode=baum&tx=ABRAKADABRA&bm=23154607)
 
@@ -227,7 +227,7 @@ With K = 0, O = 10, A = 11 you get **01101110**, that is **8 bits**.
 
 <details><summary>Solution</summary>
 
-The new nodes are 2, 5, 7 and 12, **26 bits** altogether instead of 36. On average that is 26 : 12, so about **2.17 bits** per character.
+The new nodes are 2, 5, 7 and 12, **26 bits** altogether instead of 36. On average that is 26 ÷ 12, so about **2.17 bits** per character.
 
 </details>
 
@@ -251,7 +251,7 @@ The bits are 01000. **3 texts** fit: ABCA, ABAC and ABAAA.
 
 <details><summary>Solution</summary>
 
-**More than half.** On average it is 1.38 instead of 3 bits, that is 54 % less.
+**More than half.** On average it is 1.38 instead of 3 bits, that is 54% less.
 
 </details>
 
@@ -259,7 +259,7 @@ The bits are 01000. **3 texts** fit: ABCA, ABAC and ABAAA.
 
 <details><summary>Solution</summary>
 
-A gets 1 bit, one character 2 bits and two characters 3 bits: 20 + 10 + 15 + 15 = 60 bits. 60 : 35 is about **1.71 bits** instead of 2.
+A gets 1 bit, one character 2 bits and two characters 3 bits: 20 + 10 + 15 + 15 = 60 bits. 60 ÷ 35 is about **1.71 bits** instead of 2.
 
 </details>
 

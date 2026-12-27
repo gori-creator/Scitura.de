@@ -1,14 +1,14 @@
 ---
-description: "Tell analog from digital, sample and quantise curves, spot wrong tones when the sampling rate is too low and calculate the size of a recording."
+description: "Tell analogue from digital, sample and quantise curves, spot wrong tones when the sampling rate is too low and calculate the size of a recording."
 ---
 
 ## From sound to numbers
 
 You speak into your phone. It does not store a curve but numbers. How does that work?
 
-**Analog** means without steps: any value in between is possible. The column in a liquid thermometer can have any height. **Digital** means: there are only separate values that can be counted. A digital alarm clock shows 07:15 or 07:16, with nothing in between.
+**Analogue** means without steps: any value in between is possible. The column in a liquid thermometer can have any height. **Digital** means: there are only separate values that can be counted. A digital alarm clock shows 07:15 or 07:16, with nothing in between.
 
-An analog curve becomes a digital one in two steps:
+An analogue curve becomes a digital one in two steps:
 
 1. **Sampling:** The value is measured only at separate points in time. The **sampling rate** says how often per second. Its unit is **hertz** (Hz): 1000 Hz means 1000 samples per second. Hertz also measures the **frequency** of a tone, that is, its vibrations per second.
 2. **Quantising:** Every sample is rounded to a **level**. The number of the level is stored with **bits**, which are zeros and ones. The number of bits per sample is called the **bit depth**.
@@ -19,26 +19,26 @@ If you measure too rarely, a wrong, lower tone appears on playback. This is call
 
 ## The six views
 
-- **Analog or digital?** Ten cards from everyday life. Tap “analog” or “digital”. “Next card” moves on, “Clear answers” starts again.
+- **Analogue or digital?** Ten cards from everyday life. Tap “analogue” or “digital”. “Next card” moves on, “Clear answers” starts again.
 - **Sampling:** Choose the “Curve” and the “Number of samples”. Tap a sample point or use “Next sample”. Under “Fill the gaps” you choose “Staircase” or “join with lines”.
 - **Quantising:** In addition choose the “Bit depth” from 1 to 8.
 - **Measured too rarely:** Choose the “Frequency of the tone” and the “Samples per second”.
 - **File size:** Choose “Sampling rate”, “Bit depth”, “Channels” and “Duration”.
 - **Practice:** Twelve kinds of tasks on two levels. Tap an answer or enter it under “Your answer”, then “Check”. “Next task” moves on.
 
-## Analog or digital?
+## Analogue or digital?
 
 Ask yourself for every card: are there values in between? A staircase has only whole steps. You stand on step 3 or 4, never on 3.5. So it is digital, although it needs no electricity.
 
-Analog does not mean old or inaccurate. Digital does not mean electric and not automatically more accurate. All that matters is whether the values are without steps. [The staircase](?mode=zuordnen&di=6) · [The vinyl record](?mode=zuordnen&di=3)
+Analogue does not mean old or inaccurate. Digital does not mean electric and not automatically more accurate. All that matters is whether the values are without steps. [The staircase](?mode=zuordnen&di=6) · [The vinyl record](?mode=zuordnen&di=3)
 
 ## Sampling
 
 There are four curves: “Pure tone” (200 Hz), “Sound made of two tones” (200 Hz and 500 Hz), “Temperature over a day” and “Heartbeat”. All curves are made up. The heartbeat is strongly simplified and not suitable for medical statements.
 
-The blue line is the analog curve. The dots are the samples. Only they are stored. The simulation fills the gaps with a **staircase**: the old value holds until a new one arrives. Or it joins the dots with straight lines. Both are only a guess. [Staircase](?mode=abtasten&sc=ton&sn=16&sk=3) · [Joined with lines](?mode=abtasten&sc=ton&sn=16&sk=3&sf=linie)
+The blue line is the analogue curve. The dots are the samples. Only they are stored. The simulation fills the gaps with a **staircase**: the old value holds until a new one arrives. Or it joins the dots with straight lines. Both are only a guess. [Staircase](?mode=abtasten&sc=ton&sn=16&sk=3) · [Joined with lines](?mode=abtasten&sc=ton&sn=16&sk=3&sf=linie)
 
-On the right you see “Highest value of the curve”, “Highest sample” and “Average deviation”. For the tone with 16 samples the staircase differs on average by 11.3 % of the scale, the straight lines only by 2.4 %.
+On the right you see “Highest value of the curve”, “Highest sample” and “Average deviation”. For the tone with 16 samples the staircase differs on average by 11.3% of the scale, the straight lines only by 2.4%.
 
 ### The narrow peak
 
@@ -58,7 +58,7 @@ With b bits there are 2 · 2 · … · 2 levels (b factors), in short 2 to the p
 
 The numbers start at 0. The number is stored as a [binary number](../binary-numbers/) with b bits. With 3 bits, level 6 is for example 110.
 
-The **rounding error** is the difference between sample and level. It is at most half as large as the “Distance between levels”. For the tone with 3 bits the levels are 28.57 % apart. So the error is at most 14.29 %. [2 bits](?mode=quant&sc=ton&sn=16&sk=2&sb=2) · [3 bits](?mode=quant&sc=ton&sn=16&sk=2&sb=3) · [8 bits](?mode=quant&sc=klang&sn=32&sk=5&sb=8)
+The **rounding error** is the difference between sample and level. It is at most half as large as the “Distance between levels”. For the tone with 3 bits the levels are 28.57% apart. So the error is at most 14.29%. [2 bits](?mode=quant&sc=ton&sn=16&sk=2&sb=2) · [3 bits](?mode=quant&sc=ton&sn=16&sk=2&sb=3) · [8 bits](?mode=quant&sc=klang&sn=32&sk=5&sb=8)
 
 Every extra bit doubles the number of levels. Sampling rate and bit depth are two different things: one divides up time, the other divides up the values.
 
@@ -137,7 +137,7 @@ The two columns are the same. From the samples alone nobody can tell which tone 
 | Mistake | What is right |
 |---|---|
 | “Digital means electric.” | It means: only separate values. |
-| “Analog means old or inaccurate.” | It means: without steps. |
+| “Analogue means old or inaccurate.” | It means: without steps. |
 | “The file contains the whole curve.” | It contains only the samples. |
 | “Digital is always more accurate.” | With 2 bits there are only 4 levels. |
 | “Sampling rate and bit depth are the same.” | One divides up time, the other the values. |
@@ -151,7 +151,7 @@ Think first. Then open the link. If the results are covered, tap “Reveal” un
 
 **Basic level**
 
-**1. Staircase.** Is the height of the steps of a staircase analog or digital? Give a reason. [Go to the task](?mode=zuordnen&di=6&_hide=1)
+**1. Staircase.** Is the height of the steps of a staircase analogue or digital? Give a reason. [Go to the task](?mode=zuordnen&di=6&_hide=1)
 
 <details><summary>Solution</summary>
 
@@ -163,7 +163,7 @@ Think first. Then open the link. If the results are covered, tap “Reveal” un
 
 <details><summary>Solution</summary>
 
-The hand is **analog**: it passes through every position in between. The alarm clock is **digital**: after 07:15 comes 07:16 at once.
+The hand is **analogue**: it passes through every position in between. The alarm clock is **digital**: after 07:15 comes 07:16 at once.
 
 </details>
 
@@ -171,7 +171,7 @@ The hand is **analog**: it passes through every position in between. The alarm c
 
 <details><summary>Solution</summary>
 
-The staircase switches between 0 %, 90 %, 0 % and −90 %. It is very coarse: it differs by 22.5 % on average. But here the peaks are hit exactly. The sampling rate of 800 Hz is more than 2 · 200 Hz. A device with a suitable filter could produce the tone again.
+The staircase switches between 0%, 90%, 0% and −90%. It is very coarse: it differs by 22.5% on average. But here the peaks are hit exactly. The sampling rate of 800 Hz is more than 2 · 200 Hz. A device with a suitable filter could produce the tone again.
 
 </details>
 
@@ -183,11 +183,11 @@ The staircase switches between 0 %, 90 %, 0 % and −90 %. It is very coarse: it
 
 </details>
 
-**5. Rounding.** Sample 2 shows 63.6 %. The 3-bit levels go from −100 % to 100 % in steps of 28.57 %. What is the number of the nearest level? How is it stored? [Go to the task](?mode=quant&sc=ton&sn=16&sk=2&sb=3&_hide=1)
+**5. Rounding.** Sample 2 shows 63.6%. The 3-bit levels go from −100% to 100% in steps of 28.57%. What is the number of the nearest level? How is it stored? [Go to the task](?mode=quant&sc=ton&sn=16&sk=2&sb=3&_hide=1)
 
 <details><summary>Solution</summary>
 
-The nearest level is at 71.43 %. It has number **6** (counted from 0) and is stored as **110**. The rounding error is about 7.8 %.
+The nearest level is at 71.43%. It has number **6** (counted from 0) and is stored as **110**. The rounding error is about 7.8%.
 
 </details>
 
@@ -195,7 +195,7 @@ The nearest level is at 71.43 %. It has number **6** (counted from 0) and is sto
 
 <details><summary>Solution</summary>
 
-8000 · 8 · 1 · 60 : 8 = 480,000 bytes, so **480 kB**.
+8000 · 8 · 1 · 60 ÷ 8 = 480,000 bytes, so **480 kB**.
 
 </details>
 
@@ -221,7 +221,7 @@ The highest sample is only **0.19 mV**. 16 samples hit the peak by chance, 24 mi
 
 <details><summary>Solution</summary>
 
-16 levels have 15 gaps: 30 : 15 = 2 °C. 20.7 °C becomes 20 °C, which is level 10, stored as **1010**. The error is at most half a level, so **1 °C**.
+16 levels have 15 gaps: 30 ÷ 15 = 2 °C. 20.7 °C becomes 20 °C, which is level 10, stored as **1010**. The error is at most half a level, so **1 °C**.
 
 </details>
 
@@ -245,7 +245,7 @@ A tone of **300 Hz**. It is the difference 1000 − 700. More than 1400 samples 
 
 <details><summary>Solution</summary>
 
-44,100 · 16 · 2 · 180 : 8 = 31,752,000 bytes, so about **31.8 MB**.
+44,100 · 16 · 2 · 180 ÷ 8 = 31,752,000 bytes, so about **31.8 MB**.
 
 </details>
 
@@ -263,11 +263,11 @@ Voice messages, music, phone calls and videos are stored like this. Sensors in w
 
 ## For teachers
 
-**Use:** Intended for years 7 to 10 and upper secondary. Sorting and sampling need no prior knowledge. Binary numbers help with storing as bit sequences, calculating with bytes helps with the file size.
+**Use:** Intended for grades 7 to 10 and upper secondary. Sorting and sampling need no prior knowledge. Binary numbers help with storing as bit sequences, calculating with bytes helps with the file size.
 
 **Learning goals:**
 
-1. Tell analog quantities from digital ones.
+1. Tell analogue quantities from digital ones.
 2. Explain that sampling measures only at separate points in time.
 3. Explain how quantising rounds and stores values as bit sequences.
 4. Show with examples that the sampling rate must be more than twice the highest frequency.

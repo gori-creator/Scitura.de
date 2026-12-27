@@ -58,6 +58,7 @@ export function moveMessage(tv: Tv, s: MoveView): Message {
   const doc = nodeOr(s.before, DOC).name[lang];
   const pic = nodeOr(s.before, PICTURE).name[lang];
   if (s.hidden) return { text: tr('mHidden', { d: doc, p: pic }), tone: 'info' };
+  if (s.hit === null && s.doc !== DOC) return { text: tr('mCopyBroken'), tone: 'no' };
   if (s.hit === null) return { text: tr('mBroken', { d: doc, p: pic }), tone: 'no' };
   if (s.hit === copyId(PICTURE)) return { text: tr('mToCopy', { p: pic }), tone: 'ok' };
   if (s.doc !== DOC) return { text: tr('mToOld', { p: pic }), tone: 'ok' };

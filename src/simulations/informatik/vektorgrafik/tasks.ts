@@ -5,7 +5,6 @@
 import { joinThousands, seededRandom } from '../../../sim-core';
 import { txt, type Txt } from '../../../sim-core/info';
 import { COLORS, contains, fresh, svgLine, type Kind, type Shape } from './drawing';
-import { SUB } from './raster';
 
 export const TASK_COUNT = 12;
 export const BASIC = 6;
@@ -58,7 +57,12 @@ const both = (s: string): Txt => txt(s, s);
 const CLASS: Record<Kind, readonly [string, string]> = { k: ['Kreis', 'circle'], r: ['Rechteck', 'rectangle'], d: ['Dreieck', 'triangle'], l: ['Linie', 'line'] };
 const PLURAL: Record<Kind, readonly [string, string]> = { k: ['Kreise', 'circles'], r: ['Rechtecke', 'rectangles'], d: ['Dreiecke', 'triangles'], l: ['Linien', 'lines'] };
 const COLOR_DE = ['weiß', 'gelb', 'orange', 'rot', 'grün', 'blau', 'braun', 'grau', 'schwarz'] as const;
-const num = (n: number): Txt => txt(n.toLocaleString('de-DE'), n.toLocaleString('en-US'));
+const COLOR_EN = COLORS.map(([name]) => (name === 'gray' ? 'grey' : name));
+/** Zahl wie in den Ansichten: erst ab fünf Stellen gruppiert. */
+const num = (n: number): Txt => {
+  const o = { useGrouping: n >= 10_000 };
+  return txt(n.toLocaleString('de-DE', o).replace(/\./g, '\u202f'), n.toLocaleString('en-GB', o));
+};
 
 /* ---------------- Grundniveau ---------------- */
 /** Wie viele Objekte einer Klasse hat die Zeichnung? */
@@ -70,7 +74,7 @@ function kindCount(rand: Rand): Draft {
     question: txt(`Die Liste beschreibt eine Zeichnung. Wie viele ${PLURAL[kind][0]} hat sie?`, `The list describes a drawing. How many ${PLURAL[kind][1]} does it have?`),
     figure: kinds.map((k) => {
       const c = int(rand, 1, 8);
-      return txt(`${CLASS[k][0]}, ${COLOR_DE[c]}`, `${CLASS[k][1]}, ${COLORS[c]![0]}`);
+      return txt(`${CLASS[k][0]}, ${COLOR_DE[c]}`, `${CLASS[k][1]}, ${COLOR_EN[c]!}`);
     }),
     answer: n,
     solution: txt(`Klasse ${CLASS[kind][0].toUpperCase()}: ${n} ${n === 1 ? 'Objekt' : 'Objekte'} von insgesamt ${kinds.length}.`, `Class ${CLASS[kind][1].toUpperCase()}: ${n} ${n === 1 ? 'object' : 'objects'} out of ${kinds.length}.`),
@@ -260,20 +264,21 @@ function kindBytes(rand: Rand): Draft {
 }
 /** Kantenglättung: Anteil in Prozent. */
 function kindShare(rand: Rand): Draft {
-  const all = SUB * SUB;
-  const k = 4 * int(rand, 1, 3);
+  // Wie in der Ansicht 4 × 4 Messpunkte oder feiner 5 × 5; das Ergebnis ist immer ganz
+  const all = pick([16, 25], rand);
+  const k = all === 16 ? 4 * int(rand, 1, 3) : int(rand, 2, 23);
   const free = int(rand, 0, 1) === 1;
   return {
     question: free
       ? txt(
           `Von den ${all} Messpunkten eines Pixels liegen ${all - k} außerhalb der Form. Zu wie viel Prozent wird der Pixel gefärbt?`,
-          `Of the ${all} sample points of a pixel, ${all - k} lie outside the shape. By how many percent is the pixel coloured?`,
+          `Of the ${all} sample points of a pixel, ${all - k} lie outside the shape. What percentage of the full colour does the pixel get?`,
         )
-      : txt(`Von den ${all} Messpunkten eines Pixels liegen ${k} in der Form. Zu wie viel Prozent wird der Pixel gefärbt?`, `Of the ${all} sample points of a pixel, ${k} lie inside the shape. By how many percent is the pixel coloured?`),
+      : txt(`Von den ${all} Messpunkten eines Pixels liegen ${k} in der Form. Zu wie viel Prozent wird der Pixel gefärbt?`, `Of the ${all} sample points of a pixel, ${k} lie inside the shape. What percentage of the full colour does the pixel get?`),
     answer: (100 * k) / all,
     solution: txt(
       `${free ? `${all} − ${all - k} = ${k} liegen in der Form. ` : ''}${k} von ${all} sind ${(100 * k) / all} %.`,
-      `${free ? `${all} − ${all - k} = ${k} lie inside the shape. ` : ''}${k} out of ${all} is ${(100 * k) / all} %.`,
+      `${free ? `${all} − ${all - k} = ${k} lie inside the shape. ` : ''}${k} out of ${all} is ${(100 * k) / all}%.`,
     ),
   };
 }
@@ -334,18 +339,18 @@ function kindSvg(rand: Rand): Draft {
     question: round
       ? txt(
           `Welche Zeile zeichnet einen Kreis in der Farbe ${COLOR_DE[color]} mit Mittelpunkt x = ${x}, y = ${y} und Durchmesser ${2 * c}?`,
-          `Which line draws a circle in the colour ${COLORS[color]![0]} with centre x = ${x}, y = ${y} and diameter ${2 * c}?`,
+          `Which line draws a circle in the colour ${COLOR_EN[color]!} with centre x = ${x}, y = ${y} and diameter ${2 * c}?`,
         )
       : txt(
           `Welche Zeile zeichnet ein Rechteck in der Farbe ${COLOR_DE[color]}, Ecke bei x = ${x}, y = ${y}, ${c} breit und ${d} hoch?`,
-          `Which line draws a rectangle in the colour ${COLORS[color]![0]}, corner at x = ${x}, y = ${y}, ${c} wide and ${d} high?`,
+          `Which line draws a rectangle in the colour ${COLOR_EN[color]!}, corner at x = ${x}, y = ${y}, ${c} wide and ${d} high?`,
         ),
     ...choice(
       [s, ...wrong].map((o) => both(svgLine(o))),
       rand,
     ),
     solution: round
-      ? txt(`cx und cy sind der Mittelpunkt, r ist der Radius: ${2 * c} : 2 = ${c}.`, `cx and cy are the centre, r is the radius: ${2 * c} : 2 = ${c}.`)
+      ? txt(`cx und cy sind der Mittelpunkt, r ist der Radius: ${2 * c} : 2 = ${c}.`, `cx and cy are the centre, r is the radius: ${2 * c} ÷ 2 = ${c}.`)
       : txt('x und y sind die Ecke oben links, width ist die Breite, height die Höhe.', 'x and y are the top left corner, then come width and height.'),
   };
 }
@@ -421,7 +426,7 @@ export function makeTask(n: number): Task {
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 export function checkTask(task: Task, answer: string): Verdict {
   answer = joinThousands(answer, task.answer);
-  const raw = answer.trim();
+  const raw = answer.replace(/%\s*$/, '').trim();
   if (!/^\d+$/.test(raw)) return 'invalid';
   const n = Number(raw);
   if (task.options) return n < 1 || n > task.options.length ? 'invalid' : n - 1 === task.answer ? 'ok' : 'wrong';

@@ -240,21 +240,21 @@ export const informatik: Subject = {
             ),
           },
         ]),
-        topic('digitalisierung', L('Analog und digital', 'Analog and digital'), [
+        topic('digitalisierung', L('Analog und digital', 'Analogue and digital'), [
           // Nr. 48 in docs/INFORMATIK-PLAN.md
           {
             id: 'abtasten',
             status: 'ready',
             slug: L('analog-und-digital', 'analog-and-digital'),
-            title: L('Analog und digital: Abtasten und Quantisieren', 'Analog and digital: sampling and quantising'),
+            title: L('Analog und digital: Abtasten und Quantisieren', 'Analogue and digital: sampling and quantising'),
             summary: L(
               'Ordne Dinge aus dem Alltag nach analog und digital. Taste einen Ton, einen Klang, eine Temperaturkurve oder einen Herzschlag ab, wähle Abtastrate und Bittiefe und beobachte Treppenkurve, Rundungsfehler und falsche Töne. Berechne die Größe einer Aufnahme und übe mit Aufgaben auf zwei Niveaus.',
-              'Sort everyday things into analog and digital. Sample a tone, a sound, a temperature curve or a heartbeat, choose sampling rate and bit depth and watch the staircase, rounding errors and wrong tones. Calculate the size of a recording and practise with tasks on two levels.',
+              'Sort everyday things into analogue and digital. Sample a tone, a sound, a temperature curve or a heartbeat, choose sampling rate and bit depth and watch the staircase, rounding errors and wrong tones. Calculate the size of a recording and practise with tasks on two levels.',
             ),
             grades: [7, 12],
             keywords: L(
               ['analog', 'digital', 'Digitalisierung', 'Abtasten', 'Abtastrate', 'Sampling', 'Quantisieren', 'Bittiefe', 'Messwert', 'Stufe', 'Rundungsfehler', 'Aliasing', 'Abtasttheorem', 'Audio', 'Ton', 'CD', 'Sensor', 'Analog-Digital-Wandler', 'Dateigröße'],
-              ['analog', 'digital', 'digitisation', 'sampling', 'sampling rate', 'quantising', 'bit depth', 'sample', 'level', 'rounding error', 'aliasing', 'sampling theorem', 'audio', 'tone', 'CD', 'sensor', 'analog-to-digital converter', 'file size'],
+              ['analogue', 'analog', 'digital', 'digitisation', 'sampling', 'sampling rate', 'quantising', 'bit depth', 'sample', 'level', 'rounding error', 'aliasing', 'sampling theorem', 'audio', 'tone', 'CD', 'sensor', 'analogue-to-digital converter', 'file size'],
             ),
           },
         ]),

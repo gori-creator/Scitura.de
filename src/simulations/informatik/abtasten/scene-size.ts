@@ -55,7 +55,7 @@ export function drawSize(v: View, r: Rect, s: SizeView): void {
   y += rows.length * rowH + 20;
   heading(v, tr('gCalc'), 8, y + 11);
   const product = `${fmt.num(s.rec.rate, 0)} · ${s.rec.bits} · ${s.rec.channels} · ${fmt.num(s.rec.seconds, 0)}`;
-  y += 18 + paragraph(v, `${product} : 8 = ${s.hidden ? '?' : fmt.num(s.bytes, 0)} ${tr('gByte')}`, 8, y + 18, w, { size: wide ? 15 : 13.5, weight: 700, maxLines: 3 }) + 10;
+  y += 18 + paragraph(v, `${product} ${v.lang === 'de' ? ':' : '÷'} 8 = ${s.hidden ? '?' : fmt.num(s.bytes, 0)} ${tr('gByte')}`, 8, y + 18, w, { size: wide ? 15 : 13.5, weight: 700, maxLines: 3 }) + 10;
   heading(v, tr('gCompare'), 8, y + 11);
   const list = [{ name: tr('gYours'), value: s.bytes, color: mainColor(v) }, ...s.others.map((o) => ({ name: tr(`prof_${o.id}`), value: o.bytes, color: o.id === 'cd' ? warmColor(v) : okColor(v) }))];
   bars(

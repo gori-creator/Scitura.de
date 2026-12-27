@@ -39,7 +39,7 @@ export default defineSimulation({
       type: 'choice',
       label: L('Ansicht', 'View'),
       options: [
-        { value: 'zuordnen', label: L('Analog oder digital?', 'Analog or digital?') },
+        { value: 'zuordnen', label: L('Analog oder digital?', 'Analogue or digital?') },
         { value: 'abtasten', label: L('Abtasten', 'Sampling') },
         { value: 'quant', label: L('Quantisieren', 'Quantising') },
         { value: 'alias', label: L('Zu selten gemessen', 'Measured too rarely') },
@@ -76,7 +76,7 @@ export default defineSimulation({
       default: 'treppe',
       visibleIf: is('abtasten'),
     },
-    { key: 'sb', type: 'number', label: L('Bittiefe', 'Bit depth'), unit: 'Bit', min: 1, max: MAX_BITS, step: 1, default: 3, visibleIf: is('quant') },
+    { key: 'sb', type: 'number', label: L('Bittiefe (Bit)', 'Bit depth (bits)'), min: 1, max: MAX_BITS, step: 1, default: 3, visibleIf: is('quant') },
     { key: 'sk', type: 'number', label: L('Messpunkt', 'Sample'), min: 1, max: MAX_SAMPLES, step: 1, default: 3, visibleIf: is('abtasten', 'quant') },
     // Zu selten gemessen
     { key: 'af', type: 'number', label: L('Frequenz des Tons', 'Frequency of the tone'), unit: 'Hz', min: 100, max: 2000, step: 100, default: 700, visibleIf: is('alias') },
@@ -128,7 +128,7 @@ export default defineSimulation({
   ],
   hint: (v) => {
     const hints: Record<Mode, { de: string; en: string }> = {
-      zuordnen: L('Schau die Karte an und tippe „analog“ oder „digital“ an.', 'Look at the card and tap “analog” or “digital”.'),
+      zuordnen: L('Schau die Karte an und tippe „analog“ oder „digital“ an.', 'Look at the card and tap “analogue” or “digital”.'),
       abtasten: L('Verändere die Zahl der Messwerte. Tippe einen Messpunkt an.', 'Change the number of samples. Tap a sample point.'),
       quant: L('Verändere die Bittiefe. Tippe einen Messpunkt an und lies die Bits ab.', 'Change the bit depth. Tap a sample point and read the bits.'),
       alias: L('Verkleinere die Abtastrate, bis ein falscher Ton entsteht.', 'Reduce the sampling rate until a wrong tone appears.'),
@@ -197,7 +197,10 @@ export default defineSimulation({
       else if (id === 'ana' || id === 'dig') {
         ctx.set({ da: setAnswer(String(p.da), sorted().i, id === 'ana' ? 'a' : 'd') });
         ctx.announce(message());
-      } else if (id.startsWith('i')) ctx.set({ di: Number(id.slice(1)) });
+      } else if (id.startsWith('i')) {
+        ctx.set({ di: Number(id.slice(1)) });
+        ctx.announce(message());
+      }
       else {
         // „sample“ kommt von der Tastatur: zum nächsten Messpunkt
         ctx.set({ sk: id === 'sample' ? (Number(p.sk) >= count() ? 1 : Number(p.sk) + 1) : Number(id.slice(1)) });
@@ -292,7 +295,7 @@ export default defineSimulation({
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
           return;
-        } else if (id === 'card') ctx.set({ di: nextOpen(sorted().answers, sorted().i) });
+        } else if (id === 'card') tap(`i${nextOpen(sorted().answers, sorted().i)}`);
         else if (id === 'clear') ctx.set({ da: '', di: 1 });
         else tap('sample');
         refresh();

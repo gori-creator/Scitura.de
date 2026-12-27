@@ -141,7 +141,7 @@ Die beiden Spalten sind gleich. Aus den Messwerten allein kann niemand erkennen,
 | „Die Datei enthält die ganze Kurve.“ | Sie enthält nur die Messwerte. |
 | „Digital ist immer genauer.“ | Bei 2 Bit gibt es nur 4 Stufen. |
 | „Abtastrate und Bittiefe sind dasselbe.“ | Die eine teilt die Zeit, die andere die Werte. |
-| „Doppelte Abtastrate reicht genau.“ | Sie muss mehr als doppelt so groß sein. |
+| „Genau doppelt so groß wie die Frequenz reicht.“ | Sie muss mehr als doppelt so groß sein. |
 | „Bei zu wenigen Messwerten fehlt nur etwas Klang.“ | Es kann ein falscher Ton entstehen. |
 | „Ein Bit mehr verdoppelt die Datei.“ | Es verdoppelt die Stufen. Die Datei wächst um 1 Bit je Messwert. |
 
