@@ -468,7 +468,7 @@ export function makeTask(n: number): Task {
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 export function checkTask(task: Task, answer: string): Verdict {
   // Eine Einheit hinter der Zahl darf dabeistehen
-  const raw = answer.replace(/(?<=\d)\s*[a-zäöü]+\s*$/i, '').trim();
+  const raw = answer.replace(/(\d)\s*[a-zäöü]+\s*$/i, '$1').trim();
   if (!/^\d+$/.test(raw)) return 'invalid';
   const n = Number(raw);
   if (task.options) return n < 1 || n > task.options.length ? 'invalid' : n - 1 === task.answer ? 'ok' : 'wrong';
