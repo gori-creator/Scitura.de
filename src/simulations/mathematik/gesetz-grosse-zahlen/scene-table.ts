@@ -1,7 +1,7 @@
 /** Ansicht „Eine Versuchsreihe“: Gegenstände rollen auf den Tisch, große Zählkarte und Säulen. */
 import { drawCard, drawImageFit, ease, roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
 import type { ExperimentId } from './model';
-import { box, card, drawDie, glue, label, para, type View } from './ui';
+import { box, card, drawDie, glue, label, para, PIPS, type View } from './ui';
 
 /** Ein geworfener Gegenstand auf dem Tisch. */
 export interface Piece {
@@ -104,6 +104,42 @@ export function drawPiece(v: View, exp: ExperimentId, x: number, y: number, size
   else drawTackPiece(v, x, y, size * 1.35, outcome, rot);
 }
 
+/**
+ * wuerfel.webp (338 × 312): Würfel ohne Augen, schräg von vorn. Die beiden
+ * Seitenflächen als Parallelogramme (Mitte, halbe Achsen u und v in Bildpixeln).
+ */
+const DIE_FACES = [
+  { c: [100, 175], u: [84, 12], v: [-1, 113] },
+  { c: [258, 171], u: [66, -13], v: [1.5, 114] },
+] as const;
+/** Benachbarte Augenzahl für die rechte Seitenfläche (nie die Gegenseite). */
+const SIDE_FACE: Record<number, number> = { 1: 2, 2: 3, 3: 1, 4: 5, 5: 6, 6: 4 };
+
+/** Rollender Würfel: Foto, die Augen perspektivisch auf beide Seitenflächen. */
+function drawDiePhoto(v: View, img: HTMLImageElement, cx: number, cy: number, size: number, face: number, rotation: number): void {
+  const g = v.g;
+  const h = size * 1.12;
+  const k = h / 312;
+  g.save();
+  g.translate(cx, cy);
+  g.rotate(rotation);
+  g.drawImage(img, -169 * k, -156 * k, 338 * k, h);
+  g.translate(-169 * k, -156 * k);
+  [face, SIDE_FACE[face]!].forEach((f, i) => {
+    const { c, u, v: w } = DIE_FACES[i]!;
+    g.save();
+    g.transform(u[0] * k, u[1] * k, w[0] * k, w[1] * k, c[0] * k, c[1] * k);
+    g.fillStyle = f === 1 ? '#c92a2a' : '#1f2733';
+    for (const [x, y] of PIPS[f] ?? []) {
+      g.beginPath();
+      g.arc(x * 0.5, y * 0.5, f === 1 ? 0.24 : 0.17, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.restore();
+  });
+  g.restore();
+}
+
 export interface TableState {
   exp: ExperimentId;
   pieces: readonly Piece[];
@@ -158,7 +194,9 @@ export function drawTable(v: View, r: Rect, s: TableState): boolean {
       g.stroke();
       g.restore();
     }
-    drawPiece(v, s.exp, x, y, size, shownOutcome, rest + (1 - e) * Math.PI * 4, s.exp === 'coin' && t < 1 ? Math.abs(Math.cos(t * Math.PI * 5)) : 1);
+    const flying = s.exp === 'die' && t < 0.75 ? v.image('die') : null;
+    if (flying) drawDiePhoto(v, flying, x, y, size, shownOutcome + 1, rest + (1 - e) * Math.PI * 4);
+    else drawPiece(v, s.exp, x, y, size, shownOutcome, rest + (1 - e) * Math.PI * 4, s.exp === 'coin' && t < 1 ? Math.abs(Math.cos(t * Math.PI * 5)) : 1);
   }
   const last = s.pieces[s.pieces.length - 1]!;
   const count = s.total > s.pieces.length ? v.say(`die letzten ${s.pieces.length} Würfe`, `the last ${s.pieces.length} throws`) : v.say('alle Würfe', 'all throws');
