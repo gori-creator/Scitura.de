@@ -28,6 +28,8 @@ export function createSolidScene(env: SolidEnv) {
   const cm = (v: number, d = 2) => `${fmt.num(v, d)} cm`;
   const cm2 = (v: number, d = 2) => `${fmt.num(v, d)} cm²`;
   const cm3 = (v: number, d = 2) => `${fmt.num(v, d)} cm³`;
+  /** „=“ nur, wenn der Wert mit zwei Stellen genau ist. */
+  const rel = (v: number) => fmt.rel(v, 2);
   const BASE = () => p.base as string;
   const RAD = () => p.r as number;
   const HEIGHT = () => p.h as number;
@@ -102,7 +104,7 @@ export function createSolidScene(env: SolidEnv) {
           gloss: smoothEdges ? 0.3 : 0.16,
           face: (f) =>
             f === 1 && top && !stack && show()
-              ? { label: { text: `G ≈ ${cm2(base.area, 2)}`, size: surface.width < 560 ? 11 : 13 } }
+              ? { label: { text: `G ${rel(base.area)} ${cm2(base.area, 2)}`, size: surface.width < 560 ? 11 : 13 } }
               : undefined,
         });
       });
@@ -224,7 +226,7 @@ export function createSolidScene(env: SolidEnv) {
       }
       const complete = printed >= P - 1e-6;
       if (complete && fold > 0.98 && show()) {
-        view.label(toWorld(P / 2, 0, 0), `M ≈ ${cm2(P * HEIGHT(), 2)}`, { color: th.text, size: 13, weight: '700', align: 'center', baseline: 'middle', background: th.dark ? 'rgba(15,20,30,0.78)' : 'rgba(255,255,255,0.85)' });
+        view.label(toWorld(P / 2, 0, 0), `M ${rel(P * HEIGHT())} ${cm2(P * HEIGHT(), 2)}`, { color: th.text, size: 13, weight: '700', align: 'center', baseline: 'middle', background: th.dark ? 'rgba(15,20,30,0.78)' : 'rgba(255,255,255,0.85)' });
       }
 
       // rollender Körper (blendet am Ende aus)
@@ -272,14 +274,14 @@ export function createSolidScene(env: SolidEnv) {
             stroke: edgeOf(baseColor),
             width: 1.4,
             gloss: 0.15,
-            label: fold > 0.98 && show() ? { text: `G ≈ ${cm2(base.area, 2)}`, size: surface.width < 560 ? 11 : 12 } : undefined,
+            label: fold > 0.98 && show() ? { text: `G ${rel(base.area)} ${cm2(base.area, 2)}`, size: surface.width < 560 ? 11 : 12 } : undefined,
           });
         }
       }
 
       // Maße am Abdruck: Länge (abgerollt bzw. u) und Höhe h
       if (printed > 0.2) {
-        const label = complete ? (show() ? `u ≈ ${cm(P, 2)}` : 'u = ?') : show() ? `${ctx.t('rolled')}: ${cm(printed, 1)}` : `${ctx.t('rolled')}: ?`;
+        const label = complete ? (show() ? `u ${rel(P)} ${cm(P, 2)}` : 'u = ?') : show() ? `${ctx.t('rolled')}: ${cm(printed, 1)}` : `${ctx.t('rolled')}: ?`;
         const a = toWorld(0, 0, H + 0.35);
         const b = toWorld(printed, 0, H + 0.35);
         view.segment(a, b, { color: th.series[1], width: 2.2, layer: 'back' });
@@ -302,12 +304,12 @@ export function createSolidScene(env: SolidEnv) {
       const count = stack ? shown : parts.length;
       const title = count === 1 ? ctx.t('layers1') : tr('layersN', { n: fmt.num(Math.min(count, HEIGHT()), 1) });
       const full = count >= parts.length;
-      const layers: Row[] = [{ text: `${ctx.t('baseArea')} ≈ ${cm2(base.area)}`, dot: th.series[0]! }];
-      if (count >= 1) layers.push({ text: `${ctx.t('oneLayer')} ≈ ${cm3(base.area)}`, dot: th.series[5]! });
+      const layers: Row[] = [{ text: `${ctx.t('baseArea')} ${rel(base.area)} ${cm2(base.area)}`, dot: th.series[0]! }];
+      if (count >= 1) layers.push({ text: `${ctx.t('oneLayer')} ${rel(base.area)} ${cm3(base.area)}`, dot: th.series[5]! });
       const volume: Row[] = [{ text: 'V = G · h', muted: true }];
       if (full) {
-        volume.push({ text: `V ≈ ${cm2(base.area)} · ${cm(HEIGHT(), 1)}` });
-        volume.push({ text: `V ≈ ${cm3(sld.volume)}`, big: true });
+        volume.push({ text: `V ${rel(base.area)} ${cm2(base.area)} · ${cm(HEIGHT(), 1)}` });
+        volume.push({ text: `V ${rel(sld.volume)} ${cm3(sld.volume)}`, big: true });
       }
       if ((p.ghost as boolean) && BASE() === 'neck') volume.push({ text: `${ctx.t('cylinder')} ≈ ${cm3(Math.PI * RAD() * RAD() * HEIGHT())}`, dot: th.series[4]!, gap: 4 });
       // Handy: eine Karte; die Schicht-Zeilen weichen der Rechnung, sobald alles gestapelt ist
@@ -328,9 +330,9 @@ export function createSolidScene(env: SolidEnv) {
       const title = folded ? ctx.t('net') : `${ctx.t('rolled')}: ${cm(rollShown > 0 ? printed : 0, 1)}`;
       const parts: Row[] = [];
       // Schmale Bühne: Erklärung der Formelzeichen weglassen (steht in den Ergebnissen)
-      if (complete) parts.push({ text: `${ctx.t(wide ? 'mantle' : 'mantleShort')} ≈ ${cm(base.perimeter)} · ${cm(HEIGHT(), 1)} ≈ ${cm2(sld.mantle)}`, dot: th.series[0]! });
-      if (folded) parts.push({ text: `${ctx.t('bases')} ≈ ${cm2(2 * base.area)}`, dot: th.series[3]! });
-      const total: Row[] = folded ? [{ text: `${ctx.t(wide ? 'surface' : 'surfaceShort')} ≈ ${cm2(sld.surface)}`, big: true }] : [];
+      if (complete) parts.push({ text: `${ctx.t(wide ? 'mantle' : 'mantleShort')} ${rel(base.perimeter)} ${cm(base.perimeter)} · ${cm(HEIGHT(), 1)} ${rel(sld.mantle)} ${cm2(sld.mantle)}`, dot: th.series[0]! });
+      if (folded) parts.push({ text: `${ctx.t('bases')} ${rel(2 * base.area)} ${cm2(2 * base.area)}`, dot: th.series[3]! });
+      const total: Row[] = folded ? [{ text: `${ctx.t(wide ? 'surface' : 'surfaceShort')} ${rel(sld.surface)} ${cm2(sld.surface)}`, big: true }] : [];
       if (!wide) return [{ title, color: th.series[0]!, rows: [...parts, ...total] }];
       const cards: Card[] = [{ title, color: th.series[0]!, rows: parts }];
       if (total.length) cards.push({ title: ctx.t('surfTitle'), color: th.series[3]!, rows: total });

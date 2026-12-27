@@ -277,13 +277,15 @@ export default defineSimulation({
     const cm = (v: number, d = 2) => `${fmt.num(v, d)} cm`;
     const cm2 = (v: number, d = 2) => `${fmt.num(v, d)} cm²`;
     const cm3 = (v: number, d = 2) => `${fmt.num(v, d)} cm³`;
+    /** „=“ nur, wenn alle Werte mit zwei Stellen genau sind. */
+    const both = (...x: number[]) => (x.every((y) => fmt.rel(y, 2) === '=') ? '=' : '≈');
     const mode = () => p.mode as Mode;
     const is3d = () => mode() === 'volumen' || mode() === 'oberflaeche' || mode() === 'netz';
     const calcShown = () => p.calc && !ctx.hidden;
 
     const VIEWS = { volumen: { azimuth: 30, elevation: 22 }, oberflaeche: { azimuth: 22, elevation: 38 }, netz: { azimuth: 7, elevation: 52 } } as const;
     /** Rechnung bzw. Alltagsbeispiel rechts oder unten. */
-    const hasCards = (w: number, h: number) => (mode() === 'volumen' || mode() === 'oberflaeche' ? calcShown() || (splitLayout(w, h).wide && (p.base === 'kreis' || p.base === 'dreieck')) : p.calc);
+    const hasCards = (w: number, h: number) => (mode() === 'volumen' || mode() === 'oberflaeche' ? calcShown() || (splitLayout(w, h).wide && (p.base === 'kreis' || p.base === 'dreieck')) : calcShown());
     const layoutFor = (w: number, h: number) => splitLayout(w, h, mode() === 'volumen' || mode() === 'oberflaeche' || mode() === 'netz' ? 0.68 : 0.7);
     const stageRect = (w: number, h: number): Rect => (hasCards(w, h) ? layoutFor(w, h).plot : { x: 0, y: 0, w, h });
     const view = new View3D(surface, { ...VIEWS.volumen, elevationLimits: [-20, 88], region: (w, h) => (is3d() ? stageRect(w, h) : { x: -10, y: -10, w: 1, h: 1 }) });
@@ -367,8 +369,8 @@ export default defineSimulation({
         }
         ctx.readout('G', { html: gHtml });
         ctx.readout('u', { html: uHtml });
-        ctx.readout('V', { html: `${v('V')} = ${v('G')} · ${v('h')} ≈ ${cm2(base.area)} · ${cm(p.h)} ≈ <strong>${cm3(s.volume)}</strong>` });
-        ctx.readout('O', { html: `${v('O')} = 2 · ${v('G')} + ${v('u')} · ${v('h')} ≈ 2 · ${cm2(base.area)} + ${cm(base.perimeter)} · ${cm(p.h)} ≈ <strong>${cm2(s.surface)}</strong>` });
+        ctx.readout('V', { html: `${v('V')} = ${v('G')} · ${v('h')} ${both(base.area)} ${cm2(base.area)} · ${cm(p.h)} ${both(s.volume)} <strong>${cm3(s.volume)}</strong>` });
+        ctx.readout('O', { html: `${v('O')} = 2 · ${v('G')} + ${v('u')} · ${v('h')} ${both(base.area, base.perimeter)} 2 · ${cm2(base.area)} + ${cm(base.perimeter)} · ${cm(p.h)} ${both(s.surface, base.perimeter)} <strong>${cm2(s.surface)}</strong>` });
         if (p.base === 'neck') {
           const cyl = solid(circleBase(p.r), p.h);
           ctx.readout('cmp', { html: `${v('V')}<sub>${say('Zyl', 'cyl')}</sub> = π${v('r')}²${v('h')} ≈ ${cm3(cyl.volume)} · ${tr('percent', { p: fmt.num((100 * s.volume) / cyl.volume, 1) })}` });
@@ -399,14 +401,14 @@ export default defineSimulation({
         ctx.readout('mass', { html: `${v('m')} = ${v('V')} · ${fmt.num(t.density, 1)} g/cm³ ≈ <strong>${fmt.num(t.mass / 1000, 2)} kg</strong>` });
       } else if (m === 'dose') {
         const s = canState();
-        ctx.readout('height', { html: `${v('h')} = ${v('V')} : (π · ${v('r')}²) ≈ <strong>${cm(canHeight(s.volume, s.r))}</strong>` });
-        ctx.readout('O', { html: `${v('O')} = 2π · ${v('r')}² + 2 · ${v('V')} : ${v('r')} ≈ <strong>${cm2(canSurface(s.volume, s.r), 1)}</strong>` });
+        ctx.readout('height', { html: `${v('h')} = ${v('V')} ${say(':', '÷')} (π · ${v('r')}²) ≈ <strong>${cm(canHeight(s.volume, s.r))}</strong>` });
+        ctx.readout('O', { html: `${v('O')} = 2π · ${v('r')}² + 2 · ${v('V')} ${say(':', '÷')} ${v('r')} ≈ <strong>${cm2(canSurface(s.volume, s.r), 1)}</strong>` });
         const rb = bestRadius(s.volume);
         ctx.readout('factor', { html: `${say('Günstigste Dose', 'Best can')}: ${v('r')} ≈ ${cm(rb)}, ${v('h')} = 2${v('r')} ≈ ${cm(2 * rb)}` });
       } else if (m === 'fuellen') {
         const tank = p.fk as TankId;
-        ctx.readout('V', { html: `${say('Wasser', 'Water')} ≈ <strong>${fmt.num((p.fp / 100) * (tankVolume(tank) / 1000), 1)} l</strong>` });
-        ctx.readout('height', { html: `${v('x')} ≈ <strong>${cm(fillHeight(tank, p.fp / 100), 1)}</strong>` });
+        ctx.readout('V', { html: `${say('Wasser', 'Water')} ${fmt.rel((p.fp / 100) * (tankVolume(tank) / 1000), 1)} <strong>${fmt.num((p.fp / 100) * (tankVolume(tank) / 1000), 1)} l</strong>` });
+        ctx.readout('height', { html: `${v('x')} ${fmt.rel(fillHeight(tank, p.fp / 100), 1)} <strong>${cm(fillHeight(tank, p.fp / 100), 1)}</strong>` });
       } else if (m === 'faktor') {
         const s = factorState();
         const res = scaled(s.r, s.h, s.kr, s.kh);
@@ -545,6 +547,8 @@ export default defineSimulation({
         drawFactor(v2, region, factorState());
         cards = factorCards(v2, factorState(), wide);
       }
+      // Ohne Rechnung (oder verdeckt) gehört die ganze Bühne der Zeichnung
+      if (!is3d() || m === 'netz') cards = calcShown() ? cards : [];
       if (cards.length) drawCards(surface.g, ctx.theme, layoutFor(W, H).col, cards);
       if (animating) ctx.requestRender();
     }

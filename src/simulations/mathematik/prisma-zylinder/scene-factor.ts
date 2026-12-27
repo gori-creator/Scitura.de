@@ -11,6 +11,9 @@ export interface FactorState {
   kh: number;
 }
 
+/** „4-fach“ bzw. „× 4“ */
+const times = (x: string, lang: string): string => (lang === 'de' ? `${x}-fach` : `×\u00a0${x}`);
+
 export function drawFactor(v: View, rect: Rect, s: FactorState): void {
   const g = v.g;
   const res = scaled(s.r, s.h, s.kr, s.kh);
@@ -24,7 +27,9 @@ export function drawFactor(v: View, rect: Rect, s: FactorState): void {
   const k = Math.max(0, Math.min((area.w - gap - (narrow ? 176 : 160)) / (2 * s.r + 2 * R), (area.h - 92) / (H + 0.3 * Math.max(s.r, R))));
   const total = (2 * s.r + 2 * R) * k + gap;
   const x0 = area.x + (area.w - total) / 2;
-  const base = area.y + area.h - 34 - R * k * 0.26;
+  // Zylinder samt Beschriftung in der Höhe mittig
+  const slack = Math.max(0, area.h - H * k - 2 * R * k * 0.26 - 66);
+  const base = area.y + area.h - 34 - R * k * 0.26 - slack / 2;
   const one = (cx: number, r: number, h: number, color: string, head: string, rText: string, hText: string, side: 1 | -1) => {
     const rx = r * k;
     const ry = rx * 0.26;
@@ -66,7 +71,7 @@ export function drawFactor(v: View, rect: Rect, s: FactorState): void {
       g.fillStyle = bar.color;
       g.fillRect(x, y, (w * bar.f) / max, h);
     }
-    label(v, v.veiled ? '· ?' : `· ${v.fmt.num(bar.f, 2)}`, x + w + 8, y + h / 2, { size: 14, weight: 700, align: 'left', maxW: 66 });
+    label(v, v.veiled ? times('?', v.lang) : times(v.fmt.num(bar.f, 2), v.lang), x + w + 8, y + h / 2, { size: 14, weight: 700, align: 'left', maxW: 66 });
   });
 }
 
@@ -80,11 +85,11 @@ export function factorCards(v: View, s: FactorState, wide: boolean): Card[] {
     { text: pair('O', res.a.surface, res.b.surface, 'cm²'), dot: v.th.series[4]! },
   ];
   const why = [
-    { text: glue(`V = π · r² · h → · ${num(s.kr)}² · ${num(s.kh)}`) },
-    { text: glue(`M = 2π · r · h → · ${num(s.kr)} · ${num(s.kh)}`) },
+    { text: glue(`V = π · r² · h${v.say(': Faktor ', ': factor ')}${num(s.kr)}² · ${num(s.kh)}`) },
+    { text: glue(`M = 2π · r · h${v.say(': Faktor ', ': factor ')}${num(s.kr)} · ${num(s.kh)}`) },
     { text: v.say('O hat zwei Teile, die verschieden wachsen: kein einfacher Faktor, außer r und h wachsen gleich.', 'O has two parts that grow differently: no simple factor unless r and h grow alike.'), muted: true },
   ];
-  const title = glue(`r · ${num(s.kr)}, h · ${num(s.kh)}`);
+  const title = `r ${times(num(s.kr), v.lang)}, h ${times(num(s.kh), v.lang)}`;
   if (!wide) return [{ title, color: v.th.series[1]!, rows: [...values, why[0]!] }];
   return [
     { title, color: v.th.series[1]!, rows: values },

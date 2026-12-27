@@ -18,7 +18,7 @@ export type NetVariant = 'ok' | 'sameSide' | 'oneBase' | 'wrongEdge';
 
 /** Skizze zu den Angaben; Gesuchtes steht als „?“ darin. */
 export type Sketch =
-  | { kind: 'cyl'; r: Txt; h: Txt; note?: Txt }
+  | { kind: 'cyl'; r: Txt; h: Txt; note?: Txt; /** h : r, damit die Form zu den Zahlen passt */ ratio?: number }
   | { kind: 'prism'; corners: number; h: Txt; base: Txt }
   | { kind: 'tri'; g: Txt; hg: Txt; h: Txt }
   | { kind: 'rtri'; a: Txt; b: Txt; c: Txt; h: Txt }
@@ -29,7 +29,7 @@ export type Sketch =
   | { kind: 'cube'; text: Txt }
   | { kind: 'two'; kr: number; kh: number; left: Txt; right: Txt }
   | { kind: 'trough'; w: Txt; h: Txt; l: Txt; water: number; level: Txt }
-  | { kind: 'can'; v: Txt; r: Txt; h: Txt };
+  | { kind: 'can'; v: Txt; r: Txt; h: Txt; ratio: number };
 
 export type TaskKind =
   | 'gv'
@@ -157,10 +157,10 @@ const ADVANCED_TRUTHS: readonly Statement[] = [
     text: T('Bei festem Volumen hat die Dose mit h = 2r die kleinste Oberfläche.', 'For a fixed volume, the can with h = 2r has the smallest surface area.'),
     ok: true,
     why: T('Die günstigste Dose ist so hoch wie ihr Durchmesser.', 'The cheapest can is as high as its diameter.'),
-    sketch: { kind: 'can', v: Q('V', 'V'), r: Q('r', 'r'), h: Q('h', 'h') },
+    sketch: { kind: 'can', v: Q('V', 'V'), r: Q('r', 'r'), h: Q('h', 'h'), ratio: 2 },
   },
   {
-    text: T('Zwei Prismen mit gleicher Grundfläche und gleicher Höhe haben immer die gleiche Oberfläche.', 'Two prisms with the same base area and height always have the same surface area.'),
+    text: T('Zwei Prismen mit gleich großer Grundfläche und gleicher Höhe haben immer die gleiche Oberfläche.', 'Two prisms with the same base area and height always have the same surface area.'),
     ok: false,
     why: T('Das Volumen ist gleich, aber der Umfang der Grundfläche und damit der Mantel können verschieden sein.', 'The volume is equal, but the perimeter of the base and so the lateral surface can differ.'),
     sketch: { kind: 'prism', corners: 4, h: Q('h', 'h'), base: Q('G', 'G') },
@@ -219,7 +219,7 @@ const builders: Record<TaskKind, (r: Rnd, nr: number) => Built> = {
       unit: 'cm³',
       solution: [T('V = π · r² · h', 'V = π · r² · h'), F('V = π · {0}² · {1} ≈ {2} cm³', 'V = π · {0}² · {1} ≈ {2} cm³', rad, h, num(v, 1))],
       hint: T('Kreisfläche π · r² mal Höhe.', 'Circle area π · r² times height.'),
-      sketch: { kind: 'cyl', r: F('r = {0} cm', 'r = {0} cm', rad), h: F('h = {0} cm', 'h = {0} cm', h), note: Q('V = ?', 'V = ?') },
+      sketch: { kind: 'cyl', r: F('r = {0} cm', 'r = {0} cm', rad), h: F('h = {0} cm', 'h = {0} cm', h), note: Q('V = ?', 'V = ?'), ratio: h / rad },
     };
   },
   mantle: (r) => {
@@ -359,7 +359,7 @@ const builders: Record<TaskKind, (r: Rnd, nr: number) => Built> = {
       unit: 'cm',
       solution: [T('r = √(V : (π · h))', 'r = √(V ÷ (π · h))'), F('r = √({0} : (π · {1})) ≈ {2} cm', 'r = √({0} ÷ (π · {1})) ≈ {2} cm', v, h, rad)],
       hint: T('Erst G = V : h, dann r = √(G : π).', 'First G = V ÷ h, then r = √(G ÷ π).'),
-      sketch: { kind: 'cyl', r: Q('r = ?', 'r = ?'), h: F('h = {0} cm', 'h = {0} cm', h), note: F('V = {0} cm³', 'V = {0} cm³', v) },
+      sketch: { kind: 'cyl', r: Q('r = ?', 'r = ?'), h: F('h = {0} cm', 'h = {0} cm', h), note: F('V = {0} cm³', 'V = {0} cm³', v), ratio: h / rad },
     };
   },
   tent: (r) => {
@@ -426,7 +426,7 @@ const builders: Record<TaskKind, (r: Rnd, nr: number) => Built> = {
       unit: 'cm',
       solution: [T('V = π · r² · 2r = 2π · r³', 'V = π · r² · 2r = 2π · r³'), F('r = ∛({0} : (2π)) ≈ {1} cm', 'r = ∛({0} ÷ (2π)) ≈ {1} cm', v, num(rb, 1))],
       hint: T('Setze h = 2r in V = π · r² · h ein.', 'Put h = 2r into V = π · r² · h.'),
-      sketch: { kind: 'can', v: F('{0} cm³', '{0} cm³', v), r: Q('r = ?', 'r = ?'), h: Q('h = 2r', 'h = 2r') },
+      sketch: { kind: 'can', v: F('{0} cm³', '{0} cm³', v), r: Q('r = ?', 'r = ?'), h: Q('h = 2r', 'h = 2r'), ratio: 2 },
     };
   },
   troughH: (r) => {
@@ -445,7 +445,7 @@ const builders: Record<TaskKind, (r: Rnd, nr: number) => Built> = {
       answer: round(got, 1),
       tolerance: 0.11,
       unit: 'cm',
-      solution: [F('Wasserdreieck ähnlich zur Rinne: V : {0} = (x : {1})²', 'Water triangle similar to the trough: V ÷ {0} = (x ÷ {1})²', full, h), F('x = {0} · √({1} : {2}) ≈ {3} cm', 'x = {0} · √({1} ÷ {2}) ≈ {3} cm', h, full * share, full, num(got, 1))],
+      solution: [F('Wasserdreieck ähnlich zur Rinne: V : {0} = (x : {1})²', 'Water triangle similar to the trough: V ÷ {0} = (x ÷ {1})²', full, h), F('x = {0} · √({1} : {2}) {4} {3} cm', 'x = {0} · √({1} ÷ {2}) {4} {3} cm', h, full * share, full, num(got, 1), f === Math.SQRT1_2 ? Q('≈', '≈') : Q('=', '='))],
       hint: T('Halbe Höhe heißt nur ein Viertel des Volumens.', 'Half the height means only a quarter of the volume.'),
       sketch: { kind: 'trough', w: F('{0} cm', '{0} cm', w), h: F('{0} cm', '{0} cm', h), l: F('{0} cm', '{0} cm', l), water: share, level: Q('x = ?', 'x = ?') },
     };
@@ -474,7 +474,7 @@ function classicTask(q: number): Task {
           : F('h = {0} : (π · {1}²) ≈ {2} cm', 'h = {0} ÷ (π · {1}²) ≈ {2} cm', t.volume, v.r, num(t.answer, 1));
   const hint =
     t.kind === 'prismV'
-      ? T('V = G · h mit G = ½ · g · h_g.', 'V = B · h with B = ½ · g · h_g.')
+      ? T('V = G · h mit G = ½ · g · h_g.', 'V = G · h with G = ½ · g · h_g.')
       : t.kind === 'cylV'
         ? T('V = π · r² · h', 'V = π · r² · h')
         : t.kind === 'cylO'
@@ -485,8 +485,8 @@ function classicTask(q: number): Task {
     t.kind === 'prismV'
       ? { kind: 'tri', g: cm(v.g, 'g'), hg: cm(v.hg, 'h_g'), h: cm(v.h, 'h') }
       : t.kind === 'can'
-        ? { kind: 'can', v: F('{0} ml', '{0} ml', t.volume), r: cm(v.r, 'r'), h: Q('h = ?', 'h = ?') }
-        : { kind: 'cyl', r: cm(v.r, 'r'), h: cm(v.h, 'h'), note: t.kind === 'cylV' ? Q('V = ?', 'V = ?') : Q('O = ?', 'O = ?') };
+        ? { kind: 'can', v: F('{0} ml', '{0} ml', t.volume), r: cm(v.r, 'r'), h: Q('h = ?', 'h = ?'), ratio: t.answer / v.r }
+        : { kind: 'cyl', ratio: v.h / v.r, r: cm(v.r, 'r'), h: cm(v.h, 'h'), note: t.kind === 'cylV' ? Q('V = ?', 'V = ?') : Q('O = ?', 'O = ?') };
   return { kind: 'classic', level: 1, question, answer: t.answer, tolerance: approx(t.answer), unit: t.kind === 'cylO' ? 'cm²' : t.kind === 'can' ? 'cm' : 'cm³', solution: [solution], hint, sketch, classic: t };
 }
 

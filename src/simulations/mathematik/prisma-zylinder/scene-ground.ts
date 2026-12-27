@@ -35,7 +35,9 @@ function drawSolid(v: View, r: Rect, s: GroundState): void {
   obliquePrism(v, front, depth, c, tone(c, v.th.dark ? 0.05 : 0.4));
   const low = front.reduce((m, p) => (p[1] > m[1] + 0.5 || (Math.abs(p[1] - m[1]) <= 0.5 && p[0] > m[0]) ? p : m), front[0]!);
   dim(v, low, [low[0] + depth[0], low[1] + depth[1]], `l = ${v.fmt.num(s.length, 0)} cm`, [9, 14], { size: 13, maxW: r.w * 0.5 });
-  const mid = s.g.parts[0]!.pts.reduce((m, p) => [m[0] + p[0] / s.g.parts[0]!.pts.length, m[1] + p[1] / s.g.parts[0]!.pts.length] as Pt, [0, 0] as Pt);
+  // „G“ in die Mitte der größten Teilfläche
+  const main = s.g.parts.reduce((m, p) => (p.area > m.area ? p : m)).pts;
+  const mid = main.reduce((m, p) => [m[0] + p[0] / main.length, m[1] + p[1] / main.length] as Pt, [0, 0] as Pt);
   label(v, 'G', f.x + (mid[0] - box.x) * f.k, f.y + (box.h + dy - mid[1]) * f.k, { size: 17, weight: 800 });
 }
 
@@ -44,7 +46,7 @@ function drawBase(v: View, r: Rect, s: GroundState): void {
   const { pts, parts, dims } = s.g;
   const box = bbox(pts);
   label(v, v.say('Grundfläche (in cm)', 'Base (in cm)'), r.x + r.w / 2, r.y + 14, { size: 13.5, weight: 700, maxW: r.w - 8 });
-  const f = fit({ x: r.x + 80, y: r.y + 54, w: r.w - 122, h: r.h - 96 }, box.w, box.h);
+  const f = fit({ x: r.x + 80, y: r.y + 60, w: r.w - 122, h: r.h - 102 }, box.w, box.h);
   const at = ([x, y]: Pt): Pt => [f.x + (x - box.x) * f.k, f.y + (box.h - y) * f.k];
   const colors = [v.th.series[0]!, v.th.series[1]!, v.th.series[2]!];
   parts.forEach((part, i) => {

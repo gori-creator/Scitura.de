@@ -38,7 +38,7 @@ Die Rechnung im Bild lässt sich unter **Anzeige** ausschalten.
 ## Modellgrenzen
 
 - Alle Körper sind **gerade** Prismen und Zylinder. Wandstärken, Deckelfalz, Verschnitt und Fugen sind nicht berücksichtigt (außer beim Rohr).
-- Die Dose ist ein idealer Zylinder. Echte Getränkedosen sind schlanker als die rechnerisch günstigste: Sie lassen sich besser greifen und stapeln, und der Deckel ist dicker als die Wand. Deshalb ist die Kurve $O(r)$ nur ein Modell.
+- Die Dose ist ein idealer Zylinder. Echte Getränkedosen sind schlanker als die rechnerisch günstigste: Sie lassen sich besser greifen, und der Deckel ist dicker als die Wand. Deshalb ist die Kurve $O(r)$ nur ein Modell.
 - Die Dichten sind gerundete Richtwerte: Stahl $7{,}9$, Kupfer $8{,}9$, Beton $2{,}4$, Kunststoff $1{,}4\,\text{g/cm}^3$ (Kunststoffe unterscheiden sich stark).
 - Bei langen Rohren ist die Länge verkürzt gezeichnet.
 - Die Liter beziehen sich auf den Innenraum: $1\,\text{dm}^3 = 1\,\text{l}$.

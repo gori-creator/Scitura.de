@@ -119,8 +119,8 @@ export function canCards(v: View, s: CanState, wide: boolean, photo: HTMLImageEl
   const o = canSurface(s.volume, s.r);
   const extra = (100 * o) / canSurface(s.volume, best) - 100;
   const rows = [
-    { text: q('h = V : (π · r²)', canHeight(s.volume, s.r), 'cm') },
-    { text: glue('O = 2π · r² + 2V : r') },
+    { text: q(v.say('h = V : (π · r²)', 'h = V ÷ (π · r²)'), canHeight(s.volume, s.r), 'cm') },
+    { text: glue(v.say('O = 2π · r² + 2V : r', 'O = 2π · r² + 2V ÷ r')) },
     { text: q('O', o, 'cm²'), big: true },
   ];
   const bestRows = [
@@ -133,7 +133,7 @@ export function canCards(v: View, s: CanState, wide: boolean, photo: HTMLImageEl
     title: v.say('Echte Dosen', 'Real cans'),
     color: v.th.series[5]!,
     optional: true,
-    rows: [{ text: v.say('Getränkedosen sind schlanker: besser zu greifen, weniger vom dickeren Deckelblech, gut stapelbar.', 'Drinks cans are slimmer: easier to hold, less of the thicker lid metal, easy to stack.'), muted: true }],
+    rows: [{ text: v.say('Getränkedosen sind schlanker: besser zu greifen und weniger vom dickeren Deckelblech.', 'Drinks cans are slimmer: easier to hold and less of the thicker lid metal.'), muted: true }],
     figure: photo ? { height: () => 84, paint: (r) => drawImageFit(v.g, photo, r) } : undefined,
   };
   return [{ title: v.say('Deine Dose', 'Your can'), color: v.th.series[1]!, rows }, { title: v.say('Günstigste Dose', 'Best can'), color: v.th.series[2]!, rows: bestRows }, real];

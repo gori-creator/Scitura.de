@@ -10,6 +10,16 @@ const regular = (n: number, rx: number, ry: number): Pt[] =>
     return [rx * Math.cos(a), ry * Math.sin(a)];
   });
 
+/** Stehender Zylinder mit h : r = ratio, mittig im Feld (unten `note` Pixel frei). */
+function upright(r: Rect, note: number, ratio: number) {
+  const q = Math.max(1, Math.min(7, ratio));
+  const free = Math.max(30, r.h - note - 28);
+  const rx = Math.max(4, Math.min(free / (q + 0.6), r.w * 0.27));
+  const ry = rx * 0.3;
+  const top = r.y + 18 + ry + (free - rx * q - 2 * ry) / 2;
+  return { rx, ry, top, bottom: top + rx * q };
+}
+
 export function drawSketch(v: View, r: Rect, s: Sketch): void {
   if (r.w < 80 || r.h < 60) return;
   const g = v.g;
@@ -18,12 +28,8 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
   const size = r.h < 170 ? 12 : 14;
   if (s.kind === 'cyl') {
     const note = s.note ? 20 : 0;
-    const h = Math.max(30, r.h - note - 34);
-    const rx = Math.min(h * 0.38, r.w * 0.22);
-    const ry = rx * 0.3;
+    const { rx, ry, top, bottom } = upright(r, note, s.ratio ?? 4);
     const cx = r.x + r.w / 2 - 14;
-    const top = r.y + ry + 16;
-    const bottom = top + h - 2 * ry;
     cylinder(v, cx, top, bottom, rx, ry, { color: c, hidden: true });
     line(v, [cx, top], [cx + rx, top], v.th.text, 1.6);
     label(v, t(s.r), cx, top - ry - 9, { size, maxW: r.w });
@@ -133,7 +139,7 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
       g.strokeRect(cell.x, cell.y, cell.w, cell.h);
       g.restore();
       label(v, String(i + 1), cell.x + 9, cell.y + 10, { size: 12.5, weight: 700 });
-      drawNet(v, { x: cell.x + 14, y: cell.y + 4, w: cell.w - 18, h: cell.h - 8 }, s.shape === 'zylinder', variant);
+      drawNet(v, { x: cell.x + 4, y: cell.y + 4, w: cell.w - 8, h: cell.h - 8 }, s.shape === 'zylinder', variant);
     });
   } else if (s.kind === 'cube') {
     const a = Math.max(20, Math.min(r.w * 0.42, (r.h - 40) / 1.35));
@@ -154,17 +160,18 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
     label(v, t(s.text), r.x + r.w / 2, r.y + r.h - 10, { size: size + 2, maxW: r.w });
   } else if (s.kind === 'two') {
     const W = 1 + s.kr + 0.9;
-    const H = Math.max(2, 2 * s.kh) + 0.5;
+    const H = Math.max(2, 2 * s.kh) + 0.28 * s.kr + 0.1;
     const f = fit({ x: r.x + 4, y: r.y + 6, w: r.w - 8, h: r.h - 30 }, W, H);
     const k = f.k;
-    const base = f.y + H * k - 0.2 * k;
+    const base = f.y + H * k - 0.14 * s.kr * k;
     const one = (cx: number, rr: number, hh: number, color: string) => cylinder(v, cx, base - hh, base, rr, rr * 0.28, { color });
     const a = f.x + 0.5 * k;
     const b = f.x + (1.9 + s.kr / 2) * k - 0.0;
     one(a, k / 2, 2 * k, c);
     one(b, (s.kr * k) / 2, 2 * s.kh * k, v.th.series[1]!);
-    label(v, t(s.left), a, r.y + r.h - 9, { size, maxW: r.w / 2 });
-    label(v, t(s.right), b, r.y + r.h - 9, { size, maxW: r.w / 2 });
+    const ly = Math.min(r.y + r.h - 9, base + 0.14 * s.kr * k + 16);
+    label(v, t(s.left), a, ly, { size, maxW: r.w / 2 });
+    label(v, t(s.right), b, ly, { size, maxW: r.w / 2 });
   } else if (s.kind === 'trough') {
     const f = fit({ x: r.x + 46, y: r.y + 22, w: r.w - 96, h: r.h - 46 }, 2.1, 1.3);
     const k = f.k;
@@ -187,14 +194,11 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
     dim(v, [bx + 2 * k, y + depth[1]], [bx + 2 * k, tip[1] + depth[1]], t(s.level), [8, 0], { size, color: v.th.series[0]! });
     dim(v, tip, [tip[0] + depth[0], tip[1] + depth[1]], t(s.l), [10, 14], { size });
   } else {
-    const h = Math.max(30, r.h - 50);
-    const rx = Math.min(h * 0.3, r.w * 0.2);
+    const { rx, ry, top, bottom } = upright(r, 0, s.ratio);
     const cx = r.x + r.w / 2 - 14;
-    const top = r.y + rx * 0.3 + 18;
-    const bottom = top + h - rx * 0.6;
-    cylinder(v, cx, top, bottom, rx, rx * 0.3, { color: v.th.series[5]!, hidden: true });
+    cylinder(v, cx, top, bottom, rx, ry, { color: v.th.series[5]!, hidden: true });
     line(v, [cx, top], [cx + rx, top], v.th.text, 1.6);
-    label(v, t(s.r), cx, top - rx * 0.3 - 9, { size });
+    label(v, t(s.r), cx, top - ry - 9, { size });
     dim(v, [cx + rx, top], [cx + rx, bottom], t(s.h), [12, 0], { size, maxW: r.w / 2 - rx });
     label(v, t(s.v), cx, (top + bottom) / 2 + rx * 0.15, { size, maxW: rx * 1.9 });
   }
@@ -221,9 +225,9 @@ function drawNet(v: View, r: Rect, cyl: boolean, variant: NetVariant): void {
   ];
   if (cyl) {
     // Einheiten: Kreis r = 0,5, Mantel π breit, 1,1 hoch
-    const f = fit(r, Math.PI + 2.2, 3.1);
+    const f = fit(r, Math.PI + 1.1, 3.1);
     const k = f.k;
-    const x = f.x + 1.1 * k;
+    const x = f.x + 0.05 * k;
     const y = f.y + 1 * k;
     paintShape(rect(x, y, Math.PI * k, 1.1 * k), mantle);
     const disc = (cx: number, cy: number) => {
@@ -239,9 +243,9 @@ function drawNet(v: View, r: Rect, cyl: boolean, variant: NetVariant): void {
     else if (variant === 'wrongEdge') disc(x + Math.PI * k + 0.5 * k, y + 0.55 * k);
     return;
   }
-  const f = fit(r, 4.1, 3.1);
+  const f = fit(r, 3.1, 3.1);
   const k = f.k;
-  const x = f.x + 0.5 * k;
+  const x = f.x + 0.05 * k;
   const y = f.y + 0.95 * k;
   const count = variant === 'wrongEdge' ? 2 : 3;
   for (let i = 0; i < count; i++) paintShape(rect(x + i * k, y, k, 1.2 * k), mantle);

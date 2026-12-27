@@ -28,7 +28,7 @@ Choose a view under **Topic**: stacking layers, rolling out, **folding nets**, *
 
 ## Limits of the model
 
-All solids are right prisms and cylinders; seams, waste and wall thickness are ignored (except for the tube). The can is an ideal cylinder: real drinks cans are slimmer than the cheapest shape because they are easier to hold and stack and the lid is thicker than the wall. The densities are rounded guide values. Long tubes are drawn shortened.
+All solids are right prisms and cylinders; seams, waste and wall thickness are ignored (except for the tube). The can is an ideal cylinder: real drinks cans are slimmer than the cheapest shape because they are easier to hold and the lid is thicker than the wall. The densities are rounded guide values. Long tubes are drawn shortened.
 
 ## Try it
 

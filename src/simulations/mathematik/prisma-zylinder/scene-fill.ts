@@ -105,8 +105,7 @@ function drawCurve(v: View, b: Rect, s: FillState): void {
   label(v, v.say('Füllhöhe x in cm', 'Water height x in cm'), b.x + b.w / 2, b.y + 16, { size: 13.5, weight: 700, maxW: b.w - 6 });
   const X = (l: number) => plot.x + (l / max) * plot.w;
   const Y = (x: number) => plot.y + plot.h - (x / H) * plot.h;
-  for (let i = 0; i <= 3; i++) {
-    const x = (H * i) / 3;
+  for (let x = 0; x <= H; x += H > 60 ? 30 : 10) {
     line(v, [plot.x, Y(x)], [plot.x + plot.w, Y(x)], v.th.gridMinor, 1);
     label(v, v.fmt.num(x, 0), plot.x - 7, Y(x), { size: 12, weight: 500, align: 'right', color: v.th.muted });
   }
@@ -154,7 +153,7 @@ export function fillCards(v: View, s: FillState, wide: boolean): Card[] {
   const fullRows = [{ text: glue(formula) }, { text: q('V', full, 'cm³', 0) }, { text: q('V', full / 1000, 'l'), big: true }];
   const now = [{ text: q(v.say('Wasser', 'Water'), (s.f * full) / 1000, 'l'), dot: v.th.series[0]! }, { text: q(v.say('Höhe x', 'Height x'), fillHeight(s.tank, s.f), 'cm'), big: true }];
   const note = s.tank === 'rinne' ? v.say('Unten ist die Rinne schmal: Anfangs steigt das Wasser schnell, später langsamer.', 'The trough is narrow at the bottom: at first the water rises quickly, later more slowly.') : v.say('Die Wasserfläche bleibt gleich groß: Die Höhe wächst gleichmäßig.', 'The water surface stays the same size: the height grows steadily.');
-  if (!wide) return [{ title: `${v.say('Voll', 'Full')}: ${v.veiled ? '?' : glue(`≈ ${num(full / 1000, 1)} l`)}`, color: v.th.series[0]!, rows: [...now, { text: '1 dm³ = 1 l', muted: true }] }];
+  if (!wide) return [{ title: `${v.say('Voll', 'Full')}: ${v.veiled ? '?' : glue(`${v.fmt.rel(full / 1000, 1).replace('=', '')} ${num(full / 1000, 1)} l`.trim())}`, color: v.th.series[0]!, rows: [...now, { text: '1 dm³ = 1 l', muted: true }] }];
   return [
     { title: v.say('Fassungsvermögen', 'Capacity'), color: v.th.series[5]!, rows: [...fullRows, { text: glue('1 dm³ = 1000 cm³ = 1 l'), muted: true }] },
     { title: v.say('Gerade drin', 'In it now'), color: v.th.series[0]!, rows: now },
