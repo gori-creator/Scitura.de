@@ -6,6 +6,11 @@ import { drawNassi, monoMeasure, nassiLayout, type NassiLayout } from './nassi';
 import { badColor, footer, okColor, titleRow, warmColor, type Message, type Tv } from './parts';
 import { codeIn } from './programs';
 import { rowFor } from './draw';
+import { drawTile, type ImageKey } from './tiles';
+
+/** Bild zum Auftrag, in der Reihenfolge der Aufträge. */
+const JOB_TILES: readonly ImageKey[] = ['zollstock', 'fahrkarten', 'weiche', 'abakus', 'bausteine', 'lupe', 'eierkarton', 'fliesen'];
+const jobTile = (no: number): ImageKey => JOB_TILES[(no - 1) % JOB_TILES.length]!;
 
 export interface BuildView {
   no: number;
@@ -32,7 +37,7 @@ export function buildMessage(v: Tv, s: BuildView): Message {
     if (bad.fault === 'endless') return { text: v.tr('bEndless'), tone: 'no' };
     if (bad.fault) return { text: v.tr('bName'), tone: 'no' };
     if (!bad.got!.length) return { text: v.tr('bNothing'), tone: 'no' };
-    return { text: v.tr('bSome', { k: ok, n, i: bad.input.join(', '), g: showValue(bad.got!), w: showValue(bad.want) }), tone: 'no' };
+    return { text: v.tr('bSome', { k: ok, n, i: showValue(bad.input.map(String)), g: showValue(bad.got!), w: showValue(bad.want) }), tone: 'no' };
   }
   if (!s.raw) return { text: v.tr('bStart'), tone: 'info' };
   return { text: v.tr(!left ? 'bFull' : usedBlocks(readTree(s.job, s.job.solution)).length < s.job.blocks.length ? 'bGoExtra' : 'bGo', { k: left }), tone: 'info' };
@@ -100,6 +105,10 @@ export function drawBuild(v: View, r: Rect, s: BuildView): void {
   }
   g.restore();
   if (m.h) text(v, v.tr('bHere'), m.x + m.w / 2, m.y + m.h / 2, { size: m.w < 90 ? 11 : 12.5, weight: 700, align: 'center', base: 'middle' });
+
+  // Solange das Struktogramm klein ist, bleibt unten Platz für das Bild zum Auftrag
+  const pic = Math.min(190, bottom - area.y - layout.h - 16);
+  if (wide && pic > 90) drawTile(v, { x: area.x, y: bottom - pic, w: area.w, h: pic }, jobTile(s.no));
 
   /* Vorrat an Bausteinen */
   const tx = wide ? 376 : 8;

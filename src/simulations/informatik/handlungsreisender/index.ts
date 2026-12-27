@@ -160,14 +160,16 @@ export default defineSimulation({
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
+    /** Verdeckt „Weiter“, „Ende“ oder Abspielen versucht: Die Meldung erklärt, warum nichts passiert. */
+    let blocked = false;
     const cities = (): City[] => parseCities(String(p.kc), Number(p.kn)) ?? cityMap(Number(p.kk), Number(p.kn));
     const tripView = (): TourView => ({ ...tourView(cities(), veiled() ? '' : String(p.tw), p.tb === true), held: grab?.moved ? grab.k : null, hidden: veiled() });
-    const scanView = (): AllView => ({ ...allView(cities(), veiled() ? 0 : whole(p.as, 0)), hidden: veiled() });
-    const nextView = (): NearView => ({ ...nearView(cities(), indexOf(String(p.ns)), veiled() ? '' : String(p.nw), whole(p.nv, 0)), wrong: miss, hidden: veiled() });
+    const scanView = (): AllView => ({ ...allView(cities(), veiled() ? 0 : whole(p.as, 0)), hidden: veiled(), blocked });
+    const nextView = (): NearView => ({ ...nearView(cities(), indexOf(String(p.ns)), veiled() ? '' : String(p.nw), whole(p.nv, 0)), wrong: miss, hidden: veiled(), blocked });
     const bagView = (): PackView => {
       const items = itemsOf(Number(p.gn));
       const cap = Number(p.gk);
-      return { items, cap, rule: p.gr as Rule, set: veiled() ? [] : readSet(items, cap, String(p.gp)), compare: p.gz === true && !veiled(), wrong: miss, hidden: veiled() };
+      return { items, cap, rule: p.gr as Rule, set: veiled() ? [] : readSet(items, cap, String(p.gp)), compare: p.gz === true && !veiled(), wrong: miss, hidden: veiled(), blocked };
     };
 
     /** Meldung der aktuellen Ansicht (auch für Bildschirmleser). */
@@ -192,6 +194,7 @@ export default defineSimulation({
       const m = mode();
       const k = Number(id.slice(2));
       miss = null;
+      blocked = false;
       halt();
       if (m === 'tour') {
         const { path } = tripView();
@@ -334,7 +337,10 @@ export default defineSimulation({
     }
     /** `jump` Rundreisen weiter; `false`, wenn alle geprüft sind. */
     function forward(jump: number): boolean {
-      if (veiled()) return false;
+      if (veiled()) {
+        blocked = true;
+        return false;
+      }
       const { step, total } = scanView().scan;
       if (step >= total) return false;
       ctx.set({ as: String(Math.min(total, step + jump)) });
@@ -353,6 +359,7 @@ export default defineSimulation({
       update(changed, source) {
         const first = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
+        blocked = false;
         miss = null;
         if (source === 'input') {
           if (any('kn', 'kk') && !changed.has('kc')) ctx.set({ kc: '', tw: '', as: '0', nw: '', nv: '0' });
@@ -377,16 +384,18 @@ export default defineSimulation({
           return;
         } else {
           halt();
+          blocked = false;
           // Nach einem falschen Versuch nimmt „Zurück“ nur die Meldung weg
           const cleared = miss !== null;
           miss = null;
-          if (id === 'back' && !cleared) back(m);
+          if (veiled() && ['step', 'end', 'fix', 'rule'].includes(id)) blocked = true;
+          else if (id === 'back' && !cleared && !veiled()) back(m);
           else if (id === 'again') again(m);
           else if (id === 'step') forward(1);
           else if (id === 'end' && m === 'alle') forward(Infinity);
-          else if (id === 'end' && !veiled()) finish();
+          else if (id === 'end') finish();
           else if (id === 'fix' && nextView().swap) ctx.set({ nv: String(nextView().fixes + 1) });
-          else if (id === 'rule' && !veiled()) ctx.set({ gp: greedy(bagView().items, Number(p.gk), p.gr as Rule).join('') });
+          else if (id === 'rule') ctx.set({ gp: greedy(bagView().items, Number(p.gk), p.gr as Rule).join('') });
           else if (id === 'items') ctx.set({ gn: cycle(p.gn), gp: '' });
           else if (id === 'fresh') ctx.set({ kk: cycle(p.kk), kc: '', tw: '', as: '0', nw: '', nv: '0' });
           ctx.announce(message());
@@ -396,6 +405,14 @@ export default defineSimulation({
       tick(dt) {
         if (mode() !== 'alle') {
           ctx.clock.pause();
+          return;
+        }
+        // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
+        if (veiled()) {
+          halt();
+          blocked = true;
+          ctx.announce(message());
+          refresh();
           return;
         }
         const { wait, jump } = pace(scanView().scan.total);
@@ -410,12 +427,16 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         time = 0;
         miss = null;
         again(mode());
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

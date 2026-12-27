@@ -143,6 +143,8 @@ export default defineSimulation({
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
+    /** Verdeckt „Weiter“, „Ende“ oder Abspielen versucht: Die Meldung erklärt, warum nichts passiert. */
+    let blocked = false;
     /** Zustand, der verdeckt gezeigt wurde: Nach dem Aufdecken bleibt sein Ergebnis stehen, auch vor dem letzten Schritt. */
     let asked = '';
     const topic = () => [p.mode, p.rk, p.vf, p.vk, p.vm].join();
@@ -150,8 +152,8 @@ export default defineSimulation({
     const objects = () => ({ ...objectsView(String(p.oc), whole(p.ow, 0), Number(p.om)), hidden: veiled() && p.om === '0' });
     const factory = () => ({ ...factoryView(String(p.kk), String(p.ks), whole(p.ki, 0), p.kl as Look), hidden: veiled() });
     const linking = () => ({ ...linksView(String(p.bk), String(p.bl), String(p.bi)), hidden: veiled() });
-    const memory = () => ({ ...refsView(String(p.rk), whole(p.rs, 0)), hidden: veiled() });
-    const family = () => ({ ...familyView(String(p.vf), whole(p.vk, 3), whole(p.vm, 0), whole(p.vs, 0)), hidden: veiled() });
+    const memory = () => ({ ...refsView(String(p.rk), whole(p.rs, 0)), hidden: veiled(), blocked });
+    const family = () => ({ ...familyView(String(p.vf), whole(p.vk, 3), whole(p.vm, 0), whole(p.vs, 0)), hidden: veiled(), blocked });
 
     /** Meldung der aktuellen Ansicht (auch für Bildschirmleser). */
     function message(): string {
@@ -201,6 +203,7 @@ export default defineSimulation({
     function tap(id: string): void {
       const m = mode();
       halt();
+      blocked = false;
       const rest = id.slice(2);
       if (id.startsWith('f-')) ctx.set({ ow: rest });
       else if (id.startsWith('o-')) call(rest as Op);
@@ -224,7 +227,7 @@ export default defineSimulation({
 
     /* ---------------- Üben ---------------- */
     function runCheck(): void {
-      const res = checkTask(task, String(p.qa));
+      const res = checkTask(task, String(p.qa), lang);
       const done = qVerdict === 'ok';
       qVerdict = res;
       if (res === 'invalid' || done) return;
@@ -320,7 +323,11 @@ export default defineSimulation({
     /** Einen Schritt weiter; `false` am Ende. */
     function forward(): boolean {
       const s = progress();
-      if (veiled() || s.at >= s.max) return false;
+      if (veiled()) {
+        blocked = true;
+        return false;
+      }
+      if (s.at >= s.max) return false;
       goTo(s.at + 1);
       return true;
     }
@@ -335,6 +342,7 @@ export default defineSimulation({
       update(changed, source) {
         const first = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
+        blocked = false;
         if (source === 'input') {
           if (changed.has('om') && !changed.has('oc'))
             ctx.set({
@@ -369,9 +377,11 @@ export default defineSimulation({
           return;
         } else {
           halt();
+          blocked = false;
           if (id === 'step') forward();
           else if (id === 'back') goTo(progress().at - 1);
-          else if (id === 'end' && !veiled()) goTo(Infinity);
+          else if (id === 'end' && veiled()) blocked = true;
+          else if (id === 'end') goTo(Infinity);
           else if (id === 'again') start(m);
           else if (id === 'new') create();
           else if (id === 'cut') ctx.set({ bl: '-', bi: '' });
@@ -386,6 +396,14 @@ export default defineSimulation({
           ctx.clock.pause();
           return;
         }
+        // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
+        if (veiled()) {
+          halt();
+          blocked = true;
+          ctx.announce(message());
+          refresh();
+          return;
+        }
         time += Math.min(dt, 0.2);
         if (time < PACE) return;
         time -= PACE;
@@ -396,11 +414,15 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         time = 0;
         start(mode());
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

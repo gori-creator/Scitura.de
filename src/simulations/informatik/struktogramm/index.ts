@@ -126,9 +126,11 @@ export default defineSimulation({
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
+    /** Verdeckt „Weiter“, „Ende“ oder Abspielen versucht: Die Meldung erklärt, warum nichts passiert. */
+    let blocked = false;
     const algo = () => algoOf(String(p.fa));
     const forms = () => ({ ...formsView(algo(), lang, whole(p.fp, 0), p.fd as Diagram), hidden: veiled() });
-    const running = () => ({ ...runView(algo(), lang, [Number(p.ea), Number(p.eb)], whole(p.as, 0), p.fd as Diagram), hidden: veiled() });
+    const running = () => ({ ...runView(algo(), lang, [Number(p.ea), Number(p.eb)], whole(p.as, 0), p.fd as Diagram), hidden: veiled(), blocked });
     const job = () => JOBS[Number(p.bn) - 1]!;
     const building = () => buildView(Number(p.bn), job(), String(p.bb), whole(p.bm, 0), p.bt === '1');
 
@@ -157,6 +159,7 @@ export default defineSimulation({
     function tap(id: string): void {
       const m = mode();
       halt();
+      blocked = false;
       if (id.startsWith('p-')) ctx.set({ fp: p.fp === id.slice(2) ? '0' : id.slice(2) });
       else if (id.startsWith('d-')) ctx.set({ fd: id.slice(2) as Diagram });
       else if (id.startsWith('b-')) {
@@ -236,7 +239,11 @@ export default defineSimulation({
     /** Einen Schritt weiter; `false` am Ende. */
     function forward(): boolean {
       const { trace, step } = running();
-      if (veiled() || step >= trace.steps.length) return false;
+      if (veiled()) {
+        blocked = true;
+        return false;
+      }
+      if (step >= trace.steps.length) return false;
       goTo(step + 1);
       return true;
     }
@@ -248,6 +255,7 @@ export default defineSimulation({
       update(changed, source) {
         const first = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
+        blocked = false;
         if (source === 'input') {
           if (changed.has('fa')) {
             const [ea, eb] = algo().start;
@@ -273,9 +281,11 @@ export default defineSimulation({
           return;
         } else {
           halt();
+          blocked = false;
           if (id === 'step') forward();
           else if (id === 'back') goTo(running().step - 1);
-          else if (id === 'end' && !veiled()) goTo(Infinity);
+          else if (id === 'end' && veiled()) blocked = true;
+          else if (id === 'end') goTo(Infinity);
           else if (id === 'again') start(m);
           else if (id === 'test') ctx.set({ bt: '1' });
           else if (id === 'undo') {
@@ -295,6 +305,14 @@ export default defineSimulation({
           ctx.clock.pause();
           return;
         }
+        // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
+        if (veiled()) {
+          halt();
+          blocked = true;
+          ctx.announce(message());
+          refresh();
+          return;
+        }
         time += Math.min(dt, 0.2);
         if (time < PACE) return;
         time -= PACE;
@@ -305,11 +323,15 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         time = 0;
         start(mode());
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];
