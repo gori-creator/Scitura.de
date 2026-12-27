@@ -1488,14 +1488,14 @@ export const mathematik: Subject = {
             slug: L('ziegenproblem', 'monty-hall-problem'),
             title: L('Ziegenproblem', 'Monty Hall problem'),
             summary: L(
-              'Spiele selbst oder simuliere tausende Spiele: Lohnt es sich, die Tür zu wechseln? Ein Baumdiagramm erklärt, warum, und eine ahnungslose Moderation zeigt, wie wichtig die Spielregeln sind.',
-              'Play yourself or simulate thousands of games: is it worth switching doors? A tree diagram explains why, and a clueless host shows how much the rules matter.',
+              'Spiele selbst oder simuliere tausende Spiele: Lohnt es sich, die Tür zu wechseln? Alle Fälle, 100 Türen und andere Spielregeln zeigen, warum die Antwort von der Moderation abhängt.',
+              'Play yourself or simulate thousands of games: is it worth switching doors? All cases, 100 doors and changed rules show why the answer depends on the host.',
             ),
             grades: [9, 12],
             kmk: ['M-L5', 'M-K2', 'M-K3'],
             keywords: L(
-              ['Ziegenproblem', 'Monty-Hall-Problem', 'Drei-Türen-Problem', 'bedingte Wahrscheinlichkeit', 'Simulation', 'Baumdiagramm', 'Wechseln'],
-              ['Monty Hall problem', 'three doors', 'goat', 'conditional probability', 'simulation', 'tree diagram', 'switch'],
+              ['Ziegenproblem', 'Monty-Hall-Problem', 'Drei-Türen-Problem', 'bedingte Wahrscheinlichkeit', 'Simulation', 'Baumdiagramm', 'Wechseln', '100 Türen', 'Schachtelparadoxon', 'Bertrand', 'drei Gefangene'],
+              ['Monty Hall problem', 'three doors', 'goat', 'conditional probability', 'simulation', 'tree diagram', 'switch', '100 doors', 'Bertrand’s box paradox', 'three prisoners'],
             ),
             thumb: 'doors',
           },

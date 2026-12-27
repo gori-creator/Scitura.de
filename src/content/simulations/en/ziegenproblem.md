@@ -1,5 +1,5 @@
 ---
-description: Interactive Monty Hall problem – play yourself or simulate thousands of games and find out whether switching pays off.
+description: Interactive Monty Hall problem – play yourself, count all cases, try 100 doors, change the rules and practise.
 ---
 
 ## What is it about?
@@ -7,123 +7,175 @@ description: Interactive Monty Hall problem – play yourself or simulate thousa
 A game show has three doors. Behind one there is a **car**, behind each of the other two a **goat**.
 
 1. You pick a door. It is marked “Your choice”.
-2. The host knows where the car is. She opens **another** door with a goat behind it.
+2. The host knows where the car is and opens **another** door with a goat.
 3. You may **stay** with your door or **switch** to the “other door”.
 
-Many people think: two doors are left, so it is 50 : 50. But that is wrong!
+Many people think: two doors are left, so it is 50 : 50. That is wrong!
 
 - **Staying** wins only if the first pick was right: probability $\frac{1}{3}$.
 - **Switching** wins exactly when the first pick was wrong: probability $\frac{2}{3}$.
 
-If the first pick was wrong, only the door with the car is left after the host opens a door. The host is not allowed to open the car door.
+If the first pick was wrong, only the door with the car remains, because the host may not show the car. With $n$ doors the host opens all doors except yours and one other. Then staying wins with $\frac{1}{n}$ and switching with $\frac{n-1}{n}$.
 
-With $n$ doors the host opens all doors except yours and one other. Then staying wins with $\frac{1}{n}$ and switching with $\frac{n-1}{n}$.
+The puzzle became famous in 1990 through a column by Marilyn vos Savant. It had been posed by Steve Selvin in 1975.
 
-### The rules matter
+## Controls
 
-The calculation assumes that the host **always** opens a goat door, **never** your door, and **always** offers the switch. If the rules change, the probabilities change as well (see exercises 4 and 6).
+Choose a view under **Mode**:
 
-### Frequency and probability
+- **Play yourself:** tap a door, then stay or switch.
+- **Simulate many games:** thousands of games with bars and curves.
+- **Tree diagram:** the two paths, highlighted by strategy.
+- **All cases:** the equally likely cases as rows of doors, step by step (“Next step”).
+- **100 doors:** pick one door, 98 open. “Many rounds” plays 1000 times.
+- **Change the rules:** five hosts compared, as an area picture with a simulation.
+- **Related puzzles:** three boxes and three prisoners.
+- **Practice:** tasks on two levels. Fractions, decimals and percent are accepted.
 
-Under **Results** you see how often you won, for example “Switch: won 7 of 10 (70 %)”. This is a **relative frequency**. It depends on chance and is different in every series. The **probability** $\frac{2}{3}$, on the other hand, is a fixed value. Over many games the relative frequency settles close to it (empirical law of large numbers). In the mode **Simulate many games** the chart shows this: the curves approach the dashed lines “Switch: 2/3” and “Stay: 1/3”.
+With the keyboard: focus the stage, choose a target with the arrow keys, press Enter.
+
+## The rules matter
+
+The $\frac{2}{3}$ require that the host **always** opens a goat door, **never** yours, **always** offers the switch and chooses at random between two goats. The question matters too: what exactly is asked?
+
+| Rule | asked: switching wins, given … | value |
+| --- | --- | --- |
+| host knows | … a goat door was opened | $\frac{2}{3}$ |
+| opens at random | … a goat happens to be shown | $\frac{1}{2}$ |
+| offers a switch only if you have the car | … the switch is offered | $0$ |
+| offers a switch only if you have a goat | … the switch is offered | $1$ |
+| prefers the right door 3 | … door 3 is open, or door 2 is open | $\frac{1}{2}$ or $1$ |
+
+With the last rule switching still wins $\frac{2}{3}$ over all games. The opened door only tells you more about the single case.
+
+## Frequency and probability
+
+“Switch: won 7 of 10 (70 %)” is a **relative frequency**. It varies from series to series. The **probability** $\frac{2}{3}$ is a fixed value that the frequency approaches over many games.
+
+## Limits of the model
+
+- The host follows the rule strictly. A real show need not.
+- The random numbers are computed. The simulation confirms the calculation, it does not prove it.
+- “Mean” and “kind” are invented extreme cases.
+- “All cases” shows the situation in which you pick door 1. The other picks look the same.
 
 ## Try it
 
-1. Play ten times and always **stay**. Then play ten times and always **switch**. Compare under **Results**.
-2. Try ten doors: after your pick only two doors stay closed. Would you switch? [10 doors](?doors=10)
-3. Let 1000 games run in the mode **Simulate many games**. Where do the shares of wins settle? [Simulation](?mode=simulate)
-4. Think first: which shares of wins do you expect with four doors? Then check with the simulation. [Simulate 4 doors](?mode=simulate&doors=4)
-5. Choose **Tree diagram: why?** and switch between “Switch” and “Stay”. Which path leads to the car each time? [Tree diagram](?mode=tree) · [10 doors](?mode=tree&doors=10)
-6. Set the simulation so that the host **does not know** where the car is. Games in which she shows the car by accident do not count. What changes? [Host guesses](?mode=simulate&host=guess)
+1. Play ten times and always **stay**, then ten times and always **switch**.
+2. Ten doors: would you switch? [10 doors](?doors=10)
+3. Let 1000 games run. [Simulation](?mode=simulate) With four doors: [4 doors](?mode=simulate&doors=4)
+4. Count the ticks. [All cases](?mode=cases) · [with 10 doors](?mode=cases&doors=10)
+5. Pick one of 100 doors. [100 doors](?mode=hundred)
+6. Set the host to “does not know”. [Host guesses](?mode=simulate&host=guess)
+7. Draw coins from the three boxes. [Boxes](?mode=cousins) · [Prisoners](?mode=cousins&rz=prisoners)
 
 ## Exercises
 
 ### Exercise 1: Tree diagram
 
-Use a tree diagram to show that switching wins with probability $\frac{2}{3}$.
+Use a tree diagram to show that switching wins with $\frac{2}{3}$. [Tree diagram](?mode=tree&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-First stage: the first pick is the car with $\frac{1}{3}$ and a goat with $\frac{2}{3}$.
-
-- First pick car ($\frac{1}{3}$): switching surely leads to a goat.
-- First pick goat ($\frac{2}{3}$): the host must reveal the other goat. Switching surely leads to the car.
-
-So $P(\text{win when switching}) = \frac{2}{3} \cdot 1 = \frac{2}{3}$. [Show the tree diagram](?mode=tree)
+The first pick is the car with $\frac{1}{3}$ and a goat with $\frac{2}{3}$. After “car”, switching surely leads to a goat. After “goat”, the host must show the other goat and switching surely leads to the car. So $P = \frac{2}{3} \cdot 1 = \frac{2}{3}$.
 
 </details>
 
-### Exercise 2: Evaluate the simulation
+### Exercise 2: Count all cases
 
-Simulate 1000 games with three doors. How far do the shares of wins differ from $\frac{1}{3}$ and $\frac{2}{3}$? Repeat several times. [Open simulation](?mode=simulate)
+In how many of the three cases does staying win, and switching? [All cases](?mode=cases&cs=4&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-The shares of wins usually lie within about three percentage points of $33.3\,\%$ and $66.7\,\%$. With 1000 games about 95 % of all series lie within $\pm 1.96 \cdot \sqrt{\frac{1}{3} \cdot \frac{2}{3} / 1000} \approx \pm 0.029$, i.e. roughly between $63.7\,\%$ and $69.6\,\%$ when switching.
+Staying wins only if the car is behind door 1: 1 of 3. Switching wins in the other 2 of 3 cases.
 
 </details>
 
 ### Exercise 3: Ten doors
 
-What are the probabilities of winning with ten doors? Why does this example help to understand the result for three doors? [10 doors](?doors=10)
+What are the chances with ten doors when eight goat doors are opened? [10 doors](?doors=10&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-Stay: $\frac{1}{10}$, switch: $\frac{9}{10}$. The first pick almost never hits the car. The host then opens eight goat doors and leaves exactly one door closed. That is almost always the door with the car. With three doors it is the same principle, just less obvious.
+Stay $\frac{1}{10}$, switch $\frac{9}{10}$. The first pick almost never hits, and the host leaves exactly one door closed, almost always the one with the car.
 
 </details>
 
 ### Exercise 4: The host does not know (challenge)
 
-Suppose the host does **not** know where the car is. She opens one of the two other doors at random. By chance there is a goat behind it. Should you switch now?
+The host opens one of the two other doors at random. By chance there is a goat. Should you switch? [Random host](?mode=rules&rule=random&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-No, now it really is $\frac{1}{2}$ to $\frac{1}{2}$. There are six equally likely cases (each $\frac{1}{6}$):
-
-- first pick car, one of the two goat doors opened (2 cases): staying wins,
-- first pick goat, the other goat opened (2 cases): switching wins,
-- first pick goat, the car opened (2 cases): these are ruled out because a goat was shown.
-
-Of the 4 remaining cases switching wins in 2. So the host's knowledge makes the difference. In the simulation you can play this variant with “opens at random”; invalid games are counted but not scored. [Host guesses](?mode=simulate&host=guess) With three playing cards it also works without a computer.
+No, now it is $\frac{1}{2}$ to $\frac{1}{2}$. Of six equally likely cases two drop out because the car would be shown. Of the remaining four, switching wins in two. The host’s knowledge makes the difference. [Simulation with “guesses”](?mode=simulate&host=guess)
 
 </details>
 
-### Exercise 5: Frequency or probability?
+### Exercise 5: The lazy host
 
-Lea always switches in 10 games and wins only 5 times. She says: “So switching only gives 50 %, not $\frac{2}{3}$.” What do you think?
+Whenever she has a choice, the host takes the right door 3. You pick door 1 and she opens door 2. How likely is switching to win? And if she opens door 3? [Lazy host](?mode=rules&rule=lazy&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-$\frac{5}{10} = 50\,\%$ is a relative frequency from only 10 games. It varies a lot: with 10 games the range from exercise 2 is about $\pm 1.96 \cdot \sqrt{\frac{1}{3} \cdot \frac{2}{3} / 10} \approx \pm 0.29$. So 50 % is well within it. At most 5 wins in 10 games happen with a probability of about 21 % when switching, i.e. in roughly one series out of five. Only many games reliably show that switching is better.
+She opens door 2 only if she must, so the car is behind door 3: switching surely wins ($1$). She opens door 3 if the car is behind door 1 or 2 ($\frac{1}{3}$ each): switching wins with $\frac{1}{2}$. Overall $\frac{1}{3} \cdot 1 + \frac{2}{3} \cdot \frac{1}{2} = \frac{2}{3}$.
 
 </details>
 
-### Exercise 6: Four doors, only one is opened (challenge)
+### Exercise 6: Four doors, only one is opened
 
-There are four doors. After your pick the host opens only **one** goat door. You may stay or switch to one of the **two** other closed doors. Calculate both probabilities of winning.
+There are four doors. The host opens only **one** goat door. You may stay or switch to one particular door of the two other closed ones. Calculate both chances.
 
 <details>
 <summary>Show solution</summary>
 
-Stay: $\frac{1}{4} = 25\,\%$. Switch: with $\frac{3}{4}$ the first pick was wrong. Then the car is behind one of the two other closed doors, and you hit it with $\frac{1}{2}$. So $P(\text{win when switching}) = \frac{3}{4} \cdot \frac{1}{2} = \frac{3}{8} = 37.5\,\%$. Switching still pays off, but less than in the simulation. There only one other door is left, and switching wins with $\frac{3}{4}$.
+Stay: $\frac{1}{4} = 25\,\%$. Switch: with $\frac{3}{4}$ the first pick was wrong, then the car is behind one of the two other doors. $P = \frac{3}{4} \cdot \frac{1}{2} = \frac{3}{8} = 37.5\,\%$. Switching still pays off, but less than with two doors opened ($\frac{3}{4}$).
 
 </details>
+
+### Exercise 7: Frequency or probability?
+
+Lea always switches in 10 games and wins 5 times. She says: “So switching only gives 50 %.” What do you think? [Simulation](?mode=simulate&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$\frac{5}{10}$ is a relative frequency from only 10 games. At most 5 wins in 10 games happen with about 21 % when switching. With 1000 games the share is usually between $63.7\,\%$ and $69.6\,\%$.
+
+</details>
+
+### Exercise 8: Three boxes
+
+Three boxes hold gold-gold, gold-silver and silver-silver. You draw a coin from a random box without looking: it is gold. How likely is the other one gold too? [Boxes](?mode=cousins&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$\frac{2}{3}$. Count the three gold coins, not the boxes: two of them have a gold neighbour.
+
+</details>
+
+## Related topics
+
+- [Tree diagrams and path rules](../tree-diagram-path-rules/)
+- [Conditional probability with medical tests](../conditional-probability-medical-tests/)
+- [Two-way table and Venn diagram](../two-way-table-venn-diagram/)
+- [Birthday problem](../birthday-problem/)
 
 ## Ideas for the classroom
 
-- **Use:** Grade 10 (multi-stage random experiments, simulations); please check against your curriculum. A good starter: let the class vote beforehand whether they would switch.
-- **Play mode:** The doors can be tapped directly, also on an interactive whiteboard. Each group can play ten games with “Stay” and ten with “Switch”. Then collect the results of the whole class.
-- **Simulation mode:** Thousands of games run in seconds. This is a good moment to talk about the difference between relative frequency and probability (exercise 5).
-- **To grasp the idea:** With ten doors the result becomes obvious for many students (exercise 3).
-- **Tree diagram:** the part “Tree diagram: why?” shows the two paths and highlights which one leads to the car for each strategy. Good for consolidating after playing.
-- **Comparing rules:** in the simulation the host can also open at random. Then staying and switching each win half the time – only her knowledge makes the difference.
-- **Common stumbling blocks:**
+- **Use:** multi-stage random experiments and simulations, around grade 9 and up; please check your curriculum.
+- **Starter:** let the class vote whether they would switch. Then each group stays ten times and switches ten times, and you collect all results.
+- **Aha moment:** with 100 doors the result becomes obvious for many.
+- **Consolidation:** tree diagram and “All cases” show the same calculation in two ways.
+- **Rules:** have students say aloud what is asked for each host.
+- **Common misconceptions:**
   - “Two doors left, so 50 : 50.” The host does not choose at random.
-  - The importance of the rules is overlooked (exercises 4 and 6).
-- **History:** The problem became famous in 1990 through a column by Marilyn vos Savant. Even many experts at first thought the correct solution was wrong.
+  - “The host gives me no information.” The door she does not open tells a lot.
+  - “It does not matter whether she knows.” See exercise 4.
+  - “Switching always wins.” You lose with $\frac{1}{3}$ when switching.
+  - “Ten losses, so the calculation is wrong.” See exercise 7.
