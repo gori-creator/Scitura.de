@@ -372,7 +372,7 @@ Kopien vorhandener Fotos (Prompts bei den Vorlagen).
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| quader-volumen | `parcel` | `src/assets/sims/quader-volumen/paket.webp` (Kopie aus `hashwert-signatur/paket.webp`) | 512 × 384, transparent | Füllen: Karte „Quader im Alltag“ (nur breit) | gezeichnete Schachtel |
+| quader-volumen | `parcel` | `src/assets/sims/quader-volumen/paket.webp` (Kopie aus `hashwert-signatur/paket.webp`) | 512 × 384, transparent | Füllen: Karte „Quader im Alltag“; Im Alltag → Paket packen: Karte „Im Alltag“ (beide nur breit) | gezeichnete Schachtel |
 | zahlengerade | `lily` | `src/assets/sims/zahlengerade/seerose.webp` (Kopie aus `exponentielles-wachstum/seerose.webp`) | 256 × 256, transparent | Zahlengerade: Seerosenblätter auf dem Teich unter der Geraden (flach gedrückt) | gezeichnete Blätter |
 
 ## So werden Bilder eingebunden
