@@ -105,7 +105,21 @@ export const biologie: Subject = {
       topics: [
         topic('zellteilung', L('Zellteilung', 'Cell division'), [
           // Nr. 6
-          planned('mitose', L('Mitose und Zellzyklus', 'Mitosis and the cell cycle'), [9, 12]),
+          {
+            id: 'mitose',
+            status: 'ready',
+            slug: L('mitose', 'mitosis'),
+            title: L('Mitose und Zellzyklus', 'Mitosis and the cell cycle'),
+            summary: L(
+              'Eine Zelle teilt sich stufenlos vom Zellkern bis zu zwei Tochterzellen: Chromosomen und Chromatiden zählen, Uhr des Zellzyklus, Zwiebelwurzel auszählen, Tier- und Pflanzenzelle vergleichen. Mit Aufgaben.',
+              'A cell divides step by step from one nucleus to two daughter cells: count chromosomes and chromatids, clock of the cell cycle, count an onion root, compare animal and plant cells. With tasks.',
+            ),
+            grades: [9, 12],
+            keywords: L(
+              ['Mitose', 'Zellteilung', 'Zellzyklus', 'Chromosom', 'Chromatid', 'Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase', 'Spindel', 'Centriolen', 'Zellplatte', 'DNA-Gehalt', 'S-Phase', 'Kontrollpunkt', 'Zwiebelwurzel'],
+              ['mitosis', 'cell division', 'cell cycle', 'chromosome', 'chromatid', 'interphase', 'prophase', 'metaphase', 'anaphase', 'telophase', 'spindle', 'centrioles', 'cell plate', 'DNA content', 'S phase', 'checkpoint', 'onion root tip'],
+            ),
+          },
           // Nr. 7
           planned('meiose', L('Meiose', 'Meiosis'), [9, 12]),
         ]),
