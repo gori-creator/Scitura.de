@@ -38,12 +38,12 @@ The pictures in the comparison are **sectional models in model colours** and not
 
 ## Tasks
 
-1. A microscope has a 10× eyepiece and a 40× objective. What is the total magnification?
-2. With the 10× objective the field of view is 1.8 mm wide. Six onion cells lie end to end across it. How long is one cell?
+1. A microscope has a 10× eyepiece and a 40× objective. What is the total magnification? [Load task](?mode=mikro&pr=zwiebel&ob=40&fo=0&_hide=1)
+2. With the 10× objective the field of view is 1.8 mm wide. Six onion cells lie end to end across it. How long is one cell? [Load task](?mode=mikro&pr=zwiebel&ob=10&fo=0&ml=1&_hide=1)
 3. In a book a cell is drawn 60 mm large; in reality it measures 30 µm. What is the image scale?
-4. Why do you always start with the smallest objective?
-5. A cell has a cell wall and no nucleus. Which type of cell is it?
-6. “Plant cells have no mitochondria, they have chloroplasts.” Is that right?
+4. Why do you always start with the smallest objective? [Load task](?mode=mikro&pr=zwiebel&ob=4&_hide=1)
+5. A cell has a cell wall and no nucleus. Which type of cell is it? [Load task](?mode=vergleich&_hide=1)
+6. “Plant cells have no mitochondria, they have chloroplasts.” Is that right? [Load task](?mode=vergleich&_hide=1)
 
 <details>
 <summary>Solutions</summary>

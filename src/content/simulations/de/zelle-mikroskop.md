@@ -38,12 +38,12 @@ Die Bilder im Vergleich sind **Schnittbilder in Modellfarben** und nicht maßst�
 
 ## Aufgaben
 
-1. Ein Mikroskop hat ein Okular 10× und ein Objektiv 40×. Wie groß ist die Gesamtvergrößerung?
-2. Beim Objektiv 10× ist das Sehfeld 1,8 mm breit. Sechs Zwiebelzellen liegen der Länge nach nebeneinander. Wie lang ist eine Zelle?
+1. Ein Mikroskop hat ein Okular 10× und ein Objektiv 40×. Wie groß ist die Gesamtvergrößerung? [Aufgabe laden](?mode=mikro&pr=zwiebel&ob=40&fo=0&_hide=1)
+2. Beim Objektiv 10× ist das Sehfeld 1,8 mm breit. Sechs Zwiebelzellen liegen der Länge nach nebeneinander. Wie lang ist eine Zelle? [Aufgabe laden](?mode=mikro&pr=zwiebel&ob=10&fo=0&ml=1&_hide=1)
 3. In einem Buch ist eine Zelle 60 mm groß gezeichnet, in Wirklichkeit misst sie 30 µm. Wie groß ist der Abbildungsmaßstab?
-4. Warum beginnt man immer mit dem kleinsten Objektiv?
-5. Eine Zelle hat eine Zellwand und keinen Zellkern. Um welchen Zelltyp handelt es sich?
-6. „Pflanzenzellen haben keine Mitochondrien, sie haben ja Chloroplasten.“ Stimmt das?
+4. Warum beginnt man immer mit dem kleinsten Objektiv? [Aufgabe laden](?mode=mikro&pr=zwiebel&ob=4&_hide=1)
+5. Eine Zelle hat eine Zellwand und keinen Zellkern. Um welchen Zelltyp handelt es sich? [Aufgabe laden](?mode=vergleich&_hide=1)
+6. „Pflanzenzellen haben keine Mitochondrien, sie haben ja Chloroplasten.“ Stimmt das? [Aufgabe laden](?mode=vergleich&_hide=1)
 
 <details>
 <summary>Lösungen</summary>

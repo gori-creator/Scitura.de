@@ -168,7 +168,7 @@ const BANDS: { id: Instrument; de: string; en: string; si: number }[] = [
 const INSTRUMENT_TEXT: Record<Instrument, [string, string]> = {
   auge: ['Schon mit bloßem Auge zu sehen.', 'Visible to the naked eye.'],
   lm: ['Zu klein für das Auge, aber mit dem Lichtmikroskop zu sehen.', 'Too small for the eye, but visible with a light microscope.'],
-  em: ['Nur mit dem Elektronenmikroskop (oder noch feineren Verfahren) darstellbar.', 'Only an electron microscope (or finer methods) can show it.'],
+  em: ['Nur feinere Verfahren wie das Elektronenmikroskop zeigen es.', 'Only finer methods like the electron microscope show it.'],
 };
 
 function picture(v: BioView, r: Rect, s: SizeState): void {

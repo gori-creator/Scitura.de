@@ -54,6 +54,7 @@ function table(v: BioView, r: Rect, y: number, s: CompareState): void {
   for (const p of list) {
     const row = { x: r.x + 6, y, w: r.w - 12, h: rh };
     let name = loc(v, p.name).replace(/ \(.*\)/, '');
+    if (p.id === 'er' && measure(v, name, 12.5) > nameW) name = 'ER';
     while (measure(v, name, 12.5) > nameW && name.length > 4) name = `${name.slice(0, -2)}…`;
     v.g.strokeStyle = withAlpha(v.th.text, 0.08);
     v.g.lineWidth = 1;
