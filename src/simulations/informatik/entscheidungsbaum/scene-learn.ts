@@ -18,15 +18,20 @@ export interface LearnState {
   /** Weggelassene Klasse. */
   without: number | null;
   hidden: boolean;
+  /** „Weiter“ wurde im verdeckten Zustand angetippt. */
+  blocked?: boolean;
 }
 
 export function learnMessage(v: Tv, ds: DataSet, s: LearnState): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   const p = phaseShown(s);
   const { step } = p;
   if (p.kind === 'done') return { text: v.tr('lDone', { n: treeQuestionCount(p.tree) }), tone: 'ok' };
   const where = step.path === '' ? v.tr('lAll') : v.tr('lBranch', { way: [...step.path].map((c) => v.tr(c === 'j' ? 'yes' : 'no')).join(' → ') });
   if (p.kind === 'rate') return { text: v.tr('lRate', { where, n: step.ranked.length }), tone: 'info' };
   if (p.kind === 'choose') return { text: v.tr('lChoose', { q: questionText(ds, step.chosen!, v.lang, v.fmt) }), tone: 'info' };
+  // Ob der Ast Blatt wird, ist bei verdeckten Aufgaben die Antwort
+  if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   return { text: v.tr(`lStop_${step.reason}`, { where }), tone: step.reason === 'pure' ? 'ok' : 'info' };
 }
 
@@ -88,7 +93,7 @@ function drawRanking(v: View, r: Rect, ds: DataSet, s: LearnState): void {
       y += 14 + paragraph(v, countText(ds, counts, v.lang), x, y + 12, w, { size: 14, weight: 600 }) + 8;
     }
     if (s.without !== null && p.kind === 'done') y += paragraph(v, v.tr('lWithout', { c: ds.classes[s.without]!.many[v.lang] }), x, y, w, { size: 13.5, weight: 600 }) + 8;
-    y += paragraph(v, v.tr(p.kind === 'done' ? 'lDoneNote' : `lNote_${step.reason}`), x, y, w, { size: 13.5, color: th.muted, maxLines: 9 }) + 12;
+    y += paragraph(v, v.tr(s.hidden ? 'guess' : p.kind === 'done' ? 'lDoneNote' : `lNote_${step.reason}`), x, y, w, { size: 13.5, color: th.muted, maxLines: 9 }) + 12;
     const free = r.y + r.h - y - 10;
     if (free > 80) drawTile(v, { x, y, w, h: Math.min(190, free) }, 'weggabelung');
     return;

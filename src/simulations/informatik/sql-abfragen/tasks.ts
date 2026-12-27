@@ -414,7 +414,7 @@ export function makeTask(n: number): SqlTask {
       const parts = rowsOf(`SELECT ${col === '*' ? 'id' : col} FROM ${table} WHERE ${where}`, a.db).map((r) => Number(r[0]));
       const sum = `${parts.join(' + ')}${fn === 'AVG' ? '' : ` = ${value}`}`;
       const de = fn === 'SUM' ? sum : fn === 'AVG' ? `(${sum}) : ${parts.length} = ${value}` : fn === 'MIN' ? `Das Kleinste von ${parts.join(', ')} ist ${value}.` : `Die Gruppe hat ${value} Zeilen.`;
-      const en = fn === 'SUM' ? sum : fn === 'AVG' ? `(${sum}) : ${parts.length} = ${value}` : fn === 'MIN' ? `The smallest of ${parts.join(', ')} is ${value}.` : `The group has ${value} rows.`;
+      const en = fn === 'SUM' ? sum : fn === 'AVG' ? `(${sum}) ÷ ${parts.length} = ${value}` : fn === 'MIN' ? `The smallest of ${parts.join(', ')} is ${value}.` : `The group has ${value} rows.`;
       return { ...base, answer: value, question: a.q, solution: txt(`Nur die Zeilen dieser Gruppe zählen. ${de}`, `Only the rows of this group count. ${en}`), db: a.db, tables: [a.table] };
     }
     case 10:

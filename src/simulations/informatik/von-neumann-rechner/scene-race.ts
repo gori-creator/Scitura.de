@@ -1,7 +1,7 @@
 /** Ansicht „Flaschenhals“: Zeitleiste der Speicherzugriffe, Von-Neumann gegen Harvard. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import type { TimeBlock, Timeline } from '../../../sim-core/info';
-import { heading, text, type View } from './common';
+import { heading, measure, text, type View } from './common';
 import { race, type Run } from './model';
 import { banner, titleRow, type Message, type Tv } from './scene-parts';
 import { drawTile } from './tiles';
@@ -139,7 +139,7 @@ export function drawRace(v: View, r: Rect, run: Run, s: RaceState): void {
     v.g.stroke();
     v.g.restore();
     text(v, v.tr(`fl_${k}`), lx + 19, y + 10.5, { size: 12, base: 'middle' });
-    lx += v.compact ? 112 : 150;
+    lx += Math.max(v.compact ? 104 : 150, 19 + measure(v, v.tr(`fl_${k}`), 12) + 14);
   }
   y += 26;
   y += drawTotals(v, pad, y, left, q.neumann.total, q.harvard.total) + 10;

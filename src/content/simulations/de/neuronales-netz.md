@@ -88,12 +88,12 @@ In der Ansicht „Versuche“ ist immer nur eine Einstellung verschieden. Jedes 
 
 | Lernrate | 0,01 | 0,1 | 1 | 3 | 10 | 30 |
 |---|---|---|---|---|---|---|
-| Training richtig | 25 | 39 | 40 | 40 | 40 | springt |
-| Test richtig | 28 | 34 | 34 | 35 | etwa 35 | springt |
+| Training richtig | 25 | 39 | 40 | 40 | 40 | deutlich weniger |
+| Test richtig | 28 | 34 | 34 | 35 | etwa 35 | deutlich weniger |
 
 [Versuch mit Neuronen](?mode=versuch&ds=kekse&hy=n1&hs=2) · [Versuch mit der Lernrate](?mode=versuch&ds=kekse&hy=rate&hs=5)
 
-Zu kleine Schritte kommen kaum voran. Zu große Schritte springen über gute Werte hinweg. Bei Lernrate 30 kommt das Netz nicht zur Ruhe: Es sind deutlich weniger Punkte richtig, und schon winzige Rundungsunterschiede zwischen zwei Browsern ergeben andere Zahlen. Beispiel mit 4 Neuronen nach 100 Epochen: [Das Training springt](?mode=training&ds=kekse&n1=4&lr=30&ep=100).
+Zu kleine Schritte kommen kaum voran. Zu große Schritte springen über gute Werte hinweg. Bei Lernrate 30 springen die Gewichte am Anfang weit weg. Danach ist die Steigung fast 0, und der Fehler bleibt hoch: Es sind deutlich weniger Punkte richtig. Schon winzige Rundungsunterschiede zwischen zwei Browsern können andere Zahlen ergeben. Beispiel mit 4 Neuronen nach 100 Epochen: [Das Training bleibt hängen](?mode=training&ds=kekse&n1=4&lr=30&ep=100).
 
 ## Überanpassung
 
@@ -253,7 +253,7 @@ z = 5,17 − 2,63 + 2,97 − 5,46 − 4,42 ≈ **−4,37**. y = 1 / (1 + e^(4,37
 <details>
 <summary>Lösung</summary>
 
-Nach Epoche **100**. Dort ist der Testfehler am kleinsten (0,14). Danach sinkt nur noch der Trainingsfehler.
+Nach Epoche **100**. Dort ist der Testfehler am kleinsten (0,22). Danach sinkt nur noch der Trainingsfehler.
 </details>
 
 **13. Erst vorhersagen, dann prüfen.** Ein Gewicht startet bei −3, die Lernrate ist 10. In welchem Tal landet es? Vermute zuerst. Decke dann auf und tippe auf „Ende“. [Zur Kontrolle](?mode=gewicht&gw=-3&gl=10&_hide=1)

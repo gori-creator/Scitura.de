@@ -21,7 +21,7 @@ export function forwardMessage(v: Tv, s: ForwardState): Message {
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   const { y } = forwardNetwork(s.net, scale(s.x));
   const one = y >= 0.5;
-  return { text: v.tr(one ? 'fOne' : 'fZero', { y: v.fmt.num(y, 2), n: (one ? s.set.one : s.set.zero)[v.lang] }) + (s.trained ? '' : ` ${v.tr('fRaw')}`), tone: s.trained ? 'ok' : 'info' };
+  return { text: v.tr(one ? 'fOne' : 'fZero', { y: v.fmt.num(y, Math.abs(y - 0.5) < 0.005 ? 4 : 2), n: (one ? s.set.one : s.set.zero)[v.lang] }) + (s.trained ? '' : ` ${v.tr('fRaw')}`), tone: s.trained ? 'ok' : 'info' };
 }
 const paren = (v: Tv, x: number) => (Number(x.toFixed(2)) < 0 ? `(${v.fmt.num(x, 2)})` : v.fmt.num(x, 2));
 /** Rechnung eines Neurons: Produkte, Bias, Summe und Ausgabe. */
