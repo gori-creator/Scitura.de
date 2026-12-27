@@ -1529,8 +1529,8 @@ export const mathematik: Subject = {
             grades: [9, 12],
             kmk: ['M-L5', 'M-K3', 'M-K4'],
             keywords: L(
-              ['Galtonbrett', 'Binomialverteilung', 'Bernoulli-Kette', 'Pascal’sches Dreieck', 'Binomialkoeffizient', 'Normalverteilung', 'Erwartungswert', 'Standardabweichung'],
-              ['Galton board', 'binomial distribution', 'Bernoulli trials', 'Pascal’s triangle', 'binomial coefficient', 'normal distribution', 'expected value', 'standard deviation'],
+              ['Galtonbrett', 'Binomialverteilung', 'Bernoulli-Kette', 'Pascal’sches Dreieck', 'Binomialkoeffizient', 'Normalverteilung', 'Erwartungswert', 'Standardabweichung', 'n über k', 'höchstens', 'mindestens', 'Sigma-Umgebung', 'Münzwurf', 'Zufallsversuch'],
+              ['Galton board', 'binomial distribution', 'Bernoulli trials', 'Pascal’s triangle', 'binomial coefficient', 'normal distribution', 'expected value', 'standard deviation', 'n choose k', 'at most', 'at least', 'sigma interval', 'coin toss', 'random experiment'],
             ),
             thumb: 'galton',
           },
