@@ -47,7 +47,7 @@ export function drawNet(v: View, r: Rect, s: NetState): void {
     const n = nodeOf(s.picked);
     text(v, `${n.name[v.lang]}${s.off.has(n.id) ? ` · ${v.tr('nOut')}` : ''}`, 8, y + 13, { size: 13, weight: 700 });
     y += 18;
-    y += paragraph(v, n.job[v.lang], 8, y, w, { size: 13, maxLines: 3 }) + 4;
+    if (!s.hidden) y += paragraph(v, n.job[v.lang], 8, y, w, { size: 13, maxLines: 3 }) + 4;
   }
   if (route && r.h - y > 36) y += paragraph(v, `${v.tr('nRoute')} ${routeText(route, v.lang)}`, 8, y, w, { size: 12.5, color: v.th.muted, maxLines: v.compact ? 3 : 2 }) + 4;
   if (!s.picked && r.h - y > 20) y += paragraph(v, v.tr('nTap'), 8, y, w, { size: 12.5, color: v.th.muted, maxLines: 2 });

@@ -20,12 +20,12 @@ Stand je Simulation nach Wellen (`docs/INFORMATIK-PLAN.md`). Maßstab: `QUALITAE
 | 4 | `pixelgrafik` | B A D F | Beschriftungen lagen auf den Farbkreisen; Speicherbedarf war mit `_hide=1` sichtbar; englische Einheiten (pixels, bits, bytes) |  |
 | 5 | `logikgatter` | B A D F | Formel und Zahl der Gatter waren mit `_hide=1` sichtbar; Text zur Wechselschaltung vollständig; Lösungstexte lesbar getrennt |  |
 | 6 | `sortieren` | B A D F | Achsenbeschriftung lag auf den Zahlen; englische Unterzeile am Handy abgeschnitten; Texte zur Zahl der Vergleiche |  |
-| 7 | `suchen` | – | | |
-| 8 | `endliche-automaten` | – | | |
-| 9 | `caesar` | – | | |
-| 10 | `asymmetrische-verschluesselung` | – | | |
-| 11 | `internet-weg` | – | | |
-| 12 | `routing` | – | | |
+| 7 | `suchen` | B A D F | Höchstzahl beim Raten war mit `_hide=1` sichtbar; Aufgabe 3 passte nicht zum Link; Übungslisten abwechslungsreicher |  |
+| 8 | `endliche-automaten` | B A D F | Leere Baufläche zeigt jetzt einen blassen ersten Zustand; Aufgabe zur Lampe hatte immer dieselbe Lösung; Frage zu fehlenden Pfeilen vollständig |  |
+| 9 | `caesar` | B A D F | Legende berührte auf der kleinen Scheibe den Ring; zweiter Schlüssel in einer Aufgabe konnte über 25 liegen |  |
+| 10 | `asymmetrische-verschluesselung` | B A D F | Uhr und Signaturprüfung zeigten mit `_hide=1` die gesuchte Zahl; Schlösser lagen auf den Kreisen; Satz zu den logarithmischen Balken verständlicher |  |
+| 11 | `internet-weg` | B A D F | Absender und unersetzliche Geräte waren mit `_hide=1` sichtbar; Umschlag verdeckte auf Englisch die Beschriftung; Straßenschild auf Englisch; letzte Zeile am Handy zu knapp |  |
+| 12 | `routing` | B A D F | Hinweiszeile ragte auf Englisch am Handy aus der Karte |  |
 | 13 | `sql-abfragen` | – | | |
 | 14 | `von-neumann-rechner` | – | | |
 | 15 | `entscheidungsbaum` | – | | |

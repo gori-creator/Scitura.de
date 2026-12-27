@@ -63,6 +63,8 @@ interface Pen {
   disc: (x: number, y: number, r: number, f?: string) => void;
   path: (pts: [number, number][], f?: string, close?: boolean) => void;
   label: (s: string, x: number, y: number, size?: number) => void;
+  /** Text in der Sprache der Seite. */
+  L: (de: string, en: string) => string;
   fill: (i: number, a?: number) => string;
   grey: string;
   ink: string;
@@ -88,6 +90,7 @@ function withPen(v: View, r: Rect, f: (p: Pen) => void): void {
   g.lineCap = 'round';
   f({
     g,
+    L: (de, en) => (v.lang === 'de' ? de : en),
     box: (x, y, w, h, rad = 3, c) => {
       roundRect(g, x, y, w, h, rad);
       paint(c);
@@ -291,7 +294,7 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
         [80, b],
       ]);
     p.box(20, 24, 120, 30, 3, p.fill(0, 0.6));
-    p.label('Schulweg 7', 80, 39.5, 15);
+    p.label(p.L('Schulweg 7', '7 School Lane'), 80, 39.5, 14);
     p.box(34, 62, 92, 24, 3, p.grey);
     p.path([
       [46, 74],

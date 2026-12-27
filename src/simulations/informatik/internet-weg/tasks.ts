@@ -190,6 +190,24 @@ export function makeTask(n: number): NetTask {
       const right = txt('Browser fragt DNS-Server, dann Webserver, dann zeigt er die Seite.', 'Browser asks the DNS server, then the web server, then shows the page.');
       const back = txt('Webserver schickt die Seite, dann fragt der Browser den DNS-Server.', 'Web server sends the page, then the browser asks the DNS server.');
       const direct = txt('Browser zeigt die Seite, dann fragt er den Webserver.', 'Browser shows the page, then asks the web server.');
+      // Jede zweite Runde: Die IP-Adresse ist schon bekannt, DNS entfällt
+      if (round % 2) {
+        const stored = txt('Browser fragt direkt den Webserver, dann zeigt er die Seite.', 'Browser asks the web server directly, then shows the page.');
+        const serve = txt('Der DNS-Server schickt die Seite an den Browser.', 'The DNS server sends the page to the browser.');
+        const host = pick(HOSTS);
+        return {
+          ...base,
+          ...choice([stored, right, direct, serve], rand),
+          question: txt(
+            `Du öffnest auf ${host} eine Seite, die du noch nie angesehen hast. Die IP-Adresse von ${host} hat der Browser noch gespeichert. Was passiert der Reihe nach?`,
+            `You open a page on ${host} that you have never viewed before. The browser still has the IP address of ${host} stored. What happens in order?`,
+          ),
+          solution: txt(
+            'Die IP-Adresse ist schon bekannt, also muss der Browser den DNS-Server nicht fragen. Die neue Seite selbst holt er vom Webserver.',
+            'The IP address is already known, so the browser does not have to ask the DNS server. It still has to fetch the new page from the web server.',
+          ),
+        };
+      }
       return {
         ...base,
         ...choice([right, back, direct], rand),
@@ -308,7 +326,7 @@ export function makeTask(n: number): NetTask {
       };
     }
     default: {
-      const i = Math.floor(rand() * DEVICES.length);
+      const i = round % DEVICES.length;
       const d = DEVICES[i]!;
       const list = DEVICES.map((x) => `${x.outPort} → ${x.ip}:${x.port}`).join('\n');
       return {
