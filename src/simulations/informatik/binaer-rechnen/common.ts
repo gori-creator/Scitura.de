@@ -21,6 +21,8 @@ export interface View {
   compact: boolean;
   /** Aufgabenmodus: Ergebnisse als „?“ zeigen. */
   hidden: boolean;
+  /** Verdeckt: Weitergehen war gesperrt, die Ansicht sagt warum. */
+  blocked?: boolean;
   /** Bild aus `images` oder `null` (dann zeichnet die Ansicht die Ersatzgrafik). */
   image: (key: string) => HTMLImageElement | null;
 }

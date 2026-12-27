@@ -48,9 +48,9 @@ function shiftRows(v: View, r: Rect, sh: Shift, s: ShiftState): number {
   const lostFrom = left ? n - sh.k : 0;
   const lostTo = left ? n - 1 : sh.k - 1;
   for (let i = 0; i < n; i++) {
-    const lost = sh.k > 0 && i >= lostFrom && i <= lostTo;
+    const lost = !v.hidden && sh.k > 0 && i >= lostFrom && i <= lostTo;
     bitBox(v, { x: pos(i) - w / 2, y: beforeY, w, h }, bitAt(sh.before, i), { color: lost ? v.th.series[1] : v.th.series[0], cross: lost });
-    v.hit(`z${i}`, { x: pos(i) - cols.cw / 2, y: beforeY - 3, w: cols.cw, h: h + 6 }, v.tr('kBit', { n: '', i, v: bitAt(sh.before, i) }));
+    v.hit(`z${i}`, { x: pos(i) - cols.cw / 2, y: beforeY - 3, w: cols.cw, h: h + 6 }, v.tr('kBitPlain', { i, v: bitAt(sh.before, i) }));
   }
   // Pfeile: jede Ziffer wandert um k Stellen
   const g = v.g;
@@ -103,7 +103,7 @@ function drawShiftView(v: View, inner: Rect, s: ShiftState): void {
   const x = sh.unsigned;
   const sg = sh.signed;
   const lines: { ok: boolean; line: string }[] = [];
-  if (v.hidden) lines.push({ ok: true, line: v.tr('shiftHidden') });
+  if (v.hidden) y += paragraph(v, v.tr(v.blocked ? 'locked' : 'shiftHidden'), inner.x, y, leftW, { size: 13.5, weight: 600, maxLines: 4 }) + 6;
   else if (left) {
     lines.push({ ok: x.exact === x.after, line: v.tr(x.exact === x.after ? 'shlOk' : 'shlNo', { a: x.before, f: factor, e: x.exact, s: x.after }) });
     lines.push({ ok: sg.exact === sg.after, line: v.tr(sg.exact === sg.after ? 'shlSignedOk' : 'shlSignedNo', { a: num(sg.before), f: factor, e: num(sg.exact), s: num(sg.after) }) });
@@ -141,7 +141,7 @@ function drawShiftView(v: View, inner: Rect, s: ShiftState): void {
     if (sv < 0) py += paragraph(v, v.tr('roundNote', { a: num(sv), f: factor, fl: num(ari.signed.after), tz: num(towardZero(sv, s.k)) }), px, py, pw, { size: 13, color: v.th.muted, maxLines: 6 }) + 8;
     else py += paragraph(v, v.tr('roundPlain'), px, py, pw, { size: 13, color: v.th.muted, maxLines: 4 }) + 8;
   } else {
-    py += paragraph(v, v.tr(left ? 'shlNote' : 'shiftHidden'), px, py, pw, { size: 13.5, color: v.th.muted, maxLines: 6 }) + 10;
+    py += paragraph(v, v.tr(left ? 'shlNote' : 'shrNote'), px, py, pw, { size: 13.5, color: v.th.muted, maxLines: 6 }) + 10;
     if (!v.hidden && s.n % 4 === 0) py += paragraph(v, v.tr('hexShift', { a: formatHex(sh.before, s.n / 4), b: formatHex(sh.after, s.n / 4) }), px, py, pw, { size: 13, color: v.th.muted, maxLines: 3 }) + 10;
   }
   const [key, cap]: [ImageKey, string] = left ? ['papier', 'capPaper'] : ['sparschwein', 'capPiggy'];
@@ -210,7 +210,7 @@ function drawMulView(v: View, inner: Rect, s: ShiftState): void {
   const bottom = inner.y + inner.h;
   text(v, `${m.a} · ${m.b}${done ? ` = ${m.product}` : ''}`, px, py + 16, { size: 18, weight: 700 });
   py += 26;
-  if (v.hidden) py += paragraph(v, v.tr('mulHidden'), px, py, pw, { size: 13.5, maxLines: 3 }) + 8;
+  if (v.hidden) py += paragraph(v, v.tr(v.blocked ? 'locked' : 'mulHidden'), px, py, pw, { size: 13.5, maxLines: 3 }) + 8;
   else {
     for (const row of m.rows.slice(0, s.ms)) {
       const t = row.bit ? v.tr('mulRow', { i: row.i, v: row.value, t: row.total }) : v.tr('mulRowZero', { i: row.i, t: row.total });

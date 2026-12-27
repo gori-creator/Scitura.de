@@ -21,6 +21,8 @@ export interface HaltView {
   /** Begründung aufgeklappt. */
   why: boolean;
   hidden: boolean;
+  /** Weitergehen war gesperrt, weil die Lösung verdeckt ist. */
+  blocked?: boolean;
 }
 
 /** Wo steht der Lauf: Start, unterwegs, angehalten, an der Grenze oder in einer bewiesenen Schleife. */
@@ -43,7 +45,7 @@ export const proven = (s: HaltView): boolean => {
 export const predictionMark = (s: HaltView): 'ok' | 'no' | null => (s.guess === 'offen' || !proven(s) ? null : s.guess === OF_TRUTH[s.def.truth] ? 'ok' : 'no');
 
 export function haltMessage(v: Pick<View, 'tr' | 'lang'>, s: HaltView): { text: string; tone: Tone } {
-  if (s.hidden) return { text: v.tr('hidHalt'), tone: 'plain' };
+  if (s.hidden) return { text: v.tr(s.blocked ? 'locked' : 'hidHalt'), tone: 'plain' };
   const st = statusOf(s.trace, s.k);
   const out = s.trace.steps[s.k]?.state.output.join(', ') ?? '';
   if (st === 'halted') return { text: v.tr('stHalted', { n: s.trace.count, out }), tone: 'ok' };

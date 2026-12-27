@@ -17,8 +17,8 @@ export interface CounterState {
   freq: number;
 }
 
-export function counterSentence(v: Pick<View, 'tr' | 'hidden'>, s: CounterState): string {
-  if (v.hidden) return v.tr('cntAsk');
+export function counterSentence(v: Pick<View, 'tr' | 'hidden' | 'blocked'>, s: CounterState): string {
+  if (v.hidden) return v.tr(v.blocked ? 'locked' : 'cntAsk');
   const value = countAfter(s.pulses, s.stages);
   const m = valuesOf(s.stages);
   const base = v.tr(s.pulses === 1 ? 'cntOne' : 'cntMany', { p: s.pulses, b: formatBits(value, s.stages), v: value });
@@ -104,6 +104,7 @@ export function drawCounterView(v: View, r: Rect, s: CounterState): void {
       [16, 1000, QUARTZ_HZ].map((f) => ({ id: `fq-${f}`, label: `${v.fmt.num(f)} Hz`, active: s.freq === f })),
       12.5,
     );
+  const over = v.lang === 'de' ? ':' : '÷';
   const table = (x: number, y: number, w: number) =>
     drawTable(
       v,
@@ -112,8 +113,8 @@ export function drawCounterView(v: View, r: Rect, s: CounterState): void {
       w,
       [v.tr('colAt'), v.tr('colFreq'), v.tr('colDiv')],
       [
-        { cells: ['C', `${v.fmt.num(s.freq)} Hz`, ':1'] },
-        ...names.map((n, k) => ({ cells: [n, v.hidden ? '?' : `${v.fmt.num(dividedFrequency(s.freq, k + 1))} Hz`, v.hidden ? '?' : `:${valuesOf(k + 1)}`] })),
+        { cells: ['C', `${v.fmt.num(s.freq)} Hz`, `${over}1`] },
+        ...names.map((n, k) => ({ cells: [n, v.hidden ? '?' : `${v.fmt.num(dividedFrequency(s.freq, k + 1))} Hz`, v.hidden ? '?' : `${over}${valuesOf(k + 1)}`] })),
       ],
       [1.6, 2.4, 1.6],
       21,

@@ -1,5 +1,5 @@
 import { defineSimulation, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import { formatBits, type SymbolStyle } from '../../../sim-core/info';
+import { fill, formatBits, type SymbolStyle } from '../../../sim-core/info';
 import { carrySym, carryWord, inside, sumSym, type View } from './common';
 import {
   bit,
@@ -160,7 +160,7 @@ export default defineSimulation({
     surface.autoZoom(760, 490);
     const p = ctx.params;
     const mode = () => p.mode as Mode;
-    const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key), vars);
     const style = () => (p.sy === 'us' ? 'us' : 'iec') as SymbolStyle;
     const spec = (): AdderSpec => ({ n: widthOf(p.n), first: (p.h0 === 'halb' ? 'halb' : 'voll') as FirstStage });
     const ops = (): Operands => operands(spec(), p.x, p.y, p.c);
@@ -170,6 +170,8 @@ export default defineSimulation({
     let cache: { key: string; tl: Timeline } | null = null;
     let playing = false;
     let acc = 0;
+    /** Verdeckt weitergehen wollen: Die Ansicht sagt, warum nichts passiert. */
+    let blocked = false;
 
     let task: AdderTask = makeTask(1);
     let verdict: 'ok' | 'wrong' | 'invalid' | null = null;
@@ -194,6 +196,16 @@ export default defineSimulation({
       ctx.clock.pause();
     }
 
+    /** Verdeckt laufen keine Schritte: anhalten und sagen, warum. */
+    function lock(): boolean {
+      if (!ctx.hidden) return false;
+      stop();
+      blocked = true;
+      ctx.announce(tr('locked'));
+      refresh();
+      return true;
+    }
+
     /* ---------------- Tippen ---------------- */
     function toggleBit(key: 'x' | 'y', i: number): void {
       const v = clampOperand(p[key], spec().n) ^ (1 << i);
@@ -205,6 +217,8 @@ export default defineSimulation({
       else ctx.set({ a: k >= 4, b: (k >> 1) % 2 === 1, c: k % 2 === 1 });
     }
     function tap(id: string): void {
+      if (/^t\d+$/.test(id) && lock()) return;
+      blocked = false;
       if (id === 'sw0') ctx.set({ a: !p.a });
       else if (id === 'sw1') ctx.set({ b: !p.b });
       else if (id === 'sw2') ctx.set({ c: !p.c });
@@ -236,6 +250,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = verdict === 'ok';
       verdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       tries++;
       if (tries === 1) score.total++;
@@ -317,6 +332,7 @@ export default defineSimulation({
         hit: (id, r, label) => hits.push({ id, r, label }),
         compact: surface.width < 560,
         hidden: ctx.hidden,
+        blocked,
         style: style(),
         image: (key) => ctx.images.get(key) ?? null,
       };
@@ -325,6 +341,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        if (source !== 'sim') blocked = false;
         if (source === 'input') {
           // Schmalere Breite: zu große Zahlen begrenzen
           if (changed.has('n')) ctx.set({ x: clampOperand(p.x, spec().n), y: clampOperand(p.y, spec().n) });
@@ -341,6 +358,8 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        if (['run', 'step', 'back', 'end'].includes(id) && lock()) return;
+        blocked = false;
         if (id === 'run') {
           playing = true;
           acc = 0;
@@ -372,6 +391,7 @@ export default defineSimulation({
           stop();
           return;
         }
+        if (lock()) return;
         if (!playing) {
           // Abspiel-Knopf der Seite: am Ende wieder von vorn
           playing = true;
@@ -387,7 +407,12 @@ export default defineSimulation({
         ctx.announce(stepSentence());
         if (t >= timeline().end) stop();
       },
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       resetTime() {
+        blocked = false;
         stop();
         setTime(0);
       },
