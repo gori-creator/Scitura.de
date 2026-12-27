@@ -297,7 +297,7 @@ After the first: 1, 5, 9, 7, 3. After the second: **1, 3, 9, 7, 5**. Then the 5 
 
 </details>
 
-**9. Two algorithms.** How often do Selection Sort and Bubble Sort swap for 5, 2, 3, 4, 1? Explain the difference. [Check](?mode=schritt&inp=eigene&ew=5+2+3+4+1&st=0&_hide=1)
+**9. Two algorithms.** How often do Selection Sort and Bubble Sort swap for 5, 2, 3, 4, 1? Explain the difference. [Check](?mode=schritt&inp=eigene&ew=5+2+3+4+1&st=0&_hide=1) · [Bubble Sort](../bubble-sort/?mode=lauf&inp=eigene&ew=5+2+3+4+1&ab=0&_hide=1)
 
 <details>
 <summary>Solution</summary>
@@ -324,7 +324,7 @@ For example **2, 3, 4, 5, 6, 1**. In each of the 5 passes the minimum is not at 
 
 </details>
 
-**12. Repair.** The function should sort in ascending order but has faults. Find and repair them. [Go to the task](?mode=ueben&qn=40&_hide=1)
+**12. Repair.** The function should sort in ascending order but has faults. Find and repair them. [Go to the task](?mode=ueben&qn=10&_hide=1)
 
 <details>
 <summary>Solution</summary>

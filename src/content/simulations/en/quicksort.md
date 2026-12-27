@@ -415,7 +415,7 @@ Now both groups carry on in the same way. One person counts the comparisons. Pla
 
 ## For teachers
 
-**Use:** intended for years 11 to 13. The card game and splitting by hand suit an introduction. The tree of calls, the choice of pivot and fault finding suit a deeper treatment.
+**Use:** intended for grades 11 to 13. The card game and splitting by hand suit an introduction. The tree of calls, the choice of pivot and fault finding suit a deeper treatment.
 
 **Link to educational standards (draft, still to be checked):** the simulation supports applying divide and conquer, tracing recursive calls, justifying best and worst case, comparing algorithms and testing programs.
 

@@ -19,6 +19,8 @@ export interface HanoiState {
   note: 'bad' | 'empty' | null;
   tip: Move | null;
   hidden: boolean;
+  /** „Weiter“ wurde im verdeckten Zustand angetippt. */
+  blocked?: boolean;
 }
 
 /** In welchem der drei Teile des ersten Aufrufs liegt Zug k (1-basiert)? */
@@ -28,6 +30,7 @@ export function phaseOf(n: number, k: number): 1 | 2 | 3 {
 }
 
 export function hanoiMessage(v: Tv, s: HanoiState): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   const min = minMoves(s.n);
   if (s.self) {
     if (s.note) return { text: v.tr(s.note === 'bad' ? 'hBad' : 'hEmpty'), tone: 'no' };
