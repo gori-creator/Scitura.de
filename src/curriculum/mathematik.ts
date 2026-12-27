@@ -135,14 +135,14 @@ export const mathematik: Subject = {
             slug: L('bruchteile', 'fractions'),
             title: L('Bruchteile darstellen', 'Representing fractions'),
             summary: L(
-              'Pizza, Kuchen oder Strecke: Erst gerecht teilen, dann einige Stücke färben. Genau das bedeutet ein Bruch. Zwei Brüche lassen sich als Streifen vergleichen, und beim Üben liest man Brüche ab oder färbt sie selbst ein.',
-              'Pizza, cake or a line: share it out fairly first, then colour some pieces. That is exactly what a fraction means. Two fractions can be compared as strips, and in practice mode you read off fractions or colour them in yourself.',
+              'Was bedeutet ein Bruch? Pizza, Kuchen, Messbecher und Schokolade zeigen es. Du teilst gerecht, findest das Ganze, rechnest mit Minuten und Euro und prüfst, ob ein Viertel wirklich ein Viertel ist.',
+              'What does a fraction mean? Pizza, cake, a measuring jug and chocolate show you. You share fairly, find the whole, work with minutes and euros and check whether a quarter really is a quarter.',
             ),
             grades: [5, 6],
             kmk: ['M-L1', 'M-K4', 'M-K5'],
             keywords: L(
-              ['Bruch', 'Bruchteil', 'Zähler', 'Nenner', 'erweitern', 'kürzen', 'Dezimalbruch', 'periodisch', 'Prozent', 'gemischte Zahl'],
-              ['fraction', 'numerator', 'denominator', 'equivalent fractions', 'reduce', 'decimal', 'recurring decimal', 'percentage', 'mixed number'],
+              ['Bruch', 'Bruchteil', 'Zähler', 'Nenner', 'erweitern', 'kürzen', 'Dezimalbruch', 'periodisch', 'Prozent', 'gemischte Zahl', 'unechter Bruch', 'gerecht teilen', 'Bruchteil einer Größe', 'das Ganze', 'Viertelstunde', 'Messbecher'],
+              ['fraction', 'numerator', 'denominator', 'equivalent fractions', 'reduce', 'decimal', 'recurring decimal', 'percentage', 'mixed number', 'improper fraction', 'fair sharing', 'fraction of a quantity', 'the whole', 'quarter of an hour', 'measuring jug'],
             ),
             thumb: 'fraction',
           },

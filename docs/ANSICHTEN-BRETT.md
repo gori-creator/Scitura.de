@@ -190,7 +190,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `binomialverteilung` | B | Bernoulli-Kette am Anfang leer | Blasse Beispielkette | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `binomische-formeln` | C | Fläche allein auf weißem Grund, rechts leer, Übung nur Text | Fläche groß mit Karten für Term und Rechnung, Fliesen-Beispiel, Aufgabenkarte | fertig | [953](https://github.com/gori-creator/Scitura.de/pull/953) |
 | `boxplot` | A | – | – | – | |
-| `bruchteile` | A | – | – | – | |
+| `bruchteile` | A | – | – | fertig | [992](https://github.com/gori-creator/Scitura.de/pull/992) |
 | `brueche-rechnen` | B | Rechteck ohne Rahmen, Hinweis weit unten | Bühne in eine Karte, Hinweis unter das Bild | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `brueche-vergleichen` | A | – | – | – | |
 | `cavalieri` | A | – | – | – | |
