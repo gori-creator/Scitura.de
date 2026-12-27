@@ -164,7 +164,7 @@ function drawStairs(v: View, x: number, y: number, w: number, host: string, doma
   ];
   rows.forEach(([part, label], i) => {
     const pw = measure(v, part, size, 700, true);
-    const ly = y + size + 9 + i * 19;
+    const ly = y + size + (v.compact ? 7 + i * 17 : 9 + i * 19);
     g.save();
     g.strokeStyle = withAlpha(col, i ? 1 : 0.6);
     g.lineWidth = i ? 3 : 2;

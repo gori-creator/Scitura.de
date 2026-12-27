@@ -93,7 +93,7 @@ const ROUTER_FACTS: typeof PACKET_FACTS = [
   {
     q: txt('Was weiß ein Router über den Weg eines Pakets?', 'What does a router know about the route of a packet?'),
     right: txt('Nur die nächste Station für jedes Ziel', 'Only the next station for each destination'),
-    wrong: [txt('Jede Station bis zum Ziel', 'Every station up to the goal'), txt('Nichts, er schickt es irgendwohin', 'Nothing, it sends it anywhere')],
+    wrong: [txt('Jede Station bis zum Ziel', 'Every station up to the destination'), txt('Nichts, er schickt es irgendwohin', 'Nothing, it sends it anywhere')],
     why: txt('Eine Zeile der Tabelle heißt „Ziel → nächste Station“. Den Rest erledigt der nächste Router.', 'A row of the table says “destination → next station”. The next router does the rest.'),
   },
   {

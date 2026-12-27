@@ -66,7 +66,7 @@ export function drawAddr(v: View, r: Rect, s: AddrState): void {
   line(L.home, L.web, outside);
   // Beschriftung der beiden Netze
   if (!v.compact) {
-    text(v, v.tr('aInside'), (L.dev[0]!.x + L.home.x) / 2, 50, { size: 12, color: v.th.muted, align: 'center' });
+    text(v, v.tr('aInside'), (L.dev[0]!.x + L.home.x) / 2 + 24, 50, { size: 12, color: v.th.muted, align: 'center' });
     text(v, v.tr('aOutside'), (L.home.x + L.web.x) / 2, 50, { size: 12, color: v.th.muted, align: 'center' });
   }
   const under = (p: Pt, a: string, b: string, bold = false, side = false) => {
