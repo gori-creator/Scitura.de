@@ -132,6 +132,7 @@ export default defineSimulation({
       spring2: 'Feder 2',
       single: 'einzelne Feder',
       empty: 'Hier erscheinen die Messpunkte.',
+      emptyHint: 'Hänge ein Massestück an.',
       fitLabel: 'D ≈ {D} N/m',
       over: 'Überdehnt!',
       FG: 'F_G = {F} N',
@@ -161,6 +162,7 @@ export default defineSimulation({
       spring2: 'spring 2',
       single: 'single spring',
       empty: 'Your data points will appear here.',
+      emptyHint: 'Hang a weight on the spring.',
       fitLabel: 'D ≈ {D} N/m',
       over: 'Overstretched!',
       FG: 'F_G = {F} N',
@@ -477,7 +479,7 @@ export default defineSimulation({
       if (pieceImg) {
         // Foto: flache Schlitzscheibe von der Seite, auf die Höhe des Massestücks gebracht (Kante ohne Details)
         gx.drawImage(scaledSprite(pieceImg, w, h, surface.dpr), cx - w / 2, y, w, h);
-        if (label && h >= 11 && w >= 26) text(gx, label, cx, y + h / 2 + 0.5, { font: `700 ${h >= 13 ? 9.5 : 8.5}px ${ctx.theme.font}`, color: '#3d2a06' });
+        if (label && h >= 12 && w >= 32) text(gx, label, cx, y + h / 2 + 0.5, { font: `700 11px ${ctx.theme.font}`, color: '#3d2a06' });
         return;
       }
       const brass = gx.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
@@ -492,7 +494,7 @@ export default defineSimulation({
       gx.fillRect(cx - w / 2 + 2, y + 1.5, w - 4, 1.5);
       gx.fillStyle = 'rgba(0,0,0,0.18)';
       gx.fillRect(cx - w / 2 + 2, y + h - 2.5, w - 4, 1.5);
-      if (label && h >= 11 && w >= 26) text(gx, label, cx, y + h / 2 + 0.5, { font: `700 ${h >= 13 ? 9.5 : 8.5}px ${ctx.theme.font}`, color: '#3d2a06' });
+      if (label && h >= 12 && w >= 32) text(gx, label, cx, y + h / 2 + 0.5, { font: `700 11px ${ctx.theme.font}`, color: '#3d2a06' });
     }
 
     function arrow(x0: number, y0: number, y1: number, color: string, label: string, side: 'left' | 'right'): void {
@@ -514,7 +516,7 @@ export default defineSimulation({
       gx.closePath();
       gx.fill();
       const theme = ctx.theme;
-      const size = narrow() ? 10.5 : 11.5;
+      const size = narrow() ? 11 : 12;
       // „F_G = …“: Buchstabe mit tiefgestelltem Index (Kern-Helfer `subText`)
       subText(gx, label, side === 'right' ? x0 + 8 : x0 - 8, (y0 + y1) / 2, { size, weight: 700, family: theme.font, color, align: side === 'right' ? 'left' : 'right', halo: theme.bg, haloWidth: 3, subScale: 0.72, subShift: 0.3 });
     }
@@ -524,8 +526,8 @@ export default defineSimulation({
       const tableY = r.y + r.h - (small ? 20 : 26);
       const armY = r.y + (small ? 30 : 40);
       const rodX = r.x + (small ? 22 : 30);
-      const pieceH = small ? 10 : 12;
-      const pieceW = small ? 26 : 32;
+      const pieceH = small ? 10 : 13;
+      const pieceW = small ? 26 : 36;
       const natural = setup() === 'series' ? (small ? 50 : 70) : small ? 70 : 100;
       const springCx = r.x + r.w * (small ? 0.4 : 0.46);
       const springX = setup() === 'parallel' ? [springCx - 24, springCx + 24] : [springCx];
@@ -535,8 +537,8 @@ export default defineSimulation({
       const room = Math.max(40, tableY - 10 - stack - zeroY);
       const scale = room / Math.max(0.05, viewS);
       const loadX = setup() === 'parallel' ? springX[0]! + ((springX[1]! - springX[0]!) * p.D2) / (p.D1 + p.D2) : springCx;
-      const trayW = small ? 58 : 70;
-      const tray: Rect = { x: r.x + r.w - trayW - (small ? 10 : 14), y: tableY - (small ? 44 : 52), w: trayW, h: small ? 44 : 52 };
+      const trayW = small ? 86 : 96;
+      const tray: Rect = { x: r.x + r.w - trayW - (small ? 8 : 12), y: tableY - (small ? 56 : 62), w: trayW, h: small ? 68 : 76 };
       return { r, tableY, armY, rodX, loadX, springX, natural, zeroY, scale, pieceH, pieceW, tray, rulerX: springX[0]! - (small ? 38 : 46) };
     }
 
@@ -655,7 +657,7 @@ export default defineSimulation({
       const rx = g0.rulerX;
       const rTop = g0.zeroY - 20;
       const rBot = Math.min(g0.tableY - 12, g0.zeroY + viewS * g0.scale + 18);
-      const wood = gx.createLinearGradient(rx - 13, 0, rx + 13, 0);
+      const wood = gx.createLinearGradient(rx - 19, 0, rx + 13, 0);
       wood.addColorStop(0, dark ? '#d8c27f' : '#f8e7a8');
       wood.addColorStop(1, dark ? '#b9a25e' : '#e8cd7a');
       // Halter vom Stativ zum Maßstab
@@ -663,7 +665,7 @@ export default defineSimulation({
       holder.addColorStop(0, '#d5dae1');
       holder.addColorStop(1, '#5d6570');
       gx.fillStyle = holder;
-      gx.fillRect(g0.rodX, rTop + 6, rx - g0.rodX, 6);
+      gx.fillRect(g0.rodX, rTop + 6, rx - 6 - g0.rodX, 6);
       gx.fillStyle = dark ? '#6b7584' : '#4a5361';
       roundRect(gx, g0.rodX - 7, rTop + 2, 14, 14, 3);
       gx.fill();
@@ -673,7 +675,7 @@ export default defineSimulation({
       gx.shadowOffsetX = 1;
       gx.shadowOffsetY = 2;
       gx.fillStyle = wood;
-      roundRect(gx, rx - 13, rTop, 26, rBot - rTop, 3);
+      roundRect(gx, rx - 19, rTop, 32, rBot - rTop, 3);
       gx.fill();
       gx.restore();
       const ink = '#3d2f0c';
@@ -696,9 +698,9 @@ export default defineSimulation({
       gx.stroke();
       const labelEvery = steps.find((q) => q * pxPerCm >= 16 && multipleOf(q, major)) ?? 200;
       for (let c = 0; c * pxPerCm <= rBot - g0.zeroY - 6; c += labelEvery) {
-        text(gx, fmt.num(c, 1), rx - 1, g0.zeroY + c * pxPerCm, { font: `700 ${small ? 9 : 10}px ${theme.font}`, color: ink, align: 'right' });
+        text(gx, fmt.num(c, 1), rx + 2, g0.zeroY + c * pxPerCm, { font: `700 11px ${theme.font}`, color: ink, align: 'right' });
       }
-      text(gx, 'cm', rx, rTop + 7, { font: `700 9px ${theme.font}`, color: ink });
+      text(gx, 'cm', rx - 3, rTop + 8, { font: `700 11px ${theme.font}`, color: ink });
       // Zeiger
       const pointerY = g0.zeroY + x * g0.scale;
       gx.strokeStyle = theme.series[1]!;
@@ -772,7 +774,7 @@ export default defineSimulation({
 
       // Kasten mit Massestücken
       const t0 = g0.tray;
-      const box = gx.createLinearGradient(0, t0.y, 0, t0.y + t0.h);
+      const box = gx.createLinearGradient(0, t0.y + t0.h - 34, 0, t0.y + t0.h);
       box.addColorStop(0, dark ? '#5a4632' : '#a77b4d');
       box.addColorStop(1, dark ? '#3e3022' : '#7d5a35');
       gx.save();
@@ -780,7 +782,7 @@ export default defineSimulation({
       gx.shadowBlur = 6;
       gx.shadowOffsetY = 2;
       gx.fillStyle = box;
-      roundRect(gx, t0.x, t0.y + t0.h * 0.45, t0.w, t0.h * 0.55, 4);
+      roundRect(gx, t0.x, t0.y + t0.h - 34, t0.w, 34, 4);
       gx.fill();
       gx.restore();
       const left = MAX_PIECES - p.n;
@@ -788,12 +790,12 @@ export default defineSimulation({
       for (let i = 0; i < left; i++) {
         const col = i % 5;
         const row = Math.floor(i / 5);
-        drawPiece(t0.x + 6 + pw * (col + 0.5), t0.y + t0.h * 0.45 - (row + 1) * (g0.pieceH - 1) + 2, pw - 2, g0.pieceH - 2, null);
+        drawPiece(t0.x + 6 + pw * (col + 0.5), t0.y + t0.h - 34 - (row + 1) * (g0.pieceH - 1) + 2, pw - 2, g0.pieceH - 2, null);
       }
-      text(gx, ctx.t('tray'), t0.x + t0.w / 2, t0.y + t0.h * 0.72, { font: `700 ${small ? 8.5 : 9.5}px ${theme.font}`, color: '#fff3df' });
-      text(gx, tr('each', { m: fmt.num(p.mp, 0) }), t0.x + t0.w / 2, t0.y + t0.h * 0.72 + (small ? 10 : 11), { font: `600 ${small ? 8 : 9}px ${theme.font}`, color: 'rgba(255,243,223,0.85)' });
+      text(gx, ctx.t('tray'), t0.x + t0.w / 2, t0.y + t0.h - 24, { font: `700 11px ${theme.font}`, color: '#fff3df' });
+      text(gx, tr('each', { m: fmt.num(p.mp, 0) }), t0.x + t0.w / 2, t0.y + t0.h - 10, { font: `600 11px ${theme.font}`, color: '#fff3df' });
       const rows = Math.ceil(left / 5);
-      if (!ctx.locked && p.n < MAX_PIECES) text(gx, `+ ${ctx.t('tapAdd')}`, t0.x + t0.w / 2, t0.y + t0.h * 0.45 - rows * (g0.pieceH - 1) - 8, { font: `700 10px ${theme.font}`, color: theme.muted });
+      if (!ctx.locked && p.n < MAX_PIECES) text(gx, `+ ${ctx.t('tapAdd')}`, t0.x + t0.w / 2, t0.y + t0.h - 34 - rows * (g0.pieceH - 1) - 9, { font: `700 11px ${theme.font}`, color: theme.muted });
 
       // Hinweise
       const size = small ? 11.5 : 12.5;
@@ -858,7 +860,20 @@ export default defineSimulation({
       });
       if (!points.length) {
         const r = chart.rect;
-        chart.textPx(r.x + r.w / 2 + 20, r.y + r.h * 0.55, ctx.t('empty'), { color: theme.muted, size: 13, weight: '600', align: 'center', baseline: 'middle' });
+        // deckende Plakette, damit der Hinweis nicht auf Geraden oder Achsen liegt
+        gx.font = `600 13px ${theme.font}`;
+        const bw = Math.min(r.w - 16, Math.max(gx.measureText(ctx.t('empty')).width, gx.measureText(ctx.t('emptyHint')).width) + 24);
+        const bx = Math.min(r.x + r.w - bw - 8, r.x + r.w / 2 + 20 - bw / 2);
+        const by = r.y + r.h * 0.55 - 24;
+        const todo = p.n === 0; // hängt schon etwas, fehlt nur die Aufforderung
+        gx.fillStyle = theme.dark ? 'rgba(16,22,31,0.94)' : 'rgba(255,255,255,0.95)';
+        roundRect(gx, bx, by, bw, todo ? 48 : 30, 10);
+        gx.fill();
+        gx.strokeStyle = theme.grid;
+        gx.lineWidth = 1;
+        gx.stroke();
+        text(gx, ctx.t('empty'), bx + bw / 2, by + 15, { font: `600 13px ${theme.font}`, color: theme.muted });
+        if (todo) text(gx, ctx.t('emptyHint'), bx + bw / 2, by + 33, { font: `600 13px ${theme.font}`, color: theme.text });
       }
       // aktueller Zustand
       if (p.n > 0 || !settled) chart.arcPx(x * 100, force(), 8, 0, Math.PI * 2, { stroke: theme.series[1], width: 2.2 });
