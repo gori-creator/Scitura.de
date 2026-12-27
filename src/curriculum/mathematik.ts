@@ -1151,14 +1151,14 @@ export const mathematik: Subject = {
             slug: L('einheitskreis', 'unit-circle'),
             title: L('Einheitskreis', 'Unit circle'),
             summary: L(
-              'Sinus, Kosinus und Tangens am Einheitskreis und wie daraus die Sinuskurve entsteht – mit Symmetrien, Gleichungen wie sin α = 0,5 und einem Übungsspiel.',
-              'Sine, cosine and tangent on the unit circle, and how the sine curve grows out of it – with symmetries, equations like sin α = 0.5 and a practice game.',
+              'Vom Dreieck zum Kreis: Sinus, Kosinus und Tangens, Bogenmaß, exakte Werte, Winkel über 360° und Steigungen – mit Symmetrien, Gleichungen und Übungen.',
+              'From the triangle to the circle: sine, cosine and tangent, radians, exact values, angles beyond 360° and gradients – with symmetries, equations and exercises.',
             ),
             grades: [9, 10],
             kmk: ['M-L3', 'M-L4', 'M-K4'],
             keywords: L(
-              ['Sinus', 'Kosinus', 'Tangens', 'Bogenmaß', 'Gradmaß', 'Winkel', 'Quadrant', 'Periode'],
-              ['sine', 'cosine', 'tangent', 'radians', 'degrees', 'angle', 'quadrant', 'period'],
+              ['Sinus', 'Kosinus', 'Tangens', 'Bogenmaß', 'Gradmaß', 'Winkel', 'Quadrant', 'Periode', 'exakte Werte', 'Steigung', 'negative Winkel', 'Bogenlänge'],
+              ['sine', 'cosine', 'tangent', 'radians', 'degrees', 'angle', 'quadrant', 'period', 'exact values', 'gradient', 'negative angles', 'arc length'],
             ),
             thumb: 'unit-circle',
           },
