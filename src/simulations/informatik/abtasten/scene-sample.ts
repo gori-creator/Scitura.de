@@ -25,7 +25,9 @@ export function sampleView(curve: Curve, n: number, k: number, fill: Fill = 'tre
   return { curve, fill, samples, k: Math.min(n, Math.max(1, k)) - 1, gap: meanGap(curve, samples, fill), peak: peakOf(curve), seen: Math.max(...samples) };
 }
 /** Wert mit Einheit, zum Beispiel „12,4 °C“. */
-export const withUnit = (tv: Tv, curve: Curve, u: number, digits = curve === 'herz' ? 2 : 1): string => `${tv.fmt.num(toScale(curve, u), digits)} ${SCALES[curve].unit}`;
+/** Einheit mit Abstand; im Englischen steht das Prozentzeichen direkt an der Zahl. */
+export const unitOf = (tv: Tv, curve: Curve): string => (SCALES[curve].unit === '%' && tv.lang === 'en' ? '%' : ` ${SCALES[curve].unit}`);
+export const withUnit = (tv: Tv, curve: Curve, u: number, digits = curve === 'herz' ? 2 : 1): string => `${tv.fmt.num(toScale(curve, u), digits)}${unitOf(tv, curve)}`;
 /** Zeitpunkt eines Messwerts mit Einheit. */
 export const timeOf = (tv: Tv, curve: Curve, i: number, n: number): string => (curve === 'temp' ? clock((i / n) * 24 * 60) : `${tv.fmt.num((i / n) * SCALES[curve].span, 2)} ${SCALES[curve].time}`);
 /** Uhrzeit aus Minuten seit Mitternacht. */
@@ -76,7 +78,7 @@ export function drawSample(v: View, r: Rect, s: SampleView): void {
         [tr('sValue'), withUnit(v, s.curve, curveAt(s.curve, at))],
         [tr('sPeak'), withUnit(v, s.curve, s.peak)],
         [tr('sSeen'), s.hidden ? '?' : withUnit(v, s.curve, s.seen)],
-        [tr('sGap'), s.hidden ? '?' : `${fmt.num(s.gap * 100, 1)} %`],
+        [tr('sGap'), s.hidden ? '?' : `${fmt.num(s.gap * 100, 1)}${v.lang === 'de' ? '\u00a0' : ''}%`],
       ],
       v.compact ? 20 : 23,
     ) + 8;

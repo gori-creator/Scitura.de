@@ -1,7 +1,7 @@
 /** Ansicht „Speichern“: Was steht im Arbeitsspeicher, was auf dem Massenspeicher, was bleibt ohne Strom? */
 import type { Rect } from '../../../sim-core';
 import { chip, heading, measure, paragraph, text, type View } from './common';
-import { can, DOC_MAX, readRun, unsaved, type Action, type Machine } from './memory';
+import { can, DOC_MAX, MAX_ACTIONS, readRun, unsaved, type Action, type Machine } from './memory';
 import { box, deepColor, footer, titleRow, warmColor, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
 
@@ -51,7 +51,7 @@ export function drawSave(v: View, r: Rect, s: SaveView): void {
   const bw = (left - 6 * (cols - 1)) / cols;
   BUTTONS.forEach((k, i) => {
     const q: Rect = { x: 8 + (i % cols) * (bw + 6), y: y + Math.floor(i / cols) * (bh + 6), w: bw, h: bh };
-    const on = can(m, k);
+    const on = s.run.length < MAX_ACTIONS && can(m, k);
     chip(v, q, tr(`act_${k}`), { disabled: !on, size: wide ? 13.5 : 12.5 });
     if (on) v.hit(`a${k}`, q, tr(`act_${k}`));
   });
