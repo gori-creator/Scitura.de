@@ -130,7 +130,7 @@ const kindFacts = fact([
     s: txt('Jedes einzelne gekippte Bit führt zur selben Meldung. Der Empfänger bittet, noch einmal zu senden.', 'Every single flipped bit leads to the same report. The receiver asks for the message again.'),
   },
   {
-    q: txt('Was kann bei der Kreuzparität passieren, wenn genau ein Bit kippt?', 'With two-dimensional parity, what happens if exactly one bit flips?'),
+    q: txt('Was passiert bei der Kreuzparität, wenn genau ein Bit kippt?', 'With two-dimensional parity, what happens if exactly one bit flips?'),
     o: [
       txt('Eine Zeile und eine Spalte passen nicht mehr.', 'One row and one column no longer match.'),
       txt('Alle Zeilen passen nicht mehr.', 'All rows no longer match.'),
@@ -400,7 +400,7 @@ const kindExpert = fact([
       txt('16 Möglichkeiten, die Hälfte wird bemerkt', '16 ways, half are noticed'),
       txt('8 Möglichkeiten, keine wird bemerkt', '8 ways, none is noticed'),
     ],
-    s: txt('8 · 7 : 2 = 28 Paare. Zwei Wechsel heben sich auf, deshalb stimmt die Zahl der Einsen jedes Mal.', '8 · 7 : 2 = 28 pairs. Two switches cancel out, so the number of ones matches every time.'),
+    s: txt('8 · 7 : 2 = 28 Paare. Zwei Wechsel heben sich auf, deshalb stimmt die Zahl der Einsen jedes Mal.', '8 · 7 ÷ 2 = 28 pairs. Two switches cancel out, so the number of ones matches every time.'),
   },
 ]);
 

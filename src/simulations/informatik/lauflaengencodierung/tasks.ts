@@ -187,7 +187,7 @@ function kindPercent(rand: Rand): Draft {
       `A picture needs ${plain} bits unpacked and ${packed} bits packed. What percentage of its old size does it have after packing?`,
     ),
     answer: percent(packed, plain),
-    solution: txt(`${packed} : ${plain} = ${p} %.${p > 100 ? ' Das Bild ist größer geworden.' : ''}`, `${packed} : ${plain} = ${p} %.${p > 100 ? ' The picture has become bigger.' : ''}`),
+    solution: txt(`${packed} : ${plain} = ${p} %.${p > 100 ? ' Das Bild ist größer geworden.' : ''}`, `${packed} ÷ ${plain} = ${p}%.${p > 100 ? ' The picture has become bigger.' : ''}`),
   };
 }
 /** Vier Zeilen mit gleich viel Schwarz: Welche packt am besten? */
@@ -397,7 +397,7 @@ export function makeTask(n: number): Task {
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 export function checkTask(task: Task, answer: string): Verdict {
   answer = joinThousands(answer, task.answer);
-  const raw = answer.trim();
+  const raw = answer.replace(/(%|bits?)\s*$/i, '').trim();
   if (!/^\d+$/.test(raw)) return 'invalid';
   const n = Number(raw);
   if (task.options) return n < 1 || n > task.options.length ? 'invalid' : n - 1 === task.answer ? 'ok' : 'wrong';

@@ -20,8 +20,10 @@ export interface TimeView {
   /** Welche Zeiten zur Wahl stehen. */
   variant: number;
   hidden: boolean;
+  /** Verdeckt wurde „Abspielen“ oder „Zum Ende“ gedrückt. */
+  blocked?: boolean;
 }
-export function timeView(file: string, line: string, at: number, guess: number): Omit<TimeView, 'hidden'> {
+export function timeView(file: string, line: string, at: number, guess: number): Omit<TimeView, 'hidden' | 'blocked'> {
   const f = fileOf(file);
   const l = lineOf(line);
   // Bei sehr kurzen Zeiten keine Millionstelsekunden anbieten
@@ -32,7 +34,7 @@ export function timeView(file: string, line: string, at: number, guess: number):
 export const progress = (s: Pick<TimeView, 'line' | 'at'>, l: Line): number => Math.min(1, (s.at * l.mbit) / s.line.mbit);
 export function timeMessage(tv: Tv, s: TimeView): Message {
   const { tr, lang } = tv;
-  if (s.hidden) return { text: tr('hiddenMsg'), tone: 'info' };
+  if (s.hidden) return { text: tr(s.blocked ? 'dLocked' : 'hiddenMsg'), tone: 'info' };
   const vars = { r: short(s.line.mbit, lang), b: short(s.line.mbit / 8, lang), t: timeText(s.total, lang), s: sizeText(s.file.bytes, lang) };
   if (s.at >= 1) return { text: tr('dDone', vars), tone: 'ok' };
   if (s.at > 0) return { text: tr('dRun', { ...vars, now: timeText(s.at * s.total, lang) }), tone: 'info' };

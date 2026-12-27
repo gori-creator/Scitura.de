@@ -302,7 +302,8 @@ export default defineSimulation({
           if (id === 'next') packNext();
           else if (id === 'all') ctx.set({ ps: String(ALL) });
           else if (id === 'reset') ctx.set({ ps: '0' });
-          else ctx.set({ td: 'entpacken', tp: words().packed });
+          // Verdeckt stünde der gepackte Text sonst als Angabe da
+          else if (!veiled()) ctx.set({ td: 'entpacken', tp: words().packed });
           ctx.announce(message());
         }
         refresh();
