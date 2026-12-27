@@ -182,7 +182,7 @@ export const STRINGS = {
     cap_router: 'A router connects two networks.',
     cap_server: 'The server waits for messages.',
 
-    wWrite: '{d}: The program writes a {p} message. No header yet.',
+    wWrite: '{d}: The program writes its {p} message. No header yet.',
     wAddTcp: '{d}: The transport layer puts the TCP header in front: ports (destination {port}) and a sequence number.',
     wAddUdp: '{d}: The transport layer puts the UDP header in front: source and destination port (destination {port}).',
     wAddIp: '{d}: The internet layer puts the IP header in front: source and destination IP.',
