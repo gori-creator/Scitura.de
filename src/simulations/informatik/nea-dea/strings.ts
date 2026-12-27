@@ -3,7 +3,7 @@
 export const STRINGS = {
   de: {
     canvasRun: 'Zustandsdiagramm eines nichtdeterministischen Automaten mit allen aktiven Zuständen und dem Baum aller Wege',
-    canvasSubset: 'Teilmengenkonstruktion: nichtdeterministischer Automat, Tabelle und wachsender deterministischer Automat',
+    canvasSubset: 'Powerset Construction: nichtdeterministischer Automat, Tabelle und wachsender deterministischer Automat',
     canvasCompare: 'Nichtdeterministischer und deterministischer Automat lesen dasselbe Wort',
     canvasOwn: 'Eigener nichtdeterministischer Automat als Tabelle und Diagramm mit dem daraus gebauten deterministischen Automaten',
     canvasQuiz: 'Übungsaufgabe zu nichtdeterministischen Automaten',

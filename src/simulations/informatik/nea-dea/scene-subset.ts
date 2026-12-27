@@ -1,5 +1,5 @@
 /**
- * Ansicht „Teilmengenkonstruktion“: Tabelle und wachsender DEA nebeneinander,
+ * Ansicht „Powerset Construction“: Tabelle und wachsender DEA nebeneinander,
  * der NEA hebt die betroffene Zustandsmenge hervor. Beim Selbermachen wird die
  * Zielmenge aus den Zustandsknöpfen zusammengestellt.
  */

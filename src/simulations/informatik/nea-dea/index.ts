@@ -63,7 +63,7 @@ export default defineSimulation({
       label: L('Ansicht', 'View'),
       options: [
         { value: 'lauf', label: L('NEA durchlaufen', 'Run the NFA') },
-        { value: 'menge', label: L('Teilmengenkonstruktion', 'Powerset construction') },
+        { value: 'menge', label: L('Powerset Construction', 'Powerset construction') },
         { value: 'vergleich', label: L('NEA und DEA', 'NFA and DFA') },
         { value: 'eigen', label: L('Eigener NEA', 'Your own NFA') },
         { value: 'ueben', label: L('Üben', 'Practice') },
