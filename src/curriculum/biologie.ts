@@ -131,7 +131,21 @@ export const biologie: Subject = {
           // Nr. 9
           planned('dna-replikation', L('DNA: Aufbau und Verdopplung', 'DNA: structure and replication'), [9, 12]),
           // Nr. 10
-          planned('proteinbiosynthese', L('Vom Gen zum Protein', 'From gene to protein'), [9, 12]),
+          {
+            id: 'proteinbiosynthese',
+            status: 'ready',
+            slug: L('proteinbiosynthese', 'protein-synthesis'),
+            title: L('Vom Gen zum Protein', 'From gene to protein'),
+            summary: L(
+              'Transkription und Translation in Bewegung: mRNA selbst ergänzen, am Ribosom zusehen, mit der Code-Sonne übersetzen, Mutationen ausprobieren und Spleißen ansehen. Mit Aufgaben.',
+              'Transcription and translation in motion: complete the mRNA, watch the ribosome, translate with the codon wheel, try out mutations and see splicing. With tasks.',
+            ),
+            grades: [9, 12],
+            keywords: L(
+              ['Proteinbiosynthese', 'Transkription', 'Translation', 'mRNA', 'tRNA', 'Ribosom', 'Codon', 'Anticodon', 'Code-Sonne', 'genetischer Code', 'Mutation', 'Leserasterverschiebung', 'Sichelzelle', 'Spleißen', 'Intron', 'Exon', 'codogener Strang', 'RNA-Polymerase'],
+              ['protein synthesis', 'transcription', 'translation', 'mRNA', 'tRNA', 'ribosome', 'codon', 'anticodon', 'codon wheel', 'genetic code', 'mutation', 'frameshift', 'sickle cell', 'splicing', 'intron', 'exon', 'template strand', 'RNA polymerase'],
+            ),
+          },
         ]),
       ],
     }),

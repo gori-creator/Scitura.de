@@ -11224,3 +11224,22 @@ Zweig `bilder/r208-<lauf>`, Steckbrief `docs/biologie/steckbriefe/raeuber-beute.
 4. > An old open leather-bound ledger with blank yellowed pages
 
 **Titelbild** `raeuber-beute.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a fox and a hare on a meadow, above them two smooth wave-shaped curves, the second one shifted to the right
+
+## Runde 197 · Biologie: Bilder für `proteinbiosynthese` · offen (27.12.2026)
+
+Zweig `bilder/r197-<lauf>`, Steckbrief `docs/biologie/steckbriefe/proteinbiosynthese.md`. Moleküle zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no labels, no people, no hands“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `erythrozyt-rund.webp` | 384 × 384 | transparent | Mutation, Sichelzell-Beispiel | rote Scheibe mit Delle |
+| 2 | `erythrozyt-sichel.webp` | 384 × 384 | transparent | Mutation, Sichelzell-Beispiel | rote Sichelform |
+
+**Prompts**
+
+1. > A single human red blood cell, biconcave disc shape, seen slightly from above, scientific 3D rendering
+2. > A single sickle-shaped human red blood cell, curved crescent form, scientific 3D rendering
+
+**Titelbild** `proteinbiosynthese.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a large two-part ribosome sliding along a thin purple strand, small adapter molecules docking, a chain of colourful beads rising out of it
+
