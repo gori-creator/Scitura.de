@@ -121,10 +121,12 @@ class Path {
  * technischer Stromrichtung (vom Pluspol zum Minuspol) angegeben.
  */
 function layoutFor(circ: Circuit, n: number, W: number, H: number, R: number): Layout {
+  const wide = W > 500;
   const xl = 0.13 * W;
   const xr = 0.87 * W;
-  const yt = 0.24 * H;
-  const yb = 0.8 * H;
+  // breit: Platz für die größeren Messgeräte oben und unten
+  const yt = (wide ? 0.28 : 0.24) * H;
+  const yb = (wide ? 0.79 : 0.8) * H;
   const ym = (yt + yb) / 2;
   const gap = 7;
   const count = partCount(circ, n);
@@ -221,7 +223,7 @@ function layoutFor(circ: Circuit, n: number, W: number, H: number, R: number): L
     return { edges, nodes };
   };
   if (circ === 'parallel') {
-    const fx = count === 2 ? [0.45, 0.72] : [0.36, 0.58, 0.8];
+    const fx = count === 2 ? [0.45, 0.72] : [0.34, 0.59, 0.84];
     const xs = fx.map((f) => f * W);
     const comps: Comp[] = xs.map((x) => ({ c: [x, ym], dir: 'v', perp: right }));
     const lad = ladder(xs, 0);
@@ -549,11 +551,11 @@ export default defineSimulation({
     const lamps = () => p.kind === 'lamp';
     const count = () => partCount(circ(), p.n);
     const reduced = prefersReducedMotion();
-    const DW = () => (narrow() ? 360 : 760);
-    const DH_ = () => (narrow() ? 440 : 470);
+    const DW = () => (narrow() ? 360 : 720);
+    const DH_ = () => (narrow() ? 440 : 460);
     /** Batterie als Foto (nicht bei Schaltzeichen). */
     const sourcePhoto = () => !p.sym && !!ctx.images.get('battery');
-    const sizes = () => (narrow() ? { R: 20, rm: 11.5, off: 34 } : { R: 30, rm: 17, off: 64 });
+    const sizes = () => (narrow() ? { R: 22, rm: 12.5, off: 37 } : { R: 36, rm: 20, off: 72 });
 
     /* ---------- Zustand ---------- */
     const burnt = [false, false, false];
@@ -1083,7 +1085,7 @@ export default defineSimulation({
     }
 
     /** Breite der Batterie im Foto (CSS-Pixel). */
-    const batteryWidth = (s: number) => 74 * s;
+    const batteryWidth = (s: number) => (narrow() ? 80 : 96) * s;
 
     /**
      * Batterie als Foto. Die Leitung läuft hinter dem Gehäuse; kurze Anschlussdrähte
@@ -1367,7 +1369,7 @@ export default defineSimulation({
           if (meter) {
             const I = slotCurrent(sl.measure, res);
             meterSymbol([x, y], rm, 'A', meter, theme.series[3]!);
-            const size = narrow() ? 11 : 12;
+            const size = narrow() ? 12 : 13;
             const label = `${fI(I)}\u00a0A`;
             if (sl.dir === 'h') tag(x, y < oy + DH * s * 0.5 ? y - rm - 15 : y + rm + 15, label, theme.series[3]!, 'center', size);
             else if (narrow() && circ() !== 'series') tag(x, y - rm - 13, label, theme.series[3]!, 'center', size);
@@ -1375,7 +1377,7 @@ export default defineSimulation({
             hits.push({ id: `slot:${key}`, x, y, r: rm + 6 });
           } else if (p.marks && !ctx.locked) {
             const hov = hovered === `slot:${key}`;
-            const mr = Math.max(8, 9 * s);
+            const mr = Math.max(11, 11 * s);
             g.save();
             g.fillStyle = dark ? '#121a25' : '#fbfcfe';
             g.beginPath();
@@ -1427,16 +1429,17 @@ export default defineSimulation({
             }
             g.restore();
             meterSymbol(vc, rm, 'V', meter, color);
-            const size = narrow() ? 11 : 12;
+            const size = narrow() ? 12 : 13;
             const label = `${fU(tg.U)}\u00a0V`;
-            if (pp[1] !== 0) tag(vc[0], vc[1] + pp[1] * (rm + 15), label, color, 'center', size);
-            // gemischt: rechts daneben steht Lampe 3 → Anzeige darunter
-            else if (narrow() || circ() === 'mixed') tag(vc[0], vc[1] + rm + 14, label, color, 'center', size);
-            else tag(vc[0] + rm + 6, vc[1], label, color, 'left', size);
+            // unter der Quelle ist unten kein Platz → Anzeige daneben
+            if (pp[1] > 0) tag(vc[0] + rm + 8, vc[1], label, color, 'left', size);
+            else if (pp[1] < 0) tag(vc[0], vc[1] - (rm + 15), label, color, 'center', size);
+            // senkrechte Bauteile: rechts daneben steht das nächste Bauteil → Anzeige darunter
+            else tag(vc[0], vc[1] + rm + 14, label, color, 'center', size);
             hits.push({ id: `volt:${tg.key}`, x: vc[0], y: vc[1], r: rm + 6 });
           } else if (p.marks && !ctx.locked) {
             const hov = hovered === `volt:${tg.key}`;
-            const mr = Math.max(8, 9 * s);
+            const mr = Math.max(11, 11 * s);
             g.save();
             g.setLineDash([3, 3]);
             g.strokeStyle = withAlpha(theme.series[4]!, hov ? 0.95 : 0.45);
@@ -1521,12 +1524,12 @@ export default defineSimulation({
       const label = lamps() ? name : `${name} = ${tr('ohm', { R: fmt.num([p.R1, p.R2, p.R3][i]!, 0) })}`;
       // Lampenfoto: Sockel zeigt vom Spannungsmesser weg, Beschriftung dahinter
       const reach = lamps() && !p.sym && ctx.images.get('bulb') ? bulbReach(R) - R : 0;
-      const size = Math.max(11, Math.round(12.5 * Math.min(1.2, s)));
+      const size = Math.max(12, Math.round(13 * Math.min(1.2, s)));
       g.save();
       g.globalAlpha = alpha;
       // waagerecht: auf der dem Spannungsmesser abgewandten Seite; senkrecht: links oben
       const x = comp.dir === 'h' ? c[0] : c[0] + R * 0.75 + 4 * s;
-      const y = comp.dir === 'h' ? (comp.perp[1] < 0 ? c[1] + R + reach + 13 * s : c[1] - R - reach - 13 * s) : c[1] - R - 4 * s;
+      const y = comp.dir === 'h' ? (comp.perp[1] < 0 ? c[1] + R + reach + 13 * s : c[1] - R - reach - 13 * s) : c[1] - R - 12 * s;
       text(g, label, x, y, { font: `700 ${size}px ${theme.font}`, color: theme.muted, align: comp.dir === 'h' ? 'center' : 'left' });
       if (lamps() && (burnt[i] || removed(i))) {
         const note = ctx.t(burnt[i] ? 'burnt' : 'out');
@@ -1568,7 +1571,7 @@ export default defineSimulation({
         const key = layoutKey();
         if (key !== lastKey) {
           const [c0, n0, nar0] = lastKey.split('|');
-          fromLayout = layoutFor(c0 as Circuit, Number(n0), nar0 === 'true' ? 360 : 760, nar0 === 'true' ? 440 : 470, nar0 === 'true' ? 20 : 30);
+          fromLayout = layoutFor(c0 as Circuit, Number(n0), nar0 === 'true' ? 360 : 720, nar0 === 'true' ? 440 : 460, nar0 === 'true' ? 22 : 36);
           lastKey = key;
           if (source !== 'init' && nar0 === String(narrow())) morph.play();
         }
