@@ -8569,3 +8569,7 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `aktionspotenzial` | `scope` | `src/assets/sims/aktionspotenzial/oszilloskop.webp` (aus `schall/oszilloskop.webp`) | 768 × 512 | Schwelle: Ergebnis des Versuchs | nur Text |
+
+## Biologie: Synapse (`synapse`, 27.12.2026)
+
+Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Synapse, Teilchen, Muskel, Auge und Nervenzelle zeichnet die Simulation selbst.
