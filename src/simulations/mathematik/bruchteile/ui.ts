@@ -49,7 +49,9 @@ export function write(v: View, s: string, x: number, y: number, o: { size?: numb
 export function wrap(v: View, s: string, width: number, size: number, weight = 500): string[] {
   const lines: string[] = [];
   let line = '';
-  for (const word of s.split(' ')) {
+  // Rechnungen („60 : 4 = 15“) nicht mitten in der Zeile trennen
+  const glued = s.replace(/([\d?]) ([:·×÷=−]) (?=[\d?])/g, '$1\u00a0$2\u00a0');
+  for (const word of glued.split(' ')) {
     const next = line ? `${line} ${word}` : word;
     if (line && measure(v, next, size, weight) > width) {
       lines.push(line);
