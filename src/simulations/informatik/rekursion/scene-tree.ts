@@ -17,6 +17,8 @@ export interface TreeState {
   /** Angetippter Aufruf (Text), alle gleichen werden hervorgehoben. */
   pick: string;
   hidden: boolean;
+  /** „Weiter“ wurde im verdeckten Zustand angetippt. */
+  blocked?: boolean;
 }
 /** Knoten, die bis zu diesem Schritt begonnen haben. */
 export const seenNodes = (s: Pick<TreeState, 'trace' | 'at'>): CallNode[] => s.trace.nodes.filter((n) => n.opened <= s.at);
@@ -24,6 +26,7 @@ export const seenNodes = (s: Pick<TreeState, 'trace' | 'at'>): CallNode[] => s.t
 export const repeated = (nodes: readonly CallNode[]): number => nodes.length - countCalls(nodes).size;
 
 export function treeMessage(v: Tv, s: TreeState): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   const step = s.trace.steps[s.at]!;
   const node = s.trace.nodes[step.node];

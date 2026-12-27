@@ -235,7 +235,7 @@ const kindHeight: Maker = (rand, round) => {
     code: src,
     question: txt('Wie viele Aufrufe von f sind höchstens gleichzeitig offen?', 'What is the largest number of calls of f that are open at the same time?'),
     answer,
-    solution: txt(`Offen sind f(${n}), f(${n - 1}), … bis f(${last}). Das sind ${answer} Aufrufe.`, `Open are f(${n}), f(${n - 1}), … down to f(${last}). That is ${answer} calls.`),
+    solution: txt(`Offen sind f(${n}), f(${n - 1}), … bis f(${last}). Das sind ${answer} Aufrufe.`, `The open calls are f(${n}), f(${n - 1}), … down to f(${last}). That makes ${answer} calls.`),
   };
 };
 /** 4: Reihenfolge der Ausgaben. */
@@ -271,7 +271,7 @@ const kindHanoi: Maker = (rand) => {
 /** 7: Funktion auf den Ziffern. */
 const kindDigits: Maker = (rand, round) => {
   const k = round % 3;
-  const z = k === 2 ? int(rand, 9, 30) : int(rand, 1000, 9999);
+  const z = k === 2 ? int(rand, 9, 30) : int(rand, 1000, k === 1 ? 8999 : 9999);
   const src = [
     code('def f(n):', '    if n < 10:', '        return n', '    return n % 10 + f(n // 10)', '', `print(f(${z}))`),
     code('def f(n):', '    if n == 0:', '        return 0', '    return f(n // 10) * 10 + 9 - n % 10', '', `print(f(${z}))`),

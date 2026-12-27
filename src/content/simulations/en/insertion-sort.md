@@ -119,14 +119,14 @@ There are almost as many comparisons. In each pass there is usually one more, th
 
 If only a few values are in the wrong place, there are few inversions. Then Insertion Sort is very fast. For 12 values the simulation shows, for example:
 
-| Disorder | 0 % | 10 % | 50 % | 100 % |
+| Disorder | 0% | 10% | 50% | 100% |
 |---|---|---|---|---|
 | Shifts | 0 | 7 | 33 | 66 |
 | Comparisons | 11 | 18 | 40 | 66 |
 
-[10 % disorder](?mode=fast&fd=10&fn=12&fs=1) · [50 % disorder](?mode=fast&fd=50&fn=12&fs=1)
+[10% disorder](?mode=fast&fd=10&fn=12&fs=1) · [50% disorder](?mode=fast&fd=50&fn=12&fs=1)
 
-"It looks fairly tidy" is not enough. The list 6, 7, 8, 9, 10, 1, 2, 3, 4, 5 consists of two sorted halves. Still, it has 25 inversions.
+“It looks fairly tidy” is not enough. The list 6, 7, 8, 9, 10, 1, 2, 3, 4, 5 consists of two sorted halves. Still, it has 25 inversions.
 
 ### Best and worst case
 
@@ -221,15 +221,15 @@ Choose one of six topics under **View** at the top:
 
 | Idea | What is right | Disproved in |
 |---|---|---|
-| "The left part is already final." | It is only sorted among itself. A later value can shift all of it. | [Last card to the front](?mode=schritt&inp=eigene&ew=2+3+4+5+1&st=0) |
-| "The new card swaps with the gap." | It is held in `x`. The others move one by one, and it is put down once. | [Step by step](?mode=schritt&inp=eigene&ew=4+2+5+1+3&st=12) |
-| "Sorting always costs the same." | With little disorder Insertion Sort needs far less. | [Almost sorted](?mode=fast&fd=0&fn=12&fs=1) |
-| "`j >= 0` is unnecessary." | Without the check `j` runs into negative numbers. | [See the fault](?mode=fehler&fb=grenze) |
-| "`>` or `>=` makes no difference." | With `>=` a value overtakes its twin. | [Comparison with >=](?mode=fehler&fb=gleich) |
+| “The left part is already final.” | It is only sorted among itself. A later value can shift all of it. | [Last card to the front](?mode=schritt&inp=eigene&ew=2+3+4+5+1&st=0) |
+| “The new card swaps with the gap.” | It is held in `x`. The others move one by one, and it is put down once. | [Step by step](?mode=schritt&inp=eigene&ew=4+2+5+1+3&st=12) |
+| “Sorting always costs the same.” | With little disorder Insertion Sort needs far less. | [Almost sorted](?mode=fast&fd=0&fn=12&fs=1) |
+| “`j >= 0` is unnecessary.” | Without the check `j` runs into negative numbers. | [See the fault](?mode=fehler&fb=grenze) |
+| “`>` or `>=` makes no difference.” | With `>=` a value overtakes its twin. | [Comparison with >=](?mode=fehler&fb=gleich) |
 
 ## Tasks
 
-Think first. Then open the link and check. If the results are hidden, tap "Reveal" under "Results".
+Think first. Then open the link and check. If the results are hidden, tap “Reveal” under “Results”.
 
 **Basic level**
 
@@ -351,7 +351,7 @@ Then try an almost sorted row and a reversed one. Compare the numbers.
 
 ## Limits of the model
 
-- The simulation only sorts whole numbers. "Step by step" takes at most 12 numbers of your own, "Cost" at most 16 values.
+- The simulation only sorts whole numbers. “Step by step” takes at most 12 numbers of your own, “Cost” at most 16 values.
 - It counts comparisons and shifts, not times. Real times depend on the device and on the data.
 - Taking out and putting down `x` is not counted.
 - The teaching language is similar to Python but is only a small part of it.
@@ -359,12 +359,12 @@ Then try an almost sorted row and a reversed one. Compare the numbers.
 
 ## For teachers
 
-**Use:** intended for years 8 to 13. The card game and the program suit an introduction. Inversions, cost and fault finding suit a deeper treatment.
+**Use:** intended for grades 8 to 13. The card game and the program suit an introduction. Inversions, cost and fault finding suit a deeper treatment.
 
 **Link to educational standards (draft, still to be checked):** the simulation supports executing and tracing algorithms, justifying the number of steps, comparing algorithms by cost and testing programs.
 
-**Lesson plan:** card game, then "Sort in the cards yourself" (task 5). Next the program and its variables (1, 2). Then cost and inversions (3, 4, 6, 7, 8, 9). Finally faults (10, 11, 12).
+**Lesson plan:** card game, then “Sort in the cards yourself” (task 5). Next the program and its variables (1, 2). Then cost and inversions (3, 4, 6, 7, 8, 9). Finally faults (10, 11, 12).
 
-**Differentiation:** groups with little prior knowledge work with cards and the view "Sort in the cards yourself". Fast groups justify why the number of shifts equals the number of inversions.
+**Differentiation:** groups with little prior knowledge work with cards and the view “Sort in the cards yourself”. Fast groups justify why the number of shifts equals the number of inversions.
 
 **Key sentence:** Insertion Sort inserts every new value into the sorted part. The less disorder, the less work.
