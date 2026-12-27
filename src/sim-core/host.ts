@@ -181,6 +181,8 @@ class SimulationHost {
       this.lastTime = null;
       if (playing) this.requestRender();
     });
+    // Startet eine Simulation die Uhr schon beim Aufbau, hat der Knopf das noch nicht mitbekommen
+    if (this.clock.playing) this.updatePlayButton(true);
     this.bindAnnounce();
     root.classList.add('sim--ready');
   }
