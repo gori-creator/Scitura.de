@@ -244,7 +244,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `potenzfunktionen` | A | – | – | – | |
 | `potenzgesetze` | C | Kärtchen klein in leerer Fläche, Exponenten als „a^(m/n)“ geschrieben | Kärtchen groß mit Ablauf, Hochzahlen richtig setzen, Aufgabenkarte | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `primfaktoren` | A | – | – | – | |
-| `prisma-zylinder` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Alltagsgegenstand | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
+| `prisma-zylinder` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Alltagsgegenstand | fertig | [997](https://github.com/gori-creator/Scitura.de/pull/997) |
 | `proportional` | A | – | – | – | |
 | `prozentstreifen` | A | – | – | – | |
 | `pyramide-kegel-kugel` | A | – | – | – | |
