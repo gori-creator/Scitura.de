@@ -1224,7 +1224,7 @@ const TASKS: Task[] = [
     level: 1,
     text: L('Wie viele 3d-Orbitale gibt es?', 'How many 3d orbitals are there?'),
     answer: 5,
-    solution: L('Fünf: 3d_xy, 3d_xz, 3d_yz, 3d_x²−y² und 3d_z². Sie fassen zusammen 10 Elektronen.', 'Five: 3d_xy, 3d_xz, 3d_yz, 3d_x²−y² and 3d_z². Together they hold 10 electrons.'),
+    solution: L('Fünf: 3d_xy, 3d_xz, 3d_yz, 3d_{x²−y²} und 3d_z². Sie fassen zusammen 10 Elektronen.', 'Five: 3d_xy, 3d_xz, 3d_yz, 3d_{x²−y²} and 3d_z². Together they hold 10 electrons.'),
   },
   {
     level: 1,

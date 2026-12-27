@@ -879,14 +879,14 @@ export const mathematik: Subject = {
             slug: L('quader-volumen', 'volume-of-cuboids'),
             title: L('Volumen von Quadern mit Einheitswürfeln', 'Volume of cuboids with unit cubes'),
             summary: L(
-              'Erst eine Reihe Würfel, dann eine Schicht, dann der ganze Quader. Länge mal Breite mal Höhe ergibt sich beim Füllen von selbst. Das aufgeklappte Netz zeigt die Oberfläche, und Übungsaufgaben fragen Volumen, Oberfläche und Liter ab.',
-              'First a row of cubes, then a layer, then the whole cuboid. Length times width times height follows naturally from filling it. The unfolded net shows the surface area, and practice tasks ask for volume, surface area and litres.',
+              'Erst eine Reihe Würfel, dann eine Schicht, dann der ganze Quader. Länge mal Breite mal Höhe ergibt sich beim Füllen von selbst. Außerdem: Netz und Oberfläche, Quader aus gleich vielen Würfeln, zusammengesetzte Körper, cm³, dm³ und m³, doppelte Kanten, Aquarium und Paket sowie Übungsaufgaben.',
+              'First a row of cubes, then a layer, then the whole cuboid. Length times width times height follows naturally from filling it. Also: nets and surface area, cuboids from the same number of cubes, composite solids, cm³, dm³ and m³, doubled edges, fish tank and parcel, and practice tasks.',
             ),
             grades: [5, 6],
             kmk: ['M-L2', 'M-L4', 'M-K1', 'M-K4'],
             keywords: L(
-              ['Volumen', 'Rauminhalt', 'Quader', 'Würfel', 'Einheitswürfel', 'Kubikzentimeter', 'Liter', 'Volumeneinheiten', 'Schicht', 'Reihe'],
-              ['volume', 'cuboid', 'cube', 'unit cube', 'cubic centimetre', 'litre', 'units of volume', 'layer', 'row'],
+              ['Volumen', 'Rauminhalt', 'Quader', 'Würfel', 'Einheitswürfel', 'Kubikzentimeter', 'Liter', 'Volumeneinheiten', 'Schicht', 'Reihe', 'Oberfläche', 'zusammengesetzte Körper', 'Kubikmeter', 'Milliliter', 'Aquarium'],
+              ['volume', 'cuboid', 'cube', 'unit cube', 'cubic centimetre', 'litre', 'units of volume', 'layer', 'row', 'surface area', 'composite solids', 'cubic metre', 'millilitre', 'fish tank'],
             ),
           },
         ]),
