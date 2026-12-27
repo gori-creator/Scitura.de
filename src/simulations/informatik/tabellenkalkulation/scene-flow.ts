@@ -157,7 +157,9 @@ function drawTree(v: View, r: Rect, s: FlowView, root: Node): void {
       continue;
     }
     box(v, b, warmColor(v), { active: n.order === s.step, dash: !done });
-    centered(v, nodeName(n, v.lang), { ...b, h: b.h / 2 }, { size: 13, weight: 700 });
+    // Einzelne Rechenzeichen wären in Textgröße kaum zu sehen
+    const name = nodeName(n, v.lang);
+    centered(v, name, { ...b, h: b.h / 2 }, { size: name === '·' ? 26 : name.length < 3 ? 17 : 13, weight: 700 });
     const known = done && !s.hidden;
     centered(v, known ? nodeValue(v, n) : '?', { ...b, y: b.y + b.h / 2 - 2, h: b.h / 2 }, { size: 15, weight: 700, color: known ? v.th.text : v.th.muted });
   }

@@ -2,6 +2,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { measure, text, type Lang, type View } from './common';
 import { box, footer, mainColor, okColor, panel, titleRow, warmColor, type Message, type Tv } from './parts';
+import { drawTile } from './tiles';
 import { buildIndex, indexed, isStop, NETS, netId, pageOf, wordsOf, type Entry, type NetId } from './web';
 
 export interface IndexView {
@@ -98,4 +99,8 @@ export function drawIndex(v: View, r: Rect, s: IndexState): void {
     text(v, s.hidden ? '?' : e.pages.join(', '), b.x + b.w - 10, cy, { size: 14, weight: 700, mono: true, align: 'right', base: 'middle' });
     v.hit(`w${k + 1}`, { ...b, y: b.y - 2, h: b.h + 4 }, v.tr('labWord', { w: e.word }));
   });
+  // Anfangs ist das Verzeichnis kurz: Daneben steht sein Vorbild, der Karteikasten
+  const n = Math.min(per, s.entries.length - from);
+  if (wide && n <= rows) drawTile(v, { x: 8 + cw + 12, y, w: cw, h: end - y - 4 }, 'karteikasten');
+  else if (!wide && (rows - n) * rowH > 100) drawTile(v, { x: 8, y: y + n * rowH + 6, w, h: Math.min(190, (rows - n) * rowH - 10) }, 'karteikasten');
 }
