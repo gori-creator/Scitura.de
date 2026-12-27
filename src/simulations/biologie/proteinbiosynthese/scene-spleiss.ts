@@ -156,7 +156,7 @@ function eukaryote(v: BioView, box: Rect, s: SpliceState): void {
     label(v, 'AAAA', lastX + tail / 2 + 2, y + down - h * 0.6, { size: 11, align: 'center', color: v.th.muted, halo: true });
   }
   const what = s.t < 20 ? T(v, 'Vorläufer-mRNA (prä-mRNA)', 'precursor mRNA (pre-mRNA)') : s.t < 66 ? T(v, 'Spleißen: Introns werden entfernt', 'splicing: introns are removed') : T(v, 'reife mRNA', 'mature mRNA');
-  label(v, what, box.x + box.w / 2, leave > 0.3 ? box.y + nucH - 18 : y - h - 12 + down, { size: 13.5, weight: 700, align: 'center', halo: true });
+  label(v, what, box.x + box.w / 2, leave > 0.5 ? box.y + nucH + 22 : y - h - 12 + down * 0.4, { size: 13.5, weight: 700, align: 'center', halo: true });
   end(v, first - h * 0.62 - 8, y + down, true);
   end(v, lastX + tail + 10, y + down, false);
   if (leave > 0.5) {

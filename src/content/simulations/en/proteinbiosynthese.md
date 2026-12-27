@@ -33,6 +33,10 @@ A changed base can stay **silent**, **exchange** an amino acid or create a **pre
 
 In eukaryotes most genes contain **introns**. They are cut out of the precursor mRNA while it is still in the nucleus; the **exons** are joined. **Alternative splicing** makes different proteins from one gene. Bacteria have no nucleus: ribosomes translate the mRNA while it is still being transcribed.
 
+## Controls
+
+Choose a **view**: overview, transcription, translation, codon wheel, mutation, splicing or practice. **Overview, transcription, translation, splicing:** play, drag the “Progress” slider or use “Next step”. In transcription you can also complete the mRNA yourself and enter your own template strand. In translation, tapping a codon at the bottom jumps to that position. **Codon wheel:** tap from the inside out; a field on the rim shows all codons of that amino acid. **Mutation:** choose the kind and tap a base of the mRNA. **Practice:** tasks on two levels.
+
 ## Limits of the model
 
 - All molecules are strongly simplified and **not to scale**. Colours only tell things apart.

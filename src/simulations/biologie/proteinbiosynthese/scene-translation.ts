@@ -32,7 +32,7 @@ interface Geo {
 /** Spitze der tRNA (Ansatz der Aminosäure) */
 const tipY = (q: Geo): number => q.ym - 2 * q.h - q.th;
 
-/** tRNA: Anticodon unten, Körper mit zwei Armen, Aminosäure wird oben angehängt */
+/** tRNA als Kleeblatt: Anticodon unten, zwei Arme mit Schleifen, Aminosäure wird oben am 3′-Ende angehängt */
 function trna(v: BioView, q: Geo, x: number, dy: number, codon: string, color: string, alpha = 1): void {
   if (alpha <= 0.01) return;
   const g = v.g;
@@ -41,39 +41,68 @@ function trna(v: BioView, q: Geo, x: number, dy: number, codon: string, color: s
   const H = q.th;
   g.save();
   g.globalAlpha *= alpha;
+  // Kleeblatt aus einem Strang: rechts beginnt das 5′-Ende, links trägt das 3′-Ende die Aminosäure
+  const a = w * 0.085;
+  const armY = yb - H * 0.52;
+  const loop = w * 0.19;
+  const armX = w * 0.33;
+  const turn = Math.asin(a / loop);
+  const lw = Math.max(3, w * 0.055);
   const path = (): void => {
     g.beginPath();
-    g.moveTo(x - w / 2, yb - H * 0.02);
-    g.lineTo(x + w / 2, yb - H * 0.02);
-    g.quadraticCurveTo(x + w * 0.5, yb - H * 0.24, x + w * 0.19, yb - H * 0.3);
-    g.quadraticCurveTo(x + w * 0.54, yb - H * 0.28, x + w * 0.5, yb - H * 0.54);
-    g.quadraticCurveTo(x + w * 0.44, yb - H * 0.72, x + w * 0.14, yb - H * 0.62);
-    g.lineTo(x + w * 0.12, yb - H * 0.94);
-    g.quadraticCurveTo(x + w * 0.1, yb - H, x, yb - H);
-    g.quadraticCurveTo(x - w * 0.14, yb - H, x - w * 0.14, yb - H * 0.92);
-    g.lineTo(x - w * 0.14, yb - H * 0.62);
-    g.quadraticCurveTo(x - w * 0.44, yb - H * 0.72, x - w * 0.5, yb - H * 0.54);
-    g.quadraticCurveTo(x - w * 0.54, yb - H * 0.28, x - w * 0.19, yb - H * 0.3);
-    g.quadraticCurveTo(x - w * 0.5, yb - H * 0.24, x - w / 2, yb - H * 0.02);
-    g.closePath();
+    g.moveTo(x + a, yb - H * 0.86);
+    g.quadraticCurveTo(x + a, armY - a * 1.6, x + a * 1.7, armY - a * 1.2);
+    g.arc(x + armX, armY, loop, Math.PI + turn, Math.PI - turn);
+    g.lineTo(x + a, armY + a);
+    g.lineTo(x + a, yb - H * 0.27);
+    g.bezierCurveTo(x + w * 0.4, yb - H * 0.27, x + w / 2, yb - H * 0.2, x + w / 2, yb - lw / 2);
+    g.lineTo(x - w / 2, yb - lw / 2);
+    g.bezierCurveTo(x - w / 2, yb - H * 0.2, x - w * 0.4, yb - H * 0.27, x - a, yb - H * 0.27);
+    g.lineTo(x - a, armY + a);
+    g.arc(x - armX, armY, loop, turn, -turn);
+    g.lineTo(x - a * 1.7, armY - a * 1.2);
+    g.quadraticCurveTo(x - a, armY - a * 1.6, x - a, yb - H * 0.66);
+    g.lineTo(x - a, yb - H * 0.88);
+    g.quadraticCurveTo(x - a, yb - H * 0.95, x, yb - H);
   };
+  const dark = mixColor(color, '#000000', 0.3);
   path();
   g.shadowColor = 'rgba(0,0,0,0.3)';
-  g.shadowBlur = 10;
-  g.shadowOffsetY = 4;
-  g.fillStyle = glossy(v, color, x, yb - H * 0.5, H * 0.62);
+  g.shadowBlur = 8;
+  g.shadowOffsetY = 3;
+  g.fillStyle = mixColor(color, '#ffffff', v.th.dark ? 0.25 : 0.5);
   g.fill();
   g.shadowColor = 'transparent';
-  g.strokeStyle = mixColor(color, '#000000', 0.35);
-  g.lineWidth = 1.5;
-  g.stroke();
-  // Schleifen angedeutet
-  g.fillStyle = withAlpha('#000000', 0.14);
-  for (const side of [-1, 1]) {
-    g.beginPath();
-    g.arc(x + side * w * 0.31, yb - H * 0.47, Math.max(2, w * 0.07), 0, Math.PI * 2);
-    g.fill();
+  // Schleife mit dem Anticodon kräftig, damit 3′ und 5′ lesbar bleiben
+  g.beginPath();
+  g.moveTo(x - w / 2, yb - lw / 2);
+  g.bezierCurveTo(x - w / 2, yb - H * 0.2, x - w * 0.4, yb - H * 0.27, x - a, yb - H * 0.27);
+  g.lineTo(x + a, yb - H * 0.27);
+  g.bezierCurveTo(x + w * 0.4, yb - H * 0.27, x + w / 2, yb - H * 0.2, x + w / 2, yb - lw / 2);
+  g.closePath();
+  g.fillStyle = dark;
+  g.fill();
+  // gepaarte Abschnitte: Sprossen in den vier Stielen
+  g.strokeStyle = withAlpha(dark, 0.8);
+  g.lineWidth = Math.max(1.2, lw * 0.45);
+  g.beginPath();
+  for (const f of [0.31, 0.37, 0.66, 0.72, 0.78, 0.84]) {
+    g.moveTo(x - a, yb - H * f);
+    g.lineTo(x + a, yb - H * f);
   }
+  for (const side of [-1, 1]) {
+    for (const f of [0.13]) {
+      g.moveTo(x + side * w * f, armY - a);
+      g.lineTo(x + side * w * f, armY + a);
+    }
+  }
+  g.stroke();
+  path();
+  g.lineJoin = 'round';
+  g.lineCap = 'round';
+  g.strokeStyle = dark;
+  g.lineWidth = lw;
+  g.stroke();
   const anti = anticodon(codon);
   for (let i = 0; i < 3; i++) {
     drawNucleotide(g, v.th, anti[i] as 'A', x + (i - 1) * q.pitch, yb, { pitch: q.pitch, height: q.h, dir: 1, backbone: mixColor(color, '#000000', 0.45) });
@@ -249,7 +278,7 @@ function release(v: BioView, q: Geo, x: number, dy: number, alpha: number): void
   g.fillStyle = glossy(v, c, x, yb - H / 2, H * 0.7);
   g.fill();
   g.shadowColor = 'transparent';
-  const size = Math.max(10, q.cw * 0.12);
+  const size = Math.max(9.5, q.cw * 0.108);
   label(v, T(v, 'Freisetzungs-', 'release'), x, yb - H / 2 - size * 0.6, { size, weight: 700, align: 'center', color: '#ffffff' });
   label(v, T(v, 'faktor', 'factor'), x, yb - H / 2 + size * 0.6, { size, weight: 700, align: 'center', color: '#ffffff' });
   g.restore();

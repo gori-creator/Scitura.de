@@ -33,6 +33,10 @@ Eine veränderte Base kann **stumm** bleiben, eine Aminosäure **austauschen** o
 
 Bei Eukaryoten enthalten die meisten Gene **Introns**. Sie werden noch im Zellkern aus der Vorläufer-mRNA herausgeschnitten; die **Exons** werden verbunden. Beim **alternativen Spleißen** entstehen aus einem Gen verschiedene Proteine. Bakterien haben keinen Zellkern: Ribosomen übersetzen die mRNA schon während der Transkription.
 
+## Bedienung
+
+**Ansicht** wählen: Überblick, Transkription, Translation, Code-Sonne, Mutation, Spleißen oder Üben. **Überblick, Transkription, Translation, Spleißen:** Abspielen, den Regler „Ablauf“ ziehen oder „Schritt weiter“ nutzen. In der Transkription lässt sich die mRNA auch selbst ergänzen und ein eigener codogener Strang eingeben. In der Translation springt ein Tippen auf ein Codon unten zu dieser Stelle. **Code-Sonne:** von innen nach außen antippen; ein Feld am Rand zeigt alle Codons der Aminosäure. **Mutation:** Art wählen und eine Base der mRNA antippen. **Üben:** Aufgaben auf zwei Niveaus.
+
 ## Modellgrenzen
 
 - Alle Moleküle sind stark vereinfacht und **nicht maßstäblich**. Die Farben dienen nur der Unterscheidung.
