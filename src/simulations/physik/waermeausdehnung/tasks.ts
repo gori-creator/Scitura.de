@@ -1,4 +1,5 @@
 /** Zwölf Aufgabenarten auf zwei Niveaus, aus der Aufgabennummer reproduzierbar erzeugt. */
+import { joinThousands } from '../../../sim-core';
 import { airDensity, ALPHA, GAMMA_LIQ, gasVolume, ICE_EXPANSION, lengthChange, overflow, T0, type SolidId } from './physics';
 import type { ImageKey } from './tiles';
 
@@ -450,6 +451,7 @@ export function parseAnswer(input: string): number | null {
 }
 
 export function checkTask(task: ExpansionTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const x = parseAnswer(input);
   if (x === null) return null;
   if (task.tol === 0) return x === task.answer;

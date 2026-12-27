@@ -1,4 +1,5 @@
 /** Zwölf Aufgabenarten auf zwei Niveaus, aus der Aufgabennummer reproduzierbar erzeugt. */
+import { joinThousands } from '../../../sim-core';
 import { TARGETS, type Loc, type RegionId, type TargetId } from './model';
 import type { ImageKey } from './tiles';
 
@@ -373,6 +374,7 @@ export function makeTask(n: number): SpecTask {
 
 /** Antwort prüfen: null bei unlesbarer Eingabe. */
 export function checkTask(task: SpecTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const s = input
     .trim()
     .replace(/\s/g, '')

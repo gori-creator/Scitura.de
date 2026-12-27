@@ -1,5 +1,5 @@
 /** Zwölf Aufgabenarten auf zwei Niveaus, aus der Aufgabennummer reproduzierbar erzeugt. */
-import { formatNumber, seededRandom } from '../../../sim-core';
+import { formatNumber, seededRandom, joinThousands } from '../../../sim-core';
 import { CONCEPTS_ADVANCED, CONCEPTS_BASIC, type Concept, type Txt } from './concepts';
 import { BODIES, FLUIDS, bernoulliDrop, continuity, dragForce, fillTime, range, reynolds, terminalSpeed, torricelli, venturiSpeed, volumeFlow } from './model';
 import { liftForce, liftOffSpeed } from './wing';
@@ -331,6 +331,7 @@ export type Verdict = 'ok' | 'wrong' | 'invalid';
 
 /** Antwort prüfen: Nummer der Antwortmöglichkeit oder Zahl (Komma oder Punkt, Einheit erlaubt). */
 export function checkTask(task: Task, answer: string): Verdict {
+  answer = joinThousands(answer, task.answer);
   const s = answer.trim();
   if (task.options) {
     if (!/^[0-9]$/.test(s)) return 'invalid';

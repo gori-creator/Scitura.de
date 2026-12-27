@@ -3,6 +3,7 @@
  * reproduzierbar erzeugt. Die Reihenfolge wechselt zwischen Grundniveau
  * (zuordnen, Begriffe, einfaches Rechnen) und erhöhtem Niveau.
  */
+import { joinThousands } from '../../../sim-core';
 import {
   BODY_AREA,
   COLLECTOR_AREA,
@@ -462,6 +463,7 @@ export function parseAnswer(input: string): number | null {
 }
 
 export function checkTask(task: HeatTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const x = parseAnswer(input);
   if (x === null) return null;
   if (task.tol === 0) return x === task.answer;
