@@ -9,6 +9,7 @@
  * Zahlen ohne Quelle sind als Modellwerte gekennzeichnet; sie geben
  * Reihenfolgen und Größenordnungen richtig wieder, sind aber keine Messwerte.
  */
+import { joinThousands } from '../../../sim-core';
 import { checkBalance, parseEquation, type EnergyStage } from '../../../sim-core/chem';
 
 /** Zweisprachiger Text. */
@@ -897,6 +898,7 @@ export function makeTask(n: number): ElTask {
 
 /** Prüft eine Antwort: Auswahl als Nummer (1 …), Zahlen mit Komma oder Punkt. */
 export function checkTask(task: ElTask, raw: string): 'ok' | 'wrong' | 'invalid' {
+  raw = joinThousands(raw, task.answer);
   const s = raw.trim().replace(/\s+/g, '').replace(/mL$|°$/i, '').replace('−', '-').replace(',', '.');
   if (!s) return 'invalid';
   const v = Number(s);

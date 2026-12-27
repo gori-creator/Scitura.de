@@ -65,8 +65,9 @@ function drawLab(v: View, r: Rect, s: StructView): void {
   const x0 = r.x + 14;
   const w = r.w - 28;
   // Heizplatte mit Probe und Thermometer
-  const plateW = Math.min(170, w * 0.38);
-  const px = x0 + plateW / 2 + 22;
+  const plateW = Math.min(170, w * 0.36);
+  // Abstand links: die Zahlen am Thermometer liegen neben der Heizplatte, nicht darauf
+  const px = x0 + plateW / 2 + 48;
   const floor = y0 + labH - 6;
   const { plateY } = drawMagneticStirrer(g, { x: px, y: floor, w: plateW, h: Math.min(46, labH * 0.32), theme: v.th, on: s.T > 30, image: v.image('heizruehrer') });
   drawSample(v, px, plateY, Math.min(100, plateW * 0.62), s, st);
@@ -77,7 +78,8 @@ function drawLab(v: View, r: Rect, s: StructView): void {
   if (fw > 90) drawFrame(v, { x: fx, y: y0 + 8, w: fw, h: labH - 20 }, s);
   // Teilchenbild
   const py = y0 + labH + 6;
-  const pr: Rect = { x: x0, y: py, w, h: r.y + r.h - py - 34 };
+  // unter dem Teilchenbild: Legende und Zustandszeile
+  const pr: Rect = { x: x0, y: py, w, h: r.y + r.h - py - 48 };
   drawChains(v, pr, s, st);
   label(v, v.tr(`state_${st}`), x0, r.y + r.h - 16, { size: 12.5, weight: 650, color: stateColor(v, st) });
 }
@@ -300,11 +302,11 @@ function drawChains(v: View, r: Rect, s: StructView, st: State): void {
   }
   g.restore();
   // Legende
-  const ly = r.y + r.h - 10;
+  const ly = r.y + r.h + 11;
   const items: string[] = [v.tr('legChain')];
   if (CLASS[s.cls].links) items.push(v.tr('legLink'));
   if (s.cls === 'teilkrist') items.push(v.tr('legCrystal'));
-  label(v, items.join(' · '), r.x + 8, ly, { size: 10.5, color: v.th.muted, halo: true });
+  label(v, items.join(' · '), r.x + 2, ly, { size: 11, color: v.th.muted });
 }
 
 /** Modul-Temperatur-Kurve mit Zustand und Kennzahlen */

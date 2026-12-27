@@ -10,6 +10,7 @@
  * - Aluminium: Schmelzflusselektrolyse mit Faraday-Gesetz und Energiebilanz.
  * - Recycling: Energie und CO₂ von Primär- und Recyclingmetall (Richtwerte).
  */
+import { joinThousands } from '../../../sim-core';
 
 export type Lang = 'de' | 'en';
 export type Text = { de: string; en: string };
@@ -970,6 +971,7 @@ export function parseAnswer(s: string): number | null {
 
 /** null: keine Eingabe */
 export function checkTask(task: Task, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const v = parseAnswer(input);
   if (v === null) return null;
   return Math.abs(v - task.answer) <= (task.tol ?? 1e-9);

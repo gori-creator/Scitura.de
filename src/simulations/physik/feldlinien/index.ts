@@ -233,9 +233,18 @@ export default defineSimulation({
       return { side, scene: { x: 0, y: 0, w, h: sh }, info: { x: 0, y: sh + 10, w, h: h - sh - 10 } };
     }
 
+    let plateVw = VIEW_W;
     function geo(r: Rect): Geo {
       const sm = r.w < 440;
-      const k = Math.min(r.w / VIEW_W, r.h / VIEW_H);
+      // Kondensator: näher heran (30 cm Breite, bei großem d mehr), damit die Platten die Fläche füllen;
+      // liegt die Probeladung weiter außen (Link), wieder der ganze Ausschnitt
+      // Während des Ziehens bleibt der Ausschnitt stehen.
+      if (grab !== 'probe') {
+        const need = Math.max(30, p.d + 10);
+        plateVw = Math.abs(p.px) <= need / 2 - 1.5 ? need : VIEW_W;
+      }
+      const vw = isPlates() ? plateVw : VIEW_W;
+      const k = Math.min(r.w / vw, r.h / VIEW_H);
       const cx = r.x + r.w / 2;
       const cy = r.y + r.h / 2;
       return { r, sm, k, cx, cy, x0: -r.w / 2 / k, x1: r.w / 2 / k, y0: -r.h / 2 / k, y1: r.h / 2 / k };
@@ -255,7 +264,7 @@ export default defineSimulation({
     let prevCache: Cache | null = null;
 
     function cacheKey(G: Geo): string {
-      return [p.mode, p.n, p.q1, p.q2, p.q3, p.x1, p.y1, p.x2, p.y2, p.x3, p.y3, p.U, p.d, Math.round(G.r.w), Math.round(G.r.h), ctx.theme.dark].join('|');
+      return [p.mode, p.n, p.q1, p.q2, p.q3, p.x1, p.y1, p.x2, p.y2, p.x3, p.y3, p.U, p.d, Math.round(G.r.w), Math.round(G.r.h), Math.round(G.k * 100), ctx.theme.dark].join('|');
     }
 
     function buildLines(G: Geo): { pts: [number, number][]; len: number }[] {
@@ -686,8 +695,29 @@ export default defineSimulation({
         [1, blue(), '−'],
       ] as const) {
         const x = X(G, side * hd);
-        const t = G.sm ? 7 : 9;
+        const t = G.sm ? 9 : 12;
         g.save();
+        // Seitenfläche: die Platte hat eine Dicke nach hinten
+        g.fillStyle = mixColor(col, '#000000', 0.45);
+        const top = Y(G, PLATE_H / 2);
+        const bot = top + PLATE_H * G.k;
+        const dx = G.sm ? 7 : 10;
+        g.beginPath();
+        g.moveTo(x + t / 2 - 1, top);
+        g.lineTo(x + t / 2 + dx, top - dx * 0.7);
+        g.lineTo(x + t / 2 + dx, bot - dx * 0.7);
+        g.lineTo(x + t / 2 - 1, bot);
+        g.closePath();
+        if (side > 0) g.fill();
+        else {
+          g.beginPath();
+          g.moveTo(x - t / 2 + 1, top);
+          g.lineTo(x - t / 2 - dx, top - dx * 0.7);
+          g.lineTo(x - t / 2 - dx, bot - dx * 0.7);
+          g.lineTo(x - t / 2 + 1, bot);
+          g.closePath();
+          g.fill();
+        }
         g.shadowColor = withAlpha(col, 0.4);
         g.shadowBlur = 10;
         const pg = g.createLinearGradient(x - t / 2, 0, x + t / 2, 0);
@@ -698,11 +728,14 @@ export default defineSimulation({
         roundRect(g, x - t / 2, Y(G, PLATE_H / 2), t, PLATE_H * G.k, 3);
         g.fill();
         g.restore();
+        obstacles.push({ x: x - t / 2 - 2, y: Y(G, PLATE_H / 2), w: t + 4, h: PLATE_H * G.k });
         for (let i = 0; i < 7; i++) {
           const y = Y(G, -PLATE_H / 2 + 1.5 + ((PLATE_H - 3) * i) / 6);
           // Zeichen innen an der Platte; bei engem Spalt außen, damit sich + und − nicht berühren
           const inner = p.d * G.k > 2 * (t + 8) + 24;
-          textAt(sign, x + (inner ? -1 : 1) * side * (t + 8), y, G.sm ? 13 : 15, col, 'center', 800);
+          const sx = x + (inner ? -1 : 1) * side * (t + 8);
+          textAt(sign, sx, y, G.sm ? 13 : 15, col, 'center', 800);
+          obstacles.push({ x: sx - 6, y: y - 7, w: 12, h: 14 });
         }
       }
       // Spannung und Abstand
@@ -786,6 +819,8 @@ export default defineSimulation({
             [x - pw - 4, y + 44],
             [x + 4, y + 44],
           ];
+          // Kondensator: notfalls neben die Platten (außen)
+          if (isPlates()) cands.push([X(G, p.d / 2) + 20, y - ph / 2], [X(G, -p.d / 2) - pw - 20, y - ph / 2], [x - pw / 2, Y(G, PLATE_H / 2) - ph - 6]);
           const probeBox: Rect = { x: x - 30, y: y - 24, w: 42, h: 36 };
           let best: Rect | null = null;
           for (const [cx0, cy0] of cands) {
@@ -898,7 +933,8 @@ export default defineSimulation({
       if (isPlates()) textAt(ctx.t('ideal'), r.x + 14, r.y + (G.sm ? 32 : 37), G.sm ? 10 : 11, theme.muted, 'left', 600, haloCol());
       const sb = 10 * G.k;
       const sx = r.x + r.w - 16 - sb;
-      const sy = r.y + r.h - 16;
+      // schmaler Kondensator: oben rechts, unten steht die Angabe zu d und U
+      const sy = isPlates() && G.sm ? r.y + 30 : r.y + r.h - 16;
       g.strokeStyle = theme.text;
       g.lineWidth = 2;
       g.beginPath();
@@ -1040,19 +1076,38 @@ export default defineSimulation({
       const ox = B.x + 8 + (iw - (maxX - minX) * sc) / 2 - minX * sc;
       const oy = B.y + titleH + 8 + (ih - (maxY - minY) * sc) / 2 + maxY * sc;
       textAt(ctx.lang === 'de' ? 'Vektoraddition' : 'Vector addition', B.x, B.y + 6, sm ? 10.5 : 11, theme.muted, 'left', 650);
-      g.save();
-      g.globalAlpha *= 0.9;
-      arrowPx(ox, oy, ox + sx * sc, oy - sy * sc, orange(), sm ? 3 : 3.4, 10);
-      g.restore();
+      // liegen alle Felder auf einer Linie, kommt die Summe daneben statt darunter verdeckt
+      const sl = Math.hypot(sx, sy) * sc;
+      const flat = vecs.every((v) => Math.abs(v.vx * sy - v.vy * sx) * sc <= 6 * Math.max(Math.hypot(v.vx, v.vy), 1e-9) * Math.max(Math.hypot(sx, sy), 1e-9) * sc / Math.max(sl, 1)) && sl > 1;
+      const ux = flat ? (sx * sc) / sl : 0;
+      const uy = flat ? (-sy * sc) / sl : 0;
+      // Versatz senkrecht zur Linie, nach unten bzw. rechts
+      let nx = -uy;
+      let ny = ux;
+      if (ny < 0 || (ny === 0 && nx < 0)) {
+        nx = -nx;
+        ny = -ny;
+      }
+      const off = flat ? (sm ? 26 : 34) : 0;
+      const lw = sm ? 3 : 3.8;
       let ax = ox;
       let ay = oy;
-      vecs.forEach((v) => {
+      vecs.forEach((v, i) => {
         const bx = ax + v.vx * sc;
         const by = ay - v.vy * sc;
-        if (Math.hypot(bx - ax, by - ay) > 4) arrowPx(ax, ay, bx, by, v.col, 2, 8);
+        if (Math.hypot(bx - ax, by - ay) > 4) {
+          arrowPx(ax, ay, bx, by, v.col, lw, 11);
+          if (Math.hypot(bx - ax, by - ay) > 26) textAt(`E${['₁', '₂', '₃'][i]}`, (ax + bx) / 2 - (flat ? nx : 0) * 13, (ay + by) / 2 - (flat ? ny : 1) * 13, sm ? 11 : 12.5, v.col, 'center', 800, haloCol());
+        }
         ax = bx;
         ay = by;
       });
+      if (sl > 4) {
+        const x0 = ox + nx * off;
+        const y0 = oy + ny * off;
+        arrowPx(x0, y0, x0 + sx * sc, y0 - sy * sc, orange(), lw + 1, 13);
+        if (sl > 26) textAt('E', x0 + (sx * sc) / 2 + (flat ? nx : 0) * 13, y0 - (sy * sc) / 2 + (flat ? ny : -1) * 13, sm ? 12 : 13.5, orange(), 'center', 800, haloCol());
+      }
     }
 
     /* ---------- Ergebnisse ---------- */

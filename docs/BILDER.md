@@ -1223,7 +1223,7 @@ Diese Dateien liegen weiter in `docs/bilder-eingang/<id>/`:
 - `umfang-flaeche/karopapier.webp` – Das Fotoraster (grau, fest) beißt sich mit dem eigenen, zoombaren Zentimeter-Raster der Simulation; ohne Raster bliebe nur fast einfarbiges Weiß, und im Dunkelmodus ist das Blatt dunkel.
 - `cavalieri/muenze.webp`, `cavalieri/spielkarte.webp` – Die 3D-Ansicht (`view3d`) füllt Flächen einfarbig mit Beleuchtung, Texturen gibt es nicht. Außerdem tragen die Farben Bedeutung (gerader und schiefer Körper, A₁ und A₂ in denselben Farben); goldene Münzen bzw. rote Karten würden diese Zuordnung aufheben.
 - `quadratische-funktion/brunnen.webp` – Die Simulation hat keine Sachsituation (nur Parameter, Formen, Nullstellen); ein Wasserstrahl-Beispiel mit passendem Maßstab wäre eine neue Funktion. Für einen späteren Einbau müsste die Bahn des Strahls im Foto vermessen werden.
-- `sinusfunktion/riesenrad.webp` – Es gibt keinen Modellieren-Kontext „Riesenrad“ (das Modell-Beispiel ist die Tageslänge). Eine statische Illustration neben dem Graphen würde nur ablenken.
+- `sinusfunktion/riesenrad.webp` – Die Ansicht „Riesenrad“ zeichnet das Rad selbst, weil es sich dreht und Radius und Nabenhöhe verstellbar sind. Ein Foto passt dazu nicht. Auch Hafen, Schiff und Himmel sind gezeichnet (Maße hängen an den Reglern); keine Bilder nötig.
 - `mittelsenkrechte/zirkel.webp` – Ausprobiert (Foto nur gedreht und skaliert, Nadel genau im Einstichpunkt, Bleistiftspitze genau auf dem Bogen): Der Öffnungswinkel im Foto ist fest (etwa 24°), das Foto ist deshalb rund 2,5-mal so hoch wie der Radius. Schon bei der Winkelhalbierenden ragt es beim Bogenschlagen über Papier und Zeichenfläche, bei der Mittelsenkrechten (Radius über die halbe Strecke) ist es fast so hoch wie das Papier. Es hätte nur in einzelnen Schritten gepasst; der Wechsel zwischen Foto und gezeichnetem Zirkel mitten in der Konstruktion wirkte unruhig. Der gezeichnete Zirkel öffnet seine Schenkel passend zum Radius. Besser wäre ein Foto, das sich in Teile zerlegen lässt (siehe unten).
 - `karopapier.webp` in `koordinaten-lage`, `vierecke`, `spiegelung`, `winkel-messen`, `mittelsenkrechte`, `thales` – Alle sechs zeichnen ihr eigenes Raster, dessen Kästchengröße sich mit der Bildschirmbreite ändert (Koordinatensystem, Thales mit Plot, Winkel messen ohne festes Raster); die Kästchenzahl des Fotos (rund 37 × 37, nicht exakt gleichmäßig) passt zu keinem davon. Ein darübergelegtes eigenes Raster ergäbe doppelte Linien, ohne Raster bliebe fast einfarbiges Weiß; im Dunkelmodus ist das Blatt dunkel. Wie bei `umfang-flaeche` nicht eingebaut.
 - `quader-volumen/holz.webp` – Ebenfalls keine Texturen in `view3d`; die Farben der Einheitswürfel zeigen Reihe, Schicht und abwechselnde Schichten beim Zählen. Eine Holzmaserung je Würfelfläche (bis zu 3000 Flächen beim Drehen) wäre auf Schul-Tablets zu langsam und schwächte die Farbunterscheidung.
@@ -1531,15 +1531,6 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern)
 | kernspaltung | `wagon` | `src/assets/sims/kernspaltung/kohlewaggon.webp` (20) | 640 × 320, transparent | dieselbe Ansicht: Kohlewagen auf einem Gleis statt der kleinen gezeichneten Wagen; ein angefangener Wagen ist bis auf den gefüllten Anteil blass | kleine gezeichnete Wagen |
 | schwingkreis | `radio` | `src/assets/sims/schwingkreis/radio.webp` (49) | 768 × 512, transparent | „Radio abstimmen (Resonanz)“: Radio neben dem Diagramm, ein roter Zeiger auf der Skala (400 bis 1600 kHz) steht bei der Eigenfrequenz | gezeichnetes Radio |
 
-## Kondensator (Runde 7)
-
-Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 29–30. Beide Bauteilbeispiele haben gezeichnete Ersatzgrafiken.
-
-| Datei | Größe | Hintergrund | Verwendung |
-| --- | --- | --- | --- |
-| `src/assets/sims/kondensator/kondensator.webp` | 384 × 640 | transparent | Bauform des Kondensators unter dem Schaltplan |
-| `src/assets/sims/kondensator/widerstand.webp` | 640 × 256 | transparent | Bauform eines Widerstands unter dem Schaltplan |
-
 ## Kernspaltung (Runde 7)
 
 Erzeugt mit ChatGPT (OpenAI). Der Prompt steht in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 26.
@@ -1713,6 +1704,22 @@ Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zuge
 | kreiszahl-pi | `holz` | `src/assets/sims/kreiszahl-pi/holz.webp` (aus `quader-volumen/holz.webp`) | 512 × 512 | „Messen im Alltag“: Tischplatte unter Gegenstand und Maßband (gekachelt) | gezeichnete Bretter |
 | kreiszahl-pi | `asphalt` | `src/assets/sims/kreiszahl-pi/asphalt.webp` (aus `kreisbewegung/asphalt.webp`) | 768 × 768 | „Umfang: Rad abrollen“: Fahrbahn (gekachelt) | graue Fläche |
 
+## Exponentielles Wachstum: neue Ansichten (27.12.2026)
+
+Kopien vorhandener Fotos (Prompts bei den Vorlagen), auf den sichtbaren Inhalt zugeschnitten und auf höchstens 480 px verkleinert.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| exponentielles-wachstum | `taxi` | `src/assets/sims/exponentielles-wachstum/taxi.webp` (aus `proportional/taxi.webp`) | 480 × 175, transparent | „Linear oder exponentiell?“: Taxifahrt | gezeichnet |
+| exponentielles-wachstum | `candle` | `src/assets/sims/exponentielles-wachstum/kerze.webp` (aus `linsen/kerze.webp`) | 192 × 480, transparent | ebenso: Kerze | gezeichnet |
+| exponentielles-wachstum | `pig` | `src/assets/sims/exponentielles-wachstum/sparschwein.webp` (aus `objekte-klassen/sparschwein.webp`) | 480 × 399, transparent | ebenso: Sparschwein | gezeichnet |
+| exponentielles-wachstum | `house` | `src/assets/sims/exponentielles-wachstum/haus.webp` (aus `waermekraftmaschine/haus.webp`) | 480 × 424, transparent | ebenso: Kleinstadt; „Papier falten“: Höhe „Haus“ | gezeichnet |
+| exponentielles-wachstum | `mountain` | `src/assets/sims/exponentielles-wachstum/berg.webp` (aus `standardmodell/berg.webp`) | 480 × 320, transparent | „Papier falten“: Höhe „Zugspitze“ | gezeichnet |
+| exponentielles-wachstum | `moon` | `src/assets/sims/exponentielles-wachstum/mond.webp` (aus `laser/mond.webp`) | 445 × 456, transparent | „Papier falten“: Höhe „Mond“ | gezeichnet |
+| exponentielles-wachstum | `book` | `src/assets/sims/exponentielles-wachstum/buch.webp` (aus `sprachmodell/buch.webp`) | 480 × 308, transparent | „Linear oder exponentiell?“: Papier falten; „Papier falten“: Höhe „Heft“ | gezeichnet |
+| exponentielles-wachstum | `car` | `src/assets/sims/exponentielles-wachstum/auto.webp` (aus `aenderungsrate/auto.webp`) | 480 × 206, transparent | „Linear oder exponentiell?“: Gebrauchtwagen | gezeichnet |
+| exponentielles-wachstum | `coins` | `src/assets/sims/exponentielles-wachstum/muenzen.webp` (aus `handlungsreisender/muenzen.webp`) | 371 × 366, transparent | ebenso: Sparbuch | gezeichnet |
+
 ## Mathematik Runde 7: Innenwinkelsumme (eingebaut 03.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 20. Beim Einbau genau 18 × 18 Kästchen ausgeschnitten (Linie bei 13 bis vor die Linie bei 502 bzw. 498; das Foto ist fast, aber nicht ganz gleichmäßig: 27,2 bzw. 26,9 px je Kästchen) und auf 504 × 504 gebracht, also 28 px je Kästchen. So lässt sich die Kachel nahtlos wiederholen.
@@ -1729,6 +1736,8 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 7 und 8.
 | --- | --- | --- | --- | --- | --- |
 | prisma-zylinder | `can` | `src/assets/sims/prisma-zylinder/dose-seitlich.webp` | 512 × 640, transparent | Grundfläche Kreis (Volumen, Oberfläche): Karte „Im Alltag“ rechts neben dem Körper (nur breit) | gezeichnete Dose |
 | prisma-zylinder | `tent` | `src/assets/sims/prisma-zylinder/zelt.webp` | 768 × 512, transparent | Grundfläche Dreieck: Zelt in der Karte „Im Alltag“, ebenso | gezeichnetes Dreiecksprisma |
+| prisma-zylinder | `tin` | `src/assets/sims/prisma-zylinder/konservendose.webp` (Kopie aus `druck/konservendose.webp`) | wie dort | Günstigste Dose, 850 ml: Karte „Echte Dosen“ (nur breit); Prompt wie dort | keine nötig: die Dose ist immer gezeichnet, ohne Foto bleibt die Textkarte |
+| prisma-zylinder | `drink` | `src/assets/sims/prisma-zylinder/getraenkedose.webp` (Kopie aus `kalorimetrie/getraenkedose.webp`) | wie dort | Günstigste Dose, 330/500 ml: ebenso; Prompt wie dort | ebenso |
 
 ## Mathematik Runde 7: Körpernetze (eingebaut 03.12.2026)
 
@@ -8471,6 +8480,21 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 | `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
 | `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
 
+- `src/assets/sims/diode-transistor/gluehlampe.webp` – Kopie aus `src/assets/sims/mikrocontroller/`, Prompt dort.
+- `src/assets/sims/zwischenmolekulare-kraefte/labortisch.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/zwischenmolekulare-kraefte/heizplatte.webp` – Kopie aus `src/assets/sims/teilchenmodell/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/kochsalz.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/essig.webp` – Kopie aus `src/assets/sims/rotkohl/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/ethanol.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/propangasflasche.webp` – Kopie aus `src/assets/sims/alkane/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/laborflasche.webp` – Kopie aus `src/assets/sims/rotkohl/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/tropfflasche.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/kunststoffe/labortisch.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/redox-elektronen/labortisch.webp` – Kopie aus `src/assets/sims/neutralisation/`, Prompt dort.
+- `src/assets/sims/redox-elektronen/natrium-chlor.webp` – Kopie aus `src/assets/sims/ionenbindung/`, Prompt dort.
+- `src/assets/sims/redoxreihe/labortisch.webp` – Kopie aus `src/assets/sims/neutralisation/`, Prompt dort.
+- `src/assets/sims/redoxreihe/staender.webp` – Kopie aus `src/assets/sims/korrosion/`, Prompt dort.
+- `src/assets/sims/redoxreihe/stativ.webp` – Kopie aus `src/assets/sims/neutralisation/`, Prompt dort.
 - `src/assets/sims/verbrennung/labortisch.webp` – Kopie aus `src/assets/sims/oxidation-alkohole/`, Prompt dort.
 
 ## Konfidenzintervall: Szene „Umfrage“ und Übungsbild (26.12.2026)
@@ -8482,3 +8506,19 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original.
 | `konfidenzintervall` | `jar` | `src/assets/sims/konfidenzintervall/urne.webp` (aus `baumdiagramm/urne.webp`) | 1000 × 886 | Spiel: Urne mit den Ja-/Nein-Antworten | gezeichnetes Glas |
 | `konfidenzintervall` | `clipboard` | `src/assets/sims/konfidenzintervall/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 512 × 384 | Spiel und Üben (Umfrage, Prüfung) | gezeichnetes Klemmbrett |
 | `konfidenzintervall` | `dice` | `src/assets/sims/konfidenzintervall/wuerfel.webp` (aus `verteilungen/wuerfel.webp`) | wie dort | Üben: Würfelaufgabe | gezeichnete Würfel |
+
+### Zellen unter dem Mikroskop (zelle-mikroskop)
+
+Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/sims/zelle-mikroskop/`. Mikroskop, Sehfelder, Zellen und Organellen zeichnet die Simulation selbst. Weitere Bilder sind in Runde 191 bestellt (`docs/BILDER-WUNSCHLISTE.md`).
+
+- `src/assets/sims/zelle-mikroskop/wasserpest.webp` – Kopie aus `src/assets/sims/zellatmung-fotosynthese/`, Prompt dort (Schlüssel `wasserpest`; kleines Bild in der Karte zum Präparat Wasserpest-Blatt; Ersatz: gezeichneter Spross).
+## Biologie: Osmose (`osmose`, 26.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 192.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `osmose` | `beaker` | `src/assets/sims/osmose/becherglas.webp` (aus `teilchenmodell/becherglas.webp`) | 816 × 1000 | Kartoffel-Versuch: sechs Becher | gezeichnetes Glas |
+| `osmose` | `cucumber` | `src/assets/sims/osmose/gurke.webp` (aus `naehrstoffe/gurke.webp`) | 384 × 384 | Alltag: Gurkenscheiben mit Salz | gezeichnete Scheiben |
+| `osmose` | `bag` | `src/assets/sims/osmose/infusionsbeutel.webp` (aus `konzentration/infusionsbeutel.webp`) | 384 × 640 | Alltag: Infusion | gezeichneter Beutel |
+| `osmose` | `sea` | `src/assets/sims/osmose/meer.webp` (aus `treibhauseffekt/meer.webp`) | 480 × 320 | Alltag: Meerwasser (Hintergrund) | einfarbiger Hintergrund |

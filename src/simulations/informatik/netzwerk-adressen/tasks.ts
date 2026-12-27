@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Zahlen und Fälle wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import {
   broadcastInt,
   DEVICES,
@@ -397,6 +397,7 @@ export function pingTable(c: PingCase): Txt[][] {
 }
 
 export function checkTask(task: NetTask, input: string): 'ok' | 'wrong' | 'invalid' {
+  input = joinThousands(input, task.answer);
   const s = input.trim();
   if (!/^\d{1,6}$/.test(s)) return 'invalid';
   const x = Number(s);
