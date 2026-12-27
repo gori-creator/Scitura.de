@@ -13,6 +13,7 @@
  *
  * Alle Entropien in J/(mol·K), Enthalpien in kJ/mol, Temperaturen in K.
  */
+import { joinThousands } from '../../../sim-core';
 import { BOLTZMANN, equationText, GAS_CONSTANT, parseEquation, reactionEnergetics, thermoData, type Equation } from '../../../sim-core/chem';
 
 export type Loc = { de: string; en: string };
@@ -970,6 +971,7 @@ export function parseAnswer(input: string): number | null {
 
 /** true/false oder null (keine Zahl). */
 export function checkTask(task: EntropyTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const x = parseAnswer(input);
   if (x === null) return null;
   if (task.tol === 0) return Math.abs(x - task.answer) < 1e-9;
