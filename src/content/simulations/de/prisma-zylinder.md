@@ -1,5 +1,5 @@
 ---
-description: Interaktive 3D-Simulation zu Prisma und Zylinder – Volumen V = G · h durch Stapeln von Schichten, Oberfläche durch Abrollen, der Zylinder als Grenzfall des Prismas.
+description: Prisma und Zylinder interaktiv – Volumen und Oberfläche, Netze zum Klappen, besondere Grundflächen, Rohr, Dose, Füllmengen und Üben.
 ---
 
 ## Worum geht es?
@@ -20,14 +20,41 @@ $$
 
 **Der Zylinder als Grenzfall.** Ein regelmäßiges $n$-Eck mit Umkreisradius $r$ besteht aus $n$ gleichschenkligen Dreiecken. Je mehr Ecken es hat, desto mehr gleicht es dem Kreis: $G$ nähert sich $\pi r^2$ und $u$ nähert sich $2\pi r$. Das Prisma wird dabei immer mehr zum Zylinder.
 
+## So bedienst du die Simulation
+
+Unter **Thema** wählst du die Ansicht:
+
+- **Volumen: Schichten** und **Oberfläche: abrollen** zeigen Prisma und Zylinder in 3D. Zum Drehen ziehen.
+- **Netz: aufklappen** – Prisma, Quader, Trapezprisma, n-Eck oder Zylinder klappen mit **Aufklappen** auf und zu.
+- **Besondere Grundflächen** – Trapez, rechtwinkliges Dreieck, L-Profil und Parallelogramm liegen als Prisma auf der Seite. Daneben steht die Grundfläche, in Teilflächen zerlegt.
+- **Rohr** – Außen- und Innenradius, Länge, Material: Volumen und Masse.
+- **Die günstigste Dose** – gleiches Volumen, anderer Radius. Tippe in das Diagramm.
+- **Füllen: Liter** – Regentonne, Aquarium oder Futterrinne.
+- **r und h verändern** – zwei Zylinder im gleichen Maßstab mit ihren Faktoren.
+- **Üben** – drei Reihen: Klassiker, Grundlagen, erweitert.
+
+Die Rechnung im Bild lässt sich unter **Anzeige** ausschalten.
+
+## Modellgrenzen
+
+- Alle Körper sind **gerade** Prismen und Zylinder. Wandstärken, Deckelfalz, Verschnitt und Fugen sind nicht berücksichtigt (außer beim Rohr).
+- Die Dose ist ein idealer Zylinder. Echte Getränkedosen sind schlanker als die rechnerisch günstigste: Sie lassen sich besser greifen und stapeln, und der Deckel ist dicker als die Wand. Deshalb ist die Kurve $O(r)$ nur ein Modell.
+- Die Dichten sind gerundete Richtwerte: Stahl $7{,}9$, Kupfer $8{,}9$, Beton $2{,}4$, Kunststoff $1{,}4\,\text{g/cm}^3$ (Kunststoffe unterscheiden sich stark).
+- Bei langen Rohren ist die Länge verkürzt gezeichnet.
+- Die Liter beziehen sich auf den Innenraum: $1\,\text{dm}^3 = 1\,\text{l}$.
+
 ## Ausprobieren
 
 1. Drücke **Schichten stapeln** und beobachte die Rechnung im Bild: Wie hängt das Volumen von der Anzahl der Schichten ab?
-2. Verdopple die Körperhöhe $h$. Was passiert mit $V$? Verdopple dann den Radius $r$ – warum wird das Volumen jetzt viermal so groß?
-3. Wähle **Oberfläche: abrollen** und drücke **Abrollen**. Die farbige Startfläche zeigt, wann eine volle Umdrehung erreicht ist. [Sechseckprisma abrollen](?mode=oberflaeche&roll=45)
-4. Erhöhe die Eckenzahl $n$ und schalte den Vergleichszylinder ein. [Fast ein Zylinder](?n=24&ghost=1)
-5. Rolle einen Zylinder ab: Die Länge des Rechtecks ist der Kreisumfang. [Zylindernetz](?mode=oberflaeche&base=kreis&r=1.5&h=4&roll=100)
-6. **Üben:** Volumen eines Dreiecksprismas, Volumen und Oberfläche eines Zylinders und die Höhe einer Getränkedose aus ihrem Volumen. Trag dein Ergebnis ein und lass es prüfen. [Üben](?mode=quiz&q=1)
+2. Wähle **Oberfläche: abrollen** und drücke **Abrollen**. [Sechseckprisma abrollen](?mode=oberflaeche&roll=45)
+3. Erhöhe die Eckenzahl $n$ und schalte den Vergleichszylinder ein. [Fast ein Zylinder](?n=24&ghost=1)
+4. Klappe ein Netz auf. Wo liegt die Grundfläche? [Zylindernetz klappt](?mode=netz&nb=kreis&r=1.5&kl=55)
+5. Vergleiche beim L-Profil die zwei Teilflächen. [L-Profil](?mode=grund&gf=lform&ga=10&gh=8&gd=2&gl=50)
+6. Wie viel Material spart ein Rohr gegenüber einem vollen Stab? [Betonrohr](?mode=rohr&ra=30&ri=25&rh=200&mat=beton)
+7. Suche den günstigsten Radius der 850-ml-Dose. [Dose](?mode=dose&dv=850&dr=3.5)
+8. Fülle die Rinne und vergleiche mit der Regentonne. [Rinne](?mode=fuellen&fk=rinne&fp=25)
+9. Verdopple erst $r$, dann $h$. [r und h verändern](?mode=faktor)
+10. **Üben:** [Grundlagen](?mode=quiz&nv=1&q=1) oder [erweitert](?mode=quiz&nv=2&q=1).
 
 ## Aufgaben
 
@@ -105,14 +132,63 @@ $330\,\text{ml} = 330\,\text{cm}^3$. $h = \frac{V}{\pi r^2} = \frac{330}{\pi \cd
 
 </details>
 
+### Aufgabe 7: Kanal
+
+Ein Graben hat einen trapezförmigen Querschnitt: oben $5\,\text{m}$, unten $3\,\text{m}$ breit, $2\,\text{m}$ tief. Er ist $20\,\text{m}$ lang. Wie viel Erde wurde ausgehoben? [Passendes Prisma ansehen](?mode=grund&calc=0&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$G = \tfrac{1}{2} \cdot (5\,\text{m} + 3\,\text{m}) \cdot 2\,\text{m} = 8\,\text{m}^2$, $V = G \cdot l = 8\,\text{m}^2 \cdot 20\,\text{m} = 160\,\text{m}^3$.
+
+</details>
+
+### Aufgabe 8: Stahlrohr
+
+Ein Stahlrohr ($7{,}9\,\text{g/cm}^3$) ist $100\,\text{cm}$ lang, außen $R = 5\,\text{cm}$, innen $r = 4\,\text{cm}$. Wie schwer ist es? [Aufgabe laden](?mode=rohr&calc=0&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$V = \pi \cdot (5^2 - 4^2) \cdot 100\,\text{cm}^3 = 900\pi\,\text{cm}^3 \approx 2827\,\text{cm}^3$, $m = V \cdot 7{,}9\,\text{g/cm}^3 \approx 22\,337\,\text{g} \approx 22{,}3\,\text{kg}$.
+
+</details>
+
+### Aufgabe 9: Wasser im Trog
+
+Eine Futterrinne ist oben $60\,\text{cm}$ breit, $30\,\text{cm}$ tief und $150\,\text{cm}$ lang (Querschnitt: Dreieck). Wie viele Liter fasst sie? Wie hoch steht das Wasser, wenn ein Viertel davon drin ist? [Aufgabe laden](?mode=fuellen&fk=rinne&fp=25&calc=0&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$V = \tfrac{1}{2} \cdot 60 \cdot 30 \cdot 150\,\text{cm}^3 = 135\,000\,\text{cm}^3 = 135\,\text{l}$. Das Wasser bildet ein ähnliches Dreieck: halbe Höhe und halbe Breite, also ein Viertel der Fläche. Bei einem Viertel des Volumens steht das Wasser $15\,\text{cm}$ hoch.
+
+</details>
+
+### Aufgabe 10: Doppelter Radius
+
+Ein Zylinder hat $r = 2\,\text{cm}$ und $h = 4\,\text{cm}$. Der Radius wird verdoppelt. Um welchen Faktor wachsen Volumen und Oberfläche? [Aufgabe laden](?mode=faktor&calc=0&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$V$: $(2r)^2 = 4r^2$, also Faktor $4$. $O$ vorher $2\pi \cdot 4 + 2\pi \cdot 8 = 24\pi$, nachher $2\pi \cdot 16 + 2\pi \cdot 16 = 64\pi$: Faktor $\tfrac{8}{3} \approx 2{,}67$.
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Etwa Klasse 8/9 (Kreis und Zylinder): Prismen und Zylinder mit Netz, Oberfläche und Volumen. Sinnvoll im Anschluss an die Kreisberechnung (siehe Simulation zur Kreiszahl π).
-- **Zwei Zugänge:** „Schichten stapeln“ begründet $V = G \cdot h$ (anschlussfähig an das Würfelzählen beim Quader), „Abrollen“ begründet $M = u \cdot h$. Die Rechnung im Bild lässt sich unter **Anzeige → Rechnung im Bild** ausschalten (in Links: `calc=0`).
-- **Üben:** Die Aufgaben sind nummeriert, gleiche Nummer bedeutet gleiche Aufgabe. Die Arten wechseln reihum: Dreiecksprisma, Zylindervolumen, Zylinderoberfläche, Dosenhöhe. Gerechnet werden darf mit $\pi \approx 3{,}14$.
-- **Häufige Stolpersteine:**
-  - Mantel und Volumen werden verwechselt ($u \cdot h$ statt $G \cdot h$) – auch bei den Einheiten $\text{cm}^2$ und $\text{cm}^3$.
+- **Zwei Zugänge:** „Schichten stapeln“ begründet $V = G \cdot h$, „Abrollen“ und „Netz“ begründen $M = u \cdot h$.
+- **Liegende Körper:** Die Ansicht „Besondere Grundflächen“ zeigt, dass die Grundfläche nicht unten liegen muss. Erst die Grundfläche suchen, dann rechnen.
+- **Aufgabe zum Forschen:** Bei der Dose die Kurve $O(r)$ ablesen lassen und mit echten Dosen vergleichen. Warum weichen sie ab?
+- **Üben:** Gleiche Nummer bedeutet gleiche Aufgabe. „Klassiker“ wechselt zwischen Dreiecksprisma, Zylindervolumen, Zylinderoberfläche und Dosenhöhe.
+- **Häufige Fehlvorstellungen:**
+  - „Die Grundfläche liegt immer unten.“ Sie ist eine der beiden deckungsgleichen Flächen, egal wie der Körper liegt.
+  - Mantel und Volumen werden verwechselt ($u \cdot h$ statt $G \cdot h$), auch bei $\text{cm}^2$ und $\text{cm}^3$.
   - Beim Zylinder wird mit dem Durchmesser statt mit dem Radius gerechnet.
   - Bei der Oberfläche wird nur eine Grundfläche gezählt.
-  - Man erwartet, dass sich das Volumen beim doppelten Radius verdoppelt. Tatsächlich wird es viermal so groß.
-- **Zur Darstellung:** Beim Abrollen kippt das Prisma jeweils über eine Kante; der Zylinder rollt ohne zu rutschen, sodass sein Abdruck nach einer vollen Umdrehung genau $2\pi r$ lang ist. Das Dreieck ist gleichschenklig; die Länge der Schenkel wird berechnet und gerundet angezeigt.
+  - „Doppelter Radius, doppeltes Volumen.“ Es ist viermal so groß.
+  - „Halb voll“ heißt bei der Rinne nicht „halbe Höhe“: Bei halber Höhe ist nur ein Viertel drin.
+  - Beim Rohr wird $(R - r)^2$ statt $R^2 - r^2$ gerechnet.
+- **Zur Darstellung:** Beim Abrollen kippt das Prisma jeweils über eine Kante; der Zylinder rollt ohne zu rutschen. Das Dreieck ist gleichschenklig; die Schenkellänge wird gerundet angezeigt.

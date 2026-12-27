@@ -1745,6 +1745,8 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 7 und 8.
 | --- | --- | --- | --- | --- | --- |
 | prisma-zylinder | `can` | `src/assets/sims/prisma-zylinder/dose-seitlich.webp` | 512 × 640, transparent | Grundfläche Kreis (Volumen, Oberfläche): Karte „Im Alltag“ rechts neben dem Körper (nur breit) | gezeichnete Dose |
 | prisma-zylinder | `tent` | `src/assets/sims/prisma-zylinder/zelt.webp` | 768 × 512, transparent | Grundfläche Dreieck: Zelt in der Karte „Im Alltag“, ebenso | gezeichnetes Dreiecksprisma |
+| prisma-zylinder | `tin` | `src/assets/sims/prisma-zylinder/konservendose.webp` (Kopie aus `druck/konservendose.webp`) | wie dort | Günstigste Dose, 850 ml: Karte „Echte Dosen“ (nur breit); Prompt wie dort | keine nötig: die Dose ist immer gezeichnet, ohne Foto bleibt die Textkarte |
+| prisma-zylinder | `drink` | `src/assets/sims/prisma-zylinder/getraenkedose.webp` (Kopie aus `kalorimetrie/getraenkedose.webp`) | wie dort | Günstigste Dose, 330/500 ml: ebenso; Prompt wie dort | ebenso |
 
 ## Mathematik Runde 7: Körpernetze (eingebaut 03.12.2026)
 
