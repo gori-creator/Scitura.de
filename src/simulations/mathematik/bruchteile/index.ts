@@ -327,7 +327,7 @@ export default defineSimulation({
         values.decimal = { html: decimalHtml(z, n) };
         values.percent = `${decimalExpansion(z, n).period ? '≈ ' : ''}${ctx.fmt.num((z / n) * 100, 2)} %`;
       } else if (p.mode === 'share') {
-        values.fraction = `${p.pz} : ${p.kids}`;
+        values.fraction = `${p.pz} ${say(':', '÷')} ${p.kids}`;
         values.result = { html: frac(p.pz, p.kids) };
       } else if (p.mode === 'part') {
         const q = QUANTITIES[p.gr as QuantityId];

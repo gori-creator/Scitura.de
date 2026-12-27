@@ -104,11 +104,11 @@ export function wholePanel(v: View, s: WholeState): Block[] {
   if (step === 0) blocks.push({ t: 'text', text: say('Wie groß ist das Ganze?', 'How big is the whole?'), size: 18, weight: 700 }, { t: 'text', text: say('Tippe auf „Weiter“.', 'Tap “Next”.'), size: 14, color: v.th.muted });
   if (step >= 1) {
     blocks.push({ t: 'text', text: say(`1. Teile in ${z} gleiche Teile. Jeder Teil ist 1/${n}.`, `1. Split into ${z} equal parts. Each part is 1/${n}.`), size: 15.5, weight: 700 });
-    if (!pizza) blocks.push({ t: 'text', text: `${z * each} : ${z} = ${v.veiled ? '?' : each}`, size: 16 });
+    if (!pizza) blocks.push({ t: 'text', text: `${z * each} ${say(':', '÷')} ${z} = ${v.veiled ? '?' : each}`, size: 16 });
   }
   if (step === 2) {
     blocks.push({ t: 'text', text: say(`2. Das Ganze hat ${n} solche Teile.`, `2. The whole has ${n} such parts.`), size: 15.5, weight: 700 });
-    if (!pizza) blocks.push({ t: 'text', text: `${each} · ${n} = ${each * n} ${noun}`, size: 20, weight: 800, color: v.th.series[3] });
+    if (!pizza) blocks.push({ t: 'text', text: `${each} ${say('·', '×')} ${n} = ${each * n} ${noun}`, size: 20, weight: 800, color: v.th.series[3] });
   }
   if (v.veiled) blocks.push({ t: 'text', text: say('Wie viele sind es zusammen?', 'How many are there in total?'), size: 15, weight: 700 });
   return blocks;

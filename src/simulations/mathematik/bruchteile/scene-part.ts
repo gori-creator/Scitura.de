@@ -1,5 +1,5 @@
 /** „Bruchteil von einer Größe“: Streifen mit Beschriftung und passende Zeichnung. */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { roundRect, textOn, withAlpha, type Rect } from '../../../sim-core';
 import { box, egg, marble } from './food';
 import { inset, tiles } from './layout';
 import { goodDenominators, partOf, QUANTITIES, type QuantityId } from './model';
@@ -33,7 +33,7 @@ function strip(v: View, r: Rect, s: PartState, one: number): void {
     g.lineWidth = 1.2;
     g.stroke();
     g.restore();
-    if (s.step > 0 && pw > 30) write(v, v.veiled ? '?' : v.fmt.num(one, 0), r.x + (i + 0.5) * pw, r.y + r.h / 2, { size: 15, weight: 800, maxW: pw - 4 });
+    if (s.step > 0 && pw > 30) write(v, v.veiled ? '?' : v.fmt.num(one, 0), r.x + (i + 0.5) * pw, r.y + r.h / 2, { size: 15, weight: 800, maxW: pw - 4, color: on ? textOn(v.th.series[3]!, v.th) : undefined });
   }
   const below = s.step === 0 ? v.say('das Ganze', 'the whole') : s.step === 1 ? v.say(`je 1 Teil: ${v.veiled ? '?' : amount(v, one, unit)}`, `each part: ${v.veiled ? '?' : amount(v, one, unit)}`) : `${s.z}/${s.n}: ${v.veiled ? '?' : amount(v, one * s.z, unit)}`;
   write(v, below, r.x + r.w / 2, r.y + r.h + 17, { size: 16, weight: 800, maxW: r.w, color: s.step === 2 ? v.th.series[3] : undefined });
@@ -266,10 +266,10 @@ export function partPanel(v: View, s: PartState): Block[] {
   if (!res) return blocks;
   const hide = v.veiled;
   if (s.step >= 1)
-    blocks.push({ t: 'text', text: `1. ${say('Durch den Nenner teilen', 'Divide by the denominator')}: ${q.whole} : ${s.n} = ${hide ? '?' : res.one}`, size: 15.5, weight: 700 });
+    blocks.push({ t: 'text', text: `1. ${say('Durch den Nenner teilen', 'Divide by the denominator')}: ${q.whole} ${say(':', '÷')} ${s.n} = ${hide ? '?' : res.one}`, size: 15.5, weight: 700 });
   if (s.step >= 2)
     blocks.push(
-      { t: 'text', text: `2. ${say('Mal den Zähler', 'Times the numerator')}: ${hide ? '?' : res.one} · ${s.z} = ${hide ? '?' : res.all}`, size: 15.5, weight: 700 },
+      { t: 'text', text: `2. ${say('Mal den Zähler', 'Times the numerator')}: ${hide ? '?' : res.one} ${say('·', '×')} ${s.z} = ${hide ? '?' : res.all}`, size: 15.5, weight: 700 },
       { t: 'text', text: `= ${hide ? '?' : amount(v, res.all, unit)}`, size: 22, weight: 800, color: v.th.series[3] },
     );
   if (s.step === 0) blocks.push({ t: 'text', text: say('Wie viel ist ein Teil davon? Tippe auf „Weiter“.', 'How much is a part of it? Tap “Next”.'), size: 15 });

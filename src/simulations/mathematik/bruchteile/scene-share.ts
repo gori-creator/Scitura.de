@@ -69,7 +69,7 @@ export function sharePanel(v: View, s: ShareState): Block[] {
   const say = v.say;
   const done = st === shareSteps(m);
   const shown = done && !v.veiled;
-  const tokens: (string | { z: string; n: string; color?: string })[] = [`${m} : ${k}`, '=', shown ? { z: String(m), n: String(k), color: v.th.series[3] } : '?'];
+  const tokens: (string | { z: string; n: string; color?: string })[] = [`${m} ${v.say(':', '÷')} ${k}`, '=', shown ? { z: String(m), n: String(k), color: v.th.series[3] } : '?'];
   const red = reduce(m, k);
   const mx = mixed(m, k);
   if (shown && m > k) {
