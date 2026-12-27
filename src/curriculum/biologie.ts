@@ -50,7 +50,21 @@ export const biologie: Subject = {
         ]),
         topic('enzyme', L('Enzyme', 'Enzymes'), [
           // Nr. 3
-          planned('enzyme', L('Enzyme', 'Enzymes'), [9, 12]),
+          {
+            id: 'enzyme',
+            status: 'ready',
+            slug: L('enzyme', 'enzymes'),
+            title: L('Enzyme', 'Enzymes'),
+            summary: L(
+              'Zieh das Substrat ins aktive Zentrum und miss, wie Temperatur, pH-Wert, Substratmenge und Hemmstoffe die Geschwindigkeit ändern. Mit Versuch zum Stärkeabbau und Aufgaben.',
+              'Drag the substrate into the active site and measure how temperature, pH, amount of substrate and inhibitors change the rate. With an experiment on breaking down starch and tasks.',
+            ),
+            grades: [9, 12],
+            keywords: L(
+              ['Enzyme', 'Schlüssel-Schloss-Modell', 'aktives Zentrum', 'Substratspezifität', 'Wirkungsspezifität', 'induzierte Passform', 'Denaturierung', 'RGT-Regel', 'Temperaturoptimum', 'pH-Optimum', 'Pepsin', 'Trypsin', 'Amylase', 'Lactase', 'Sättigung', 'Michaelis-Menten', 'Hemmung', 'kompetitiv', 'Iod-Stärke-Probe'],
+              ['enzymes', 'lock and key', 'active site', 'substrate specificity', 'reaction specificity', 'induced fit', 'denaturation', 'Q10 rule', 'temperature optimum', 'pH optimum', 'pepsin', 'trypsin', 'amylase', 'lactase', 'saturation', 'Michaelis-Menten', 'inhibition', 'competitive', 'iodine-starch test'],
+            ),
+          },
         ]),
       ],
     }),
