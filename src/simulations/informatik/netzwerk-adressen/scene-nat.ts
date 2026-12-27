@@ -127,6 +127,7 @@ function drawNatFlow(v: View, r: Rect, s: NatState): void {
   if (bottom - y < 70) return;
   const msgH = paragraph(v, natMessage(v, s), r.x + pad + 4, y, pw - 8, { size: 13.5, weight: 700, maxLines: 4 });
   y += msgH + 8;
+  const below = y;
   if (bottom - y > 66) {
     heading(v, v.tr('natTable'), r.x + pad + 4, y + 13);
     y += 18;
@@ -135,8 +136,10 @@ function drawNatFlow(v: View, r: Rect, s: NatState): void {
   }
   if (wide) {
     const x = r.x + pad + pw * 0.62;
-    const free = bottom - (y - 80);
-    if (free > 90) drawTile(v, { x, y: y - 80, w: pw * 0.36, h: Math.min(150, free) }, 'telefonbuch', v.tr('tBook'));
+    // Unter der Meldung, die über die ganze Breite läuft
+    const top = Math.max(below, y - 80);
+    const free = bottom - top;
+    if (free > 90) drawTile(v, { x, y: top, w: pw * 0.36, h: Math.min(150, free) }, 'telefonbuch', v.tr('tBook'));
   } else if (bottom - y > 76) drawTile(v, { x: r.x + pad, y: y + 4, w: pw, h: Math.min(120, bottom - y - 6) }, 'telefonbuch', v.tr('tBook'));
 }
 
