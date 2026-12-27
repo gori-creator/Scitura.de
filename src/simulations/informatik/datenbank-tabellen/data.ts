@@ -122,9 +122,11 @@ export interface Condition {
 }
 /** Liest die Eingabe passend zum Datentyp; `null`: passt nicht. */
 export function readInput(input: string, type: DataType): number | boolean | string | null {
-  const s = input.trim();
+  const s = input.trim().replace(/^−/, '-');
   if (type === 'text') return s;
   if (type === 'bool') return /^(ja|yes|j|y|1)$/i.test(s) ? true : /^(nein|no|n|0)$/i.test(s) ? false : null;
+  // Volle Dreiergruppen sind Tausender: „1.020“ Seiten; so genaue Kommazahlen gibt es in den Tabellen nicht
+  if (/^-?[1-9]\d{0,2}([.,\s])\d{3}(\1\d{3})*$/.test(s)) return Number(s.replace(/[.,\s]/g, ''));
   return /^-?\d+([.,]\d+)?$/.test(s) ? Number(s.replace(',', '.')) : null;
 }
 export type Problem = 'number' | 'bool' | 'empty';

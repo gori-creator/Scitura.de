@@ -298,7 +298,7 @@ With HTML and CSS you build pages for a project, a club or your class. You under
 
 ## For teachers
 
-**Use (draft):** Meant for years 6 to 10. Prior knowledge: folders and files help with the Links view. The simulation shows content, structure and design separately.
+**Use (draft):** Meant for grades 6 to 10. Prior knowledge: folders and files help with the Links view. The simulation shows content, structure and design separately.
 
 **Learning goals:** Name elements, tags and attributes and read and write simple pages. Describe nesting as a tree with parent, children and siblings. Separate content from design. Predict which elements a CSS rule hits and which value wins. Resolve relative paths and explain dead links.
 

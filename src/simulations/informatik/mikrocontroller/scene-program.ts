@@ -111,7 +111,8 @@ export function drawProgram(v: View, r: Rect, s: ProgramState, editor: BlockEdit
     drawTile(v, { x: 10, y, w: h * 1.25, h }, s.level.image as ImageKey);
     const tx = 20 + h * 1.25;
     heading(v, v.tr('pIdea'), tx, y + 12);
-    paragraph(v, s.level.idea[v.lang], tx, y + 18, lw + 10 - tx, { size: 12.5, color: v.th.muted, maxLines: Math.max(2, Math.floor((h - 18) / 17)) });
+    // Die Idee würde bei verdeckten Aufgaben die Antwort andeuten
+    paragraph(v, s.hidden ? v.tr('pThink') : s.level.idea[v.lang], tx, y + 18, lw + 10 - tx, { size: 12.5, color: v.th.muted, maxLines: Math.max(2, Math.floor((h - 18) / 17)) });
   }
   return editorArea(v, { x: lw + 24, y: 8, w: r.w - lw - 32, h: r.h - 16 }, s, editor, textMode);
 }

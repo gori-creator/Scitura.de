@@ -66,7 +66,7 @@ export function flowView(idRaw: string, own: string, step: number, lang: Tv['lan
 export function nodeName(n: Node, lang: Tv['lang']): string {
   const e = n.expr;
   if (e.kind === 'call') return fnName(e.fn, lang);
-  if (e.kind === 'bin') return { '*': '·', '/': ':', '-': '−', '>=': '≥', '<=': '≤', '<>': '≠' }[e.op as '*'] ?? e.op;
+  if (e.kind === 'bin') return { '*': '·', '/': lang === 'de' ? ':' : '÷', '-': '−', '>=': '≥', '<=': '≤', '<>': '≠' }[e.op as '*'] ?? e.op;
   return e.kind === 'neg' ? '−' : show(e, lang);
 }
 const nodeValue = (v: Tv, n: Node): string => (n.list ? n.list.map((x) => valueText(x, v.fmt, v.lang) || '–').join(' | ') : valueText(n.value, v.fmt, v.lang) || '0');
