@@ -105,3 +105,142 @@ export function checkGalton(task: GaltonTask, text: string): { ok: boolean; got:
   if (task.kind === 'paths') return { ok: got === task.answer, got };
   return { ok: Math.abs(got - task.answer) <= Math.max(0.06, 0.01 * task.answer), got };
 }
+
+// ───────────────────────── Ein Weg ─────────────────────────
+
+/** „RLR“ → [1, 0, 1]; andere Zeichen werden übergangen, Fehlendes abwechselnd ergänzt. */
+export function parsePath(text: string, n: number): number[] {
+  const out = [...String(text).toUpperCase()].filter((c) => c === 'R' || c === 'L').map((c) => (c === 'R' ? 1 : 0));
+  while (out.length < n) out.push(out.length % 2 === 0 ? 1 : 0);
+  return out.slice(0, n);
+}
+
+export const pathText = (path: readonly number[], right = 'R', left = 'L'): string => path.map((v) => (v ? right : left)).join('');
+
+export const rights = (path: readonly number[]): number => path.reduce((s, v) => s + v, 0);
+
+/**
+ * Der i-te Weg (ab 0) mit genau k Rechts-Sprüngen bei n Reihen, in der
+ * Reihenfolge des Alphabets (L vor R). i läuft modulo C(n, k).
+ */
+export function nthPath(n: number, k: number, i: number): number[] {
+  const total = binomialCoefficient(n, k);
+  let index = ((i % total) + total) % total;
+  let need = k;
+  const out: number[] = [];
+  for (let row = 0; row < n; row++) {
+    // Wege, die hier mit L weitergehen, kommen zuerst
+    const withLeft = binomialCoefficient(n - row - 1, need);
+    if (index < withLeft) out.push(0);
+    else {
+      index -= withLeft;
+      out.push(1);
+      need--;
+    }
+  }
+  return out;
+}
+
+/** Platz eines Weges in dieser Reihenfolge (Umkehrung von `nthPath`). */
+export function pathIndex(path: readonly number[]): number {
+  let need = rights(path);
+  let index = 0;
+  for (let row = 0; row < path.length; row++) {
+    if (path[row]) {
+      index += binomialCoefficient(path.length - row - 1, need);
+      need--;
+    }
+  }
+  return index;
+}
+
+/** Wahrscheinlichkeit der ersten `steps` Schritte eines Weges. */
+export function pathProbability(path: readonly number[], p: number, steps = path.length): number {
+  return path.slice(0, steps).reduce((s, v) => s * (v ? p : 1 - p), 1);
+}
+
+/**
+ * Wie viele Wege zum Fach k gehen über die Kante vom Nagel (Reihe `row`,
+ * `j`-mal rechts) in Richtung `dir`?
+ */
+export function pathsThroughEdge(n: number, k: number, row: number, j: number, dir: 0 | 1): number {
+  return binomialCoefficient(row, j) * binomialCoefficient(n - row - 1, k - j - dir);
+}
+
+// ───────────────────────── Bereiche ─────────────────────────
+
+export type RangeType = 'le' | 'ge' | 'between' | 's1' | 's2';
+
+/** Fächer mit |k − μ| ≤ m · σ (auf 0 … n beschränkt); leer, wenn lo > hi. */
+export function sigmaBins(n: number, p: number, m: number): [number, number] {
+  const mu = binomialMean(n, p);
+  const s = m * binomialSd(n, p);
+  return [Math.max(0, Math.ceil(mu - s - 1e-9)), Math.min(n, Math.floor(mu + s + 1e-9))];
+}
+
+export function rangeBins(type: RangeType, n: number, p: number, a: number, b: number): [number, number] {
+  const clamp = (x: number) => Math.max(0, Math.min(n, x));
+  if (type === 's1') return sigmaBins(n, p, 1);
+  if (type === 's2') return sigmaBins(n, p, 2);
+  if (type === 'le') return [0, clamp(a)];
+  if (type === 'ge') return [clamp(a), n];
+  return [clamp(Math.min(a, b)), clamp(Math.max(a, b))];
+}
+
+export function rangeProbability(n: number, p: number, lo: number, hi: number): number {
+  let sum = 0;
+  for (let k = Math.max(0, lo); k <= Math.min(n, hi); k++) sum += binomialPmf(n, k, p);
+  return Math.min(1, sum);
+}
+
+// ───────────────────────── Versuch gegen Theorie ─────────────────────────
+
+/** Fächer von `total` Kugeln nacheinander (reproduzierbar). */
+export function experimentRun(n: number, p: number, total: number, random: () => number): Uint8Array {
+  const out = new Uint8Array(total);
+  for (let i = 0; i < total; i++) {
+    let k = 0;
+    for (let r = 0; r < n; r++) if (random() < p) k++;
+    out[i] = k;
+  }
+  return out;
+}
+
+export function countsOfRun(run: Uint8Array, n: number, upto: number): number[] {
+  const counts = Array.from({ length: n + 1 }, () => 0);
+  const end = Math.min(run.length, Math.max(0, upto));
+  for (let i = 0; i < end; i++) counts[run[i]!]!++;
+  return counts;
+}
+
+/** Größter Abstand zwischen relativer Häufigkeit und Wahrscheinlichkeit über alle Fächer. */
+export function maxDeviation(counts: readonly number[], p: number): number {
+  const total = counts.reduce((s, c) => s + c, 0);
+  if (!total) return NaN;
+  const n = counts.length - 1;
+  return Math.max(...counts.map((c, k) => Math.abs(c / total - binomialPmf(n, k, p))));
+}
+
+/** Verlauf der größten Abweichung an (ungefähr logarithmisch verteilten) Stellen. */
+export function deviationCurve(run: Uint8Array, n: number, p: number, points = 90): [number, number][] {
+  const counts = Array.from({ length: n + 1 }, () => 0);
+  const pmf = Array.from({ length: n + 1 }, (_, k) => binomialPmf(n, k, p));
+  const stops = new Set<number>();
+  for (let i = 0; i <= points; i++) stops.add(Math.max(1, Math.round(run.length ** (i / points))));
+  const out: [number, number][] = [];
+  for (let i = 0; i < run.length; i++) {
+    counts[run[i]!]!++;
+    if (stops.has(i + 1)) out.push([i + 1, Math.max(...counts.map((c, k) => Math.abs(c / (i + 1) - pmf[k]!)))]);
+  }
+  return out;
+}
+
+// ───────────────────────── Im Alltag ─────────────────────────
+
+export type ScenarioId = 'coin' | 'test' | 'throw';
+
+export const SCENARIOS: Record<ScenarioId, { n: number; p: number }> = {
+  coin: { n: 10, p: 0.5 },
+  test: { n: 8, p: 0.25 },
+  throw: { n: 6, p: 0.7 },
+};
