@@ -283,4 +283,4 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `zaehlprinzip` | A | – | – | – | |
 | `zahlengerade` | B | Viel leere Fläche über und unter der Geraden | Szene mit Teich und Boden, Rechnung größer | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `zehnerpotenzen` | A | – | – | – | |
-| `ziegenproblem` | A | – | – | – | |
+| `ziegenproblem` | A | – | – | fertig | [993](https://github.com/gori-creator/Scitura.de/pull/993) |
