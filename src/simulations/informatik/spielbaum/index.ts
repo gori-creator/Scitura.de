@@ -238,6 +238,8 @@ export default defineSimulation({
     const score = { right: 0, total: 0, streak: 0 };
 
     const veiled = () => ctx.isHidden('res');
+    /** War die Lösung verdeckt und wurde aufgedeckt? */
+    let revealed = false;
     const rules = (): NimRules => ({ max: clampInt(p.m, 2, 6, 3), misere: p.rv === 'l' });
     const seed = () => clampInt(p.sd, 1, 999, 1);
     const level = (s: unknown): Level => (s === 'z' || s === 'p' ? s : 'b');
@@ -297,7 +299,8 @@ export default defineSimulation({
       switch (m) {
         case 'nim': {
           const g = nimState().game;
-          if (g.over) return null;
+          // Beim freien Spielen verrät die Zeile den besten Zug nur mit „Tipp zeigen“
+          if (g.over || (!p.hi && !revealed)) return null;
           return tr(nimWinning(g.rest, g.rules) ? 'valWin' : 'valLose') + (nimBest(g.rest, g.rules) !== null ? `: ${tr('nimTake', { k: nimBest(g.rest, g.rules)! })}` : '');
         }
         case 'gewinn': {
@@ -502,6 +505,7 @@ export default defineSimulation({
       },
       hiddenChange() {
         blocked = false;
+        revealed = !veiled();
         refresh();
       },
       render() {
