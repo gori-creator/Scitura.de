@@ -135,8 +135,8 @@ export const mathematik: Subject = {
             slug: L('bruchteile', 'fractions'),
             title: L('Bruchteile darstellen', 'Representing fractions'),
             summary: L(
-              'Was bedeutet ein Bruch? Pizza, Kuchen, Messbecher, Schokolade und Eier zeigen Bruchteile. Dazu gerecht teilen, Bruchteile von Größen, das Ganze finden, „Ist das wirklich ein Viertel?“, mehr als ein Ganzes und Übungsaufgaben.',
-              'What does a fraction mean? Pizza, cake, measuring jug, chocolate and eggs show parts of a whole. Plus fair sharing, fractions of quantities, finding the whole, “Is that really a quarter?”, more than one whole and practice tasks.',
+              'Was bedeutet ein Bruch? Pizza, Kuchen, Messbecher und Schokolade zeigen es. Du teilst gerecht, findest das Ganze, rechnest mit Minuten und Euro und prüfst, ob ein Viertel wirklich ein Viertel ist.',
+              'What does a fraction mean? Pizza, cake, a measuring jug and chocolate show you. You share fairly, find the whole, work with minutes and euros and check whether a quarter really is a quarter.',
             ),
             grades: [5, 6],
             kmk: ['M-L1', 'M-K4', 'M-K5'],
