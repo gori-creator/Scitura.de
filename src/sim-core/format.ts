@@ -258,3 +258,10 @@ export class Formatter {
     return this.lang === 'de' ? ',' : '.';
   }
 }
+
+/** Nachkommastellen für „Toleranz ± …“: zwei gültige Ziffern, damit eine kleine Toleranz nie als „± 0“ erscheint. */
+export function toleranceDigits(tolerance: number): number {
+  const t = Math.abs(tolerance);
+  if (!(t > 0) || t >= 10) return 0;
+  return t >= 1 ? 1 : Math.min(8, Math.ceil(-Math.log10(t)) + 1);
+}

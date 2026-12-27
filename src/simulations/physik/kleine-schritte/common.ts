@@ -2,7 +2,7 @@
  * Gemeinsame Zeichenhilfen aller Ansichten: Schrift, Umbruch, Flächen,
  * Meldung, Legende, Aufteilung der Bühne. Farben nur aus dem Farbschema.
  */
-import { drawCard, roundRect, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
+import { drawCard, keepTogether, roundRect, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
 
 export type Lang = 'de' | 'en';
 export type Theme = SimContext<unknown>['theme'];
@@ -97,7 +97,7 @@ export function wrap(v: View, s: string, width: number, size = 13, weight = 400,
   const lines: string[] = [];
   for (const para of glued.split('\n')) {
     let line = '';
-    for (const word of para.split(' ')) {
+    for (const word of keepTogether(para).split(' ')) {
       const next = line ? `${line} ${word}` : word;
       if (line && measure(v, next, size, weight, mono) > width) {
         lines.push(line);

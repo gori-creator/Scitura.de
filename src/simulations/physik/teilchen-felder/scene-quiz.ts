@@ -51,7 +51,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     y += paragraph(v, task.unit ? v.tr('quizHowNum', { u: task.unit }) : v.tr('quizHowCount'), x, y, full, { size: 12.5, color: v.th.muted }) + 6;
     const mine = s.answer.trim();
     if (mine) {
-      text(v, v.tr('quizYour', { a: `${mine}${task.unit && !mine.includes(task.unit) ? ` ${task.unit}` : ''}` }), x, y + 14, { size: 15, weight: 700 });
+      text(v, v.tr('quizYour', { a: `${mine}${task.unit && !mine.includes(task.unit) ? `${task.unit.startsWith('10') ? ' · ' : ' '}${task.unit}` : ''}` }), x, y + 14, { size: 15, weight: 700 });
       y += 24;
     }
   }

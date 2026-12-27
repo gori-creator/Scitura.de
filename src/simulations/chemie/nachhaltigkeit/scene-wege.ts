@@ -54,6 +54,8 @@ interface Layout {
   narrow: boolean;
   /** enge Kacheln und Karten: Bild oben, Text darunter */
   stack: boolean;
+  /** viel Höhe: hohe Wegkarten mit großem Rohstoffbild */
+  tall: boolean;
 }
 
 function layout(r: Rect, p: Product, s: WegeState): Layout {
@@ -63,7 +65,9 @@ function layout(r: Rect, p: Product, s: WegeState): Layout {
     const lw = Math.round((r.w - 3 * pad) * 0.64);
     const stack = lw < 480;
     const th = stack ? 60 : 58;
-    const ch = stack ? 112 : Math.round(Math.max(116, Math.min(134, r.h * 0.24)));
+    // ohne Strom-Skala bleibt Höhe frei: Wegkarten und Bilder größer
+    const tall = p.slider !== 'grid' && r.h >= 480;
+    const ch = tall ? Math.round(Math.min(200, r.h * 0.37)) : stack ? 112 : Math.round(Math.max(116, Math.min(134, r.h * 0.24)));
     const cw = (lw - pad) / 2;
     const by = pad + th + pad + ch + pad;
     return {
@@ -76,6 +80,7 @@ function layout(r: Rect, p: Product, s: WegeState): Layout {
       side: { x: 2 * pad + lw, y: pad, w: r.w - 3 * pad - lw, h: r.h - 2 * pad },
       narrow,
       stack,
+      tall,
     };
   }
   // schmal: bei niedrigem Bild (Telefon, etwa 330 × 590) keine Wegkarten
@@ -100,6 +105,7 @@ function layout(r: Rect, p: Product, s: WegeState): Layout {
     side: { x: pad, y: by + bh + pad, w: r.w - 2 * pad, h: rest - bh - pad },
     narrow,
     stack: true,
+    tall: false,
   };
 }
 
@@ -126,7 +132,13 @@ export function drawWegeView(v: View, r: Rect, s: WegeState): void {
     const w = c.w - 28;
     label(v, i === 0 ? T(v, 'Weg A', 'Route A') : T(v, 'Weg B', 'Route B'), x0, c.y + 20, { size: 13, weight: 700, color: colors[i] });
     const icon = L.narrow ? 50 : Math.min(72, c.h - 24);
-    if (L.stack && !L.narrow) {
+    if (L.tall) {
+      const nh = paragraph(v, loc(v, route.name), x0, c.y + 34, w, { size: 15, weight: 650, maxH: 44 });
+      const sh = paragraph(v, `${T(v, 'Rohstoff', 'Raw material')}: ${loc(v, route.source)}`, x0, c.y + 34 + nh + 4, w, { size: 13, color: v.th.muted, maxH: 54 });
+      const top = c.y + 34 + nh + 4 + sh + 4;
+      const big = Math.min(120, c.y + c.h - 8 - top, w);
+      drawItem(v, ROUTE_ITEM[s.product][i]!, { x: c.x + c.w / 2 - big / 2, y: top + (c.y + c.h - 8 - top - big) / 2, w: big, h: big }, colors[i]!);
+    } else if (L.stack && !L.narrow) {
       // enge breite Ansicht: kleines Bild neben dem Wegnamen
       const ic = 34;
       drawItem(v, ROUTE_ITEM[s.product][i]!, { x: c.x + c.w - ic - 10, y: c.y + 6, w: ic, h: ic }, colors[i]!);
@@ -145,7 +157,7 @@ export function drawWegeView(v: View, r: Rect, s: WegeState): void {
     }
   });
 
-  drawBars(v, L.bars, s, p, colors, mixColor, !L.cols);
+  drawBars(v, L.bars, s, p, colors, mixColor, !L.cols, L.tall);
   drawSide(v, L.side, s, p, !L.cols);
 }
 
@@ -158,7 +170,8 @@ function barRow(v: View, x: number, y: number, w: number, name: string, value: n
   label(v, name, x, y + rowH / 2, { size: 12.5, color: v.th.muted, weight: 600 });
   const bx = x + labelW;
   g.save();
-  roundRect(g, bx, y + 3, bw, rowH - 6, 4);
+  // verdeckte Zeile ohne Wert: Feld bis zum Rand, damit der Hinweis hineinpasst
+  roundRect(g, bx, y + 3, hidden ? w - labelW : bw, rowH - 6, 4);
   g.fillStyle = withAlpha(v.th.text, v.th.dark ? 0.07 : 0.045);
   g.fill();
   if (hidden) {
@@ -179,7 +192,7 @@ function barRow(v: View, x: number, y: number, w: number, name: string, value: n
   return rowH;
 }
 
-function drawBars(v: View, r: Rect, s: WegeState, p: Product, colors: readonly [string, string], mixColor: string, legend: boolean): void {
+function drawBars(v: View, r: Rect, s: WegeState, p: Product, colors: readonly [string, string], mixColor: string, legend: boolean, tall: boolean): void {
   card(v, r);
   const x0 = r.x + 14;
   const w = r.w - 28;
@@ -197,7 +210,7 @@ function drawBars(v: View, r: Rect, s: WegeState, p: Product, colors: readonly [
   // Zeilenhöhe: bei viel Platz etwas größer
   const nRows = 2 + (mix ? 1 : 0);
   const fixed = 12 + (legend ? 36 : 0) + 19 + 6 + 19 + 6 + (p.slider === 'grid' ? 96 : 0) + 8;
-  const rowH = Math.max(20, Math.min(30, Math.floor((r.h - fixed - (legend ? 0 : 55)) / (2 * nRows))));
+  const rowH = Math.max(20, Math.min(tall ? 38 : 30, Math.floor((r.h - fixed - (legend ? 0 : 55)) / (2 * nRows))));
 
   // ohne Wegkarten: Namen der Wege als Legende
   if (legend) {
@@ -232,7 +245,7 @@ function drawBars(v: View, r: Rect, s: WegeState, p: Product, colors: readonly [
   rows.forEach((row, i) => (y += barRow(v, x0, y, w, names[i]!, row.co2, cMax, colors[i]!, `${v.fmt.fixed(row.co2, 1)} kg/kg`, locked, rowH)));
   if (mix) y += barRow(v, x0, y, w, T(v, 'Mischung', 'Mix'), mix.co2, cMax, mixColor, `${v.fmt.fixed(mix.co2, 1)} kg/kg`, locked, rowH);
   if (locked) {
-    const room = w - 74 - 34;
+    const room = w - 74 - 32;
     const long = predicting ? T(v, 'Erst vermuten, dann aufdecken.', 'Predict first, then reveal.') : T(v, 'Ergebnis verdeckt.', 'Result hidden.');
     const short = predicting ? T(v, 'Erst vermuten.', 'Predict first.') : T(v, 'Verdeckt.', 'Hidden.');
     label(v, measure(v, long, 12.5, 600) <= room ? long : short, x0 + 74 + 26, co2Y + rowH / 2, { size: 12.5, color: v.th.muted, weight: 600 });
