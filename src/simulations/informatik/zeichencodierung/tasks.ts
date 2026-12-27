@@ -52,6 +52,7 @@ const fact =
   };
 
 const both = (s: string): Txt => txt(s, s);
+const quoted = (s: string): Txt => txt(`„${s}“`, `“${s}”`);
 
 /* ---------------- Grundniveau ---------------- */
 function kindLetter(rand: Rand): Draft {
@@ -83,7 +84,7 @@ function kindBits(rand: Rand): Draft {
       list.map((x) => both(charOf(x))),
       rand,
     ),
-    solution: txt(`${sum} = ${cp}. Von A = 65 sind es ${cp - 65} Stellen weiter: ${charOf(cp)}.`, `${sum} = ${cp}. That is ${cp - 65} places after A = 65: ${charOf(cp)}.`),
+    solution: txt(`${sum} = ${cp}. Von A = 65 sind es ${cp - 65} ${cp === 66 ? 'Stelle' : 'Stellen'} weiter: ${charOf(cp)}.`, `${sum} = ${cp}. That is ${cp - 65} ${cp === 66 ? 'place' : 'places'} after A = 65: ${charOf(cp)}.`),
   };
 }
 function kindCase(rand: Rand, round: number): Draft {
@@ -124,7 +125,7 @@ function kindCount(rand: Rand, round: number): Draft {
   const s = TEXTS[(round + int(rand, 0, 1)) % TEXTS.length]!;
   const n = points(s).length;
   return {
-    figure: [`„${s}“`],
+    figure: [quoted(s)],
     question: txt('Wie viele Byte braucht der Text in den Anführungszeichen, gespeichert in ASCII?', 'How many bytes does the text inside the quotation marks need, stored in ASCII?'),
     answer: n,
     solution: txt(`Jedes Zeichen braucht 1 Byte, auch Leerzeichen und Satzzeichen: ${n} Byte.`, `Every character needs 1 byte, spaces and punctuation too: ${n} bytes.`),
@@ -187,14 +188,19 @@ const TERMS: readonly Fact[] = [
     s: txt('Steuerzeichen drucken nichts. LF (10) etwa beginnt eine neue Zeile.', 'Control characters print nothing. LF (10), for example, starts a new line.'),
   },
   {
-    q: txt('Wie viele verschiedene Zeichen kann ASCII mit 7 Bit unterscheiden?', 'How many different characters can ASCII tell apart with 7 bits?'),
-    o: [both('128'), both('7'), both('26'), both('256')],
-    s: txt('Jedes Bit verdoppelt die Zahl der Möglichkeiten: 2 · 2 · 2 · 2 · 2 · 2 · 2 = 128.', 'Every bit doubles the number of possibilities: 2 · 2 · 2 · 2 · 2 · 2 · 2 = 128.'),
+    q: txt('In einem Text steht die Zahl 12. Was wird in ASCII gespeichert?', 'A text contains the number 12. What is stored in ASCII?'),
+    o: [
+      txt('zwei Zeichen mit den Nummern 49 und 50', 'two characters with the numbers 49 and 50'),
+      txt('ein Byte mit dem Wert 12', 'one byte with the value 12'),
+      txt('zwei Byte mit den Werten 1 und 2', 'two bytes with the values 1 and 2'),
+      txt('ein kleines Bild der Zahl', 'a small picture of the number'),
+    ],
+    s: txt('Jede Ziffer ist ein eigenes Zeichen. Die 0 hat die Nummer 48, also hat die 1 die 49 und die 2 die 50.', 'Every digit is a character of its own. 0 has the number 48, so 1 has 49 and 2 has 50.'),
   },
   {
     q: txt('Zwei Personen tauschen Bits aus. Was müssen sie vorher vereinbaren?', 'Two people exchange bits. What do they have to agree on beforehand?'),
     o: [
-      txt('Tabelle, Anfang und Länge der Zeichen', 'Table, start and length of the characters'),
+      txt('Tabelle, Anfang und Länge der Zeichen', 'the table, the start and the length of the characters'),
       txt('nur die Zahl der Buchstaben', 'only the number of letters'),
       txt('die Schriftart', 'the typeface'),
       txt('die Farbe der Buchstaben', 'the colour of the letters'),
@@ -213,15 +219,17 @@ function kindUtf8(rand: Rand, round: number): Draft {
   const w = WORDS8[(round * 5 + int(rand, 0, 2)) % WORDS8.length]!;
   const n = sizeOf(w, 'utf8')!;
   return {
-    figure: [`„${w}“`, txt('a = 1 Byte', 'a = 1 byte'), txt('ä, ö, ü, ß = 2 Byte', 'ä, ö, ü, ß = 2 bytes'), txt('€ = 3 Byte, 😀 = 4 Byte', '€ = 3 bytes, 😀 = 4 bytes')],
+    figure: [quoted(w), txt('a = 1 Byte', 'a = 1 byte'), txt('ä, ö, ü, ß = 2 Byte', 'ä, ö, ü, ß = 2 bytes'), txt('€ = 3 Byte, 😀 = 4 Byte', '€ = 3 bytes, 😀 = 4 bytes')],
     question: txt('Wie viele Byte braucht der Text in den Anführungszeichen in UTF-8?', 'How many bytes does the text inside the quotation marks need in UTF-8?'),
     answer: n,
     solution: txt(`${spelled(w)} = ${n}. Zeichen aus ASCII brauchen 1 Byte, auch das Leerzeichen.`, `${spelled(w)} = ${n}. Characters from ASCII need 1 byte, the space too.`),
   };
 }
 function kindStarts(rand: Rand): Draft {
-  const pool = [66, 0xe4, 0x20ac, 0x1f600, 0x444, 115, 0x4e2d];
-  const cps = Array.from({ length: int(rand, 2, 3) }, () => pick(pool, rand));
+  const count = int(rand, 2, 4);
+  // Bei vier Zeichen ohne Emoji: Die Angabe bleibt bei höchstens vier Zeilen
+  const pool = [66, 0xe4, 0x20ac, 0x444, 115, 0x4e2d, ...(count < 4 ? [0x1f600] : [])];
+  const cps = Array.from({ length: count }, () => pick(pool, rand));
   const bytes = cps.flatMap(utf8);
   const lines: string[] = [];
   for (let i = 0; i < bytes.length; i += 3)
@@ -267,7 +275,7 @@ function kindGarbled(rand: Rand, round: number): Draft {
   const n = sizeOf(w, 'utf8')!;
   const extra = n - points(w).length;
   return {
-    figure: [`„${w}“`],
+    figure: [quoted(w)],
     question: txt(
       'Der Text in den Anführungszeichen ist in UTF-8 gespeichert. Ein Programm liest ihn als Latin-1, also jedes Byte als ein Zeichen. Wie viele Zeichen entstehen?',
       'The text inside the quotation marks is stored in UTF-8. A program reads it as Latin-1, that is, every byte as one character. How many characters result?',
@@ -298,7 +306,7 @@ function kindCompare(rand: Rand, round: number): Draft {
     .join(' + ');
   return {
     figure: [
-      `„${w}“`,
+      quoted(w),
       ENC_NAME[enc],
       ...(enc === 'utf8'
         ? [txt('bis U+007F: 1 Byte', 'up to U+007F: 1 byte'), txt('bis U+07FF: 2 Byte', 'up to U+07FF: 2 bytes'), txt('bis U+FFFF: 3 Byte', 'up to U+FFFF: 3 bytes')]
