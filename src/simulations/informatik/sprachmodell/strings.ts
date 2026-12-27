@@ -74,7 +74,8 @@ export const STRINGS = {
     stratLow: 'Kleine Temperatur: Die Verteilung wird spitzer, das häufigste Wort fast sicher.',
     stratHigh: 'Große Temperatur: Die Verteilung wird flacher, seltene Wörter kommen öfter.',
 
-    memTitle: 'Gedächtnis: die letzten {n} {n|Wort|Wörter}',
+    memTitle: 'Gedächtnis: die letzten {n} Wörter',
+    memTitle1: 'Gedächtnis: das letzte Wort',
     memGiven: 'Vorgegebener Anfang',
     memLook: 'Welcher Kontext wird benutzt?',
     memMissed: 'kommt im Text nicht vor',
@@ -245,7 +246,8 @@ export const STRINGS = {
     stratLow: 'Low temperature: the distribution gets sharper, the most frequent word is almost certain.',
     stratHigh: 'High temperature: the distribution gets flatter, rare words appear more often.',
 
-    memTitle: 'Memory: the last {n} {n|word|words}',
+    memTitle: 'Memory: the last {n} words',
+    memTitle1: 'Memory: the last word',
     memGiven: 'Given start',
     memLook: 'Which context is used?',
     memMissed: 'not in the text',

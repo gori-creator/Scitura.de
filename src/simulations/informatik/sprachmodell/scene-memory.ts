@@ -78,7 +78,7 @@ export function drawMemory(v: View, r: Rect, s: MemState): void {
   const w = r.w - 16;
   const bottom = bottomBanner(v, r, memMessage(v, s)) - 6;
   const wide = !v.compact && w >= 620;
-  text(v, v.tr('memTitle', { n: s.order }), x, 20, { size: 15, weight: 700, max: w });
+  text(v, v.tr(s.order === 1 ? 'memTitle1' : 'memTitle', { n: s.order }), x, 20, { size: 15, weight: 700, max: w });
   let y = 28;
   heading(v, v.tr('memGiven'), x, y + 12);
   y += 18;
