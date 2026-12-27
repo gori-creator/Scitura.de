@@ -13,6 +13,8 @@ export interface GuessState {
   game: GuessGame;
   /** Eingestellter Tipp (Rolle „du“) bzw. Tipp des Computers. */
   tip: number;
+  /** Höchstzahl verdecken (Aufgabenlink, noch nicht aufgedeckt). */
+  hidden: boolean;
   /** Bühnenbereich des Zahlenstrahls (für Tippen auf eine Stelle), wird beim Zeichnen gesetzt. */
   line: { x: number; w: number };
 }
@@ -216,7 +218,7 @@ export function drawGuess(v: View, r: Rect, s: GuessState): void {
     const rows: [string, string][] = [
       [v.tr('gTries'), String(game.tries.length)],
       [v.tr('gRest'), done ? '1' : num(remaining(game))],
-      [v.tr('gBest'), String(maxBinary(game.max))],
+      [v.tr('gBest'), s.hidden && !done ? '?' : String(maxBinary(game.max))],
     ];
     for (const [k, val] of rows) {
       text(v, k, sx, sy + 14, { size: 13, color: v.th.muted });

@@ -105,8 +105,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       y += rowH + 6;
     });
   } else {
-    text(v, v.tr('qHowNum'), qx, y + 11, { size: 12.5, color: v.th.muted });
-    y += 24;
+    y += paragraph(v, v.tr('qHowNum'), qx, y, w, { size: 12.5, color: v.th.muted, maxLines: 2 }) + 7;
     if (s.answer.trim()) {
       text(v, v.tr('qYour', { a: s.answer.trim() }), qx, y + 12, { size: 16, weight: 700, mono: true });
       y += 26;

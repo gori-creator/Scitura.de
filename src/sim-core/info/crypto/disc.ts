@@ -156,8 +156,14 @@ export function drawDisc(g: CanvasRenderingContext2D, th: Theme, o: DiscOptions)
     g.fillText(label, cx + 3, y + 1);
   };
   if (o.legend !== false) {
-    legend(o.outerLabel, plain, cy - r * 0.36);
-    legend(o.innerLabel, cipher, cy + r * 0.32);
+    // Auf kleinen Scheiben rückt die Legende zur Mitte, damit sie den Ring nicht berührt
+    const room = (label: string) => {
+      g.font = `600 ${o.legendSize ?? Math.max(11, r * 0.06)}px ${th.font}`;
+      const half = g.measureText(label).width / 2 + 21;
+      return Math.max(15, Math.sqrt(Math.max(0, (r * RING.inner) ** 2 - half * half)) - 7);
+    };
+    legend(o.outerLabel, plain, cy - Math.min(r * 0.36, room(o.outerLabel)));
+    legend(o.innerLabel, cipher, cy + Math.min(r * 0.32, room(o.innerLabel)));
   }
   g.restore();
 }

@@ -66,7 +66,7 @@ export function drawAddr(v: View, r: Rect, s: AddrState): void {
   line(L.home, L.web, outside);
   // Beschriftung der beiden Netze
   if (!v.compact) {
-    text(v, v.tr('aInside'), (L.dev[0]!.x + L.home.x) / 2, 50, { size: 12, color: v.th.muted, align: 'center' });
+    text(v, v.tr('aInside'), (L.dev[0]!.x + L.home.x) / 2 + 24, 50, { size: 12, color: v.th.muted, align: 'center' });
     text(v, v.tr('aOutside'), (L.home.x + L.web.x) / 2, 50, { size: 12, color: v.th.muted, align: 'center' });
   }
   const under = (p: Pt, a: string, b: string, bold = false, side = false) => {
@@ -143,7 +143,8 @@ function drawPacket(v: View, x: number, y: number, w: number, s: AddrState): num
   (['from', 'to'] as const).forEach((k, i) => {
     const ly = y + 14 + i * 20;
     text(v, v.tr(k === 'from' ? 'aFrom' : 'aTo'), x + 10, ly, { size: 12.5, weight: 700, base: 'middle', color: v.th.muted });
-    const val = hide && k === changed ? '?' : p[k];
+    // In Schritt 4 nennt das Ziel die Adresse, die der Server als Absender sah
+    const val = hide && (k === changed || (s.step === 4 && k === 'to')) ? '?' : p[k];
     text(v, val, x + 84, ly, { size: 13, mono: true, weight: changed === k ? 700 : 400, base: 'middle', color: changed === k ? v.th.series[1] : v.th.text });
   });
   return h;

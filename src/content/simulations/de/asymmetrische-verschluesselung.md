@@ -87,12 +87,12 @@ Manchmal soll eine Nachricht gar nicht geheim sein. Bob will aber sicher sein: S
 2. Alice rechnet mit ihrem **privaten** Schlüssel. So entsteht die Signatur.
 3. Nachricht und Signatur werden gemeinsam verschickt.
 4. Bob berechnet selbst die Prüfzahl der angekommenen Nachricht.
-5. Bob öffnet die Signatur mit Alices **öffentlichem** Schlüssel.
+5. Bob öffnet die Signatur mit Alice’ **öffentlichem** Schlüssel.
 6. Sind beide Zahlen gleich, ist die Signatur gültig.
 
 [Alice unterschreibt, Bob prüft](?mode=signatur&an=keiner&nm=1&st=1)
 
-Ändert Eve den Text, passt die Signatur nicht mehr. Eine neue Signatur kann sie nicht berechnen, weil ihr Alices privater Schlüssel fehlt. [Eve ändert den Text](?mode=signatur&an=text&nm=1&st=1) Unterschreibt Eve mit ihrem eigenen Schlüssel, fällt das bei der Prüfung ebenfalls auf. [Eve unterschreibt selbst](?mode=signatur&an=falsch&nm=2&st=1)
+Ändert Eve den Text, passt die Signatur nicht mehr. Eine neue Signatur kann sie nicht berechnen, weil ihr Alice’ privater Schlüssel fehlt. [Eve ändert den Text](?mode=signatur&an=text&nm=1&st=1) Unterschreibt Eve mit ihrem eigenen Schlüssel, fällt das bei der Prüfung ebenfalls auf. [Eve unterschreibt selbst](?mode=signatur&an=falsch&nm=2&st=1)
 
 **Eine Signatur hält nichts geheim.** Eve kann Nachricht und Signatur lesen. Wer beides will, verschlüsselt und unterschreibt.
 
@@ -195,7 +195,7 @@ In den Abläufen gehst du mit „Nächster Schritt“, „Zurück“, „Anfang�
 <details>
 <summary>Lösung</summary>
 
-Mit **Alices öffentlichem** Schlüssel. Nur Alice hat den privaten Schlüssel dazu. Die Simulation zeigt denselben Ablauf andersherum: Alice schreibt an Bob.
+Mit **Alice’ öffentlichem** Schlüssel. Nur Alice hat den privaten Schlüssel dazu. Die Simulation zeigt denselben Ablauf andersherum: Alice schreibt an Bob.
 
 </details>
 
@@ -217,12 +217,12 @@ Asymmetrisch: 12 · 2 = **24** Schlüssel. Symmetrisch wären es 12 · 11 : 2 = 
 
 </details>
 
-**4. Wer öffnet?** Eine Nachricht wurde mit Alices öffentlichem Schlüssel verschlüsselt. Welcher Schlüssel öffnet sie, und wer kann das? [Zur Kontrolle](?mode=schloss&sq=test&lk=3&_hide=1)
+**4. Wer öffnet?** Eine Nachricht wurde mit Alice’ öffentlichem Schlüssel verschlüsselt. Welcher Schlüssel öffnet sie, und wer kann das? [Zur Kontrolle](?mode=schloss&sq=test&lk=3&_hide=1)
 
 <details>
 <summary>Lösung</summary>
 
-Nur **Alices privater** Schlüssel. Also kann nur **Alice** die Nachricht lesen. Auch die Person, die verschlüsselt hat, kann sie damit nicht wieder öffnen.
+Nur **Alice’ privater** Schlüssel. Also kann nur **Alice** die Nachricht lesen. Auch die Person, die verschlüsselt hat, kann sie damit nicht wieder öffnen.
 
 </details>
 
@@ -240,7 +240,7 @@ Nur **Alices privater** Schlüssel. Also kann nur **Alice** die Nachricht lesen.
 <details>
 <summary>Lösung</summary>
 
-Alice unterschreibt mit **ihrem privaten** Schlüssel. Bob prüft mit **Alices öffentlichem** Schlüssel. Die Nachricht ist **nicht geheim**: Wer mitliest, sieht sie.
+Alice unterschreibt mit **ihrem privaten** Schlüssel. Bob prüft mit **Alice’ öffentlichem** Schlüssel. Die Nachricht ist **nicht geheim**: Wer mitliest, sieht sie.
 
 </details>
 
@@ -264,7 +264,7 @@ Nur Reste behalten: 26 · 26 = 676 → 16; 16 · 26 = 416 → 20; 20 · 26 = 520
 
 </details>
 
-**9. Veränderte Nachricht.** Alice unterschreibt „Treffen um 3 Uhr“. Ihre Prüfzahl ist 26, die Signatur ist 5. Eve macht daraus „Treffen um 8 Uhr“ und lässt die Signatur stehen. Alices öffentlicher Schlüssel ist n = 33, e = 3. Was rechnet Bob, und was folgt? [Zur Kontrolle](?mode=signatur&an=text&nm=1&st=4&_hide=1)
+**9. Veränderte Nachricht.** Alice unterschreibt „Treffen um 3 Uhr“. Ihre Prüfzahl ist 26, die Signatur ist 5. Eve macht daraus „Treffen um 8 Uhr“ und lässt die Signatur stehen. Alice’ öffentlicher Schlüssel ist n = 33, e = 3. Was rechnet Bob, und was folgt? [Zur Kontrolle](?mode=signatur&an=text&nm=1&st=4&_hide=1)
 
 <details>
 <summary>Lösung</summary>

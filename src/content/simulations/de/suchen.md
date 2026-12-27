@@ -141,7 +141,7 @@ m = (0 + 14) // 2 = **7**. Dort steht **20**.
 
 </details>
 
-**3. Ein Tipp.** Du rätst eine [Zahl von 1 bis 100](?mode=raten&rw=du&rn=100&sd=6&_hide=1). Du tippst 40 und hörst „zu klein“. Welche Zahlen sind noch möglich?
+**3. Ein Tipp.** Du rätst eine [Zahl von 1 bis 100](?mode=raten&rw=du&rn=100&sd=1&_hide=1). Du tippst 40 und hörst „zu klein“. Welche Zahlen sind noch möglich?
 
 <details>
 <summary>Lösung</summary>

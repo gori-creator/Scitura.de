@@ -35,8 +35,9 @@ export function signMessage(v: Tr, s: SignState): { text: string; tone: Tone } {
   const p = NAMES[c.signer];
   const sums = signSums(c);
   const vars = { p, m: c.sent[v.lang], g: c.got[v.lang], h: c.hash, s: c.signature, o: c.opened, k: c.check, sign: sums.sign, open: sums.open };
+  // Ab Schritt 5 rechnet Bob: Im Aufgabenlink erst nach dem Aufdecken zeigen
+  if (s.hidden && s.step >= 5) return { text: v.tr('guess'), tone: 'info' };
   if (s.step < SIGN_STEPS) return { text: v.tr(s.step === 4 ? `sStep4_${s.attack}` : s.step === 1 && s.attack === 'falsch' ? 'sStep1_falsch' : `sStep${s.step}`, vars), tone: s.step === 4 && s.attack !== 'keiner' ? 'no' : 'info' };
-  if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   return { text: v.tr(c.valid ? 'sValid' : s.attack === 'falsch' ? 'sForged' : 'sChanged', vars), tone: c.valid ? 'ok' : 'no' };
 }
 
@@ -104,8 +105,8 @@ export function drawSign(v: View, r: Rect, s: SignState): void {
   const rx = right.x + 6;
   const changed = s.attack === 'text';
   line(v, rx, right.y + 32, cw - 12, (a, b) => drawNote(v, a, b, 22), v.tr('sGot'), at(4) ? c.got[lang] : null, { color: changed && at(4) ? v.th.series[1]! : undefined });
-  line(v, rx, right.y + 74, cw - 12, (a, b) => text(v, '#', a, b, { size: 19, weight: 700, align: 'center', base: 'middle', color: v.th.muted }), v.tr('sHashGot'), at(5) ? String(c.check) : null, { size: 15 });
-  line(v, rx, right.y + 116, cw - 12, (a, b) => drawLock(v, a, b, 22, alice, true), v.tr('sWithPub'), at(5) ? sums.open : null, { power: true });
+  line(v, rx, right.y + 74, cw - 12, (a, b) => text(v, '#', a, b, { size: 19, weight: 700, align: 'center', base: 'middle', color: v.th.muted }), v.tr('sHashGot'), at(5) ? (s.hidden ? '?' : String(c.check)) : null, { size: 15 });
+  line(v, rx, right.y + 116, cw - 12, (a, b) => drawLock(v, a, b, 22, alice, true), v.tr('sWithPub'), at(5) && !s.hidden ? sums.open : null, { power: true });
 
   // Leitung mit Eve
   const wire = at(4);
