@@ -250,7 +250,7 @@ export const biologie: Subject = {
             slug: L('ruhe-und-aktionspotenzial', 'resting-and-action-potential'),
             title: L('Nervenzelle: Ruhe- und Aktionspotenzial', 'Nerve cell: resting and action potential'),
             summary: L(
-              'Stelle Ionen und Kanäle ein, löse ein Aktionspotenzial aus und sieh, welche Kanäle dabei offen sind. Mit Schwelle, Refraktärzeit, Reizstärke, Wettlauf zweier Axone und Aufgaben.',
+              'Stelle Ionen und Kanäle ein, löse ein Aktionspotenzial aus und verfolge, welche Kanäle dabei öffnen und schließen. Mit Schwelle, Refraktärzeit, Reizstärke, Wettlauf zweier Axone und Aufgaben.',
               'Set ions and channels, trigger an action potential and see which channels are open. With threshold, refractory period, stimulus strength, a race between two axons and tasks.',
             ),
             grades: [11, 13],
