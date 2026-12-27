@@ -154,7 +154,6 @@ export function paragraph(
       }
     }
   }
-  if (o.draw !== false && lines.length * lh > maxH) console.warn("PARA-OVERFLOW", Math.round(lines.length * lh - maxH), text.slice(0, 50)); // TMPDEBUG
   if (o.draw !== false) lines.forEach((ln, i) => label(v, ln, x, y + size * 0.7 + i * lh, { size, color: o.color, weight: o.weight }));
   return lines.length * lh;
 }
