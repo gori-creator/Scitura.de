@@ -1278,7 +1278,7 @@ function wrongHint(task: Task, body: string, value: number): Txt | null {
     return bi((l) => (l === 'de' ? 'Fast: Dein Ergebnis ist genau um 1 zu groß. Rechne noch einmal nach.' : 'Almost: your result is exactly 1 too large. Check it again.'));
   }
   if (task.base === 10 && value === task.answer - 1) {
-    return bi((l) => (l === 'de' ? 'Fast: Dein Ergebnis ist genau um 1 zu klein. Ist die 0 mitgezählt?' : 'Almost: your result is exactly 1 too small. Did you count 0?'));
+    return bi((l) => (l === 'de' ? 'Fast: Dein Ergebnis ist genau um 1 zu klein.' : 'Almost: your result is exactly 1 too small.') + (task.type === 'count' ? (l === 'de' ? ' Ist die 0 mitgezählt?' : ' Did you count 0?') : l === 'de' ? ' Rechne noch einmal nach.' : ' Check it again.'));
   }
   return null;
 }

@@ -117,7 +117,7 @@ export const GATES: readonly GateInfo[] = [
     contacts: parallel(series(no(0), nc(1)), series(nc(0), no(1))),
     contactText: T('Zwei Wege: Strom fließt, wenn die Schalter verschieden stehen.', 'Two paths: current flows if the switches are in different positions.'),
     title: T('Treppenlicht mit zwei Schaltern', 'Staircase light with two switches'),
-    story: T('Ein Schalter unten, einer oben. Jedes Umlegen ändert das Licht, egal an welchem Schalter.', 'One switch at the bottom, one at the top. Every flip changes the light, no matter which switch you use.'),
+    story: T('Ein Schalter unten, einer oben. Ist keiner umgelegt, ist das Licht aus. Jedes Umlegen ändert das Licht, egal an welchem Schalter.', 'One switch at the bottom, one at the top. If neither is flipped, the light is off. Every flip changes the light, no matter which switch you use.'),
     a: T('Schalter unten umgelegt', 'bottom switch flipped'),
     b: T('Schalter oben umgelegt', 'top switch flipped'),
     x: T('Licht ist an', 'light is on'),
