@@ -15,6 +15,8 @@ export interface ProgramState {
   /** Gewählte Zeile ab 0. */
   line: number;
   hidden: boolean;
+  /** „Weiter“ wurde im verdeckten Zustand angetippt. */
+  blocked?: boolean;
 }
 
 export const errorText = (v: Tv, e: AsmError): string => v.tr('eLine', { n: e.line + 1 }) + v.tr(`e_${e.code}`, { f: e.found });
@@ -41,6 +43,7 @@ export function didText(v: Tv, run: Run, c: MachineCycle): string {
 
 export function programMessage(v: Tv, s: ProgramState): Message {
   if ('error' in s.run) return { text: errorText(v, s.run.error), tone: 'no' };
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   if (s.edit) return { text: v.tr('aEdit', { n: s.line + 1 }), tone: 'info' };
   const { run } = s;

@@ -48,6 +48,11 @@ export function whyText(v: Pick<Tv, 'tr' | 'fmt'>, id: ProgramId, n: number, var
 export function drawDots(v: View, r: Rect, s: CountState): void {
   const g = v.g;
   panel(v, r);
+  // Verdeckt: Die Felder ließen sich sonst abzählen
+  if (s.hidden) {
+    text(v, '?', r.x + r.w / 2, r.y + r.h / 2, { size: 28, align: 'center' });
+    return;
+  }
   const d = dotsOf(s.id, s.n);
   const box = { x: r.x + 12, y: r.y + 12, w: r.w - 24, h: r.h - 38 };
   const cell = Math.min(box.w / d.cols, box.h / d.rows, 46);

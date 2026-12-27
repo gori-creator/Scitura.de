@@ -104,7 +104,7 @@ export function drawMyths(v: View, r: Rect, s: MythState): void {
   for (let i = 1; i <= MYTHS; i++)
     chip(v, { x: 8 + ((i - 1) % cols) * (cw + 6), y: 32 + Math.floor((i - 1) / cols) * (ch + 6), w: cw, h: ch }, v.tr(`short${i}`), i === s.which, `ir-${i}`, v.tr(`claim${i}`));
   let y = 32 + Math.ceil(MYTHS / cols) * (ch + 6) + 2;
-  y += banner(v, 8, y, bw, { text: `${v.tr('mClaim')} ${v.tr(`claim${s.which}`)}`, tone: 'no' }) + 6;
+  y += banner(v, 8, y, bw, { text: `${v.tr('mClaim')} ${v.tr(`claim${s.which}`)}`, tone: s.hidden ? 'info' : 'no' }) + 6;
   const bottom = r.h - 8;
   const half = (bw - 12) / 2;
   const mh = Math.min(half, v.compact ? 180 : bottom - y - 150);

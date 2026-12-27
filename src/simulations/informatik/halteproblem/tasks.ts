@@ -128,12 +128,13 @@ export function makeTask(n: number): Task {
       let x = a;
       while (halve ? x > 1 : x > 0) values.push((x = halve ? Math.floor(x / 2) : x - d));
       const count = values.length - 1;
+      const shown = values.map((n) => String(n).replace('-', '−')).join(', ');
       return {
         ...base,
         code,
         answer: count,
         question: txt('Wie oft wird die eingerückte Zeile ausgeführt?', 'How often is the indented line executed?'),
-        solution: txt(`x nimmt nacheinander ${values.join(', ')} an: ${count} Durchläufe.`, `x takes the values ${values.join(', ')}: ${count} passes.`),
+        solution: txt(`x nimmt nacheinander ${shown} an: ${count} Durchläufe.`, `x takes the values ${shown}: ${count} passes.`),
       };
     }
     case 3:

@@ -66,7 +66,7 @@ An attacker intercepts the ciphertext. For **every** message of the same length 
 
 $$k = c \oplus p$$
 
-A computer trying all keys gets all messages of that length: “COME TODAY” as well as “DO NOT GO!”. None is more likely. Unlimited computing power does not help either. [Every message fits](?mode=sicher&ca=2)
+A computer trying all keys gets all messages of that length: “COME TODAY” as well as “DO NOT GO!”. None becomes more likely. Unlimited computing power does not help either. [Every message fits](?mode=sicher&ca=2)
 
 The Caesar cipher is different: of 25 keys usually only one gives a sensible text. [Compare with Caesar](?mode=sicher&th=caesar)
 

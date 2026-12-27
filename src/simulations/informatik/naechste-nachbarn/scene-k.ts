@@ -75,7 +75,7 @@ export function drawChart(v: View, r: Rect, s: KState): void {
     g.moveTo(p.x, py(e));
     g.lineTo(p.x + p.w, py(e));
     g.stroke();
-    text(v, `${v.fmt.num(e * 100)} %`, p.x - 4, py(e) + 0.5, { size: 12, align: 'right', base: 'middle', color: th.muted });
+    text(v, `${v.fmt.num(e * 100)}${v.lang === 'de' ? ' %' : '%'}`, p.x - 4, py(e) + 0.5, { size: 12, align: 'right', base: 'middle', color: th.muted });
   }
   g.fillStyle = withAlpha(mainColor(v), th.dark ? 0.24 : 0.12);
   g.fillRect(p.x + (Math.min(n, s.k) - 1) * cw, p.y, cw, p.h);

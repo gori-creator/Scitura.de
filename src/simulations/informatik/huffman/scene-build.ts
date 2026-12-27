@@ -64,7 +64,7 @@ export function buildMessage(tv: Tv, s: BuildView): Message {
   if (s.counts.length === 1) return { text: tr('bOne'), tone: 'info' };
   if (s.code) {
     const vars = { b: s.bits, f: s.fixed, m: fmt.num(s.mean, 2), d: s.fixed - s.bits };
-    return s.bits < s.fixed ? { text: tr('bDone', vars), tone: 'ok' } : { text: tr('bEven', vars), tone: 'info' };
+    return s.bits < s.fixed ? { text: tr('bDone', vars), tone: 'ok' } : { text: tr(s.counts.length === 2 ? 'bTwo' : 'bEven', vars), tone: 'info' };
   }
   if (s.refused) return { text: tr('bRefused', { a: s.refused[0], b: s.refused[1] }), tone: 'no' };
   if (s.selected !== null) return { text: tr('bSelected', { n: s.queue.find((x) => x.id === s.selected)?.n ?? 0 }), tone: 'info' };

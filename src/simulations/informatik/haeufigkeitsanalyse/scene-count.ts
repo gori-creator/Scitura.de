@@ -22,6 +22,8 @@ export interface CountState {
   /** So viele Buchstaben sind schon gezählt. */
   pos: number;
   hidden: boolean;
+  /** Verdeckt: Weiterzählen wurde versucht und ist gesperrt. */
+  blocked?: boolean;
 }
 
 type Tr = Pick<View, 'tr' | 'fmt'>;
@@ -37,7 +39,7 @@ export function countedPart(t: string, pos: number): string {
 export function countMessage(v: Tr, s: CountState): { text: string; tone: Tone } {
   const total = letterTotal(s.text);
   if (!total) return { text: v.tr('nEmpty'), tone: 'info' };
-  if (s.hidden) return { text: v.tr('nHidden'), tone: 'info' };
+  if (s.hidden) return { text: v.tr(s.blocked ? 'locked' : 'nHidden'), tone: 'info' };
   if (s.pos === 0) return { text: v.tr('nStart'), tone: 'info' };
   if (s.pos < total) return { text: v.tr('nRun', { n: s.pos, m: total }), tone: 'info' };
   const top = letterList(s.text)[0]!;
@@ -57,7 +59,8 @@ export function barOrder(t: string, sort: boolean): number[] {
 function drawLetters(v: View, r: Rect, s: CountState): void {
   const part = countedPart(s.text, s.pos);
   const sh = shares(part);
-  const order = barOrder(part || s.text, s.sort);
+  // Verdeckt im Alphabet: Die Reihenfolge würde den häufigsten Buchstaben verraten
+  const order = barOrder(part || s.text, s.sort && !s.hidden);
   const ref = reference(s.cmp);
   const lh = legend(v, r.x, r.y, r.w, v.tr('legText'), textColor(v), v.tr('legRef', { lang: v.tr(s.cmp) }));
   const max = Math.max(20, Math.ceil(Math.max(...shares(s.text), ...ref) / 5) * 5);

@@ -94,7 +94,7 @@ export function drawRun(v: View, r: Rect, s: RunView): void {
     const here = s.m.rules.filter((q) => q.q === s.config.q && q.X === top1);
     const buttons = wordButtons(v, s.m.inputs, s.word);
     // Regeln und Knöpfe darunter müssen ganz auf die Fläche passen, das Diagramm gibt dafür Höhe ab
-    const below = (here.length ? 22 + tableHeight(here.length, 1, 18) : 0) + rowHeight(v, w, buttons.length, 52) + 8;
+    const below = (here.length ? 22 + tableHeight(here.length, 1, 22) : 0) + rowHeight(v, w, buttons.length, 52) + 8;
     const diagramH = Math.max(130, Math.min(186, r.y + r.h - y - 4 - below));
     if (!empty) drawDiagram(v, { x, y, w, h: diagramH }, s.m, s.at, { current: s.config.q, used: s.config.used });
     y += empty ? 0 : diagramH + 4;

@@ -234,3 +234,41 @@ export function measureModel(list: readonly Body[], n = 96): Measured {
   if (m.volume === 0) m.lo = m.hi = 0;
   return m;
 }
+/** Rasterkanten einer Achse: An jeder Körperkante beginnt eine neue Zelle, damit Quader genau aufgehen. */
+function gridLines(edges: readonly number[], lo: number, hi: number, n: number): number[] {
+  const cuts = [lo, ...edges.filter((e) => e > lo && e < hi), hi].sort((a, b) => a - b);
+  const out = [lo];
+  for (let i = 1; i < cuts.length; i++) {
+    const [a, b] = [cuts[i - 1]!, cuts[i]!];
+    if (b - a < 1e-9) continue;
+    const k = Math.max(1, Math.ceil(((b - a) / (hi - lo)) * n));
+    for (let j = 1; j <= k; j++) out.push(a + ((b - a) * j) / k);
+  }
+  return out;
+}
+/**
+ * Rauminhalt in mm³ für die Anzeige, genauer als das gleichmäßige Raster von `measureModel`:
+ * Jede Zeile wird genau an den Rändern der Körper geteilt. Zwischen den Rändern ist die Höhe von
+ * Quadern und Zylindern konstant, nur Kugeln brauchen viele Zellen.
+ */
+export function volumeOf(list: readonly Body[], rows = 240): number {
+  const { lo, hi } = bounds(list);
+  const ys = gridLines(list.flatMap((q) => [q.y - q.b / 2, q.y + q.b / 2]), lo[1], hi[1], rows);
+  const cells = list.some((q) => q.k === 'k') ? 60 : 1;
+  let sum = 0;
+  for (let j = 1; j < ys.length; j++) {
+    const y = (ys[j]! + ys[j - 1]!) / 2;
+    const edges = list.flatMap((q) => {
+      const t = Math.abs((y - q.y) / (q.b / 2));
+      if (t >= 1) return [];
+      const half = (q.a / 2) * (q.k === 'q' ? 1 : Math.sqrt(1 - t * t));
+      return [q.x - half, q.x + half];
+    });
+    const xs = gridLines(edges, lo[0], hi[0], cells);
+    for (let i = 1; i < xs.length; i++) {
+      const area = (xs[i]! - xs[i - 1]!) * (ys[j]! - ys[j - 1]!);
+      for (const s of castRay(list, [(xs[i]! + xs[i - 1]!) / 2, y, 0], [0, 0, 1])) sum += (s.t1 - s.t0) * area;
+    }
+  }
+  return sum;
+}

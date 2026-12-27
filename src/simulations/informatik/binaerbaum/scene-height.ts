@@ -43,6 +43,7 @@ export function drawHeight(v: View, r: Rect, s: HeightView): void {
     room: KEYS,
     levels: Math.max(3, height(tree)),
     ruler: (i) => String(i),
+    slot: order.length ? undefined : () => ({ label: '?' }),
     look: (p) => ({ color: p.length + 1 === height(tree) && order.length > 1 ? okColor(v) : mainColor(v) }),
   });
   // Handy: Unter einem flachen Baum ist Platz für das Bild

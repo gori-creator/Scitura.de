@@ -181,6 +181,8 @@ export interface PlaneLook {
   hidden?: boolean;
   /** Gerade und Flächen weglassen. */
   bare?: boolean;
+  /** Sollausgaben weglassen (Zeichnung und Vorlesetext). */
+  noTarget?: boolean;
   /** Kleine Zeichnung ohne Achsenzahlen. */
   mini?: boolean;
   /** Eigene Vorhersage statt eines einzelnen Neurons (Netz). */
@@ -295,7 +297,14 @@ export function drawPlane(v: View, r: Rect, set: PointSet, n: Neuron, look: Plan
       g.strokeRect(x - size - 6, y - size - 6, 2 * size + 12, 2 * size + 12);
       g.restore();
     }
-    marker(v, row.t, x, y, size);
+    if (look.noTarget) {
+      g.save();
+      g.beginPath();
+      g.arc(x, y, size, 0, Math.PI * 2);
+      g.fillStyle = th.muted;
+      g.fill();
+      g.restore();
+    } else marker(v, row.t, x, y, size);
     if (showLine && !look.hidden && !look.mini && says(row.x) !== row.t) {
       g.save();
       g.strokeStyle = badColor(v);
@@ -305,7 +314,7 @@ export function drawPlane(v: View, r: Rect, set: PointSet, n: Neuron, look: Plan
       g.stroke();
       g.restore();
     }
-    if (look.tap) v.hit(`pt-${i}`, { x: x - 23, y: y - 23, w: 46, h: 46 }, pointName(v, set, i));
+    if (look.tap) v.hit(`pt-${i}`, { x: x - 23, y: y - 23, w: 46, h: 46 }, look.noTarget ? v.tr('pointPlain', { a: v.fmt.num(row.x[0]!, 2), b: v.fmt.num(row.x[1]!, 2) }) : pointName(v, set, i));
   });
 }
 /** Pfeil senkrecht zur Geraden, zeigt zur Seite mit Ausgabe 1. */

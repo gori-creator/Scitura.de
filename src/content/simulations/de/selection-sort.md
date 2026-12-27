@@ -297,7 +297,7 @@ Nach dem ersten: 1, 5, 9, 7, 3. Nach dem zweiten: **1, 3, 9, 7, 5**. Danach taus
 
 </details>
 
-**9. Zwei Verfahren.** Wie oft tauschen Selection Sort und Bubble Sort bei 5, 2, 3, 4, 1? Begründe den Unterschied. [Zur Kontrolle](?mode=schritt&inp=eigene&ew=5+2+3+4+1&st=0&_hide=1)
+**9. Zwei Verfahren.** Wie oft tauschen Selection Sort und Bubble Sort bei 5, 2, 3, 4, 1? Begründe den Unterschied. [Zur Kontrolle](?mode=schritt&inp=eigene&ew=5+2+3+4+1&st=0&_hide=1) · [Bubble Sort](../bubble-sort/?mode=lauf&inp=eigene&ew=5+2+3+4+1&ab=0&_hide=1)
 
 <details>
 <summary>Lösung</summary>
@@ -324,7 +324,7 @@ Zum Beispiel **2, 3, 4, 5, 6, 1**. In jedem der 5 Durchläufe steht das Minimum 
 
 </details>
 
-**12. Reparieren.** Die Funktion soll aufsteigend sortieren, hat aber Fehler. Finde und repariere sie. [Zur Aufgabe](?mode=ueben&qn=40&_hide=1)
+**12. Reparieren.** Die Funktion soll aufsteigend sortieren, hat aber Fehler. Finde und repariere sie. [Zur Aufgabe](?mode=ueben&qn=10&_hide=1)
 
 <details>
 <summary>Lösung</summary>

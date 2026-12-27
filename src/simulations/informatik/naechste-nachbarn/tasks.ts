@@ -264,8 +264,8 @@ export function makeTask(n: number): Task {
         ...classOptions(first),
         solution: both((l) =>
           l === 'de'
-            ? `Die vier nächsten: je 2 ${CLASS_WORDS[a]!.de} und ${CLASS_WORDS[b]!.de}. Den kleinsten Abstand hat ${CLASS_WORDS[first]!.de}.`
-            : `The four nearest: 2 each of ${CLASS_WORDS[a]!.en} and ${CLASS_WORDS[b]!.en}. The smallest distance belongs to ${CLASS_WORDS[first]!.en}.`,
+            ? `Die vier nächsten: 2-mal ${CLASS_WORDS[a]!.de} und 2-mal ${CLASS_WORDS[b]!.de}. Den kleinsten Abstand hat ${CLASS_WORDS[first]!.de}.`
+            : `The four nearest: ${CLASS_WORDS[a]!.en} twice and ${CLASS_WORDS[b]!.en} twice. The smallest distance belongs to ${CLASS_WORDS[first]!.en}.`,
         ),
       };
     }
@@ -282,7 +282,7 @@ export function makeTask(n: number): Task {
             : `Normalise to 0–10: the masses range from ${lo}\u00a0g to ${lo + span}\u00a0g. Which value does a fruit of ${num(v).en}\u00a0g get?`,
         ),
         answer: step,
-        solution: both((l) => `(${num(v)[l]} − ${lo}) : ${span} · 10 = ${step}`),
+        solution: both((l) => `(${num(v)[l]} − ${lo}) ${l === 'de' ? ':' : '÷'} ${span} · 10 = ${step}`),
       };
     }
     case 9: {
@@ -321,7 +321,7 @@ export function makeTask(n: number): Task {
       const errors = ks.map((_, i) => min + (i === bestAt ? 0 : Math.abs(i - bestAt) + int(0, 1)));
       return {
         ...base,
-        table: { heads: [txt('k', 'k'), txt('Fehler auf 20 Validierungsdaten', 'Errors on 20 validation data')], rows: ks.map((k, i) => [num(k), num(errors[i]!)]) },
+        table: { heads: [txt('k', 'k'), txt('Fehler auf 20 Validierungsdaten', 'Errors on 20 validation examples')], rows: ks.map((k, i) => [num(k), num(errors[i]!)]) },
         question: txt('Welches k aus der Tabelle wählst du?', 'Which k from the table do you choose?'),
         answer: ks[bestAt]!,
         solution: both((l) =>
@@ -343,7 +343,7 @@ export function makeTask(n: number): Task {
         solution: both((l) =>
           l === 'de'
             ? `Alle ${total} stimmen ab, egal wo der Punkt liegt. ${CLASS_WORDS[big]!.de} hat mit ${counts[big]} die meisten Stimmen.`
-            : `All ${total} vote, wherever the point is. ${CLASS_WORDS[big]!.en} has the most votes with ${counts[big]}.`,
+            : `All ${total} vote, wherever the point is. The most votes go to ${CLASS_WORDS[big]!.en}: ${counts[big]}.`,
         ),
       };
     }

@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Zahlen und Beispiele wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { affectedCount, bigWords, breach, CHARSETS, EXAMPLES, dictionaryAttack, groupDigits, login, meanTries, possibilities, powerText, SERVICES, sizeOf, superscript, txt, type ServiceId, type SetId, type Strategy, type Txt } from './model';
 
 export const TASK_COUNT = 12;
@@ -266,7 +266,7 @@ export function makeTask(n: number): PwTask {
 
 /** Antwort prüfen: Nummer der Auswahl (ab 1) oder die gesuchte Zahl. */
 export function checkTask(task: PwTask, answer: string): 'ok' | 'wrong' | 'invalid' {
-  const a = answer.replace(/[\s.,'\u00a0\u202f]/g, '');
+  const a = joinThousands(answer, task.answer).replace(/\s/g, '');
   if (!/^\d{1,12}$/.test(a)) return 'invalid';
   const k = Number(a);
   if (task.options) {

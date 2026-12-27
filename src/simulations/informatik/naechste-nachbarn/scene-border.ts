@@ -55,13 +55,15 @@ export function drawBorder(v: View, r: Rect, s: BorderState): Frame {
   const chipH = v.compact ? 44 : 40;
   const toolsH = Math.ceil(TOOLS.length / cols) * (chipH + 6);
   const plotW = v.compact ? r.w - 16 : Math.min(r.w - 230, bottom - top);
-  const lh = legend(v, s.set, 10, top, plotW - 4);
+  const adding = s.tool.startsWith('a');
+  const lh = legend(v, s.set, 10, top, plotW - 4, adding ? v.tr('newPoint') : '');
   const plotH = v.compact ? Math.min(plotW + 30, bottom - top - lh - toolsH - 4) : bottom - top - lh;
   const frame = drawPlot(v, { x: 8, y: top + lh + 2, w: plotW, h: plotH - 2 }, {
     set: s.set,
     points: s.points,
     region: s.hidden ? null : { k, metric: s.metric },
     selected: s.selected,
+    query: adding ? s.at : null,
     tap: true,
   });
   const side: Rect = v.compact ? { x: 8, y: top + lh + plotH + 6, w: r.w - 16, h: toolsH } : { x: plotW + 24, y: top, w: r.w - plotW - 32, h: bottom - top };

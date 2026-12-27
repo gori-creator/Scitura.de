@@ -484,7 +484,7 @@ export function fromEnd(k: number): Nfa {
   );
 }
 
-const ORDINAL: readonly Txt[] = [txt('letzte', 'last'), txt('vorletzte', 'second to last'), txt('drittletzte', 'third from the end'), txt('viertletzte', 'fourth from the end')];
+const ORDINAL: readonly Txt[] = [txt('letzte', 'last symbol'), txt('vorletzte', 'second to last symbol'), txt('drittletzte', 'third symbol from the end'), txt('viertletzte', 'fourth symbol from the end')];
 
 /** Beispiel zur Kennung; bei „hinten“ entscheidet `k` über die Stelle. */
 export function example(id: string, k = 3): Example {
@@ -544,8 +544,8 @@ export function example(id: string, k = 3): Example {
       const o = ORDINAL[n - 1]!;
       return {
         id: 'hinten',
-        title: txt(`Das ${o.de} Zeichen ist a`, `The ${o.en} symbol is a`),
-        rule: txt(`Das ${o.de} Zeichen des Wortes ist ein a.`, `The ${o.en} symbol of the word is an a.`),
+        title: txt(`Das ${o.de} Zeichen ist a`, `The ${o.en} is a`),
+        rule: txt(`Das ${o.de} Zeichen des Wortes ist ein a.`, `The ${o.en} is an a.`),
         story: txt('Beim Lesen weiß niemand, wann Schluss ist. Der NEA rät bei jedem a: Vielleicht ist es das gesuchte.', 'While reading, nobody knows when the word ends. At every a the NFA guesses: this might be the one.'),
         nfa: fromEnd(n),
         word: 'abbaab'.slice(0, Math.max(4, n + 2)),

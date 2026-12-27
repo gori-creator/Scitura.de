@@ -206,6 +206,8 @@ export default defineSimulation({
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
+    /** „Weiter“ im verdeckten Zustand angetippt: Meldung statt wortlos nichts. */
+    let blocked = false;
     const intOf = (s: unknown, hi: number) => Math.max(0, Math.min(hi, /^\d+$/.test(String(s)) ? Number(s) : 0));
 
     // Ablauf nur neu berechnen, wenn sich das Programm ändert
@@ -220,7 +222,7 @@ export default defineSimulation({
       const input: Input = { n: Number(p.pn), a: Number(p.pa), b: Number(p.pb), word: cleanWord(String(p.pt)), z: Number(p.pz) };
       const fault = p.ab as Fault;
       const trace = cached(`s${program.id}${JSON.stringify(input)}${fault}`, () => stackTrace(program.id, input, fault));
-      return { program, input, fault, trace, at: intOf(p.st, trace.steps.length - 1), hidden: veiled() };
+      return { program, input, fault, trace, at: intOf(p.st, trace.steps.length - 1), hidden: veiled(), blocked };
     };
     const treeState = (): TreeState => {
       const program = treeProgramOf(String(p.bp));
@@ -228,7 +230,7 @@ export default defineSimulation({
       const [n, m] = ways ? [Number(p.ba), Number(p.bb)] : [Number(p.bn), 0];
       const memo = program.id !== 'kette' && Boolean(p.mm);
       const trace = cached(`b${program.id}${n},${m}${memo}`, () => treeTrace(program.id, n, m, memo));
-      return { program, n, m, memo, trace, at: intOf(p.bs, trace.steps.length - 1), pick, hidden: veiled() };
+      return { program, n, m, memo, trace, at: intOf(p.bs, trace.steps.length - 1), pick, hidden: veiled(), blocked };
     };
     const hanoiState = (): HanoiState => {
       const mine = self(p);
@@ -236,21 +238,21 @@ export default defineSimulation({
       const plan = hanoiPlan(n);
       if (mine) {
         const { towers, moves } = parseMoves(n, String(p.hz));
-        return { n, self: true, towers, at: moves.length, plan, picked, note, tip, hidden: veiled() };
+        return { n, self: true, towers, at: moves.length, plan, picked, note, tip, hidden: veiled(), blocked };
       }
       const at = intOf(p.hs, minMoves(n));
       // Verdeckt bleibt der Anfang stehen, sonst wäre die Lösung zu sehen
-      return { n, self: false, towers: veiled() ? startTowers(n) : towersAfter(n, at), at, plan, picked: null, note: null, tip: null, hidden: veiled() };
+      return { n, self: false, towers: veiled() ? startTowers(n) : towersAfter(n, at), at, plan, picked: null, note: null, tip: null, hidden: veiled(), blocked };
     };
     const figureState = (): FigureState => {
       const figure = figureOf(String(p.gf));
-      return { figure, depth: Math.min(figure.maxDepth, Number(p.gt)), angle: Number(p.gw), factor: Number(p.gq), shown: intOf(p.gs, 100), color: p.gc as 'tiefe', hidden: veiled() };
+      return { figure, depth: Math.min(figure.maxDepth, Number(p.gt)), angle: Number(p.gw), factor: Number(p.gq), shown: intOf(p.gs, 100), color: p.gc as 'tiefe', hidden: veiled(), blocked };
     };
     const compareState = (): CompareState => {
       const pair = pairOf(String(p.ip));
       const n = Number(p.in);
       const base = { pair, n, trace: cached(`i${pair.id}${n}`, () => pairTrace(pair.id, n)), loop: loopTrace(pair.id, n) };
-      return { ...base, at: intOf(p.is, compareLength(base)), hidden: veiled() };
+      return { ...base, at: intOf(p.is, compareLength(base)), hidden: veiled(), blocked };
     };
 
     /** Meldung der aktuellen Ansicht (auch für Bildschirmleser). */
@@ -280,7 +282,13 @@ export default defineSimulation({
       return { key: 'is', at: s.at, max: compareLength(s) };
     }
     function goTo(k: number, quiet = false): void {
-      const { key, max } = counter();
+      const { key, max, at } = counter();
+      // Verdeckt nicht weiter: Jeder Schritt zeigt mehr von der Lösung
+      if (veiled() && k > at) {
+        blocked = true;
+        if (!quiet) ctx.announce(message());
+        return;
+      }
       const next = String(Math.max(0, Math.min(max, k)));
       if (String((p as Values)[key]) !== next) ctx.set({ [key]: next });
       if (!quiet) ctx.announce(message());
@@ -309,6 +317,7 @@ export default defineSimulation({
     }
     function tap(id: string, px?: number): void {
       const [kind = '', a = ''] = id.split('-');
+      blocked = false;
       if (kind === 'node') {
         const label = treeState().trace.nodes[Number(a)]!.label;
         pick = pick === label ? '' : label;
@@ -415,6 +424,7 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
+        blocked = false;
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         // Andere Eingaben: Der Ablauf beginnt von vorn
@@ -441,6 +451,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'check') runCheck();
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
@@ -467,6 +478,11 @@ export default defineSimulation({
         // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
         if (!plays(p) || veiled()) {
           ctx.clock.pause();
+          if (plays(p)) {
+            blocked = true;
+            ctx.announce(message());
+            refresh();
+          }
           return;
         }
         const m = mode();
@@ -487,11 +503,15 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         clockT = null;
         if (plays(p)) goTo(0);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

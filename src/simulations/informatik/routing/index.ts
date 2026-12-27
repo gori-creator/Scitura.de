@@ -140,7 +140,7 @@ export default defineSimulation({
     {
       key: 'zr',
       type: 'choice',
-      label: L('Rechnung zeigen für das Ziel', 'Show the calculation for the goal'),
+      label: L('Rechnung zeigen für das Ziel', 'Show the calculation for the destination'),
       options: ROUTERS.map((r) => ({ value: r, label: L(r.toUpperCase(), r.toUpperCase()) })),
       default: 'r6',
       visibleIf: (v) => v.mode === 'aufbau' && v.bf !== 'zaehlen',

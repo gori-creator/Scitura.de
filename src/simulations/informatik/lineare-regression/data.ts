@@ -48,7 +48,7 @@ export const SETS: readonly DataSet[] = [
     yName: txt('Höhe in cm', 'height in cm'),
     xShort: txt('Alter', 'age'),
     yShort: txt('Höhe', 'height'),
-    xUnit: txt('Tage', 'days'),
+    xUnit: txt('Tagen', 'days'),
     yUnit: txt('cm', 'cm'),
     points: [[8, 20], [12, 31], [16, 33], [20, 47], [24, 50], [28, 66], [32, 70], [36, 81], [40, 88]],
     unit: 20,

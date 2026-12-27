@@ -177,6 +177,8 @@ export default defineSimulation({
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
+    /** „Weiter“ im verdeckten Zustand angetippt: Meldung statt wortlos nichts. */
+    let blocked = false;
     const intOf = (s: unknown, lo: number, hi: number) => Math.max(lo, Math.min(hi, /^\d+$/.test(String(s)) ? Number(s) : lo));
     const bitsOf = (s: unknown, n: number): number[] => Array.from({ length: n }, (_, i) => (String(s)[i] === '1' ? 1 : 0));
 
@@ -195,7 +197,7 @@ export default defineSimulation({
       const set = setOf(String(p.sg));
       return { set, n: neuronOf(Number(p.g1), Number(p.g2), Number(p.gs)), at: intOf(p.pt, 0, set.rows.length - 1), hidden: veiled() };
     };
-    const learnState = (): LearnState => ({ set: setOf(String(p.sg)), course: learning(), at: step(), rate: Number(p.lr), hidden: veiled() });
+    const learnState = (): LearnState => ({ set: setOf(String(p.sg)), course: learning(), at: step(), rate: Number(p.lr), hidden: veiled(), blocked });
     const netState = (): NetState => ({ net: NETS[String(p.nt)]!, x: bitsOf(p.nx, 2), hidden: veiled() });
     const curveState = (): CurveState => ({ kind: KINDS.find((k) => k === p.ak) ?? ('step' as Activation), z: Number(p.z), hidden: veiled() });
 
@@ -211,6 +213,12 @@ export default defineSimulation({
     }
     function goTo(k: number): void {
       const next = Math.max(0, Math.min(last(), k));
+      // Verdeckt nicht weiter: Die nächsten Beispiele zeigen die neuen Werte
+      if (veiled() && next > step()) {
+        blocked = true;
+        ctx.announce(message());
+        return;
+      }
       if (String(p.st) !== String(next)) ctx.set({ st: String(next) });
       ctx.announce(message());
     }
@@ -312,6 +320,7 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
+        blocked = false;
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         // Andere Beispiele oder Startwerte: Der Ablauf beginnt von vorn
@@ -330,6 +339,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'check') runCheck();
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
@@ -350,6 +360,11 @@ export default defineSimulation({
         // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
         if (!isLearn(p) || veiled()) {
           ctx.clock.pause();
+          if (isLearn(p) && veiled()) {
+            blocked = true;
+            ctx.announce(message());
+            refresh();
+          }
           return;
         }
         if (clockT === null) {
@@ -366,11 +381,15 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         clockT = null;
         if (isLearn(p)) goTo(0);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

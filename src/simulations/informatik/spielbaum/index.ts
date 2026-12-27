@@ -204,7 +204,7 @@ export default defineSimulation({
         : v.mode === 'baum'
           ? L('Knoten antippen klappt auf und zu. Danach Stufe für Stufe von unten bewerten.', 'Tap nodes to open and close. Then rate stage by stage from the bottom.')
           : v.mode === 'ttt'
-            ? L('Freies Feld antippen. Die Bewertungen zeigen, welcher Zug gut ist.', 'Tap a free field. The ratings show which move is good.')
+            ? L('Freies Feld antippen. Die Bewertungen zeigen, welcher Zug gut ist.', 'Tap a free square. The ratings show which move is good.')
             : v.mode === 'minimax'
               ? L('Sage den Wert der Wurzel voraus, dann Schritt für Schritt prüfen.', 'Predict the value of the root, then check step by step.')
               : v.mode === 'mensch'
@@ -230,12 +230,16 @@ export default defineSimulation({
     let hits: { id: string; r: Rect; label?: string }[] = [];
     let keySig = '';
     let clockT: number | null = null;
+    // „Weiter“ im verdeckten Zustand: Meldung statt Lösung
+    let blocked = false;
     let task: Task = makeTask(1);
     let qVerdict: Verdict | null = null;
     let qTries = 0;
     const score = { right: 0, total: 0, streak: 0 };
 
     const veiled = () => ctx.isHidden('res');
+    /** War die Lösung verdeckt und wurde aufgedeckt? */
+    let revealed = false;
     const rules = (): NimRules => ({ max: clampInt(p.m, 2, 6, 3), misere: p.rv === 'l' });
     const seed = () => clampInt(p.sd, 1, 999, 1);
     const level = (s: unknown): Level => (s === 'z' || s === 'p' ? s : 'b');
@@ -243,7 +247,7 @@ export default defineSimulation({
     const winState = (): WinState => {
       const n = clampInt(p.gn, 5, 30, 20);
       const pick = /^\d{1,2}$/.test(String(p.gx)) ? Number(p.gx) : null;
-      return { n, rules: rules(), shown: clampInt(p.gs, 0, n + 1, 0), pick: pick !== null && pick <= n ? pick : null, hidden: veiled() };
+      return { n, rules: rules(), shown: clampInt(p.gs, 0, n + 1, 0), pick: pick !== null && pick <= n ? pick : null, hidden: veiled(), blocked };
     };
     const treeState = (): TreeState => ({
       n: clampInt(p.tn, 1, 6, 4),
@@ -253,6 +257,7 @@ export default defineSimulation({
       stage: clampInt(p.bw, 0, 7, 0),
       merged: Boolean(p.zu),
       hidden: veiled(),
+      blocked,
     });
     const human = (): Mark => (p.ts === 'o' ? 'o' : 'x');
     const tttState = (): TttState => ({ board: readBoard(String(p.tb)), human: human(), rate: Boolean(p.ev), hidden: veiled() });
@@ -263,7 +268,7 @@ export default defineSimulation({
       const leaves = readLeaves(String(p.lb), count) ?? leafValues(count, clampInt(p.ms, 1, 999, 1));
       const key = `${width}${depth}${leaves.join('')}`;
       if (miniCache?.key !== key) miniCache = { key, state: { width, depth, tree: miniTree(width, depth, leaves) } };
-      return { ...miniCache.state, prune: Boolean(p.ab), step: clampInt(p.mk, 0, 99, 0), hidden: veiled() };
+      return { ...miniCache.state, prune: Boolean(p.ab), step: clampInt(p.mk, 0, 99, 0), hidden: veiled(), blocked, badLeaves: String(p.lb).trim() !== '' && !readLeaves(String(p.lb), count) };
     };
     const menschState = (): MenschState => ({ topic: TOPICS.includes(p.th as Topic) ? (p.th as Topic) : 'zahlen', speed: 10 ** clampInt(p.sp, 6, 12, 9), hidden: veiled() });
 
@@ -287,12 +292,15 @@ export default defineSimulation({
     }
     function result(): string | null {
       const m = mode();
-      if (m === 'ueben' || m === 'mensch') return null;
+      if (m === 'ueben') return null;
+      // Auch Zählen und große Spiele zeigen verdeckt „?“ und brauchen „Aufdecken“
+      if (m === 'mensch') return veiled() && menschState().topic !== 'turing' ? '?' : null;
       if (veiled()) return '?';
       switch (m) {
         case 'nim': {
           const g = nimState().game;
-          if (g.over) return null;
+          // Beim freien Spielen verrät die Zeile den besten Zug nur mit „Tipp zeigen“
+          if (g.over || (!p.hi && !revealed)) return null;
           return tr(nimWinning(g.rest, g.rules) ? 'valWin' : 'valLose') + (nimBest(g.rest, g.rules) !== null ? `: ${tr('nimTake', { k: nimBest(g.rest, g.rules)! })}` : '');
         }
         case 'gewinn': {
@@ -327,6 +335,11 @@ export default defineSimulation({
     const stepNow = () => (mode() === 'gewinn' ? winState().shown : clampStep(miniState()));
     const stepMax = () => (mode() === 'gewinn' ? winState().n + 1 : stepsOf(miniState()).length);
     function goTo(k: number): void {
+      if (veiled() && k > 0) {
+        blocked = true;
+        ctx.announce(message());
+        return;
+      }
       const next = String(Math.max(0, Math.min(stepMax(), k)));
       if (mode() === 'gewinn') ctx.set({ gs: next });
       else ctx.set({ mk: next });
@@ -405,6 +418,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        blocked = false;
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (source === 'input') {
           if (changed.has('qn') && !changed.has('qa')) ctx.set({ qa: '' });
@@ -429,10 +443,13 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'first' || id === 'prev' || id === 'next' || id === 'gnext' || id === 'last') {
           ctx.clock.pause();
           clockT = null;
-          goTo(id === 'first' ? 0 : id === 'last' ? stepMax() : id === 'prev' ? stepNow() - 1 : stepNow() >= stepMax() ? 0 : stepNow() + 1);
+          goTo(id === 'first' ? 0 : id === 'last' ? stepMax() : id === 'prev' ? (veiled() ? 0 : stepNow() - 1) : stepNow() >= stepMax() && !veiled() ? 0 : stepNow() + 1);
+          refresh();
+          return;
         } else if (id === 'again') {
           ctx.set({ sd: String((seed() % 999) + 1) });
           newGame();
@@ -442,6 +459,7 @@ export default defineSimulation({
         } else if (id === 'numbers') ctx.set({ ms: (clampInt(p.ms, 1, 999, 1) % 999) + 1, lb: '', mk: '0' });
         else if (id === 'open') ctx.set({ tl: Math.min(6, treeState().levels + 1), tx: '', zu: false });
         else if (id === 'close') ctx.set({ tl: Math.max(0, treeState().levels - 1), tx: '' });
+        else if (id === 'rate' && veiled()) blocked = true;
         else if (id === 'rate') {
           const s = treeState();
           ctx.set({ bw: s.stage > s.n ? 0 : s.stage + 1 });
@@ -457,6 +475,10 @@ export default defineSimulation({
         // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
         if (!hasSteps(p) || veiled()) {
           ctx.clock.pause();
+          if (hasSteps(p)) {
+            goTo(1);
+            refresh();
+          }
           return;
         }
         if (clockT === null) {
@@ -476,11 +498,16 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         clockT = null;
         if (hasSteps(p)) goTo(0);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        revealed = !veiled();
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

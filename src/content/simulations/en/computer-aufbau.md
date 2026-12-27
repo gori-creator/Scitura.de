@@ -274,7 +274,7 @@ You understand why you should save regularly. You know why a computer with many 
 
 ## For teachers
 
-**Use:** Intended for years 5 to 9. No previous knowledge is needed. The simulation prepares for the von Neumann computer and microcontrollers.
+**Use:** Intended for grades 5 to 9. No previous knowledge is needed. The simulation prepares for the von Neumann computer and microcontrollers.
 
 **Learning goals:**
 

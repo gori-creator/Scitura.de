@@ -88,12 +88,12 @@ In the view “Trials” only one setting is different at a time. Each network i
 
 | Rate | 0.01 | 0.1 | 1 | 3 | 10 | 30 |
 |---|---|---|---|---|---|---|
-| Training correct | 25 | 39 | 40 | 40 | 40 | jumps |
-| Test correct | 28 | 34 | 34 | 35 | about 35 | jumps |
+| Training correct | 25 | 39 | 40 | 40 | 40 | clearly fewer |
+| Test correct | 28 | 34 | 34 | 35 | about 35 | clearly fewer |
 
 [Trial with neurons](?mode=versuch&ds=kekse&hy=n1&hs=2) · [Trial with the learning rate](?mode=versuch&ds=kekse&hy=rate&hs=5)
 
-Steps that are too small hardly get anywhere. Steps that are too large jump over good values. With rate 30 the network does not settle: clearly fewer points are correct, and even tiny rounding differences between two browsers give other numbers. Example with 4 neurons after 100 epochs: [training jumps around](?mode=training&ds=kekse&n1=4&lr=30&ep=100).
+Steps that are too small hardly get anywhere. Steps that are too large jump over good values. With rate 30 the weights jump far away at the beginning. After that the slope is almost 0 and the error stays high: clearly fewer points are correct. Even tiny rounding differences between two browsers can give other numbers. Example with 4 neurons after 100 epochs: [training gets stuck](?mode=training&ds=kekse&n1=4&lr=30&ep=100).
 
 ## Overfitting
 
@@ -221,7 +221,7 @@ z = 5.17 − 2.63 + 2.97 − 5.46 − 4.42 ≈ **−4.37**. y = 1 / (1 + e^(4.37
 <details>
 <summary>Solution</summary>
 
-((0.8 − 0)² + (0.3 − 1)²) : 2 = (0.64 + 0.49) : 2 = **0.565**.
+((0.8 − 0)² + (0.3 − 1)²) ÷ 2 = (0.64 + 0.49) ÷ 2 = **0.565**.
 </details>
 
 **9. Slope by hand.** An output neuron gives y = 0.6, the target is 0, and a = 1 goes into the weight. Calculate the slope. Then answer the task in the simulation. [To the task](?mode=ueben&qn=23&_hide=1)
@@ -253,7 +253,7 @@ z = 5.17 − 2.63 + 2.97 − 5.46 − 4.42 ≈ **−4.37**. y = 1 / (1 + e^(4.37
 <details>
 <summary>Solution</summary>
 
-After epoch **100**. There the test error is smallest (0.14). After that only the training error keeps falling.
+After epoch **100**. There the test error is smallest (0.22). After that only the training error keeps falling.
 </details>
 
 **13. Predict first, then check.** A weight starts at −3, the rate is 10. In which valley does it end up? Guess first. Then reveal and tap “End”. [To check](?mode=gewicht&gw=-3&gl=10&_hide=1)

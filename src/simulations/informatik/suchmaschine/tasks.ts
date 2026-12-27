@@ -59,6 +59,12 @@ const WEBS: readonly LetterWeb[] = [
   ['A → C D', 'B → A', 'C → D E', 'D → A', 'E → C'],
   ['A → B C D', 'B → A', 'C → E', 'D → A', 'E → A', 'F → A E'],
 ];
+/** Dasselbe Web mit vertauschten Buchstaben; A bleibt der Start. */
+export function relabel(web: LetterWeb, rand: Rand): LetterWeb {
+  const names = web.map((l) => l[0]!);
+  const to = ['A', ...shuffle(names.slice(1), rand)];
+  return web.map((l) => l.replace(/[A-Z]/g, (c) => to[names.indexOf(c)]!)).sort();
+}
 export function readWeb(web: LetterWeb): Record<string, string[]> {
   return Object.fromEntries(
     web.map((l) => {
@@ -103,8 +109,8 @@ const TERMS: readonly Fact[] = [
     s: txt('Alle Seiten neu zu lesen würde viel zu lange dauern. Der Index ist schon fertig.', 'Reading all pages again would take far too long. The index is ready.'),
   },
 ];
-function kindFollow(_rand: Rand, round: number): Draft {
-  const web = WEBS[round % WEBS.length]!;
+function kindFollow(rand: Rand, round: number): Draft {
+  const web = relabel(WEBS[round % WEBS.length]!, rand);
   const seen = visit(web);
   return {
     question: txt('Der Crawler beginnt bei Seite A und folgt allen Links. Wie viele Seiten kennt er am Ende (A zählt mit)?', 'The crawler starts at page A and follows all links. How many pages does it know in the end (A counts)?'),
@@ -148,7 +154,10 @@ function kindLookup(rand: Rand, round: number): Draft {
     question: txt(`Das ist ein Index. Auf wie vielen Seiten steht das Wort „${w.de}“?`, `This is an index. On how many pages is the word “${w.en}”?`),
     figure: indexFigure(m),
     answer: n,
-    solution: txt(`Hinter dem Wort stehen die Seitennummern ${m.pages[k]!.join(', ')}. Das sind ${n}.`, `Behind the word are the page numbers ${m.pages[k]!.join(', ')}. That makes ${n}.`),
+    solution:
+      n === 1
+        ? txt(`Hinter dem Wort steht nur die Seitennummer ${m.pages[k]![0]}. Das ist 1 Seite.`, `Behind the word is only the page number ${m.pages[k]![0]}. That makes 1 page.`)
+        : txt(`Hinter dem Wort stehen die Seitennummern ${m.pages[k]!.join(', ')}. Das sind ${n}.`, `Behind the word are the page numbers ${m.pages[k]!.join(', ')}. That makes ${n}.`),
   };
 }
 function pickTwo(m: MiniIndex, rand: Rand): [number, number] {
@@ -167,7 +176,7 @@ function kindBoth(rand: Rand, round: number): Draft {
     question: txt(`Jemand sucht „${q('de')}“. Gezeigt werden nur Seiten mit beiden Wörtern. Wie viele sind das?`, `Someone searches “${q('en')}”. Only pages with both words are shown. How many are there?`),
     figure: indexFigure(m),
     answer: hit.length,
-    solution: txt(hit.length ? `In beiden Listen stehen: ${hit.join(', ')}.` : 'Keine Nummer steht in beiden Listen. Es gibt 0 Treffer.', hit.length ? `In both lists: ${hit.join(', ')}.` : 'No number is in both lists. There are 0 hits.'),
+    solution: txt(hit.length ? `In beiden Listen ${hit.length === 1 ? 'steht' : 'stehen'}: ${hit.join(', ')}.` : 'Keine Nummer steht in beiden Listen. Es gibt 0 Treffer.', hit.length ? `In both lists: ${hit.join(', ')}.` : 'No number is in both lists. There are 0 hits.'),
   };
 }
 const RESULTS: readonly Fact[] = [
@@ -202,8 +211,8 @@ const RESULTS: readonly Fact[] = [
     s: txt('Crawler folgen Links. Man kann eine Seite bei Suchmaschinen aber auch selbst anmelden.', 'Crawlers follow links. But you can also register a page with a search engine yourself.'),
   },
 ];
-function kindOrder(_rand: Rand, round: number): Draft {
-  const web = WEBS[(round + 2) % WEBS.length]!;
+function kindOrder(rand: Rand, round: number): Draft {
+  const web = relabel(WEBS[(round + 2) % WEBS.length]!, rand);
   const seen = visit(web);
   // Manche Webs geben nur drei erreichbare Seiten her
   const at = Math.min(2 + (round % 2), seen.length - 1);
@@ -222,7 +231,7 @@ function kindOrder(_rand: Rand, round: number): Draft {
 
 /* ---------------- Erhöhtes Niveau ---------------- */
 function kindInlinks(rand: Rand, round: number): Draft {
-  const web = WEBS[(round + 1) % WEBS.length]!;
+  const web = relabel(WEBS[(round + 1) % WEBS.length]!, rand);
   const links = readWeb(web);
   const names = Object.keys(links);
   const goal = names[between(rand, 0, names.length - 1)]!;
@@ -232,7 +241,7 @@ function kindInlinks(rand: Rand, round: number): Draft {
     figure: web,
     answer: from.length,
     solution: from.length
-      ? txt(`${goal} steht rechts vom Pfeil bei: ${from.join(', ')}. Das sind ${from.length}.`, `${goal} is to the right of the arrow at: ${from.join(', ')}. That makes ${from.length}.`)
+      ? txt(`${goal} steht rechts vom Pfeil bei: ${from.join(', ')}. ${from.length === 1 ? 'Das ist 1 Seite' : `Das sind ${from.length}`}.`, `${goal} is to the right of the arrow at: ${from.join(', ')}. That makes ${from.length === 1 ? '1 page' : from.length}.`)
       : txt(`${goal} steht nirgends rechts vom Pfeil, also 0.`, `${goal} is nowhere to the right of an arrow, so 0.`),
   };
 }
@@ -288,7 +297,7 @@ function kindWinner(rand: Rand): Draft {
     const names = ['A', 'B', 'C', 'D'];
     return {
       question: txt(`Jedes Vorkommen zählt 1 Punkt, jeder Link zur Seite ${w} Punkte. Welche Seite steht oben?`, `Every occurrence counts 1 point, every link to the page ${w} points. Which page is on top?`),
-      figure: list.map((x, i) => txt(`${names[i]}: ${x.words} Wörter, ${x.links} Links`, `${names[i]}: ${x.words} words, ${x.links} links`)),
+      figure: list.map((x, i) => txt(`${names[i]}: ${x.words} ${x.words === 1 ? 'Wort' : 'Wörter'}, ${x.links} ${x.links === 1 ? 'Link' : 'Links'}`, `${names[i]}: ${x.words} ${x.words === 1 ? 'word' : 'words'}, ${x.links} ${x.links === 1 ? 'link' : 'links'}`)),
       options: names.map(same),
       answer: best,
       solution: txt(`Punkte: ${names.map((n, i) => `${n} ${score[i]}`).join(', ')}.`, `Points: ${names.map((n, i) => `${n} ${score[i]}`).join(', ')}.`),

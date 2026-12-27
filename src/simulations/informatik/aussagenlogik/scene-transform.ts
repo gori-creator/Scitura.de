@@ -103,6 +103,8 @@ export interface StepsView {
   source: string;
   k: number;
   hidden: boolean;
+  /** Weitergehen war gesperrt, weil die Lösung verdeckt ist. */
+  blocked?: boolean;
 }
 
 export type StepsData = Derivation[] | ParseError;
@@ -157,7 +159,7 @@ export function drawSteps(v: View, r: Rect, s: StepsView): void {
   });
   let ly = y + (k + 1 - from) * rowH + 8;
   const done = !s.hidden && k === list.length - 1;
-  const note = s.hidden ? v.tr('hidSteps') : list.length === 1 ? v.tr('simplest', { e: list[0]!.text }) : done ? v.tr('simpleDone', { a: list[0]!.text, b: list[k]!.text }) : v.tr('pressStep');
+  const note = s.hidden ? v.tr(s.blocked ? 'locked' : 'hidSteps') : list.length === 1 ? v.tr('simplest', { e: list[0]!.text }) : done ? v.tr('simpleDone', { a: list[0]!.text, b: list[k]!.text }) : v.tr('pressStep');
   ly += banner(v, x, ly, lw, note, done ? 'ok' : 'plain', 76) + 8;
 
   const now = tableOf(list[k]!.node, vars);

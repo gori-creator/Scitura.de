@@ -46,7 +46,7 @@ export function groupCalc(v: Tv, s: Pick<GroupState, 'fn'>, g: GroupRow): string
   const n = g.rows.length;
   if (s.fn === 'count') return v.tr(n === 1 ? 'gCountOne' : 'gCount', { g: g.name, n });
   if (s.fn === 'sum') return v.tr('gCalc', { g: g.name, c: n > 1 ? `${plus} = ${num(sum)}` : num(sum) });
-  if (s.fn === 'avg') return v.tr('gCalc', { g: g.name, c: `${n > 1 ? `(${plus})` : plus} : ${n} ${Math.abs(g.result * 10 - Math.round(g.result * 10)) > 1e-9 ? '≈' : '='} ${num(g.result)}` });
+  if (s.fn === 'avg') return v.tr('gCalc', { g: g.name, c: `${n > 1 ? `(${plus})` : plus} ${v.lang === 'de' ? ':' : '÷'} ${n} ${Math.abs(g.result * 10 - Math.round(g.result * 10)) > 1e-9 ? '≈' : '='} ${num(g.result)}` });
   if (n === 1) return v.tr('gSingle', { g: g.name, c: num(g.result) });
   return v.tr(s.fn === 'min' ? 'gMin' : 'gMax', { g: g.name, l: list.join(', '), c: num(g.result) });
 }

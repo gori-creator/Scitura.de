@@ -99,7 +99,7 @@ export function barChart(v: View, r: Rect, o: ChartOptions): void {
     g.moveTo(plot.x, yOf(p));
     g.lineTo(plot.x + plot.w, yOf(p));
     g.stroke();
-    text(v, `${p} %`, plot.x - 4, yOf(p), { size: 11, align: 'right', base: 'middle', color: v.th.muted });
+    text(v, `${p}${v.lang === 'en' ? '%' : ' %'}`, plot.x - 4, yOf(p), { size: 11, align: 'right', base: 'middle', color: v.th.muted });
   }
   const cw = plot.w / n;
   o.values.forEach((val, i) => {

@@ -91,7 +91,7 @@ export function wrap(v: View, s: string, width: number, size = 13, weight = 400)
 }
 
 /** Rechnungen nicht am Zeilenende trennen. */
-export const glue = (s: string): string => s.replace(/ ([+=·≈:/]) /g, '\u00a0$1\u00a0').replace(/(\d) %/g, '$1\u00a0%');
+export const glue = (s: string): string => s.replace(/ ([+=·≈:÷/]) /g, '\u00a0$1\u00a0').replace(/(\d) %/g, '$1\u00a0%');
 
 /** Absatz mit Umbruch; gibt die belegte Höhe zurück. */
 export function paragraph(v: View, s: string, x: number, y: number, width: number, o: { size?: number; color?: string; weight?: number } = {}): number {
@@ -277,6 +277,12 @@ export interface DistOptions {
 }
 
 /** Tabelle Folgewort | Anzahl | Anteil mit Balken darunter. Gibt die Höhe zurück. */
+/** Verdeckt alphabetisch (Satzende zuletzt): Die Reihenfolge verriete sonst das häufigste Wort. */
+export const veiledOrder = (rows: DistRow[], hidden: boolean): DistRow[] => {
+  const key = (w: string) => (w === END ? '1' : `0${w}`);
+  return hidden ? [...rows].sort((a, b) => key(a.word).localeCompare(key(b.word))) : rows;
+};
+
 export function distTable(v: View, x: number, y: number, w: number, rows: readonly DistRow[], o: DistOptions): number {
   const rowH = o.rowH ?? (v.compact ? 26 : 30);
   const max = o.max ?? 8;

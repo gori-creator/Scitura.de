@@ -236,7 +236,7 @@ export function makeTask(n: number): TreeTask {
           `A tree classifies ${total} test examples and makes ${wrong} ${wrong === 1 ? 'mistake' : 'mistakes'}. What is its accuracy in percent?`,
         ),
         answer: p,
-        solution: txt(`Richtig sind ${total} − ${wrong} = ${total - wrong}. Genauigkeit: ${total - wrong} : ${total} = ${p} %.`, `Correct: ${total} − ${wrong} = ${total - wrong}. Accuracy: ${total - wrong} : ${total} = ${p}%.`),
+        solution: txt(`Richtig sind ${total} − ${wrong} = ${total - wrong}. Genauigkeit: ${total - wrong} : ${total} = ${p} %.`, `Correct: ${total} − ${wrong} = ${total - wrong}. Accuracy: ${total - wrong} ÷ ${total} = ${p}%.`),
       };
     }
     case 4: {
@@ -301,6 +301,7 @@ export function makeTask(n: number): TreeTask {
       const [y, m] = [ya + yb, na + nb];
       const [gy, gn] = [mixOf([ya, yb], 'gini'), mixOf([na, nb], 'gini')];
       const after = (y * gy + m * gn) / (y + m);
+      const sign = Math.abs(Number(dec(after).en) - after) < 1e-9 ? '=' : '≈';
       return {
         ...base,
         question: txt(
@@ -309,7 +310,7 @@ export function makeTask(n: number): TreeTask {
         ),
         answer: after,
         tolerance: 0.006,
-        solution: txt(`${y}/${y + m} · ${dec(gy).de} + ${m}/${y + m} · ${dec(gn).de} ≈ ${dec(after).de}`, `${y}/${y + m} · ${dec(gy).en} + ${m}/${y + m} · ${dec(gn).en} ≈ ${dec(after).en}`),
+        solution: txt(`${y}/${y + m} · ${dec(gy).de} + ${m}/${y + m} · ${dec(gn).de} ${sign} ${dec(after).de}`, `${y}/${y + m} · ${dec(gy).en} + ${m}/${y + m} · ${dec(gn).en} ${sign} ${dec(after).en}`),
       };
     }
     case 9: {
@@ -339,7 +340,8 @@ export function makeTask(n: number): TreeTask {
     case 10: {
       const best = int(2, 4);
       const train = [14, 9, 6, 3, 1, 0].map((e) => Math.max(0, e - int(0, 1)));
-      const test = Array.from({ length: 6 }, (_, i) => 5 + Math.abs(i + 1 - best) * 2 + (i + 1 === best ? 0 : int(0, 1)));
+      // Testfehler nie unter dem Trainingsfehler, Minimum eindeutig bei `best`
+      const test = train.map((e, i) => (i + 1 === best ? e + 1 : i + 1 < best ? e + 2 + int(0, 1) : train[best - 1]! + 1 + 2 * (i + 1 - best) + int(0, 1)));
       return {
         ...base,
         errors: { train, test },

@@ -3,7 +3,7 @@ import type { Rect } from '../../../sim-core';
 import { drawChart } from './chart';
 import { heading, paragraph, type View } from './common';
 import { feedbackSystem, loopOf, MAX_ROUND, net, ROOM, run, SYSTEMS, withoutLoop, type Loop, type System, type SystemId } from './model';
-import { chips, drawModel, footer, mainColor, titleRow, warmColor, type Message, type Pipe, type Tv } from './parts';
+import { chips, drawModel, equals, footer, mainColor, titleRow, warmColor, type Message, type Pipe, type Tv } from './parts';
 import { drawTile, type ImageKey } from './tiles';
 
 export interface LoopState {
@@ -16,6 +16,8 @@ export interface LoopState {
   flat: number[];
   loop: Loop;
   hidden: boolean;
+  /** Verdeckt wurde „Nächster Schritt“ versucht. */
+  held?: boolean;
 }
 export function loopState(id: SystemId, percent: number, n: number, hidden = false): LoopState {
   const sys = feedbackSystem(id, percent);
@@ -25,10 +27,11 @@ export function loopState(id: SystemId, percent: number, n: number, hidden = fal
 /** Werte des Tees mit einer Nachkommastelle, gezählte Dinge gerundet. */
 export const showValue = (v: Tv, s: Pick<LoopState, 'id'>, x: number): string => (s.id === 'tee' ? `${v.fmt.num(x, 1)} °C` : v.fmt.num(x, 0));
 export function loopMessage(v: Tv, s: LoopState): Message {
+  if (s.hidden && s.held) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden || s.n === 0) return { text: v.tr(`lAsk_${s.id}`), tone: 'info' };
   const [a, b] = [s.list[s.n - 1]!, s.list[s.n]!];
   const f = Math.abs(b - a);
-  const line = v.tr(`lLine_${s.id}`, { n: s.n, a: showValue(v, s, a), f: showValue(v, s, f), b: showValue(v, s, b) });
+  const line = v.tr(`lLine_${s.id}`, { n: s.n, q: equals([a, b - a], b, s.id === 'tee' ? 1 : 0), a: showValue(v, s, a), f: showValue(v, s, f), b: showValue(v, s, b) });
   const first = Math.abs(s.list[1]! - s.list[0]!);
   if (s.n === 1) return { text: line, tone: 'info' };
   const rest = s.id === 'geruecht' ? (f > first && f >= Math.abs(a - s.list[s.n - 2]!) ? 'lGrow' : 'lSlow') : s.id === 'tee' ? 'lCalm' : 'lGrow';

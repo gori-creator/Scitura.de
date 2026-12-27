@@ -178,4 +178,4 @@ In the views “Adder” and “Delay” tap the bits to set other numbers.
 - **Build:** rebuild the half adder in the logic gate simulation and compare the table.
 - **Predict:** before “One time step” guess which positions will change.
 - **Think further:** how could you work out the carries of all positions at the same time? This leads to carry lookahead.
-- **Next topics:** negative numbers and subtraction (two's complement) and storing bits (flip-flops) are topics of their own.
+- **Next topics:** negative numbers and subtraction (two’s complement) and storing bits (flip-flops) are topics of their own.

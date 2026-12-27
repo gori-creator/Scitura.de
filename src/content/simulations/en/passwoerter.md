@@ -21,7 +21,7 @@ A password protects an account like a lock protects a door. Whoever wants to get
 
 ## How many possibilities are there?
 
-A combination lock with 4 wheels and the digits 0 to 9 has $10 \cdot 10 \cdot 10 \cdot 10 = 10^4 = 10,000$ settings. In general, for a **randomly** chosen password:
+A combination lock with 4 wheels and the digits 0 to 9 has $10 \cdot 10 \cdot 10 \cdot 10 = 10^4 = 10{,}000$ settings. In general, for a **randomly** chosen password:
 
 $$\text{possibilities} = \text{character set}^{\,\text{length}}$$
 
@@ -54,7 +54,7 @@ How fast an attacker can try is an **assumption** and depends on the situation:
 | stolen database, slow hash method | 10,000 per second |
 | stolen database, fast hash method | 10 billion per second |
 
-A login page can slow attackers down. But if the database has been stolen, the attacker tries on own computers without any lock. There the passwords are, at best, stored as **hash values** with a **salt**, a random ingredient per account. The simulation “Hash values and digital signatures” shows how this works.
+A login page can slow attackers down. But if the database has been stolen, the attacker tries on their own computers without any lock. There the passwords are, at best, stored as **hash values** with a **salt**, a random ingredient per account. The simulation “Hash values and digital signatures” shows how this works.
 
 [Login page with lock](?mode=dauer&zs=z&n=6&r=sperre) or [stolen database](?mode=dauer&zs=alle&n=8&r=schnell) or [16 lower-case letters](?mode=dauer&zs=k&n=16&r=schnell)
 
@@ -153,7 +153,7 @@ Two-factor means **two different kinds**. Two passwords are only one factor. The
 
 [Task 1 in the simulation](?mode=moeglich&zs=z&n=3&zs2=z&n2=4&_hide=1)
 
-**Task 2.** What has more possibilities: 8 characters out of 94 or 12 lower-case letters?
+**Task 2.** Which has more possibilities: 8 characters out of 94 or 12 lower-case letters?
 
 <details><summary>Show solution</summary>
 

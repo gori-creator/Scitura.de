@@ -78,7 +78,7 @@ function kindCarries(rand: Rand, round: number): Draft {
       `You add ${a} + ${b} place by place from the right. How often do two digits (with carry) make at least 10?`,
     ),
     answer: n,
-    solution: txt(`${n}-mal. Ergebnis: ${a + b}.`, `${n} ${n === 1 ? 'time' : 'times'}. Result: ${a + b}.`),
+    solution: txt(`${n}-mal. Ergebnis: ${a + b}.`, `${n === 1 ? 'Once' : `${n} times`}. Result: ${a + b}.`),
   };
 }
 /** Rechenstäbchen: Diagonalen addieren. */

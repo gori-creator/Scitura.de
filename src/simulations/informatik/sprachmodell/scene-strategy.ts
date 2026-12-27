@@ -3,7 +3,7 @@
  * fünf erzeugte Sätze zum Vergleich.
  */
 import { type Rect } from '../../../sim-core';
-import { bottomBanner, box, distHeight, distTable, heading, paragraph, paragraphHeight, quote, text, type DistRow, type Message, type View, type Words } from './common';
+import { bottomBanner, box, distHeight, distTable, heading, paragraph, paragraphHeight, quote, text, veiledOrder, type DistRow, type Message, type View, type Words } from './common';
 import { type CorpusId } from './corpora';
 import { MAX_WORDS, START, adjust, contexts, generate, isCopy, modelOf, percentText, probs, sentence, type Choice, type Model, type Run, type Strategy } from './model';
 import { drawTiles } from './tiles';
@@ -88,13 +88,14 @@ export function stratMessage(v: Words, s: StratState): Message {
 }
 
 export function stratRows(v: Words, d: StratData, hidden: boolean): DistRow[] {
-  return d.cands.map((c, i) => ({
+  const rows = d.cands.map((c, i) => ({
     word: c.word,
     count: hidden ? '?' : String(c.count),
     share: hidden ? '?' : percentText(d.after[i]!, v.lang),
     p: hidden ? 0 : d.after[i]!,
     before: hidden ? 0 : d.before[i]!,
   }));
+  return veiledOrder(rows, hidden);
 }
 
 export function formula(v: Words, s: StratState): string {
@@ -139,7 +140,9 @@ export function drawStrategy(v: View, r: Rect, s: StratState): void {
   let sy = wide ? y : afterTable + noteH + 8;
   heading(v, v.tr('samples', { a: s.seed, b: s.seed + SAMPLES - 1 }), rx, sy + 12, { max: rw });
   sy += 18;
-  for (const sample of d.samples) {
+  // Verdeckt immer fünf Kästen: Sonst verriete ihre Zahl, wie viele Sätze verschieden sind
+  const veil: Sample[] = Array.from({ length: SAMPLES }, () => ({ words: [], done: true, seeds: [], copy: false }));
+  for (const sample of s.hidden ? veil : d.samples) {
     const t = sampleText(v, sample, s.hidden);
     const h = paragraphHeight(v, t.line, rw - 16, 13) + (t.note ? 17 : 0) + 8;
     if (sy + h > bottom) break;

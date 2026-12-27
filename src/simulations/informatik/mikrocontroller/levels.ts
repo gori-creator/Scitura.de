@@ -23,7 +23,7 @@ const OFF = txt('LEDs aus', 'LEDs off');
 const shown = (f: Frame): Txt => {
   const n = pictureName(f.leds);
   const names: Record<string, Txt> = { dark: OFF, heart: txt('Herz', 'heart'), sun: txt('Sonne', 'sun'), moon: txt('Mond', 'moon') };
-  return n === null ? txt(`${lit(f.leds)} LEDs an`, `${lit(f.leds)} LEDs on`) : (names[n] ?? txt(`Ziffer ${n}`, `digit ${n}`));
+  return n === null ? txt(`${lit(f.leds)} ${lit(f.leds) === 1 ? 'LED' : 'LEDs'} an`, `${lit(f.leds)} ${lit(f.leds) === 1 ? 'LED' : 'LEDs'} on`) : (names[n] ?? txt(`Ziffer ${n}`, `digit ${n}`));
 };
 const same = (a: readonly boolean[], b: readonly boolean[]) => a.every((x, i) => x === b[i]);
 /** Prüft jeden Zeitpunkt; `bad` nennt die erwartete Anzeige oder `null`. */

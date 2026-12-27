@@ -127,7 +127,7 @@ function drawCompare(v: View, r: Rect, s: ChannelView): number {
         }
         x += len;
       }
-    text(v, s.hidden ? '?' : `${v.fmt.num(100 * c.right, 1)} %`, r.x + r.w, y + 31, { size: 13, weight: 700, align: 'right' });
+    text(v, s.hidden ? '?' : `${v.fmt.num(100 * c.right, 1)}${v.lang === 'de' ? '\u00a0' : ''}%`, r.x + r.w, y + 31, { size: 13, weight: 700, align: 'right' });
     y += 42;
   }
   return y;

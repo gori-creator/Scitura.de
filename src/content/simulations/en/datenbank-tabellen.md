@@ -287,7 +287,7 @@ Databases are used in libraries, shops, clubs and school offices. If you underst
 
 ## For teachers
 
-**Use (draft):** Meant for years 7 to 10. Prior knowledge: reading tables. The simulation prepares queries with SQL, the ER model and normal forms.
+**Use (draft):** Meant for grades 7 to 10. Prior knowledge: reading tables. The simulation prepares queries with SQL, the ER model and normal forms.
 
 **Learning goals:** Name table, attribute, record, attribute value and data type. Search records with conditions, also with AND and OR. Sort and explain the role of the data type. Choose a primary key and give reasons. Show contradictions caused by double data and read two tables with a foreign key.
 

@@ -47,7 +47,7 @@ Many sites build in content from other providers, for example adverts. Here the 
 | delete cookies | a new token afterwards | address and features, with which joining is probably possible |
 | ad blocker | the service is not loaded | the visited sites themselves |
 
-That address and features are enough to recognise someone is **not certain**. An address does not belong to one person either: people in the same household share it.
+That address and features are enough to recognise someone is **not certain**. An address does not belong to one person either: people in the same household often share it.
 
 [Track without protection](?mode=verfolgen&ck=1&pv=0&cl=0&bl=0&st=1) · [private window](?mode=verfolgen&pv=1) · [with blocker](?mode=verfolgen&bl=1)
 
@@ -132,7 +132,7 @@ Work it out or decide first, then check with the simulation. In the view [Practi
 <details>
 <summary>Solution</summary>
 
-It is a number that the service hands out at the first visit and recognises at later visits.
+It holds a number that the service hands out at the first visit and recognises at later visits.
 
 </details>
 

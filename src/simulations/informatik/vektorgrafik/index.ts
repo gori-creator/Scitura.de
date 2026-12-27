@@ -9,7 +9,7 @@ import { attrName, colorName, drawObjects, objectsMessage, pictureRect, shapeNam
 import { drawQuiz } from './scene-quiz';
 import { drawRaster, gridRect, rasterMessage } from './scene-raster';
 import { drawSize, sizeMessage, sizeView, type Motif } from './scene-size';
-import { drawZoom, FACTORS, zoomMessage, zoomRects, zoomView } from './scene-zoom';
+import { drawZoom, FACTORS, nextCentre, zoomMessage, zoomRects, zoomView } from './scene-zoom';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
 import { IMAGES } from './tiles';
@@ -216,7 +216,13 @@ export default defineSimulation({
       if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
       else {
         notice = null;
-        if (id.startsWith('p')) {
+        if (id === 'pixel') {
+          // Von der Tastatur: zum nächsten Pixel, am Ende der Zeile in die nächste
+          const n = Number(p.rn);
+          const { px, py } = gridded();
+          ctx.set({ rx: ((px + 1) % n) + 1, ry: px + 1 < n ? py + 1 : ((py + 1) % n) + 1 });
+        } else if (id === 'zoomA' || id === 'zoomB') ctx.set({ zc: nextCentre(zoomed().window) });
+        else if (id.startsWith('p')) {
           const [x, y] = id.slice(1).split(',').map(Number);
           ctx.set({ rx: x!, ry: y! });
         } else if (id.startsWith('z')) ctx.set({ zc: id.slice(1) });

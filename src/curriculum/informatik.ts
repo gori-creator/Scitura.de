@@ -240,21 +240,21 @@ export const informatik: Subject = {
             ),
           },
         ]),
-        topic('digitalisierung', L('Analog und digital', 'Analog and digital'), [
+        topic('digitalisierung', L('Analog und digital', 'Analogue and digital'), [
           // Nr. 48 in docs/INFORMATIK-PLAN.md
           {
             id: 'abtasten',
             status: 'ready',
             slug: L('analog-und-digital', 'analog-and-digital'),
-            title: L('Analog und digital: Abtasten und Quantisieren', 'Analog and digital: sampling and quantising'),
+            title: L('Analog und digital: Abtasten und Quantisieren', 'Analogue and digital: sampling and quantising'),
             summary: L(
               'Ordne Dinge aus dem Alltag nach analog und digital. Taste einen Ton, einen Klang, eine Temperaturkurve oder einen Herzschlag ab, wähle Abtastrate und Bittiefe und beobachte Treppenkurve, Rundungsfehler und falsche Töne. Berechne die Größe einer Aufnahme und übe mit Aufgaben auf zwei Niveaus.',
-              'Sort everyday things into analog and digital. Sample a tone, a sound, a temperature curve or a heartbeat, choose sampling rate and bit depth and watch the staircase, rounding errors and wrong tones. Calculate the size of a recording and practise with tasks on two levels.',
+              'Sort everyday things into analogue and digital. Sample a tone, a sound, a temperature curve or a heartbeat, choose sampling rate and bit depth and watch the staircase, rounding errors and wrong tones. Calculate the size of a recording and practise with tasks on two levels.',
             ),
             grades: [7, 12],
             keywords: L(
               ['analog', 'digital', 'Digitalisierung', 'Abtasten', 'Abtastrate', 'Sampling', 'Quantisieren', 'Bittiefe', 'Messwert', 'Stufe', 'Rundungsfehler', 'Aliasing', 'Abtasttheorem', 'Audio', 'Ton', 'CD', 'Sensor', 'Analog-Digital-Wandler', 'Dateigröße'],
-              ['analog', 'digital', 'digitisation', 'sampling', 'sampling rate', 'quantising', 'bit depth', 'sample', 'level', 'rounding error', 'aliasing', 'sampling theorem', 'audio', 'tone', 'CD', 'sensor', 'analog-to-digital converter', 'file size'],
+              ['analogue', 'analog', 'digital', 'digitisation', 'sampling', 'sampling rate', 'quantising', 'bit depth', 'sample', 'level', 'rounding error', 'aliasing', 'sampling theorem', 'audio', 'tone', 'CD', 'sensor', 'analogue-to-digital converter', 'file size'],
             ),
           },
         ]),
@@ -751,7 +751,7 @@ export const informatik: Subject = {
             slug: L('nichtdeterministische-automaten', 'nondeterministic-automata'),
             title: L('Nichtdeterministische Automaten', 'Nondeterministic automata'),
             summary: L(
-              'Sehen, wie ein NEA alle Wege gleichzeitig verfolgt, mit der Teilmengenkonstruktion Schritt für Schritt den DEA bauen und die Zahl der Zustände vergleichen. Eigene Automaten und Aufgaben.',
+              'Sehen, wie ein NEA alle Wege gleichzeitig verfolgt, mit der Powerset Construction Schritt für Schritt den DEA bauen und die Zahl der Zustände vergleichen. Eigene Automaten und Aufgaben.',
               'See how an NFA follows all paths at once, build the DFA step by step with the powerset construction and compare the numbers of states. With your own automata and tasks.',
             ),
             grades: [12, 13],
@@ -1545,7 +1545,7 @@ export const informatik: Subject = {
             slug: L('sprachmodell-naechstes-wort', 'language-model-next-word'),
             title: L('Sprachmodell: das nächste Wort', 'Language model: the next word'),
             summary: L(
-              'Folgewörter in kleinen Texten zählen, Satz für Satz würfeln und Temperatur ausprobieren. Sieh, warum aus wahren Sätzen falsche entstehen. Mit Aufgaben.',
+              'Folgewörter in kleinen Texten zählen, Sätze Wort für Wort würfeln und Temperatur ausprobieren. Sieh, warum aus wahren Sätzen falsche entstehen. Mit Aufgaben.',
               'Count next words in small texts, roll sentences word by word and try the temperature. See why true sentences can turn into false ones. With tasks.',
             ),
             grades: [8, 13],

@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Zahlen und Namen wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell.
  */
-import { joinThousands, seededRandom } from '../../../sim-core';
+import { formatNumber, groupThousands, joinThousands, seededRandom } from '../../../sim-core';
 import { bitText, expectedTries, flipCount, hex, powMod, toyHash, txt, type Txt } from './model';
 
 export const TASK_COUNT = 12;
@@ -23,7 +23,7 @@ export interface HashTask {
 
 const PEOPLE = [
   ['Alice', 'Bob'],
-  ['Mia', 'Can'],
+  ['Mia', 'Cem'],
   ['Lea', 'Noah'],
   ['Emil', 'Zoe'],
   ['Bob', 'Alice'],
@@ -35,7 +35,10 @@ const own = (name: string): Txt => txt(/[sxzß]$|ce$/.test(name) ? `${name}’` 
 /** Mini-Hashfunktion zum Kopfrechnen: Buchstabennummern addieren, Rest beim Teilen durch 16. */
 export const miniHash = (word: string): number => [...word.toUpperCase()].reduce((s, c) => s + (c.charCodeAt(0) - 64), 0) % 16;
 
-/** Wörter mit einem Wort gleicher Buchstaben (gleiche Summe). */
+/** Große Zahl mit Tausendertrennung für beide Sprachen. */
+const big = (n: number): string => groupThousands(formatNumber(n, 'de'));
+
+/** Wörter mit einem Wort gleicher Buchstaben (gleiche Summe); englische Paare in gleicher Reihenfolge. */
 const ANAGRAMS: [string, string][] = [
   ['AMPEL', 'PALME'],
   ['REGAL', 'LAGER'],
@@ -43,7 +46,17 @@ const ANAGRAMS: [string, string][] = [
   ['TOR', 'ROT'],
   ['EIS', 'SIE'],
 ];
+const ANAGRAMS_EN: [string, string][] = [
+  ['EARTH', 'HEART'],
+  ['LISTEN', 'SILENT'],
+  ['NIGHT', 'THING'],
+  ['STOP', 'POST'],
+  ['TEA', 'EAT'],
+];
 const WORDS = ['HAUS', 'BUCH', 'BAUM', 'KATZE', 'MOND', 'FISCH', 'BLUME', 'STUHL', 'WOLKE', 'SONNE'];
+/** Englische Wörter mit demselben Wert wie das deutsche Wort an gleicher Stelle. */
+const WORDS_EN = ['HORSE', 'APPLE', 'SHEEP', 'SPOON', 'BREAD', 'BRIDGE', 'STORM', 'TREE', 'SUGAR', 'WATER'];
+const letterSum = (w: string): number => [...w].reduce((s, c) => s + c.charCodeAt(0) - 64, 0);
 
 function shuffle<T>(list: readonly T[], rand: () => number): T[] {
   const a = [...list];
@@ -229,22 +242,25 @@ export function makeTask(n: number): HashTask {
     }
     case 8: {
       if (round % 2 === 0) {
-        const w = WORDS[(round / 2 + int(0, 3)) % WORDS.length]!;
-        const sum = [...w].reduce((s, c) => s + c.charCodeAt(0) - 64, 0);
+        const at = (round / 2 + int(0, 3)) % WORDS.length;
+        const [w, we] = [WORDS[at]!, WORDS_EN[at]!];
+        const [sum, sumEn] = [letterSum(w), letterSum(we)];
         return {
           ...base,
           answer: miniHash(w),
-          question: txt(`Mini-Hashfunktion: Buchstabennummern addieren (A = 1, …, Z = 26) und den Rest beim Teilen durch 16 nehmen. Welchen Wert hat ${w}?`, `Mini hash function: add the letter numbers (A = 1, …, Z = 26) and take the remainder when divided by 16. What value does ${w} have?`),
-          solution: txt(`Summe ${sum}, und ${sum} mod 16 = ${miniHash(w)}. Diese Funktion ist sehr schwach: Schon vertauschte Buchstaben ergeben denselben Wert.`, `Sum ${sum}, and ${sum} mod 16 = ${miniHash(w)}. This function is very weak: swapped letters already give the same value.`),
+          question: txt(`Mini-Hashfunktion: Buchstabennummern addieren (A = 1, …, Z = 26) und den Rest beim Teilen durch 16 nehmen. Welchen Wert hat ${w}?`, `Mini hash function: add the letter numbers (A = 1, …, Z = 26) and take the remainder when divided by 16. What value does ${we} have?`),
+          solution: txt(`Summe ${sum}, und ${sum} mod 16 = ${miniHash(w)}. Diese Funktion ist sehr schwach: Schon vertauschte Buchstaben ergeben denselben Wert.`, `Sum ${sumEn}, and ${sumEn} mod 16 = ${miniHash(we)}. This function is very weak: swapped letters already give the same value.`),
         };
       }
-      const [w, ana] = ANAGRAMS[((round - 1) / 2) % ANAGRAMS.length]!;
-      const others = WORDS.filter((o) => miniHash(o) !== miniHash(w)).slice(int(0, 3), int(0, 3) + 6).slice(0, 2);
+      const pair = ((round - 1) / 2) % ANAGRAMS.length;
+      const [w, ana] = ANAGRAMS[pair]!;
+      const [we, anaEn] = ANAGRAMS_EN[pair]!;
+      const others = WORDS.map((o, i) => txt(o, WORDS_EN[i]!)).filter((o) => miniHash(o.de) !== miniHash(w) && miniHash(o.en) !== miniHash(we)).slice(int(0, 3), int(0, 3) + 6).slice(0, 2);
       return {
         ...base,
-        ...choice([txt(ana, ana), ...others.map((o) => txt(o, o))], rand),
-        question: txt(`Mini-Hashfunktion: Buchstabennummern addieren (A = 1) und den Rest beim Teilen durch 16 nehmen. Welches Wort hat denselben Wert wie ${w}?`, `Mini hash function: add the letter numbers (A = 1) and take the remainder when divided by 16. Which word has the same value as ${w}?`),
-        solution: txt(`${ana} enthält dieselben Buchstaben wie ${w}, also ist die Summe gleich (Wert ${miniHash(w)}). Das ist eine Kollision.`, `${ana} has the same letters as ${w}, so the sum is equal (value ${miniHash(w)}). This is a collision.`),
+        ...choice([txt(ana, anaEn), ...others], rand),
+        question: txt(`Mini-Hashfunktion: Buchstabennummern addieren (A = 1) und den Rest beim Teilen durch 16 nehmen. Welches Wort hat denselben Wert wie ${w}?`, `Mini hash function: add the letter numbers (A = 1) and take the remainder when divided by 16. Which word has the same value as ${we}?`),
+        solution: txt(`${ana} enthält dieselben Buchstaben wie ${w}, also ist die Summe gleich (Wert ${miniHash(w)}). Das ist eine Kollision.`, `${anaEn} has the same letters as ${we}, so the sum is equal (value ${miniHash(we)}). This is a collision.`),
       };
     }
     case 9: {
@@ -253,9 +269,9 @@ export function makeTask(n: number): HashTask {
       const all = 2 ** k;
       return {
         ...base,
-        ...choice([txt(`etwa ${t}`, `about ${t}`), txt(`etwa ${all}`, `about ${all}`), txt(`etwa ${all / 2}`, `about ${all / 2}`), txt(`etwa ${k}`, `about ${k}`)], rand),
+        ...choice([txt(`etwa ${big(t)}`, `about ${big(t)}`), txt(`etwa ${big(all)}`, `about ${big(all)}`), txt(`etwa ${big(all / 2)}`, `about ${big(all / 2)}`), txt(`etwa ${k}`, `about ${k}`)], rand),
         question: txt(`Ein Hashwert hat ${k} Bit. Wie viele zufällige Texte muss man etwa hashen, bis zwei davon denselben Wert haben?`, `A hash value has ${k} bits. About how many random texts must be hashed until two of them share a value?`),
-        solution: txt(`Etwa 1,25 · √(2^${k}) ≈ ${t}, viel weniger als ${all}: Jeder neue Text wird mit allen bisherigen verglichen (Geburtstagsproblem).`, `About 1.25 · √(2^${k}) ≈ ${t}, far fewer than ${all}: each new text is compared with all earlier ones (birthday problem).`),
+        solution: txt(`Etwa 1,25 · √(2^${k}) ≈ ${big(t)}, viel weniger als ${big(all)}: Jeder neue Text wird mit allen bisherigen verglichen (Geburtstagsproblem).`, `About 1.25 · √(2^${k}) ≈ ${big(t)}, far fewer than ${big(all)}: each new text is compared with all earlier ones (birthday problem).`),
       };
     }
     case 10:

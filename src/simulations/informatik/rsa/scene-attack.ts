@@ -51,7 +51,7 @@ export function drawAttack(v: View, r: Rect, s: AttackState): void {
   const w = r.w - 16;
   const a = attackData(s.target, s.key);
   const h = s.hidden;
-  let y = title(v, v.tr('aTitle'), x, w, v.tr('stepOf', { i: s.step, n: attackLength(s) }));
+  let y = title(v, v.tr('aTitle'), x, w, h ? '' : v.tr('stepOf', { i: s.step, n: attackLength(s) }));
   const cw = (w - 3 * 6) / 4;
   TARGET_IDS.forEach((id, i) => {
     const n = id === 'eigen' ? s.key.n : TARGETS[id].p * TARGETS[id].q;

@@ -126,7 +126,7 @@ A **Greedy** method takes in every step what looks best at that moment. It does 
 
 Then it goes from F back to A (104 km). The round trip **A–B–D–G–C–E–F–A** has 32 + 42 + 58 + 54 + 71 + 150 + 104 = **511 km**.
 
-The shortest round trip A–B–F–D–G–C–E–A has **416 km**. With Nearest Neighbour you drive **95 km** more. As a percentage this is 95 ÷ 416 ≈ 0.23, so **23 %**. The reference is always the **optimum**.
+The shortest round trip A–B–F–D–G–C–E–A has **416 km**. With Nearest Neighbour you drive **95 km** more. As a percentage this is 95 ÷ 416 ≈ 0.23, so **23%**. The reference is always the **optimum**.
 
 Why? At the beginning the short steps pay off. At the end far-away cities are left over, and the way back is long as well.
 
@@ -274,7 +274,7 @@ Output:
 
 ## How much work is it?
 
-**Big O notation** is an **upper bound on the growth**, not an exact number of steps. More on this in [running time and Big O notation](../running-time/).
+**Big O notation** is an **upper bound on the growth**, not an exact number of steps. More on this in [running time and big-O notation](../running-time/).
 
 - **Nearest Neighbour:** n times the nearest of at most n cities is searched. The cost is **O(n²)**.
 - **Brute Force:** the number of round trips grows with (n − 1)!. For large n this grows much faster than n² or even 2ⁿ.
@@ -322,7 +322,7 @@ Think first. Then open the link and check. If results are covered, tap “Reveal
 
 <details><summary>Solution</summary>
 
-No. Nearest Neighbour finds **A–E–C–F–B–D–A** with **368 km**. The shortest round trip A–D–F–B–C–E–A has **346 km**. That is about 6 % more.
+No. Nearest Neighbour finds **A–E–C–F–B–D–A** with **368 km**. The shortest round trip A–D–F–B–C–E–A has **346 km**. That is about 6% more.
 
 </details>
 
@@ -338,7 +338,7 @@ No. Nearest Neighbour finds **A–E–C–F–B–D–A** with **368 km**. The s
 
 <details><summary>Solution</summary>
 
-100 + 64 + 149 + 102 + 54 = **469 km**. The shortest, A–C–E–B–D–A, has **373 km**. The difference is 96 km. 96 ÷ 373 ≈ 0.26, so about **26 %**.
+100 + 64 + 149 + 102 + 54 = **469 km**. The shortest, A–C–E–B–D–A, has **373 km**. The difference is 96 km. 96 ÷ 373 ≈ 0.26, so about **26%**.
 
 </details>
 
@@ -362,7 +362,7 @@ No. Nearest Neighbour finds **A–E–C–F–B–D–A** with **368 km**. The s
 
 <details><summary>Solution</summary>
 
-There are **3** round trips: P–Q–R–S–P = 21, P–Q–S–R–P = 19, P–R–Q–S–P = 24. Nearest Neighbour takes Q, then R, then S and arrives at **21**. The optimum is **19**. Nearest Neighbour drives 2 km more, so 2 ÷ 19 ≈ **11 %** too much.
+There are **3** round trips: P–Q–R–S–P = 21, P–Q–S–R–P = 19, P–R–Q–S–P = 24. Nearest Neighbour takes Q, then R, then S and arrives at **21**. The optimum is **19**. Nearest Neighbour drives 2 more, so 2 ÷ 19 ≈ **11%** too much.
 
 </details>
 
@@ -396,7 +396,7 @@ No. Nearest Neighbour gives **512 km**, one swap leads to **500 km**. After that
 
 <details><summary>Solution</summary>
 
-No. The lengths from A to G are 431, 463, 457, 460, 457, 478 and 474 km. The shortest round trip has **409 km**. The best start is A with about **5 %** extra. Trying all starts helps but guarantees nothing.
+No. The lengths from A to G are 431, 463, 457, 460, 457, 478 and 474 km. The shortest round trip has **409 km**. The best start is A with about **5%** extra. Trying all starts helps but guarantees nothing.
 
 </details>
 

@@ -21,7 +21,7 @@ The computer has three levels:
 | Level | How it moves |
 | --- | --- |
 | random | any allowed number |
-| limited lookahead | wins at once if it can and does not give you an immediate win |
+| limited lookahead | wins at once if it can and avoids giving you an immediate win if possible |
 | perfect | always into a losing position for you, if there is one |
 
 [Play with 15 matches](?mode=nim&n=15) · [against the perfect computer with hint](?mode=nim&n=12&st=p&hi=1) · [the last match loses](?mode=nim&n=13&rv=l) · [the computer starts](?mode=nim&n=10&fs=c)
@@ -51,15 +51,15 @@ For small heaps the whole tree can be shown. Tap nodes to open or close them, th
 | 4 | 12 | 5 | 5 |
 | 6 | 33 | 13 | 7 |
 
-The tree grows much faster than the number of positions because the same position is reached on different ways. If equal positions are **merged**, each one has to be rated only once.
+The tree grows much faster than the number of positions because the same position is reached in different ways. If equal positions are **merged**, each one has to be rated only once.
 
 [Tree for 4 matches](?mode=baum&tn=4) · [fully rated](?mode=baum&tn=5&tl=6&bw=7) · [merged](?mode=baum&tn=6&tm=3&bw=7&zu=1)
 
 ## Tic-tac-toe
 
-Every free field shows how the game ends after that move if both sides play perfectly afterwards: **wins**, **draw** or **loses**. The empty position has the value draw. **So a draw does not mean that someone played badly.**
+Every free square shows how the game ends after that move if both sides play perfectly afterwards: **wins**, **draw** or **loses**. The empty position has the value draw. **So a draw does not mean that someone played badly.**
 
-[From the start](?mode=ttt) · [O to move: which move loses?](?mode=ttt&tb=x...o...x&ts=o) · [against random moves](?mode=ttt&lv=z)
+[From the start](?mode=ttt) · [O to move: which moves lose?](?mode=ttt&tb=x...o...x&ts=o) · [against random moves](?mode=ttt&lv=z)
 
 ## Minimax (advanced)
 
@@ -73,9 +73,9 @@ Example with the leaves 3, 5, 2, 9: MIN picks 3 on the left and 2 on the right, 
 
 ## Human or machine
 
-**Counting:** nine fields with three options give 3⁹ = 19,683 fillings. 5,478 positions are reachable in a game, 765 ignoring rotations and reflections. There are 255,168 different games.
+**Counting:** nine squares with three options give 3⁹ = 19,683 fillings. 5,478 positions are reachable in a game, 765 ignoring rotations and reflections. There are 255,168 different games.
 
-**Big games:** checkers and chess have huge numbers of positions. Checkers was solved in 2007 with very great effort. Chess is not solved; the number of positions is estimated at about 10⁴⁴. Programs still play very strongly because they search only part of the tree and estimate positions. That is not **perfect** play.
+**Big games:** draughts and chess have huge numbers of positions. Draughts was solved in 2007 with very great effort. Chess is not solved; the number of positions is estimated at about 10⁴⁴. Programs still play very strongly because they search only part of the tree and estimate positions. That is not **perfect** play.
 
 **Turing test:** in 1950 Alan Turing suggested judging a program by whether it can be told apart from a human in a written conversation. Playing well alone does not answer this question.
 
@@ -108,7 +108,7 @@ The losing positions are 1, 5, 9, 13. From 11 take 2 and leave 9.
 
 </details>
 
-3. Draw the game tree for 3 matches (1 or 2 each) and rate it. [Load task](?mode=baum&tn=3&tl=6&_hide=1)
+3. Draw the game tree for 3 matches (1 or 2 each) and rate it. Then open the nodes to compare. [Load task](?mode=baum&tn=3&tl=0&_hide=1)
 
 <details><summary>Show solution</summary>
 

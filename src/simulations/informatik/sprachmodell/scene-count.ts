@@ -3,7 +3,7 @@
  * die Tabelle der Folgewörter. Ein Wort antippen wählt den Kontext.
  */
 import { type Rect } from '../../../sim-core';
-import { bottomBanner, box, distHeight, distTable, heading, measure, paragraph, quote, text, wordLabel, type DistRow, type Message, type View, type Words } from './common';
+import { bottomBanner, box, distHeight, distTable, heading, measure, paragraph, quote, text, veiledOrder, wordLabel, type DistRow, type Message, type View, type Words } from './common';
 import { TEXTS, type CorpusId } from './corpora';
 import { END, START, contexts, countsAfter, findHits, modelOf, percentText, tokens, total, type Hit, type Model } from './model';
 import { drawTiles, type ImageKey } from './tiles';
@@ -57,13 +57,14 @@ export function countRows(v: Words, d: CountData, hidden: boolean): DistRow[] {
   const cands = d.m.tables[d.m.order]!.get(d.context.join(' '))!;
   const counts = countsAfter(d.m, d.context, d.hits, d.seen);
   const t = counts.reduce((a, b) => a + b, 0);
-  return cands.map((c, i) => ({
+  const rows = cands.map((c, i) => ({
     word: c.word,
     count: hidden ? '?' : String(counts[i]),
     share: hidden ? '?' : t ? percentText(counts[i]! / t, v.lang) : '–',
     p: hidden || !t ? 0 : counts[i]! / t,
     mark: !hidden && d.seen > 0 && d.seen < d.hits.length && (d.m.sentences[d.hits[d.seen - 1]!.sentence]![d.hits[d.seen - 1]!.at] ?? END) === c.word,
   }));
+  return veiledOrder(rows, hidden);
 }
 
 export function countMessage(v: Words, s: CountState): Message {
@@ -170,9 +171,10 @@ export function drawCount(v: View, r: Rect, s: CountState): void {
     y += sentenceLine(v, d, i, x + 2, y, lw - 4, size, d.seen, labelled);
     drawn++;
   }
-  const rest = nSentences - drawn;
-  if (!wide && rest > 0 && y + 16 <= textBottom + 2) {
-    text(v, v.tr('onlyHits', { k: rest }), x, y + 13, { size: 12, color: v.th.muted, max: w });
+  const cut = listed.length - drawn;
+  const rest = nSentences - hitSet.size;
+  if (!wide && (cut > 0 || rest > 0) && y + 16 <= textBottom + 2) {
+    text(v, cut > 0 ? v.tr('onlyHitsCut', { a: cut }) : v.tr('onlyHits', { k: rest }), x, y + 13, { size: 12, color: v.th.muted, max: w });
     y += 18;
   }
 

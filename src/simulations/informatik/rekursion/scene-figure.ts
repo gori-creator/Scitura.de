@@ -15,10 +15,13 @@ export interface FigureState {
   shown: number;
   color: 'tiefe' | 'teil';
   hidden: boolean;
+  /** „Weiter“ wurde im verdeckten Zustand angetippt. */
+  blocked?: boolean;
 }
 const TILES: Record<string, readonly [ImageKey, string]> = { baum: ['winterbaum', 'gTree'], koch: ['farn', 'gFern'], flocke: ['eiskristall', 'gIce'], dreieck: ['romanesco', 'gRomanesco'] };
 
 export function figureMessage(v: Tv, s: FigureState): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   const n = lineCount(s.figure.id, s.depth);
   if (s.shown < 100) return { text: v.tr(s.figure.id === 'baum' ? 'gDrawingTree' : 'gDrawing', { k: v.fmt.num(Math.floor((n * s.shown) / 100)), n: v.fmt.num(n) }), tone: 'info' };

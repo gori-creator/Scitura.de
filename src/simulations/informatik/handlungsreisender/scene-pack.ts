@@ -16,6 +16,8 @@ export interface PackView {
   compare: boolean;
   wrong: number | null;
   hidden: boolean;
+  /** Verdeckt weiterzugehen versucht. */
+  blocked?: boolean;
 }
 /** Liest die Auswahl; was nicht mehr passt, bleibt draußen. */
 export function readSet(items: readonly Item[], cap: number, raw: string): number[] {
@@ -29,6 +31,7 @@ export function readSet(items: readonly Item[], cap: number, raw: string): numbe
 /** Aufzählung der Gegenstände. */
 export const nameList = (v: Pick<Tv, 'tr'>, items: readonly Item[], set: readonly number[]): string => set.map((i) => v.tr(`i_${items[i]!.key}`)).join(', ');
 export function packMessage(v: Tv, s: PackView): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
   const w = sumW(s.items, s.set);
   const pts = sumV(s.items, s.set);

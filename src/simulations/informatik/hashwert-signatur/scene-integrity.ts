@@ -53,7 +53,7 @@ export function integrityScene(v: View, s: IntegrityState): Scene {
       rows: [
         { label: v.tr('iGot'), value: at(3) ? t.got : null, changed: at(3) && !t.unchanged },
         { label: v.tr('iRef'), value: at(3) ? h(t.reference) : null, mono: true },
-        { label: v.tr('iOwn'), value: at(4) && !(s.hidden && at(5)) ? h(t.computed) : null, mono: true },
+        { label: v.tr('iOwn'), value: at(4) ? (s.hidden ? '?' : h(t.computed)) : null, mono: true },
       ],
     },
     lanes: [

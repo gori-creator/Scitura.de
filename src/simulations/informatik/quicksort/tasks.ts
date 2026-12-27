@@ -128,7 +128,7 @@ export const DEEP: readonly Fact[] = [
   {
     q: txt('Was bringt es, den Pivot zufällig zu wählen?', 'What is the benefit of choosing the pivot at random?'),
     items: [
-      txt('Keine bestimmte Eingabe, etwa eine sortierte Liste, ist von vornherein ungünstig.', 'No particular input, such as a sorted list, is bad from the start.'),
+      txt('Bei verschiedenen Werten ist keine bestimmte Reihenfolge, etwa eine sortierte Liste, von vornherein ungünstig.', 'With different values, no particular order, such as a sorted list, is bad from the start.'),
       txt('Der Pivot landet dann immer genau in der Mitte.', 'The pivot then always lands exactly in the middle.'),
       txt('Der schlechteste Fall ist damit unmöglich.', 'This makes the worst case impossible.'),
     ],

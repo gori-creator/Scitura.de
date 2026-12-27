@@ -105,5 +105,5 @@ export function drawUndo(v: View, r: Rect, s: UndoView): void {
   const x = lw + 26;
   const w = r.w - x - 8;
   drawTile(v, { x, y: 32, w, h: 190 }, s.job === 'erste' ? 'zauberwuerfel' : 'radiergummi');
-  paragraph(v, v.tr('uStory'), x, 232, w, { size: 13.5, maxLines: Math.floor((bottom - 232) / 19) });
+  paragraph(v, v.tr(s.hidden ? 'thinkFirst' : 'uStory'), x, 232, w, { size: 13.5, maxLines: Math.floor((bottom - 232) / 19) });
 }

@@ -42,6 +42,8 @@ export interface RunView {
   centre: number;
   /** Alle Lagen bis zum Ende, für das Band-Zeit-Bild. */
   history: readonly Config[];
+  /** Aufgaben-Link: nächste Regel und Aufgabe des Zustands nicht verraten. */
+  hidden: boolean;
 }
 
 /** Zeichen antippen, um das Wort zu bauen. */
@@ -56,7 +58,7 @@ function table(v: View, x: number, y: number, w: number, s: RunView, rowH: numbe
   const c = s.config;
   const read = readAt(c, c.head);
   return drawTable(v, x, y, w, s.m, {
-    next: ruleFor(s.m, c.q, read) ? { q: c.q, symbol: read } : null,
+    next: !s.hidden && ruleFor(s.m, c.q, read) ? { q: c.q, symbol: read } : null,
     used: c.used ? { q: c.used.q, symbol: c.used.read } : null,
     row: c.q,
     rowH,
@@ -69,7 +71,7 @@ export function drawRun(v: View, r: Rect, s: RunView): void {
   const w = r.w - 2 * pad;
   const title = s.example ? s.example.title[v.lang] : v.tr('ownMachine');
   const task = s.example ? s.example.task[v.lang] : v.tr('ownTask');
-  const role = s.example ? v.tr('nowDoing', { q: stateName(s.m, s.config.q), r: s.example.roles[s.config.q]![v.lang] }) : '';
+  const role = s.example && !s.hidden ? v.tr('nowDoing', { q: stateName(s.m, s.config.q), r: s.example.roles[s.config.q]![v.lang] }) : '';
   const empty = s.m.rules.every((row) => row.every((c) => !c));
   const tape = { centre: s.centre, headAt: s.headAt };
   const status = `${v.tr('state')}: ${stateName(s.m, s.config.q)}   ${v.tr('steps')}: ${s.k}`;
@@ -108,7 +110,7 @@ export function drawRun(v: View, r: Rect, s: RunView): void {
   const room = r.y + r.h - pad - y - 20;
   const rowH = Math.max(20, Math.min(32, (room - 22) / s.m.rules.length));
   y += table(v, x, y, main, s, rowH) + 4;
-  text(v, v.tr('legend'), x, Math.min(r.y + r.h - 6, y + 12), { size: 11.5, color: v.th.muted });
+  text(v, v.tr(s.hidden ? 'legendHidden' : 'legend'), x, Math.min(r.y + r.h - 6, y + 12), { size: 11.5, color: v.th.muted });
   y += 20;
   const free = r.y + r.h - pad - y;
   if (free >= 70) drawHistory(v, { x, y, w: main, h: free }, s.history, s.k);

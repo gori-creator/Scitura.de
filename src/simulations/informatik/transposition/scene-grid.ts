@@ -81,7 +81,7 @@ export function drawGridView(v: View, r: Rect, s: GridState): void {
   const beside = side > 0 && left - tableW >= 150;
   if (beside) drawTile(v, { x: x + tableW + 16, y, w: left - tableW - 16, h: Math.max(100, Math.min(200, h)) }, 'karo');
   y += Math.max(h, beside ? 100 : 0) + 8;
-  if (!rail) y += paragraph(v, v.tr(s.filled ? 'kOrderFilled' : 'kOrder'), x, y, left, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 6;
+  if (!rail) y += paragraph(v, v.tr(s.filled ? 'kOrderFilled' : s.walk.n % s.a.cols ? 'kOrder' : 'kOrderEven'), x, y, left, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 6;
 
   const naive = (nx: number, ny: number, nw: number): number => {
     if (!s.naive) return 0;

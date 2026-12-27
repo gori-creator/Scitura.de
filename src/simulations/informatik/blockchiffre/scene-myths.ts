@@ -74,12 +74,12 @@ export function drawMyths(v: View, r: Rect, s: MythState): void {
     const h = narrow ? 200 : 230;
     meanChart(v, { x, y, w: tw, h }, Array.from({ length: MAX_ROUNDS }, (_, i) => (s.hidden ? null : meanChange(i + 1, 'text'))), 4, false);
     y += h + 6;
-    y += paragraph(v, v.tr('i2Keys'), x, y, tw, { size: 14, weight: 700 }) + 6;
+    if (!s.hidden) y += paragraph(v, v.tr('i2Keys'), x, y, tw, { size: 14, weight: 700 }) + 6;
   } else if (s.which === 3) {
     for (const bits of [16, 32]) {
       box(v, { x, y, w: tw, h: 46 });
       text(v, v.tr('i3Bits', { n: bits }), x + 10, y + 28, { size: 15, weight: 700 });
-      line(v, v.tr('i3Keys', { k: countText(v, bits) }), x + tw - 10, y + 28, tw - 90, { size: 15, align: 'right' });
+      line(v, v.tr('i3Keys', { k: s.hidden && bits === 32 ? '?' : countText(v, bits) }), x + tw - 10, y + 28, tw - 90, { size: 15, align: 'right' });
       y += 52;
     }
     // 2^32 / 2^16 = 2^16
@@ -90,6 +90,7 @@ export function drawMyths(v: View, r: Rect, s: MythState): void {
   } else {
     if (y + tableHeight(4, 21) < r.h) y += linearBlock(v, x, y, tw, { a: DEMO.a, b: DEMO.b, c: DEMO.c, key: DEMO.key, rounds: DEMO.rounds, variant: 'nosub', hidden: s.hidden }) + 8;
   }
-  if (!s.hidden) y += banner(v, 8, y, w, { text: v.tr(`truth${s.which}`), tone: 'ok' }) + 8;
-  photos(v, 8, y, w, r.h - 8, PHOTOS[s.which]!, 180);
+  y += banner(v, 8, y, w, s.hidden ? { text: v.tr('guess'), tone: 'info' } : { text: v.tr(`truth${s.which}`), tone: 'ok' }) + 8;
+  // Verdeckt: Diese Unterschriften verraten die Antwort
+  photos(v, 8, y, w, r.h - 8, PHOTOS[s.which]!.filter((x) => !s.hidden || !['schluessel', 'puzzle', 'siegel'].includes(x.key)), 180);
 }

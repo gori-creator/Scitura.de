@@ -41,11 +41,11 @@ The first solid is always added. The cube with a hole shows this: a box of 40 ×
 | Step | What happens | Volume afterwards |
 |---|---|---|
 | 1: + cylinder (44 mm wide, 50 mm high) | the cup, still solid | 76.0 cm³ |
-| 2: + box | the handle is added | 80.1 cm³ |
-| 3: − box | the hole in the handle | 78.8 cm³ |
-| 4: − cylinder (36 mm wide, from z = 4) | the cup is hollowed out | 32.0 cm³ |
+| 2: + box | the handle is added | 79.9 cm³ |
+| 3: − box | the hole in the handle | 78.6 cm³ |
+| 4: − cylinder (36 mm wide, from z = 4) | the cup is hollowed out | 31.8 cm³ |
 
-The handle reaches a little way into the cup. Because hollowing out comes **last**, this piece is removed too. If the handle comes afterwards, it sticks into the mug. The simulation shows this with a longer handle: in the wrong order 35.9 cm³ are left, in the right order 32.0 cm³.
+The handle reaches a little way into the cup. Because hollowing out comes **last**, this piece is removed too. If the handle comes afterwards, it sticks into the mug. The simulation shows this with a longer handle: in the wrong order 35.6 cm³ are left, in the right order 31.8 cm³.
 
 [Mug step by step](?mode=bauen&bm=tasse&bs=1&bh=1) · [Wrong order](?mode=bauen&bm=tasse&bd=z%2B0,0,0,44,44,50;z-0,0,4,36,36,48;q%2B20,0,10,36,8,30;q-27,0,17,10,12,16&bs=3&va=20&vh=55) · [Rounding the die](?mode=bauen&bm=spielwuerfel&bs=2&bh=1)
 

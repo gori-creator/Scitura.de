@@ -3,7 +3,7 @@
 export const STRINGS = {
   de: {
     canvasRun: 'Zustandsdiagramm eines nichtdeterministischen Automaten mit allen aktiven Zuständen und dem Baum aller Wege',
-    canvasSubset: 'Teilmengenkonstruktion: nichtdeterministischer Automat, Tabelle und wachsender deterministischer Automat',
+    canvasSubset: 'Powerset Construction: nichtdeterministischer Automat, Tabelle und wachsender deterministischer Automat',
     canvasCompare: 'Nichtdeterministischer und deterministischer Automat lesen dasselbe Wort',
     canvasOwn: 'Eigener nichtdeterministischer Automat als Tabelle und Diagramm mit dem daraus gebauten deterministischen Automaten',
     canvasQuiz: 'Übungsaufgabe zu nichtdeterministischen Automaten',
@@ -19,6 +19,7 @@ export const STRINGS = {
     oneState: '1 Zustand',
     states: '{n} Zustände',
 
+    locked: 'Weiter geht es, wenn beide Ergebnisse aufgedeckt sind (unter „Ergebnisse“).',
     rHidden: 'Verfolge selbst alle Wege: Welche Zustände sind nach jedem Zeichen aktiv?',
     rEmpty: 'Kein Zustand ist mehr aktiv: Alle Wege sind in Sackgassen geendet.',
     rStart: 'Vor dem ersten Zeichen aktiv: {m}.',
@@ -142,6 +143,7 @@ export const STRINGS = {
     oneState: '1 state',
     states: '{n} states',
 
+    locked: 'You can step on once both results are revealed (under “Results”).',
     rHidden: 'Follow all paths yourself: which states are active after each symbol?',
     rEmpty: 'No state is active any more: all paths have run into dead ends.',
     rStart: 'Active before the first symbol: {m}.',

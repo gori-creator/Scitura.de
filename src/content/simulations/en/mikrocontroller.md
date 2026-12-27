@@ -122,7 +122,7 @@ Now it gets tricky. In the course **Aired briefly** the window is open at 10:20.
 
 The **fridge** is even trickier. Its compressor runs in an hourly cycle, the temperature swings between 4 and 8 °C. If you measure every 60 minutes, you read **5.8 °C** every time. The values look perfectly calm, but it is not calm. The gap between readings fits the cycle exactly.
 
-Remember: what happens between two readings the controller does not see. Measure often enough to catch short changes too. More in [Analog and digital](../../data-and-encoding/analog-and-digital/).
+Remember: what happens between two readings the controller does not see. Measure often enough to catch short changes too. More in [Analogue and digital](../../data-and-encoding/analog-and-digital/).
 
 [Classroom](?mode=messen&mc=zimmer&me=30&ml=22&mi=1&mw=1) · [Aired briefly](?mode=messen&mc=fenster&me=60&ml=22&mi=1&mw=1) · [Fridge hourly](?mode=messen&mc=kuehlschrank&me=60&ml=7&mi=1&mw=1) · [Fridge every 5 minutes](?mode=messen&mc=kuehlschrank&me=5&ml=7&mi=1&mw=1)
 

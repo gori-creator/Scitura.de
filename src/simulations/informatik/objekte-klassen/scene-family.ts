@@ -16,6 +16,8 @@ export interface FamilyView {
   look: Lookup;
   step: number;
   hidden: boolean;
+  /** Verdeckt weiterzugehen versucht. */
+  blocked?: boolean;
 }
 export function familyView(key: string, who: number, call: number, step: number): Omit<FamilyView, 'hidden'> {
   const fam = familyOf(key);
@@ -36,6 +38,7 @@ export function resultText(v: Tv, fam: Family, who: number, call: number): strin
 const code = (v: Pick<Tv, 'lang'>, s: Pick<FamilyView, 'fam' | 'who' | 'call'>): string => say(`${objectName(s.fam, s.who)}.${callText(s.fam, s.call)}`, v.lang);
 
 export function familyMessage(v: Tv, s: FamilyView): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
   const c = code(v, s);
   if (!s.step) return { text: v.tr('fStart', { c, k: say(s.fam.members[s.who]!.cls, v.lang) }), tone: 'info' };

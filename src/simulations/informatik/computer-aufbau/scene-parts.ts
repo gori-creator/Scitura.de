@@ -42,7 +42,8 @@ export function drawParts(v: View, r: Rect, s: PartsView): void {
   }
   y += paragraph(v, s.hidden ? '?' : tr(`job_${part.id}`), x, y, w, { size: wide ? 14 : 13, maxLines: 5 }) + 8;
   const free = bottom - y;
-  if (free > 84) drawTile(v, { x, y, w, h: free }, photoOf(s.device, part.id), wide ? tr(`pic_${part.id === 'n' && s.device === 'handy' ? 'akku' : part.id}`) : '');
+  // Verdeckt ohne Bildtext: Er verriete oft schon die Rolle
+  if (free > 84) drawTile(v, { x, y, w, h: free }, photoOf(s.device, part.id), wide && !s.hidden ? tr(`pic_${part.id === 'n' && s.device === 'handy' ? 'akku' : part.id}`) : '');
 }
 /** Vereinfachte Zeichnung; jedes Bauteil ist ein Kasten mit Name und Rolle. */
 function drawDevice(v: View, r: Rect, s: PartsView): void {

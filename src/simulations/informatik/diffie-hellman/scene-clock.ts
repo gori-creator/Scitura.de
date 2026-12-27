@@ -117,7 +117,7 @@ function circle(v: View, r: Rect, s: ClockState): void {
       g.restore();
     }
     if (labels) {
-      const t = pointAt(cx, cy, R + 15, p, value);
+      const t = pointAt(cx, cy, R + (value === current ? 20 : 15), p, value);
       text(v, String(value), t.x, t.y + 1, { size: 12, weight: value === current || value === 1 ? 700 : 400, color: value === 0 ? v.th.muted : v.th.text, align: 'center', base: 'middle' });
     }
     if (value > 0) {

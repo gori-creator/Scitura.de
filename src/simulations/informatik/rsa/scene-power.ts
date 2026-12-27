@@ -46,11 +46,11 @@ export function drawPower(v: View, r: Rect, s: PowerState): void {
   const run = fastPower(s.base, s.exp, s.n);
   const h = s.hidden;
   const xs = h && s.secret ? '?' : String(run.exp);
-  let y = title(v, v.tr('wTitle'), x, w, v.tr('stepOf', { i: Math.min(s.step, run.bits.length), n: run.bits.length }));
+  let y = title(v, v.tr('wTitle'), x, w, h ? '' : v.tr('stepOf', { i: Math.min(s.step, run.bits.length), n: run.bits.length }));
   formula(v, `${run.base}^${xs} mod ${run.n} = ${h || s.step < run.bits.length ? '?' : run.result}`, x, y + 24, 20, undefined, w);
   y += 36;
   // Binärschreibweise: ein Kästchen je Bit, darunter der Stellenwert
-  const bits = h && s.secret ? ['?'] : [...run.bits];
+  const bits = h ? ['?'] : [...run.bits];
   y += paragraph(v, v.tr('wBinary', { x: xs }), x, y - 2, w, { size: 12.5, color: v.th.muted }) + 2;
   const bw = Math.min(40, (w - (bits.length - 1) * 4) / bits.length);
   bits.forEach((b, i) => {
@@ -71,11 +71,11 @@ export function drawPower(v: View, r: Rect, s: PowerState): void {
   });
   y += bw >= 22 ? 50 : 36;
   const rows: string[][] = [];
-  if (!(h && s.secret)) {
+  // Verdeckt bleibt die Tabelle leer: Sonst ließen sich die Rechenschritte abzählen
+  if (!h) {
     for (let i = 0; i < Math.min(s.step, run.bits.length); i++) {
       const [sq, mul] = run.ops.filter((o) => o.bit === i);
-      const show = (t: string) => (h ? '?' : t);
-      rows.push([run.bits[i]!, i === 0 ? '–' : `${i === 1 || !h ? sq!.before : '?'}² → ${show(String(sq!.after))}`, mul ? `${h ? '?' : mul.before}·${run.base} → ${show(String(mul.after))}` : '–', show(String(valueAfter(run, i + 1)))]);
+      rows.push([run.bits[i]!, i === 0 ? '–' : `${sq!.before}² → ${sq!.after}`, mul ? `${mul.before}·${run.base} → ${mul.after}` : '–', String(valueAfter(run, i + 1))]);
     }
   }
   y +=

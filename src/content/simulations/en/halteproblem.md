@@ -19,7 +19,7 @@ The answer is one of the most surprising in computer science: **no such checker 
 
 ## Conventions
 
-- Programs are written in a Python-like teaching language and we assume **unlimited memory**: numbers may grow without bound. A real computer with finite memory has only finitely many states. The halting problem is a statement about computing with unlimited memory.
+- Programs are written in a Python-like teaching language and we assume **unlimited memory**: numbers may grow without bound. A real computer with finite memory has only finitely many states, so in principle you could simply wait for a repetition (impossibly long in practice). The halting problem is a statement about computing with unlimited memory.
 - A **step** is a finished assignment or output, a tested condition or a new pass of a `for` loop.
 - The **step limit** ends the simulation, not the program. “Not halted after 200 steps” does not mean “runs forever”.
 
@@ -31,17 +31,23 @@ The answer is one of the most surprising in computer science: **no such checker 
 
 In [Ever larger](?mode=halt&pg=grow&k=200) no state ever repeats, yet it runs forever. Here you need reasoning: x starts at 1 and only grows, so `x > 0` stays true. A property that always holds is an **invariant**.
 
-[Euler’s prime formula](?mode=halt&pg=euler&k=200) looks endless and still halts: only at n = 40 is n² + n + 41 not prime.
+[Euler’s prime formula](?mode=halt&pg=euler&k=200) looks endless and still halts: only at n = 40 is n² + n + 41 not prime. Raise the [step limit to 5000](?mode=halt&pg=euler&lim=5000) and go to the end.
 
 For the [search for an odd perfect number](?mode=halt&pg=odd) nobody knows whether it ever halts. Nobody **knowing** is different from no procedure being **able to exist**.
 
 ### The Collatz sequence
 
-Rule: halve an even number, triple an odd number and add 1, stop at 1. [Start 27](?mode=collatz&cn=27) needs 111 operations and climbs to 9,232. Very many start numbers have been checked, but it is **not proven** for all of them. Collatz is an open question about **one** program, it is **not** a proof that the halting problem is undecidable.
+Rule: halve an even number, triple an odd number and add 1, stop at 1.
+
+- Start 7: 7 → 22 → 11 → 34 → 17 → 52 → 26 → 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1
+- [Start 27](?mode=collatz&cn=27) needs 111 operations and climbs to 9,232.
+- [Start 97](?mode=collatz&cn=97&lg=1) needs 118 operations.
+
+Very many start numbers have been checked, but it is **not proven** that all of them reach 1. So it is open whether the program `while n != 1` always halts. Be careful: Collatz is an open question about **one** program, it is **not** a proof that the halting problem is undecidable.
 
 ### The contradiction
 
-Assume `halts(p, x)` exists and always answers correctly. Then build:
+Assume `halts(p, x)` exists: in finite time it always answers correctly, True or False, whether program p halts on input x. Then you can build:
 
 ```python
 def strange(p):
@@ -52,24 +58,34 @@ def strange(p):
         return
 ```
 
-If `halts(strange, strange)` returns True, strange loops forever. If it returns False, strange halts. Both answers are wrong, so halts does not exist. [Walk through it](?mode=widerspruch&tl=beweis)
+What happens in `strange(strange)`?
 
-In the [diagonal table](?mode=widerspruch&tl=tabelle&sz=4) strange does the opposite of program Pi at position i, so its row is in no row of the table.
+- If `halts(strange, strange)` returns **True** (“halts”), strange enters the endless loop: it does **not** halt.
+- If it returns **False** (“runs forever”), strange returns at once: it **halts**.
+
+Both answers are wrong, yet halts must answer. So halts does not exist. [Walk through it](?mode=widerspruch&tl=beweis)
+
+In the [diagonal table](?mode=widerspruch&tl=tabelle&sz=4&dg=1011010011010010) the programs are the rows and their program texts the inputs (columns). At position i, strange does the opposite of program Pi. So its row cannot equal any row of the table, however you fill it. All programs can be listed one after another (programs are finite texts), but strange fits nowhere in the list. So halts cannot exist.
 
 ### Fool the checker
 
 - **Loop glance:** no loop means it halts, a loop means it runs forever. Counterexample: every program with a loop that still halts.
 - **Patience up to k:** [try k = 100](?mode=pruefer&pc=bound&kb=100&gt=11111111111). Programs that halt later fool it.
-- **Repetition finder:** if it finds no repeated state it guesses “halts”. With growing numbers that is wrong.
+- **Repeat finder:** if it finds no repeated state it guesses “halts”. With growing numbers that is wrong.
 - **Careful checker:** it may say [“don’t know”](?mode=pruefer&pc=careful&kb=100&gt=11111111111). Then it is never wrong, but incomplete.
 
 Every checker that always answers yes or no can be fooled by a suitable `strange`.
 
 ### Classify
 
-**Decidable:** a procedure always answers yes or no. **Solvable but too slow:** the procedure exists but takes astronomically long. **Semi-decidable:** every yes is found eventually, a no may take forever. The **halting problem** is semi-decidable but **not** decidable. **Not even semi-decidable:** for example “Does this program run forever?”. [Sort twelve problems](?mode=klassen)
+- **Decidable:** a procedure always gives the right answer, yes or no (for example “Is this number even?”, “Does the program halt within 1000 steps?”).
+- **Decidable or computable, but too slow in practice:** a procedure exists but takes astronomically long (trying all round trips, 2⁶⁴ − 1 moves with 64 discs).
+- **Semi-decidable:** every yes is found eventually, a no may take forever. The **halting problem** is semi-decidable but **not** decidable.
+- **Not even semi-decidable:** for example “Does this program run forever?” or “Do two programs always do the same?”.
 
-By the **Church–Turing thesis** (a thesis, not a proven theorem) whatever can be computed at all can be computed by a Turing machine.
+[Sort twelve problems](?mode=klassen)
+
+By the **Church–Turing thesis** (a thesis, not a proven theorem) whatever can be computed at all can be computed by a Turing machine. So these limits hold for every programming language and every computer.
 
 ## Tasks
 
@@ -117,7 +133,7 @@ By the **Church–Turing thesis** (a thesis, not a proven theorem) whatever can 
 
 ## Ideas for teaching
 
-- Let the class vote before each run.
+- **Predict:** let the class vote before each run (halts, runs forever, nobody knows). The step limit invites a discussion of what “not halted so far” means.
 - Play the contradiction as a game: one group is `halts` and must answer, another is `strange` and does the opposite.
 - Unplugged: a table of yes/no cards on the board, flip the diagonal and search for a matching row.
 - Address typical misconceptions: “you just have to wait long enough”, “a faster computer will manage it”, “undecidable means nobody knows it for any program”, “it just has not been solved yet”.

@@ -324,7 +324,7 @@ export default defineSimulation({
     /** Stelle des letzten Antippens (für Zahlenstrahl und Diagrammachsen). */
     let lastX = 0;
 
-    const guess: GuessState = { role: 'du', game: newGame(100), tip: 20, line: { x: 0, w: 1 } };
+    const guess: GuessState = { role: 'du', game: newGame(100), tip: 20, line: { x: 0, w: 1 }, hidden: false };
     let secret = 1;
     const cards: CardsState = { deck: makeDeck({ n: 15, seed: 1, sorted: true, animals: false, mayMiss: false, lang: ctx.lang }), open: [], gaveUp: false, help: true, mayMiss: false };
     let run: SearchRun = runSearch('binary', [1], 1);
@@ -442,6 +442,8 @@ export default defineSimulation({
         info = tr(k === 1 ? 'rdGuess1' : 'rdGuess', { k, n: ctx.fmt.num(remaining(guess.game), 0) });
         ctx.setAction('guess', { enabled: !solved(guess.game) });
         ctx.setAction('half', { enabled: !solved(guess.game) });
+        // Höchstzahl als Ergebnis: Nur so gibt es im Aufgabenlink den Knopf „Aufdecken“
+        res = `${tr('gBest')} ${maxBinary(guess.game.max)}`;
       } else if (m === 'karten') info = tr('rdCards', { k: cards.open.length });
       else if (m === 'schritt') {
         info = tr('rdStep', { k: player.index + 1, n: player.length });
@@ -558,6 +560,7 @@ export default defineSimulation({
         const r: Rect = { x: 0, y: 0, w: surface.width, h: surface.height };
         switch (mode()) {
           case 'raten':
+            guess.hidden = ctx.isHidden('res');
             drawGuess(v, r, guess);
             break;
           case 'karten':

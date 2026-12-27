@@ -199,6 +199,8 @@ export default defineSimulation({
     }
     /** Tut, was der Empfänger für richtig hält, auch wenn es falsch ist. */
     function runRepair(): void {
+      // Verdeckt würde das Reparieren die gesuchte Stelle zeigen
+      if (veiled()) return;
       const next = mode() === 'feld' ? repair(grid()) : hamming().out.fix ? toggle(hamming().spots, hamming().out.fix - 1) : null;
       if (next) setSpots(next);
     }

@@ -383,7 +383,7 @@ The sentence is **false**. NP means: a given solution can be checked in polynomi
 
 ## For teachers
 
-**Use:** intended for years 10 to 13. Clinking, counting steps and the doubling test suit an introduction. Big-O notation, the cases and “Find and check” suit a deeper treatment.
+**Use:** intended for grades 10 to 13. Clinking, counting steps and the doubling test suit an introduction. Big-O notation, the cases and “Find and check” suit a deeper treatment.
 
 **Link to educational standards (draft, still to be checked):** the simulation supports justifying best and worst case and comparing algorithms.
 

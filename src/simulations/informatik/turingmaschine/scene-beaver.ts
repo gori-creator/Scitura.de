@@ -7,6 +7,7 @@ import { banner, card, paragraph, text, type Tone, type View } from './common';
 import type { BeaverScore } from './judge';
 import { RECORDS, type Beaver } from './machines';
 import { readAt, ruleFor, type Config, type Machine, type Run } from './model';
+import { onesText, stepsText } from './scene-learn';
 import { drawHistory, drawTable, drawTape, tableHeight } from './tape';
 import { drawTile } from './tiles';
 
@@ -28,15 +29,15 @@ export const onesOf = (c: Pick<Config, 'tape'>): number => [...c.tape].filter((s
 export function beaverMessage(v: Pick<View, 'tr'>, s: Pick<BeaverView, 'run' | 'config' | 'k' | 'hidden'>): { text: string; tone: Tone } {
   const last = s.run.steps.length - 1;
   const r = s.run.result;
-  if (s.k < last) return { text: v.tr('bvRun', { k: s.k, e: onesOf(s.config) }), tone: 'plain' };
+  if (s.k < last) return { text: v.tr('bvRun', { k: s.k, e: onesText(v, onesOf(s.config)) }), tone: 'plain' };
   if (!r.halted) return { text: v.tr('bvLimit', { k: r.count }), tone: 'plain' };
-  return { text: s.hidden ? v.tr('hiddenResult') : v.tr('bvHalt', { k: r.count, e: onesOf(r.last) }), tone: 'ok' };
+  return { text: s.hidden ? v.tr('hiddenResult') : v.tr(r.count === 1 ? 'bvHalt1' : 'bvHalt', { k: r.count, e: onesText(v, onesOf(r.last)) }), tone: 'ok' };
 }
 
-export function ownText(v: Pick<View, 'tr'>, own: BeaverScore): string[] {
+export function ownText(v: Pick<View, 'tr'>, own: BeaverScore, hidden = false): string[] {
   if (own.kind === 'shape') return [v.tr('bvShape')];
   if (own.kind === 'limit') return [v.tr('bvLimit', { k: own.limit })];
-  return [v.tr('bvScore', { n: own.n, s: own.steps, e: own.ones }), ...(own.record ? [v.tr('bvVs', { n: own.n, s: own.record.steps, e: own.record.ones })] : [])];
+  return [v.tr(own.n === 1 ? 'bvScore1' : 'bvScore', { n: own.n, s: stepsText(v, hidden ? '?' : own.steps), e: onesText(v, hidden ? '?' : own.ones) }), ...(own.record ? [v.tr('bvVs', { n: own.n, s: own.record.steps, e: own.record.ones })] : [])];
 }
 
 function table(v: View, x: number, y: number, w: number, s: BeaverView, rowH: number): number {
@@ -50,7 +51,7 @@ function records(v: View, r: Rect, s: BeaverView): void {
   const own = s.beaver === null && s.own;
   text(v, v.tr(own ? 'bvOwn' : 'bvKnown'), r.x + 12, r.y + 20, { size: 13.5, weight: 700 });
   const lines = own
-    ? ownText(v, s.own!)
+    ? ownText(v, s.own!, s.hidden)
     : Object.entries(RECORDS).map(([n, rec]) => v.tr('bvRow', { n, s: s.hidden ? '?' : rec.steps, e: s.hidden ? '?' : rec.ones }));
   let y = r.y + 26;
   for (const line of lines) {

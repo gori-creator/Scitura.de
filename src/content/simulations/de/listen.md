@@ -222,6 +222,8 @@ Die Tabelle zeigt die Schritte bei **n = 100**. Ein Schritt ist: eine Adresse be
 | ersten Wert löschen | 99, O(n) | 1, O(1) |
 | Wert suchen, der nicht vorkommt | 100, O(n) | 100, O(n) |
 
+Beim Suchen zählen hier nur die Vergleiche.
+
 **O(1)** heißt: Der Aufwand bleibt gleich, auch wenn n wächst. **O(n)** heißt: Er wächst höchstens so wie n. Mehr dazu in [Laufzeit und O-Notation](../laufzeit/). **Wichtige Regel:** Bei der Liste zählt das **Suchen der Stelle** mit. Nur wenn du den Knoten davor schon kennst, ist Einfügen billig. Kennst du nur `start`, ist die Liste hier nicht besser als das Feld. Merkt sich die Liste auch ihren letzten Knoten, geht Anfügen ebenfalls schnell. Das gibt es in dieser einfachen Liste nicht.
 
 [Lesen bei n = 100](?mode=vergleich&vj=lesen&vn=100) · [Einfügen mit bekanntem Knoten](?mode=vergleich&vj=bekannt&vn=100) · [Nur start bekannt](?mode=vergleich&vj=stelle&vn=100) · [Hinten anfügen bei n = 1000](?mode=vergleich&vj=hinten&vn=1000)

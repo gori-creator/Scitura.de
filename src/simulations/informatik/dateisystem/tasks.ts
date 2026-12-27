@@ -247,7 +247,7 @@ const kindFacts = fact([
     s: txt('Der absolute Pfad beginnt an der Wurzel. Er gilt darum von jedem Ordner aus.', 'The absolute path starts at the root. So it is valid from every folder.'),
   },
   {
-    q: txt('Zwei Dateien heißen beide bild.jpg. Geht das?', 'Two files are both called bild.jpg. Is that possible?'),
+    q: txt('Zwei Dateien heißen beide bild.jpg. Geht das?', 'Two files are both called picture.jpg. Is that possible?'),
     o: [
       txt('Ja, in verschiedenen Ordnern.', 'Yes, in different folders.'),
       txt('Nein, jeder Name darf nur einmal vorkommen.', 'No, every name may appear only once.'),
@@ -467,7 +467,8 @@ export function makeTask(n: number): Task {
 /* ---------------- Prüfen ---------------- */
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 export function checkTask(task: Task, answer: string): Verdict {
-  const raw = answer.trim();
+  // Eine Einheit hinter der Zahl darf dabeistehen
+  const raw = answer.replace(/(\d)\s*[a-zäöü]+\s*$/i, '$1').trim();
   if (!/^\d+$/.test(raw)) return 'invalid';
   const n = Number(raw);
   if (task.options) return n < 1 || n > task.options.length ? 'invalid' : n - 1 === task.answer ? 'ok' : 'wrong';

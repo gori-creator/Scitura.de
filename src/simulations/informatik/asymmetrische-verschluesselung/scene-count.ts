@@ -77,7 +77,8 @@ export function drawCount(v: View, r: Rect, s: CountState): void {
       text(v, String(i + 1), q.x, q.y + 0.5, { size: pr > 12 ? 12.5 : 11, weight: 700, align: 'center', base: 'middle' });
       if (kind === 'asym' && (rad > 90 || s.n <= 8)) {
         // Schlüsselpaar nach innen versetzt
-        const inner = seat(cx, cy, rad - pr - (rad > 90 ? 17 : 13), s.n, i);
+        const gap = rad > 90 ? 17 + 8 * (Math.abs(q.x - cx) / rad) : 13 + 6 * (Math.abs(q.x - cx) / rad);
+        const inner = seat(cx, cy, rad - pr - gap, s.n, i);
         const size = s.n > 12 ? 11 : rad > 90 ? 17 : 12;
         drawLock(v, inner.x - size * 0.5, inner.y, size, v.th.series[own ? 0 : 3]!, true);
         drawKey(v, inner.x + size * 0.6, inner.y, size, v.th.series[own ? 0 : 3]!);

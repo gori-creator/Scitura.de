@@ -87,7 +87,7 @@ function publicLines(v: View, s: CalcState, e: Exchange): Line[] {
   if (s.step >= 6 && !s.hidden) {
     const x = (e.A * e.B) % e.p;
     out.push({ s: `A · B mod p = ${x}`, strike: x !== e.KA, strong: true });
-    out.push({ s: x === e.KA ? '= K (Zufall)' : '≠ K', muted: true });
+    out.push({ s: x === e.KA ? v.tr('byChance') : '≠ K', muted: true });
   }
   return out;
 }
@@ -156,7 +156,7 @@ function sideCalc(v: View, r: Rect, e: Exchange, side: Side, step: number): numb
   const rowH = 18;
   const chipH = v.compact ? 44 : 30;
   const chips = step >= 5 ? SIDES : SIDES.slice(0, 2);
-  const sum = v.tr('sideCount', { s: run.squarings, m: run.multiplications, e: exp, b: base });
+  const sum = v.tr('sideCount', { s: run.squarings, m: run.multiplications, o: exp - 1 });
   const sumLines = Math.ceil(measure(v, sum, 12.5) / (r.w - 24)) + 1;
   const h = 10 + chipH + 20 + 18 + (run.steps.length + 1) * rowH + sumLines * 17 + 8;
   card(v, { ...r, h }, v.th.series[3]!);

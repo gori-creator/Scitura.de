@@ -83,7 +83,7 @@ export function drawFactor(v: View, r: Rect, s: FactorState): void {
   y += 62;
   const all = loginMessages(s.second, s.scenario);
   all
-    .filter((m) => m.step <= s.step && !(s.hidden && m.step > 2))
+    .filter((m) => m.step <= s.step && !(s.hidden && (m.step > 2 || m.key === 'mWrongPw')))
     .forEach((m, i) => {
       const who = v.tr('p_' + m.from) + ' → ' + v.tr('p_' + m.to);
       const lines = wrap(v, glue(v.tr(m.key)), w - 56, 13, 400);

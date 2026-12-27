@@ -88,7 +88,7 @@ export function makeTask(n: number): DfaTask {
       const abc = e.dfa.alphabet;
       let w = '';
       for (let t = 0; t < 40; t++) {
-        w = word(e.id === 'licht' ? 4 + (round % 2) : 3, abc.join(''));
+        w = word(e.id === 'licht' ? 4 + (Math.floor(round / EVERYDAY.length) % 2) : 3, abc.join(''));
         if (new Set(run(e.dfa, w).path).size >= 3 || (e.states.length === 2 && new Set(w).size === 2)) break;
       }
       const end = run(e.dfa, w).path[w.length]!;
@@ -308,7 +308,7 @@ export function makeTask(n: number): DfaTask {
         ...choice([w, ...fine.slice(0, 3)].map(same), rand),
         mono: true,
         show: l.dfa,
-        question: txt('Hier fehlen Pfeile. Bei welchem Wort landet der Automat im Fehlerzustand?', 'Some arrows are missing here. For which word does the automaton end up in the error state?'),
+        question: txt('Hier ist nicht jeder Pfeil gezeichnet. Bei welchem Wort landet der Automat im Fehlerzustand?', 'Not every arrow is drawn here. For which word does the automaton end up in the error state?'),
         solution: txt(
           `${pathText(l.dfa, w)}. Beim Zeichen Nr. ${at + 1} fehlt der Pfeil. Ab da ist das Wort abgelehnt, egal was noch kommt.`,
           `${pathText(l.dfa, w)}. The arrow for symbol no. ${at + 1} is missing. From then on the word is rejected, whatever follows.`,

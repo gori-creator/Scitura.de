@@ -74,7 +74,7 @@ Die Simulation kann ein kurzes Wort Buchstabe für Buchstabe verschlüsseln (A =
 
 Für 103 sind das 6 Quadrate und 4 Multiplikationen, zusammen **10 statt 102** Rechenschritte. Die Zwischenergebnisse bleiben dabei klein.
 
-[Exponent 103 verfolgen](?mode=potenz&ex=d&st=1) oder [der Exponent 9999](?mode=potenz&p=61&q=53&e=17&m=65&ex=frei&x=9999)
+[Exponent 103 verfolgen](?mode=potenz&m=48&ex=d&st=1) oder [der Exponent 9999](?mode=potenz&p=61&q=53&e=17&m=65&ex=frei&x=9999)
 
 ## Signieren
 

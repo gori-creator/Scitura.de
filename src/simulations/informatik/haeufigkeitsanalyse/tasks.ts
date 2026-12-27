@@ -4,7 +4,7 @@
  * jede Lösung wird aus der Rechenlogik berechnet.
  */
 import { seededRandom } from '../../../sim-core';
-import { ALPHABET, caesar, letterIndex, shiftLetter } from '../../../sim-core/info';
+import { ALPHABET, caesar, count, letterIndex, shiftLetter } from '../../../sim-core/info';
 import { chiSquare, codeShares, letterList, pairList, ranking, txt, type Lang, type Txt } from './model';
 
 export const TASK_COUNT = 12;
@@ -75,19 +75,19 @@ const LANG_FACTS: { q: Txt; right: Txt; wrong: [Txt, Txt, Txt]; why: Txt }[] = [
     q: txt('Welcher Buchstabe ist in langen deutschen Texten der häufigste?', 'Which letter is the most frequent one in long English texts?'),
     right: plain('E'),
     wrong: [plain('N'), plain('S'), plain('A')],
-    why: txt('E hat im Deutschen ungefähr 17 %, N ungefähr 10 %. Das sind Richtwerte.', 'E has about 12.7 % in English, T about 9 %. These are approximate values.'),
+    why: txt('E hat im Deutschen ungefähr 17 %, N ungefähr 10 %. Das sind Richtwerte.', 'E has about 12.7% in English, T about 9%. These are approximate values.'),
   },
   {
     q: txt('Welcher Buchstabe folgt im Deutschen meist auf Platz 2?', 'Which letter usually comes second in English?'),
     right: txt('N', 'T'),
     wrong: [txt('A', 'A'), txt('R', 'N'), txt('X', 'Q')],
-    why: txt('Nach E (etwa 17 %) kommt N mit etwa 10 %.', 'After E (about 12.7 %) comes T with about 9 %.'),
+    why: txt('Nach E (etwa 17 %) kommt N mit etwa 10 %.', 'After E (about 12.7%) comes T with about 9%.'),
   },
   {
     q: txt('Welcher Buchstabe ist im Deutschen sehr selten?', 'Which letter is very rare in English?'),
     right: txt('Q', 'Z'),
     wrong: [txt('N', 'T'), txt('R', 'A'), txt('I', 'O')],
-    why: txt('Q, X und Y liegen weit unter 1 %.', 'Z, Q and X are far below 1 %.'),
+    why: txt('Q, X und Y liegen weit unter 1 %.', 'Z, Q and X are far below 1%.'),
   },
   {
     q: txt('Welche Buchstabenfolge ist im Deutschen besonders häufig?', 'Which pair of letters is especially common in English?'),
@@ -190,7 +190,7 @@ export function makeTask(n: number): FreqTask {
         question: txt('Welcher Buchstabe kommt in diesem Satz am häufigsten vor?', 'Which letter appears most often in this sentence?'),
         solution: both((l) => {
           const [a, b] = top(l);
-          return l === 'de' ? `${a!.item} kommt ${a!.n}-mal vor, ${b!.item} nur ${b!.n}-mal.` : `${a!.item} appears ${a!.n} times, ${b!.item} only ${b!.n} times.`;
+          return l === 'de' ? `${a!.item} kommt ${a!.n}-mal vor, ${b!.item} nur ${b!.n}-mal.` : `${a!.item} appears ${count(a!.n, 'time', 'times')}, ${b!.item} only ${count(b!.n, 'time', 'times')}.`;
         }),
       };
     }
@@ -205,8 +205,8 @@ export function makeTask(n: number): FreqTask {
       return {
         ...base,
         answer,
-        question: txt(`Ein Text hat ${total} Buchstaben, ${letter} kommt ${k}-mal vor. Wie viel Prozent sind das?`, `A text has ${total} letters, ${letter} appears ${k} times. What percentage is that?`),
-        solution: txt(`${k} : ${total} · 100 = ${num(answer, 'de')} %.`, `${k} ÷ ${total} × 100 = ${num(answer, 'en')} %.`),
+        question: txt(`Ein Text hat ${total} Buchstaben, ${letter} kommt ${k}-mal vor. Wie viel Prozent sind das?`, `A text has ${total} letters, ${letter} appears ${count(k, 'time', 'times')}. What percentage is that?`),
+        solution: txt(`${k} : ${total} · 100 = ${num(answer, 'de')} %.`, `${k} ÷ ${total} × 100 = ${num(answer, 'en')}%.`),
       };
     }
     case 4: {
@@ -257,7 +257,7 @@ export function makeTask(n: number): FreqTask {
         question: txt('Welches Buchstabenpaar (innerhalb der Wörter) kommt hier am häufigsten vor?', 'Which pair of letters (inside words) appears most often here?'),
         solution: both((l) => {
           const [a, b] = list(l);
-          return l === 'de' ? `${a!.item}: ${a!.n}-mal, ${b!.item}: ${b!.n}-mal.` : `${a!.item}: ${a!.n} times, ${b!.item}: ${b!.n} times.`;
+          return l === 'de' ? `${a!.item}: ${a!.n}-mal, ${b!.item}: ${b!.n}-mal.` : `${a!.item}: ${count(a!.n, 'time', 'times')}, ${b!.item}: ${count(b!.n, 'time', 'times')}.`;
         }),
       };
     }
@@ -267,10 +267,13 @@ export function makeTask(n: number): FreqTask {
       const d = SHORT.de[i]!;
       const e = SHORT.en[i]!;
       const key = int(3, 22);
-      const at = int(0, 2);
+      // Stelle so wählen, dass mindestens drei Antworten übrig bleiben
+      const first = int(0, 2);
+      const optsAt = (p: number) => [txt(d.word, e.word), ...d.wrong.map((w, k) => txt(w, e.wrong[k]!))].filter((o, k) => k === 0 || (o.de[p] !== d.word[p] && o.en[p] !== e.word[p]));
+      const at = [first, (first + 1) % 3, (first + 2) % 3].find((p) => optsAt(p).length >= 3) ?? first;
       return {
         ...base,
-        ...choice([txt(d.word, e.word), ...d.wrong.map((w, k) => txt(w, e.wrong[k]!))].filter((o, k) => k === 0 || (o.de[at] !== d.word[at] && o.en[at] !== e.word[at])), rand),
+        ...choice(optsAt(at), rand),
         mono: true,
         question: both((l) => {
           const w = l === 'de' ? d.word : e.word;
@@ -311,7 +314,7 @@ export function makeTask(n: number): FreqTask {
           `Nur zwei Buchstaben. Erwartet: X ${exp[0]}-mal, Y ${exp[1]}-mal. Gezählt: X ${counted[0]}-mal, Y ${counted[1]}-mal. Berechne den Abstand: Summe über (gezählt − erwartet)² : erwartet.`,
           `Only two letters. Expected: X ${exp[0]} times, Y ${exp[1]} times. Counted: X ${counted[0]} times, Y ${counted[1]} times. Compute the distance: sum of (counted − expected)² ÷ expected.`,
         ),
-        solution: both((l) => `(${counted[0]} − ${exp[0]})² : ${exp[0]} + (${counted[1]} − ${exp[1]})² : ${exp[1]} = ${num((counted[0]! - exp[0]!) ** 2 / exp[0]!, l)} + ${num((counted[1]! - exp[1]!) ** 2 / exp[1]!, l)} = ${num(whole, l)}.`),
+        solution: both((l) => `(${counted[0]} − ${exp[0]})² ${l === 'de' ? ':' : '÷'} ${exp[0]} + (${counted[1]} − ${exp[1]})² ${l === 'de' ? ':' : '÷'} ${exp[1]} = ${num((counted[0]! - exp[0]!) ** 2 / exp[0]!, l)} + ${num((counted[1]! - exp[1]!) ** 2 / exp[1]!, l)} = ${num(whole, l)}.`),
       };
     }
     case 10: {
@@ -361,7 +364,7 @@ export function makeTask(n: number): FreqTask {
 
 /** Antwort prüfen: Auswahl als Nummer 1 … n, sonst eine Zahl (Komma oder Punkt). */
 export function checkTask(task: FreqTask, input: string): 'ok' | 'wrong' | 'invalid' {
-  const s = input.trim().replace(',', '.');
+  const s = input.trim().replace(/\s*%$/, '').replace(',', '.');
   if (!/^\d{1,6}(\.\d{1,2})?$/.test(s)) return 'invalid';
   const x = Number(s);
   if (task.options) {

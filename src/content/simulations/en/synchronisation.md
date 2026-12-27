@@ -54,7 +54,7 @@ monitor Account:
         balance = old + amount
 ```
 
-`monitor` is not a word of the Python language; the notation is only modelled on it.
+`monitor` is not a word of the Python language; the notation is only modelled on it. Many languages offer a keyword or objects that lock a method instead.
 
 Not every lock helps:
 
@@ -71,7 +71,7 @@ A **semaphore** is a counter with two indivisible operations:
 - **P** (also `wait` or `acquire`): if the counter is greater than 0, it goes down by 1. Otherwise the thread waits.
 - **V** (also `signal` or `release`): if someone is waiting, that thread is woken. Otherwise the counter goes up by 1.
 
-In this simulation the counter **never becomes negative**; waiting threads stand in a queue and are served in the order of arrival. Some books count the waiting threads as negative values instead. Not every library guarantees the order.
+In this simulation the counter **never becomes negative**; waiting threads stand in a queue and are served in the order of arrival. Some books count the waiting threads as negative values instead. Both notations describe the same thing. Not every library guarantees the order.
 
 ### Car park
 
@@ -124,7 +124,7 @@ Five philosophers sit around a table with one fork between each two plates. Each
 
 Concurrent threads on a single core need protection too, because a switch can happen in the middle of a change.
 
-In the view “Comparison” the threads share 24 time units of work. Each thread costs 2 units of set-up. Part of the work lies in the critical section. So more threads are not always faster, and with 100 % locked all work one after another. If a share s of the work lies in the critical section, the time cannot fall below s even with any number of cores (Amdahl’s law).
+In the view “Comparison” the threads share 24 time units of work. Each thread costs 2 units of set-up. Part of the work lies in the critical section. So more threads are not always faster, and with 100% locked all work one after another. If a share s of the work lies in the critical section, the time cannot fall below this share of the time of a single thread, even with any number of cores (Amdahl’s law).
 
 [Many threads](?mode=vergleich&th=8&co=4&sh=25) · [Everything locked](?mode=vergleich&th=4&co=4&sh=100) · [Lock left out](?mode=vergleich&th=4&co=4&sh=50&ns=1)
 
@@ -212,7 +212,7 @@ Each thread in the cycle waits for a lock that only another waiting thread can r
 
 <details><summary>Show the solution</summary>
 
-20 + 80 : 4 = 40 s. With any number of cores at least 20 s.
+20 + 80 ÷ 4 = 40 s. With any number of cores at least 20 s.
 
 </details>
 

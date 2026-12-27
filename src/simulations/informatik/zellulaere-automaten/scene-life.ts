@@ -13,6 +13,8 @@ export interface LifeState {
   list: readonly Grid[];
   look: Look;
   hidden: boolean;
+  /** Verdeckt wurde „Nächster Schritt“ oder „Abspielen“ versucht. */
+  held?: boolean;
 }
 let memo: { key: string; list: Grid[] } = { key: '', list: [] };
 export function lifeState(id: PatternId, edge: Edge, n: number, hidden = false): LifeState {
@@ -27,6 +29,7 @@ export function shiftText(v: Tv, dx: number, dy: number): string {
   return v.tr(dx && dy ? 'mvDiag' : dx ? 'mvRow' : 'mvCol', { d: v.tr(d === 1 ? 'oneCell' : 'manyCells', { d }) });
 }
 export function lifeMessage(v: Tv, s: LifeState): Message {
+  if (s.hidden && s.held) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden || s.n === 0) return { text: v.tr(`gAsk_${s.id}`), tone: 'info' };
   const k = alive(s.list[s.n]!);
   const head = v.tr(k === 1 ? 'gLineOne' : 'gLine', { n: s.n, k });

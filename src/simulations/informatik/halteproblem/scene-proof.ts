@@ -12,6 +12,8 @@ export interface ProofView {
   guess: Guess;
   k: number;
   hidden: boolean;
+  /** Weitergehen war gesperrt, weil die Lösung verdeckt ist. */
+  blocked?: boolean;
 }
 
 /** Mit verdeckter Lösung endet der Beweis bei der Frage. */
@@ -92,7 +94,7 @@ export function drawProof(v: View, r: Rect, s: ProofView): void {
   const tone: Tone = k >= 5 ? 'no' : 'plain';
   const code = (cx: number, cy: number, cw: number, ch: number) => drawCodePanel(v.g, v.th, { x: cx, y: cy, w: cw, h: ch, lines: STRANGE_CODE, active: step.line, size: 14 });
   const count = v.tr('proofStep', { k: k + 1, n: steps.length });
-  const note = s.hidden && s.k >= HIDDEN_END ? v.tr('hidProof') : '';
+  const note = s.hidden && s.blocked ? v.tr('locked') : s.hidden && s.k >= HIDDEN_END ? v.tr('hidProof') : '';
 
   if (v.compact) {
     let y = r.y + 4;

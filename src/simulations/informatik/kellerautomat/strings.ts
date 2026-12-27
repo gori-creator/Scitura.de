@@ -41,6 +41,7 @@ const T = {
   rStuck: ['Keine Regel für ({q}, {a}, {x}): Der Automat bleibt stecken, abgelehnt.', 'No rule for ({q}, {a}, {x}): the machine is stuck, rejected.'],
   rLimit: ['Angehalten nach {n} Schritten (Grenze der Simulation).', 'Stopped after {n} steps (limit of the simulation).'],
   hiddenResult: ['Fertig. Das Ergebnis ist verdeckt.', 'Finished. The result is hidden.'],
+  stopped: ['angehalten nach {n} Schritten', 'stopped after {n} steps'],
   accepted: ['angenommen', 'accepted'],
   rejected: ['abgelehnt', 'rejected'],
   equalCount: ['Gleich viele Klammern auf und zu, trotzdem falsch: Die Reihenfolge zählt.', 'As many opening as closing brackets, still wrong: the order matters.'],
@@ -87,6 +88,7 @@ const T = {
 
   abcTitle: ['Auch der Kellerautomat hat Grenzen: aⁿbⁿcⁿ', 'The pushdown automaton has limits too: aⁿbⁿcⁿ'],
   abcText: ['Der Keller vergleicht zwei Anzahlen. Beim Wegnehmen ist die erste verbraucht, für die dritte bleibt nichts.', 'The stack compares two counts. Taking away uses up the first one, nothing is left for the third.'],
+  abcVeiled: ['Wähle einen Versuch, setze Wörter ein und lass ihn laufen. Behandelt er jedes Wort richtig?', 'Choose an attempt, insert words and let it run. Does it handle every word correctly?'],
   abcCounter: ['Kürzestes falsch behandeltes Wort: {w}. Richtig wäre „{r}“, der Automat sagt „{a}“.', 'Shortest wrongly handled word: {w}. Correct would be “{r}”, the machine says “{a}”.'],
   abcUse: ['Gegenbeispiel einsetzen', 'Insert counterexample'],
   abcTm: ['Eine Turingmaschine darf hin und her laufen und überschreiben. Sie erkennt aⁿbⁿcⁿ.', 'A Turing machine may move back and forth and overwrite. It recognises aⁿbⁿcⁿ.'],
@@ -122,8 +124,8 @@ const T = {
   vFree: ['Freies Bauen: Probiere deinen Automaten in „Schritt für Schritt“.', 'Free building: try your machine in “Step by step”.'],
   vOk: ['Geschafft: alle {n} Wörter richtig.', 'Solved: all {n} words are correct.'],
   vWrong: ['Gegenbeispiel {w}: Der Automat sagt „{a}“, richtig ist „{r}“.', 'Counterexample {w}: the machine says “{a}”, correct is “{r}”.'],
-  vLimit: ['Bei {w} läuft der Automat ohne Ende (ε-Schleife).', 'For {w} the machine runs forever (ε loop).'],
-  vHidden: ['Geprüft wird erst ohne „Ergebnisse verdecken“.', 'Testing is shown when results are not hidden.'],
+  vLimit: ['Bei {w} wurde der Automat an der Schrittgrenze angehalten. Prüfe die ε-Regeln auf eine Schleife.', 'On {w} the machine was stopped at the step limit. Check the ε rules for a loop.'],
+  vHidden: ['Die Prüfung erscheint nach „Aufdecken“ (unter „Ergebnisse“).', 'The test appears after “Reveal” (under “Results”).'],
   watch: ['Ansehen', 'Watch'],
 
   defTitle: ['Aufbau: M = (Q, Σ, Γ, δ, q0, #, F)', 'Structure: M = (Q, Σ, Γ, δ, q0, #, F)'],

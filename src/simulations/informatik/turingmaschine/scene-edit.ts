@@ -7,7 +7,7 @@ import type { Rect } from '../../../sim-core';
 import { banner, buttonRow, heading, paragraph, text, type Button, type Tone, type View } from './common';
 import { CHECK_LENGTH, CHECK_LIMIT, type Goal, type Verdict } from './judge';
 import { columns, MOVES, show, showTape, stateName, type Machine, type Run } from './model';
-import { outcome } from './scene-learn';
+import { outcome, stepsText } from './scene-learn';
 import { inputAlphabet, wordButtons } from './scene-run';
 import { drawHistory, drawTable, drawTape } from './tape';
 import { drawTile } from './tiles';
@@ -22,6 +22,9 @@ export interface EditView {
   note: string;
   hidden: boolean;
 }
+
+/** Bleibt das Prüfergebnis verdeckt? Leere Tabelle und freies Bauen verraten nichts. */
+export const veiled = (hidden: boolean, verdict: Verdict): boolean => hidden && verdict.kind !== 'empty' && verdict.kind !== 'free';
 
 export function verdictText(v: Pick<View, 'tr'>, verdict: Verdict, goal: Goal): { text: string; tone: Tone } {
   switch (verdict.kind) {
@@ -76,12 +79,12 @@ export function drawEdit(v: View, r: Rect, s: EditView): void {
   const pad = 8;
   const x = r.x + pad;
   const w = r.w - 2 * pad;
-  const msg = s.note ? { text: s.note, tone: 'plain' as Tone } : verdictText(v, s.verdict, s.goal);
+  const msg = s.note ? { text: s.note, tone: 'plain' as Tone } : veiled(s.hidden, s.verdict) ? { text: v.tr('vHidden'), tone: 'plain' as Tone } : verdictText(v, s.verdict, s.goal);
   const alphabet = s.goal.id === 'frei' ? inputAlphabet(s.m) : s.goal.input;
   const res = outcome(v, { kind: s.goal.kind }, s.run.result);
-  const summary = `${s.word || 'ε'}: ${s.run.result.count} ${v.tr('steps')}, ${s.hidden ? '?' : res.text}`;
+  const summary = `${s.word || 'ε'}: ${stepsText(v, s.run.result.count)}, ${s.hidden ? '?' : res.text}`;
   const marks = { selected: s.selected, stateHits: true, cellHits: true };
-  const counter = s.verdict.kind === 'wrong' || s.verdict.kind === 'limit' ? s.verdict.word : null;
+  const counter = !s.hidden && (s.verdict.kind === 'wrong' || s.verdict.kind === 'limit') ? s.verdict.word : null;
 
   if (v.compact) {
     let y = r.y + 4;

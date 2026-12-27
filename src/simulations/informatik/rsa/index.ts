@@ -66,8 +66,8 @@ export default defineSimulation({
       default: 'zahl',
       visibleIf: (v) => v.mode === 'verschluesseln',
     },
-    { key: 'p', type: 'number', label: L('Primzahl p', 'Prime p'), min: 2, max: P_MAX, step: 1, default: 11, visibleIf: usesKey },
-    { key: 'q', type: 'number', label: L('Primzahl q', 'Prime q'), min: 2, max: P_MAX, step: 1, default: 13, visibleIf: usesKey },
+    { key: 'p', type: 'number', label: L('Primzahl p', 'Prime p'), min: 2, max: P_MAX, step: 1, default: 11, spoiler: true, visibleIf: usesKey },
+    { key: 'q', type: 'number', label: L('Primzahl q', 'Prime q'), min: 2, max: P_MAX, step: 1, default: 13, spoiler: true, visibleIf: usesKey },
     { key: 'e', type: 'number', label: L('Öffentlicher Exponent e', 'Public exponent e'), min: 2, max: E_MAX, step: 1, default: 7, visibleIf: usesKey },
     { key: 'm', type: 'number', label: L('Zahl m', 'Number m'), min: 0, max: M_MAX, step: 1, default: 4, help: L('Gültig ist 0 bis n − 1. Größere Zahlen gehen schief, das darfst du ausprobieren.', 'Valid is 0 to n − 1. Larger numbers go wrong, try it.'), visibleIf: usesMessage },
     { key: 'tx', type: 'text', label: L('Kurzer Text', 'Short text'), default: 'ANNA', maxLength: TEXT_MAX + 4, visibleIf: (v) => v.mode === 'verschluesseln' && v.wy === 'text' },
@@ -153,12 +153,16 @@ export default defineSimulation({
     let keySig = '';
     /** Zeit im laufenden Schritt; `null`, solange nicht abgespielt wird. */
     let clockT: number | null = null;
+    /** Verdeckt weitergeklickt: Die Meldung sagt, wie es weitergeht. */
+    let blocked = false;
     let task: RsaTask = makeTask(1);
     let qVerdict: 'ok' | 'wrong' | 'invalid' | null = null;
     let qTries = 0;
     const score = { right: 0, total: 0, streak: 0 };
 
     const veiled = () => ctx.isHidden('res');
+    /** Hier verrät schon die Zahl der Schritte die Lösung (Versuche, Rechenschritte). */
+    const countsSteps = () => mode() === 'potenz' || mode() === 'angriff';
     const check = (): KeyCheck => checkKey(clampInt(p.p, 2, P_MAX, 11), clampInt(p.q, 2, P_MAX, 13), clampInt(p.e, 2, E_MAX, 7));
     const num = () => clampInt(p.m, 0, M_MAX, 4);
 
@@ -196,6 +200,7 @@ export default defineSimulation({
 
     /** Meldung der aktuellen Ansicht (auch für Bildschirmleser). */
     function message(): string {
+      if (blocked && veiled()) return tr('locked');
       const m = mode();
       if (m === 'ueben') return tr('qScore', { k: score.right, n: score.total, s: score.streak });
       const c = check();
@@ -208,7 +213,17 @@ export default defineSimulation({
       return mythMessage(tv, mythState());
     }
 
+    /** Gesperrt, solange die Schritte die Lösung verraten würden. */
+    function lock(): boolean {
+      if (!veiled() || !countsSteps()) return false;
+      blocked = true;
+      ctx.clock.pause();
+      clockT = null;
+      ctx.announce(message());
+      return true;
+    }
     function goTo(k: number): void {
+      if (lock()) return;
       const next = Math.max(1, Math.min(length(), k));
       if (next !== step() || Number(p.st) !== next) ctx.set({ st: String(next) });
       ctx.announce(`${tr('stepOf', { i: next, n: length() })}: ${message()}`);
@@ -216,6 +231,7 @@ export default defineSimulation({
 
     /* ---------------- Antippen ---------------- */
     function tap(id: string): void {
+      blocked = false;
       if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
       else if (id.startsWith('gz')) ctx.set({ gz: TARGET_IDS.find((t) => t === id.slice(2)) ?? 'eigen', st: '1' });
       else if (id.startsWith('ir')) ctx.set({ ir: Number(id.slice(2)) });
@@ -239,6 +255,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const done = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || done) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -261,12 +278,12 @@ export default defineSimulation({
       if (m === 'verschluesseln') {
         if (p.wy === 'text') return encryptText(key, String(p.tx)).map((l) => l.cipher).join(' ') || null;
         const run = cryptRun(key, num());
-        return step() >= CRYPT_STEPS || veiled() ? `c = ${run.c}, c^d mod n = ${run.back}` : null;
+        return step() >= CRYPT_STEPS || veiled() ? `c = ${run.c}, cᵈ mod n = ${run.back}` : null;
       }
       if (m === 'potenz') {
         const s = powerState();
         const run = fastPower(s.base, s.exp, s.n);
-        return s.step >= run.bits.length || veiled() ? `${run.result} (${run.ops.length})` : null;
+        return s.step >= run.bits.length || veiled() ? tr('wRes', { r: run.result, k: run.ops.length }) : null;
       }
       if (m === 'signieren') return step() >= SIGN_STEPS || veiled() ? signMessage(tv, { ...signState(), step: SIGN_STEPS, hidden: false }).text : null;
       if (m === 'angriff') {
@@ -290,6 +307,7 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
+        blocked = false;
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         // Andere Ansicht oder andere Zahlen: Der Ablauf zeigt wieder das Ende
@@ -307,6 +325,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'first' || id === 'prev' || id === 'next' || id === 'last') {
           ctx.clock.pause();
           clockT = null;
@@ -322,6 +341,10 @@ export default defineSimulation({
       tick(dt) {
         if (!hasSteps(p)) {
           ctx.clock.pause();
+          return;
+        }
+        if (lock()) {
+          refresh();
           return;
         }
         if (clockT === null) {
@@ -341,11 +364,17 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         clockT = null;
         if (hasSteps(p)) goTo(1);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange(hidden) {
+        blocked = false;
+        // Aufgedeckt: das Ende zeigen, sonst fehlt das Ergebnis noch
+        if (!hidden && hasSteps(p)) ctx.set({ st: '99' });
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

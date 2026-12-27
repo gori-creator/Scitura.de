@@ -104,7 +104,7 @@ export function drawTtt(v: View, r: Rect, s: TttState): void {
   const x = info.x + (wide ? 14 : 0);
   const w = info.w - (wide ? 28 : 0);
   let y = info.y + (wide ? 12 : 0);
-  if (s.rate) y += paragraph(v, v.tr('tttLegend'), x, y, w, { size: 12.5, color: v.th.muted }) + 4;
+  if (s.rate && !s.hidden) y += paragraph(v, v.tr('tttLegend'), x, y, w, { size: 12.5, color: v.th.muted }) + 4;
   const verdict = s.rate ? tttVerdict(v, s) : v.tr('tttNoRate');
   if (verdict) y += paragraph(v, verdict, x, y, w, { size: wide ? 15 : 13, weight: 700 }) + 6;
   if (!s.hidden && !isOver(s.board)) y += paragraph(v, v.tr('tttSearched', { n: v.fmt.num(searchCount(s.board)), f: freeCells(s.board).length }), x, y, w, { size: 12.5 }) + 8;

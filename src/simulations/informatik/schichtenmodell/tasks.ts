@@ -3,7 +3,7 @@
  * erhöhtem Niveau. Fälle und Zahlen wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell.
  */
-import { joinThousands, seededRandom } from '../../../sim-core';
+import { formatNumber, joinThousands, seededRandom } from '../../../sim-core';
 import {
   DST_IP,
   ETH_HEADER,
@@ -63,7 +63,7 @@ function choice(items: readonly Txt[], rand: Rand): { options: Txt[]; answer: nu
 
 const same = (s: string): Txt => txt(s, s);
 const layerOptions = (): Txt[] => LAYERS.map((l) => l.name);
-const deNum = (n: number, lang: 'de' | 'en'): string => n.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US');
+const deNum = (n: number, lang: 'de' | 'en'): string => formatNumber(n, lang);
 const both = (make: (n: (v: number) => string) => string): Txt => txt(make((v) => deNum(v, 'de')), make((v) => deNum(v, 'en')));
 
 /** 1: Kopffeld → Schicht. */
@@ -100,7 +100,7 @@ function orderTask(rand: Rand): Body {
   const cases: { q: Txt; right: Txt; why: Txt }[] = [
     { q: txt('Der Sender hat die Nachricht geschrieben. Was fügt er als Erstes davor?', 'The sender has written the message. What does it add in front first?'), right: T, why: txt('Von oben nach unten: zuerst die Transportschicht.', 'From top to bottom: the transport layer comes first.') },
     { q: txt('Der Sender hat den Transportkopf davorgesetzt. Was kommt als Nächstes?', 'The sender has added the transport header. What comes next?'), right: I, why: txt('Nach dem Transport folgt die Internetschicht.', 'After transport comes the internet layer.') },
-    { q: txt('Der Sender hat den IP-Kopf davorgesetzt. Was kommt als Nächstes?', 'The sender has added the IP header. What comes next?'), right: L, why: txt('Zuletzt die Netzzugangsschicht, mit Kopf und Prüfsumme.', 'Last the network access layer, with header and check sum.') },
+    { q: txt('Der Sender hat den IP-Kopf davorgesetzt. Was kommt als Nächstes?', 'The sender has added the IP header. What comes next?'), right: L, why: txt('Zuletzt die Netzzugangsschicht, mit Kopf und Prüfsumme.', 'Last the network access layer, with header and checksum.') },
     { q: txt('Der Empfänger bekommt den Rahmen. Was nimmt er zuerst ab?', 'The receiver gets the frame. What does it remove first?'), right: L, why: txt('Auspacken geht in umgekehrter Reihenfolge: außen zuerst.', 'Unpacking goes in reverse order: outermost first.') },
     { q: txt('Der Empfänger hat den Rahmenkopf abgenommen. Was nimmt er als Nächstes ab?', 'The receiver has removed the frame header. What does it remove next?'), right: I, why: txt('Unter dem Rahmenkopf liegt der IP-Kopf.', 'Below the frame header lies the IP header.') },
     { q: txt('Der Empfänger hat den IP-Kopf abgenommen. Was nimmt er als Nächstes ab?', 'The receiver has removed the IP header. What does it remove next?'), right: T, why: txt('Dann folgt der Transportkopf; danach liegt die Nachricht frei.', 'Then the transport header follows; after that the message is free.') },
@@ -155,7 +155,7 @@ function choiceTask(rand: Rand): Body {
     { q: txt('Dein Rechner fragt nach der IP-Adresse zu www.example.', 'Your computer asks for the IP address of www.example.'), right: UDPQ, why: txt('DNS nutzt meist UDP; bleibt die Antwort aus, fragt man erneut.', 'DNS mostly uses UDP; if no answer comes, ask again.') },
   ];
   const c = pick(cases, rand);
-  return { question: c.q, ...choice([c.right, ...[TCP, UDP, UDPQ].filter((o) => o !== c.right)], rand), solution: c.why };
+  return { question: txt(`${c.q.de} Was passt am besten?`, `${c.q.en} What fits best?`), ...choice([c.right, ...[TCP, UDP, UDPQ].filter((o) => o !== c.right)], rand), solution: c.why };
 }
 
 /** 7: Adressen auf einem Abschnitt. */
@@ -213,8 +213,8 @@ function sizeTask(rand: Rand): Body {
   const P = t.toUpperCase();
   return {
     question: txt(
-      `Ein Rahmen trägt ${d} B Nutzdaten über ${P}. Kopfgrößen: Ethernet 14 B und Prüfsumme 4 B, IPv4 20 B, ${P} ${h} B. Wie viele Byte hat der ganze Rahmen?`,
-      `A frame carries ${d} B of payload over ${P}. Header sizes: Ethernet 14 B and check sum 4 B, IPv4 20 B, ${P} ${h} B. How many bytes does the whole frame have?`,
+      `Ein Rahmen trägt ${deNum(d, 'de')} B Nutzdaten über ${P}. Kopfgrößen: Ethernet 14 B und Prüfsumme 4 B, IPv4 20 B, ${P} ${h} B. Wie viele Byte hat der ganze Rahmen?`,
+      `A frame carries ${deNum(d, 'en')} B of payload over ${P}. Header sizes: Ethernet 14 B and checksum 4 B, IPv4 20 B, ${P} ${h} B. How many bytes does the whole frame have?`,
     ),
     options: null,
     answer: total,
@@ -238,11 +238,11 @@ function shareTask(rand: Rand): Body {
   return {
     question: txt(
       `Ein Rahmen trägt ${d} B Nutzdaten über ${P}. Alles andere (Ethernet 14 + 4, IPv4 20, ${P} ${transportHeader(t)}) sind ${h} B. Wie viel Prozent des Rahmens sind Köpfe? Runde auf ganze Prozent.`,
-      `A frame carries ${d} B of payload over ${P}. Everything else (Ethernet 14 + 4, IPv4 20, ${P} ${transportHeader(t)}) is ${h} B. What percentage of the frame are headers? Round to whole percent.`,
+      `A frame carries ${d} B of payload over ${P}. Everything else (Ethernet 14 + 4, IPv4 20, ${P} ${transportHeader(t)}) is ${h} B. What percentage of the frame is headers? Round to whole percent.`,
     ),
     options: null,
     answer: share,
-    solution: txt(`${h} : (${d} + ${h}) = ${h} : ${d + h} ≈ ${share} %`, `${h} : (${d} + ${h}) = ${h} : ${d + h} ≈ ${share} %`),
+    solution: txt(`${h} : (${d} + ${h}) = ${h} : ${d + h} ≈ ${share} %`, `${h} ÷ (${d} + ${h}) = ${h} ÷ ${d + h} ≈ ${share}%`),
   };
 }
 
@@ -261,8 +261,8 @@ function framesTask(rand: Rand): Body {
     options: null,
     answer: o.count,
     solution: txt(
-      `${deNum(bytes, 'de')} : ${deNum(size, 'de')} ≈ ${(bytes / size).toLocaleString('de-DE', { maximumFractionDigits: 2 })}, aufgerundet ${o.count} Rahmen. Der letzte ist nur teilweise gefüllt.`,
-      `${deNum(bytes, 'en')} : ${deNum(size, 'en')} ≈ ${(bytes / size).toLocaleString('en-US', { maximumFractionDigits: 2 })}, rounded up ${o.count} frames. The last one is only partly filled.`,
+      `${deNum(bytes, 'de')} : ${deNum(size, 'de')} ≈ ${formatNumber(bytes / size, 'de')}, aufgerundet ${o.count} Rahmen. Der letzte ist nur teilweise gefüllt.`,
+      `${deNum(bytes, 'en')} ÷ ${deNum(size, 'en')} ≈ ${formatNumber(bytes / size, 'en')}, rounded up ${o.count} frames. The last one is only partly filled.`,
     ),
   };
 }

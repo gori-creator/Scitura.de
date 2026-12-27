@@ -3,7 +3,7 @@ import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { heading, measure, text, type View } from './common';
 import { analog, axes, dots, levelLines, plotRect, stairs, xAt, yAt } from './chart';
 import { badColor, footer, titleRow, valueRows, type Message, type Tv } from './parts';
-import { withUnit } from './scene-sample';
+import { unitOf, withUnit } from './scene-sample';
 import { codeOf, levelOf, levels, levelValue, SCALES, sampleCurve, stepOf, type Curve } from './signal';
 import { drawTile } from './tiles';
 
@@ -27,7 +27,7 @@ export function quantView(curve: Curve, n: number, k: number, bits: number): Omi
   return { curve, bits, samples, ks, values, k: Math.min(n, Math.max(1, k)) - 1, worst: Math.max(...samples.map((u, i) => Math.abs(u - values[i]!))) * span };
 }
 /** Differenz auf der Skala mit Einheit. */
-export const gapText = (tv: Tv, curve: Curve, x: number): string => `${tv.fmt.num(x, curve === 'herz' ? 3 : 2)} ${SCALES[curve].unit}`;
+export const gapText = (tv: Tv, curve: Curve, x: number): string => `${tv.fmt.num(x, curve === 'herz' ? 3 : 2)}${unitOf(tv, curve)}`;
 
 export function quantMessage(tv: Tv, s: QuantView): Message {
   const { tr } = tv;

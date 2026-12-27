@@ -2,9 +2,9 @@ import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTar
 import { fill } from '../../../sim-core/info';
 import type { Lang, View } from './common';
 import { ALG_NAMES, DEFAULT_ROWS, MAX_PROCS, MIN_PROCS, NAMES } from './data';
-import { ALGS, metrics, simulate, type Alg, type Proc } from './model';
+import { ALGS, metrics, multiCore, simulate, type Alg, type Proc } from './model';
 import { PRESETS } from './presets';
-import { compareMessage, drawCompare, type CompareState } from './scene-compare';
+import { bestAlgs, compareMessage, compareRows, drawCompare, type CompareState } from './scene-compare';
 import { drawFair, fairMessage, FAIR_TOPICS, hungerRun, illusionRun, SLOW, type FairState, type FairTopic } from './scene-fair';
 import { drawMyths, MYTHS, mythMessage, type MythState } from './scene-myths';
 import { drawNumbers, numberMessage, METRIC_KEYS, runFor, type MetricKey, type NumberState } from './scene-numbers';
@@ -199,6 +199,8 @@ export default defineSimulation({
     let hits: { id: string; r: Rect; label?: string }[] = [];
     let keySig = '';
     let clockT: number | null = null;
+    /** „Weiter“ im verdeckten Zustand versucht: Die Meldung sagt, wie es weitergeht. */
+    let blocked = false;
     let task: Task = makeTask(1);
     let verdict: Verdict | null = null;
     let tries = 0;
@@ -248,12 +250,24 @@ export default defineSimulation({
       if (m === 'ablauf') return summary(metrics(ablaufRun()));
       if (m === 'zahlen') return summary(metrics(runFor(numberState())));
       if (m === 'scheibe') return summary(metrics(simulate(procsFrom(p), { alg: 'rr', q: q(), cost: Number(p.cs) })));
-      if (m === 'fair' && p.fa === 'hunger') return tr('rHunger', { w: metrics(hungerRun(fairState())).waiting[SLOW]! });
+      if (m === 'vergleich') {
+        const rows = compareRows(procsFrom(p), q());
+        const best = bestAlgs(rows, (x) => x.meanWaiting);
+        return tr('rBest', { a: best.map((a) => ALG_NAMES[a]).join(', '), w: ctx.fmt.num(rows.find((x) => x.alg === best[0])!.m.meanWaiting, 2) });
+      }
+      if (m === 'fair') {
+        const s = fairState();
+        if (s.topic === 'hunger') return tr('rHunger', { w: metrics(hungerRun(s)).waiting[SLOW]! });
+        if (s.topic === 'illusion') return tr('rIllusion', { e: endTime() });
+        const many = multiCore(s.procs, s.cores);
+        return tr('rCores', { e: many.end, w: ctx.fmt.num(many.meanWaiting, 2) });
+      }
+      if (m === 'irrtum') return tr('mWrong');
       return null;
     }
     function refresh(): void {
       surface.canvas.setAttribute('aria-label', ctx.t(`canvas_${mode()}`));
-      ctx.readout('info', message());
+      ctx.readout('info', blocked && veiled() ? tr('locked') : message());
       ctx.readout('res', result());
       ctx.requestRender();
     }
@@ -262,6 +276,11 @@ export default defineSimulation({
       clockT = null;
     }
     function goTo(n: number): void {
+      if (veiled() && n > timeAt()) {
+        blocked = true;
+        ctx.announce(tr('locked'));
+        return;
+      }
       const next = String(Math.max(0, Math.min(endTime(), n)));
       if (String(p.st) !== next) ctx.set({ st: next });
       ctx.announce(message());
@@ -270,6 +289,7 @@ export default defineSimulation({
     /* ---------------- Antippen ---------------- */
     function tap(id: string): void {
       const [kind = '', a = ''] = id.split('-');
+      blocked = false;
       if (kind === 'sel') ctx.set({ sel: Number(a) });
       else if (kind === 'alg') ctx.set({ alg: a as Alg });
       else if (ctx.locked && kind !== 'opt') return;
@@ -297,6 +317,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = verdict === 'ok';
       verdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       tries++;
       if (tries === 1) score.total++;
@@ -312,6 +333,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        blocked = false;
         if (source === 'input') {
           // Andere Prozesse oder Strategie: der Ablauf beginnt von vorn
           if (!changed.has('st') && [...changed].some((k) => /^(alg|q|cs|io|n|[abp]\d)$/.test(k))) ctx.set({ st: '0' });
@@ -328,6 +350,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'check') runCheck();
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
@@ -344,6 +367,11 @@ export default defineSimulation({
         const moving = mode() === 'ablauf' || (mode() === 'fair' && p.fa === 'illusion');
         if (!moving || veiled()) {
           ctx.clock.pause();
+          if (moving) {
+            blocked = true;
+            ctx.announce(tr('locked'));
+            refresh();
+          }
           return;
         }
         if (clockT === null) {
@@ -359,10 +387,14 @@ export default defineSimulation({
       },
       resetTime() {
         clockT = null;
+        blocked = false;
         if (mode() === 'ablauf' || mode() === 'fair') goTo(0);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

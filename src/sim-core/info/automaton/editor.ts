@@ -237,6 +237,39 @@ export class DfaEditor {
     g.stroke();
     g.restore();
 
+    // Leere Fläche: blasser erster Zustand als Platzhalter
+    if (!this.d.states.length && !this.locked) {
+      const cx = board.x + board.w / 2;
+      const cy = board.y + board.h / 2;
+      const rr = 26;
+      g.save();
+      g.strokeStyle = th.muted;
+      g.fillStyle = th.muted;
+      g.lineWidth = 1.5;
+      g.setLineDash([5, 5]);
+      g.beginPath();
+      g.arc(cx, cy, rr, 0, Math.PI * 2);
+      g.stroke();
+      g.setLineDash([]);
+      g.beginPath();
+      g.moveTo(cx - rr - 34, cy);
+      g.lineTo(cx - rr - 8, cy);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(cx - rr - 3, cy);
+      g.lineTo(cx - rr - 12, cy - 5);
+      g.lineTo(cx - rr - 12, cy + 5);
+      g.closePath();
+      g.fill();
+      g.font = monoFont(15, 600);
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('q0', cx, cy + 1);
+      g.font = `400 13px ${th.font}`;
+      g.fillText(this.t('So sieht dein erster Zustand aus.', 'Your first state will look like this.'), cx, cy + rr + 22);
+      g.restore();
+    }
+
     this.gm = dfaGeom({ x: board.x + 2, y: board.y + 2, w: board.w - 4, h: board.h - 4 });
     let shown = this.d;
     if (this.drag) shown = moveState(this.d, this.drag.i, (this.drag.x - this.drag.dx - this.gm.x) / this.gm.u, (this.drag.y - this.drag.dy - this.gm.y) / this.gm.u);

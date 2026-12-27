@@ -180,7 +180,7 @@ function kindPower(rand: Rand, round: number): Draft {
 }
 const kindFacts = fact([
   {
-    q: txt('Du drehst den Bildschirm am PC ab. Was macht der Computer?', 'You switch off the screen of a PC. What does the computer do?'),
+    q: txt('Du schaltest den Bildschirm am PC aus. Was macht der Computer?', 'You switch off the screen of a PC. What does the computer do?'),
     o: [txt('Er arbeitet weiter.', 'It keeps working.'), txt('Er geht auch aus.', 'It switches off too.'), txt('Er löscht den offenen Text.', 'It deletes the open text.'), txt('Er speichert alles.', 'It saves everything.')],
     s: txt('Der Bildschirm gibt nur aus. Gerechnet wird im Prozessor.', 'The screen only gives output. The processor does the calculating.'),
   },
@@ -236,7 +236,7 @@ function kindTime(rand: Rand, round: number): Draft {
   return {
     question: txt(
       `Ein Spiel hat ${gb} GB. Wie viele Sekunden dauert das Laden? Rechne mit 1 GB = 1000 MB. Speicher: ${DRIVE_NAME[d].de}.`,
-      `A game has ${gb} GB. How many seconds does loading take? Use 1 GB = 1000 MB. Drive: ${DRIVE_NAME[d].en.toLowerCase()}.`,
+      `A game has ${gb} GB. How many seconds does loading take? Use 1 GB = 1000 MB. Drive: ${DRIVE_NAME[d].en.replace(/^./, (c) => c.toLowerCase())}.`,
     ),
     figure: RATES,
     answer: t,
@@ -389,7 +389,8 @@ export function makeTask(n: number): Task {
 /* ---------------- Prüfen ---------------- */
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 export function checkTask(task: Task, answer: string): Verdict {
-  const raw = answer.trim();
+  // Eine Einheit hinter der Zahl darf dabeistehen
+  const raw = answer.replace(/(\d)\s*[a-zäöü]+\s*$/i, '$1').trim();
   if (!/^\d+$/.test(raw)) return 'invalid';
   const n = Number(raw);
   if (task.options) return n < 1 || n > task.options.length ? 'invalid' : n - 1 === task.answer ? 'ok' : 'wrong';

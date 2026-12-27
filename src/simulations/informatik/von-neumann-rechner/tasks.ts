@@ -224,7 +224,7 @@ export function makeTask(n: number): AsmTask {
       };
     }
     case 9: {
-      const swap = round % 2 === 1;
+      const variant = round % 3;
       const pairs: [number, number][] = [
         [20, 6],
         [5, 5],
@@ -232,12 +232,14 @@ export function makeTask(n: number): AsmTask {
       ];
       return {
         ...base,
-        question: swap
-          ? txt('Schreib ein Programm: Lies zwei Zahlen ein und gib „zweite minus erste“ aus.', 'Write a program: read two numbers and output “second minus first”.')
-          : txt('Schreib ein Programm: Lies zwei Zahlen ein und gib ihre Summe aus.', 'Write a program: read two numbers and output their sum.'),
+        question: [
+          txt('Schreib ein Programm: Lies zwei Zahlen ein und gib ihre Summe aus.', 'Write a program: read two numbers and output their sum.'),
+          txt('Schreib ein Programm: Lies zwei Zahlen ein und gib „zweite minus erste“ aus.', 'Write a program: read two numbers and output “second minus first”.'),
+          txt('Schreib ein Programm: Lies zwei Zahlen ein und gib „das Doppelte der ersten plus die zweite“ aus.', 'Write a program: read two numbers and output “twice the first plus the second”.'),
+        ][variant]!,
         program: {
-          model: swap ? same('IN / STORE 20 / IN / SUB 20 / OUT / HALT') : same('IN / STORE 20 / IN / ADD 20 / OUT / HALT'),
-          tests: pairs.map(([a, b]) => ({ input: [a, b], output: [swap ? b - a : a + b] })),
+          model: same(['IN / STORE 20 / IN / ADD 20 / OUT / HALT', 'IN / STORE 20 / IN / SUB 20 / OUT / HALT', 'IN / STORE 20 / ADD 20 / STORE 20 / IN / ADD 20 / OUT / HALT'][variant]!),
+          tests: pairs.map(([a, b]) => ({ input: [a, b], output: [[a + b, b - a, 2 * a + b][variant]!] })),
         },
         solution: txt('Die erste Zahl muss in den Speicher, sonst überschreibt IN sie im Akkumulator.', 'The first number has to go to memory, or IN overwrites it in the accumulator.'),
       };
@@ -259,7 +261,7 @@ export function makeTask(n: number): AsmTask {
         answer: fetch + data,
         solution: txt(
           `${fetch} Befehle holen und ${data}-mal Daten lesen oder schreiben: ${fetch} + ${data} = ${fetch + data}. HALT wird auch geholt, # braucht keinen Zugriff.`,
-          `Fetch ${fetch} instructions and read or write data ${data} times: ${fetch} + ${data} = ${fetch + data}. HALT is fetched too, # needs no access.`,
+          `Fetch ${fetch} instructions and read or write data ${data === 1 ? 'once' : `${data} times`}: ${fetch} + ${data} = ${fetch + data}. HALT is fetched too, # needs no access.`,
         ),
       };
     }

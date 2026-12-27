@@ -211,7 +211,7 @@ const TERMS: readonly Fact[] = [
       txt('Er bleibt gleich.', 'It stays the same.'),
       txt('Er wird achtmal so groß.', 'It becomes eight times as large.'),
     ],
-    s: txt('2 · 2 = 4: Es gibt viermal so viele Pixel, und jeder braucht gleich viel Speicher.', '2 · 2 = 4: there are four times as many pixels, and each needs the same storage.'),
+    s: txt('2 · 2 = 4: Es gibt viermal so viele Pixel, und jedes braucht gleich viel Speicher.', '2 · 2 = 4: there are four times as many pixels, and each needs the same storage.'),
   },
   {
     q: txt('Du willst wissen, ob ein Film noch auf den Stick passt. Was vergleichst du?', 'You want to know whether a film still fits on the stick. What do you compare?'),
@@ -419,16 +419,26 @@ export type Verdict = 'ok' | 'wrong' | 'invalid';
 /** Zahl aus der Eingabe: Komma oder Punkt, Leerzeichen in großen Zahlen erlaubt. */
 export function readNumber(raw: string): number | null {
   const s = raw
-    .replace(/(kB|MB|GB|Byte|bytes?|s|sek)\s*$/i, '')
+    .replace(/([kMGT]i?B|Byte|bytes?|bits?|Sekunden|seconds|s|sek)\s*$/i, '')
     .replace(/[\s\u202f\u00a0]/g, '')
     .replace(',', '.');
   return /^\d{1,9}(\.\d{1,3})?$/.test(s) ? Number(s) : null;
+}
+/** Einheit in einer Schreibweise: „Sekunden“ wie „s“, „bytes“ wie „Byte“. */
+const unitOf = (raw: string): string => raw.toLowerCase().replace(/^(sekunden|seconds|sek)$/, 's').replace(/^(byte|bit)s$/, '$1');
+/** Steht hinter der Zahl eine andere Einheit als die gefragte? „2000 MB“ sind nicht 2000 kB. */
+function wrongUnit(task: Task, raw: string): boolean {
+  const typed = raw.match(/\d\s*([a-z]+)\s*$/i)?.[1];
+  const asked = task.question.en.match(/how many ([a-z]+)/i)?.[1];
+  if (!typed || !asked) return false;
+  return unitOf(typed) !== unitOf(asked) && /^([kmgt]i?b|byte|bit|s)$/.test(unitOf(asked));
 }
 /** Prüft die Eingabe: Nummer der Antwort oder eine Zahl. */
 export function checkTask(task: Task, raw: string): Verdict {
   raw = joinThousands(raw, task.answer);
   const k = readNumber(raw);
   if (k === null) return 'invalid';
+  if (!task.options && wrongUnit(task, raw)) return 'wrong';
   if (!task.options) return Math.abs(k - task.answer) < 1e-6 ? 'ok' : 'wrong';
   if (!Number.isInteger(k) || k < 1 || k > task.options.length) return 'invalid';
   return k - 1 === task.answer ? 'ok' : 'wrong';

@@ -197,6 +197,8 @@ export default defineSimulation({
 
     /** Laufende Übertragung: Anteil von 0 bis 1; `null` heißt: Es gilt der Wert aus dem Link. */
     let run: number | null = null;
+    /** Verdeckt läuft die Übertragung nicht; die Meldung sagt, warum. */
+    let blocked = false;
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
@@ -223,7 +225,7 @@ export default defineSimulation({
     const units = () => ({ ...unitsView(Number(p.ev), p.eu as Unit), hidden: veiled() });
     // Verdeckt darf nichts verraten, was schon geordnet ist
     const order = () => ({ ...orderView(Number(p.on), veiled() ? 0 : whole(p.oc, 0), veiled() ? '' : String(p.ow)), hidden: veiled() });
-    const time = () => ({ ...timeView(String(p.df), String(p.dl), run ?? whole(p.dp, 0) / 100, whole(p.dg, -1)), hidden: veiled() });
+    const time = () => ({ ...timeView(String(p.df), String(p.dl), run ?? whole(p.dp, 0) / 100, whole(p.dg, -1)), hidden: veiled(), blocked });
     const store = () => ({ ...fillView(String(p.vs), String(p.vc)), hidden: veiled() });
 
     /** Meldung der aktuellen Ansicht (auch für Bildschirmleser). */
@@ -257,6 +259,7 @@ export default defineSimulation({
       else ctx.set({ ow: key });
     }
     function tap(id: string): void {
+      blocked = false;
       const m = mode();
       const rest = id.slice(2);
       if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
@@ -347,6 +350,7 @@ export default defineSimulation({
     }
     return {
       update(changed, source) {
+        blocked = false;
         const first = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (source === 'input') {
@@ -370,6 +374,11 @@ export default defineSimulation({
       tick(dt) {
         if (mode() !== 'dauer' || veiled()) {
           ctx.clock.pause();
+          if (mode() === 'dauer') {
+            blocked = true;
+            ctx.announce(message());
+            refresh();
+          }
           return;
         }
         const at = time().at;
@@ -382,6 +391,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'check') runCheck();
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
@@ -391,7 +401,10 @@ export default defineSimulation({
           else if (id === 'other') ctx.set({ eu: partner(p.eu as Unit) });
           else if (id === 'fresh') ctx.set({ on: Number(p.on) >= 99 ? 1 : Number(p.on) + 1, oc: '0', ow: '' });
           else if (id === 'clear') ctx.set({ vc: '0.0.0.0' });
-          else if (id === 'end') stop(100);
+          else if (id === 'end') {
+            if (veiled()) blocked = true;
+            else stop(100);
+          }
           else if (mode() === 'dauer') {
             stop(0);
             ctx.set({ dg: '' });
@@ -400,7 +413,10 @@ export default defineSimulation({
         }
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

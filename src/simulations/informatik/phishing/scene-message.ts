@@ -68,7 +68,7 @@ export function drawMessage(v: View, r: Rect, s: MessageState): void {
     const marked = s.marks.includes(n) || (reveal && !!part.sign);
     const inner = cw - 20;
     const lines = wrap(v, v.t(part.text), inner, size, part.role === 'betreff' ? 700 : 400);
-    const target = part.role === 'link' && marked && !s.hidden && part.target ? breakLong(v, `→ ${part.target}`, inner, 12.5) : [];
+    const target = part.role === 'link' && marked && part.target ? breakLong(v, `→ ${part.target}`, inner, 12.5) : [];
     const h = 20 + lines.length * 18 + target.length * 16 + 6;
     const rr: Rect = { x, y, w: cw, h: Math.max(44, h) };
     const bad = marked && !!part.sign && !s.hidden;

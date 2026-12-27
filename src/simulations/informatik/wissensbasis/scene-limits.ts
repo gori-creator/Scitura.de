@@ -133,7 +133,8 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
     y += chipGrid(v, 8, y, full, 3, 44, WORLD.map((_, i) => ({ id: `gx-${i + 1}`, label: v.tr(`gx${i + 1}`), active: s.gx === i + 1 }))) + 8;
     y += paragraph(v, v.tr(`gStory${s.gx}`), 8, y, full, { size: 13.5 }) + 8;
     if (s.hidden) {
-      banner(v, 8, y, full, { text: v.tr('hiddenTask'), tone: 'info' });
+      y += banner(v, 8, y, full, { text: v.tr('hiddenTask'), tone: 'info' }) + 8;
+      photos(v, 8, y, full, bottom, [{ key: (c.animal ?? 'karteikasten') as ImageKey }, { key: 'regal' }], 240);
       return;
     }
     const yes = provable(c, s.added);
@@ -146,16 +147,17 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
       chip(v, { x: 8, y, w: full, h: 44 }, v.tr('gAdd', { a: formula(c.extra, { lang: v.lang }) }), s.added, `add-${s.added ? 0 : 1}`, { mark: s.added ? '✓' : '+' });
       y += 52;
     }
-    y += banner(v, 8, y, full, { text: v.tr(`gTruth${s.gx}`), tone: 'info' }) + 8;
+    y += banner(v, 8, y, full, { text: v.tr(s.added && c.extra ? 'gTruthAdded' : `gTruth${s.gx}`), tone: 'info' }) + 8;
     photos(v, 8, y, full, bottom, [{ key: (c.animal ?? 'karteikasten') as ImageKey }, { key: 'regal', caption: 'pShelfClosed' }], 220);
   } else if (s.gr === 'ausnahme') {
-    y += paragraph(v, v.tr('gExIntro'), 8, y, full, { size: 13.5 }) + 8;
+    y += paragraph(v, v.tr(s.hidden ? 'gExAsk' : 'gExIntro'), 8, y, full, { size: 13.5 }) + 8;
     chip(v, { x: 8, y, w: full, h: 44 }, v.tr('gExToggle'), s.exception, `ex-${s.exception ? 0 : 1}`, { mark: s.exception ? '✓' : '✗' });
     y += 52;
     const rule = s.exception ? ANIMAL_RULES.find((x) => x.id === EXCEPTION_RULE)! : SIMPLE_FLY;
-    y += ruleBox(v, 8, y, full, rule, s.exception ? 'good' : 'bad') + 8;
+    y += ruleBox(v, 8, y, full, rule, s.hidden ? 'none' : s.exception ? 'good' : 'bad') + 8;
     if (s.hidden) {
-      banner(v, 8, y, full, { text: v.tr('hiddenTask'), tone: 'info' });
+      y += banner(v, 8, y, full, { text: v.tr('hiddenTask'), tone: 'info' }) + 8;
+      photos(v, 8, y, full, bottom, [{ key: 'pinguin' }, { key: 'papagei' }], 240);
       return;
     }
     const half = (full - 8) / 2;
@@ -169,10 +171,11 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
     y += paragraph(v, v.tr('gMoreIntro'), 8, y, full, { size: 13.5 }) + 8;
     chip(v, { x: 8, y, w: full, h: 44 }, v.tr('gMoreToggle'), s.added, `add-${s.added ? 0 : 1}`, { mark: s.added ? '✓' : '+' });
     y += 52;
-    y += ruleBox(v, 8, y, full, WRONG_RULE, s.added ? 'bad' : 'none') + 8;
+    y += ruleBox(v, 8, y, full, WRONG_RULE, s.added && !s.hidden ? 'bad' : 'none') + 8;
     y += paragraph(v, v.tr('gRuleCount', { n: ANIMAL_RULES.length + (s.added ? 1 : 0) }), 8, y, full, { size: 12.5, color: v.th.muted }) + 6;
     if (s.hidden) {
-      banner(v, 8, y, full, { text: v.tr('hiddenTask'), tone: 'info' });
+      y += banner(v, 8, y, full, { text: v.tr('hiddenTask'), tone: 'info' }) + 8;
+      photos(v, 8, y, full, bottom, [{ key: 'frosch' }], 240);
       return;
     }
     const list = frogFacts(s.added).map((p) => sentence({ p, a: [THING] }, v.lang));
@@ -191,7 +194,7 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
     const lw = wide ? Math.min(300, full * 0.4) : full;
     const top = y;
     const rules = orderedRules(s.order);
-    for (const rule of rules) y += ruleBox(v, 8, y, lw, rule, s.order === 'links' && rule === rules[0] ? 'bad' : 'none') + 5;
+    for (const rule of rules) y += ruleBox(v, 8, y, lw, rule, !s.hidden && s.order === 'links' && rule === rules[0] ? 'bad' : 'none') + 5;
     // Die Anfrage steht auch als Wurzel im Suchbaum
     if (!low) y += paragraph(v, `?-\u00a0${formula(LOOP_GOAL, { lang: v.lang })}.`, 8, y, lw, { size: 13, mono: true, weight: 700 }) + 4;
     const res = loopResult(s.order, s.depth);
@@ -201,7 +204,9 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
     chip(v, { x: 8 + lw - bw, y, w: bw, h: low ? 36 : 44 }, '+', false, `tg-${Math.min(12, s.depth + 1)}`, { aria: v.tr('gMore') });
     y += low ? 43 : 52;
     if (s.hidden) {
-      banner(v, 8, y, lw, { text: v.tr('hiddenTask'), tone: 'info' });
+      y += banner(v, 8, y, lw, { text: v.tr('hiddenTask'), tone: 'info' }) + 8;
+      if (wide) photos(v, 16 + lw, top, full - lw - 8, bottom, [{ key: 'puzzle' }], 260);
+      else photos(v, 8, y, full, bottom, [{ key: 'puzzle' }], 180);
       return;
     }
     const step = res.steps[s.at]!;

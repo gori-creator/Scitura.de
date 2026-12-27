@@ -14,15 +14,17 @@ export interface StepState {
   /** Gewählte Gruppe (ab 0). */
   sel: number;
   hidden: boolean;
+  /** Verdeckt wurde versucht weiterzugehen. */
+  blocked?: boolean;
 }
 
 export function stepMessage(v: Tv, s: StepState): Message {
-  if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
+  if (s.hidden) return { text: v.tr(s.blocked ? 'locked' : 'guess'), tone: 'info' };
   const step = s.steps[s.at]!;
   const k = step.centers.length;
   const empty = step.phase === 'start' ? [] : step.counts.flatMap((c, i) => (c ? [] : [i + 1]));
   const vars = { k, r: step.round, c: step.changed, e: v.fmt.num(step.sse ?? 0, 2) };
-  const key = step.phase === 'start' ? 'sStart' : step.phase === 'assign' ? 'sAssign' : step.phase === 'move' ? 'sMove' : 'sDone';
+  const key = step.phase === 'start' ? (k === 1 ? 'sStartOne' : 'sStart') : step.phase === 'assign' ? 'sAssign' : step.phase === 'move' ? 'sMove' : 'sDone';
   const extra = empty.length ? ` ${v.tr('sEmpty', { g: empty.join(', ') })}` : '';
   return { text: v.tr(key, vars) + extra, tone: step.phase === 'done' ? 'ok' : 'info' };
 }
@@ -35,7 +37,7 @@ export function meanLine(v: Tv, axis: string, values: readonly number[]): string
   const list = values.length > 4 ? [f(values[0]!), f(values[1]!), '…', f(values[values.length - 1]!)] : values.map(f);
   const mean = values.reduce((a, b) => a + b, 0) / values.length;
   const exact = Math.abs(Math.round(mean * 100) / 100 - mean) < 1e-9;
-  return `${axis} = (${list.join(' + ')}) : ${values.length} ${exact ? '=' : '≈'} ${f(mean)}`;
+  return `${axis} = (${list.join(' + ')}) ${v.lang === 'de' ? ':' : '÷'} ${values.length} ${exact ? '=' : '≈'} ${f(mean)}`;
 }
 
 /** Rechnung für die gewählte Gruppe: beim Zuordnen die Abstände, sonst der Mittelpunkt. */
@@ -81,7 +83,8 @@ export function drawStep(v: View, r: Rect, s: StepState): MapGeometry {
   const look = {
     points: set.points,
     labels: show ? step.labels : null,
-    centers: step.centers,
+    // Verdeckt nur die Startzentren: Ihr Weg ist gerade die Frage
+    centers: show ? step.centers : s.steps[0]!.centers,
     before: show ? step.before : null,
     spokes: show && !!step.labels && step.phase !== 'move',
     range: [0, set.domain, 0, set.domain] as const,
@@ -89,12 +92,12 @@ export function drawStep(v: View, r: Rect, s: StepState): MapGeometry {
     square: true,
     tap: 'map',
   };
-  const counts = show ? step.counts : step.centers.map(() => 0);
+  const counts = show ? step.counts : step.centers.map(() => '?');
   const work = workLines(v, s);
   const series = {
     values: s.steps.slice(1).map((x) => x.sse!),
-    ticks: s.steps.slice(1).map((x) => `${v.tr(x.phase === 'move' ? 'tickMove' : 'tickAssign')}${x.round}`),
-    at: s.at - 1,
+    ticks: (show ? s.steps.slice(1) : []).map((x) => `${v.tr(x.phase === 'move' ? 'tickMove' : 'tickAssign')}${x.round}`),
+    at: show ? s.at - 1 : -1,
     upto: show ? s.at - 1 : -1,
     labels: true,
     head: v.tr('sseHead'),

@@ -31,8 +31,8 @@ export function seenLines(v: Pick<View, 'tr'>, s: SeeState): [string, string][] 
   return [
     [v.tr('it_address'), show('address', '192.168.0.12 → 198.51.100.7')],
     [v.tr('it_host'), show('host', SHOP)],
-    [v.tr('it_path'), show('path', '/bestellen?artikel=12')],
-    [v.tr('it_content'), show('content', 'Lieferung an Mia')],
+    [v.tr('it_path'), show('path', v.tr('exPath'))],
+    [v.tr('it_content'), show('content', v.tr('exContent'))],
     [v.tr('it_time'), show('time', '14:05:12')],
     [v.tr('it_amount'), show('amount', '12 kB')],
   ];

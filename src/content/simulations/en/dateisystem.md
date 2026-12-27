@@ -264,7 +264,7 @@ If you organise your folders, you find your things again. Web pages link to thei
 
 ## For teachers
 
-**Use:** Intended for years 5 to 8. No previous knowledge is needed. The simulation prepares for trees and for links in web pages.
+**Use:** Intended for grades 5 to 8. No previous knowledge is needed. The simulation prepares for trees and for links in web pages.
 
 **Learning goals:**
 

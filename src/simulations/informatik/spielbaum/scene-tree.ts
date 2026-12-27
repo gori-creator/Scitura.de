@@ -16,6 +16,8 @@ export interface TreeState {
   stage: number;
   merged: boolean;
   hidden: boolean;
+  /** „Nächste Stufe bewerten“ wurde verdeckt gedrückt. */
+  blocked?: boolean;
 }
 export const nodeKey = (path: string): string => path || '0';
 export const isOpen = (s: Pick<TreeState, 'levels' | 'toggled'>, node: GameNode): boolean => node.depth < s.levels !== s.toggled.has(nodeKey(node.path));
@@ -48,7 +50,7 @@ function paint(node: DrawNode, ok: string, no: string): void {
 export const shownNodes = (node: DrawNode): number => 1 + node.children.reduce((a, c) => a + shownNodes(c), 0);
 
 export function treeMessage(v: Tv, s: TreeState): Message {
-  if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
+  if (s.hidden) return { text: v.tr(s.blocked ? 'locked' : 'guess'), tone: 'info' };
   const c = nimTreeCounts(s.n, s.rules.max);
   if (s.merged) return { text: v.tr('treeMerged', { p: c.positions, k: c.nodes }), tone: 'ok' };
   if (s.stage > s.n) return { text: v.tr(nimWinning(s.n, s.rules) ? 'treeRootWin' : 'treeRootLose', { n: s.n }), tone: 'ok' };

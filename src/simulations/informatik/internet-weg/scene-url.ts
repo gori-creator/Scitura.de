@@ -41,8 +41,8 @@ export function partMessage(v: T, u: UrlParts, id: UrlPartId): string {
 export function urlMessage(v: T, s: UrlState): { text: string; tone: Tone } {
   const u = splitUrl(s.url);
   if ('error' in u) return { text: v.tr(`uErr_${u.error}`), tone: 'no' };
-  if (s.part) return { text: partMessage(v, u, s.part), tone: 'info' };
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
+  if (s.part) return { text: partMessage(v, u, s.part), tone: 'info' };
   const h = hostParts(u.host);
   return { text: h ? v.tr('uOwner', { d: h.domain }) : v.tr('uHostIp', { h: u.host }), tone: 'info' };
 }
@@ -164,7 +164,7 @@ function drawStairs(v: View, x: number, y: number, w: number, host: string, doma
   ];
   rows.forEach(([part, label], i) => {
     const pw = measure(v, part, size, 700, true);
-    const ly = y + size + 9 + i * 19;
+    const ly = y + size + (v.compact ? 7 + i * 17 : 9 + i * 19);
     g.save();
     g.strokeStyle = withAlpha(col, i ? 1 : 0.6);
     g.lineWidth = i ? 3 : 2;

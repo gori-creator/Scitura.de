@@ -101,7 +101,7 @@ With short time slices the core changes so quickly that all programs seem to run
 
 ## Tasks
 
-**1.** Load [the example](?mode=ablauf&alg=fcfs&st=0&_hide=1). Draw the FCFS timeline yourself, then reveal.
+**1.** Load [the example](?mode=ablauf&alg=fcfs&st=99&_hide=1). Draw the FCFS timeline yourself, then reveal.
 
 <details><summary>Show solution</summary>
 
@@ -113,7 +113,7 @@ A 0–5, B 5–8, C 8–16, D 16–18.
 
 <details><summary>Show solution</summary>
 
-A 0, B 6, C 8, D 2. Mean: 16 : 4 = 4.
+A 0, B 6, C 8, D 2. Mean: 16 ÷ 4 = 4.
 
 </details>
 
@@ -192,6 +192,6 @@ Write processes on cards (name, arrival, CPU time). One person is “the core”
 
 ## For teachers
 
-**Misconceptions** addressed in “Misconceptions”: one core runs several programs at once; shortest first is always best; smaller time slices are always better; waiting and turnaround time are the same; priority makes programs faster; 100 % utilisation means everyone is served quickly.
+**Misconceptions** addressed in “Misconceptions”: one core runs several programs at once; shortest first is always best; smaller time slices are always better; waiting and turnaround time are the same; priority makes programs faster; 100% utilisation means everyone is served quickly.
 
 [Misconception: at once](?mode=irrtum&ir=1) · [shortest first](?mode=irrtum&ir=2) · [small slice](?mode=irrtum&ir=3) · [waiting time](?mode=irrtum&ir=4) · [priority](?mode=irrtum&ir=5) · [utilisation](?mode=irrtum&ir=6)

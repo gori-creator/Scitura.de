@@ -48,7 +48,7 @@ Asymmetric calculation costs far more time per amount of data than symmetric cal
 
 With 100 kB and factor 1000, “asymmetric only” needs 1 s, hybrid 2 ms. For very small data it is different: below about 100 B wrapping does not pay off yet. [Comparison for 10 MB](?mode=warum&wt=zeit&sz=6&fk=1000) or [very small data](?mode=warum&wt=zeit&sz=1&fk=1000)
 
-The asymmetric method also solves the key problem. With n people you need n · (n − 1) : 2 symmetric keys, but only 2 · n with key pairs. [20 people](?mode=warum&wt=anzahl&np=20) More on this in “Asymmetric encryption”.
+The asymmetric method also solves the key problem. With n people you need n · (n − 1) ÷ 2 symmetric keys, but only 2 · n with key pairs. [20 people](?mode=warum&wt=anzahl&np=20) More on this in “Asymmetric encryption”.
 
 ## A secured connection
 
@@ -118,7 +118,7 @@ c = 2^5 mod 323 = **32**.
 
 <details><summary>Show solution</summary>
 
-10 MB = 10,000 kB. 10,000 kB : 100 kB/s = **100 s**. Hybrid needs 1 ms + 100 ms = 101 ms.
+10 MB = 10,000 kB. 10,000 kB ÷ 100 kB/s = **100 s**. Hybrid needs 1 ms + 100 ms = 101 ms.
 
 </details>
 
@@ -126,7 +126,7 @@ c = 2^5 mod 323 = **32**.
 
 <details><summary>Show solution</summary>
 
-Symmetric: 12 · 11 : 2 = **66**. Asymmetric: 12 pairs, so **24** keys.
+Symmetric: 12 · 11 ÷ 2 = **66**. Asymmetric: 12 pairs, so **24** keys.
 
 </details>
 

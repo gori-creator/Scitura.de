@@ -196,6 +196,7 @@ const same = (s: string): Txt => txt(s, s);
 export function fields(part: HeaderId, p: Packet, seq = 1, hide = false): Field[] {
   const mac = (m: string) => same(hide ? '?' : m || '—');
   const tcp = p.app.transport === 'tcp';
+  const ip = (s: string) => same(hide ? '?' : s);
   switch (part) {
     case 'd':
       return [
@@ -212,9 +213,9 @@ export function fields(part: HeaderId, p: Packet, seq = 1, hide = false): Field[
       ];
     case 'i':
       return [
-        { name: txt('Quell-IP', 'Source IP'), value: same(SRC_IP) },
-        { name: txt('Ziel-IP', 'Destination IP'), value: same(DST_IP) },
-        { name: txt('TTL (Sprünge übrig)', 'TTL (hops left)'), value: same(String(p.ttl)) },
+        { name: txt('Quell-IP', 'Source IP'), value: ip(SRC_IP) },
+        { name: txt('Ziel-IP', 'Destination IP'), value: ip(DST_IP) },
+        { name: txt('TTL (Sprünge übrig)', 'TTL (hops left)'), value: ip(String(p.ttl)) },
         { name: txt('Kopfgröße', 'Header size'), value: same('20 B') },
       ];
     case 'l':
@@ -226,7 +227,7 @@ export function fields(part: HeaderId, p: Packet, seq = 1, hide = false): Field[
       ];
     default:
       return [
-        { name: txt('Prüfsumme', 'Check sum'), value: txt('aus dem ganzen Rahmen berechnet', 'computed from the whole frame') },
+        { name: txt('Prüfsumme', 'Checksum'), value: txt('aus dem ganzen Rahmen berechnet', 'computed from the whole frame') },
         { name: txt('Größe', 'Size'), value: same('4 B') },
       ];
   }
@@ -604,7 +605,7 @@ export const PROTOCOL_ITEMS: readonly SortItem[] = [
   item('q-port', '„Welches Programm bekommt es?“', '“Which program gets it?”', 1, txt('Die Portnummer im Transportkopf nennt das Programm.', 'The port number in the transport header names the program.')),
   item('q-lost', '„Ist unterwegs etwas verloren?“', '“Did anything get lost on the way?”', 1, txt('TCP erkennt Lücken an den Sequenznummern.', 'TCP detects gaps by the sequence numbers.')),
   item('q-host', '„Zu welchem Rechner weltweit?“', '“Which computer worldwide?”', 2, txt('Die IP-Adresse bestimmt den Zielrechner.', 'The IP address determines the destination computer.')),
-  item('q-next', '„Welches Gerät als Nächstes?“', '“Which device is next?”', 3, txt('Die MAC-Adresse gilt nur im eigenen Netz bis zum nächsten Gerät.', 'The MAC address is only valid in the own network up to the next device.')),
+  item('q-next', '„Welches Gerät als Nächstes?“', '“Which device is next?”', 3, txt('Die MAC-Adresse gilt nur im eigenen Netz bis zum nächsten Gerät.', 'The MAC address is only valid within its own network, up to the next device.')),
   item('q-sig', '„Kabel oder Funk?“', '“Cable or radio?”', 3, txt('Die Netzzugangsschicht kümmert sich um das Übertragungsmedium.', 'The network access layer deals with the transmission medium.')),
 ];
 
@@ -618,7 +619,7 @@ export const FIELD_ITEMS: readonly SortItem[] = [
   item('f-ttl', 'TTL (Sprünge übrig)', 'TTL (hops left)', 2, txt('TTL steht im IP-Kopf; jeder Router zählt um 1 herunter.', 'TTL is in the IP header; each router counts it down by 1.')),
   item('f-smac', 'Quell-MAC', 'Source MAC', 3, txt('MAC-Adressen stehen im Rahmenkopf der Netzzugangsschicht.', 'MAC addresses are in the frame header of the network access layer.')),
   item('f-dmac', 'Ziel-MAC', 'Destination MAC', 3, txt('MAC-Adressen stehen im Rahmenkopf der Netzzugangsschicht.', 'MAC addresses are in the frame header of the network access layer.')),
-  item('f-fcs', 'Prüfsumme des Rahmens', 'Frame check sum', 3, txt('Die Prüfsumme hängt am Ende des Rahmens.', 'The check sum is appended at the end of the frame.')),
+  item('f-fcs', 'Prüfsumme des Rahmens', 'Frame checksum', 3, txt('Die Prüfsumme hängt am Ende des Rahmens.', 'The checksum is appended at the end of the frame.')),
   item('f-get', 'GET /index.html', 'GET /index.html', 0, txt('Das ist eine HTTP-Anfrage, also Inhalt der Anwendung.', 'This is an HTTP request, so it is application content.')),
   item('f-host', 'Host: www.example', 'Host: www.example', 0, txt('Die Zeile gehört zur HTTP-Anfrage.', 'This line belongs to the HTTP request.')),
   item('f-mail', 'Betreff einer E-Mail', 'Subject of an email', 0, txt('Der Betreff ist Teil der Nachricht der Anwendung.', 'The subject is part of the application message.')),

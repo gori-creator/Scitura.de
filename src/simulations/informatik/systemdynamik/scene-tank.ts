@@ -3,7 +3,7 @@ import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawChart } from './chart';
 import { chip, text, type View } from './common';
 import { balance, basin, CAP, MAX_MIN, type Minute, type OutMode } from './model';
-import { badColor, footer, mainColor, okColor, panel, stepper, titleRow, type Message, type Tv } from './parts';
+import { badColor, equals, footer, mainColor, okColor, panel, stepper, titleRow, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
 
 export interface TankState {
@@ -15,6 +15,8 @@ export interface TankState {
   minutes: Minute[];
   level: number;
   hidden: boolean;
+  /** Verdeckt wurde „Nächster Schritt“ versucht. */
+  held?: boolean;
 }
 export function tankState(start: number, zu: number, mode: OutMode, ab: number, n: number, hidden = false): TankState {
   const minutes = basin(start, zu, mode, ab, Math.min(MAX_MIN, Math.max(0, n)));
@@ -24,8 +26,9 @@ const abText = (v: Tv, s: Pick<TankState, 'mode' | 'ab'>): string => (s.mode ===
 export function tankMessage(v: Tv, s: TankState): Message {
   const n = (x: number) => v.fmt.num(x, 1);
   const m = s.minutes.at(-1);
+  if (s.hidden && s.held) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden || !m) return { text: v.tr('tAsk', { b: n(s.start), z: s.zu, a: abText(v, s) }), tone: 'info' };
-  const line = v.tr('tLine', { n: s.n, b: n(m.before), z: n(m.zu), a: n(m.ab), c: n(m.after) });
+  const line = v.tr('tLine', { n: s.n, b: n(m.before), z: n(m.zu), a: n(m.ab), q: equals([m.before, m.zu, -m.ab], m.after + m.over, 1), c: n(m.after + m.over) });
   if (m.over > 0) return { text: `${line} ${v.tr('tOver', { o: n(m.over) })}`, tone: 'no' };
   if (m.after === 0) return { text: `${line} ${v.tr('tEmpty')}`, tone: 'no' };
   const d = m.zu - m.ab;

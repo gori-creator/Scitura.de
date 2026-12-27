@@ -155,12 +155,12 @@ Eine Verschlüsselung lässt sich mit dem Schlüssel rückgängig machen. Ein Ha
 
 </details>
 
-**4.** Eve tauscht auf einem Download-Server die Datei aus und ändert den daneben stehenden Hashwert. Merkt Bob das? Was müsste anders sein? [Zur Kontrolle](?mode=integritaet&an=faelscher&wo=mit&st=2&_hide=1)
+**4.** Mallory tauscht auf einem Download-Server die Datei aus und ändert den daneben stehenden Hashwert. Merkt Bob das? Was müsste anders sein? [Zur Kontrolle](?mode=integritaet&an=faelscher&wo=mit&st=2&_hide=1)
 
 <details>
 <summary>Lösung</summary>
 
-Nein, denn er vergleicht mit dem gefälschten Wert. Der Hashwert muss über einen Weg kommen, den Eve nicht ändern kann, oder er muss **signiert** sein.
+Nein, denn er vergleicht mit dem gefälschten Wert. Der Hashwert muss über einen Weg kommen, den Mallory nicht ändern kann, oder er muss **signiert** sein.
 
 </details>
 

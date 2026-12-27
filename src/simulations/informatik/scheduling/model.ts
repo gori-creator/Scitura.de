@@ -71,7 +71,7 @@ export interface Run {
   finish: number[];
   ready: ReadySpan[][];
   blocked: Span[][];
-  /** Zahl der Umschaltungen mit Kosten. */
+  /** Zahl der Umschaltungen von einem Prozess zum anderen, auch ohne Kosten. */
   switches: number;
 }
 
@@ -141,12 +141,14 @@ export function simulate(procs: readonly Proc[], opts: Options): Run {
       }
       cur = pick();
       const span = ready[cur]![ready[cur]!.length - 1]!;
-      if (cost > 0 && last >= 0 && last !== cur) {
-        add(t, t + cost, 'switch', cur);
-        t += cost;
+      if (last >= 0 && last !== cur) {
         switches++;
-        // Während des Umschaltens gilt der gewählte Prozess noch als bereit.
-        admit();
+        if (cost > 0) {
+          add(t, t + cost, 'switch', cur);
+          t += cost;
+          // Während des Umschaltens gilt der gewählte Prozess noch als bereit.
+          admit();
+        }
       }
       span.to = t;
       slice = q;

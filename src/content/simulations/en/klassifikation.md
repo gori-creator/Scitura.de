@@ -32,11 +32,11 @@ def classify(x, y):
     return "pear"
 ```
 
-Procedure: first **split**, then **train** only on the training data, then **check** on the test data. [70 % training](?mode=teilen&ds=obst&ant=70&s=2&lern=mittel&st=4&w=0)
+Procedure: first **split**, then **train** only on the training data, then **check** on the test data. [70% training](?mode=teilen&ds=obst&ant=70&s=2&lern=mittel&st=4&w=0)
 
-**Misconception: “good in training means good in use”.** The memoriser classifies all 28 training examples correctly but only 6 of 12 new ones. Its 100 % mean nothing. [See the memoriser](?mode=teilen&ds=obst&ant=70&s=2&lern=merken&st=4&w=0)
+**Misconception: “good in training means good in use”.** The memoriser classifies all 28 training examples correctly but only 6 of 12 new ones. Its 100% mean nothing. [See the memoriser](?mode=teilen&ds=obst&ant=70&s=2&lern=merken&st=4&w=0)
 
-With very little training the result depends strongly on which cards happened to be drawn. [Only 20 % for learning](?mode=teilen&ds=obst&ant=20&s=2&lern=mittel&st=4&w=0), then “Split again”.
+With very little training the result depends strongly on which cards happened to be drawn. [Only 20% for learning](?mode=teilen&ds=obst&ant=20&s=2&lern=mittel&st=4&w=0), then “Split again”.
 
 ## Kinds of errors
 
@@ -60,7 +60,7 @@ The two sliders “harm per error” are an **assumption** that has to be justif
 
 ## Accuracy misleads
 
-Of 100 parts 5 are defective. A “model” that **always says “fine”** is right 95 times: accuracy 95 %, recall 0 %. **99 % or 95 % accuracy are therefore not automatically good.** For rare classes look at recall and precision. [Always fine](?mode=selten&d=5&reg=immer&pt=45) or [testing device](?mode=selten&d=5&reg=pruef&pt=40)
+Of 100 parts 5 are defective. A “model” that **always says “fine”** is right 95 times: accuracy 95%, recall 0%. **99% or 95% accuracy are therefore not automatically good.** For rare classes look at recall and precision. [Always fine](?mode=selten&d=5&reg=immer&pt=45) or [testing device](?mode=selten&d=5&reg=pruef&pt=40)
 
 ## Bias
 
@@ -82,11 +82,11 @@ The centroid method, by contrast, averages random label errors out well. How sen
 
 ## Tasks
 
-**1.** 60 examples, 75 % training. How many test examples are there?
+**1.** 60 examples, 75% training. How many test examples are there?
 
 <details><summary>Show solution</summary>
 
-$60 \cdot 75 : 100 = 45$ training examples, so $60 - 45 = 15$ test examples.
+$60 \cdot 75 \div 100 = 45$ training examples, so $60 - 45 = 15$ test examples.
 
 </details>
 
@@ -94,7 +94,7 @@ $60 \cdot 75 : 100 = 45$ training examples, so $60 - 45 = 15$ test examples.
 
 <details><summary>Show solution</summary>
 
-Accuracy $45 : 50 = 90\,\%$. Recall $18 : 20 = 90\,\%$. Precision $18 : 21 \approx 85.7\,\%$.
+Accuracy $45 \div 50 = 90\%$. Recall $18 \div 20 = 90\%$. Precision $18 \div 21 \approx 85.7\%$.
 
 </details>
 
@@ -102,7 +102,7 @@ Accuracy $45 : 50 = 90\,\%$. Recall $18 : 20 = 90\,\%$. Precision $18 : 21 \appr
 
 <details><summary>Show solution</summary>
 
-$192 : 200 = 96\,\%$ accuracy, recall $0 : 8 = 0\,\%$. Precision is not defined because nothing is reported as “defective”.
+$192 \div 200 = 96\%$ accuracy, recall $0 \div 8 = 0\%$. Precision is not defined because nothing is reported as “defective”.
 
 </details>
 
@@ -114,7 +114,7 @@ $192 : 200 = 96\,\%$ accuracy, recall $0 : 8 = 0\,\%$. Precision is not defined 
 
 </details>
 
-**5.** A model has 100 % on the training data and 51 % on the test data with two equally frequent classes. What does this mean?
+**5.** A model has 100% on the training data and 51% on the test data with two equally frequent classes. What does this mean?
 
 <details><summary>Show solution</summary>
 
@@ -135,4 +135,4 @@ The data are one-sided: leaves, light and plumage look different in winter. Add 
 - **Without a computer:** the class sorts cards with the weight and height of fruit. Some cards are set aside face down and used only at the end for testing.
 - **Discussing costs:** groups set their own harm numbers for a spam filter, a smoke detector and a medical screening test and justify them.
 - **Finding gaps:** groups invent data sets with a gap and let others find out which group is missing.
-- **For teachers:** typical misconceptions are “the AI understands things”, “computers are neutral”, “99 % accuracy is always good”, “more data are always better” and “good in training means good in use”. Each one can be refuted visibly in one view. The data sets are invented and deliberately small; real systems use many features and other methods.
+- **For teachers:** typical misconceptions are “the AI understands things”, “computers are neutral”, “99% accuracy is always good”, “more data are always better” and “good in training means good in use”. Each one can be refuted visibly in one view. The data sets are invented and deliberately small; real systems use many features and other methods.

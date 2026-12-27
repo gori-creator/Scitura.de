@@ -514,7 +514,7 @@ describe('Links, Beispiele, Texte und Bilder', () => {
     expect(v.mode).toBe('zaehlen');
     expect(percentText(0.375, 'de')).toBe('38 %');
     expect(percentText(0.3333, 'de', 1)).toBe('33,3 %');
-    expect(percentText(0.3333, 'en', 1)).toBe('33.3 %');
+    expect(percentText(0.3333, 'en', 1)).toBe('33.3%');
     expect(percentText(0.005, 'de')).toBe('0,5 %');
     expect(total([{ word: 'a', count: 2 }])).toBe(2);
   });

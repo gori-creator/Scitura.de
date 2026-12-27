@@ -51,7 +51,7 @@ export const PROGRAMS: readonly ProgramDef[] = [
   },
   {
     id: 'square',
-    title: txt('Quadratzahl suchen', 'Searching a square'),
+    title: txt('Quadratzahl suchen', 'Searching for a square'),
     short: txt('x² endet auf 444', 'x² ends in 444'),
     lines: ['x = 0', 'while x * x % 1000 != 444:', '    x = x + 1', 'print(x)'],
     truth: 'halts',

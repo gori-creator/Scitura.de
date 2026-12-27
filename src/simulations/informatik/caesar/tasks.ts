@@ -226,7 +226,7 @@ function build(n: number): CaesarTask {
     }
     case 8: {
       // Zweimal verschlüsseln
-      const a = int(5, 22);
+      const a = int(9, 22);
       const b = 26 - a + int(1, 8);
       const k = mod(a + b);
       return {

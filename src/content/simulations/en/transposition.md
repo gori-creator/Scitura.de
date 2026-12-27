@@ -80,7 +80,7 @@ So the frequencies give the method away: if the bars look like ordinary English 
 
 “Twice is twice as safe” is not always true. For a message of 12 letters, stick 3 followed by stick 4 gives the plaintext again: the first scytale turns 3 rows into 4 columns, the second swaps them back.
 
-[Plaintext again](?mode=doppelt&t=GOLDIMKELLER&u=3&v2=4) · [Another ciphertext](?mode=doppelt&t=GOLDIMKELLER&u=3&v2=5)
+[Plaintext again](?mode=doppelt&t=GOLDINCELLAR&u=3&v2=4) · [Another ciphertext](?mode=doppelt&t=GOLDINCELLAR&u=3&v2=5)
 
 Two transpositions in a row are just **one** new rearrangement. A method only becomes stronger if transposition and substitution are combined cleverly.
 

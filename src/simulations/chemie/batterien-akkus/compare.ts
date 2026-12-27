@@ -172,10 +172,34 @@ function drawScatter(g: CanvasRenderingContext2D, t: Theme, r: Box, o: CompareOp
     g.stroke();
     g.restore();
   }
-  // Namen: Lage rund um den Bereich mit der geringsten Überdeckung (andere Namen zählen am meisten, dann fremde Bereiche)
-  const placed: Box[] = [];
+  // Namen: freie Lage nahe am eigenen Bereich suchen; nie auf einem fremden Bereich oder einem anderen Namen,
+  // bei größerem Abstand mit kurzer Führungslinie
+  g.save();
+  g.font = `600 ${size * 0.95}px ${t.font}`;
+  const unit: Box = { x: left, y: top - 6, w: g.measureText('Wh/L').width + 10, h: size + 8 };
+  g.restore();
+  const placed: Box[] = [unit];
   const area = (a: Box, q: Box) => Math.max(0, Math.min(a.x + a.w, q.x + q.w) - Math.max(a.x, q.x)) * Math.max(0, Math.min(a.y + a.h, q.y + q.h) - Math.max(a.y, q.y));
-  for (const b of order.slice().reverse()) {
+  const grow = (q: Box, d: number): Box => ({ x: q.x - d, y: q.y - d, w: q.w + 2 * d, h: q.h + 2 * d });
+  /** Kürzeste Verbindung zwischen zwei Rechtecken (Länge 0, wenn sie sich überdecken) */
+  const link = (a: Box, q: Box) => {
+    const ends = (a0: number, a1: number, q0: number, q1: number): [number, number] => {
+      if (a1 < q0) return [a1, q0];
+      if (q1 < a0) return [a0, q1];
+      const m = (Math.max(a0, q0) + Math.min(a1, q1)) / 2;
+      return [m, m];
+    };
+    const [x0, x1] = ends(a.x, a.x + a.w, q.x, q.x + q.w);
+    const [y0, y1] = ends(a.y, a.y + a.h, q.y, q.y + q.h);
+    return { x0, y0, x1, y1, len: Math.hypot(x1 - x0, y1 - y0) };
+  };
+  // Der gewählte Name zuerst, danach die kleinen Bereiche (sie haben die wenigsten freien Lagen in der Nähe)
+  const size2 = (id: BatteryId) => {
+    const own = boxOf(battery(id));
+    return own.w * own.h;
+  };
+  const queue = [...BATTERIES].sort((a, b) => Number(b.id === o.selected) - Number(a.id === o.selected) || size2(a.id) - size2(b.id));
+  for (const b of queue) {
     const c = typeColor(t, b.id);
     const sel = b.id === o.selected;
     const box = boxOf(b);
@@ -186,42 +210,51 @@ function drawScatter(g: CanvasRenderingContext2D, t: Theme, r: Box, o: CompareOp
     const w = g.measureText(name).width;
     g.restore();
     const h = fs * 1.2;
-    const clampX = (x: number) => Math.min(right - w, Math.max(left + 2, x));
-    const cx = clampX(box.x + box.w / 2 - w / 2);
-    const above = box.y - 4 - h;
-    const below = box.y + box.h + 4;
-    const mid = box.y + box.h / 2 - h / 2;
-    const cands: Box[] = [];
-    for (const [x, y] of [
-      [cx, above],
-      [cx, below],
-      [box.x - 6 - w, mid],
-      [box.x + box.w + 6, mid],
-      [clampX(box.x), above],
-      [clampX(box.x + box.w - w), above],
-      [clampX(box.x), below],
-      [clampX(box.x + box.w - w), below],
-      [box.x - 6 - w, box.y],
-      [box.x + box.w + 6, box.y],
-      [box.x - 6 - w, box.y + box.h - h],
-      [box.x + box.w + 6, box.y + box.h - h],
-      [cx, above - h],
-      [cx, below + h],
-    ] as const)
-      if (x >= left && x + w <= right + 2 && y >= top - 4 && y + h <= bottom - 1) cands.push({ x, y, w, h });
     const others = BATTERIES.filter((q) => q.id !== b.id).map(boxOf);
-    const score = (q: Box, i: number) =>
-      placed.reduce((sum, p) => sum + area({ x: q.x - 2, y: q.y, w: q.w + 4, h: q.h }, p) * 50, 0) + others.reduce((sum, p) => sum + area(q, p), 0) + i;
-    let at: Box = { x: cx, y: above, w, h };
+    let at: Box = { x: box.x, y: box.y - 4 - h, w, h };
     let best = Infinity;
-    cands.forEach((q, i) => {
-      const v = score(q, i);
-      if (v < best) {
-        best = v;
-        at = q;
+    const x1 = Math.min(right + 2 - w, box.x + box.w + 60);
+    const y1 = Math.min(bottom - 2 - h, box.y + box.h + 60);
+    for (let y = Math.max(top - 4, box.y - 60 - h); y <= y1; y += 2) {
+      for (let x = Math.max(left + 3, box.x - 60 - w); x <= x1; x += 3) {
+        const q: Box = { x, y, w, h };
+        const own = area(q, box);
+        const inside = own >= w * h - 0.5 && area(q, grow(box, -3)) >= w * h - 0.5;
+        const l = link(q, box);
+        // neben dem Bereich (Abstand etwa 4 px) oder ganz darin; quer über den eigenen Rand ungern
+        let v = inside ? 6 : own > 0 ? 40 : Math.abs(l.len - 4) * 2;
+        v += Math.abs(x + w / 2 - (box.x + box.w / 2)) * 0.08 + (y > box.y ? 1 : 0);
+        for (const p of placed) if (area(grow(q, 2), p) > 0) v += 2000 + area(q, p);
+        for (const p of others) if (area(grow(q, 3), p) > 0) v += 500 + area(q, p);
+        if (v >= best) continue;
+        if (l.len > 8) {
+          // Führungslinie soll weder andere Namen noch fremde Bereiche kreuzen
+          for (let i = 1; i < 8; i++) {
+            const dot: Box = { x: l.x0 + ((l.x1 - l.x0) * i) / 8 - 1, y: l.y0 + ((l.y1 - l.y0) * i) / 8 - 1, w: 2, h: 2 };
+            if (placed.some((p) => area(dot, p) > 0)) v += 100;
+            if (others.some((p) => area(dot, p) > 0)) v += 6;
+          }
+        }
+        if (v < best) {
+          best = v;
+          at = q;
+        }
       }
-    });
+    }
     placed.push(at);
+    const l = link(at, box);
+    if (l.len > 8) {
+      g.save();
+      g.strokeStyle = c;
+      g.lineWidth = sel ? 1.6 : 1.2;
+      g.beginPath();
+      g.moveTo(l.x0, l.y0);
+      g.lineTo(l.x1, l.y1);
+      g.stroke();
+      g.restore();
+      // spätere Namen nicht auf die Führungslinie setzen
+      for (let i = 0; i <= 8; i++) placed.push({ x: l.x0 + ((l.x1 - l.x0) * i) / 8 - 1, y: l.y0 + ((l.y1 - l.y0) * i) / 8 - 1, w: 2, h: 2 });
+    }
     subText(g, name, at.x, at.y + h / 2, { size: fs, family: t.font, weight: sel ? 800 : 600, color: sel ? t.text : c, align: 'left', halo: cardFill(t), haloWidth: 3 });
   }
   for (const b of BATTERIES) hits.push({ id: b.id, box: boxOf(b) });

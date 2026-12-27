@@ -4,7 +4,7 @@ description: "Formal languages and grammars: derive words step by step, parse tr
 
 ## What is it about?
 
-With word cards you can build sentences: first an article, then a noun, then a verb. "The fox runs" is well formed, "Runs fox the" is not. A **grammar** is a small set of building rules that produces all well-formed words or sentences, and only those.
+With word cards you can build sentences: first an article, then a noun, then a verb. “The fox runs” is well formed, “Runs fox the” is not. A **grammar** is a small set of building rules that produces all well-formed words or sentences, and only those.
 
 Computer science studies **formal languages**. The most important terms:
 
@@ -15,7 +15,7 @@ Computer science studies **formal languages**. The most important terms:
 | **empty word ε** | the word without symbols | ε |
 | **language** | a set of words, possibly infinite | {ε, ab, aabb, …} |
 | **nonterminal** | a placeholder that still has to be replaced | S |
-| **rule** (production) | "replace the left side by the right side" | S → aSb |
+| **rule** (production) | “replace the left side by the right side” | S → aSb |
 | **start symbol** | every derivation starts with it | S |
 
 A grammar consists of the nonterminals **N**, the terminals **T**, the rules **P** and the start symbol **S**. A vertical bar separates alternatives: S → aSb | ε are two rules.
@@ -28,7 +28,7 @@ This is how aaabbb arises with the grammar S → aSb | ε:
 
 S ⇒ aSb ⇒ aaSbb ⇒ aaaSbbb ⇒ aaabbb
 
-Every double arrow ⇒ is **one derivation step**: one occurrence of a left side is replaced. In the view "Derive" you first tap a symbol and then a rule that fits. If you have gone astray, the simulation tells you: the target word can no longer arise from your sentential form.
+Every double arrow ⇒ is **one derivation step**: one occurrence of a left side is replaced. In the view “Derive” you first tap a symbol and then a rule that fits. If you have gone astray, the simulation tells you: the target word can no longer arise from your sentential form.
 
 Three things are often misunderstood:
 
@@ -40,7 +40,7 @@ Grammars in the view: aⁿbⁿ, matching brackets, palindromes, a\*b\*, identifi
 
 ## Parse tree
 
-The **parse tree** shows where every symbol came from. The start symbol is at the top; below every replaced nonterminal are the symbols of the right side of the rule. The **leaves**, read from left to right, give the word.
+The **parse tree** (also called derivation tree) shows where every symbol came from. The start symbol is at the top; below every replaced nonterminal are the symbols of the right side of the rule. The **leaves**, read from left to right, give the word.
 
 The order of the replacements cannot be seen in the tree. Two derivations that only differ in order have the same tree.
 
@@ -55,7 +55,7 @@ Same word, two trees, two results: the grammar is **ambiguous**. A compiler coul
 
 E → E+T | T, T → T\*F | F, F → (E) | a
 
-"Multiplication before addition" is built into the shape of the rules: a product (T) sits deeper in the tree than a sum (E).
+“Multiplication before addition” is built into the shape of the rules: a product (T) sits deeper in the tree than a sum (E).
 
 ## Syntax diagrams and EBNF
 
@@ -105,7 +105,7 @@ A **regular expression** describes a language in one line:
 
 The simulation reads the word without ever jumping back: after each symbol it remembers **all** places in the expression where it could be. This is how a nondeterministic automaton works. Notations in programming languages often have more symbols and some extensions that go beyond regular languages. Only the ones listed above exist here.
 
-**Regular expressions cannot do everything.** There is no expression for "first a's, then equally many b's". `a*b*` also matches aab. `(ab)*` matches abab. A regular expression, like a finite automaton, cannot count arbitrarily far. Choose the goal aⁿbⁿ in the view: for each of your attempts the simulation shows a counterexample.
+**Regular expressions cannot do everything.** There is no expression for “first a’s, then equally many b’s”. `a*b*` also matches aab. `(ab)*` matches abab. A regular expression, like a finite automaton, cannot count arbitrarily far. Choose the goal aⁿbⁿ in the view: for each of your attempts the simulation shows a counterexample.
 
 ## The Chomsky hierarchy
 
@@ -125,7 +125,7 @@ Every type 3 is also type 2 and so on, but not the other way round. For type 1 t
 | Language | Narrowest type | Why |
 |---|---|---|
 | a\*b\* | 3 | Only the order matters. |
-| even number of a's | 3 | Two states are enough. |
+| even number of a’s | 3 | Two states are enough. |
 | aⁿbⁿ | 2 | Counting with a stack. |
 | matching brackets | 2 | Push every bracket. |
 | palindromes | 2 | Stack: push, then compare backwards. |
@@ -136,19 +136,19 @@ Every type 3 is also type 2 and so on, but not the other way round. For type 1 t
 ## Try it out
 
 1. [Derive aaabbb](?mode=ableiten&gr=anbn). How many steps do you need? Why is there no faster way?
-2. [Derive brackets](?mode=ableiten&gr=klammern): produce (()()). Which rule do you need twice?
+2. [Derive brackets](?mode=ableiten&gr=klammern): produce (()()). How often do you need each of the two rules?
 3. [Look at a dead end](?mode=ableiten&gr=anbn&d=0011): ab never becomes aaabbb. Go back and choose differently.
-4. [Build sentences](?mode=ableiten&gr=satz): which sentences are grammatically correct but make no sense?
+4. [Build sentences](?mode=ableiten&gr=satz): form other sentences. How many different ones does the grammar allow?
 5. [Compare two trees](?mode=baum&tv=zwei&ex=a%2Ba%2Aa&va=2): where exactly do the trees differ?
 6. [Check an identifier](?mode=diagramm&dg=name&w=max_wert): try `2x` and `_x` as well.
 7. [Grammar and automaton](?mode=regulaer&rg=endet-ab&w=baab): which rule belongs to the arrow back to the start?
 8. [Is a\*b\* enough for aⁿbⁿ?](?mode=regex&rx=a%2Ab%2A&zl=anbn&w=aab): look for a better expression and study the counterexamples.
 9. [Grammar type and language type](?mode=chomsky&cl=astarbstar&gv=2&w=aabbb): switch between the two grammars.
-10. [Your own grammar](?mode=ableiten&gr=eigen&eg=S%3EaS%7CaSb%7Ca&z=aaab): words with more a's than b's. Find a derivation for aaab.
+10. [Your own grammar](?mode=ableiten&gr=eigen&eg=S%3EaS%7CaSb%7Ca&z=aaab): first a’s, then fewer b’s. Find a derivation for aaab.
 
 ## Tasks
 
-The tasks open in the view "Practice", where you can check your answer. There are 15 kinds of tasks on two levels, each with changing numbers.
+The tasks open in the view “Practice”, where you can check your answer. There are 15 kinds of tasks on two levels, each with changing numbers.
 
 ### Basics
 
@@ -197,7 +197,7 @@ The tasks open in the view "Practice", where you can check your answer. There ar
 **Ideas for lessons**
 
 - Start with sentences: the class builds sentences from word cards following the rules and discovers that a grammar is about form, not meaning.
-- Show ambiguity first with a sentence ("I saw the man with the telescope"), then with an arithmetic term.
+- Show ambiguity first with a sentence (“I saw the man with the telescope”), then with an arithmetic term.
 - The counterexamples for aⁿbⁿ make clear why the automaton needs memory. This motivates the pushdown automaton.
 - Let students design a grammar of their own, exchange the links and derive words for each other.
 
