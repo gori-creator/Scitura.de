@@ -30,7 +30,7 @@ Unter „Thema“ wählst du, was du sehen willst.
 - **Kugeln fallen lassen:** Eine, 10, 100 oder 1000 Kugeln. Wahlweise mit erwarteter Anzahl je Fach, Glockenkurve und der Zahl der Wege an den Nägeln.
 - **Ein Weg:** Eine Kugel Nagel für Nagel („Schritt zurück“, „Nächster Nagel“, „Abspielen“). Die Wahrscheinlichkeit des Weges wird Schritt für Schritt multipliziert. Du kannst alle Wege ins selbe Fach nacheinander oder gleichzeitig ansehen.
 - **Pascal'sches Dreieck bauen:** Zeile für Zeile. Tippe eine Zahl an, um ihre Wege und die Rechnung zu sehen.
-- **Bereich:** Wahrscheinlichkeit für „höchstens“, „mindestens“ oder „von … bis“. Dazu die Umgebungen $\mu \pm \sigma$ und $\mu \pm 2\sigma$ mit den genauen Werten. Tippe auf eine Säule, um die Grenze zu setzen.
+- **Bereich:** Wahrscheinlichkeit für „höchstens“, „mindestens“ oder „von … bis“. Auch die Umgebungen $\mu \pm \sigma$ und $\mu \pm 2\sigma$ gibt es mit den genauen Werten. Tippe auf eine Säule, um die Grenze zu setzen.
 - **Versuch gegen Theorie:** 50 bis 5000 Kugeln. Gemessene Anteile stehen neben der Theorie, darunter sieht man die größte Abweichung.
 - **Im Alltag:** Münzwürfe, geratene Testfragen und Freiwürfe. Jeder Versuch entspricht einem Nagel, ein Treffer heißt „rechts“.
 - **Üben:** drei Reihen von Aufgaben (Wege und Fächer, Grundlagen, Erweitert) mit Lösungsweg.

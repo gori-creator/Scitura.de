@@ -24,7 +24,7 @@ export const hitsText = (sc: ScenarioId, k: number, lang: 'de' | 'en'): string =
 
 export const LIFE = {
   coin: { de: ['10 Münzwürfe', 'Wurf', 'Kopf', 'Zahl'], en: ['10 coin tosses', 'toss', 'heads', 'tails'] },
-  test: { de: ['8 Fragen raten', 'Frage', 'richtig', 'falsch'], en: ['Guessing 8 questions', 'question', 'right', 'wrong'] },
+  test: { de: ['8 Fragen raten', 'Frage', 'richtig', 'falsch'], en: ['Guessing 8 questions', 'question', 'correct', 'wrong'] },
   throw: { de: ['6 Freiwürfe', 'Wurf', 'Treffer', 'daneben'], en: ['6 free throws', 'shot', 'hit', 'miss'] },
 } as const;
 

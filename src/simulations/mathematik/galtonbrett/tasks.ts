@@ -150,12 +150,13 @@ const builders: Record<TaskType, (r: Rnd, nr: number) => Built> = {
     };
   },
   rowsum: (r) => {
-    const n = int(r, 3, 10);
+    // höchstens 7: so zeigt die Skizze genau die gefragte Zeile
+    const n = int(r, 3, 7);
     return {
       question: T(`Wie viele verschiedene Wege gibt es insgesamt durch ${n} Nagelreihen?`, `How many different paths are there through ${n} rows of pegs?`),
       ...value(2 ** n),
       solution: T(`An jedem Nagel 2 Möglichkeiten: 2${sup(n)} = ${2 ** n}. Das ist auch die Summe der Zeile ${n} im Pascal’schen Dreieck.`, `2 choices at every peg: 2${sup(n)} = ${2 ** n}. It is also the sum of row ${n} in Pascal’s triangle.`),
-      figure: { kind: 'triangle', row: Math.min(n, 7), hole: null },
+      figure: { kind: 'triangle', row: n, hole: null },
     };
   },
   pathprob: (r) => {
