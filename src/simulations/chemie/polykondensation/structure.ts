@@ -251,5 +251,7 @@ export function drawBrackets(v: View, atoms: readonly MAtom[], p: Placement, siz
     g.stroke();
   }
   g.restore();
-  label(v, 'n', right + 5, bot + 2, { size: size + 1, weight: 700, color: v.th.series[0] });
+  // bei kurzen Bindungen liegt die Wellenlinie dicht an der Klammer: dann steht das n rechts von ihr
+  const wave = atomPos(p, atoms[ends[1]!]!).x;
+  label(v, 'n', wave - right < 14 ? wave + 5 : right + 5, bot + 2, { size: size + 1, weight: 700, color: v.th.series[0] });
 }
