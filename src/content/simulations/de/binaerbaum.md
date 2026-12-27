@@ -318,7 +318,7 @@ Höhe 3 ergeben **80 von 5040** Reihenfolgen. Höhe 4 ergeben 2240, Höhe 5 erge
 
 ### Wie viele Werte passen hinein?
 
-Jede Ebene fasst doppelt so viele Knoten wie die darüber: 1, 2, 4, 8, … Ein Baum mit Höhe h fasst höchstens 2^h − 1 Werte. Mit Höhe 10 sind es 1023 Werte. Darum braucht ein **ausgeglichener** Baum mit 1023 Werten höchstens 10 Knoten pro Suche. Eine Kette braucht bis zu 1023.
+Jede Ebene fasst doppelt so viele Knoten wie die darüber: 1, 2, 4, 8, … Ein Baum mit Höhe h fasst höchstens 2^h − 1 Werte. Mit Höhe 10 sind es 1023 Werte. „Ausgeglichen“ heißt hier: so flach wie möglich. Darum braucht ein **ausgeglichener** Baum mit 1023 Werten höchstens 10 Knoten pro Suche. Eine Kette braucht bis zu 1023.
 
 ## Vergleich mit Feld und Liste
 

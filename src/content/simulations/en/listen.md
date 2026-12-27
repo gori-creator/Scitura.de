@@ -222,7 +222,9 @@ The table shows the steps for **n = 100**. A step is: calculating an address, sh
 | delete the first value | 99, O(n) | 1, O(1) |
 | search for a value that is not there | 100, O(n) | 100, O(n) |
 
-**O(1)** means: the effort stays the same even when n grows. **O(n)** means: it grows at most like n. More in [Running time and O notation](../running-time/). **Important rule:** with the list, **finding the place** counts too. Inserting is only cheap if you already know the node before it. If you only know `start`, the list is no better than the array here. If the list also remembers its last node, appending is fast as well. This simple list does not do that.
+For searching, only the comparisons are counted here.
+
+**O(1)** means: the effort stays the same even when n grows. **O(n)** means: it grows at most like n. More in [Running time and big-O notation](../running-time/). **Important rule:** with the list, **finding the place** counts too. Inserting is only cheap if you already know the node before it. If you only know `start`, the list is no better than the array here. If the list also remembers its last node, appending is fast as well. This simple list does not do that.
 
 [Reading with n = 100](?mode=vergleich&vj=lesen&vn=100) · [Inserting with a known node](?mode=vergleich&vj=bekannt&vn=100) · [Only start known](?mode=vergleich&vj=stelle&vn=100) · [Appending with n = 1000](?mode=vergleich&vj=hinten&vn=1000)
 

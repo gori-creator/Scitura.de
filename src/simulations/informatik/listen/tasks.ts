@@ -216,7 +216,7 @@ const kindPointers: Maker = (rand, round) => {
   const why: Record<typeof op, Txt> = {
     mitte: txt(
       'Zuerst zeigt neu auf den Rest der Liste. Erst danach darf v auf neu zeigen. Andersherum ist der Weg zum Rest verloren.',
-      'First, new points to the rest of the list. Only then may v point to neu. The other way round, the way to the rest is lost.',
+      'First, new points to the rest of the list. Only then may v point to new. The other way round, the way to the rest is lost.',
     ),
     weg: txt('v zeigt danach auf den übernächsten Knoten. Der Knoten dazwischen ist nicht mehr erreichbar.', 'After that v points to the node after the next one. The node in between can no longer be reached.'),
     vorn: txt('Zuerst zeigt neu auf den bisher ersten Knoten. Erst danach darf start auf neu zeigen.', 'First, new points to the node that was first so far. Only then may start point to new.'),

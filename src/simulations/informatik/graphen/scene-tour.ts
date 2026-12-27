@@ -109,7 +109,7 @@ export function drawTour(v: View, r: Rect, s: TourView): void {
   drawTile(v, { x, y: 34, w, h: 150 }, TILE[kind]);
   stats(v, { x, y: 192, w, h: 54 }, euler ? nums : nums.slice(0, 1));
   let ty = 256;
-  ty += paragraph(v, v.tr(euler ? 'wStoryEuler' : 'wStoryHamilton'), x, ty, w, { size: 13, maxLines: 6 }) + 6;
+  ty += paragraph(v, v.tr(!euler ? 'wStoryHamilton' : s.hidden ? 'thinkFirst' : 'wStoryEuler'), x, ty, w, { size: 13, maxLines: 6 }) + 6;
   if (euler) paragraph(v, v.tr('wBadge'), x, ty, w, { size: 12.5, color: v.th.muted, maxLines: Math.max(1, Math.floor((bottom - ty) / 17)) });
   else paragraph(v, v.tr(`wFig_${s.figure}`), x, ty, w, { size: 12.5, color: v.th.muted, maxLines: Math.max(1, Math.floor((bottom - ty) / 17)) });
 }

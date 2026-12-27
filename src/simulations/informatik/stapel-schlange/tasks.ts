@@ -157,7 +157,7 @@ const kindCorrect: Maker = (rand, round) => {
   return {
     question: txt('In welchem Text passen alle Klammern?', 'In which text do all brackets match?'),
     ...choice([good, ...BAD[round % BAD.length]!].map(same), rand),
-    solution: txt(`Nur bei ${good} ist der Stapel am Ende leer und jede schließende Klammer passt zur obersten.`, `Only with ${good} the stack is empty at the end and every closing bracket matches the top one.`),
+    solution: txt(`Nur bei ${good} ist der Stapel am Ende leer und jede schließende Klammer passt zur obersten.`, `Only with ${good} is the stack empty at the end, and every closing bracket matches the top one.`),
   };
 };
 
