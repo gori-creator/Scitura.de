@@ -13,12 +13,14 @@ export interface WinState {
   /** Angetippte Zahl. */
   pick: number | null;
   hidden: boolean;
+  /** „Weiter“ wurde verdeckt gedrückt. */
+  blocked?: boolean;
 }
 /** Verluststellungen bis `n`, für Regel und Ergebnis. */
 export const losingUpTo = (n: number, rules: NimRules): number[] => Array.from({ length: n + 1 }, (_, i) => i).filter((i) => !nimWinning(i, rules));
 
 export function winMessage(v: Tv, s: WinState): Message {
-  if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
+  if (s.hidden) return { text: v.tr(s.blocked ? 'locked' : 'guess'), tone: 'info' };
   if (s.shown > s.n) return { text: v.tr(s.rules.misere ? 'winRuleLose' : 'winRuleWin', { d: s.rules.max + 1, list: losingUpTo(s.n, s.rules).join(', ') }), tone: 'ok' };
   return { text: v.tr(s.shown === 0 ? 'winStart' : 'winNext', { i: s.shown }), tone: 'info' };
 }
@@ -30,7 +32,7 @@ export function winWhy(v: Tv, s: WinState, i: number): string {
   const to = nimMoves(i, rules).map((k) => i - k);
   const list = to.join(', ');
   const best = nimBest(i, rules);
-  return best === null ? v.tr('whyLose', { n: i, list }) : v.tr('whyWin', { n: i, list, r: i - best });
+  return best === null ? v.tr('whyLose', { n: i, list, c: to.length }) : v.tr('whyWin', { n: i, list, r: i - best, c: to.length });
 }
 
 export function drawWin(v: View, r: Rect, s: WinState): void {

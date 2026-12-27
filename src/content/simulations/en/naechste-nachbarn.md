@@ -10,7 +10,7 @@ All values are invented. Nothing is collected and nothing is stored.
 
 ## Finding neighbours
 
-1. The new point is measured. Mass and diameter are converted to a scale from 0 to 10 so they can be compared: u = (mass − 50) : 25 and v = (diameter − 4) · 2.
+1. The new point is measured. Mass and diameter are converted to a scale from 0 to 10 so they can be compared: u = (mass − 50) ÷ 25 and v = (diameter − 4) · 2.
 2. A **distance** to every example is calculated. Euclidean: d = √(Δu² + Δv²), like Pythagoras. Manhattan: d = Δu + Δv.
 3. The distances are **sorted**.
 4. The **k** smallest are marked and vote. The majority wins.
@@ -19,7 +19,7 @@ For a **tie** a fixed rule applies here: the class of the nearest neighbour amon
 
 [Calculate step by step](?mode=finden&om=100&od=6&k=3&st=2) · [three neighbours](?mode=finden&om=190&od=8&k=3) · [four neighbours: a tie](?mode=finden&om=190&od=8&k=4) · [seven neighbours](?mode=finden&om=190&od=8&k=7)
 
-For the new point with 190 g and 8.0 cm the nearest neighbour is an orange. With k = 3 there are two apples and one orange, so “apple”. With k = 4 it is 2 : 2 and the nearest neighbour decides: “orange”. With k = 7 there are four oranges and three apples. **The answer depends on k.**
+For the new point with 190 g and 8.0 cm the nearest neighbour is an orange. With k = 3 there are two apples and one orange, so “apple”. With k = 4 it is 2 to 2 and the nearest neighbour decides: “orange”. With k = 7 there are four oranges and three apples. **The answer depends on k.**
 
 ## Choosing k
 
@@ -97,7 +97,7 @@ The same idea, simplified, is behind recommendations: find profiles with similar
 
 <details><summary>Show solution</summary>
 
-k = 1: orange. k = 3: apple (2 : 1). k = 7: orange (4 : 3).
+k = 1: orange. k = 3: apple (2 to 1). k = 7: orange (4 to 3).
 
 </details>
 
@@ -121,7 +121,7 @@ Every example is its own nearest neighbour with distance 0 and votes for its own
 
 <details><summary>Show solution</summary>
 
-(175 − 50) : 250 · 10 = 5.
+(175 − 50) ÷ 250 · 10 = 5.
 
 </details>
 

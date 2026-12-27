@@ -53,7 +53,9 @@ export function drawMyths(v: View, r: Rect, s: MythState): void {
     v.hit(`myth-${i}`, box, `${v.tr('mythWord')} ${i}: ${v.tr(`myth${i}Claim`)}`);
   }
   let y = 86;
-  y += paragraph(v, `✗ „${v.tr(`myth${s.which}Claim`)}“`, 8, y, r.w - 16, { size: v.compact ? 16 : 20, weight: 700, color: badColor(v) }) + 6;
+  const claim = v.tr(`myth${s.which}Claim`);
+  const quoted = v.lang === 'de' ? `„${claim}“` : `“${claim}”`;
+  y += paragraph(v, s.hidden ? quoted : `✗ ${quoted}`, 8, y, r.w - 16, { size: v.compact ? 16 : 20, weight: 700, color: s.hidden ? v.th.text : badColor(v) }) + 6;
   const area: Rect = { x: 8, y, w: r.w - 16, h: bottom - y };
   const wide = !v.compact;
   const half = wide ? (area.w - 14) / 2 : area.w;
@@ -65,15 +67,15 @@ export function drawMyths(v: View, r: Rect, s: MythState): void {
     const marked = s.hidden ? [] : names.length ? names : near.slice(0, k).map((n) => n.i);
     drawPlot(v, { x: left.x, y: left.y + lh, w: left.w, h: left.h - lh }, { set, points: set.train, query: q, rings: marked, names: marked, lines: marked });
   };
-  if (s.which === 1) drawChart(v, left, { set, k: set.train.length, metric: 'e', hidden: s.hidden });
+  if (s.which === 1) drawChart({ ...v, hit: () => {} }, left, { set, k: set.train.length, metric: 'e', hidden: s.hidden });
   else if (s.which === 2) plot(UNIT_QUERY, 1, [neighbours(set.train, UNIT_QUERY, 'e', 'g')[0]!.i, neighbours(set.train, UNIT_QUERY)[0]!.i]);
-  else if (s.which === 3) drawTile(v, left, 'karteikasten', v.tr('capCards'));
+  else if (s.which === 3) drawTile(v, left, 'karteikasten', s.hidden ? '' : v.tr('capCards'));
   else if (s.which === 4) plot(BALL_QUERY, 3, []);
   else plot(DEFAULT_QUERY, 7, []);
   let ry = right.y;
   if (!s.hidden) ry += paragraph(v, v.tr(`myth${s.which}Detail`, mythValues(v)), right.x, ry, right.w, { size: wide ? 14 : 12.5, color: s.which === 3 ? v.th.text : okColor(v), weight: 600 }) + 8;
   const room = right.y + right.h - ry;
   const tile = (['kartons', 'waage', 'regal', 'obstschale', 'apfel'] as const)[s.which - 1]!;
-  if (room > 70) drawTile(v, { x: right.x, y: ry, w: right.w, h: Math.min(170, room) }, tile, v.tr(`capMyth${s.which}`));
+  if (room > 70) drawTile(v, { x: right.x, y: ry, w: right.w, h: Math.min(170, room) }, tile, s.hidden ? '' : v.tr(`capMyth${s.which}`));
   banner(v, 8, r.h - bh - 8, r.w - 16, m);
 }

@@ -1,5 +1,6 @@
 /** Karte der Punkte, Legende, Liniendiagramm und Fotoreihe. Beschriftungen stehen nur außerhalb der Zeichenfläche. */
 import { withAlpha, type Rect } from '../../../sim-core';
+import { count } from '../../../sim-core/info';
 import { centre, dot, groupColor, measure, text, wrap, type View } from './common';
 import type { Pt } from './model';
 
@@ -145,7 +146,7 @@ export function drawMap(v: View, r: Rect, o: MapOptions): MapGeometry {
  * Legende: Zeichen, Gruppenname und Anzahl; antippbar, wenn `active` gesetzt ist.
  * Gibt die belegte Höhe zurück.
  */
-export function legend(v: View, x: number, y: number, w: number, counts: readonly number[], active: number | null = null): number {
+export function legend(v: View, x: number, y: number, w: number, counts: readonly (number | string)[], active: number | null = null): number {
   const n = counts.length;
   const cols = Math.max(1, Math.min(n, Math.floor(w / 112)));
   const cw = (w - (cols - 1) * 4) / cols;
@@ -159,7 +160,7 @@ export function legend(v: View, x: number, y: number, w: number, counts: readonl
       v.g.lineWidth = on ? 2.4 : 1;
       v.g.strokeRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2);
       v.g.restore();
-      v.hit(`sel-${i + 1}`, r, v.tr('groupAria', { g: i + 1, n: c }));
+      v.hit(`sel-${i + 1}`, r, v.tr('groupAria', { g: i + 1, n: count(c, v.tr('pointOne'), v.tr('pointMany')) }));
     }
     dot(v, i, r.x + 12, r.y + r.h / 2, 6);
     const label = v.tr('groupShort', { g: i + 1, n: c });

@@ -3,7 +3,7 @@
  * und Glücksrad mit der gezogenen Zufallszahl.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { bottomBanner, chips, distTable, heading, quote, segmentColor, text, type Chip, type DistRow, type Message, type View, type Words } from './common';
+import { bottomBanner, chips, distTable, heading, quote, segmentColor, text, veiledOrder, type Chip, type DistRow, type Message, type View, type Words } from './common';
 import { type CorpusId } from './corpora';
 import { END, START, generate, isCopy, modelOf, percentText, total, MAX_WORDS, type Model, type Run, type Step } from './model';
 import { drawTiles } from './tiles';
@@ -15,6 +15,8 @@ export interface GenState {
   /** Zahl der gezogenen Wörter (mehr als vorhanden = fertig). */
   step: number;
   hidden: boolean;
+  /** „Weiter“ wurde verdeckt gedrückt. */
+  blocked?: boolean;
 }
 
 export interface GenData {
@@ -32,7 +34,8 @@ export interface GenData {
 export function genData(lang: View['lang'], s: GenState): GenData {
   const m = modelOf(lang, s.corpus, s.order);
   const run = generate(m, { strategy: 'zufall', temp: 1, k: 1 }, s.seed);
-  const k = Math.min(run.steps.length, Math.max(0, s.step));
+  // Verdeckt steht nur der Anfang da: Jede Wortkarte wäre ein Teil der Lösung
+  const k = s.hidden ? 0 : Math.min(run.steps.length, Math.max(0, s.step));
   const shown = run.steps[Math.max(0, k - 1)]!;
   const words = run.steps.slice(0, k).map((x) => x.word).filter((word) => word !== END);
   return { m, run, k, shown, words: words.slice(0, MAX_WORDS), finished: k === run.steps.length };
@@ -42,7 +45,7 @@ export const genSteps = (lang: View['lang'], s: Pick<GenState, 'corpus' | 'order
 
 export function genMessage(v: Words, s: GenState): Message {
   const d = genData(v.lang, s);
-  if (s.hidden) return { text: v.tr('reveal'), tone: 'info' };
+  if (s.hidden) return { text: v.tr(s.blocked ? 'locked' : 'reveal'), tone: 'info' };
   if (d.k === 0) return { text: v.tr('genStart'), tone: 'info' };
   if (d.finished) {
     if (!d.run.done) return { text: v.tr('genCut', { n: MAX_WORDS }), tone: 'no' };
@@ -53,13 +56,14 @@ export function genMessage(v: Words, s: GenState): Message {
 
 export function genRows(v: Words, d: GenData, hidden: boolean): DistRow[] {
   const t = total(d.shown.cands);
-  return d.shown.cands.map((c, i) => ({
+  const rows = d.shown.cands.map((c, i) => ({
     word: c.word,
     count: hidden ? '?' : String(c.count),
     share: hidden ? '?' : percentText(c.count / t, v.lang),
     p: hidden ? 0 : c.count / t,
     mark: !hidden && d.k > 0 && i === d.shown.pick,
   }));
+  return veiledOrder(rows, hidden);
 }
 
 /** Glücksrad: Feldgrößen wie die Wahrscheinlichkeiten, Zeiger bei r (Start oben). */

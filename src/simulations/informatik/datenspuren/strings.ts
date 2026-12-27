@@ -9,6 +9,7 @@ const de = {
   canvasMyths: 'Sechs Irrtümer über Daten mit Gegenbeispielen',
   canvasQuiz: 'Aufgabe zum Üben',
   stepOf: 'Schritt {i} von {n}',
+  think: 'Überlege zuerst selbst.',
 
   lTitle: 'Verknüpfen: Wer ist es?',
   lTarget: 'Gesucht (aus der Vereinsliste):',
@@ -188,6 +189,7 @@ const en: Record<StringKey, string> = {
   canvasMyths: 'Six misconceptions about data with counterexamples',
   canvasQuiz: 'Practice task',
   stepOf: 'Step {i} of {n}',
+  think: 'Think for yourself first.',
 
   lTitle: 'Linking: who is it?',
   lTarget: 'Wanted (from the club list):',

@@ -333,7 +333,7 @@ export function round1(v: number): number {
 export function percentText(v: number | null, lang: 'de' | 'en'): string {
   if (v === null) return lang === 'de' ? 'nicht berechenbar' : 'not defined';
   const s = String(round1(v));
-  return lang === 'de' ? `${s.replace('.', ',')} %` : `${s} %`;
+  return lang === 'de' ? `${s.replace('.', ',')} %` : `${s}%`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -516,7 +516,7 @@ export const BIAS: Record<BiasId, BiasCase> = {
     plural: [txt('Äpfel', 'apples'), txt('Birnen', 'pears')],
     features: {
       ax: { name: txt('Farbwinkel', 'Hue angle'), unit: txt('°', '°'), min: 0, max: 130, step: 1 },
-      ay: { name: txt('Höhe : Breite', 'Height : width'), unit: txt('%', '%'), min: 70, max: 160, step: 1 },
+      ay: { name: txt('Höhe : Breite', 'Height ÷ width'), unit: txt('%', '%'), min: 70, max: 160, step: 1 },
     },
     groups: [
       { id: 'gruen', cls: 0, label: txt('grüne Äpfel', 'green apples'), spread: { mx: 98, sx: 8, my: 98, sy: 7 }, base: 12 },
@@ -549,7 +549,7 @@ export const BIAS: Record<BiasId, BiasCase> = {
     plural: [txt('Schrauben', 'screws'), txt('Muttern', 'nuts')],
     features: {
       ax: { name: txt('Helligkeit des Fotos', 'Brightness of the photo'), unit: txt('%', '%'), min: 0, max: 100, step: 1 },
-      ay: { name: txt('Länge : Breite', 'Length : width'), unit: txt('%', '%'), min: 90, max: 230, step: 1 },
+      ay: { name: txt('Länge : Breite', 'Length ÷ width'), unit: txt('%', '%'), min: 90, max: 230, step: 1 },
     },
     groups: [
       { id: 'schraubeTag', cls: 0, label: txt('Schrauben bei Tag', 'screws by day'), spread: { mx: 80, sx: 6, my: 170, sy: 12 }, base: 12 },

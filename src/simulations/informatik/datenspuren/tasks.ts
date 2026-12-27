@@ -6,7 +6,7 @@
 import { joinThousands, seededRandom } from '../../../sim-core';
 import { count } from '../../../sim-core/info';
 import { APPS, SITES, type AppId } from './data';
-import { CITY } from './model';
+import { CITY, sexText } from './model';
 import { txt, type Txt } from './model-text';
 import { MYTH_TEXTS } from './myths';
 import { CASES, caseOptions, principle } from './rights';
@@ -33,6 +33,7 @@ export interface TraceTask {
 
 type Rand = () => number;
 const both = (s: string): Txt => txt(s, s);
+const sexTxt = (s: 'w' | 'm'): Txt => txt(s, sexText(s, true, 'en'));
 const pick = <T>(list: readonly T[], rand: Rand): T => list[Math.floor(rand() * list.length)]!;
 
 function shuffle<T>(list: readonly T[], rand: Rand): T[] {
@@ -65,7 +66,7 @@ const YEARS = [1984, 1987, 1991, 1996, 2002, 2007] as const;
 const miniRows = (rand: Rand, n: number): Mini[] => Array.from({ length: n }, () => ({ plz: pick(PLZS, rand), year: pick(YEARS, rand), sex: pick(['w', 'm'] as const, rand) }));
 
 const HEAD = [txt('Zeile', 'row'), txt('PLZ', 'postcode'), txt('Jahrgang', 'born'), txt('Geschlecht', 'sex')];
-const tableOf = (rows: Mini[]): TaskTable => ({ head: HEAD, rows: rows.map((r, i) => [String(i + 1), r.plz, String(r.year), r.sex].map(both)) });
+const tableOf = (rows: Mini[]): TaskTable => ({ head: HEAD, rows: rows.map((r, i) => [both(String(i + 1)), both(r.plz), both(String(r.year)), sexTxt(r.sex)]) });
 
 export const ATTRIBUTES = ['plz', 'year', 'sex'] as const;
 type Attr = (typeof ATTRIBUTES)[number];
@@ -102,17 +103,17 @@ const STATEMENTS: { q: Txt; items: Txt[]; why: Txt }[] = [
 ];
 
 const TRACES: { spur: Txt; right: Txt; wrong: Txt[] }[] = [
-  { spur: txt('Kassenbon mit Kundenkarte: Katzenfutter', 'Receipt with loyalty card: cat food'), right: txt('Mit dieser Karte wurde Katzenfutter bezahlt.', 'This card paid for cat food.'), wrong: [txt('Die Person hat eine Katze.', 'The person has a cat.'), txt('Die Person mag Tiere.', 'The person likes animals.'), txt('Die Person wohnt allein.', 'The person lives alone.')] },
+  { spur: txt('Kassenbon mit Kundenkarte: Katzenfutter', 'Receipt with loyalty card: cat food'), right: txt('Beim Kauf von Katzenfutter wurde diese Kundenkarte benutzt.', 'This loyalty card was used when cat food was bought.'), wrong: [txt('Die Person hat eine Katze.', 'The person has a cat.'), txt('Die Person mag Tiere.', 'The person likes animals.'), txt('Die Person wohnt allein.', 'The person lives alone.')] },
   { spur: txt('Foto mit Ortsangabe: Sportpark, 15:30', 'Photo with location: sports park, 15:30'), right: txt('Um 15:30 wurde am Sportpark ein Foto gemacht.', 'At 15:30 a photo was taken at the sports park.'), wrong: [txt('Die Person spielt Fußball im Verein.', 'The person plays football in a club.'), txt('Die Person ist sportlich.', 'The person is sporty.'), txt('Die Person war den ganzen Tag dort.', 'The person was there all day.')] },
   { spur: txt('WLAN „Schule-Gast“ um 07:50', 'Wi-Fi “School-Guest” at 07:50'), right: txt('Ein Gerät war um 07:50 in Reichweite dieses WLANs.', 'A device was within range of this Wi-Fi at 07:50.'), wrong: [txt('Die Person geht dort zur Schule.', 'The person is a pupil there.'), txt('Die Person lehrt dort.', 'The person teaches there.'), txt('Die Person hat dort gefrühstückt.', 'The person had breakfast there.')] },
-  { spur: txt('Fahrkarte am Halt Lindenplatz, 07:18', 'Travel card at Lindenplatz stop, 07:18'), right: txt('Mit dieser Karte wurde dort um 07:18 gefahren.', 'This card was used there at 07:18.'), wrong: [txt('Die Person wohnt sicher am Lindenplatz.', 'The person surely lives at Lindenplatz.'), txt('Die Person fährt jeden Tag zur Arbeit.', 'The person commutes every day.'), txt('Die Person besitzt kein Auto.', 'The person has no car.')] },
+  { spur: txt('Fahrkarte am Halt Lindenplatz, 07:18', 'Travel card at Lindenplatz stop, 07:18'), right: txt('Diese Karte wurde dort um 07:18 benutzt.', 'This card was used there at 07:18.'), wrong: [txt('Die Person wohnt sicher am Lindenplatz.', 'The person surely lives at Lindenplatz.'), txt('Die Person fährt jeden Tag zur Arbeit.', 'The person commutes every day.'), txt('Die Person besitzt kein Auto.', 'The person has no car.')] },
   { spur: txt('Fitnessuhr: Puls 120 um 17:40', 'Fitness watch: pulse 120 at 17:40'), right: txt('Die Uhr hat um 17:40 einen Puls von 120 gemessen.', 'The watch measured a pulse of 120 at 17:40.'), wrong: [txt('Die Person ist krank.', 'The person is ill.'), txt('Die Person hat gerade Sport gemacht.', 'The person has just exercised.'), txt('Die Person ist aufgeregt.', 'The person is excited.')] },
   { spur: txt('Bezahlen beim Bäcker, 12:05, 3,40 €', 'Payment at the bakery, 12:05, €3.40'), right: txt('Um 12:05 wurden dort 3,40 € von dieser Karte bezahlt.', 'At 12:05 €3.40 was paid there from this card.'), wrong: [txt('Die Person hat eine Brezel gegessen.', 'The person ate a pretzel.'), txt('Die Person kocht nie.', 'The person never cooks.'), txt('Die Person hat wenig Geld.', 'The person has little money.')] },
 ];
 
 const PARTS = [
   [txt('Wohnbezirk', 'district'), 5],
-  [txt('Geburtsmonat', 'month of birth'), 10],
+  [txt('Buslinie', 'bus route'), 10],
   [txt('Geschlecht', 'sex'), 2],
   [txt('Klassenstufe', 'school year'), 4],
   [txt('Fahrradfarbe', 'bike colour'), 8],
@@ -136,7 +137,7 @@ export function makeTask(n: number): TraceTask {
     if (kind === 1) {
       const k = matchCount(rows, t, attrs);
       const values = attrs.map((a) => (a === 'sex' ? `${ATTR_NAME.sex.de} ${t.sex}` : `${ATTR_NAME[a].de} ${t[a]}`)).join(', ');
-      const valuesEn = attrs.map((a) => `${ATTR_NAME[a].en} ${t[a]}`).join(', ');
+      const valuesEn = attrs.map((a) => `${ATTR_NAME[a].en} ${a === 'sex' ? sexTxt(t.sex).en : t[a]}`).join(', ');
       return {
         ...base,
         table: tableOf(rows),
@@ -150,9 +151,9 @@ export function makeTask(n: number): TraceTask {
     return {
       ...base,
       table: tableOf(rows),
-      question: txt(`Die Tabelle wird vergröbert: Statt des Jahrgangs steht nur das Jahrzehnt. Gesucht: ${from}–${from + 9}, Geschlecht ${t.sex}. Wie viele Zeilen passen jetzt?`, `The table is made coarser: only the decade instead of the year. Wanted: ${from}–${from + 9}, sex ${t.sex}. How many rows match now?`),
+      question: txt(`Die Tabelle wird vergröbert: Statt des Jahrgangs steht nur das Jahrzehnt. Gesucht: ${from}–${from + 9}, Geschlecht ${t.sex}. Wie viele Zeilen passen jetzt?`, `The table is made coarser: only the decade instead of the year. Wanted: ${from}–${from + 9}, sex ${sexTxt(t.sex).en}. How many rows match now?`),
       answer: k,
-      solution: txt(`Zähle alle Zeilen mit Jahrgang ${from}–${from + 9} und Geschlecht ${t.sex}: ${k}. Vergröbern macht die Gruppe größer oder lässt sie gleich.`, `Count all rows born ${from}–${from + 9} with sex ${t.sex}: ${k}. Coarsening makes the group larger or leaves it.`),
+      solution: txt(`Zähle alle Zeilen mit Jahrgang ${from}–${from + 9} und Geschlecht ${t.sex}: ${k}. Vergröbern macht die Gruppe größer oder lässt sie gleich.`, `Count all rows born ${from}–${from + 9} with sex ${sexTxt(t.sex).en}: ${k}. Coarsening makes the group larger or leaves it the same.`),
     };
   }
   if (kind === 2) {
@@ -183,7 +184,7 @@ export function makeTask(n: number): TraceTask {
       ...base,
       ...c,
       table: tableOf(rows),
-      question: txt(`Von einer Person weißt du: PLZ ${t.plz}, Jahrgang ${t.year}, Geschlecht ${t.sex}. Welche Angaben reichen, damit nur eine Zeile passt?`, `You know of one person: postcode ${t.plz}, born ${t.year}, sex ${t.sex}. Which details are enough to leave only one row?`),
+      question: txt(`Von einer Person weißt du: PLZ ${t.plz}, Jahrgang ${t.year}, Geschlecht ${t.sex}. Welche Angaben reichen, damit nur eine Zeile passt?`, `You know of one person: postcode ${t.plz}, born ${t.year}, sex ${sexTxt(t.sex).en}. Which details are enough to leave only one row?`),
       solution: txt(`Mit ${subsetText(minimal).de} passt genau eine Zeile. Die anderen Auswahlen lassen mehrere Zeilen übrig.`, `With ${subsetText(minimal).en} exactly one row matches. The other choices leave several rows.`),
     };
   }
@@ -243,7 +244,7 @@ export function makeTask(n: number): TraceTask {
   if (kind === 7) {
     const groups = Array.from({ length: int(3, 4) }, () => int(2, 6));
     const k = Math.min(...groups);
-    const rows = groups.map((g, i) => [both(`05… ${1970 + i * 10}–${1979 + i * 10}`), both(i % 2 ? 'm' : 'w'), both(String(g))]);
+    const rows = groups.map((g, i) => [both(`05… ${1970 + i * 10}–${1979 + i * 10}`), sexTxt(i % 2 ? 'm' : 'w'), both(String(g))]);
     return {
       ...base,
       table: { head: [txt('PLZ, Jahrzehnt', 'postcode, decade'), txt('Geschlecht', 'sex'), txt('Zeilen', 'rows')], rows },

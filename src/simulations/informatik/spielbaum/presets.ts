@@ -15,7 +15,7 @@ export const PRESETS = [
   { id: 'bewertet', label: L('Von unten nach oben bewertet', 'Rated from the bottom up'), values: val({ mode: 'baum', tn: 5, tm: 2, tl: 6, tx: '', bw: 7, zu: false }) },
   { id: 'zusammen', label: L('Gleiche Stellungen zusammenfassen', 'Merging equal positions'), values: val({ mode: 'baum', tn: 6, tm: 3, tl: 2, tx: '', bw: 7, zu: true }) },
   { id: 'ttt', label: L('Tic-Tac-Toe mit Bewertungen', 'Tic-tac-toe with ratings'), values: val({ mode: 'ttt', tb: '.........', ts: 'x', lv: 'p', ev: true }) },
-  { id: 'falle', label: L('Ein Zug verliert: welcher rettet?', 'One move loses: which one saves?'), values: val({ mode: 'ttt', tb: 'x...o...x', ts: 'o', lv: 'p', ev: true }) },
+  { id: 'falle', label: L('Zwei Züge verlieren: welche retten?', 'Two moves lose: which ones save?'), values: val({ mode: 'ttt', tb: 'x...o...x', ts: 'o', lv: 'p', ev: true }) },
   { id: 'minimax', label: L('Minimax mit vier Blättern', 'Minimax with four leaves'), values: val({ mode: 'minimax', mb: '2', md: 2, lb: '3,5,2,9', ab: false, mk: '0' }) },
   { id: 'alphabeta', label: L('Alpha-Beta spart Blätter', 'Alpha-beta saves leaves'), values: val({ mode: 'minimax', mb: '2', md: 4, ms: 7, lb: '', ab: true, mk: '99' }) },
   { id: 'stellungen', label: L('Wie viele Stellungen?', 'How many positions?'), values: val({ mode: 'mensch', th: 'zahlen' }) },

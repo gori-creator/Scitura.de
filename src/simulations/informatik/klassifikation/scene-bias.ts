@@ -36,7 +36,7 @@ export function biasMessage(v: Words, s: BiasState): Message {
 }
 
 /** Grad ohne, andere Einheiten mit Leerzeichen. */
-const unitSuffix = (u: string): string => (u === '°' ? u : ` ${u}`);
+const unitSuffix = (u: string, lang: string): string => (u === '°' || (u === '%' && lang === 'en') ? u : ` ${u}`);
 
 const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -52,6 +52,8 @@ export function groupRows(v: Words, s: BiasState): string[][] {
 /** Testbeispiel für die Erklärkarte: gewählt oder das erste falsche. */
 export function biasSelected(s: BiasState): Item {
   const rep = biasReport(s.id, s.added);
+  // Verdeckt nie das erste falsche: Es würde die gesuchte Gruppe verraten
+  if (s.hidden) return rep.test.find((t) => t.id === s.sel) ?? rep.test[0]!;
   return rep.test.find((t) => t.id === s.sel) ?? rep.test.find((t) => classify(rep.model, t) !== t.cls) ?? rep.test[0]!;
 }
 
@@ -94,7 +96,7 @@ function seen(v: View, r: Rect, s: BiasState, draw: boolean): number {
   const [ma, mb] = rep.model.means;
   const f = c.features;
   const lines = [
-    v.tr('seenNr', { n: t.id, x: `${f.ax.name[v.lang]} ${t.x}${unitSuffix(f.ax.unit[v.lang])}`, y: `${f.ay.name[v.lang]} ${t.y}${unitSuffix(f.ay.unit[v.lang])}` }),
+    v.tr('seenNr', { n: t.id, x: `${f.ax.name[v.lang]} ${t.x}${unitSuffix(f.ax.unit[v.lang], v.lang)}`, y: `${f.ay.name[v.lang]} ${t.y}${unitSuffix(f.ay.unit[v.lang], v.lang)}` }),
     ...(!s.hidden && ma && mb ? [v.tr('seenDist', { a: c.names[0][v.lang], da: v.fmt.fixed(distance(t, ma, f), 2), b: c.names[1][v.lang], db: v.fmt.fixed(distance(t, mb, f), 2) })] : []),
     v.tr('seenSays', { c: s.hidden ? '?' : c.names[classify(rep.model, t)][v.lang], r: c.names[t.cls][v.lang] }),
   ];

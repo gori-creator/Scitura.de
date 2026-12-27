@@ -131,7 +131,7 @@ export function resultRows(v: Words, r: SplitRun, s: SplitState): string[][] {
     return percentText((100 * x.right) / x.total, v.lang);
   };
   const models: Model[] = s.learner === 'mittel' ? [r.model, r.other] : [r.other, r.model];
-  const rows: string[][] = [[v.tr('method'), `${v.tr('train')}`, `${v.tr('test')}`, `${v.tr('test')} %`]];
+  const rows: string[][] = [[v.tr('method'), `${v.tr('train')}`, `${v.tr('test')}`, `${v.tr('test')} in %`]];
   for (const m of models) rows.push([names[m.learner], cell(m, r.parts.train), cell(m, r.parts.test), pct(m, r.parts.test)]);
   return rows;
 }

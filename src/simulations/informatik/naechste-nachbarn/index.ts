@@ -471,8 +471,8 @@ export default defineSimulation({
         refresh();
       },
       tick(dt) {
-        // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
-        if (!hasSteps(p) || veiled()) {
+        // Verdeckt läuft der Ablauf weiter: Ab „Sortieren“ zeigt er dann nur „?“
+        if (!hasSteps(p)) {
           ctx.clock.pause();
           return;
         }

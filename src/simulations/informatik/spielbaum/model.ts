@@ -317,7 +317,7 @@ export function leafValues(n: number, seed: number): number[] {
 }
 /** Eigene Blattwerte „3,5,2,9“; `null`, wenn die Zahl nicht passt. */
 export function readLeaves(s: string, n: number): number[] | null {
-  const parts = s.split(',');
+  const parts = s.split(',').map((p) => p.trim());
   if (parts.length !== n || !parts.every((p) => /^\d$/.test(p))) return null;
   return parts.map(Number);
 }

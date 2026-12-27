@@ -159,6 +159,8 @@ export default defineSimulation({
     let task: Task = makeTask(1);
     let verdict: Verdict | null = null;
     let tries = 0;
+    /** Verdeckt wurde versucht weiterzugehen: Hinweis statt stummer Sperre. */
+    let blocked = false;
     const score = { right: 0, total: 0, streak: 0 };
 
     const veiled = () => ctx.isHidden('res');
@@ -171,7 +173,7 @@ export default defineSimulation({
       return steps;
     };
     const stepAt = () => intOf(p.st, 0, allSteps().length - 1);
-    const stepState = (): StepState => ({ set: setOf(String(p.ds)), steps: allSteps(), at: stepAt(), sel: Math.min(Number(p.sel), Number(p.k)) - 1, hidden: veiled() });
+    const stepState = (): StepState => ({ set: setOf(String(p.ds)), steps: allSteps(), at: stepAt(), sel: Math.min(Number(p.sel), Number(p.k)) - 1, hidden: veiled(), blocked });
 
     const startCache = new Map<string, StartState['runs']>();
     const startState = (): StartState => {
@@ -214,6 +216,9 @@ export default defineSimulation({
     function result(): string | null {
       const m = mode();
       const f = ctx.fmt;
+      if (m === 'ueben') return null;
+      // Immer anzeigen, sonst fehlt der Knopf „Aufdecken“
+      if (veiled()) return '?';
       if (m === 'schritt') {
         const s = stepState();
         const e = s.steps[s.at]!.sse;
@@ -246,6 +251,11 @@ export default defineSimulation({
       clockT = null;
     }
     function goTo(n: number): void {
+      if (veiled() && n > stepAt()) {
+        blocked = true;
+        ctx.announce(message());
+        return;
+      }
       const next = String(Math.max(0, Math.min(allSteps().length - 1, n)));
       if (String(p.st) !== next) ctx.set({ st: next });
       ctx.announce(message());
@@ -268,6 +278,7 @@ export default defineSimulation({
       ctx.announce(tr('placed', { g: sel, x: ctx.fmt.num(pos[0]!, 1), y: ctx.fmt.num(pos[1]!, 1) }));
     }
     function tap(id: string): void {
+      blocked = false;
       const [kind = '', a = ''] = id.split('-');
       if (kind === 'map') placeCentre();
       else if (kind === 'sel') ctx.set({ sel: Number(a) });
@@ -319,7 +330,10 @@ export default defineSimulation({
           if (any('ds', 'k', 'art', 'sn', 'cs') && !changed.has('st')) ctx.set({ st: '0' });
           if (changed.has('qn') && !changed.has('qa')) ctx.set({ qa: '' });
         }
-        if (fresh || any('mode', 'ds', 'k', 'art', 'sn', 'cs')) halt();
+        if (fresh || any('mode', 'ds', 'k', 'art', 'sn', 'cs')) {
+          halt();
+          blocked = false;
+        }
         if (fresh || changed.has('qn')) {
           task = makeTask(Number(p.qn));
           verdict = null;
@@ -329,6 +343,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'check') runCheck();
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
@@ -348,6 +363,11 @@ export default defineSimulation({
         // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
         if (mode() !== 'schritt' || veiled()) {
           ctx.clock.pause();
+          if (mode() === 'schritt') {
+            blocked = true;
+            ctx.announce(message());
+            refresh();
+          }
           return;
         }
         if (clockT === null) {
@@ -363,10 +383,14 @@ export default defineSimulation({
       },
       resetTime() {
         clockT = null;
+        blocked = false;
         if (mode() === 'schritt') goTo(0);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

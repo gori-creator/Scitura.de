@@ -135,6 +135,8 @@ export default defineSimulation({
     let hits: { id: string; r: Rect; label?: string }[] = [];
     let keySig = '';
     let clockT: number | null = null;
+    // „Weiter“ im verdeckten Zustand: Meldung statt neuem Wort
+    let blocked = false;
 
     let task: SmTask = makeTask(1, ctx.lang);
     let qVerdict: 'ok' | 'wrong' | 'invalid' | null = null;
@@ -146,7 +148,7 @@ export default defineSimulation({
     const order = () => readInt(p.n, 1, 3, 1);
     const seed = () => readInt(p.sd, 1, 999, 1);
     const countState = (): CountState => ({ corpus: readCorpus(p.tx), order: order(), w: readInt(p.w, 0, 200, 0), step: readInt(p.st, 0, MAX_STEP, MAX_STEP), hidden: veiled() });
-    const genState = (): GenState => ({ corpus: readCorpus(p.tx), order: order(), seed: seed(), step: readInt(p.st, 0, MAX_STEP, MAX_STEP), hidden: veiled() });
+    const genState = (): GenState => ({ corpus: readCorpus(p.tx), order: order(), seed: seed(), step: readInt(p.st, 0, MAX_STEP, MAX_STEP), hidden: veiled(), blocked });
     const stratState = (): StratState => ({ corpus: readCorpus(p.tx), order: order(), w: readInt(p.w, 0, 200, 0), strategy: readStrategy(p.str), temp: readNum(p.tp, 0.1, 3, 1), k: readInt(p.k, 1, 5, 2), seed: seed(), hidden: veiled() });
     const memState = (): MemState => ({ corpus: readCorpus(p.tx), order: order(), seed: seed(), start: startWords(ctx.lang, readCorpus(p.tx), p.bs, p.an), hidden: veiled() });
     const limitState = (): LimitState => ({ fall: readLimit(p.gf), order: order(), seed: seed(), more: Boolean(p.mx), hidden: veiled() });
@@ -165,6 +167,11 @@ export default defineSimulation({
     const stepMax = (): number => (mode() === 'erzeugen' ? genSteps(ctx.lang, genState()) : countData(ctx.lang, countState()).hits.length);
     const step = (): number => Math.min(stepMax(), readInt(p.st, 0, MAX_STEP, MAX_STEP));
     function goTo(k: number): void {
+      if (mode() === 'erzeugen' && veiled() && k > 0) {
+        blocked = true;
+        ctx.announce(message().text);
+        return;
+      }
       const next = Math.max(0, Math.min(stepMax(), k));
       if (next !== step() || Number(p.st) !== next) ctx.set({ st: next });
       ctx.announce(message().text);
@@ -215,7 +222,7 @@ export default defineSimulation({
     function result(): string | null {
       const m = mode();
       if (m === 'ueben') return null;
-      if (veiled()) return '?';
+      if (veiled()) return m === 'grenzen' && readLimit(p.gf) === 'gross' ? null : '?';
       if (m === 'zaehlen') {
         const d = countData(ctx.lang, countState());
         const cands = d.m.tables[d.m.order]!.get(d.context.join(' '))!;
@@ -253,6 +260,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        blocked = false;
         // Anderer Text oder anderes Gedächtnis: Kontextnummer und Schritt passen nicht mehr
         if (source === 'input' && (changed.has('tx') || changed.has('n'))) ctx.set({ w: 0, st: MAX_STEP });
         if (source === 'input' && changed.has('tx')) ctx.set({ an: '' });
@@ -267,10 +275,13 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'first' || id === 'prev' || id === 'next') {
           stopClock();
+          const m0 = mode();
           // Vom Ende aus beginnt „Nächster Schritt“ wieder vorn
-          goTo(id === 'first' ? 0 : id === 'prev' ? step() - 1 : step() >= stepMax() ? 0 : step() + 1);
+          const wrap = step() >= stepMax() && !(m0 === 'erzeugen' && veiled());
+          goTo(id === 'first' ? 0 : id === 'prev' ? (m0 === 'erzeugen' && veiled() ? 0 : step() - 1) : wrap ? 0 : step() + 1);
         } else if (id === 'new') {
           stopClock();
           ctx.set({ sd: seed() >= 999 ? 1 : seed() + 1, st: 0 });
@@ -292,6 +303,12 @@ export default defineSimulation({
           ctx.clock.pause();
           return;
         }
+        if (m === 'erzeugen' && veiled()) {
+          stopClock();
+          goTo(1);
+          refresh();
+          return;
+        }
         if (clockT === null) {
           clockT = 0;
           if (step() >= stepMax()) goTo(0);
@@ -307,11 +324,15 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         clockT = null;
         if (isAnimated(p)) goTo(0);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];
