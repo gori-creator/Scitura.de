@@ -8471,6 +8471,15 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 | `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
 | `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
 
+- `src/assets/sims/zwischenmolekulare-kraefte/labortisch.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/zwischenmolekulare-kraefte/heizplatte.webp` – Kopie aus `src/assets/sims/teilchenmodell/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/kochsalz.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/essig.webp` – Kopie aus `src/assets/sims/rotkohl/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/ethanol.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/propangasflasche.webp` – Kopie aus `src/assets/sims/alkane/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/laborflasche.webp` – Kopie aus `src/assets/sims/rotkohl/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/tropfflasche.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/kunststoffe/labortisch.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
 - `src/assets/sims/redox-elektronen/labortisch.webp` – Kopie aus `src/assets/sims/neutralisation/`, Prompt dort.
 - `src/assets/sims/redox-elektronen/natrium-chlor.webp` – Kopie aus `src/assets/sims/ionenbindung/`, Prompt dort.
 - `src/assets/sims/redoxreihe/labortisch.webp` – Kopie aus `src/assets/sims/neutralisation/`, Prompt dort.
