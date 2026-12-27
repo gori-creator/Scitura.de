@@ -302,7 +302,7 @@ export function makeTask(kind: TaskKind, r: () => number): CarbTask {
       const right = KIND_NAME(s);
       const wrong = [L('Aldohexose', 'aldohexose'), L('Ketohexose', 'ketohexose'), L('Aldopentose', 'aldopentose'), L('Ketopentose', 'ketopentose')].filter((x) => x.de !== right.de).slice(0, 3);
       const x = shuffled(r, right, wrong);
-      return { kind, level: 1, text: L(`Wie ordnet man ${s.name.de} ein? (Fischer-Projektion rechts)`, `How is ${s.name.en} classified? (Fischer projection on the right)`), ...x, tol: 0, show: { sugar: s.id, form: 'chain' }, solution: L(`${right.de}: ${s.kind === 'aldose' ? 'Aldehydgruppe (CHO) am C1' : 'Ketogruppe (C=O) am C2'}, ${s.carbons} C-Atome.`, `${right.en}: ${s.kind === 'aldose' ? 'aldehyde group (CHO) at C1' : 'keto group (C=O) at C2'}, ${s.carbons} carbon atoms.`) };
+      return { kind, level: 1, text: L(`Wie ordnet man ${s.name.de} ein? (siehe Fischer-Projektion)`, `How is ${s.name.en} classified? (see the Fischer projection)`), ...x, tol: 0, show: { sugar: s.id, form: 'chain' }, solution: L(`${right.de}: ${s.kind === 'aldose' ? 'Aldehydgruppe (CHO) am C1' : 'Ketogruppe (C=O) am C2'}, ${s.carbons} C-Atome.`, `${right.en}: ${s.kind === 'aldose' ? 'aldehyde group (CHO) at C1' : 'keto group (C=O) at C2'}, ${s.carbons} carbon atoms.`) };
     }
     case 'stereo': {
       const s = sugarById(pick(r, ['glc', 'rib', 'fru']));
