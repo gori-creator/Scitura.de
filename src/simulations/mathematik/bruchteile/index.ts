@@ -1,4 +1,4 @@
-import { defineSimulation, ease, Surface, TapTarget, Tween, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, ease, prefersReducedMotion, Surface, TapTarget, Tween, type KeyTarget, type Rect } from '../../../sim-core';
 import { FAIR_CASES, isQuarter } from './fair';
 import { regions } from './layout';
 import { commonDenominator, compareFractions, decimalExpansion, mixed, partOf, QUANTITIES, reduce, type QuantityId } from './model';
@@ -112,7 +112,7 @@ export default defineSimulation({
       default: 'schoko',
       visibleIf: inMode('whole'),
     },
-    { key: 'ez', type: 'number', label: L('Stücke je Teil', 'Pieces per part'), min: 1, max: 6, step: 1, default: 3, visibleIf: (v) => v.mode === 'whole' && v.wf !== 'pizza' },
+    { key: 'ez', type: 'number', label: L('Stücke je Teil', 'Pieces per part'), min: 1, max: 6, step: 1, default: 3, spoiler: true, visibleIf: (v) => v.mode === 'whole' && v.wf !== 'pizza' },
     { key: 'ws', type: 'number', label: L('Schritt', 'Step'), min: 0, max: 2, step: 1, default: 0, spoiler: true, visibleIf: inMode('whole') },
     { key: 'fc', type: 'number', label: L('Figur Nr.', 'Figure no.'), min: 1, max: FAIR_CASES.length, step: 1, default: 1, visibleIf: inMode('fair') },
     {
@@ -360,7 +360,7 @@ export default defineSimulation({
       for (let i = 0; i < PIECE_MAX; i++) {
         const target = i < takenNow() ? 1 : 0;
         const cur = lift[i] ?? 0;
-        const next = cur + (target - cur) * Math.min(1, dt * 12);
+        const next = prefersReducedMotion() ? target : cur + (target - cur) * Math.min(1, dt * 12);
         lift[i] = Math.abs(next - target) < 0.002 ? target : next;
         if (lift[i] !== target) moving = true;
       }

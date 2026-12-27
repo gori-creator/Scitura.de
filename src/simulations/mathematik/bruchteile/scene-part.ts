@@ -242,12 +242,13 @@ export function drawPart(v: View, area: Rect, s: PartState): void {
   const bar: Rect = { x: a.x + 6, y: a.y + 30, w: a.w - 12, h: Math.min(46, a.h * 0.13) };
   strip(v, bar, s, res.one);
   const rest: Rect = { x: a.x, y: bar.y + bar.h + 46, w: a.w, h: a.y + a.h - bar.y - bar.h - 46 };
+  // Im Aufgabenmodus bleibt die Zeichnung ungeteilt: Ablesen würde die Lösung verraten
   const share = s.step === 2 && !v.veiled ? s.z / s.n : 0;
-  const n = s.step === 0 ? 1 : s.n;
+  const n = s.step === 0 || v.veiled ? 1 : s.n;
   if (s.gr === 'min') clock(v, rest, share, n);
   else if (s.gr === 'g') scale(v, rest, res.all, share > 0);
   else if (s.gr === 'km') road(v, rest, share, n, s.z);
-  else crowd(v, rest, s, res.one);
+  else crowd(v, rest, v.veiled ? { ...s, step: 0 } : s, res.one);
 }
 
 export function partPanel(v: View, s: PartState): Block[] {
