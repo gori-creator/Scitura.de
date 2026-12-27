@@ -4,9 +4,9 @@
  * zum unedleren Metall (Teilchen); Gleichung, Teilgleichungen, Massen und
  * Reaktionsenthalpie (Symbol).
  */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawLabStand, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGasBurner, drawSphere, drawSphereShadow, drawTestTube, mixColor, redoxRoleColors } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
+import { bench, card, cardTitle, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
 import { superscript } from './format';
 import { coef, electrons, hash, METAL, OXIDE, oxideBalance, oxideEquation, oxideProgress, oxideReaction, OX_END, OX_IGNITE, OX_T_MAX, sub, type MetalId, type OxideId, type OxMetalId } from './model';
 import { atom, atomCol, cap, equations, facts, ladder, nameOf, tx, zoomCircle } from './parts';
@@ -63,22 +63,36 @@ function drawTube(v: View, r: Rect, s: OxideView): void {
   const status = oxideStatus(v, s);
   const bottom = r.y + r.h - 34 - (statusLine(v, r, status, v.th.muted, false) - 1) * 16;
   const avail = bottom - y0 - 10;
-  const bh = Math.min(150, avail * 0.42);
-  const th = Math.min(200, avail * 0.5);
-  const cx = r.x + r.w * 0.5;
+  const bh = Math.min(170, avail * 0.42);
+  const th = Math.min(230, avail * 0.5);
+  const cx = r.x + r.w * 0.44;
+  const benchY = y0 + (tBelow ? 16 : 0);
+  bench(v, { x: r.x + 8, y: benchY, w: r.w - 16, h: bottom + 10 - benchY }, bottom - 3);
   const heating = s.t > 0 && s.t < OX_T_MAX;
   const burner = drawGasBurner(g, { x: cx, y: bottom, h: bh, theme: v.th, air: 1, flame: heating ? bh * 0.55 : 0, time: v.still ? 0 : v.time, hose: -1, image: v.image('bunsenbrenner') });
   const tubeBottom = Math.min(burner.flameTop + bh * 0.25, burner.mouth.y - 8);
   const geo = drawTestTube(g, { x: cx, y: tubeBottom, h: th, theme: v.th, level: 0 });
-  // Klammer
-  g.save();
-  g.strokeStyle = withAlpha(v.th.text, 0.5);
-  g.lineWidth = 3;
-  g.beginPath();
-  g.moveTo(cx + geo.halfWidth + 2, geo.top + th * 0.2);
-  g.lineTo(r.x + r.w - 18, geo.top + th * 0.2);
-  g.stroke();
-  g.restore();
+  // Stativ mit Klammer um das Glas
+  const armY = geo.top + th * 0.2;
+  const rodX = Math.min(r.x + r.w - 56, cx + Math.max(56, th * 0.45));
+  const stand = v.image('stand');
+  const scale = Math.max(0.2, Math.min(0.55, (bottom - armY) / 420));
+  if (!stand || !drawLabStand(g, stand, { rodX, armY, armTo: cx + geo.halfWidth, floorY: bottom, scale, dpr: v.dpr, dark: v.th.dark })) {
+    g.save();
+    g.strokeStyle = v.th.muted;
+    g.lineWidth = 4;
+    g.beginPath();
+    g.moveTo(cx + geo.halfWidth, armY);
+    g.lineTo(rodX, armY);
+    g.moveTo(rodX, armY - 20);
+    g.lineTo(rodX, bottom - 3);
+    g.moveTo(rodX - 24, bottom - 3);
+    g.lineTo(rodX + 24, bottom - 3);
+    g.stroke();
+    g.restore();
+  }
+  g.fillStyle = mixColor(v.th.muted, v.th.text, 0.3);
+  g.fillRect(cx - geo.halfWidth - 3, armY - 4, geo.halfWidth * 2 + 6, 8);
   // Gemisch: Metallpulver und Oxid, nach der Reaktion neues Oxid mit Metallkügelchen
   const before = mixColor(atomCol(v, s.m), OXIDE[s.n].color, 0.55);
   const after = mixColor(OXIDE[s.m].color, atomCol(v, s.n), 0.4);
@@ -105,7 +119,7 @@ function drawTube(v: View, r: Rect, s: OxideView): void {
   if (x.ok && s.t > OX_IGNITE && s.t < OX_END + 2) {
     const fade = s.t < OX_END ? 1 : 1 - (s.t - OX_END) / 2;
     const flick = v.still ? 1 : 0.85 + 0.15 * Math.sin(v.time * 23);
-    const R = (12 + 50 * x.glow) * flick;
+    const R = (12 + 50 * x.glow) * flick * Math.min(1, th / 170);
     const gy = tubeBottom - ph * 0.5;
     const grad = g.createRadialGradient(cx, gy, 2, cx, gy, R);
     grad.addColorStop(0, withAlpha('#fffbe6', 0.95 * fade));
@@ -141,7 +155,7 @@ function drawZoom(v: View, cx: number, cy: number, rad: number, s: OxideView, p:
     const ar = rad / 6;
     const o = v.colors.o;
     for (let k = 0; k < 3; k++) {
-      const y = box.y + box.h * (0.25 + 0.25 * k);
+      const y = box.y + box.h * (0.2 + 0.24 * k);
       const xn = box.x + box.w * 0.27;
       const xm = box.x + box.w * 0.73;
       atom(v, xn, y, ar, s.n);

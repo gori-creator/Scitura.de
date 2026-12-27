@@ -39,7 +39,7 @@ function fail(message) {
 
 if (!id) fail('Bitte eine ID angeben, z. B.: npm run new:sim -- fadenpendel --subject physik --animated');
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) fail('Die ID darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten.');
-if (!['mathematik', 'physik', 'chemie'].includes(subject)) fail('--subject muss mathematik, physik oder chemie sein.');
+if (!['mathematik', 'physik', 'chemie', 'informatik', 'biologie'].includes(subject)) fail('--subject muss mathematik, physik, chemie, informatik oder biologie sein.');
 
 const root = path.resolve(import.meta.dirname, '..');
 const simDir = path.join(root, 'src/simulations', subject, id);

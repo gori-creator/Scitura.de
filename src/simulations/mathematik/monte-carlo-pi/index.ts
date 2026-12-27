@@ -1,61 +1,62 @@
-import { defineSimulation, drawCard, drawImageFit, ease, Plot, prefersReducedMotion, roundRect, seededRandom, softShadow, Surface, text, withAlpha, type Rect } from '../../../sim-core';
-import {
-  buffonEstimate,
-  buffonFunnel,
-  estimateIsExact,
-  estimatePi,
-  insideQuarterCircle,
-  needleCrosses,
-  PARABOLA_AREA,
-  piFunnel,
-  shareFunnel,
-  underParabola,
-} from './model';
+import { defineSimulation, Plot, prefersReducedMotion, seededRandom, Surface, TapTarget, View3D, type KeyTarget, type Rect } from '../../../sim-core';
+import { ballEstimate, estimateIsExact, estimatePi, middle95, PARABOLA_AREA, pondEstimate, quarterHits } from './model';
+import { ballData, ballLayout, drawBall } from './scene-ball';
+import { drawChart, estimateOf, type ChartState } from './scene-chart';
+import { FieldRenderer, isHit, type FieldState, type Ring } from './scene-field';
+import { drawGrid, gridData } from './scene-grid';
+import { drawPond, pondData } from './scene-pond';
+import { drawQuiz } from './scene-quiz';
+import { drawSpread, RUNS, SIZES, spreadData } from './scene-spread';
+import { SIM_STRINGS } from './strings';
+import { checkTask, makeTask, type Task, type Verdict } from './tasks';
+import { calcCard, type View } from './ui';
 
 const L = (de: string, en: string) => ({ de, en });
 /** So viele Punkte werden gespeichert und gezeichnet; darüber wird nur gezählt. */
 const MAX_POINTS = 120_000;
 const MAX_HISTORY = 500_000;
-const RING_MS = 700;
-/** So viele Nadeln werden höchstens gezeichnet (sonst wird das Blatt schwarz). */
-const MAX_NEEDLES = 4000;
-/** Linienabstand der Nadel-Variante im Einheitsquadrat (vier Streifen). */
-const SPACING = 0.25;
-
 /** Höhe der Rechnungskarte unter dem Diagramm. */
-const CARD_H = 92;
+const CARD_H = 108;
+const GRID_MIN = 5;
+const GRID_PLAY_MAX = 40;
+
+type Mode = 'circle' | 'needle' | 'area' | 'pond' | 'spread' | 'grid' | 'ball' | 'quiz';
+type Values = Record<string, unknown>;
+const isField = (v: Values) => v.mode === 'circle' || v.mode === 'needle' || v.mode === 'area';
+const is = (mode: Mode) => (v: Values) => v.mode === mode;
+const isNew = (v: Values) => v.mode === 'pond' || v.mode === 'spread' || v.mode === 'grid' || v.mode === 'ball';
 
 function layout(w: number, h: number): { field: Rect; chart: Rect; card: Rect } {
   // Nebeneinander, sobald die Bühne breit genug oder deutlich breiter als hoch ist (iPad, Laptop)
   if (w >= 700 || w > h * 1.25) {
-    const side = Math.min(h - 40, w * 0.46);
-    const chart = { x: side + 56, y: 12, w: w - side - 68, h: h - 24 - CARD_H - 8 };
+    const side = Math.max(1, Math.min(h - 62, w * 0.46));
+    const chart = { x: side + 56, y: 12, w: Math.max(1, w - side - 68), h: Math.max(1, h - 24 - CARD_H - 8) };
     return {
       field: { x: 24, y: (h - side) / 2, w: side, h: side },
       chart,
       card: { x: chart.x, y: chart.y + chart.h + 8, w: chart.w, h: CARD_H },
     };
   }
-  const side = Math.min(w - 48, h * 0.44);
-  const chart = { x: 8, y: side + 52, w: w - 16, h: h - side - 60 - CARD_H - 8 };
+  const side = Math.max(1, Math.min(w - 48, h * 0.43));
+  const chart = { x: 8, y: side + 62, w: Math.max(1, w - 16), h: Math.max(1, h - side - 70 - CARD_H - 8) };
   return {
     field: { x: (w - side) / 2, y: 30, w: side, h: side },
     chart,
-    card: { x: 8, y: chart.y + chart.h + 8, w: w - 16, h: CARD_H },
+    card: { x: 8, y: chart.y + chart.h + 8, w: chart.w, h: CARD_H },
   };
 }
 
 /**
- * Monte-Carlo-Methode: Zufallspunkte im Quadrat – der Anteil im (Viertel-)Kreis
- * nähert sich π/4. Die Punkte „regnen“ animiert ein; das Diagramm zeigt, wie
- * sich der Schätzwert 4·k/n mit wachsendem n stabilisiert. Dazu das
- * Buffonsche Nadelproblem (π aus fallenden Nadeln) und die Fläche unter einer
- * Parabel als Beispiel, dass die Methode für beliebige Flächen funktioniert.
+ * Monte-Carlo-Methode: Zufallspunkte im Quadrat, der Anteil im (Viertel-)Kreis
+ * nähert sich π/4. Dazu Buffonsche Nadeln, die Fläche unter einer Parabel, ein
+ * Teich zum Ausmessen, der Vergleich der Streuung, Gitter gegen Zufall, die
+ * Kugel im Würfel und Übungsaufgaben.
  */
 export default defineSimulation({
   id: 'monte-carlo-pi',
   animated: true,
-  layout: { aspect: 1.8, aspectNarrow: 0.5 },
+  animatedIf: (v) => v.mode !== 'quiz',
+  layout: { aspect: 1.6, aspectNarrow: 0.52, aspectPhone: 0.52 },
   groups: [
     { id: 'view', label: L('Anzeige', 'Display') },
     { id: 'anim', label: L('Automatisch', 'Automatic') },
@@ -69,6 +70,11 @@ export default defineSimulation({
         { value: 'circle', label: L('Punkte im Kreis', 'Points in a circle') },
         { value: 'needle', label: L('Nadeln werfen (Buffon)', 'Dropping needles (Buffon)') },
         { value: 'area', label: L('Fläche unter einer Parabel', 'Area under a parabola') },
+        { value: 'pond', label: L('Teich ausmessen', 'Measuring a pond') },
+        { value: 'spread', label: L('Wie genau?', 'How accurate?') },
+        { value: 'grid', label: L('Raster oder Zufall?', 'Grid or chance?') },
+        { value: 'ball', label: L('Kugel im Würfel', 'Ball in a cube') },
+        { value: 'quiz', label: L('Üben', 'Practice') },
       ],
       default: 'circle',
     },
@@ -81,29 +87,109 @@ export default defineSimulation({
         { value: 'full', label: L('Kreis im Quadrat', 'Circle in a square') },
       ],
       default: 'quarter',
-      visibleIf: (v) => v.mode === 'circle',
+      visibleIf: is('circle'),
     },
-    { key: 'len', type: 'number', label: L('Nadellänge l (in Linienabständen)', 'Needle length l (in line spacings)'), min: 0.2, max: 1, step: 0.1, default: 1, visibleIf: (v) => v.mode === 'needle' },
-    { key: 'funnel', type: 'boolean', group: 'view', label: L('Trichter (95 % der Schätzwerte)', 'Funnel (95 % of estimates)'), default: true },
-    { key: 'logScale', type: 'boolean', group: 'view', label: L('Anzahl n logarithmisch', 'Logarithmic n axis'), default: true },
-    { key: 'speed', type: 'number', group: 'anim', label: L('Punkte pro Sekunde', 'Points per second'), min: 1, max: 2000, step: 1, default: 40 },
+    { key: 'len', type: 'number', label: L('Nadellänge l (in Linienabständen)', 'Needle length l (in line spacings)'), min: 0.2, max: 1, step: 0.1, default: 1, visibleIf: is('needle') },
+    {
+      key: 'bg',
+      type: 'choice',
+      label: L('Unterlage', 'Surface'),
+      options: [
+        { value: 'wood', label: L('Dielenboden mit Streichhölzern', 'Floorboards with matches') },
+        { value: 'paper', label: L('Liniertes Papier mit Nadeln', 'Lined paper with needles') },
+      ],
+      default: 'wood',
+      visibleIf: is('needle'),
+    },
+    {
+      key: 'pd',
+      type: 'choice',
+      label: L('Teich', 'Pond'),
+      options: [
+        { value: '1', label: L('Nierenteich', 'Kidney pond') },
+        { value: '2', label: L('Langer Teich', 'Long pond') },
+        { value: '3', label: L('Buchtenteich', 'Bay pond') },
+      ],
+      default: '1',
+      visibleIf: is('pond'),
+    },
+    { key: 'pn', type: 'number', label: L('Anzahl Punkte', 'Number of points'), min: 10, max: 3000, step: 10, default: 300, visibleIf: is('pond') },
+    { key: 'tr', type: 'boolean', label: L('Wahre Fläche zeigen', 'Show true area'), default: false, visibleIf: is('pond') },
+    {
+      key: 'sn',
+      type: 'choice',
+      label: L('Punkte je Schätzung n', 'Points per estimate n'),
+      options: [
+        { value: '10', label: L('10', '10') },
+        { value: '100', label: L('100', '100') },
+        { value: '1000', label: L('1000', '1000') },
+        { value: '10000', label: L('10 000', '10,000') },
+      ],
+      default: '100',
+      visibleIf: is('spread'),
+    },
+    { key: 'gm', type: 'number', label: L('Punkte je Seite (n = Seite²)', 'Points per side (n = side²)'), min: GRID_MIN, max: 60, step: 1, default: 20, visibleIf: is('grid') },
+    { key: 'bn', type: 'number', label: L('Anzahl Punkte', 'Number of points'), min: 10, max: 3000, step: 10, default: 600, visibleIf: is('ball') },
+    { key: 's', type: 'number', label: L('Durchgang Nr.', 'Run no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: isNew },
+    {
+      key: 'nv',
+      type: 'choice',
+      label: L('Aufgaben', 'Tasks'),
+      options: [
+        { value: '1', label: L('Grundlagen', 'Basics') },
+        { value: '2', label: L('Erweitert', 'Advanced') },
+      ],
+      default: '1',
+      visibleIf: is('quiz'),
+    },
+    { key: 'q', type: 'number', label: L('Aufgabe Nr.', 'Task no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: is('quiz') },
+    { key: 'ans', type: 'text', label: L('Deine Antwort', 'Your answer'), default: '', maxLength: 20, placeholder: L('z. B. 3,12', 'e.g. 3.12'), visibleIf: is('quiz') },
+    { key: 'funnel', type: 'boolean', group: 'view', label: L('Trichter (95 % der Schätzwerte)', 'Funnel (95 % of estimates)'), default: true, visibleIf: isField },
+    { key: 'logScale', type: 'boolean', group: 'view', label: L('Anzahl n logarithmisch', 'Logarithmic n axis'), default: true, visibleIf: isField },
+    { key: 'speed', type: 'number', group: 'anim', label: L('Punkte pro Sekunde', 'Points per second'), min: 1, max: 2000, step: 1, default: 40, visibleIf: isField },
   ],
+  hint: (v) => {
+    switch (v.mode as Mode) {
+      case 'pond':
+        return L('Tipp: Erst schätzen, dann die wahre Fläche aufdecken. Mit mehr Punkten wird es meist besser.', 'Tip: Estimate first, then reveal the true area. More points usually help.');
+      case 'spread':
+        return L('Tipp: Vergleiche die vier Zeilen. Wie viel schmaler wird es, wenn n 100-mal so groß ist?', 'Tip: Compare the four rows. How much narrower does it get when n is 100 times as large?');
+      case 'grid':
+        return L('Tipp: Vergrößere die Anzahl. Welcher Schätzwert bleibt falsch?', 'Tip: Increase the number. Which estimate stays wrong?');
+      case 'ball':
+        return L('Tipp: Zieh die Ansicht mit dem Finger oder der Maus, um den Würfel zu drehen.', 'Tip: Drag the view to rotate the cube.');
+      case 'quiz':
+        return L('Tipp: Rechne mit Stift und Taschenrechner. Antworte per Antippen oder unter „Deine Antwort“ und tippe auf „Prüfen“.', 'Tip: Work it out with pen and calculator. Tap an answer or type it under “Your answer”, then tap “Check”.');
+      default:
+        return L('Tipp: Drück „Abspielen“ oder die Knöpfe und beobachte, wie der Schätzwert schwankt.', 'Tip: Press play or the buttons and watch the estimate fluctuate.');
+    }
+  },
   actions: [
-    { id: 'one', label: L('1 Punkt', '1 point'), primary: true },
-    { id: 'ten', label: L('10 Punkte', '10 points') },
-    { id: 'hundred', label: L('100 Punkte', '100 points') },
-    { id: 'thousand', label: L('1000 Punkte', '1000 points') },
-    { id: 'reset', label: L('Neu beginnen', 'Start over') },
+    { id: 'one', label: L('1 Punkt', '1 point'), primary: true, visibleIf: isField },
+    { id: 'ten', label: L('10 Punkte', '10 points'), visibleIf: isField },
+    { id: 'hundred', label: L('100 Punkte', '100 points'), visibleIf: isField },
+    { id: 'thousand', label: L('1000 Punkte', '1000 points'), visibleIf: isField },
+    { id: 'reset', label: L('Neu beginnen', 'Start over'), visibleIf: isField },
+    { id: 'again', label: L('Neu würfeln', 'New random points'), primary: true, visibleIf: isNew },
+    { id: 'truth', label: L('Wahre Fläche zeigen', 'Show true area'), visibleIf: is('pond') },
+    { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: is('quiz') },
+    { id: 'newq', label: L('Neue Aufgabe', 'New task'), visibleIf: is('quiz') },
   ],
   images: {
     paper: 'papier.webp',
   },
   readouts: [
+    { key: 'task', label: L('Aufgabe', 'Task') },
+    { key: 'verdict', label: L('Rückmeldung', 'Feedback') },
     { key: 'n', label: L('Anzahl der Versuche n', 'Number of trials n') },
     { key: 'k', label: L('Davon im Kreis k', 'Inside the circle k') },
     { key: 'kn', label: L('Davon kreuzen k', 'Crossing a line k') },
     { key: 'ka', label: L('Davon unter der Parabel k', 'Below the parabola k') },
+    { key: 'kw', label: L('Davon im Wasser k', 'In the water k') },
+    { key: 'kb', label: L('Davon in der Kugel k', 'Inside the ball k') },
     { key: 'estimate', label: L('Schätzwert', 'Estimate') },
+    { key: 'res', label: L('Schätzwert', 'Estimate'), spoiler: true },
+    { key: 'truth', label: L('Wahre Teichfläche', 'True pond area'), spoiler: true },
     { key: 'error', label: L('Abweichung von π', 'Deviation from π'), spoiler: true },
     { key: 'errA', label: L('Abweichung von 1/3', 'Deviation from 1/3'), spoiler: true },
   ],
@@ -113,94 +199,31 @@ export default defineSimulation({
     { id: 'fast', label: L('Schnell (1000/s)', 'Fast (1000/s)'), values: { speed: 1000 } },
     { id: 'linear', label: L('Lineare Achse', 'Linear axis'), values: { logScale: false } },
     { id: 'needle', label: L('Buffonsche Nadel', 'Buffon’s needle'), values: { mode: 'needle' } },
+    { id: 'lined', label: L('Nadeln auf liniertem Papier', 'Needles on lined paper'), values: { mode: 'needle', bg: 'paper', len: 0.8 } },
     { id: 'area', label: L('Fläche unter y = x²', 'Area under y = x²'), values: { mode: 'area' } },
+    { id: 'pond', label: L('Teich ausmessen', 'Measuring a pond'), values: { mode: 'pond' } },
+    { id: 'bay', label: L('Buchtenteich mit 2000 Punkten', 'Bay pond with 2000 points'), values: { mode: 'pond', pd: '3', pn: 2000 } },
+    { id: 'spread', label: L('200 Schätzungen mit n = 10', '200 estimates with n = 10'), values: { mode: 'spread', sn: '10' } },
+    { id: 'spreadbig', label: L('200 Schätzungen mit n = 10 000', '200 estimates with n = 10,000'), values: { mode: 'spread', sn: '10000' } },
+    { id: 'grid', label: L('Raster oder Zufall?', 'Grid or chance?'), values: { mode: 'grid' } },
+    { id: 'ball', label: L('Kugel im Würfel', 'Ball in a cube'), values: { mode: 'ball' } },
+    { id: 'quiz', label: L('Üben: Grundlagen', 'Practice: basics'), values: { mode: 'quiz', nv: '1', q: 1 } },
+    { id: 'quiz2', label: L('Üben: erweitert', 'Practice: advanced'), values: { mode: 'quiz', nv: '2', q: 1 } },
   ],
-  strings: {
-    de: {
-      canvas: 'Ein Quadrat mit (Viertel-)Kreis: Zufallspunkte im Kreis als runde Punkte, außerhalb als kleine Quadrate, dazu Zähler. Daneben bzw. darunter ein Diagramm: Schätzwert 4 · k/n über der Anzahl n, gestrichelte Linie bei π und Trichter mit 95 % der Schätzwerte.',
-      inside: 'im Kreis',
-      outside: 'außerhalb',
-      ratio: 'Kreisfläche : Quadratfläche = π : 4',
-      start: 'Punkte setzen, um zu beginnen',
-      ghost: 'Beispielverlauf – deine Punkte ersetzen ihn',
-      estimate: 'π ≈ 4 · k/n',
-      calc: 'Rechnung',
-      formula: 'π ≈ 4 · Treffer : alle',
-      formulaNeedle: 'π ≈ 2 · l · alle : Treffer',
-      formulaArea: 'Fläche A ≈ Treffer : alle',
-      preview: 'Vorschau (zählt nicht mit)',
-      drawn: 'gezeichnet: die ersten {n} Punkte',
-      drawnNeedles: 'gezeichnet: die ersten {n} Nadeln',
-      cross: 'kreuzen',
-      noCross: 'kreuzen nicht',
-      below: 'darunter',
-      above: 'darüber',
-      ratioNeedle: 'P(Nadel kreuzt) = 2l : (π · d)',
-      ratioArea: 'Anteil unter der Parabel ≈ Fläche',
-      estimateNeedle: 'π ≈ 2 · l · n/k',
-      noHit: 'Noch keine Nadel kreuzt – weiterwerfen!',
-      b1: '1 Punkt',
-      b10: '10 Punkte',
-      b100: '100 Punkte',
-      b1000: '1000 Punkte',
-      n1: '1 Nadel',
-      n10: '10 Nadeln',
-      n100: '100 Nadeln',
-      n1000: '1000 Nadeln',
-    },
-    en: {
-      canvas: 'A square with a (quarter) circle; random points inside the circle as round dots, outside as small squares, with counters. Next to or below it, a chart of the estimate 4 · k/n against the number n, a dashed line at π and a funnel containing 95 % of the estimates.',
-      inside: 'inside',
-      outside: 'outside',
-      ratio: 'circle area : square area = π : 4',
-      start: 'Add points to start',
-      ghost: 'Example run – your points replace it',
-      estimate: 'π ≈ 4 · k/n',
-      calc: 'Calculation',
-      formula: 'π ≈ 4 · hits : all',
-      formulaNeedle: 'π ≈ 2 · l · all : hits',
-      formulaArea: 'Area A ≈ hits : all',
-      preview: 'Preview (not counted)',
-      drawn: 'drawn: the first {n} points',
-      drawnNeedles: 'drawn: the first {n} needles',
-      cross: 'cross',
-      noCross: 'do not cross',
-      below: 'below',
-      above: 'above',
-      ratioNeedle: 'P(needle crosses) = 2l : (π · d)',
-      ratioArea: 'share below the parabola ≈ area',
-      estimateNeedle: 'π ≈ 2 · l · n/k',
-      noHit: 'No needle crosses yet – keep dropping!',
-      b1: '1 point',
-      b10: '10 points',
-      b100: '100 points',
-      b1000: '1000 points',
-      n1: '1 needle',
-      n10: '10 needles',
-      n100: '100 needles',
-      n1000: '1000 needles',
-    },
-  },
+  strings: SIM_STRINGS,
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
     const p = ctx.params;
+    const lang = ctx.lang as 'de' | 'en';
+    const say = (de: string, en: string) => (lang === 'en' ? en : de);
     const fmt = ctx.fmt;
-    const plot = new Plot(surface, {
-      x: [-0.15, 2.15],
-      y: [2.3, 4.0],
-      equalAspect: false,
-      pan: false,
-      zoom: false,
-      region: (w, h) => layout(w, h).chart,
-      xAxis: { label: 'n' },
-      yAxis: { label: '' },
-    });
+    const mode = () => p.mode as Mode;
+    const field = new FieldRenderer();
 
-    // Punkte im Einheitsquadrat [0, 1]² (beim ganzen Kreis: [−1, 1]² skaliert)
+    // ── Zustand der Versuche Kreis, Buffon, Parabel ──
     let xs = new Float32Array(1024);
     let ys = new Float32Array(1024);
-    // Winkel der Nadeln (nur Buffon)
     let as = new Float32Array(1024);
     let stored = 0;
     let n = 0;
@@ -208,37 +231,57 @@ export default defineSimulation({
     let history: number[] = [];
     let xMax = 2;
     let carry = 0;
-    // Punkte, die nach und nach erscheinen (Knöpfe 10/100/1000)
     let queue = 0;
     let queueRate = 0;
     let queueLast = 0;
-    const rings: { x: number; y: number; a: number; inside: boolean; t: number }[] = [];
+    const rings: Ring[] = [];
+    let runNo = 0;
+    let rnd = seededRandom(1);
 
-    /** Treffer je nach Versuch: im Kreis, Nadel kreuzt eine Linie, unter der Parabel. */
-    function hit(x: number, y: number, a: number): boolean {
-      if (p.mode === 'needle') return needleCrosses(y / SPACING, a, p.len);
-      if (p.mode === 'area') return underParabola(x, y);
-      // Beim ganzen Kreis liegen die Punkte in [−1, 1]²; die Bedingung ist dieselbe.
-      return p.shape === 'full' ? insideQuarterCircle(2 * x - 1, 2 * y - 1) : insideQuarterCircle(x, y);
-    }
-    /** Schätzwert aus k Treffern bei n Versuchen. */
-    function estimateOf(hits: number, total: number): number {
-      if (p.mode === 'needle') return buffonEstimate(hits, total, p.len);
-      if (p.mode === 'area') return total > 0 ? hits / total : NaN;
-      return estimatePi(hits, total);
-    }
-    const target = () => (p.mode === 'area' ? PARABOLA_AREA : Math.PI);
-    function funnelOf(total: number): number {
-      if (p.mode === 'needle') return buffonFunnel(total, p.len);
-      if (p.mode === 'area') return shareFunnel(total, PARABOLA_AREA);
-      return piFunnel(total);
-    }
+    // ── Zustand der übrigen Ansichten ──
+    /** Fortschritt beim Abspielen (Punkte bzw. Schätzungen); null: alles sichtbar. */
+    let shown: number | null = null;
+    let held = 0;
+    let task: Task = makeTask(1, 1);
+    let verdict: Verdict | null = null;
+    let tries = 0;
+    let hits: { id: string; r: Rect; label: string }[] = [];
+    let keySig = '';
 
-    // Bereits gezeichnete Punkte liegen auf einer eigenen Ebene
-    const layer = document.createElement('canvas');
-    const lg = layer.getContext('2d')!;
-    let layerKey = '';
-    let layerCount = 0;
+    let cache: { key: string; value: unknown } | null = null;
+    function cached<X>(key: string, make: () => X): X {
+      if (cache?.key !== key) cache = { key, value: make() };
+      return cache.value as X;
+    }
+    const pond = () => cached(`p${p.pd}-${p.pn}-${p.s}`, () => pondData(Number(p.pd), p.pn, p.s));
+    const spread = () => cached(`s${p.s}`, () => spreadData(p.s));
+    const grid = () => cached(`g${p.gm}-${p.s}`, () => gridData(p.gm, p.s));
+    const ball = () => cached(`b${p.bn}-${p.s}`, () => ballData(p.bn, p.s));
+    const total = () => (mode() === 'pond' ? p.pn : mode() === 'spread' ? RUNS : p.bn);
+
+    const plot = new Plot(surface, {
+      x: [-0.15, 2.15],
+      y: [2.3, 4.0],
+      equalAspect: false,
+      pan: false,
+      zoom: false,
+      controls: false,
+      region: (w, h) => (isField(p) ? layout(w, h).chart : { x: -20, y: -20, w: 1, h: 1 }),
+      xAxis: { label: 'n' },
+      yAxis: { label: '' },
+    });
+    const view = new View3D(surface, {
+      region: (w, h) => (mode() === 'ball' ? ballLayout(w, h).scene : { x: -20, y: -20, w: 1, h: 1 }),
+      azimuth: 28,
+      elevation: 20,
+      zoom: false,
+      controls: false,
+    });
+    const viewKeys = {
+      hint: say('Pfeiltasten drehen den Würfel.', 'Arrow keys rotate the cube.'),
+      move: (dx: number, dy: number) => view.animateTo({ azimuth: view.azimuth - dx * 15, elevation: view.elevation - dy * 10 }, prefersReducedMotion() ? 0 : 180),
+      zoom: () => {},
+    };
 
     function reset(): void {
       xs = new Float32Array(1024);
@@ -251,8 +294,9 @@ export default defineSimulation({
       carry = 0;
       queue = 0;
       rings.length = 0;
-      layerCount = 0;
-      layerKey = '';
+      field.clear();
+      // Jeder Durchgang bekommt einen eigenen Startwert (beim Klassenvergleich erwünscht)
+      rnd = seededRandom((Date.now() + ++runNo * 7919) % 2_147_483_647);
       fitRange(true);
     }
 
@@ -270,13 +314,17 @@ export default defineSimulation({
       plot.setAxes({ x: p.logScale ? { label: 'n', minStep: 1, format: (v) => fmt.num(10 ** v, 0) } : { label: 'n' } });
     }
 
+    const fieldState = (): FieldState => ({ mode: p.mode as FieldState['mode'], shape: p.shape, len: p.len, floor: p.bg, xs, ys, as, stored, n, k, rings });
+    const chartState = (): ChartState => ({ mode: p.mode as ChartState['mode'], len: p.len, funnel: p.funnel, logScale: p.logScale, n, k, history });
+
     function addPoints(count: number, animate: boolean): void {
       const now = performance.now();
+      const s = { mode: p.mode as FieldState['mode'], shape: p.shape, len: p.len };
       for (let i = 0; i < count; i++) {
-        const x = Math.random();
-        const y = Math.random();
-        const a = Math.random() * Math.PI;
-        const inside = hit(x, y, a);
+        const x = rnd();
+        const y = rnd();
+        const a = rnd() * Math.PI;
+        const inside = isHit(s, x, y, a);
         n++;
         if (inside) k++;
         if (stored < MAX_POINTS) {
@@ -295,12 +343,13 @@ export default defineSimulation({
           ys[stored] = y;
           as[stored] = a;
           stored++;
+          // fallende Stücke sind die letzten gespeicherten (noch nicht auf der Ebene)
+          if (animate) {
+            rings.push({ x, y, a, inside, t: now + i * 20 });
+            if (rings.length > 60) rings.shift();
+          } else rings.length = 0;
         }
-        if (history.length < MAX_HISTORY) history.push(estimateOf(k, n));
-        if (animate) {
-          rings.push({ x, y, a, inside, t: now + i * 4 });
-          if (rings.length > 60) rings.shift();
-        }
+        if (history.length < MAX_HISTORY) history.push(estimateOf(s, k, n));
       }
       fitRange();
       updateReadouts();
@@ -312,21 +361,57 @@ export default defineSimulation({
       queueLast = performance.now();
     }
 
+    const pct = (hit: number, all: number) => ((hit * 1000) % all === 0 ? fmt.num((hit / all) * 100, 1) : `≈ ${fmt.fixed((hit / all) * 100, 1)}`);
+    const times = lang === 'en' ? '×' : '·';
+    const by = lang === 'en' ? '÷' : ':';
+
     function updateReadouts(): void {
+      for (const key of ['task', 'verdict', 'n', 'k', 'kn', 'ka', 'kw', 'kb', 'estimate', 'res', 'truth', 'error', 'errA']) ctx.readout(key, null);
+      const m = mode();
+      if (m === 'quiz') {
+        ctx.readout('task', task.question[lang]);
+        ctx.readout('verdict', feedback());
+        return;
+      }
+      if (m === 'pond') {
+        const d = pond();
+        const inside = d.inside.filter(Boolean).length;
+        ctx.readout('n', fmt.num(p.pn, 0));
+        ctx.readout('kw', `${fmt.num(inside, 0)} (${pct(inside, p.pn)} %)`);
+        ctx.readout('res', say(`Teich ≈ ${fmt.num(pondEstimate(inside, p.pn), 0)} m²`, `Pond ≈ ${fmt.num(pondEstimate(inside, p.pn), 0)} m²`));
+        if (p.tr) ctx.readout('truth', `${fmt.num(d.area, 0)} m²`);
+        return;
+      }
+      if (m === 'spread') {
+        const values = spread()[SIZES.indexOf(Number(p.sn) as (typeof SIZES)[number])]!;
+        const [a, b] = middle95(values);
+        ctx.readout('n', fmt.num(Number(p.sn), 0));
+        ctx.readout('res', say(`95 % von ${RUNS} Schätzungen liegen zwischen ${fmt.fixed(a, 2)} und ${fmt.fixed(b, 2)}`, `95 % of ${RUNS} estimates lie between ${fmt.fixed(a, 2)} and ${fmt.fixed(b, 2)}`));
+        return;
+      }
+      if (m === 'grid') {
+        const [g1, g2, g3] = grid().map((pts) => fmt.fixed(estimatePi(quarterHits(pts), pts.length), 3));
+        ctx.readout('n', fmt.num(p.gm * p.gm, 0));
+        ctx.readout('res', say(`Gitter ${g1}; Zufall ${g2}; schiefer Zufall ${g3}`, `Grid ${g1}; chance ${g2}; biased chance ${g3}`));
+        return;
+      }
+      if (m === 'ball') {
+        const inside = ball().inside.filter(Boolean).length;
+        ctx.readout('n', fmt.num(p.bn, 0));
+        ctx.readout('kb', `${fmt.num(inside, 0)} (${pct(inside, p.bn)} %)`);
+        ctx.readout('res', `π ≈ 6 ${times} ${fmt.num(inside, 0)} ${by} ${fmt.num(p.bn, 0)} ≈ ${fmt.fixed(ballEstimate(inside, p.bn), 3)}`);
+        return;
+      }
+      const s = { mode: m as FieldState['mode'], len: p.len };
       ctx.readout('n', fmt.num(n, 0));
-      for (const key of ['k', 'kn', 'ka', 'error', 'errA']) ctx.readout(key, null);
-      if (p.mode !== 'circle') {
+      if (m !== 'circle') {
         const share = n ? `${fmt.num(k, 0)} (≈ ${fmt.fixed((k / n) * 100, 1)} %)` : '0';
-        ctx.readout(p.mode === 'needle' ? 'kn' : 'ka', share);
-        const est = estimateOf(k, n);
-        if (p.mode === 'needle') {
+        ctx.readout(m === 'needle' ? 'kn' : 'ka', share);
+        const est = estimateOf(s, k, n);
+        if (m === 'needle') {
           ctx.readout(
             'estimate',
-            !n
-              ? ctx.t('start')
-              : k === 0
-                ? ctx.t('noHit')
-                : { html: `π ≈ 2 · ${fmt.num(p.len, 1)} · <span class="frac"><span>${fmt.num(n, 0)}</span><span>${fmt.num(k, 0)}</span></span> ≈ <strong>${fmt.fixed(est, 4)}</strong>` },
+            !n ? ctx.t('start') : k === 0 ? ctx.t('noHit') : { html: `π ≈ 2 ${times} ${fmt.num(p.len, 1)} ${times} <span class="frac"><span>${fmt.num(n, 0)}</span><span>${fmt.num(k, 0)}</span></span> ≈ <strong>${fmt.fixed(est, 4)}</strong>` },
           );
           ctx.readout('error', n && k ? `≈ ${fmt.fixed(Math.abs(est - Math.PI), 4)} (π = ${fmt.num(Math.PI, 5)}…)` : '–');
         } else {
@@ -335,14 +420,12 @@ export default defineSimulation({
         }
         return;
       }
-      // Anteil in Prozent: „=“-Fall ohne Zeichen, gerundeter Wert mit „≈“ und Endnull
-      const shareExact = n > 0 && (k * 1000) % n === 0;
-      ctx.readout('k', n ? `${fmt.num(k, 0)} (${shareExact ? fmt.num((k / n) * 100, 1) : `≈ ${fmt.fixed((k / n) * 100, 1)}`} %)` : '0');
+      ctx.readout('k', n ? `${fmt.num(k, 0)} (${pct(k, n)} %)` : '0');
       ctx.readout(
         'estimate',
         n
           ? {
-              html: `π ≈ 4 · <span class="frac"><span>${fmt.num(k, 0)}</span><span>${fmt.num(n, 0)}</span></span> ${
+              html: `π ≈ 4 ${times} <span class="frac"><span>${fmt.num(k, 0)}</span><span>${fmt.num(n, 0)}</span></span> ${
                 estimateIsExact(k, n, 4) ? `= <strong>${fmt.num(estimatePi(k, n), 4)}</strong>` : `≈ <strong>${fmt.fixed(estimatePi(k, n), 4)}</strong>`
               }`,
             }
@@ -352,615 +435,74 @@ export default defineSimulation({
       ctx.readout('error', n ? `≈ ${fmt.fixed(Math.abs(estimatePi(k, n) - Math.PI), 4)} (π = ${fmt.num(Math.PI, 5)}…)` : '–');
     }
 
-    function insideAt(i: number): boolean {
-      return hit(xs[i]!, ys[i]!, as[i]!);
+    function feedback(): string {
+      if (!verdict) return say('Trag dein Ergebnis ein oder tippe eine Antwort an, dann „Prüfen“.', 'Enter your result or tap an answer, then “Check”.');
+      if (verdict.got === null) return say('Deine Antwort fehlt noch.', 'Your answer is still missing.');
+      if (verdict.ok) return say('Richtig!', 'Correct!');
+      return say(`Noch nicht. Tipp: ${task.hint.de}`, `Not yet. Hint: ${task.hint.en}`);
     }
 
-    /** Halbe Nadel als Vektor in Pixeln (Feldbreite w). */
-    function needleHalf(a: number, w: number): [number, number] {
-      const h = (p.len * SPACING * w) / 2;
-      return [Math.cos(a) * h, -Math.sin(a) * h];
+    function newTask(): void {
+      task = makeTask(p.q, p.nv === '2' ? 2 : 1);
+      verdict = null;
+      tries = 0;
     }
 
-    /* ---------- Zeichnen ---------- */
-    function pointRadius(side: number): number {
-      return Math.max(1.1, side / 150);
+    function check(): void {
+      const already = verdict?.ok === true;
+      verdict = checkTask(task, String(p.ans));
+      if (verdict.got !== null && !already) tries++;
+      updateReadouts();
+      ctx.announce(feedback());
+      ctx.requestRender();
     }
 
-    function syncLayer(field: Rect): void {
-      const dpr = surface.dpr;
-      const key = `${field.w}|${dpr}|${ctx.theme.dark}|${ctx.theme.series[0]}|${p.shape}|${p.mode}|${p.len}`;
-      if (key !== layerKey) {
-        layer.width = Math.round(field.w * dpr);
-        layer.height = Math.round(field.h * dpr);
-        layerKey = key;
-        layerCount = 0;
-      }
-      let upTo = stored - rings.filter((r) => performance.now() < r.t + RING_MS).length;
-      if (p.mode === 'needle') upTo = Math.min(upTo, MAX_NEEDLES);
-      if (upTo <= layerCount) return;
-      lg.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (p.mode === 'needle') {
-        // Kreuzende Nadeln kräftig, die anderen dünner (nicht nur über die Farbe unterscheidbar)
-        const alpha = upTo > 600 ? 0.55 : 1;
-        for (let pass = 0; pass < 2; pass++) {
-          lg.strokeStyle = withAlpha(pass === 0 ? ctx.theme.series[0]! : ctx.theme.series[1]!, alpha);
-          lg.lineWidth = pass === 0 ? 2 : 1.2;
-          lg.lineCap = 'round';
-          lg.beginPath();
-          for (let i = layerCount; i < upTo; i++) {
-            if (insideAt(i) !== (pass === 0)) continue;
-            const [hx, hy] = needleHalf(as[i]!, field.w);
-            const px = xs[i]! * field.w;
-            const py = (1 - ys[i]!) * field.h;
-            lg.moveTo(px - hx, py - hy);
-            lg.lineTo(px + hx, py + hy);
-          }
-          lg.stroke();
-          // Nadelkopf (Öhr) an einem Ende: wirkt wie eine Nadel statt wie ein Strich
-          if (upTo <= 600) {
-            lg.fillStyle = withAlpha(pass === 0 ? ctx.theme.series[0]! : ctx.theme.series[1]!, alpha);
-            lg.beginPath();
-            for (let i = layerCount; i < upTo; i++) {
-              if (insideAt(i) !== (pass === 0)) continue;
-              const [hx, hy] = needleHalf(as[i]!, field.w);
-              const px = xs[i]! * field.w + hx;
-              const py = (1 - ys[i]!) * field.h + hy;
-              lg.moveTo(px + 2.2, py);
-              lg.arc(px, py, 2.2, 0, Math.PI * 2);
-            }
-            lg.fill();
-          }
-        }
-        layerCount = upTo;
-        return;
-      }
-      const r = pointRadius(field.w);
-      const colors = [ctx.theme.series[0]!, ctx.theme.series[1]!];
-      for (let pass = 0; pass < 2; pass++) {
-        lg.fillStyle = colors[pass]!;
-        lg.beginPath();
-        for (let i = layerCount; i < upTo; i++) {
-          if (insideAt(i) !== (pass === 0)) continue;
-          const px = xs[i]! * field.w;
-          const py = (1 - ys[i]!) * field.h;
-          // Treffer als Kreis, Nicht-Treffer als Quadrat (nicht nur über die Farbe unterscheidbar)
-          if (pass === 0) {
-            lg.moveTo(px + r, py);
-            lg.arc(px, py, r, 0, Math.PI * 2);
-          } else lg.rect(px - r * 0.9, py - r * 0.9, r * 1.8, r * 1.8);
-        }
-        lg.fill();
-      }
-      layerCount = upTo;
+    function tap(id: string): void {
+      ctx.set({ ans: id.split(':')[1]! });
+      verdict = null;
+      updateReadouts();
+      ctx.requestRender();
+    }
+    new TapTarget(surface, {
+      hit: (px, py) => hits.find(({ r }) => px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h)?.id ?? null,
+      onTap: tap,
+    });
+
+    function fieldLabels(): void {
+      const pre = p.mode === 'needle' ? (p.bg === 'paper' ? 'p' : 'n') : 'b';
+      for (const [id, c] of [
+        ['one', 1],
+        ['ten', 10],
+        ['hundred', 100],
+        ['thousand', 1000],
+      ] as const)
+        ctx.setAction(id, { label: ctx.t(`${pre}${c}`) });
     }
 
-    function drawField(field: Rect, now: number): void {
-      const g = surface.g;
-      const theme = ctx.theme;
-      const { x, y, w, h } = field;
-      // Blatt mit Schatten
-      g.save();
-      softShadow(g, theme.dark, 20, 6);
-      g.fillStyle = theme.bg;
-      g.fillRect(x, y, w, h);
-      g.restore();
-      const paper = ctx.images.get('paper');
-      if (paper) {
-        g.save();
-        g.globalAlpha = theme.dark ? 0.18 : 0.9;
-        drawImageFit(g, paper, field, 'cover');
-        g.restore();
-      }
-      if (p.mode !== 'circle') {
-        drawOtherField(field, now);
-        return;
-      }
-      // Kreisfläche
-      const cx = p.shape === 'full' ? x + w / 2 : x;
-      const cy = p.shape === 'full' ? y + h / 2 : y + h;
-      const radius = p.shape === 'full' ? w / 2 : w;
-      g.save();
-      g.beginPath();
-      g.rect(x, y, w, h);
-      g.clip();
-      g.beginPath();
-      g.moveTo(cx, cy);
-      g.arc(cx, cy, radius, 0, Math.PI * 2);
-      g.fillStyle = withAlpha(theme.series[0]!, theme.dark ? 0.1 : 0.07);
-      g.fill();
-      g.restore();
-
-      // Punkte
-      syncLayer(field);
-      g.drawImage(layer, x, y, w, h);
-      const r = pointRadius(w);
-      for (const ring of rings) {
-        const age = (now - ring.t) / RING_MS;
-        if (age < 0) continue;
-        const color = ring.inside ? theme.series[0]! : theme.series[1]!;
-        const px = x + ring.x * w;
-        const py = y + (1 - ring.y) * h;
-        const a = Math.min(1, age);
-        // Tropfen fällt kurz ein, dann breitet sich ein Ring aus
-        g.save();
-        g.globalAlpha = 1 - a;
-        g.strokeStyle = color;
-        g.lineWidth = 2;
-        g.beginPath();
-        g.arc(px, py, r + 16 * ease.outCubic(a), 0, Math.PI * 2);
-        g.stroke();
-        g.restore();
-        g.fillStyle = color;
-        g.beginPath();
-        const rr = r * (1 + 1.6 * (1 - ease.outBack(Math.min(1, age * 2))));
-        if (ring.inside) g.arc(px, py, rr, 0, Math.PI * 2);
-        else g.rect(px - rr * 0.9, py - rr * 0.9, rr * 1.8, rr * 1.8);
-        g.fill();
-      }
-      while (rings.length && now > rings[0]!.t + RING_MS * 1.2) rings.shift();
-
-      // Kreisbogen und Quadrat
-      g.save();
-      g.beginPath();
-      g.rect(x - 2, y - 2, w + 4, h + 4);
-      g.clip();
-      g.strokeStyle = theme.series[0]!;
-      g.lineWidth = 3;
-      g.beginPath();
-      if (p.shape === 'full') g.arc(cx, cy, radius, 0, Math.PI * 2);
-      else g.arc(cx, cy, radius, -Math.PI / 2, 0);
-      g.stroke();
-      g.restore();
-      g.strokeStyle = theme.axis;
-      g.lineWidth = 2;
-      g.strokeRect(x, y, w, h);
-
-      // Beschriftung
-      const font = `600 13px ${theme.font}`;
-      const badge = (label: string, bx: number, by: number) => {
-        const badgeFont = `700 14px ${theme.font}`;
-        g.font = badgeFont;
-        const tw = g.measureText(label).width + 14;
-        g.fillStyle = withAlpha(theme.bg, 0.9);
-        roundRect(g, bx - tw / 2, by - 11, tw, 22, 8);
-        g.fill();
-        text(g, label, bx, by + 1, { font: badgeFont, color: theme.series[2]! });
-      };
-      if (p.shape === 'quarter') {
-        text(g, '0', x - 8, y + h + 12, { font, color: theme.muted });
-        text(g, '1', x + w, y + h + 14, { font, color: theme.muted });
-        text(g, '1', x - 12, y, { font, color: theme.muted });
-        g.strokeStyle = theme.series[2]!;
-        g.lineWidth = 2;
-        g.setLineDash([6, 4]);
-        g.beginPath();
-        g.moveTo(cx, cy);
-        g.lineTo(cx + radius * Math.cos(-Math.PI / 4), cy + radius * Math.sin(-Math.PI / 4));
-        g.stroke();
-        g.setLineDash([]);
-        badge('r = 1', cx + radius * 0.36, cy - radius * 0.36);
-      } else {
-        text(g, '2', x + w / 2, y + h + 14, { font, color: theme.muted });
-        g.strokeStyle = theme.series[2]!;
-        g.lineWidth = 2;
-        g.setLineDash([6, 4]);
-        g.beginPath();
-        g.moveTo(cx, cy);
-        g.lineTo(cx + radius, cy);
-        g.stroke();
-        g.setLineDash([]);
-        badge('r = 1', cx + radius / 2, cy - 14);
-      }
-      text(g, ctx.t('ratio'), x + w / 2, y - 14, { font: `600 13px ${theme.font}`, color: theme.muted });
-
-      // Zähler
-      const fontChip = `700 13px ${theme.font}`;
-      const chipWidth = (label: string) => {
-        g.font = fontChip;
-        return g.measureText(label).width + 26;
-      };
-      const chip = (label: string, color: string, square: boolean, left: number, top: number) => {
-        const tw = chipWidth(label);
-        g.fillStyle = withAlpha(theme.bg, 0.92);
-        roundRect(g, left, top, tw, 24, 12);
-        g.fill();
-        g.fillStyle = color;
-        g.beginPath();
-        if (square) g.rect(left + 8, top + 8, 8, 8);
-        else g.arc(left + 12, top + 12, 4.5, 0, Math.PI * 2);
-        g.fill();
-        text(g, label, left + tw / 2 + 6, top + 12, { font: fontChip, color: theme.text });
-      };
-      if (n > 0) {
-        const inLabel = `${fmt.num(k, 0)} ${ctx.t('inside')}`;
-        const outLabel = `${fmt.num(n - k, 0)} ${ctx.t('outside')}`;
-        const wIn = chipWidth(inLabel);
-        const wOut = chipWidth(outLabel);
-        // Nebeneinander, wenn Platz ist; sonst übereinander (kleines Feld)
-        const side = wIn + wOut + 24 <= w;
-        chip(inLabel, theme.series[0]!, false, x + 8, y + h - 34);
-        chip(outLabel, theme.series[1]!, true, side ? x + w - 8 - wOut : x + 8, side ? y + h - 34 : y + h - 62);
-      }
-      if (stored < n) text(g, ctx.t('drawn').replace('{n}', fmt.num(stored, 0)), x + w / 2, y + h + 30, { font: `500 11px ${theme.font}`, color: theme.muted });
-    }
-
-    /** Kleine Zähler-Plakette (Kreis oder Quadrat als Zeichen). */
-    function chipAt(label: string, color: string, square: boolean, left: number, top: number): number {
-      const g = surface.g;
-      const theme = ctx.theme;
-      const fontChip = `700 13px ${theme.font}`;
-      g.font = fontChip;
-      const tw = g.measureText(label).width + 26;
-      g.fillStyle = withAlpha(theme.bg, 0.92);
-      roundRect(g, left, top, tw, 24, 12);
-      g.fill();
-      g.fillStyle = color;
-      g.beginPath();
-      if (square) g.rect(left + 8, top + 8, 8, 8);
-      else g.arc(left + 12, top + 12, 4.5, 0, Math.PI * 2);
-      g.fill();
-      text(g, label, left + tw / 2 + 6, top + 12, { font: fontChip, color: theme.text });
-      return tw;
-    }
-
-    /** Feld für Buffon (Linien und Nadeln) bzw. Parabel (Fläche und Punkte). */
-    function drawOtherField(field: Rect, now: number): void {
-      const g = surface.g;
-      const theme = ctx.theme;
-      const { x, y, w, h } = field;
-      const needle = p.mode === 'needle';
-      g.save();
-      g.beginPath();
-      g.rect(x, y, w, h);
-      g.clip();
-      if (needle) {
-        // Dielenboden: Bretter abwechselnd getönt, feine Maserung, Fugen im Abstand d
-        const planks = Math.round(1 / SPACING);
-        const grain = seededRandom(11);
-        for (let j = 0; j < planks; j++) {
-          const top = y + h - (j + 1) * SPACING * h;
-          const ph = SPACING * h;
-          g.fillStyle = withAlpha(theme.dark ? '#8a6a45' : '#c99a5e', (theme.dark ? 0.16 : 0.13) + (j % 2) * 0.06);
-          g.fillRect(x, top, w, ph);
-          g.strokeStyle = withAlpha(theme.dark ? '#c8a06e' : '#8a5a2b', theme.dark ? 0.12 : 0.1);
-          g.lineWidth = 1;
-          for (let k = 0; k < 4; k++) {
-            const gy = top + ph * (0.2 + 0.2 * k + (grain() - 0.5) * 0.08);
-            g.beginPath();
-            g.moveTo(x, gy);
-            for (let gx = 0; gx <= w; gx += w / 6) g.lineTo(x + gx, gy + Math.sin(gx / 40 + k + j) * ph * 0.03);
-            g.stroke();
-          }
-        }
-        g.strokeStyle = theme.axis;
-        g.lineWidth = 2;
-        for (let j = 0; j <= Math.round(1 / SPACING); j++) {
-          const ly = y + h - j * SPACING * h;
-          g.beginPath();
-          g.moveTo(x, ly);
-          g.lineTo(x + w, ly);
-          g.stroke();
-        }
-      } else {
-        // Fläche unter y = x²
-        g.beginPath();
-        g.moveTo(x, y + h);
-        for (let i = 0; i <= 60; i++) {
-          const u = i / 60;
-          g.lineTo(x + u * w, y + h - u * u * h);
-        }
-        g.lineTo(x + w, y + h);
-        g.closePath();
-        g.fillStyle = withAlpha(theme.series[0]!, theme.dark ? 0.12 : 0.08);
-        g.fill();
-      }
-      syncLayer(field);
-      g.drawImage(layer, x, y, w, h);
-      const r = pointRadius(w);
-      for (const ring of rings) {
-        const age = (now - ring.t) / RING_MS;
-        if (age < 0) continue;
-        const color = ring.inside ? theme.series[0]! : theme.series[1]!;
-        const px = x + ring.x * w;
-        const py = y + (1 - ring.y) * h;
-        const a = Math.min(1, age);
-        if (needle) {
-          // Nadel fällt mit einer kleinen Drehung
-          const [hx, hy] = needleHalf(ring.a + (1 - ease.outCubic(a)) * 0.8, w);
-          const s = 1 + 0.5 * (1 - ease.outCubic(a));
-          g.strokeStyle = color;
-          g.lineWidth = ring.inside ? 2.5 : 1.6;
-          g.lineCap = 'round';
-          g.beginPath();
-          g.moveTo(px - hx * s, py - hy * s);
-          g.lineTo(px + hx * s, py + hy * s);
-          g.stroke();
-        } else {
-          g.save();
-          g.globalAlpha = 1 - a;
-          g.strokeStyle = color;
-          g.lineWidth = 2;
-          g.beginPath();
-          g.arc(px, py, r + 16 * ease.outCubic(a), 0, Math.PI * 2);
-          g.stroke();
-          g.restore();
-          g.fillStyle = color;
-          g.beginPath();
-          const rr = r * (1 + 1.6 * (1 - ease.outBack(Math.min(1, age * 2))));
-          if (ring.inside) g.arc(px, py, rr, 0, Math.PI * 2);
-          else g.rect(px - rr * 0.9, py - rr * 0.9, rr * 1.8, rr * 1.8);
-          g.fill();
-        }
-      }
-      while (rings.length && now > rings[0]!.t + RING_MS * 1.2) rings.shift();
-      if (!needle) {
-        g.strokeStyle = theme.series[0]!;
-        g.lineWidth = 3;
-        g.beginPath();
-        for (let i = 0; i <= 60; i++) {
-          const u = i / 60;
-          if (i) g.lineTo(x + u * w, y + h - u * u * h);
-          else g.moveTo(x, y + h);
-        }
-        g.stroke();
-      }
-      g.restore();
-      g.strokeStyle = theme.axis;
-      g.lineWidth = 2;
-      g.strokeRect(x, y, w, h);
-      const font = `600 13px ${theme.font}`;
-      if (needle) {
-        // Linienabstand d und Nadellänge l als Maßstab am rechten Rand
-        const mx = x + w + 12;
-        const y0 = y + h;
-        const y1 = y + h - SPACING * h;
-        g.strokeStyle = theme.series[2]!;
-        g.lineWidth = 2;
-        g.beginPath();
-        g.moveTo(mx, y0);
-        g.lineTo(mx, y1);
-        g.stroke();
-        text(g, 'd', mx + 9, (y0 + y1) / 2, { font: `italic 700 14px ${theme.font}`, color: theme.series[2]! });
-        const lx0 = x + w - 10 - p.len * SPACING * w;
-        const ly = y + 16;
-        g.fillStyle = withAlpha(theme.bg, 0.9);
-        roundRect(g, lx0 - 30, ly - 11, p.len * SPACING * w + 40, 22, 8);
-        g.fill();
-        g.strokeStyle = theme.series[3]!;
-        g.lineWidth = 3;
-        g.lineCap = 'round';
-        g.beginPath();
-        g.moveTo(lx0, ly);
-        g.lineTo(x + w - 10, ly);
-        g.stroke();
-        text(g, 'l', lx0 - 14, ly, { font: `italic 700 14px ${theme.font}`, color: theme.series[3]! });
-      } else {
-        text(g, '0', x - 8, y + h + 12, { font, color: theme.muted });
-        text(g, '1', x + w, y + h + 14, { font, color: theme.muted });
-        text(g, '1', x - 12, y, { font, color: theme.muted });
-        text(g, 'y = x²', x + w * 0.74, y + h * 0.28, { font: `700 14px ${theme.font}`, color: theme.series[0]! });
-      }
-      text(g, ctx.t(needle ? 'ratioNeedle' : 'ratioArea'), x + w / 2, y - 14, { font, color: theme.muted });
-      if (n > 0) {
-        const inLabel = `${fmt.num(k, 0)} ${ctx.t(needle ? 'cross' : 'below')}`;
-        const outLabel = `${fmt.num(n - k, 0)} ${ctx.t(needle ? 'noCross' : 'above')}`;
-        const left = needle ? x + 8 : x + w * 0.34;
-        const wIn = chipAt(inLabel, theme.series[0]!, false, left, y + h - 34);
-        if (needle || left + wIn + 200 > x + w) chipAt(outLabel, theme.series[1]!, true, needle ? x + 8 : left, y + h - 62);
-        else chipAt(outLabel, theme.series[1]!, true, x + 8, y + 10);
-      }
-      if (needle && n > MAX_NEEDLES) text(g, ctx.t('drawnNeedles').replace('{n}', fmt.num(MAX_NEEDLES, 0)), x + w / 2, y + h + 18, { font: `500 11px ${theme.font}`, color: theme.muted });
-      else if (!needle && stored < n) text(g, ctx.t('drawn').replace('{n}', fmt.num(stored, 0)), x + w / 2, y + h + 30, { font: `500 11px ${theme.font}`, color: theme.muted });
-    }
-
-    /** Rechnung mit den aktuellen Zahlen: π ≈ 4 · Treffer : alle. */
-    function drawCalc(r: Rect): void {
-      const g = surface.g;
-      const theme = ctx.theme;
-      drawCard(g, r, theme, theme.series[0]!);
-      g.fillStyle = theme.series[0]!;
-      g.beginPath();
-      g.arc(r.x + 17, r.y + 18, 4.5, 0, Math.PI * 2);
-      g.fill();
-      const line = (value: string, y: number, size: number, weight: number, color: string, left = r.x + 14) => {
-        let s = size;
-        g.font = `${weight} ${s}px ${theme.font}`;
-        while (s > 12 && g.measureText(value).width > r.x + r.w - left - 12) g.font = `${weight} ${(s -= 0.5)}px ${theme.font}`;
-        g.textAlign = 'left';
-        g.textBaseline = 'middle';
-        g.fillStyle = color;
-        g.fillText(value, left, y);
-      };
-      line(ctx.t('calc'), r.y + 18, 13, 750, theme.text, r.x + 27);
-      const needle = p.mode === 'needle';
-      const area = p.mode === 'area';
-      line(ctx.t(needle ? 'formulaNeedle' : area ? 'formulaArea' : 'formula'), r.y + 44, 14, 600, theme.muted);
-      const est = estimateOf(k, n);
-      const kk = n ? fmt.num(k, 0) : '?';
-      const nn = n ? fmt.num(n, 0) : '?';
-      const lead = needle ? `π ≈ 2 · ${fmt.num(p.len, 1)} · ${nn} : ${kk}` : area ? `A ≈ ${kk} : ${nn}` : `π ≈ 4 · ${kk} : ${nn}`;
-      const exact = !needle && !area && n > 0 && estimateIsExact(k, n, 4);
-      const result = Number.isFinite(est) && n ? ` ${exact ? '=' : '≈'} ${exact ? fmt.num(est, 4) : fmt.fixed(est, 4)}` : '';
-      line(`${lead}${result}`, r.y + 70, 18, 750, theme.text);
-    }
-
-    /** Blasse Beispielpunkte bzw. -nadeln vor dem ersten Versuch (zählen nicht mit). */
-    function drawPreview(field: Rect): void {
-      const g = surface.g;
-      const theme = ctx.theme;
-      const { x, y, w, h } = field;
-      const rnd = seededRandom(23);
-      const needle = p.mode === 'needle';
-      const count = needle ? 45 : 260;
-      const r = pointRadius(w);
-      g.save();
-      g.beginPath();
-      g.rect(x, y, w, h);
-      g.clip();
-      g.globalAlpha = 0.28;
-      for (let i = 0; i < count; i++) {
-        const px = rnd();
-        const py = rnd();
-        const a = rnd() * Math.PI;
-        const inside = hit(px, py, a);
-        const color = inside ? theme.series[0]! : theme.series[1]!;
-        const sx = x + px * w;
-        const sy = y + (1 - py) * h;
-        if (needle) {
-          const [hx, hy] = needleHalf(a, w);
-          g.strokeStyle = color;
-          g.lineWidth = 2;
-          g.beginPath();
-          g.moveTo(sx - hx, sy - hy);
-          g.lineTo(sx + hx, sy + hy);
-          g.stroke();
-        } else {
-          g.fillStyle = color;
-          g.beginPath();
-          if (inside) g.arc(sx, sy, r, 0, Math.PI * 2);
-          else g.rect(sx - r * 0.9, sy - r * 0.9, r * 1.8, r * 1.8);
-          g.fill();
-        }
-      }
-      g.restore();
-      const label = ctx.t('preview');
-      g.font = `700 13px ${theme.font}`;
-      const tw = g.measureText(label).width + 20;
-      g.fillStyle = withAlpha(theme.bg, 0.94);
-      roundRect(g, x + (w - tw) / 2, y + h - 38, tw, 26, 13);
-      g.fill();
-      text(g, label, x + w / 2, y + h - 24, { font: `700 13px ${theme.font}`, color: theme.muted });
-    }
-
-    function drawChart(): void {
-      const theme = ctx.theme;
-      const toX = (count: number) => (p.logScale ? Math.log10(count) : count);
-      const nAt = (x: number) => (p.logScale ? 10 ** x : x);
-      plot.begin();
-      plot.grid({ minor: false });
-      plot.axes();
-      const xFrom = toX(1);
-      const xTo = toX(Math.max(n, 1));
-      if (p.funnel) {
-        plot.fillBetween(
-          (x) => target() + funnelOf(Math.max(1, nAt(x))),
-          (x) => target() - funnelOf(Math.max(1, nAt(x))),
-          xFrom,
-          Math.max(xTo, toX(10)),
-          { fill: theme.series[2]!, alpha: 0.12 },
-        );
-      }
-      plot.hline(target(), { color: theme.series[2], width: 2, dash: [7, 6] });
-      plot.text(plot.bounds.xMax, target(), p.mode === 'area' ? '1/3' : 'π', { color: theme.series[2], align: 'right', offset: [-10, -10], weight: 'bold', size: 16, math: p.mode !== 'area' });
-      if (n > 0) {
-        const pts: [number, number][] = [];
-        const steps = Math.max(2, Math.ceil(plot.px(xTo) - plot.px(xFrom)));
-        let prev = 0;
-        for (let i = 0; i <= steps; i++) {
-          const x = xFrom + ((xTo - xFrom) * i) / steps;
-          const idx = Math.min(history.length, Math.max(1, Math.round(nAt(x))));
-          if (idx === prev) continue;
-          prev = idx;
-          // ohne Treffer gibt es bei Buffon noch keinen Schätzwert
-          if (Number.isFinite(history[idx - 1]!)) pts.push([toX(idx), history[idx - 1]!]);
-        }
-        const now = estimateOf(k, n);
-        if (n > history.length && Number.isFinite(now)) pts.push([toX(n), now]);
-        plot.polyline(pts, { color: theme.series[0], width: 2.5 });
-        if (Number.isFinite(now)) {
-          plot.point(toX(n), now, { color: theme.series[0], radius: 6 });
-          plot.text(toX(n), now, fmt.num(now, 3), { color: theme.series[0], align: 'right', offset: [-10, -12], weight: 'bold', size: 13 });
-        }
-      } else {
-        const r = plot.rect;
-        // Blasser Beispielverlauf (feste Zufallsfolge), damit man vorab sieht, was entsteht
-        const rnd = seededRandom(7);
-        const nMax = Math.max(10, Math.round(nAt(plot.bounds.xMax)));
-        const ghost: [number, number][] = [];
-        let hits = 0;
-        for (let i = 1; i <= nMax; i++) {
-          const gx = rnd();
-          const gy = rnd();
-          if (p.mode === 'needle' ? needleCrosses(gy / SPACING, gx * Math.PI, p.len) : p.mode === 'area' ? underParabola(gx, gy) : insideQuarterCircle(gx, gy)) hits++;
-          // die ersten Schätzungen springen weit aus dem Bild: erst ab zehn Punkten zeichnen
-          const est = estimateOf(hits, i);
-          if (i >= 10 && Number.isFinite(est) && (i < 40 || i % Math.max(1, Math.round(nMax / 400)) === 0)) ghost.push([toX(i), est]);
-        }
-        plot.polyline(ghost, { color: withAlpha(theme.muted, 0.55), width: 1.6, dash: [4, 4] });
-        // Hinweis und Erklärung des Beispielverlaufs in einer Karte, nicht über der Kurve
-        const g = surface.g;
-        const narrowChart = r.w < 260;
-        const hint = ctx.t('start');
-        const note = ctx.t('ghost');
-        const maxW = Math.min(r.w - 24, 300);
-        const wrapLines = (value: string, font: string) => {
-          g.font = font;
-          const out: string[] = [];
-          let line = '';
-          for (const word of value.split(' ')) {
-            const next = line ? `${line} ${word}` : word;
-            if (g.measureText(next).width > maxW - 24 && line) {
-              out.push(line);
-              line = word;
-            } else line = next;
-          }
-          if (line) out.push(line);
-          return out;
-        };
-        const hs = narrowChart ? 13 : 15;
-        const ns = narrowChart ? 11 : 12;
-        const hFont = `600 ${hs}px ${theme.font}`;
-        const nFont = `normal ${ns}px ${theme.font}`;
-        // Im kleinen Diagramm (Handy) nur der kurze Vermerk, damit die Kurve sichtbar bleibt
-        const hl = r.h < 260 ? [] : wrapLines(hint, hFont);
-        const nl = wrapLines(note, nFont);
-        g.font = hFont;
-        let cw = Math.max(0, ...hl.map((l) => g.measureText(l).width));
-        g.font = nFont;
-        cw = Math.max(cw, ...nl.map((l) => g.measureText(l).width)) + 24;
-        const ch = hl.length * hs * 1.3 + (hl.length ? 6 : 0) + nl.length * ns * 1.35 + 18;
-        const cx0 = r.x + (r.w - cw) / 2;
-        // über der Ziellinie samt ihrer Beschriftung (π, 1/3); ist dort kein Platz, darunter
-        const ty0 = plot.py(target());
-        const cy0 = ty0 - r.y >= ch + 30 ? ty0 - 26 - ch : Math.min(r.y + r.h - ch - 4, ty0 + 14);
-        drawCard(g, { x: cx0, y: cy0, w: cw, h: ch }, theme, theme.series[0]);
-        g.textAlign = 'center';
-        g.textBaseline = 'top';
-        let ty = cy0 + 10;
-        g.font = hFont;
-        g.fillStyle = theme.text;
-        for (const line of hl) {
-          g.fillText(line, cx0 + cw / 2, ty);
-          ty += hs * 1.3;
-        }
-        if (hl.length) ty += 6;
-        g.font = nFont;
-        g.fillStyle = theme.muted;
-        for (const line of nl) {
-          g.fillText(line, cx0 + cw / 2, ty);
-          ty += ns * 1.35;
-        }
-      }
-      plot.end();
-    }
+    ctx.clock.onChange((playing) => {
+      if (!playing) return;
+      held = 0;
+      if (mode() === 'grid') {
+        if (p.gm >= GRID_PLAY_MAX) ctx.set({ gm: GRID_MIN });
+      } else if (!isField(p) && (shown === null || shown >= total())) shown = 0;
+    });
 
     reset();
 
     return {
       update(changed, source) {
-        if ((changed.has('shape') || changed.has('mode') || changed.has('len')) && source !== 'init') reset();
+        if (source !== 'init' && ['shape', 'mode', 'len', 'bg'].some((key) => changed.has(key))) reset();
         if (changed.has('logScale') || changed.has('mode')) fitRange(true);
-        if (changed.has('mode') || source === 'init') {
-          const pre = p.mode === 'needle' ? 'n' : 'b';
-          for (const [id, c] of [
-            ['one', 1],
-            ['ten', 10],
-            ['hundred', 100],
-            ['thousand', 1000],
-          ] as const)
-            ctx.setAction(id, { label: ctx.t(`${pre}${c}`) });
+        if (changed.has('mode') || changed.has('bg') || source === 'init') {
+          fieldLabels();
+          ctx.setViewKeys(mode() === 'ball' ? viewKeys : null);
         }
+        if (changed.has('tr') || source === 'init') ctx.setAction('truth', { label: p.tr ? say('Wahre Fläche verbergen', 'Hide true area') : say('Wahre Fläche zeigen', 'Show true area') });
+        if (['mode', 'pd', 'pn', 's', 'sn', 'bn'].some((key) => changed.has(key))) shown = null;
+        if (source === 'input' && changed.has('q') && !changed.has('ans')) ctx.set({ ans: '' });
+        if (source === 'input' && changed.has('nv') && !changed.has('ans')) ctx.set({ ans: '' });
+        if (source === 'init' || source === 'replace' || changed.has('q') || changed.has('nv')) newTask();
+        if (changed.has('ans') && verdict && !verdict.ok) verdict = null;
         updateReadouts();
       },
 
@@ -969,44 +511,123 @@ export default defineSimulation({
           ctx.clock.pause();
           reset();
           updateReadouts();
-          return;
+        } else if (id === 'again') {
+          ctx.clock.pause();
+          ctx.set({ s: p.s >= 999 ? 1 : p.s + 1 });
+          shown = null;
+          updateReadouts();
+        } else if (id === 'truth') {
+          ctx.set({ tr: !p.tr });
+          ctx.setAction('truth', { label: p.tr ? say('Wahre Fläche verbergen', 'Hide true area') : say('Wahre Fläche zeigen', 'Show true area') });
+          updateReadouts();
+        } else if (id === 'check') check();
+        else if (id === 'newq') ctx.set({ q: p.q >= 999 ? 1 : p.q + 1, ans: '' });
+        else {
+          const count = id === 'one' ? 1 : id === 'ten' ? 10 : id === 'hundred' ? 100 : 1000;
+          // Reduzierte Bewegung: Punkte sofort, ohne Fallen und ohne Nacheinander
+          if (prefersReducedMotion()) addPoints(count, false);
+          else if (id === 'one') addPoints(1, true);
+          else if (id === 'ten') enqueue(10, 600);
+          else if (id === 'hundred') enqueue(100, 900);
+          else enqueue(1000, 1200);
         }
-        const count = id === 'one' ? 1 : id === 'ten' ? 10 : id === 'hundred' ? 100 : 1000;
-        // Reduzierte Bewegung: Punkte sofort, ohne Ring und ohne Nacheinander
-        if (prefersReducedMotion()) addPoints(count, false);
-        else if (id === 'one') addPoints(1, true);
-        else if (id === 'ten') enqueue(10, 600);
-        else if (id === 'hundred') enqueue(100, 900);
-        else enqueue(1000, 1200);
+        if (id === 'newq') {
+          newTask();
+          updateReadouts();
+        }
+        ctx.requestRender();
       },
 
       tick(dt) {
-        carry += dt * p.speed;
-        const m = Math.min(20_000, Math.floor(carry));
-        carry -= m;
-        if (m > 0) addPoints(m, p.speed <= 120 && !prefersReducedMotion());
+        const still = prefersReducedMotion();
+        if (isField(p)) {
+          carry += dt * p.speed;
+          const m = Math.min(20_000, Math.floor(carry));
+          carry -= m;
+          if (m > 0) addPoints(m, p.speed <= 120 && !still);
+          return;
+        }
+        held += dt;
+        if (mode() === 'grid') {
+          if (held < (still ? 1 : 0.35)) return;
+          held = 0;
+          const next = Math.min(GRID_PLAY_MAX, p.gm + (still ? 7 : 1));
+          ctx.set({ gm: next });
+          updateReadouts();
+          if (next >= GRID_PLAY_MAX) ctx.clock.pause();
+          return;
+        }
+        if (still) {
+          if (held < 1) return;
+          held = 0;
+          shown = Math.min(total(), (shown ?? 0) + Math.ceil(total() / 5));
+        } else shown = Math.min(total(), (shown ?? 0) + Math.max(1, Math.round((total() / 5) * dt)));
+        if (shown >= total()) {
+          shown = null;
+          ctx.clock.pause();
+        }
       },
 
       resetTime() {
-        reset();
+        if (isField(p)) reset();
+        else {
+          shown = null;
+          if (mode() === 'grid') ctx.set({ gm: GRID_PLAY_MAX / 2 });
+        }
+        updateReadouts();
+      },
+
+      hiddenChange() {
         updateReadouts();
       },
 
       render() {
         const now = performance.now();
-        if (queue > 0) {
+        if (queue > 0 && isField(p)) {
           const m = Math.min(queue, Math.max(1, Math.round((now - queueLast) * queueRate)));
           queueLast = now;
           queue -= m;
           addPoints(m, m <= 12);
         }
-        const { field } = layout(surface.width, surface.height);
         surface.begin();
-        drawField(field, now);
-        if (!n) drawPreview(field);
-        drawChart();
-        drawCalc(layout(surface.width, surface.height).card);
-        if (queue > 0 || rings.length) ctx.requestRender();
+        hits = [];
+        const m = mode();
+        const w = surface.width;
+        const h = surface.height;
+        const v: View = { g: surface.g, th: ctx.theme, lang, fmt, say, hit: (id, r, label) => hits.push({ id, r, label }), compact: w < 560 };
+        const full: Rect = { x: 6, y: 6, w: Math.max(1, w - 12), h: Math.max(1, h - 12) };
+        plot.resize();
+        view.resize();
+        const count = shown ?? total();
+        if (w < 40 || h < 40) return;
+        if (m === 'quiz') drawQuiz(v, full, { q: p.q, task, answer: p.ans, verdict, tries, level: p.nv === '2' ? 2 : 1 });
+        else if (m === 'pond') drawPond(v, full, { shape: Number(p.pd), points: p.pn, seed: p.s, shown: count, truth: p.tr, veiled: ctx.isHidden('res') }, pond());
+        else if (m === 'spread') drawSpread(v, full, { n: Number(p.sn), shown: count, veiled: ctx.isHidden('res') }, spread());
+        else if (m === 'grid') drawGrid(v, full, grid(), ctx.isHidden('res'));
+        else if (m === 'ball') drawBall(v, view, ball(), { shown: count, panel: ballLayout(w, h).panel, veiled: ctx.isHidden('res') });
+        else {
+          const l = layout(w, h);
+          field.draw(v, fieldState(), l.field, { dpr: surface.dpr, photo: ctx.images.get('paper') ?? null, now, t: (key) => ctx.t(key) });
+          drawChart(plot, v, chartState(), (key) => ctx.t(key));
+          const est = estimateOf(chartState(), k, n);
+          const kk = n ? fmt.num(k, 0) : '?';
+          const nn = n ? fmt.num(n, 0) : '?';
+          const exact = m === 'circle' && n > 0 && estimateIsExact(k, n, 4);
+          const head = m === 'area' ? 'A' : 'π';
+          const value = n && Number.isFinite(est) ? (exact ? fmt.num(est, 4) : fmt.fixed(est, 4)) : '?';
+          calcCard(v, l.card, {
+            title: ctx.t(m === 'needle' ? 'calcNeedle' : m === 'area' ? 'calcArea' : 'calcCircle'),
+            calc: m === 'needle' ? `2 ${times} ${fmt.num(p.len, 1)} ${times} ${nn} ${by} ${kk}` : m === 'area' ? `${kk} ${by} ${nn}` : `4 ${times} ${kk} ${by} ${nn}`,
+            result: `${head} ≈ ${value}`,
+          });
+          if (queue > 0 || rings.length) ctx.requestRender();
+        }
+        const keys: KeyTarget[] = hits.map((hit) => ({ id: hit.id, label: hit.label, rect: hit.r, activate: () => tap(hit.id) }));
+        const sig = keys.map((key) => `${key.id}:${key.label}:${Math.round(key.rect!.x)},${Math.round(key.rect!.y)}`).join('|');
+        if (sig !== keySig) {
+          keySig = sig;
+          ctx.setKeyTargets(keys);
+        }
       },
 
       destroy: () => surface.destroy(),

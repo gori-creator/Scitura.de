@@ -8,6 +8,7 @@
  * diesen Wert verwenden wir); Iod schmilzt bei Normaldruck
  * (114 °C), verdampft aber schon darunter merklich.
  */
+import { joinThousands } from '../../../sim-core';
 
 export type Loc = { de: string; en: string };
 const L = (de: string, en: string): Loc => ({ de, en });
@@ -571,6 +572,7 @@ export function parseAnswer(input: string): number | null {
 }
 
 export function checkTask(task: StateTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const x = parseAnswer(input);
   if (x === null) return null;
   return Math.abs(x - task.answer) <= task.tol + 1e-9;

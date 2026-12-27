@@ -10,6 +10,7 @@
  *
  * Enthalpien und freie Enthalpien in kJ/mol, Entropien in J/(mol·K), T in K.
  */
+import { joinThousands } from '../../../sim-core';
 import {
   crossoverTemperature,
   equationText,
@@ -876,6 +877,7 @@ export function parseAnswer(input: string): number | null {
 }
 
 export function checkTask(task: GibbsTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const x = parseAnswer(input);
   if (x === null) return null;
   if (task.tol === 0) return Math.abs(x - task.answer) < 1e-9;

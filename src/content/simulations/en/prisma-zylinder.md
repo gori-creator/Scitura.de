@@ -1,5 +1,5 @@
 ---
-description: Interactive 3D simulation of prisms and cylinders – volume V = G · h by stacking layers, surface area by rolling the solid out, and the cylinder as the limit of prisms.
+description: Interactive prisms and cylinders – volume and surface area, folding nets, special bases, tubes, cans, filling and practice.
 ---
 
 ## What is it about?
@@ -22,14 +22,26 @@ Here $M$ is the lateral surface area and $O$ the total surface area.
 
 **The cylinder as a limit.** A regular $n$-gon with circumradius $r$ consists of $n$ isosceles triangles. The more vertices it has, the more it resembles the circle: $G$ approaches $\pi r^2$ and $u$ approaches $2\pi r$. The prism becomes more and more like a cylinder.
 
+## How to use it
+
+Choose a view under **Topic**: stacking layers, rolling out, **folding nets**, **special bases** (trapezium, right triangle, L profile, parallelogram as lying prisms), **tube** (hollow cylinder with mass), **best can**, **filling** (litres), **changing r and h**, and **practice** with three series (classics, basics, advanced). The calculation in the picture can be switched off under **Display**.
+
+## Limits of the model
+
+All solids are right prisms and cylinders; seams, waste and wall thickness are ignored (except for the tube). The can is an ideal cylinder: real drinks cans are slimmer than the cheapest shape because they are easier to hold and the lid is thicker than the wall. The densities are rounded guide values. Long tubes are drawn shortened.
+
 ## Try it
 
-1. Press **Stack layers** and watch the calculation in the picture: how does the volume depend on the number of layers?
-2. Double the height $h$ of the solid. What happens to $V$? Then double the radius $r$ – why does the volume now become four times as large?
-3. Choose **Surface: roll out** and press **Roll out**. The coloured starting face shows when a full turn is reached. [Roll a hexagonal prism](?mode=oberflaeche&roll=45)
-4. Increase the number of vertices $n$ and switch on the cylinder for comparison. [Almost a cylinder](?n=24&ghost=1)
-5. Roll out a cylinder: the length of the rectangle is the circumference of the circle. [Net of a cylinder](?mode=oberflaeche&base=kreis&r=1.5&h=4&roll=100)
-6. **Practice:** the volume of a triangular prism, the volume and surface area of a cylinder and the height of a drinks can from its volume. Enter your result and have it checked. [Practice](?mode=quiz&q=1)
+1. Press **Stack layers** and watch the calculation: how does the volume depend on the number of layers?
+2. [Roll a hexagonal prism](?mode=oberflaeche&roll=45) and see the lateral surface appear.
+3. [Almost a cylinder](?n=24&ghost=1): increase the number of vertices.
+4. [Fold a cylinder net](?mode=netz&nb=kreis&r=1.5&kl=55). Where are the bases?
+5. [L profile](?mode=grund&gf=lform&ga=10&gh=8&gd=2&gl=50): compare the two parts of the base.
+6. [Concrete pipe](?mode=rohr&ra=30&ri=25&rh=200&mat=beton): how much material does the hole save?
+7. [Find the best 850 ml can](?mode=dose&dv=850&dr=3.5).
+8. [Fill the trough](?mode=fuellen&fk=rinne&fp=25) and compare with the rain barrel.
+9. [Double the radius](?mode=faktor), then the height.
+10. Practise: [basics](?mode=quiz&nv=1&q=1) or [advanced](?mode=quiz&nv=2&q=1).
 
 ## Exercises
 
@@ -107,6 +119,39 @@ $330\,\text{ml} = 330\,\text{cm}^3$. $h = \frac{V}{\pi r^2} = \frac{330}{\pi \cd
 
 </details>
 
+### Exercise 7: Steel tube
+
+A steel tube ($7.9\,\text{g/cm}^3$) is $100\,\text{cm}$ long with $R = 5\,\text{cm}$ and $r = 4\,\text{cm}$. What is its mass? [Load task](?mode=rohr&calc=0&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$V = \pi (5^2 - 4^2) \cdot 100\,\text{cm}^3 = 900\pi\,\text{cm}^3 \approx 2827\,\text{cm}^3$, $m \approx 22.3\,\text{kg}$.
+
+</details>
+
+### Exercise 8: Water in a V-shaped trough
+
+A trough is $60\,\text{cm}$ wide at the top, $30\,\text{cm}$ deep and $150\,\text{cm}$ long. How many litres does it hold, and how high is the water when it is a quarter full? [Load task](?mode=fuellen&fk=rinne&fp=25&calc=0&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$135\,\text{l}$; half the height means a quarter of the cross-section, so the water is $15\,\text{cm}$ high.
+
+</details>
+
+### Exercise 9: Double the radius
+
+A cylinder has $r = 2\,\text{cm}$ and $h = 4\,\text{cm}$. The radius is doubled. By what factors do volume and surface area grow? [Load task](?mode=faktor&calc=0&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+Volume: factor $4$. Surface: from $24\pi$ to $64\pi$, factor $\tfrac{8}{3} \approx 2.67$.
+
+</details>
+
 ## Ideas for the classroom
 
 - **Use:** around grade 8/9 (circle and cylinder): prisms and cylinders with net, surface area and volume. Best after calculating with circles (see the simulation on the number π).
@@ -118,3 +163,4 @@ $330\,\text{ml} = 330\,\text{cm}^3$. $h = \frac{V}{\pi r^2} = \frac{330}{\pi \cd
   - For the surface area, only one base is counted.
   - Students expect the volume to double when the radius doubles. In fact it becomes four times as large.
 - **About the display:** when rolling, the prism tips over one edge at a time; the cylinder rolls without slipping, so that its print after one full turn is exactly $2\pi r$ long. The triangle is isosceles; the length of the legs is calculated and shown rounded.
+- **Common misconceptions:** “the base is always at the bottom”; doubling the radius doubles the volume; half the height of a V-shaped trough means half the water; $(R-r)^2$ instead of $R^2 - r^2$ for a tube.

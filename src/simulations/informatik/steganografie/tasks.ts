@@ -2,7 +2,7 @@
  * Übungsaufgaben: 12 Arten, die ersten sechs auf dem Grundniveau, die anderen
  * auf erhöhtem Niveau. Inhalte wechseln mit der Aufgabennummer (reproduzierbar).
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { txt, type Txt } from '../../../sim-core/info';
 import { bits, capacity, charBits, embed, pixelsFor, setLow } from './model';
 
@@ -343,6 +343,7 @@ export function makeTask(n: number): Task {
 /* ---------------- Prüfen ---------------- */
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 export function checkTask(task: Task, answer: string): Verdict {
+  answer = joinThousands(answer, task.answer);
   const raw = answer.trim();
   if (!/^\d+$/.test(raw)) return 'invalid';
   const n = Number(raw);
