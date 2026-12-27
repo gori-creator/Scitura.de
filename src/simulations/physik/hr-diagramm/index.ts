@@ -1142,9 +1142,13 @@ export default defineSimulation({
         g.stroke();
         g.font = `700 10px ${th().font}`;
         g.fillStyle = COL.orange();
-        g.textAlign = 'center';
         g.textBaseline = 'bottom';
-        g.fillText(ctx.t('sunNow'), sx, tl.y - 4);
+        // Steht die Zeitmarke in der Nähe, weicht die Schrift zur anderen Seite aus
+        const near = tl.x + displayU(u) * tl.w;
+        const half = g.measureText(ctx.t('sunNow')).width / 2 + 8;
+        g.textAlign = Math.abs(near - sx) > half ? 'center' : near >= sx && sx - 2 * half > tl.x - 20 ? 'right' : 'left';
+        const at = g.textAlign === 'center' ? sx : g.textAlign === 'right' ? Math.min(sx, near - 9) : Math.max(sx, near + 9);
+        g.fillText(ctx.t('sunNow'), at, tl.y - 4);
       }
       const mx = tl.x + displayU(u) * tl.w;
       g.fillStyle = th().text;

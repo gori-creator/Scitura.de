@@ -6,7 +6,7 @@
  */
 import { drawImageFit, type Rect, roundRect, withAlpha } from '../../../sim-core';
 import { molarMass } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, paragraph, table, wrap, type View } from './common';
+import { card, cardTitle, clipTo, label, loc, measure, paragraph, table, wrap, type View } from './common';
 import { degreeOfPolymerization, linkStep, POLYMER, repeatMass, repeatStructure, repeatUnits, UNIT_TEXT, waterMass, type MAtom, type PolymerId, type Tag } from './model';
 import { drawBrackets, drawStructure, fitStructure, subDigits, xPos, type StructureStyle } from './structure';
 
@@ -87,8 +87,15 @@ function drawLink(v: View, r: Rect, s: BlocksView, narrowRows: boolean): void {
   const stack = fitStructure(v, step.educts.atoms, x0, y, w, third - 12, 44, size).over === true;
   // ohne Atome ober- oder unterhalb der Kette (Diisocyanat + Diol) brauchen die Edukte weniger Höhe
   const flat = step.educts.atoms.every((a) => Math.abs(a.y) < 0.1);
-  const eductH = stack ? avail * (flat ? 0.34 : 0.42) : third;
-  const prodH = stack ? avail * 0.32 : third;
+  // gestapelt braucht jedes Monomer seine Höhe samt farbigem Rahmen, sonst berühren sich die Rahmen
+  const spread = (second: boolean) => {
+    const ys = step.educts.atoms.filter((a) => a.x > step.split === second).map((a) => a.y);
+    return Math.max(...ys) - Math.min(...ys);
+  };
+  const stackNeed = 2 * (((spread(false) + spread(true)) / 2) * size * 1.45 + 1.6 * size + 5) + 34;
+  const eductH = stack ? Math.max(avail * (flat ? 0.34 : 0.42), Math.min(stackNeed, avail * 0.5)) : third;
+  // darunter behält die Wiederholungseinheit mit Klammern Platz (62 px)
+  const prodH = stack ? Math.max(Math.min(avail * 0.32, avail - eductH - 62), Math.min(60, avail * 0.27)) : third;
   const rowH = avail - eductH - prodH;
   // Edukte
   label(v, s.phase < 0.5 ? v.tr('educts') : v.tr('eductsBreak'), x0, y + 4, { size: 11.5, color: v.th.muted });
@@ -169,19 +176,24 @@ function drawLink(v: View, r: Rect, s: BlocksView, narrowRows: boolean): void {
     const prodAtoms = narrowRows && step.byproduct ? waterBeside(step.product.atoms) : step.product.atoms;
     const pp = fitStructure(v, prodAtoms, x0, y + 22, w, narrowRows ? prodH - 20 : prodH - 6, 44, size);
     if (pp.over && step.byproduct) {
-      // zu breit: Produkt oben, abgespaltenes Wasser mit „+“ darunter
-      const part = (leave: boolean) => {
-        const pick = step.product.atoms.map((a, i) => ({ a, i })).filter((o) => (o.a.tag === 'leave') === leave);
-        const index = new Map(pick.map((o, n) => [o.i, n]));
-        return { atoms: pick.map((o) => o.a), bonds: step.product.bonds.filter((b) => index.has(b.a) && index.has(b.b)).map((b) => ({ ...b, a: index.get(b.a)!, b: index.get(b.b)! })) };
-      };
-      const main = part(false);
-      const water = part(true);
-      const mainH = (prodH - 26) * 0.62;
-      drawStructure(v, main.atoms, main.bonds, fitStructure(v, main.atoms, x0, y + 26, w, mainH, 44, size), st);
-      const pw = fitStructure(v, water.atoms, x0, y + 35 + mainH, w, prodH - 30 - mainH, 26, size);
-      drawStructure(v, water.atoms, water.bonds, pw, st);
-      label(v, '+', xPos(pw, Math.min(...water.atoms.map((a) => a.x))) - 22, y + 35 + mainH + (prodH - 30 - mainH) / 2, { size: size + 2, weight: 700, align: 'center' });
+      // zu breit: Produkt allein, das abgespaltene Wasser als „− H₂O“ am Reaktionspfeil
+      const gone = step.product.atoms.map((a) => a.tag === 'leave');
+      const keep = new Map(step.product.atoms.map((_, i) => i).filter((i) => !gone[i]).map((i, n) => [i, n]));
+      const atoms = step.product.atoms.filter((_, i) => !gone[i]);
+      const bonds = step.product.bonds.filter((b) => keep.has(b.a) && keep.has(b.b)).map((b) => ({ ...b, a: keep.get(b.a)!, b: keep.get(b.b)! }));
+      drawStructure(v, atoms, bonds, fitStructure(v, atoms, x0, y + 22, w, prodH - 20, 44, size), st);
+      const text = `− ${subDigits(step.byproduct)}`;
+      const tw = measure(v, text, 11.5, 650) + 14;
+      const cx = x0 + w / 2 - 14 - tw / 2;
+      g.save();
+      g.fillStyle = withAlpha(st.tags.leave, v.th.dark ? 0.24 : 0.16);
+      g.strokeStyle = withAlpha(st.tags.leave, 0.55);
+      g.lineWidth = 1;
+      roundRect(g, cx - tw / 2, ay - 3, tw, 18, 7);
+      g.fill();
+      g.stroke();
+      g.restore();
+      label(v, text, cx, ay + 6, { size: 11.5, weight: 650, align: 'center' });
     } else {
       drawStructure(v, prodAtoms, step.product.bonds, pp, st);
       if (prodAtoms !== step.product.atoms) {
