@@ -181,7 +181,9 @@ function whichAnimal(rand: Rand): Body {
     question: txt('Welches Tier folgt aus diesen Fakten mit den Tierregeln?', 'Which animal follows from these facts with the animal rules?'),
     given: [...featureLines(features), ...[1, 2, 3, 4, 5, 6, 7, 8].map((id) => both((l) => ruleText(ANIMAL_RULES[id - 1]!, { lang: l })))],
     ...c,
-    solution: both((l) => (l === 'de' ? `Richtig: ${correct.de}.` : `Correct: ${correct.en}.`)),
+    solution: found
+      ? both((l) => (l === 'de' ? `Richtig: ${correct.de}.` : `Correct: ${correct.en}.`))
+      : txt('Kein Tier ist beweisbar: Für jede Tierart fehlt mindestens ein Merkmal.', 'No animal can be proved: for every kind at least one feature is missing.'),
     photo: (found ?? 'lupe') as ImageKey,
   };
 }

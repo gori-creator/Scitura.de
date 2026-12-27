@@ -27,7 +27,7 @@ export function modeMessage(v: Tv, s: ModeState): Message {
   if (s.hidden) out = v.tr('bHidden');
   else {
     const x = resultOf(s);
-    out = v.tr(s.mode === 'ecb' ? 'bMsgEcb' : 'bMsgOther', { m: v.tr(MODE_KEY[s.mode]), a: x.distinctPlain, c: x.distinctCipher });
+    out = v.tr(s.mode === 'ecb' ? 'bMsgEcb' : s.mode === 'ctr' && s.rounds === 1 ? 'bMsgCtr1' : 'bMsgOther', { m: v.tr(MODE_KEY[s.mode]), a: x.distinctPlain, c: x.distinctCipher });
     if (s.tamper) out += ` ${v.tr('bTampered', { b: s.tamper, n: x.wrongBits, m: x.damaged.length })}`;
   }
   return { text: s.notice ? `${s.notice} ${out}` : out, tone: s.notice ? 'no' : 'info' };
@@ -116,7 +116,7 @@ export function drawModes(v: View, r: Rect, s: ModeState): void {
     chips(v, 8 + w / 2 + 6, y, w / 2 - 6, pics, 3);
     y += h;
   }
-  y += paragraph(v, v.tr(RULE[s.mode], { iv: hex4(s.iv) }), 8, y, w, { size: 12.5, color: v.th.muted }) + 6;
+  y += paragraph(v, v.tr(s.hidden && s.mode === 'ecb' ? 'bEcbShort' : RULE[s.mode], { iv: hex4(s.iv) }), 8, y, w, { size: 12.5, color: v.th.muted }) + 6;
   const result = resultOf(s);
   // Die Bilder wachsen nur so weit, dass die Meldung darunter ganz zu sehen ist
   const message = modeMessage(v, s);
@@ -131,10 +131,11 @@ export function drawModes(v: View, r: Rect, s: ModeState): void {
     w,
     r.h - 8,
     [
-      { key: 'puzzle', caption: 'pPuzzle' },
-      { key: 'brief', caption: 'pLetter' },
-      { key: 'siegel', caption: 'pSeal' },
-    ],
+      { key: 'puzzle', caption: 'pPuzzle' } as const,
+      { key: 'brief', caption: 'pLetter' } as const,
+      { key: 'siegel', caption: 'pSeal' } as const,
+      // Verdeckt: Die Unterschriften von Puzzle und Siegel verraten die Antwort
+    ].filter((x) => !s.hidden || x.key === 'brief'),
     170,
   );
 }

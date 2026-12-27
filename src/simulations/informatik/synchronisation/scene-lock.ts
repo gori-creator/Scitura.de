@@ -92,7 +92,9 @@ function threadCard(v: View, r: Rect, s: LockState, t: 0 | 1): void {
   text(v, `Thread ${t === 0 ? 'A' : 'B'}`, r.x + 38, r.y + 23, { size: 14, weight: 700 });
   const reg = state.reg[t];
   line(v, `${v.tr('old')} = ${s.hidden ? '?' : reg === null || reg === undefined ? '–' : v.fmt.num(reg)}`, r.x + 10, r.y + 42, r.w - 16, { size: 13, mono: true, weight: 700 });
-  codePanel(v, r.x + 5, r.y + 48, r.w - 10, threadLines(v, m, state, t), threadColor(v, t));
+  // Verdeckt: Das Wartezeichen würde verraten, ob die Sperre greift
+  const lines = threadLines(v, m, state, t).map((l) => (s.hidden && l.state === 'wait' ? { ...l, state: 'now' as const } : l));
+  codePanel(v, r.x + 5, r.y + 48, r.w - 10, lines, threadColor(v, t));
   v.hit(`run-${t === 0 ? 'a' : 'b'}`, r, v.tr('stepOf', { t: t === 0 ? 'A' : 'B' }));
 }
 
@@ -103,8 +105,9 @@ function room(v: View, r: Rect, s: LockState): void {
   const g = v.g;
   card(v, r, mainColor(v));
   line(v, v.tr(s.mode === 'ganz' ? 'roomMonitor' : s.mode === 'keine' ? 'roomNone' : s.mode === 'eigene' ? 'roomOwn' : 'roomWrite'), r.x + 10, r.y + 20, r.w - 20, { size: 13.5, weight: 700 });
-  const inside = [0, 1].filter((t) => inCritical(m, state, t));
-  const waiting = [0, 1].filter((t) => waitsFor(m, state, t).length > 0);
+  // Verdeckt bleibt der Raum leer: Zwei Threads zugleich darin wären die Lösung
+  const inside = s.hidden ? [] : [0, 1].filter((t) => inCritical(m, state, t));
+  const waiting = s.hidden ? [] : [0, 1].filter((t) => waitsFor(m, state, t).length > 0);
   const top = r.y + 30;
   const bodyH = r.h - 36;
   const outW = Math.max(70, r.w * 0.26);
@@ -116,17 +119,17 @@ function room(v: View, r: Rect, s: LockState): void {
     text(v, v.tr('waits'), r.x + 40, top + 39 + i * 28, { size: 12, weight: 600 });
   });
   if (s.mode !== 'keine') {
-    const closed = Object.keys(state.owner).length > 0;
+    const closed = !s.hidden && Object.keys(state.owner).length > 0;
     padlock(v, roomR.x - 13, top + bodyH - 30, 26, closed);
   }
   text(v, v.tr('inRoom'), roomR.x + 20, top + 16, { size: 12, color: v.th.muted });
   inside.forEach((t, i) => badge(v, t, roomR.x + 32 + i * 34, top + 38, 13));
-  if (!inside.length) text(v, v.tr('nobody'), roomR.x + 20, top + 43, { size: 13, weight: 700 });
+  if (!inside.length) text(v, s.hidden ? '?' : v.tr('nobody'), roomR.x + 20, top + 43, { size: 13, weight: 700 });
   const account = `${v.tr('account')} = ${s.hidden ? '?' : v.fmt.num(state.shared)}`;
   text(v, account, roomR.x + roomR.w - 10, top + bodyH - 10, { size: 14, mono: true, weight: 700, align: 'right' });
   if (s.mode !== 'keine') {
     const owners = Object.entries(state.owner).map(([k, t]) => v.tr('holds', { s: k, t: t === 0 ? 'A' : 'B' }));
-    line(v, owners.join(' · ') || v.tr('free'), roomR.x + 20, top + 66, roomR.w - 26, { size: 12.5, weight: 600, color: v.th.muted });
+    line(v, s.hidden ? '?' : owners.join(' · ') || v.tr('free'), roomR.x + 20, top + 66, roomR.w - 26, { size: 12.5, weight: 600, color: v.th.muted });
   }
   g.save();
   roundRect(g, roomR.x - 3, top + 24, 6, 30, 2);
@@ -192,7 +195,7 @@ export function drawLock(v: View, r: Rect, s: LockState): void {
     y += cardH + 6;
   }
   const trace = runSchedule(lockMachine(s.c, s.mode), s.schedule);
-  y += scheduleStrip(v, 8, y, w, trace.rows, 10) + 2;
+  y += scheduleStrip(v, 8, y, w, s.hidden ? trace.rows.map((row) => ({ ...row, waited: false })) : trace.rows, 10) + 2;
   y += summaryBar(v, 8, y, w, lockSummary(s.c, s.mode), s.hidden);
   y += banner(v, 8, y, w, lockMessage(v, s)) + 6;
   const codeH = 36 + MONITOR_CODE[v.lang].length * 17;

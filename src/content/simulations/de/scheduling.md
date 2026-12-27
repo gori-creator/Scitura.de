@@ -103,7 +103,7 @@ Bei kurzen Zeitscheiben wechselt der Kern so schnell, dass alle Programme gleich
 
 ## Aufgaben
 
-**1.** Lade [das Beispiel](?mode=ablauf&alg=fcfs&st=0&_hide=1). Zeichne den Zeitstrahl für FCFS selbst, decke dann auf.
+**1.** Lade [das Beispiel](?mode=ablauf&alg=fcfs&st=99&_hide=1). Zeichne den Zeitstrahl für FCFS selbst, decke dann auf.
 
 <details><summary>Lösung anzeigen</summary>
 

@@ -89,14 +89,15 @@ const ALG_TXT: Record<string, Txt> = {
   rr: txt('Round Robin mit Zeitscheibe 1', 'Round Robin with time slice 1'),
 };
 const TIE = txt('Bei Gleichstand zählt zuerst die frühere Ankunft, dann der Name.', 'With a tie the earlier arrival counts first, then the name.');
-const RR_RULE = txt('Am Ende einer Zeitscheibe kommt ein neu Angekommener vor dem Unterbrochenen in die Warteschlange.', 'At the end of a time slice a newly arrived process enters the queue before the interrupted one.');
+const SAME = txt('Bei gleicher Ankunft gilt A vor B vor C vor D.', 'With equal arrival, A comes before B before C before D.');
+const RR_RULE = txt('Bei gleicher Ankunft zählt der Name. Am Ende einer Zeitscheibe kommt ein neu Angekommener vor dem Unterbrochenen in die Warteschlange.', 'With equal arrival the name decides. At the end of a time slice a newly arrived process enters the queue before the interrupted one.');
 const join = (...parts: Txt[]): Txt => both((l) => parts.map((p) => p[l]).join(' '));
 /** „Zeitstrahl: A 0–3, B 3–7.“ */
 const shown = (run: Run): Txt => both((l) => `${l === 'de' ? 'Zeitstrahl' : 'Timeline'}: ${timeline(run)[l]}.`);
 const base = { procs: null, prio: false, options: null, run: null } as const;
 
 /** Endzeit oder Wartezeit eines Prozesses unter einer Strategie. */
-function single(rand: Rand, opts: Options, name: Txt, what: 'end' | 'wait', photo: ImageKey): Body {
+function single(rand: Rand, opts: Options, name: Txt, tie: Txt, what: 'end' | 'wait', photo: ImageKey): Body {
   const run = until(
     rand,
     () => simulate(makeProcs(rand, 4, 3), opts),
@@ -118,7 +119,7 @@ function single(rand: Rand, opts: Options, name: Txt, what: 'end' | 'wait', phot
   return {
     ...base,
     procs: [...run.procs],
-    question: join(name, ask),
+    question: join(name, ask, tie),
     answer: value,
     solution: join(shown(run), how),
     run,
@@ -179,8 +180,8 @@ const STATE_TXT: Record<string, Txt> = {
 };
 
 const BUILD: ((rand: Rand) => Body)[] = [
-  (r) => single(r, { alg: 'fcfs' }, txt('Ein Kern arbeitet nach First Come First Served.', 'One core works First Come First Served.'), 'end', 'kasse'),
-  (r) => single(r, { alg: 'fcfs' }, txt('Ein Kern arbeitet nach First Come First Served.', 'One core works First Come First Served.'), 'wait', 'nummer'),
+  (r) => single(r, { alg: 'fcfs' }, txt('Ein Kern arbeitet nach First Come First Served.', 'One core works First Come First Served.'), SAME, 'end', 'kasse'),
+  (r) => single(r, { alg: 'fcfs' }, txt('Ein Kern arbeitet nach First Come First Served.', 'One core works First Come First Served.'), SAME, 'wait', 'nummer'),
   (r) => order(r, { alg: 'sjf' }, txt('Der Kern nutzt Shortest Job First (nicht unterbrechend).', 'The core uses Shortest Job First (non-preemptive).'), false, 'einkaufswagen'),
   (rand) => {
     const arrival = int(rand, 1, 9);
@@ -214,7 +215,7 @@ const BUILD: ((rand: Rand) => Body)[] = [
     return {
       ...base,
       procs: [...run.procs],
-      question: txt(`First Come First Served. In welchem Zustand ist ${name} in der Zeiteinheit von ${t} bis ${t + 1}?`, `First Come First Served. In which state is ${name} during the time unit from ${t} to ${t + 1}?`),
+      question: txt(`First Come First Served. In welchem Zustand ist ${name} in der Zeiteinheit von ${t} bis ${t + 1}? ${SAME.de}`, `First Come First Served. In which state is ${name} during the time unit from ${t} to ${t + 1}? ${SAME.en}`),
       ...choice(items, rand),
       solution: join(shown(run), txt(`${name} ist dann ${STATE_TXT[state]!.de}.`, `${name} is then ${STATE_TXT[state]!.en}.`)),
       run,
@@ -247,7 +248,7 @@ const BUILD: ((rand: Rand) => Body)[] = [
     const q = int(r, 2, 3);
     return meanWait(r, { alg: 'rr', q }, txt(`Round Robin mit Zeitscheibe ${q}.`, `Round Robin with time slice ${q}.`), RR_RULE, 'eieruhr');
   },
-  (r) => single(r, { alg: 'srtf' }, txt('Shortest Remaining Time First: Ein neuer Prozess unterbricht, wenn seine Restzeit echt kleiner ist.', 'Shortest Remaining Time First: a new process interrupts if its remaining time is strictly smaller.'), 'end', 'herd'),
+  (r) => single(r, { alg: 'srtf' }, txt('Shortest Remaining Time First: Ein neuer Prozess unterbricht, wenn seine Restzeit echt kleiner ist.', 'Shortest Remaining Time First: a new process interrupts if its remaining time is strictly smaller.'), TIE, 'end', 'herd'),
   (r) => meanWait(r, { alg: 'srtf' }, txt('Shortest Remaining Time First (unterbrechend).', 'Shortest Remaining Time First (preemptive).'), TIE, 'sanduhr'),
   (r) => order(r, { alg: 'prio' }, txt('Prioritäten, nicht unterbrechend; 1 ist die höchste.', 'Priority scheduling, non-preemptive; 1 is the highest.'), true, 'krankenwagen'),
   (rand) => {
@@ -256,7 +257,8 @@ const BUILD: ((rand: Rand) => Body)[] = [
       until(
         rand,
         () => makeProcs(rand, 3, 2),
-        (l) => l.some((p) => p.burst > 4),
+        // Ohne Leerlauf: Nach einer Pause ist strittig, ob das Umschalten etwas kostet
+        (l) => l.some((p) => p.burst > 4) && !simulate(l, { alg: 'rr', q, cost: 1 }).segments.some((s) => s.kind === 'idle'),
       ),
       { alg: 'rr', q, cost: 1 },
     );

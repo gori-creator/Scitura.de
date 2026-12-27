@@ -146,14 +146,14 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
       chip(v, { x: 8, y, w: full, h: 44 }, v.tr('gAdd', { a: formula(c.extra, { lang: v.lang }) }), s.added, `add-${s.added ? 0 : 1}`, { mark: s.added ? '✓' : '+' });
       y += 52;
     }
-    y += banner(v, 8, y, full, { text: v.tr(`gTruth${s.gx}`), tone: 'info' }) + 8;
+    y += banner(v, 8, y, full, { text: v.tr(s.added && c.extra ? 'gTruthAdded' : `gTruth${s.gx}`), tone: 'info' }) + 8;
     photos(v, 8, y, full, bottom, [{ key: (c.animal ?? 'karteikasten') as ImageKey }, { key: 'regal', caption: 'pShelfClosed' }], 220);
   } else if (s.gr === 'ausnahme') {
-    y += paragraph(v, v.tr('gExIntro'), 8, y, full, { size: 13.5 }) + 8;
+    y += paragraph(v, v.tr(s.hidden ? 'gExAsk' : 'gExIntro'), 8, y, full, { size: 13.5 }) + 8;
     chip(v, { x: 8, y, w: full, h: 44 }, v.tr('gExToggle'), s.exception, `ex-${s.exception ? 0 : 1}`, { mark: s.exception ? '✓' : '✗' });
     y += 52;
     const rule = s.exception ? ANIMAL_RULES.find((x) => x.id === EXCEPTION_RULE)! : SIMPLE_FLY;
-    y += ruleBox(v, 8, y, full, rule, s.exception ? 'good' : 'bad') + 8;
+    y += ruleBox(v, 8, y, full, rule, s.hidden ? 'none' : s.exception ? 'good' : 'bad') + 8;
     if (s.hidden) {
       banner(v, 8, y, full, { text: v.tr('hiddenTask'), tone: 'info' });
       return;
@@ -169,7 +169,7 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
     y += paragraph(v, v.tr('gMoreIntro'), 8, y, full, { size: 13.5 }) + 8;
     chip(v, { x: 8, y, w: full, h: 44 }, v.tr('gMoreToggle'), s.added, `add-${s.added ? 0 : 1}`, { mark: s.added ? '✓' : '+' });
     y += 52;
-    y += ruleBox(v, 8, y, full, WRONG_RULE, s.added ? 'bad' : 'none') + 8;
+    y += ruleBox(v, 8, y, full, WRONG_RULE, s.added && !s.hidden ? 'bad' : 'none') + 8;
     y += paragraph(v, v.tr('gRuleCount', { n: ANIMAL_RULES.length + (s.added ? 1 : 0) }), 8, y, full, { size: 12.5, color: v.th.muted }) + 6;
     if (s.hidden) {
       banner(v, 8, y, full, { text: v.tr('hiddenTask'), tone: 'info' });
@@ -191,7 +191,7 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
     const lw = wide ? Math.min(300, full * 0.4) : full;
     const top = y;
     const rules = orderedRules(s.order);
-    for (const rule of rules) y += ruleBox(v, 8, y, lw, rule, s.order === 'links' && rule === rules[0] ? 'bad' : 'none') + 5;
+    for (const rule of rules) y += ruleBox(v, 8, y, lw, rule, !s.hidden && s.order === 'links' && rule === rules[0] ? 'bad' : 'none') + 5;
     // Die Anfrage steht auch als Wurzel im Suchbaum
     if (!low) y += paragraph(v, `?-\u00a0${formula(LOOP_GOAL, { lang: v.lang })}.`, 8, y, lw, { size: 13, mono: true, weight: 700 }) + 4;
     const res = loopResult(s.order, s.depth);

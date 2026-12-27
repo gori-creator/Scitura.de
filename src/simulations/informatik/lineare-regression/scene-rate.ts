@@ -30,7 +30,7 @@ export function rateRuns(s: Pick<RateState, 'set' | 'centred' | 'start' | 'rates
   });
 }
 
-const VERDICT_KEY: Record<Verdict, string> = { slow: 'rateSlow', good: 'rateGood', zigzag: 'rateZig', diverge: 'rateDiv' };
+export const VERDICT_KEY: Record<Verdict, string> = { slow: 'rateSlow', good: 'rateGood', zigzag: 'rateZig', diverge: 'rateDiv' };
 
 export function rateMessage(v: Tv, s: RateState, runs: readonly RateRun[]): Message {
   if (s.hidden) return { text: v.tr('rateHidden'), tone: 'info' };
@@ -38,7 +38,7 @@ export function rateMessage(v: Tv, s: RateState, runs: readonly RateRun[]): Mess
   const fastest = arrived[0];
   const biggest = runs.reduce((a, b) => (b.rate > a.rate ? b : a));
   if (fastest && biggest !== fastest && (biggest.near === null || biggest.near > fastest.near!)) {
-    const tail = biggest.near === null ? v.tr('rateMsgNever') : v.tr('rateMsgLater', { k: biggest.near });
+    const tail = biggest.near === null ? v.tr(biggest.verdict === 'diverge' ? 'rateMsgNever' : 'rateMsgNotYet', { n: biggest.data.trace.length - 1 }) : v.tr('rateMsgLater', { k: biggest.near });
     return { text: v.tr('rateMsg', { f: v.fmt.num(fastest.rate, 2), k: fastest.near!, b: v.fmt.num(biggest.rate, 2), t: tail }), tone: 'info' };
   }
   return { text: v.tr('rateMsgPlain', { c: v.fmt.num(runs[0]!.data.crit, 2) }), tone: 'info' };
