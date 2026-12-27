@@ -121,8 +121,8 @@ export function drawBits(v: View, r: Rect, s: BitsState): GridGeom {
   const stats = [
     { label: v.tr('sPixels'), value: `${g.w} × ${g.h} = ${v.fmt.num(st.pixels, 0)}` },
     { label: v.tr('sBlack'), value: String(black) },
-    { label: v.tr('sBits'), value: String(st.bits) },
-    { label: v.tr('sBytes'), value: v.fmt.num(st.bytes, 3) },
+    { label: v.tr('sBits'), value: v.hideSize ? '?' : String(st.bits) },
+    { label: v.tr('sBytes'), value: v.hideSize ? '?' : v.fmt.num(st.bytes, 3) },
   ];
   if (wide) {
     const px = r.x + lw + 6;
