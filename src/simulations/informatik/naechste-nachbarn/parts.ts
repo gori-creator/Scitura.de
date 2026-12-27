@@ -122,9 +122,9 @@ export function freeSpot(x: number, y: number, w: number, h: number, taken: read
 export function leaderSpot(x: number, y: number, w: number, h: number, taken: readonly Box[], inside: Box): { box: Box; line: [number, number, number, number] } | null {
   // Eigener Punkt zählt für die Führungslinie nicht als Hindernis
   const obstacles = taken.filter((t) => !(x > t.x && x < t.x + t.w && y > t.y && y < t.y + t.h));
-  for (const radius of [28, 40, 54, 70])
-    for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2 - Math.PI / 4;
+  for (const radius of [24, 28, 34, 40, 47, 54, 62, 70])
+    for (let i = 0; i < 32; i++) {
+      const a = (i / 32) * Math.PI * 2 - Math.PI / 4;
       const cx = x + radius * Math.cos(a);
       const cy = y + radius * Math.sin(a);
       const box = { x: cx - w / 2, y: cy - h / 2, w, h };
