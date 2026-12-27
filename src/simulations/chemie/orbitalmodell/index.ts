@@ -407,7 +407,7 @@ export default defineSimulation({
           g.fillStyle = ln.swatch;
           g.strokeStyle = withAlpha(t.text, 0.35);
           g.beginPath();
-          g.arc(x + 6 * k, y - 8 * k, 6 * k, 0, Math.PI * 2);
+          g.arc(x + 6 * k, y - ln.px * 0.35, 6 * k, 0, Math.PI * 2);
           g.fill();
           g.stroke();
           g.restore();
