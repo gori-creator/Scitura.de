@@ -4,6 +4,7 @@
  * (a Würfel), dann eine Schicht (b Reihen), dann alle c Schichten:
  * V = a · b · c.
  */
+import { joinThousands } from '../../../sim-core';
 
 export type Stage = 'leer' | 'reihe' | 'schicht' | 'voll';
 export type UnitId = 'cm' | 'dm' | 'm';
@@ -140,6 +141,6 @@ export function parseAmount(text: string): number | null {
 }
 
 export function checkCuboid(task: CuboidTask, text: string): { ok: boolean; got: number | null } {
-  const got = parseAmount(text);
+  const got = parseAmount(joinThousands(text, task.answer));
   return { ok: got !== null && Math.abs(got - task.answer) < 0.01, got };
 }

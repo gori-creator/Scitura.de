@@ -3,6 +3,7 @@
  * die anderen auf erhöhtem Niveau. Zahlen wechseln mit der Aufgabennummer
  * (reproduzierbar).
  */
+import { joinThousands } from '../../../sim-core';
 import { GAS_CONSTANT } from '../../../sim-core/chem';
 import { coConversion, eaDrop, esterEquilibrium, K0, oxygenFinal, rng, speedUp, SURFACE, tableEnthalpy, type Localized } from './model';
 
@@ -232,6 +233,7 @@ export function makeTask(n: number): CatTask {
 
 /** Antwort prüfen: Auswahl als Nummer (1, 2, …), Zahl mit Komma oder Punkt, Einheit erlaubt */
 export function checkTask(task: CatTask, raw: string): 'ok' | 'wrong' | 'invalid' {
+  raw = joinThousands(raw, task.answer);
   let s = raw.trim().replace(/\s+/g, '').replace('−', '-').replace(',', '.');
   if (task.unit) s = s.replace(task.unit.replace(/\s+/g, ''), '');
   s = s.replace(/(kJ\/mol|mL|mol|%)$/i, '');

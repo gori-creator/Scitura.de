@@ -4,7 +4,7 @@
  * (reproduzierbar); jede Lösung rechnet der SQL-Baustein aus. Bei drei Arten
  * schreibt man die Abfrage selbst, verglichen wird das Ergebnis.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { runSql, sameResult, type SqlError, type SqlValue } from '../../../sim-core/info';
 import { DATABASES, localizeSql, txt, type DbId, type Lang, type Txt } from './data';
 import { mustRun } from './model';
@@ -455,8 +455,9 @@ export function judgeSql(task: SqlTask, input: string, lang: Lang): SqlFeedback 
 export function checkTask(task: SqlTask, input: string, lang: Lang): Verdict {
   const s = input.trim();
   if (task.sql) return s === '' ? 'invalid' : judgeSql(task, s, lang) ? 'wrong' : 'ok';
-  if (!/^\d{1,6}$/.test(s)) return 'invalid';
-  const x = Number(s);
+  const num = joinThousands(s, task.answer);
+  if (!/^\d{1,6}$/.test(num)) return 'invalid';
+  const x = Number(num);
   if (!task.options) return x === task.answer ? 'ok' : 'wrong';
   if (x < 1 || x > task.options.length) return 'invalid';
   return x - 1 === task.answer ? 'ok' : 'wrong';

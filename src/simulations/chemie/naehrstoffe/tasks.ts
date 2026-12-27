@@ -3,6 +3,7 @@
  * grundlegendem, die anderen auf erhöhtem Niveau. Zahlen und Lebensmittel
  * wechseln mit der Aufgabennummer (reproduzierbar).
  */
+import { joinThousands } from '../../../sim-core';
 import { energy, FOOD, fatLevel, KJ_PER_G, KJ_PER_KCAL, levelSign, positive, rng, signature, starchLevel, TEST_KINDS, testLevel, type FoodId, type Localized } from './model';
 
 export const TASK_COUNT = 12;
@@ -235,6 +236,7 @@ function cap(s: string): string {
 }
 
 export function checkTask(task: QuizTask, raw: string): 'ok' | 'wrong' | 'invalid' {
+  raw = joinThousands(raw, task.answer);
   let s = raw.trim().replace(/\s+/g, '').replace('−', '-').replace(',', '.');
   if (task.unit) s = s.replace(task.unit.replace(/\s+/g, ''), '');
   s = s.replace(/(kcal|kJ|g|%)$/i, '');

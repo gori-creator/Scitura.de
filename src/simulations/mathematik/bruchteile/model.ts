@@ -112,3 +112,51 @@ export function selectedCount(mask: number, pieces: number): number {
   for (let i = 0; i < pieces; i++) if (mask & (1 << i)) c++;
   return c;
 }
+
+// ───────────────────────── Schokolade, Menge, Größen ─────────────────────────
+
+/** Spalten und Zeilen der Schokoladentafel für n Stücke (möglichst quadratisch, liegend). */
+export function gridFor(n: number): { cols: number; rows: number } {
+  let rows = 1;
+  for (let r = 1; r * r <= n; r++) if (n % r === 0) rows = r;
+  return { cols: n / rows, rows };
+}
+
+/** Dinge je Gruppe, wenn eine Menge aus etwa 12 Dingen in n gleiche Gruppen kommt. */
+export function groupSize(n: number): number {
+  return Math.max(1, Math.round(12 / n));
+}
+
+export type QuantityId = 'min' | 'g' | 'km' | 'kinder' | 'eier' | 'geld';
+
+/** Größen der Ansicht „Bruchteil von einer Größe“ (Weg in Metern gerechnet). */
+export const QUANTITIES: Record<QuantityId, { whole: number; unit: { de: string; en: string }; wholeText: { de: string; en: string } }> = {
+  min: { whole: 60, unit: { de: 'min', en: 'min' }, wholeText: { de: '60 Minuten', en: '60 minutes' } },
+  g: { whole: 200, unit: { de: 'g', en: 'g' }, wholeText: { de: '200 g', en: '200 g' } },
+  km: { whole: 2000, unit: { de: 'm', en: 'm' }, wholeText: { de: '2 km', en: '2 km' } },
+  kinder: { whole: 24, unit: { de: 'Kinder', en: 'children' }, wholeText: { de: '24 Kindern', en: '24 children' } },
+  eier: { whole: 12, unit: { de: 'Eier', en: 'eggs' }, wholeText: { de: '12 Eiern', en: '12 eggs' } },
+  geld: { whole: 80, unit: { de: '€', en: '€' }, wholeText: { de: '80 €', en: '€80' } },
+};
+
+/** z/n von einem Ganzen: erst durch n teilen, dann mal z; null, wenn es nicht glatt aufgeht. */
+export function partOf(whole: number, z: number, n: number): { one: number; all: number } | null {
+  if (n <= 0 || whole % n !== 0) return null;
+  return { one: whole / n, all: (whole / n) * z };
+}
+
+/** Nenner von 2 bis 12, durch die sich das Ganze glatt teilen lässt. */
+export function goodDenominators(whole: number): number[] {
+  return Array.from({ length: 11 }, (_, i) => i + 2).filter((n) => whole % n === 0);
+}
+
+/** „1 3/4“, „1+3/4“, „2“ oder „7/4“ → {w, z, n}; sonst null. */
+export function parseMixed(raw: string): { w: number; z: number; n: number } | null {
+  const s = raw.trim().replace(/\s*\/\s*/g, '/').replace(/\s*\+\s*/g, ' ').replace(/\s+/g, ' ');
+  let m = s.match(/^(\d+) (\d+)\/(\d+)$/);
+  if (m) return Number(m[3]) > 0 ? { w: Number(m[1]), z: Number(m[2]), n: Number(m[3]) } : null;
+  m = s.match(/^(\d+)\/(\d+)$/);
+  if (m) return Number(m[2]) > 0 ? { w: 0, z: Number(m[1]), n: Number(m[2]) } : null;
+  m = s.match(/^(\d+)$/);
+  return m ? { w: Number(m[1]), z: 0, n: 1 } : null;
+}

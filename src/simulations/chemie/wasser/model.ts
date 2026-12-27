@@ -5,6 +5,7 @@
  * Oberflächenspannung (Tragkraft, Tropfengröße), Lösen von Kochsalz mit
  * Hydrathülle und die Übungsaufgaben.
  */
+import { joinThousands } from '../../../sim-core';
 
 export type Loc = { de: string; en: string };
 const L = (de: string, en: string): Loc => ({ de, en });
@@ -1075,6 +1076,7 @@ export function parseAnswer(input: string): number | null {
 }
 
 export function checkTask(task: WaterTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const v = parseAnswer(input);
   if (v === null) return null;
   return Math.abs(v - task.answer) <= task.tol + 1e-9;

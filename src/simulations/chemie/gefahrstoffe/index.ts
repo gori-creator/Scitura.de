@@ -154,6 +154,12 @@ export default defineSimulation({
   images: {
     vitc: 'vitamin-c.webp',
     tabletten: 'tabletten-weiss.webp',
+    kochsalz: 'kochsalz.webp',
+    essig: 'essig.webp',
+    ethanol: 'ethanol.webp',
+    propan: 'propangasflasche.webp',
+    laborflasche: 'laborflasche.webp',
+    tropfflasche: 'tropfflasche.webp',
   },
 
   mount(ctx) {

@@ -3,7 +3,7 @@
  * grundlegendem, die anderen auf erhöhtem Niveau. Zahlen und Kerne wechseln
  * mit der Aufgabennummer (reproduzierbar). Rechenwerte wie im Modell.
  */
-import { seededRandom } from '../../../sim-core';
+import { seededRandom, joinThousands } from '../../../sim-core';
 import { nucText } from './common';
 import { daughter, elementName, nuclideName, remaining, symbolOf, timeForFraction, type DecayMode, type Localized } from './model';
 
@@ -247,6 +247,7 @@ export function makeTask(n: number): QuizTask {
 
 /** Antwort prüfen: Auswahl als Nummer, Zahl mit Toleranz */
 export function checkTask(task: QuizTask, raw: string): 'ok' | 'wrong' | 'invalid' {
+  raw = joinThousands(raw, task.answer);
   let s = raw.trim().replace(/\s+/g, '').replace('−', '-').replace(/[a-z%°]+$/i, '');
   // Tausenderpunkt („17.190“) bei großen Antworten
   if (!task.options && /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');

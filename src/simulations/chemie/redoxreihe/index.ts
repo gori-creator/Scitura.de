@@ -40,6 +40,9 @@ export default defineSimulation({
   images: {
     bunsenbrenner: 'bunsenbrenner.webp',
     syringe: 'kolbenprober.webp',
+    bench: 'labortisch.webp',
+    rack: 'staender.webp',
+    stand: 'stativ.webp',
   },
   params: [
     {
