@@ -62,7 +62,7 @@ export function drawCases(v: View, r: Rect, n: number, step: number): void {
       const frame = chosen ? (step === 3 ? th.series[0]! : step === 2 ? th.series[1]! : th.series[0]!) : null;
       // Vor dem Öffnen und in geschlossenen Türen zeigt ein kleines Autozeichen den Fall
       drawDoor(v, { x, y: dy, w: dw, h: dh }, { open: open ? 1 : 0, prize: d === car ? 'car' : 'goat', number: d + 1, frame, small: true });
-      if (!open && d === car) badge(v, x + dw / 2, dy + dh * 0.72, Math.min(dw * 0.9, 40));
+      if (!open && d === car) badge(v, x + dw / 2, dy + dh * 0.8, Math.min(dw * 0.8, 36));
     }
     const stay = car === 0;
     for (const k of [0, 1]) {

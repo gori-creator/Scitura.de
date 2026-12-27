@@ -306,9 +306,9 @@ const builders: Record<TaskType, Builder> = {
         wrong: [T('Dann ist die Wahrscheinlichkeit 3/10.', 'Then the probability is 3/10.'), T('Nach zehn Verlusten muss jetzt ein Sieg kommen.', 'After ten losses a win must come now.')],
       },
       {
-        q: T('„Die Tür der Moderation ist offen, also teilen sich die 1/3 gleich auf beide Türen.“ Was stimmt?', '“The host’s door is open, so its 1/3 is split equally between both doors.” What is correct?'),
-        right: T('Die ganze 1/3 geht auf die andere geschlossene Tür: Sie hat dann 2/3.', 'The whole 1/3 goes to the other closed door: it then has 2/3.'),
-        wrong: [T('Die 1/3 geht auf deine Tür.', 'The 1/3 goes to your door.'), T('Die 1/3 verschwindet, beide haben 1/3.', 'The 1/3 vanishes, both have 1/3.')],
+        q: T('„Die Tür der Moderation ist offen, also verteilt sich ihr Drittel gleichmäßig auf die beiden anderen Türen.“ Was stimmt?', '“The host’s door is open, so its third is split equally between the other two doors.” What is correct?'),
+        right: T('Das ganze Drittel geht auf die andere geschlossene Tür: Sie hat dann 2/3.', 'The whole third goes to the other closed door: it then has 2/3.'),
+        wrong: [T('Das Drittel geht auf deine Tür.', 'The third goes to your door.'), T('Das Drittel verschwindet, beide haben 1/3.', 'The third vanishes, both have 1/3.')],
       },
     ];
     const m = pick(r, items);

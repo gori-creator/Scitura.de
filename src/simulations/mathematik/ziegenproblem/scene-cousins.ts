@@ -24,6 +24,8 @@ const GOLD = '#f2b705';
 const SILVER = '#c3cad3';
 
 function coin(v: View, x: number, y: number, rad: number, gold: boolean, o: { hidden?: boolean; ring?: string } = {}): void {
+  // Beim ersten Zeichnen kann die Bühne noch keine Größe haben
+  if (rad < 1) return;
   const g = v.g;
   g.save();
   const grad = g.createRadialGradient(x - rad * 0.35, y - rad * 0.35, rad * 0.1, x, y, rad);
