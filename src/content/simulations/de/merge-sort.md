@@ -335,7 +335,7 @@ Linker Teil 4, 7, 2: 2 Vergleiche. Rechter Teil 6, 1: 1 Vergleich. Letztes Misch
 
 </details>
 
-**8. Nummern.** Welche Nummer hat bei 8 Werten der Aufruf `merge_sort(f, 4, 5)`, und welche Aufrufe warten auf ihn? [Zur Kontrolle](?mode=baum&tn=8&ts=1&tv=vor&tk=10&_hide=1)
+**8. Nummern.** Welche Nummer hat bei 8 Werten der Aufruf `merge_sort(f, 4, 5)`, und welche Aufrufe warten auf ihn? Tippe danach zur Kontrolle seinen Kasten an. [Zur Kontrolle](?mode=baum&tn=8&ts=1&tv=vor&tk=1&_hide=1)
 
 <details>
 <summary>Lösung</summary>

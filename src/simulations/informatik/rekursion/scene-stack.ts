@@ -14,6 +14,8 @@ export interface StackState {
   trace: CallTrace;
   at: number;
   hidden: boolean;
+  /** „Weiter“ wurde im verdeckten Zustand angetippt. */
+  blocked?: boolean;
 }
 const TILES: Record<string, ImageKey> = { fakt: 'matroschka', summe: 'treppe', potenz: 'teller', welle: 'bumerang', ggt: 'gitter', quer: 'domino', wort: 'spiegel' };
 
@@ -32,6 +34,7 @@ export const ideaText = (v: Pick<Tv, 'tr' | 'lang'>, p: StackState['program'], f
   !p.faults || fault === 'ok' ? p.idea[v.lang] : v.tr(fault === 'ohne' ? 'sFaultOhne' : 'sFaultGleich');
 
 export function stackMessage(v: Tv, s: StackState): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   const step = s.trace.steps[s.at]!;
   const node = s.trace.nodes[step.node];
   const name = node?.label ?? '';

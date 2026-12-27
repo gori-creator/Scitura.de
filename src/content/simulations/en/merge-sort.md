@@ -258,15 +258,15 @@ Choose one of six topics under **View** at the top:
 
 | Idea | What is right | Disproved in |
 |---|---|---|
-| "Halving already sorts." | Splitting changes no order. Values are put in order when merging. | [Values at the call](?mode=baum&tn=8&ts=1&tv=vor&tk=3) |
-| "All parts are handled at the same time." | The left half is finished completely first, then the right one. | [Numbers of the calls](?mode=baum&tn=8&ts=1&tv=vor&tk=9) |
-| "When merging you have to search all cards." | Only the two front cards count. | [Merge yourself](?mode=selbst&hw=stapel&hn=6&hs=1) |
-| "Sorted lists cost Merge Sort almost nothing." | About half as many comparisons remain. | [Already sorted](?mode=aufwand&ak=sorted&an=16) |
-| "`<` or `<=` makes no difference." | With `<` a value overtakes its twin. | [Comparison with <](?mode=fehler&fb=gleich) |
+| “Halving already sorts.” | Splitting changes no order. Values are put in order when merging. | [Values at the call](?mode=baum&tn=8&ts=1&tv=vor&tk=3) |
+| “All parts are handled at the same time.” | The left half is finished completely first, then the right one. | [Numbers of the calls](?mode=baum&tn=8&ts=1&tv=vor&tk=9) |
+| “When merging you have to search all cards.” | Only the two front cards count. | [Merge yourself](?mode=selbst&hw=stapel&hn=6&hs=1) |
+| “Sorted lists cost Merge Sort almost nothing.” | About half as many comparisons remain. | [Already sorted](?mode=aufwand&ak=sorted&an=16) |
+| “`<` or `<=` makes no difference.” | With `<` a value overtakes its twin. | [Comparison with <](?mode=fehler&fb=gleich) |
 
 ## Tasks
 
-Think first. Then open the link and check. If the results are hidden, tap "Reveal" under "Results".
+Think first. Then open the link and check. If the results are hidden, tap “Reveal” under “Results”.
 
 **Basic level**
 
@@ -335,7 +335,7 @@ Left part 4, 7, 2: 2 comparisons. Right part 6, 1: 1 comparison. Last merge of 2
 
 </details>
 
-**8. Numbers.** For 8 values, what number does the call `merge_sort(f, 4, 5)` have, and which calls are waiting for it? [Check](?mode=baum&tn=8&ts=1&tv=vor&tk=10&_hide=1)
+**8. Numbers.** For 8 values, what number does the call `merge_sort(f, 4, 5)` have, and which calls are waiting for it? Then tap its box to check. [Check](?mode=baum&tn=8&ts=1&tv=vor&tk=1&_hide=1)
 
 <details>
 <summary>Solution</summary>
@@ -388,7 +388,7 @@ Play it again with a row that is already sorted. Compare the numbers.
 
 ## Limits of the model
 
-- The simulation only sorts whole numbers. You can enter at most 12 numbers of your own; "Cost" takes at most 32 values and the tree at most 16.
+- The simulation only sorts whole numbers. You can enter at most 12 numbers of your own; “Cost” takes at most 32 values and the tree at most 16.
 - It counts comparisons, not times. Copying into `c` and back costs time in reality too.
 - Real libraries often switch to Insertion Sort for short parts and use sections that are already sorted. This is not shown here.
 - There is also a variant without recursion that merges longer and longer pieces from the bottom up. It is not shown here.
@@ -396,12 +396,12 @@ Play it again with a row that is already sorted. Compare the numbers.
 
 ## For teachers
 
-**Use:** intended for years 11 to 13. The card game and merging suit an introduction. The tree of calls, cost and fault finding suit a deeper treatment.
+**Use:** intended for grades 11 to 13. The card game and merging suit an introduction. The tree of calls, cost and fault finding suit a deeper treatment.
 
 **Link to educational standards (draft, still to be checked):** the simulation supports applying divide and conquer, tracing recursive calls, justifying the cost, comparing algorithms and testing programs.
 
-**Lesson plan:** card game, then "Merge yourself" (task 1). Next the program and the middle (2, 3). Then the tree (4, 8) and the cost (5, 6, 9, 10). Finally stability and faults (11, 12).
+**Lesson plan:** card game, then “Merge yourself” (task 1). Next the program and the middle (2, 3). Then the tree (4, 8) and the cost (5, 6, 9, 10). Finally stability and faults (11, 12).
 
-**Differentiation:** groups with little prior knowledge work with cards and the view "Merge yourself". Fast groups justify why every level needs fewer than n comparisons.
+**Differentiation:** groups with little prior knowledge work with cards and the view “Merge yourself”. Fast groups justify why every level needs fewer than n comparisons.
 
 **Key sentence:** Merge Sort halves, sorts the halves and merges them. About log₂ n levels with at most n comparisons each.
