@@ -58,7 +58,7 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'life' || v.mode === 'parallax',
   dragHint: true,
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.55, aspectNarrow: 0.62, aspectPhone: 0.52 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -406,7 +406,8 @@ export default defineSimulation({
         const sw = Math.round(W * (wide() ? 0.63 : 0.58));
         return { scene: { x: pad, y: pad, w: sw - pad, h: H - 2 * pad }, card: { x: sw + pad, y: pad, w: W - sw - 2 * pad, h: H - 2 * pad } };
       }
-      const sh = Math.round(H * 0.6);
+      // hochkant: Ansichten mit viel Text bekommen eine höhere Karte
+      const sh = Math.round(H * (H < W * 1.75 ? 0.6 : p.mode === 'compare' ? 0.53 : p.mode === 'parallax' ? 0.57 : 0.59));
       return { scene: { x: pad, y: pad, w: W - 2 * pad, h: sh }, card: { x: pad, y: sh + 2 * pad, w: W - 2 * pad, h: H - sh - 3 * pad } };
     }
     let lay: Lay = layout();
@@ -662,7 +663,7 @@ export default defineSimulation({
     function hrdLabels(g: CanvasRenderingContext2D, small = false): void {
       const r = hrd.rect;
       g.save();
-      g.font = `600 ${small ? 10 : 11}px ${th().font}`;
+      g.font = `600 11px ${th().font}`;
       g.fillStyle = th().muted;
       g.textAlign = 'center';
       g.textBaseline = 'top';
@@ -678,7 +679,7 @@ export default defineSimulation({
       }
       g.textAlign = 'center';
       g.textBaseline = 'bottom';
-      g.font = `700 ${small ? 10 : 12}px ${th().font}`;
+      g.font = `700 ${small ? 11 : 12}px ${th().font}`;
       g.fillText(`${ctx.t('hot')}   ${ctx.t('xAx')}   ${ctx.t('cool')}`, r.x + r.w / 2, r.y + r.h + (small ? 30 : 34));
       g.save();
       g.translate(r.x - (small ? 34 : 38), r.y + r.h / 2);
@@ -694,9 +695,16 @@ export default defineSimulation({
         .map((c) => map[c] ?? c)
         .join('');
     }
+    const hits = (a: Rect, b: Rect) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    /** Dunkle Plakette hinter Schrift auf dem Nachthimmel. */
+    function plate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
+      g.fillStyle = 'rgba(9,13,24,0.8)';
+      roundRect(g, x, y, w, h, 5);
+      g.fill();
+    }
     function radiusLines(g: CanvasRenderingContext2D, avoidNames = false): void {
       const r = hrd.rect;
-      const names = avoidNames ? namedLabelBoxes(g, r) : [];
+      const names = [...stripBlocks(), ...regionSpots(g, avoidNames).map((q) => q.box), ...(avoidNames ? nameBlocks(g, r) : [])];
       g.save();
       g.beginPath();
       g.rect(r.x, r.y, r.w, r.h);
@@ -717,7 +725,7 @@ export default defineSimulation({
         // Beschriftung dort, wo die Linie im Bild ist – und nicht auf einem Sternnamen
         const txt = `${R < 1 ? N(R, R < 0.1 ? 2 : 1) : N(R, 0)} R☉`;
         const tw = g.measureText(txt).width;
-        for (const f of [0.1, 0.17, 0.24, 0.31, 0.38]) {
+        for (const f of [0.1, 0.17, 0.24, 0.31, 0.38, 0.46, 0.54, 0.05, 0.62]) {
           const xl = X_COOL - (X_COOL - X_HOT) * f;
           const yl = at(xl);
           // Liegt die übliche Stelle außerhalb, bleibt die Linie unbeschriftet (wie bisher)
@@ -726,9 +734,11 @@ export default defineSimulation({
             continue;
           }
           const [px, py] = hrd.toPx(xl, yl);
-          const box = { x: px - tw / 2 - 2, y: py - 17, w: tw + 4, h: 14 };
-          if (names.some((q) => box.x < q.x + q.w && box.x + box.w > q.x && box.y < q.y + q.h && box.y + box.h > q.y)) continue;
-          g.fillStyle = 'rgba(190,210,245,0.55)';
+          const box = { x: px - tw / 2 - 4, y: py - 18, w: tw + 8, h: 16 };
+          if (box.x < r.x || box.x + box.w > r.x + r.w || box.y < r.y) continue;
+          if (names.some((q) => hits(box, q))) continue;
+          plate(g, box.x, box.y, box.w, box.h);
+          g.fillStyle = 'rgba(190,210,245,0.85)';
           g.textAlign = 'center';
           g.fillText(txt, px, py - 6);
           break;
@@ -736,25 +746,52 @@ export default defineSimulation({
       }
       g.restore();
     }
-    function regionLabels(g: CanvasRenderingContext2D): void {
-      const lbl = (txt: string, T: number, Lum: number, rot = 0) => {
-        const [x, y] = hrd.toPx(...toXY(T, Lum));
-        g.save();
-        g.translate(x, y);
-        g.rotate(rot);
-        g.font = `800 ${narrow() ? 11 : 13}px ${th().font}`;
-        g.fillStyle = 'rgba(230,238,252,0.55)';
-        g.textAlign = 'center';
-        g.fillText(txt, 0, 0);
-        g.restore();
-      };
+    /** Fläche des Farbstreifens der Spektralklassen (nur wenn er gezeichnet wird). */
+    const stripBlocks = (): Rect[] => (p.classes && p.mode !== 'life' ? [{ x: hrd.rect.x, y: hrd.rect.y, w: hrd.rect.w, h: 19 }] : []);
+    /** Lage der Gebietsnamen; die Hauptreihe steht neben der Reihe, nicht darauf. */
+    function regionSpots(g: CanvasRenderingContext2D, avoidNames: boolean): { txt: string; font: string; x: number; y: number; rot: number; w: number; h: number; box: Rect }[] {
+      const size = narrow() ? 11 : 13;
+      const font = `800 ${size}px ${th().font}`;
+      const taken: Rect[] = [...stripBlocks(), ...(avoidNames ? nameBlocks(g, hrd.rect) : [])];
       const [ax, ay] = hrd.toPx(...toXY(20000, 5000));
       const [bx, by] = hrd.toPx(...toXY(4000, 0.06));
       const rot = Math.atan2(by - ay, bx - ax);
-      lbl(ctx.t('ms'), 9000, 60 * 0.3, rot);
-      lbl(ctx.t('giants'), 5600, 3000);
-      lbl(ctx.t('supergiants'), 9000, p.classes ? 2.5e5 : 6e5);
-      lbl(ctx.t('wds'), 14000, 2e-4);
+      const off = narrow() ? 22 : 32;
+      const spot = (txt: string, T: number, Lum: number, angle = 0, dx = 0, dy = 0) => {
+        const [x0, y0] = hrd.toPx(...toXY(T, Lum));
+        g.save();
+        g.font = font;
+        const w = g.measureText(txt).width + 10;
+        g.restore();
+        const h = size + 6;
+        const bw = Math.abs(w * Math.cos(angle)) + Math.abs(h * Math.sin(angle));
+        const bh = Math.abs(w * Math.sin(angle)) + Math.abs(h * Math.cos(angle));
+        const at = (shift: number) => ({ x: x0 + dx - bw / 2, y: y0 + dy + shift - bh / 2, w: bw, h: bh });
+        const shift = [0, -12, 12, -20, 20, -28, 28, 36].find((v) => !taken.some((q) => hits(at(v), q))) ?? 0;
+        const box = at(shift);
+        taken.push(box);
+        return { txt, font, x: x0 + dx, y: y0 + dy + shift, rot: angle, w, h, box };
+      };
+      return [
+        spot(ctx.t('giants'), 5600, 3000),
+        spot(ctx.t('supergiants'), 9000, p.classes ? 2.5e5 : 6e5),
+        spot(ctx.t('wds'), 14000, 2e-4),
+        spot(ctx.t('ms'), 10000, 30, rot, -off * Math.sin(rot), off * Math.cos(rot)),
+      ];
+    }
+    function regionLabels(g: CanvasRenderingContext2D, avoidNames = false): void {
+      for (const q of regionSpots(g, avoidNames)) {
+        g.save();
+        g.translate(q.x, q.y);
+        g.rotate(q.rot);
+        plate(g, -q.w / 2, -q.h / 2, q.w, q.h);
+        g.font = q.font;
+        g.fillStyle = 'rgba(230,238,252,0.85)';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(q.txt, 0, 0.5);
+        g.restore();
+      }
     }
     function drawPopulation(g: CanvasRenderingContext2D): void {
       const r = hrd.rect;
@@ -792,16 +829,18 @@ export default defineSimulation({
           g.stroke();
           g.restore();
         }
+      }
+      for (const s of STARS) {
         const lab = namedLabel(g, s, R);
-        if (lab) {
-          g.save();
-          g.font = lab.font;
-          g.fillStyle = isSel ? '#ffffff' : LABEL;
-          g.textAlign = lab.align;
-          g.textBaseline = 'middle';
-          g.fillText(lab.text, lab.x, lab.y);
-          g.restore();
-        }
+        if (!lab) continue;
+        g.save();
+        plate(g, lab.box.x - 4, lab.box.y, lab.box.w + 8, lab.box.h);
+        g.font = lab.font;
+        g.fillStyle = s.id === p.star ? '#ffffff' : LABEL;
+        g.textAlign = lab.align;
+        g.textBaseline = 'middle';
+        g.fillText(lab.text, lab.x, lab.y);
+        g.restore();
       }
     }
 
@@ -824,11 +863,15 @@ export default defineSimulation({
       const ly = y - 1;
       return { text, font, align, x: lx, y: ly, box: { x: align === 'right' ? lx - w : lx, y: ly - size / 2 - 2, w, h: size + 4 } };
     }
-    function namedLabelBoxes(g: CanvasRenderingContext2D, R: Rect): Rect[] {
+    /** Flächen, die Sternnamen und benannte Sterne belegen. */
+    function nameBlocks(g: CanvasRenderingContext2D, R: Rect): Rect[] {
       const out: Rect[] = [];
       for (const s of STARS) {
         const lab = namedLabel(g, s, R);
-        if (lab) out.push(lab.box);
+        if (lab) out.push({ x: lab.box.x - 4, y: lab.box.y, w: lab.box.w + 8, h: lab.box.h });
+        const [x, y] = hrd.toPx(...toXY(s.T, s.L));
+        const rad = clamp(3 + lg(radiusFrom(s.L, s.T) + 1) * 1.8, 3, 9) + 2;
+        out.push({ x: x - rad, y: y - rad, w: 2 * rad, h: 2 * rad });
       }
       return out;
     }
@@ -840,7 +883,7 @@ export default defineSimulation({
       hrdFrame(g);
       if (p.lines) radiusLines(g, true);
       if (p.pop) drawPopulation(g);
-      regionLabels(g);
+      regionLabels(g, true);
       if (p.classes) classStrip(g);
       drawNamedStars(g, hrd.rect);
       if (p.own) {
@@ -863,7 +906,23 @@ export default defineSimulation({
       const topH = Math.round(R.h * 0.52);
       const top: Rect = { x: R.x + 6, y: R.y + 6, w: R.w - 12, h: topH - 6 };
       sky(g, top, 4, 60);
-      specRect = { x: R.x + 48, y: R.y + topH + 18, w: R.w - 62, h: R.h - topH - 66 };
+      specRect = { x: R.x + 48, y: R.y + topH + 26, w: R.w - 62, h: R.h - topH - 74 };
+      g.save();
+      g.font = `700 12px ${th().font}`;
+      g.fillStyle = th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(ctx.t('flux'), R.x + 16, R.y + topH + 14);
+      // Legende zum Regenbogenstreifen rechts in der Titelzeile (im Diagramm läge sie auf den Kurven)
+      const vw = g.measureText(ctx.t('visible')).width;
+      const lx = R.x + R.w - 16 - vw;
+      const key = g.createLinearGradient(lx - 30, 0, lx - 6, 0);
+      ['#7b2cff', '#00b7ff', '#18d14a', '#ffe11a', '#ff2a1a'].forEach((c, i, arr) => key.addColorStop(i / (arr.length - 1), c));
+      g.fillStyle = key;
+      g.fillRect(lx - 30, R.y + topH + 9, 24, 10);
+      g.fillStyle = th().muted;
+      g.fillText(ctx.t('visible'), lx, R.y + topH + 14);
+      g.restore();
       const a = { T: ownT(), R: ownR(), name: ctx.t('own') };
       const b = { T: sel().T, R: selR(), name: ctx.lang === 'de' ? sel().de : sel().en };
       // Maßstab: der größere Stern füllt höchstens 40 % der Breite
@@ -902,8 +961,8 @@ export default defineSimulation({
         g.restore();
       });
       // Spektren
-      spec.setRange([-80, 2000], [-0.2, 1.05]);
-      spec.setAxes({ x: { label: ctx.t('lambda') }, y: { label: ctx.t('flux'), numbers: false } });
+      spec.setRange([-130, 2000], [-0.28, 1.44]);
+      spec.setAxes({ x: { label: ctx.t('lambda') }, y: { label: '', numbers: false } });
       spec.resize();
       spec.begin();
       // sichtbarer Bereich als Regenbogen
@@ -913,7 +972,7 @@ export default defineSimulation({
       const rb = g.createLinearGradient(vx0, 0, vx1, 0);
       ['#7b2cff', '#2a5bff', '#00b7ff', '#18d14a', '#ffe11a', '#ff8a00', '#ff2a1a'].forEach((c, i, arr) => rb.addColorStop(i / (arr.length - 1), c));
       g.save();
-      g.globalAlpha = 0.18;
+      g.globalAlpha = 0.24;
       g.fillStyle = rb;
       g.fillRect(vx0, sr.y, vx1 - vx0, sr.h);
       g.restore();
@@ -927,9 +986,10 @@ export default defineSimulation({
         const yp = planck(lp, s.T) / peak;
         spec.segment([lp, 0], [lp, yp], { color: withAlpha(cols[i]!, 0.6), width: 1.2, dash: [4, 4] });
         spec.point(lp, yp, { color: cols[i]!, radius: 4 });
-        if (p.val) spec.text(lp, yp, `${N(lp, 0)} nm`, { color: cols[i]!, size: 11, weight: 'bold', offset: [i === 0 ? 6 : -6, -12], align: i === 0 ? 'left' : 'right' });
+        // links vom Gipfel, außer dort ist kein Platz
+        const left = i === 1 || lp > 300;
+        if (p.val) spec.text(lp, yp, `${N(lp, 0)} nm`, { color: cols[i]!, size: 11, weight: 'bold', offset: [left ? -6 : 6, i === 0 ? -6 : -12], align: left ? 'right' : 'left' });
       });
-      spec.text(565, 0.78, ctx.t('visible'), { color: th().muted, size: 11, weight: 'bold', align: 'center' });
       spec.end();
     }
 
@@ -984,10 +1044,14 @@ export default defineSimulation({
         hrd.polyline(sp, { color: 'rgba(255,209,102,0.28)', width: 1.2, dash: [2, 5] });
         const [sx, sy] = hrd.toPx(...toXY(T_SUN, 1));
         g.save();
-        g.font = `600 10px ${th().font}`;
-        g.fillStyle = 'rgba(255,209,102,0.7)';
+        g.font = `600 11px ${th().font}`;
+        const tw = g.measureText(ctx.t('sunTrack')).width;
+        const lx = clamp(sx - tw - 12, hrd.rect.x + 4, hrd.rect.x + hrd.rect.w - tw - 4);
+        plate(g, lx - 4, sy + 5, tw + 8, 16);
+        g.fillStyle = 'rgba(255,209,102,0.9)';
         g.textAlign = 'left';
-        g.fillText(ctx.t('sunTrack'), sx + 8, sy + 12);
+        g.textBaseline = 'middle';
+        g.fillText(ctx.t('sunTrack'), lx, sy + 13);
         g.restore();
       }
       if (pts.length > 1) hrd.polyline(pts, { color: '#ffd166', width: 2.6 });
@@ -1211,7 +1275,9 @@ export default defineSimulation({
       g.stroke();
       g.setLineDash([]);
       g.restore();
-      if (p.val) tag(g, cx + 50, starYc + 30, `p = ${N(p.p, 3)}″`, COL.orange(), inner, 12, 'left');
+      // rechts Platz für die Helligkeitsskala lassen
+      const clear: Rect = p.pstar !== 'custom' ? { ...inner, w: inner.w - 62 } : inner;
+      if (p.val) tag(g, cx + 50, starYc + (narrow() ? 46 : 30), `p = ${N(p.p, 3)}″`, COL.orange(), clear, 12, 'left');
       // scheinbare Lage vor den Hintergrundsternen
       g.save();
       g.strokeStyle = 'rgba(255,209,102,0.9)';
@@ -1232,7 +1298,9 @@ export default defineSimulation({
       g.arc(ex, ey, 7, 0, TAU);
       g.fill();
       g.restore();
-      tag(g, ex + 12, ey - 16, ctx.t('earth'), '#8fd0ff', inner, 11, 'left');
+      // links außen über der Erde (sonst verdeckt sie das Fernrohr), sonst rechts daneben
+      const far = ex < cx - orbitR * 0.5;
+      tag(g, far ? ex : ex + 12, ey - (far ? 22 : 16), ctx.t('earth'), '#8fd0ff', inner, 11, far ? 'center' : 'left');
       // Helligkeitsskala rechts: wo liegt der Stern zwischen hell und schwach?
       if (p.pstar !== 'custom' && p.val) {
         const st = starById(p.pstar)!;
@@ -1247,7 +1315,7 @@ export default defineSimulation({
         gr.addColorStop(1, 'rgba(255,255,255,0.05)');
         g.fillStyle = gr;
         g.fillRect(bx - 4, by0, 8, by1 - by0);
-        g.font = `600 10px ${th().font}`;
+        g.font = `600 11px ${th().font}`;
         g.fillStyle = 'rgba(223,230,243,0.75)';
         g.textAlign = 'right';
         g.textBaseline = 'middle';
@@ -1273,12 +1341,12 @@ export default defineSimulation({
         g.restore();
       }
       // Fernrohr unten links
-      const sc = Math.min(inner.w * 0.26, inner.h * 0.22, 120);
+      const sc = Math.min(inner.w * 0.26, inner.h * 0.22, 120, cx - orbitR - 18 - (inner.x + 14));
       drawScope(g, { x: inner.x + 14, y: inner.y + inner.h - sc - 34, w: sc, h: sc });
       // Hinweis „nicht maßstäblich“ klein unten
       g.save();
-      g.font = `600 10px ${th().font}`;
-      g.fillStyle = 'rgba(223,230,243,0.55)';
+      g.font = `600 11px ${th().font}`;
+      g.fillStyle = 'rgba(223,230,243,0.7)';
       g.textAlign = 'right';
       g.fillText(ctx.lang === 'de' ? 'nicht maßstäblich' : 'not to scale', inner.x + inner.w - 8, inner.y + inner.h - 8);
       g.restore();
@@ -1316,7 +1384,7 @@ export default defineSimulation({
         g.stroke();
         if (x1 - x0 > 9) {
           g.fillStyle = '#10182a';
-          g.font = `800 ${narrow() ? 10 : 12}px ${th().font}`;
+          g.font = `800 ${narrow() ? 11 : 12}px ${th().font}`;
           g.textAlign = 'center';
           g.textBaseline = 'middle';
           g.fillText(c, (x0 + x1) / 2, r.y + h / 2 + 0.5);
@@ -1426,8 +1494,8 @@ export default defineSimulation({
       g.stroke();
       g.font = `600 11px ${th().font}`;
       g.fillStyle = 'rgba(223,230,243,0.8)';
-      g.textAlign = 'center';
-      g.fillText(ctx.t('scope'), cx, box.y + box.h + 14);
+      g.textAlign = 'left';
+      g.fillText(ctx.t('scope'), Math.max(box.x - 6, cx - g.measureText(ctx.t('scope')).width / 2), box.y + box.h + 14);
       g.restore();
     }
 
@@ -1454,15 +1522,28 @@ export default defineSimulation({
       let cx = x;
       let cy = y;
       for (const sg of segs) {
-        g.font = `${sg.w ?? 500} ${s}px ${th().font}`;
+        const font = `${sg.w ?? 500} ${s}px ${th().font}`;
+        const lowFont = `${sg.w ?? 500} ${Math.max(9, s * 0.78)}px ${th().font}`;
         for (const wd of sg.s.match(/[^ ]+ *| +/g) ?? []) {
-          const w = g.measureText(wd).width;
+          // „λ_max“ mit echtem Tiefindex
+          const low = /^(λ)_(max)(.*)$/.exec(wd);
+          g.font = lowFont;
+          const lowW = low ? g.measureText(low[2]!).width : 0;
+          g.font = font;
+          const w = low ? g.measureText(low[1]!).width + lowW + g.measureText(low[3]!).width : g.measureText(wd).width;
           if (cx + w > x + maxW && cx > x + 20) {
             cx = x;
             cy += s * 1.38;
           }
           g.fillStyle = sg.c ?? th().text;
-          g.fillText(wd, cx, cy);
+          if (low) {
+            const a = g.measureText(low[1]!).width;
+            g.fillText(low[1]!, cx, cy);
+            g.fillText(low[3]!, cx + a + lowW, cy);
+            g.font = lowFont;
+            g.fillText(low[2]!, cx + a, cy + s * 0.24);
+            g.font = font;
+          } else g.fillText(wd, cx, cy);
           cx += w;
         }
       }
