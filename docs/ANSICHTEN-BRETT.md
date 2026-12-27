@@ -129,7 +129,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `bewegungsdiagramme` | B | Steigungstext liegt auf der Kurve und auf Achsenzahlen | Text auf Plakette neben die Kurve | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `brechung` | B | Messreihe am Anfang leer, Hinweis liegt auf dem Messpunkt | Hinweis freistellen | fertig | [971](https://github.com/gori-creator/Scitura.de/pull/971) |
 | `dichte-auftrieb` | B | Stoffnamen an der Dichteachse überdecken sich, Ballontexte auf dem Bild | Namen entzerren, Plaketten | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
-| `diode-transistor` | B | Schaltungen sehr dünn und klein, Gleichrichter und Emitterschaltung ohne echte Bauteile | Bauteile größer und plastisch, vorhandene Fotos nutzen | fertig auf `ansicht/stromkreise` | |
+| `diode-transistor` | B | Schaltungen sehr dünn und klein, Gleichrichter und Emitterschaltung ohne echte Bauteile | Bauteile größer und plastisch, vorhandene Fotos nutzen | fertig | [1000](https://github.com/gori-creator/Scitura.de/pull/1000) |
 | `doppelspalt` | A | – | – | – | |
 | `doppler-effekt` | A | – | – | – | |
 | `einfacher-stromkreis` | A | – | – | – | |
@@ -145,9 +145,9 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `hookesches-gesetz` | B | Diagramm am Anfang leer | Blasse Vorschau | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `hr-diagramm` | B | Sternnamen und Radiuslinien überdecken sich | Namen entzerren | fertig | [974](https://github.com/gori-creator/Scitura.de/pull/974) |
 | `hubble` | B | Eigene Messreihe startet leer, Beschriftung auf den Galaxien | Teleskop mit Vorschau, Plaketten | fertig | [974](https://github.com/gori-creator/Scitura.de/pull/974) |
-| `induktion` | B | Spannungsdiagramm am Anfang leer, Magnet klein | Blasse Vorschaukurve, Magnet und Spule größer | fertig auf `ansicht/stromkreise` | |
+| `induktion` | B | Spannungsdiagramm am Anfang leer, Magnet klein | Blasse Vorschaukurve, Magnet und Spule größer | fertig | [1000](https://github.com/gori-creator/Scitura.de/pull/1000) |
 | `interferenz` | A | – | – | – | |
-| `kondensator` | B | Schaltung nur als dünner Plan, echte Bauteile winzig | Echte Bauteile in den Kreis setzen | fertig auf `ansicht/stromkreise` | |
+| `kondensator` | B | Schaltung nur als dünner Plan, echte Bauteile winzig | Echte Bauteile in den Kreis setzen | fertig | [1000](https://github.com/gori-creator/Scitura.de/pull/1000) |
 | `kraefteaddition` | B | Kräfteparallelogramm nur als Vektoren auf leerem Raster | Gegenstand am Angriffspunkt, Namen freistellen | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `kreisbewegung` | B | Kugel an der Schnur klein auf leerer Fläche | Szene größer mit Boden und Tiefe | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `licht-schatten` | A | – | – | – | |
@@ -162,7 +162,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `planetenbahnen` | B | Diagramme am Anfang leer | Blasse Vorschau wie beim freien Fall | fertig | [974](https://github.com/gori-creator/Scitura.de/pull/974) |
 | `radioaktiver-zerfall` | B | Hinweis liegt auf der Kurve | Hinweis freistellen | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `reflexion` | A | – | – | – | |
-| `reihe-parallel` | B | Schaltung ohne Karten, rechts und unten freie Fläche | Bauteile größer, Messwerte in eine Karte | fertig auf `ansicht/stromkreise` | |
+| `reihe-parallel` | B | Schaltung ohne Karten, rechts und unten freie Fläche | Bauteile größer, Messwerte in eine Karte | fertig | [1000](https://github.com/gori-creator/Scitura.de/pull/1000) |
 | `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `schall` | B | Monochord und Teilchenansicht flach, Karten halb leer | Klangkörper plastisch, Platz nutzen | fertig | [971](https://github.com/gori-creator/Scitura.de/pull/971) |
 | `schiefe-ebene` | B | Rampe klein, ein Drittel der Szene ist Tischfläche | Rampe größer, Kraftnamen auf Plaketten | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
