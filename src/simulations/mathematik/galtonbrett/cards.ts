@@ -167,6 +167,3 @@ export function drawCards(g: CanvasRenderingContext2D, theme: CardTheme, col: Re
   }
   return y - GAP;
 }
-
-/** Leerzeichen schützen, damit z. B. „(1 | 3)“ nicht getrennt wird. */
-export const keep = (s: string): string => s.replace(/ /g, '\u00a0');
