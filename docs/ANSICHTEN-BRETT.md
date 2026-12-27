@@ -21,7 +21,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | Simulation | Stufe | Was stört | Geplant | Status | PR |
 | --- | --- | --- | --- | --- | --- |
 | `aggregatzustaende` | C | Behälter halb leer und flach, Balkenansichten kahl · Ü | Becher auf der Heizplatte mit Thermometer, große Teilchenlupe, Kreislauf mit echten Gegenständen | fertig | [944](https://github.com/gori-creator/Scitura.de/pull/944) |
-| `aktivierungsenergie` | B | Beschriftung liegt auf der Kurve | Texte freistellen | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
+| `aktivierungsenergie` | B | Beschriftung liegt auf der Kurve | Texte freistellen | fertig | [1003](https://github.com/gori-creator/Scitura.de/pull/1003) |
 | `alkane` | C | Molekül klein auf weißer Fläche, keine Karten · Ü | Großes Kugelmodell als Blickfang, Steckbrief und Diagramm in Karten, Alltagsfotos | fertig | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `alkene-alkine` | C | Kleine Gläser, viel weiße Fläche, keine Karten · Ü | Wie alkane; Bromwasser-Probe auf dem Labortisch | fertig | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `alkohole` | C | Nur Formel und Text · Ü | Wie alkane, mit Fotos der Alltagsstoffe | fertig | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
@@ -50,7 +50,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `freie-enthalpie` | B | Dicht, aber ordentlich; beim Regler verdeckt eine Zahl die Achse · Ü | Beschriftung freistellen | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
 | `galvanische-zelle` | B | Ansicht 2: Hinweis liegt über den Teilchen, Diagramme am Anfang leer | Hinweis verschieben, Vorschaukurve | fertig | [957](https://github.com/gori-creator/Scitura.de/pull/957) |
 | `gefahrstoffe` | B | Ansicht 3 unten leer | Platz nutzen | fertig | [980](https://github.com/gori-creator/Scitura.de/pull/980) |
-| `gleichgewicht` | B | Karten in Ansicht 1 und 4 halb leer · Ü | Karten passend zum Inhalt | offen | |
+| `gleichgewicht` | B | Karten in Ansicht 1 und 4 halb leer · Ü | Karten passend zum Inhalt | fertig | [1004](https://github.com/gori-creator/Scitura.de/pull/1004) |
 | `haber-bosch` | B | Druckangaben liegen auf den Kurven · Ü | Beschriftung an den Rand | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `halbleiter-solarzelle` | A | – | – | bleibt | |
 | `hess` | B | Stoffnamen liegen auf den Linien, Ansicht 2 rechts leer | Namen über die Linien setzen | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
@@ -70,34 +70,34 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `leitfaehigkeitstitration` | B | Anzeige und Name des Messgeräts überdecken sich · Ü | Texte freistellen | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `leuchtmittel` | B | Ansicht 3: Lampe nur als Kreis | Echte Lampe zeigen | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
 | `loesen-diffusion` | B | Diagramm am Anfang leer, Zylinder flach · Ü | Gefäße plastisch, Beschriftung freistellen (Diagramm füllt sich von selbst) | fertig | [966](https://github.com/gori-creator/Scitura.de/pull/966) |
-| `loeslichkeitsprodukt` | B | Karten halb leer · Ü | Karten passend zum Inhalt | offen | |
+| `loeslichkeitsprodukt` | B | Karten halb leer · Ü | Karten passend zum Inhalt | fertig | [1004](https://github.com/gori-creator/Scitura.de/pull/1004) |
 | `luft` | C | Ansicht 1 und 6 fast leer, Kerzenversuch nur als Rahmen | Luft als Gasglas mit Teilchen, Kerze unter echtem Glas | fertig | [944](https://github.com/gori-creator/Scitura.de/pull/944) |
 | `massenerhaltung` | B | Ansicht 2 schlicht · Ü | Gefäß und Waage wie in Ansicht 1 | fertig | [966](https://github.com/gori-creator/Scitura.de/pull/966) |
 | `massenspektrometrie` | B | Ansicht 2 und 4 mit freien Flächen · Ü | Platz nutzen | fertig | [967](https://github.com/gori-creator/Scitura.de/pull/967) |
 | `metallbindung` | A | – | – | bleibt | |
 | `metallgewinnung` | B | Konverter schlicht, Recycling nur Pfeile · Ü | Konverter plastisch, Fotos im Kreislauf | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
 | `molares-volumen` | C | Ballons klein, Karten halb leer · Ü | Größere Ballons vor Himmel, Waage auf dem Labortisch | fertig | [941](https://github.com/gori-creator/Scitura.de/pull/941) |
-| `molekuelgeometrie` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
-| `nachhaltigkeit` | B | Ansicht 1 unten leer | Platz nutzen | offen | |
+| `molekuelgeometrie` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | fertig | [1004](https://github.com/gori-creator/Scitura.de/pull/1004) |
+| `nachhaltigkeit` | B | Ansicht 1 unten leer | Platz nutzen | fertig | [1004](https://github.com/gori-creator/Scitura.de/pull/1004) |
 | `nachweise` | C | Dünnes Glas auf leerer Fläche · Ü | Laborszene mit Ständer, Flaschen und Brenner | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
 | `naehrstoffe` | A | – | – | bleibt | |
 | `nanomaterialien` | B | Ansicht 4 und 5 mit freien Flächen, Skala überdeckt | Skala entzerren, Flasche größer | fertig | [967](https://github.com/gori-creator/Scitura.de/pull/967) |
 | `nernst` | B | Beschriftung am unteren Rand überdeckt sich | Texte freistellen | fertig | [957](https://github.com/gori-creator/Scitura.de/pull/957) |
-| `neutralisation` | C | Ansicht 3 nur Gleichung, Ansicht 1 ohne Labor · Ü | Labortisch, Ionen als Kugeln in der Gleichung | fertig | [938](https://github.com/gori-creator/Scitura.de/pull/938) |
+| `neutralisation` | C | Ansicht 3 nur Gleichung, Ansicht 1 ohne Labor · Ü | Labortisch, Ionen als Kugeln in der Gleichung | fertig | [1003](https://github.com/gori-creator/Scitura.de/pull/1003) |
 | `nukleophile-substitution` | B | Texte auf dem Foto | Texte in die Karte | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
-| `orbitalmodell` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | fertig (gemeinsame Aufgabenkarte) | |
+| `orbitalmodell` | B | Handy: Karten abgeschnitten, Winkel auf dem Modell, MO-Schema eng; Übungsansicht · Ü | Karten ganz sichtbar, Winkel als Plakette, größere Orbitale, Aufgabenkarte | fertig | [1001](https://github.com/gori-creator/Scitura.de/pull/1001) |
 | `oxidation-alkohole` | C | Glas und Formel klein, sonst leer · Ü | Brenner, Kupferdraht und Glas groß auf dem Labortisch | fertig | [946](https://github.com/gori-creator/Scitura.de/pull/946) |
 | `oxidationszahlen` | B | Karten in Ansicht 1 und 4 halb leer | Platz nutzen | fertig | [978](https://github.com/gori-creator/Scitura.de/pull/978) |
 | `periodensystem` | B | Ansicht 5: Zeile am oberen Rand überdeckt Zahlen | Zeile versetzen | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
-| `ph-wert` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
+| `ph-wert` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | fertig | [1004](https://github.com/gori-creator/Scitura.de/pull/1004) |
 | `polaritaet` | B | Ladungszeichen überdecken sich vereinzelt · Ü | Abstände | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
 | `polykondensation` | B | Ansicht 3: Kolben nur als Umriss | Glasgeräte plastisch | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
-| `polymerisation` | B | Ansicht 1 und 2: Formeln klein, Platz leer | Formeln größer, Fotos der Produkte | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
+| `polymerisation` | B | Ansicht 1 und 2: Formeln klein, Platz leer | Formeln größer, Fotos der Produkte | fertig | [1003](https://github.com/gori-creator/Scitura.de/pull/1003) |
 | `proteine` | C | Formeln und Kreise ohne Karten · Ü | Plastische Kette, Karten, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `puffer` | B | Hinweis am oberen Rand knapp · Ü | Hinweis versetzen | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `radikalische-substitution` | B | Text auf dem Foto, freie Flächen in Ansicht 1 | Text in die Karte | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
 | `radioaktivitaet` | A | – | – | bleibt | |
-| `reaktionsgeschwindigkeit` | B | Kolben klein, viel weiße Fläche, Zeitmarken überdecken sich | Szene größer auf dem Labortisch | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
+| `reaktionsgeschwindigkeit` | B | Kolben klein, viel weiße Fläche, Zeitmarken überdecken sich | Szene größer auf dem Labortisch | fertig | [1003](https://github.com/gori-creator/Scitura.de/pull/1003) |
 | `reaktionsgleichung` | B | Ansicht 2 am Anfang leer · Ü | Moleküle schon im ersten Schritt zeigen | fertig | [965](https://github.com/gori-creator/Scitura.de/pull/965) |
 | `redox-elektronen` | B | Karten halb leer · Ü | Platz nutzen | fertig | [978](https://github.com/gori-creator/Scitura.de/pull/978) |
 | `redoxreihe` | B | Karten unten leer | Platz nutzen | fertig | [978](https://github.com/gori-creator/Scitura.de/pull/978) |
@@ -249,7 +249,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `prozentstreifen` | A | – | – | – | |
 | `pyramide-kegel-kugel` | A | – | – | – | |
 | `pythagoras` | C | Figur ohne Karten, links und rechts leer; Übung und Anwendung schlicht | Rechnung und Merksatz in Karten, Anwendungen als echte Szene | fertig | [943](https://github.com/gori-creator/Scitura.de/pull/943) |
-| `quader-volumen` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Gegenstand größer | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
+| `quader-volumen` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Gegenstand größer | fertig | [1002](https://github.com/gori-creator/Scitura.de/pull/1002) |
 | `quadratische-funktion` | C | Erkunden, Gerade und Zuordnen nur Graph | Karte mit Scheitelform und Eigenschaften wie bei Potenzfunktionen | fertig | [940](https://github.com/gori-creator/Scitura.de/pull/940) |
 | `quadratwurzel` | A | – | – | – | |
 | `richtungsfeld` | B | „e^(0,5·x)“ statt Hochzahl, Karte teils halb leer | Hochzahl richtig setzen, Beispiel in die Karte | fertig | [953](https://github.com/gori-creator/Scitura.de/pull/953) |
