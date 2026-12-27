@@ -56,7 +56,8 @@ export function drawControl(v: View, r: Rect, s: ControlState): void {
   const top = 34;
   const loopH = 68;
   const plot: Rect = wide ? { x: 10, y: top, w: r.w - 270, h: end - top - 22 } : { x: 6, y: top + loopH, w: r.w - 12, h: Math.max(120, (end - top - loopH) * 0.56) };
-  const all = [...s.temp, s.target];
+  // Verdeckt richtet sich die Achse nicht nach dem Verlauf
+  const all = s.hidden ? [s.target] : [...s.temp, s.target];
   const lo = Math.min(12, Math.floor(Math.min(...all) / 4) * 4);
   const hi = Math.max(24, Math.ceil(Math.max(...all) / 4) * 4);
   const a = drawAxes(v, plot, {

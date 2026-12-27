@@ -299,7 +299,7 @@ With tables you can plan pocket money, a class trip or a kiosk. You can quickly 
 
 ## For teachers
 
-**Use (draft):** Meant for years 7 to 9. The basic arithmetic operations are the only prior knowledge. The simulation prepares database tables and functions in programs.
+**Use (draft):** Meant for grades 7 to 9. The basic arithmetic operations are the only prior knowledge. The simulation prepares database tables and functions in programs.
 
 **Learning goals:** Name cells by their address and tell value and formula apart. Read and write formulas with cell references, also with `SUM`, `AVERAGE`, `MAX` and `MIN`. Predict how relative and absolute references change when copied. Make a decision in a cell with `IF`. Read chained functions as a data flow and choose a fitting kind of chart.
 

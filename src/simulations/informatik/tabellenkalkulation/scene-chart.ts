@@ -193,6 +193,6 @@ function drawPie(v: View, r: Rect, s: ChartView): void {
     g.fillStyle = withAlpha(seriesColor(v, i), 0.75);
     g.fillRect(x, y - 8, 16, 16);
     text(v, String(i + 1), x + 8, y, { size: 12, weight: 700, align: 'center', base: 'middle' });
-    text(v, `${s.set.names[i]![v.lang]} ${v.fmt.num(share(s, i) * 100, 0)} %`, x + 22, y, { size: 13, weight: i === s.row - 1 ? 700 : 500, base: 'middle' });
+    text(v, `${s.set.names[i]![v.lang]} ${v.fmt.num(share(s, i) * 100, 0)}${v.lang === 'en' ? '' : ' '}%`, x + 22, y, { size: 13, weight: i === s.row - 1 ? 700 : 500, base: 'middle' });
   });
 }

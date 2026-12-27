@@ -49,6 +49,7 @@ const fact =
     const f = list[round % list.length]!;
     return { question: f.q, ...choice(f.o, rand), solution: f.s };
   };
+const times = (n: number): string => (n === 1 ? 'once' : `${n} times`);
 const same = (s: string): Txt => txt(s, s);
 const between = (rand: Rand, a: number, b: number): number => a + Math.floor(rand() * (b - a + 1));
 const pick = <T>(list: readonly T[], rand: Rand): T => list[between(rand, 0, list.length - 1)]!;
@@ -91,7 +92,7 @@ function kindCounter(rand: Rand): Draft {
     ),
     figure: [`count = ${start}`, 'while True:', '    if button_a():', `        count = count + ${step}`, '    wait(1)', '', txt(row('de'), row('en'))],
     answer: end,
-    solution: txt(`Taster A war ${n}-mal gedrückt: ${start} + ${n} · ${step} = ${end}.`, `Button A was pressed ${n} times: ${start} + ${n} · ${step} = ${end}.`),
+    solution: txt(`Taster A war ${n}-mal gedrückt: ${start} + ${n} · ${step} = ${end}.`, `Button A was pressed ${times(n)}: ${start} + ${n} · ${step} = ${end}.`),
   };
 }
 function kindThreshold(rand: Rand, round: number): Draft {
@@ -100,7 +101,7 @@ function kindThreshold(rand: Rand, round: number): Draft {
   const [hot, cold] = [pick([100, 80, 60], rand), pick([0, 10, 20], rand)];
   const on = temp > limit;
   return {
-    question: txt(`Der Sensor misst ${temp} °C. Mit wie viel Prozent läuft der Motor?`, `The sensor measures ${temp} °C. At how many percent does the motor run?`),
+    question: txt(`Der Sensor misst ${temp} °C. Mit wie viel Prozent läuft der Motor?`, `The sensor measures ${temp} °C. At what percentage does the motor run?`),
     figure: [`if temperature() > ${limit}:`, `    motor(${hot})`, 'else:', `    motor(${cold})`],
     answer: on ? hot : cold,
     solution: on
@@ -246,7 +247,7 @@ function kindHysteresis(rand: Rand): Draft {
     ),
     figure: [temps.join('  ')],
     answer: n,
-    solution: txt(`${row('de')}. Zwischen 24 und 26 bleibt alles, wie es war. Er läuft ${n}-mal.`, `${row('en')}. Between 24 and 26 everything stays as it was. It runs ${n} times.`),
+    solution: txt(`${row('de')}. Zwischen 24 und 26 bleibt alles, wie es war. Er läuft ${n}-mal.`, `${row('en')}. Between 24 and 26 everything stays as it was. It runs ${times(n)}.`),
   };
 }
 function kindList(rand: Rand, round: number): Draft {
@@ -259,7 +260,7 @@ function kindList(rand: Rand, round: number): Draft {
       question: txt('Welchen Wert hat n am Ende?', 'What is the value of n at the end?'),
       figure: [...figure, `    if x > ${limit}:`, '        n = n + 1'],
       answer: n,
-      solution: txt(`Gezählt werden die Werte über ${limit}. Das sind ${n}.`, `The values above ${limit} are counted. There are ${n}.`),
+      solution: txt(`Gezählt werden die Werte über ${limit}. ${n === 1 ? 'Das ist einer' : `Das sind ${n}`}.`, `The values above ${limit} are counted. There ${n === 1 ? 'is 1' : `are ${n}`}.`),
     };
   }
   if (round % 3 === 1) {

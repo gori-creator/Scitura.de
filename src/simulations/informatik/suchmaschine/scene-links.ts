@@ -99,7 +99,7 @@ export function drawShares(v: View, r: Rect, s: ShareState): void {
   }
   const t = pageOf(s.net, s.sel).title[v.lang];
   y += paragraph(v, v.tr('lInflow', { n: s.sel, t }), x, y, w, { size: 13, weight: 700, maxLines: 2 }) + 2;
-  if (!known) text(v, '?', x, y + 12, { size: 14 });
+  if (s.hidden) text(v, '?', x, y + 12, { size: 14 });
   else if (!s.inflow.length) paragraph(v, v.tr(s.jump ? 'lOnlyJump' : 'lNoInflow'), x, y, w, { size: 13, color: v.th.muted, maxLines: 4 });
   else {
     const parts = s.inflow.map((q) => v.tr('lPart', { n: q.from, p: percent(v, q.part) }));

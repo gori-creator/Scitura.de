@@ -17,6 +17,8 @@ export interface CrawlView extends Crawl {
 }
 export interface CrawlState extends CrawlView {
   hidden: boolean;
+  /** Verdeckt wurde „Nächster Schritt“ getippt. */
+  locked?: boolean;
 }
 const clampPage = (n: number, lo: number): number => Math.min(PAGE_COUNT, Math.max(lo, Math.round(n) || lo));
 export function crawlView(net: string, start: number, steps: number, blocked: number, order: string): CrawlView {
@@ -31,6 +33,7 @@ export function crawlView(net: string, start: number, steps: number, blocked: nu
 export const listText = (v: Tv, pages: readonly number[]): string => (pages.length ? pages.join(', ') : v.tr('none'));
 
 export function crawlMessage(v: Tv, s: CrawlState): Message {
+  if (s.hidden && s.locked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr(s.steps.length ? 'cAskNext' : 'cAsk', { n: s.start }), tone: 'info' };
   if (s.done) return s.lost.length ? { text: v.tr('cDoneLost', { k: s.read.length, x: s.lost.join(', '), m: s.lost.length }), tone: 'no' } : { text: v.tr('cDone', { k: s.read.length }), tone: 'ok' };
   if (!s.now) return { text: v.tr('cStart', { n: s.start }), tone: 'info' };
@@ -84,7 +87,8 @@ export function drawCrawl(v: View, r: Rect, s: CrawlState): void {
   block(v.tr('cRead'), s.read, okColor(v));
   if (wide) {
     y += 4;
-    y += paragraph(v, v.tr('cStep', { k: s.steps.length, n: s.hidden ? '?' : s.total }), x, y, w, { size: 13, maxLines: 2 }) + 8;
+    // Die Zahl der Schritte verrät, wie viele Seiten gefunden werden
+    if (!s.hidden) y += paragraph(v, v.tr('cStep', { k: s.steps.length, n: s.total }), x, y, w, { size: 13, maxLines: 2 }) + 8;
     paragraph(v, v.tr(s.order === 'stapel' ? 'cHowStack' : 'cHowQueue'), x, y, w, { size: 13, color: v.th.muted, maxLines: 6 });
-  } else if (end - y > 14) text(v, v.tr('cStep', { k: s.steps.length, n: s.hidden ? '?' : s.total }), x, y + 10, { size: 12.5, color: v.th.muted });
+  } else if (!s.hidden && end - y > 14) text(v, v.tr('cStep', { k: s.steps.length, n: s.total }), x, y + 10, { size: 12.5, color: v.th.muted });
 }

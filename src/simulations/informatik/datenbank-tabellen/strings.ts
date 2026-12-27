@@ -212,7 +212,7 @@ export const STRINGS = {
     yPeople: '{n} people',
     yNone: 'Tap one or more column heads.',
     yAsk: 'Does {a} identify every person? Check, then reveal.',
-    yDouble: 'Not unique: no {x} and no {y} have the same values.',
+    yDouble: 'Not unique: No {x} and No {y} have the same values.',
     yLucky: 'Unique for these people. And when new ones join? Add a person.',
     yLuckyAll: 'Unique so far, but only by chance. A number is safe.',
     yKey: 'Good primary key: every number is given out only once.',

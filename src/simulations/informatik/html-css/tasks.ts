@@ -334,7 +334,7 @@ function kindHits(rand: Rand, round: number): Draft {
     question: txt(`Wie viele Elemente trifft die Regel ${sel} { color: blue; }?`, `How many elements does the rule ${sel} { color: blue; } hit?`),
     figure: lines,
     answer: n,
-    solution: txt(`${hint.de} Das sind ${n}.`, `${hint.en} That makes ${n}.`),
+    solution: txt(`${hint.de} ${n === 1 ? 'Das ist 1 Element' : `Das sind ${n}`}.`, `${hint.en} That makes ${n === 1 ? '1 element' : n}.`),
   };
 }
 const WEB: readonly Fact[] = [

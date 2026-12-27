@@ -44,7 +44,7 @@ export function drawAxes(v: View, r: Rect, a: AxisSpec): Axes {
   g.stroke();
   g.restore();
   for (const x of a.xTicks) text(v, a.xText(x), px(x), area.y + area.h + 15, { size: 11.5, align: 'center', color: v.th.muted });
-  for (const y of a.yTicks) text(v, a.yText(y), area.x - 6, py(y), { size: 11.5, align: 'right', base: 'middle', color: v.th.muted });
+  for (const y of a.yTicks) text(v, a.yText(y), area.x - 11, py(y), { size: 11.5, align: 'right', base: 'middle', color: v.th.muted });
   text(v, a.yLabel, r.x, r.y + 11, { size: 12, weight: 600, color: v.th.muted });
   text(v, a.xLabel, area.x + area.w, area.y + area.h + 31, { size: 12, weight: 600, align: 'right', color: v.th.muted });
   return { area, px, py };

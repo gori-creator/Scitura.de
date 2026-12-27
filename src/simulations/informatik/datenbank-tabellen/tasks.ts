@@ -118,7 +118,7 @@ function kindFilter(rand: Rand, round: number): Draft {
     question: txt(`Gesucht sind alle Kinder mit Alter ${gt ? '>' : '<'} ${limit}. Wie viele Datensätze passen?`, `Find all children with age ${gt ? '>' : '<'} ${limit}. How many records match?`),
     figure: figure([['Name', 'Alter'], ...list.map((k) => [k.name, String(k.age)])], [['Name', 'Age'], ...list.map((k) => [k.name, String(k.age)])]),
     answer: hit.length,
-    solution: txt(`${names ? `Es passen: ${names}.` : 'Es passt keiner.'} Wer genau ${limit} ist, zählt nicht mit.`, `${names ? `These match: ${names}.` : 'None match.'} Anyone exactly ${limit} does not count.`),
+    solution: txt(`${names ? `${hit.length === 1 ? 'Es passt' : 'Es passen'}: ${names}.` : 'Es passt keiner.'} Wer genau ${limit} ist, zählt nicht mit.`, `${names ? `${hit.length === 1 ? 'This one matches' : 'These match'}: ${names}.` : 'None match.'} Anyone exactly ${limit} does not count.`),
   };
 }
 function kindFirst(rand: Rand, round: number): Draft {
@@ -240,8 +240,8 @@ function kindLogic(rand: Rand, round: number): Draft {
     figure: figure([['Name', 'Alter', 'Rad'], ...list.map((k) => [k.name, String(k.age), yes(k.bike, 'de')])], [['Name', 'Age', 'Bike'], ...list.map((k) => [k.name, String(k.age), yes(k.bike, 'en')])]),
     answer: hit.length,
     solution: txt(
-      `${names ? `Es passen: ${names}.` : 'Es passt keiner.'} ${and ? 'Bei UND müssen beide Bedingungen gelten.' : 'Bei ODER genügt eine. Gelten beide, passt es auch.'}`,
-      `${names ? `These match: ${names}.` : 'None match.'} ${and ? 'With AND both conditions must hold.' : 'With OR one is enough. If both hold, it matches too.'}`,
+      `${names ? `${hit.length === 1 ? 'Es passt' : 'Es passen'}: ${names}.` : 'Es passt keiner.'} ${and ? 'Bei UND müssen beide Bedingungen gelten.' : 'Bei ODER genügt eine. Gelten beide, passt es auch.'}`,
+      `${names ? `${hit.length === 1 ? 'This one matches' : 'These match'}: ${names}.` : 'None match.'} ${and ? 'With AND both conditions must hold.' : 'With OR one is enough. If both hold, it matches too.'}`,
     ),
   };
 }

@@ -66,7 +66,7 @@ export function flowView(idRaw: string, own: string, step: number, lang: Tv['lan
 export function nodeName(n: Node, lang: Tv['lang']): string {
   const e = n.expr;
   if (e.kind === 'call') return fnName(e.fn, lang);
-  if (e.kind === 'bin') return { '*': '·', '/': ':', '-': '−', '>=': '≥', '<=': '≤', '<>': '≠' }[e.op as '*'] ?? e.op;
+  if (e.kind === 'bin') return { '*': '·', '/': lang === 'de' ? ':' : '÷', '-': '−', '>=': '≥', '<=': '≤', '<>': '≠' }[e.op as '*'] ?? e.op;
   return e.kind === 'neg' ? '−' : show(e, lang);
 }
 const nodeValue = (v: Tv, n: Node): string => (n.list ? n.list.map((x) => valueText(x, v.fmt, v.lang) || '–').join(' | ') : valueText(n.value, v.fmt, v.lang) || '0');
@@ -157,7 +157,9 @@ function drawTree(v: View, r: Rect, s: FlowView, root: Node): void {
       continue;
     }
     box(v, b, warmColor(v), { active: n.order === s.step, dash: !done });
-    centered(v, nodeName(n, v.lang), { ...b, h: b.h / 2 }, { size: 13, weight: 700 });
+    // Einzelne Rechenzeichen wären in Textgröße kaum zu sehen
+    const name = nodeName(n, v.lang);
+    centered(v, name, { ...b, h: b.h / 2 }, { size: name === '·' ? 26 : name.length < 3 ? 17 : 13, weight: 700 });
     const known = done && !s.hidden;
     centered(v, known ? nodeValue(v, n) : '?', { ...b, y: b.y + b.h / 2 - 2, h: b.h / 2 }, { size: 15, weight: 700, color: known ? v.th.text : v.th.muted });
   }
