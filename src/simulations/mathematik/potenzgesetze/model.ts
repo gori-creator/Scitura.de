@@ -6,6 +6,7 @@
  * (√2 · √8 = 2^(1/2) · 2^(3/2) = 2² = 4).
  * Geprüft in tests/potenzgesetze.test.ts.
  */
+import { joinThousands } from '../../../sim-core';
 
 /* ------------------------------------------------------------------ */
 /* Brüche                                                               */
@@ -681,7 +682,7 @@ export function makeDrill(num: number, lang: 'de' | 'en' = 'de'): Drill {
 
 /** Antwort prüfen (ganze Zahl, auch mit Minuszeichen „−“). */
 export function checkDrill(d: Drill, text: string): boolean | null {
-  const t = text.trim().replace('−', '-').replace(',', '.');
+  const t = joinThousands(text, d.answer).trim().replace('−', '-').replace(',', '.');
   if (!/^-?\d+(\.\d+)?$/.test(t)) return null;
   return Math.abs(Number(t) - d.answer) < 1e-9;
 }

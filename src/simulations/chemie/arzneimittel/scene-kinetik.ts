@@ -5,6 +5,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { bigButton, card, cardTitle, clipTo, label, measure, noteBox, paragraph, split, T, type View } from './common';
+import { beakerProfile, drawVessel } from '../../../sim-core/chem';
 import { drawPill } from './devices';
 import { accumulation, concentration, curveStats, ka, ke, MEC, MTC, VOLUME, BIOAVAILABILITY, type CurveStats, type Dosing, type Verdict } from './model';
 
@@ -87,7 +88,8 @@ function drawDiagram(v: View, r: Rect, accent: string, s: KinState): void {
   g.save();
   g.strokeStyle = v.th.grid;
   g.lineWidth = 1;
-  const step = top > 40 ? 10 : 5;
+  // Zahlen an der Achse mit mindestens 16 px Abstand
+  const step = [5, 10, 20, 25, 50, 100].find((q) => (plot.h * q) / top >= 16) ?? 100;
   for (let c = 0; c <= top + 1e-9; c += step) {
     g.beginPath();
     g.moveTo(plot.x, Y(c));
@@ -112,7 +114,8 @@ function drawDiagram(v: View, r: Rect, accent: string, s: KinState): void {
   label(v, T(v, 'Konzentration in mg/L', 'concentration in mg/L'), plot.x - 36, plot.y - 10, { size: 11.5, align: 'left', color: v.th.muted });
   // Beschriftung der Bereiche
   label(v, T(v, 'giftig ab 15 mg/L', 'toxic from 15 mg/L'), plot.x + plot.w - 6, plot.y + 12, { size: 11.5, color: v.th.series[1], align: 'right', weight: 650 });
-  label(v, T(v, 'Fenster: wirksam ab 4 mg/L', 'window: effective from 4 mg/L'), plot.x + plot.w - 6, Y(MTC) + 12, { size: 11.5, color: v.th.series[2], align: 'right', weight: 650 });
+  // schmales Fenster (hohe Achse): Beschriftung darüber, damit keine Kurve hindurchläuft
+  label(v, T(v, 'Fenster: wirksam ab 4 mg/L', 'window: effective from 4 mg/L'), plot.x + plot.w - 6, Y(MEC) - Y(MTC) < 30 ? Math.min(Y(MTC) - 10, plot.y + plot.h - 48) : Y(MTC) + 12, { size: 11.5, color: v.th.series[2], align: 'right', weight: 650 });
   // Vergleichskurve: eine Tablette 500 mg
   const showRef = s.taken && (s.dose.dose !== BASE_DOSE.dose || s.dose.count !== 1);
   const curve = (d: Dosing, upTo: number) => {
@@ -162,7 +165,8 @@ function drawDiagram(v: View, r: Rect, accent: string, s: KinState): void {
     g.restore();
     const txt = T(v, 'Höchstwert', 'peak');
     const tx = px + 8 + measure(v, txt, 12, 650) > plot.x + plot.w ? px - 8 : px + 8;
-    label(v, txt, tx, py - 10, { size: 12, weight: 650, align: tx > px ? 'left' : 'right', halo: true });
+    // nahe am oberen Rand unter dem Punkt, sonst läge er auf „giftig ab …“
+    label(v, txt, tx, py < plot.y + 32 ? py + 14 : py - 10, { size: 12, weight: 650, align: tx > px ? 'left' : 'right', halo: true });
   }
   if (s.anim !== null) {
     const cx = X(s.anim * T_END);
@@ -175,6 +179,17 @@ function drawDiagram(v: View, r: Rect, accent: string, s: KinState): void {
     g.lineTo(cx, plot.y + plot.h);
     g.stroke();
     g.restore();
+  }
+  // vor dem Einnehmen: Tablette und Wasserglas groß (keine Kurve, sie würde die Vermutung verraten)
+  if (!s.taken && s.anim === null) {
+    const h = Math.min(Y(MEC) - (Y(MTC) + Y(MEC)) / 2 - 30 + plot.h * 0.1, plot.h * 0.3, 90);
+    if (h >= 30) {
+      const gy = (Y(MTC) + Y(MEC)) / 2 + 30;
+      const gw = h * 0.62;
+      const cx = plot.x + plot.w / 2;
+      drawVessel(g, beakerProfile(h, gw), { x: cx + gw * 0.7, y: gy + h, theme: v.th, fillHeight: h * 0.65, liquid: withAlpha(v.th.series[0]!, 0.3) });
+      drawPill(v, { x: cx - h * 1.05, y: gy + h * 0.35, w: h * 0.95, h: h * 0.65 });
+    }
   }
   if (!s.taken && s.anim === null) label(v, s.warn ? T(v, 'Erst vermuten, dann „Einnehmen“.', 'Predict first, then “Take”.') : T(v, 'Tippe auf „Einnehmen“.', 'Press “Take”.'), plot.x + plot.w / 2, (Y(MTC) + Y(MEC)) / 2 + 6, { size: 14, weight: 650, align: 'center', color: s.warn ? v.th.series[1] : v.th.muted, halo: true });
   // Tablettenmarken auf der Zeitachse
@@ -192,7 +207,9 @@ function drawDiagram(v: View, r: Rect, accent: string, s: KinState): void {
     g.restore();
     drawPill(v, { x: px - 10, y: plot.y + plot.h - 34, w: 20, h: 14 });
   }
-  if (s.dose.count > 0) label(v, T(v, 'Tablette', 'tablet'), plot.x + 6, plot.y + plot.h - (narrow ? 50 : 44), { size: 11.5, color: v.th.muted, halo: true });
+  // „Tablette“ weglassen, wenn dort schon der Höchstwert beschriftet ist
+  const peakThere = s.taken && !s.hide && X(statsOf(s.dose).tmax) < plot.x + 70 && Y(statsOf(s.dose).cmax) > plot.y + plot.h - 80;
+  if (s.dose.count > 0 && !peakThere) label(v, T(v, 'Tablette', 'tablet'), plot.x + 6, plot.y + plot.h - (narrow ? 50 : 44), { size: 11.5, color: v.th.muted, halo: true });
   if (showRef) {
     g.save();
     g.setLineDash([5, 4]);

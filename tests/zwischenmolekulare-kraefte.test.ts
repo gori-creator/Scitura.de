@@ -352,6 +352,12 @@ describe('Aufgaben', () => {
     }
   });
 
+  it('Aufgabentext nennt Argon nicht „Moleküle“ (Argon besteht aus Atomen)', () => {
+    const texts = Array.from({ length: 400 }, (_, i) => makeTask(i + 1).text.de).filter((x) => x.includes('von Argon'));
+    expect(texts.length).toBeGreaterThan(0);
+    for (const x of texts) expect(x).toContain('zwischen den Teilchen');
+  });
+
   it('Eingaben lesen', () => {
     expect(parseAnswer('3')).toBe(3);
     expect(parseAnswer(' 2,5 ')).toBe(2.5);

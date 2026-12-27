@@ -118,3 +118,148 @@ export function maxDifference(p1: SineParams, p2: SineParams, samples = 400): nu
   }
   return m;
 }
+
+// ───────────────────────── Riesenrad ─────────────────────────
+
+/** Einstiegsstelle: unten, rechts (auf Nabenhöhe, aufwärts), oben, links (abwärts). */
+export type Entry = 'b' | 'r' | 't' | 'l';
+
+/** Verschiebung c (in Vielfachen der Umlaufdauer) je Einstiegsstelle; das Rad dreht gegen den Uhrzeigersinn. */
+export const ENTRY_SHIFT: Record<Entry, number> = { b: 0.25, r: 0, t: -0.25, l: 0.5 };
+
+/**
+ * Höhe der Gondel: h(t) = Radius · sin(2π/p · (t − c)) + Nabenhöhe.
+ * Der Radius ist nie größer als die Nabenhöhe (sonst ginge die Gondel in den Boden).
+ */
+export function wheelParams(radius: number, hub: number, turn: number, entry: Entry): SineParams {
+  return { base: 'sin', a: Math.min(radius, hub), b: (2 * Math.PI) / turn, c: ENTRY_SHIFT[entry] * turn, d: hub };
+}
+
+// ───────────────────────── Tageslänge ─────────────────────────
+
+/** Neigung der Erdachse in Grad. */
+export const TILT = 23.44;
+export const YEAR = 365;
+/** Tag des Jahres, an dem die Ausgleichskurve die Mittellinie steigend schneidet (etwa 22. März). */
+export const DAY_SHIFT = 81.25;
+const RAD = Math.PI / 180;
+
+/** Deklination der Sonne in Grad am Tag n (1 = 1. Januar), Näherung als Kosinuskurve. */
+export function declination(n: number): number {
+  return -TILT * Math.cos((2 * Math.PI * (n + 10)) / YEAR);
+}
+
+/** Tageslänge in Stunden aus cos H = −tan φ · tan δ (ohne Lichtbrechung). */
+export function dayLengthFromDecl(lat: number, decl: number): number {
+  const cosH = -Math.tan(lat * RAD) * Math.tan(decl * RAD);
+  return (24 / Math.PI) * Math.acos(Math.max(-1, Math.min(1, cosH)));
+}
+
+export const dayLength = (lat: number, n: number): number => dayLengthFromDecl(lat, declination(n));
+
+/** Sinuskurve mit dem richtigen längsten und kürzesten Tag, Periode ein Jahr. */
+export function dayFit(lat: number): SineParams {
+  const hi = dayLengthFromDecl(lat, TILT);
+  const lo = dayLengthFromDecl(lat, -TILT);
+  return { base: 'sin', a: (hi - lo) / 2, b: (2 * Math.PI) / YEAR, c: DAY_SHIFT, d: (hi + lo) / 2 };
+}
+
+/** Größter Unterschied zwischen Modell und Sinuskurve über das Jahr, in Stunden. */
+export function dayDeviation(lat: number): number {
+  const fit = dayFit(lat);
+  let m = 0;
+  for (let n = 1; n <= YEAR; n++) m = Math.max(m, Math.abs(dayLength(lat, n) - evaluate(fit, n)));
+  return m;
+}
+
+/** Höhe der Sonne über dem Horizont in Grad zur wahren Ortszeit `hour`. */
+export function sunAltitude(lat: number, n: number, hour: number): number {
+  const d = declination(n) * RAD;
+  const phi = lat * RAD;
+  const h = (hour - 12) * 15 * RAD;
+  return Math.asin(Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(h)) / RAD;
+}
+
+export const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
+
+/** Tag des Jahres → Monat (0 … 11) und Tag im Monat (kein Schaltjahr). */
+export function dateOfDay(n: number): { month: number; day: number } {
+  let rest = ((((Math.round(n) - 1) % YEAR) + YEAR) % YEAR) + 1;
+  let month = 0;
+  while (rest > MONTH_DAYS[month]!) rest -= MONTH_DAYS[month++]!;
+  return { month, day: rest };
+}
+
+// ───────────────────────── Ebbe und Flut ─────────────────────────
+
+/** Abstand zweier Hochwasser in Stunden (vereinfachtes Modell). */
+export const TIDE_PERIOD = 12.4;
+
+/** Wassertiefe als Sinusfunktion: mittlere Tiefe d, Schwankung a, Hochwasser zur Zeit `high`. */
+export function tideParams(mean: number, amp: number, high: number): SineParams {
+  return { base: 'sin', a: amp, b: (2 * Math.PI) / TIDE_PERIOD, c: high - TIDE_PERIOD / 4, d: mean };
+}
+
+/** Zeitfenster in [from; to], in denen die Wassertiefe mindestens `need` ist. */
+export function tideWindows(mean: number, amp: number, high: number, need: number, from = 0, to = 24): [number, number][] {
+  if (need <= mean - amp + 1e-9) return [[from, to]];
+  if (need > mean + amp + 1e-9 || amp <= 0) return [];
+  const half = (Math.acos(Math.max(-1, Math.min(1, (need - mean) / amp))) / (2 * Math.PI)) * TIDE_PERIOD;
+  if (half < 1e-6) return [];
+  const out: [number, number][] = [];
+  for (let k = Math.floor((from - high) / TIDE_PERIOD) - 1; high + k * TIDE_PERIOD - half < to; k++) {
+    const a = Math.max(from, high + k * TIDE_PERIOD - half);
+    const b = Math.min(to, high + k * TIDE_PERIOD + half);
+    if (b - a > 1e-6) out.push([a, b]);
+  }
+  return out;
+}
+
+/** Uhrzeit „h:mm“; 24:00 bleibt 24:00, größere Werte beginnen wieder bei 0. */
+export function clockText(hours: number): string {
+  let min = Math.round(hours * 60);
+  if (min > 24 * 60) min %= 24 * 60;
+  return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
+}
+
+// ───────────────────────── Term aus dem Graphen ─────────────────────────
+
+/** Kurve Nr. q; alle x-Werte in Vielfachen von π/12, damit sie sich exakt anschreiben lassen. */
+export interface ReadCurve {
+  a: number;
+  d: number;
+  b: number;
+  /** Periode, Verschiebung, erster Hochpunkt und folgender Tiefpunkt in π/12. */
+  p: number;
+  c: number;
+  xH: number;
+  xT: number;
+}
+
+export function readCurve(q: number, rand: () => number): ReadCurve {
+  const pick = <T>(xs: readonly T[]) => xs[Math.floor(rand() * xs.length)]!;
+  const p = q === 1 ? 24 : pick([12, 24, 48, 8] as const);
+  const a = q === 1 ? 2 : pick([1, 1.5, 2, 2.5] as const);
+  const d = q === 1 ? 1 : pick([-1, -0.5, 0, 0.5, 1] as const);
+  const quarter = p / 4;
+  const c = q === 1 ? quarter : quarter * pick([-1, 0, 1, 2] as const);
+  return { a, d, b: 24 / p, p, c, xH: c + quarter, xT: c + 3 * quarter };
+}
+
+export const readParams = (r: ReadCurve): SineParams => ({ base: 'sin', a: r.a, b: r.b, c: r.c * PI_TWELFTH, d: r.d });
+
+// ───────────────────────── Gleichung lösen ─────────────────────────
+
+/** Lösungen von sin x = k im Intervall [lo; hi], aufsteigend. */
+export function solveSine(k: number, lo: number, hi: number): number[] {
+  if (Math.abs(k) > 1 + 1e-9) return [];
+  const x1 = Math.asin(Math.max(-1, Math.min(1, k)));
+  const out: number[] = [];
+  for (const start of [x1, Math.PI - x1]) {
+    for (let m = Math.ceil((lo - start - 1e-9) / (2 * Math.PI)); start + 2 * Math.PI * m <= hi + 1e-9; m++) {
+      const x = start + 2 * Math.PI * m;
+      if (!out.some((y) => Math.abs(y - x) < 1e-6)) out.push(x);
+    }
+  }
+  return out.sort((u, w) => u - w);
+}

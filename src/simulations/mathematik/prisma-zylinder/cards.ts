@@ -78,7 +78,11 @@ function layoutRows(g: CanvasRenderingContext2D, theme: CardTheme, rows: Row[], 
     let cur = '';
     let first = true;
     const push = () => {
-      out.push({ label: first ? label : '', text: cur, x: mark + (first ? 0 : Math.min(indent, 14)), h, size: sz, row, gap: first ? (row.gap ?? 0) : 0, first });
+      // Eine zusammengeschützte Rechnung, die nicht passt, wird kleiner statt umzubrechen
+      const room = width - mark - (first ? indent : Math.min(indent, 14));
+      const wide = g.measureText(bare(cur)).width;
+      const fit = wide > room && wide > 0 ? Math.max(10, (sz * room) / wide) : sz;
+      out.push({ label: first ? label : '', text: cur, x: mark + (first ? 0 : Math.min(indent, 14)), h, size: fit, row, gap: first ? (row.gap ?? 0) : 0, first });
       first = false;
       cur = '';
     };

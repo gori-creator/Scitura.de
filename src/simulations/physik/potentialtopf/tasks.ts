@@ -1,5 +1,5 @@
 /** Zwölf Aufgabenarten auf zwei Niveaus, aus der Aufgabennummer reproduzierbar erzeugt. */
-import { formatNumber, seededRandom } from '../../../sim-core';
+import { formatNumber, seededRandom, joinThousands } from '../../../sim-core';
 import { BOND, boundCount, energyEV, EV, HC_EV_NM, ME, MP, probability, radius, sigDigits, toSig, H } from './model';
 import { sub } from './common';
 import type { ImageKey } from './tiles';
@@ -385,6 +385,7 @@ export function parseNumber(s: string): number | null {
 }
 
 export function checkTask(task: Task, input: string): Verdict {
+  input = joinThousands(input, task.answer);
   if (task.options) {
     const i = parseNumber(input);
     if (i === null || !Number.isInteger(i) || i < 1 || i > task.options.length) return 'invalid';

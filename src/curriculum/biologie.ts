@@ -29,11 +29,40 @@ export const biologie: Subject = {
       topics: [
         topic('zellaufbau', L('Aufbau der Zelle', 'Cell structure'), [
           // Nr. 1
-          planned('zelle-mikroskop', L('Zellen unter dem Mikroskop', 'Cells under the microscope'), [5, 11]),
+          {
+            id: 'zelle-mikroskop',
+            status: 'ready',
+            slug: L('zellen-mikroskop', 'cells-microscope'),
+            title: L('Zellen unter dem Mikroskop', 'Cells under the microscope'),
+            summary: L(
+              'Mikroskopiere Zwiebelhaut, Wasserpest, Mundschleimhaut und Bakterien, vergleiche Zellen und ordne Größen.',
+              'Look at onion skin, waterweed, cheek cells and bacteria, compare cells and order sizes.',
+            ),
+            keywords: L(
+              ['Mikroskop', 'Zelle', 'Zellorganellen', 'Zellkern', 'Pflanzenzelle', 'Tierzelle', 'Bakterium', 'Vergrößerung', 'Sehfeld'],
+              ['microscope', 'cell', 'organelles', 'nucleus', 'plant cell', 'animal cell', 'bacterium', 'magnification', 'field of view'],
+            ),
+            grades: [5, 11],
+            kmk: [],
+          },
         ]),
         topic('stofftransport', L('Membran und Stofftransport', 'Membranes and transport'), [
           // Nr. 2
-          planned('osmose', L('Osmose: Wasser wandert durch die Membran', 'Osmosis: water moves through the membrane'), [9, 12]),
+          {
+            id: 'osmose',
+            status: 'ready',
+            slug: L('osmose', 'osmosis'),
+            title: L('Osmose: Wasser wandert durch die Membran', 'Osmosis: water moves through the membrane'),
+            summary: L(
+              'Wasserteilchen gehen durch eine teildurchlässige Membran in beide Richtungen. Zwiebelzelle in Zuckerlösung (Plasmolyse), rote Blutkörperchen in Salzlösung, Kartoffel-Versuch mit isotonischer Konzentration, Beispiele aus dem Alltag und Aufgaben.',
+              'Water particles cross a partially permeable membrane in both directions. Onion cell in sugar solution (plasmolysis), red blood cells in salt solution, potato experiment with the isotonic concentration, everyday examples and tasks.',
+            ),
+            keywords: L(
+              ['Osmose', 'Diffusion', 'Membran', 'Plasmolyse', 'Turgor', 'Hämolyse', 'isotonisch', 'osmotischer Druck', 'Kartoffel'],
+              ['osmosis', 'diffusion', 'membrane', 'plasmolysis', 'turgor', 'haemolysis', 'isotonic', 'osmotic pressure', 'potato'],
+            ),
+            grades: [9, 12],
+          },
         ]),
       ],
     }),
@@ -90,19 +119,89 @@ export const biologie: Subject = {
       topics: [
         topic('zellteilung', L('Zellteilung', 'Cell division'), [
           // Nr. 6
-          planned('mitose', L('Mitose und Zellzyklus', 'Mitosis and the cell cycle'), [9, 12]),
+          {
+            id: 'mitose',
+            status: 'ready',
+            slug: L('mitose', 'mitosis'),
+            title: L('Mitose und Zellzyklus', 'Mitosis and the cell cycle'),
+            summary: L(
+              'Eine Zelle teilt sich stufenlos vom Zellkern bis zu zwei Tochterzellen: Chromosomen und Chromatiden zählen, Uhr des Zellzyklus, Zwiebelwurzel auszählen, Tier- und Pflanzenzelle vergleichen. Mit Aufgaben.',
+              'A cell divides step by step from one nucleus to two daughter cells: count chromosomes and chromatids, clock of the cell cycle, count an onion root, compare animal and plant cells. With tasks.',
+            ),
+            grades: [9, 12],
+            keywords: L(
+              ['Mitose', 'Zellteilung', 'Zellzyklus', 'Chromosom', 'Chromatid', 'Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase', 'Spindel', 'Centriolen', 'Zellplatte', 'DNA-Gehalt', 'S-Phase', 'Kontrollpunkt', 'Zwiebelwurzel'],
+              ['mitosis', 'cell division', 'cell cycle', 'chromosome', 'chromatid', 'interphase', 'prophase', 'metaphase', 'anaphase', 'telophase', 'spindle', 'centrioles', 'cell plate', 'DNA content', 'S phase', 'checkpoint', 'onion root tip'],
+            ),
+          },
           // Nr. 7
-          planned('meiose', L('Meiose', 'Meiosis'), [9, 12]),
+          {
+            id: 'meiose',
+            slug: L('meiose', 'meiosis'),
+            title: L('Meiose', 'Meiosis'),
+            summary: L(
+              'Wie aus einer Zelle vier Keimzellen mit halbem Chromosomensatz werden: beide Reifeteilungen, Neukombination, Crossing-over und Fehlverteilung.',
+              'How one cell becomes four gametes with half the chromosomes: both meiotic divisions, recombination, crossing over and nondisjunction.',
+            ),
+            status: 'ready',
+            grades: [9, 12],
+            keywords: L(
+              ['Meiose', 'Reifeteilung', 'Keimzellen', 'Spermien', 'Eizelle', 'Polkörperchen', 'Crossing-over', 'Rekombination', 'homologe Chromosomen', 'Chromatiden', 'diploid', 'haploid', 'Trisomie 21', 'Fehlverteilung'],
+              ['meiosis', 'meiotic division', 'gametes', 'sperm', 'egg cell', 'polar body', 'crossing over', 'recombination', 'homologous chromosomes', 'chromatids', 'diploid', 'haploid', 'trisomy 21', 'nondisjunction'],
+            ),
+          },
         ]),
         topic('vererbung', L('Vererbung', 'Heredity'), [
           // Nr. 8
-          planned('mendel', L('Mendelsche Regeln', 'Mendel’s laws'), [9, 12]),
+          {
+            id: 'mendel',
+            status: 'ready',
+            title: L('Mendelsche Regeln', 'Mendel’s laws'),
+            summary: L(
+              'Erbsen kreuzen, Keimzellen ins Schema ziehen, Nachkommen ziehen: dominant und rezessiv, 3 : 1, Rückkreuzung, zwei Merkmale und Stammbaum.',
+              'Cross peas, drag gametes into the square, draw offspring: dominant and recessive, 3 : 1, test cross, two traits and pedigrees.',
+            ),
+            slug: L('mendelsche-regeln', 'mendels-laws'),
+            grades: [9, 12],
+            keywords: L(
+              ['Mendel', 'Vererbung', 'Kreuzungsschema', 'Genotyp', 'Phänotyp', 'dominant', 'rezessiv', 'Rückkreuzung', 'Stammbaum', 'Blutgruppen', 'Erbse'],
+              ['Mendel', 'heredity', 'Punnett square', 'genotype', 'phenotype', 'dominant', 'recessive', 'test cross', 'pedigree', 'blood groups', 'pea'],
+            ),
+          },
         ]),
         topic('molekulargenetik', L('Molekulargenetik', 'Molecular genetics'), [
           // Nr. 9
-          planned('dna-replikation', L('DNA: Aufbau und Verdopplung', 'DNA: structure and replication'), [9, 12]),
+          {
+            id: 'dna-replikation',
+            status: 'ready',
+            slug: L('dna-replikation', 'dna-replication'),
+            title: L('DNA: Aufbau und Verdopplung', 'DNA: structure and replication'),
+            summary: L(
+              'Drehbare Doppelhelix, Basen paaren, laufende Replikationsgabel mit Leit- und Folgestrang, Meselson-Stahl-Versuch, Größen der DNA und Aufgaben.',
+              'Rotatable double helix, pairing bases, a running replication fork with leading and lagging strand, the Meselson–Stahl experiment, sizes of DNA and tasks.',
+            ),
+            keywords: L(
+              ['DNA', 'Doppelhelix', 'Basenpaarung', 'Nukleotid', 'Replikation', 'semikonservativ', 'Okazaki', 'Polymerase', 'Meselson-Stahl', 'Chargaff', 'Chromosom'],
+              ['DNA', 'double helix', 'base pairing', 'nucleotide', 'replication', 'semiconservative', 'Okazaki', 'polymerase', 'Meselson–Stahl', 'Chargaff', 'chromosome'],
+            ),
+            grades: [9, 12],
+          },
           // Nr. 10
-          planned('proteinbiosynthese', L('Vom Gen zum Protein', 'From gene to protein'), [9, 12]),
+          {
+            id: 'proteinbiosynthese',
+            status: 'ready',
+            slug: L('proteinbiosynthese', 'protein-synthesis'),
+            title: L('Vom Gen zum Protein', 'From gene to protein'),
+            summary: L(
+              'Transkription und Translation in Bewegung: mRNA selbst ergänzen, am Ribosom zusehen, mit der Code-Sonne übersetzen, Mutationen ausprobieren und Spleißen ansehen. Mit Aufgaben.',
+              'Transcription and translation in motion: complete the mRNA, watch the ribosome, translate with the codon wheel, try out mutations and see splicing. With tasks.',
+            ),
+            grades: [9, 12],
+            keywords: L(
+              ['Proteinbiosynthese', 'Transkription', 'Translation', 'mRNA', 'tRNA', 'Ribosom', 'Codon', 'Anticodon', 'Code-Sonne', 'genetischer Code', 'Mutation', 'Leserasterverschiebung', 'Sichelzelle', 'Spleißen', 'Intron', 'Exon', 'codogener Strang', 'RNA-Polymerase'],
+              ['protein synthesis', 'transcription', 'translation', 'mRNA', 'tRNA', 'ribosome', 'codon', 'anticodon', 'codon wheel', 'genetic code', 'mutation', 'frameshift', 'sickle cell', 'splicing', 'intron', 'exon', 'template strand', 'RNA polymerase'],
+            ),
+          },
         ]),
       ],
     }),

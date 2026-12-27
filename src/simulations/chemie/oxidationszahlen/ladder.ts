@@ -37,7 +37,7 @@ export function drawLadderScene(g: CanvasRenderingContext2D, o: LadderSceneOptio
   const de = lang === 'de';
   const rc = roleColors(t);
   const hits: LadderHits = { levels: [] };
-  const main: Box = narrow ? { x: box.x, y: box.y, w: box.w, h: box.h * 0.56 } : { x: box.x, y: box.y, w: box.w * 0.56 - 6, h: box.h };
+  const main: Box = narrow ? { x: box.x, y: box.y, w: box.w, h: box.h * 0.5 } : { x: box.x, y: box.y, w: box.w * 0.56 - 6, h: box.h };
   const side: Box = narrow ? { x: box.x, y: main.y + main.h + 8, w: box.w, h: box.h - main.h - 8 } : { x: box.x + box.w * 0.56 + 2, y: box.y, w: box.w * 0.44 - 2, h: box.h };
 
   card(g, t, main);
@@ -200,7 +200,7 @@ function drawLadderSide(g: CanvasRenderingContext2D, o: LadderSceneOptions, side
   const rc = roleColors(t);
   const colored = l.levels.filter((lv) => lv.species.some((s) => s.color));
   const single = colored.length === 1 && !!o.img;
-  const picH = colored.length >= 2 || single ? (o.narrow ? side.h * 0.34 : side.h * 0.36) : 0;
+  const picH = colored.length >= 2 || single ? (o.narrow ? side.h * 0.29 : side.h * 0.36) : 0;
   const eqBox: Box = { x: side.x, y: side.y, w: side.w, h: side.h - (picH ? picH + 8 : 0) };
 
   // Teilgleichung

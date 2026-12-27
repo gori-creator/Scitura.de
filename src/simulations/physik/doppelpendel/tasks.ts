@@ -1,5 +1,6 @@
 /** Zwölf Aufgabenarten auf zwei Niveaus, aus der Aufgabennummer reproduzierbar erzeugt. */
 import { formatNumber, seededRandom, sigDecimals } from '../../../sim-core';
+import { sup } from './common';
 import { G, logistic } from './model';
 import type { ImageKey } from './tiles';
 
@@ -94,7 +95,7 @@ function doublingTask(rand: Rand): Body {
     ),
     ...numeric(value),
     unit: '°',
-    solution: both((l) => `${nf(time, l)} s / ${nf(T, l)} s = ${n}; Δ = ${nf(d0, l)}° · 2^${n} = ${nf(d0, l)}° · ${2 ** n} ≈ ${sig(value, l)}°.`),
+    solution: both((l) => `${nf(time, l)} s / ${nf(T, l)} s = ${n}; Δ = ${nf(d0, l)}° · 2${sup(n)} = ${nf(d0, l)}° · ${2 ** n} ≈ ${sig(value, l)}°.`),
     photos: ['stoppuhr', 'muenze', 'wuerfel'],
   };
 }

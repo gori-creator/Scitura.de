@@ -1,4 +1,5 @@
 /** Rechenlogik „Exponentielles Wachstum und Zerfall“: f(t) = a · bᵗ mit b = 1 + p/100. */
+import { joinThousands } from '../../../sim-core';
 
 export function growthFactor(percent: number): number {
   return 1 + percent / 100;
@@ -146,6 +147,128 @@ export function parseNumber(text: string): number | null {
 
 /** Richtig bei höchstens 0,5 % bzw. 0,011 Abweichung (Runden auf zwei Stellen ist erlaubt). */
 export function checkGrowth(task: GrowthTask, text: string): { ok: boolean; got: number | null } {
-  const got = parseNumber(text);
+  const got = parseNumber(joinThousands(text, task.answer));
   return { ok: got !== null && Math.abs(got - task.answer) <= Math.max(0.011, 0.005 * Math.abs(task.answer)), got };
+}
+
+// ───────────────────────── Papier falten ─────────────────────────
+
+/** Dicke eines Blatts in mm (gerundeter, typischer Wert). */
+export const SHEET_MM = 0.1;
+export const MAX_FOLDS = 42;
+
+export const layers = (n: number): number => 2 ** n;
+export const thicknessMm = (n: number): number => SHEET_MM * 2 ** n;
+
+export type LandmarkId = 'blatt' | 'heft' | 'tisch' | 'haus' | 'berg' | 'iss' | 'mond';
+/** Vergleichshöhen in mm, gerundete Richtwerte. */
+export const LANDMARKS: readonly { id: LandmarkId; mm: number }[] = [
+  { id: 'blatt', mm: 0.1 },
+  { id: 'heft', mm: 10 },
+  { id: 'tisch', mm: 750 },
+  { id: 'haus', mm: 10_000 },
+  { id: 'berg', mm: 2_962_000 },
+  { id: 'iss', mm: 400_000_000 },
+  { id: 'mond', mm: 384_400_000_000 },
+];
+
+/** Kleinste Faltzahl, deren Dicke mindestens `mm` erreicht. */
+export function foldsToReach(mm: number): number {
+  let n = 0;
+  while (thicknessMm(n) < mm && n < 100) n++;
+  return n;
+}
+
+/** Länge in passender Einheit: [Zahl, Einheit, Nachkommastellen]. */
+export function lengthParts(mm: number): [number, 'mm' | 'cm' | 'm' | 'km', number] {
+  if (mm < 10) return [mm, 'mm', 1];
+  if (mm < 1000) return [mm / 10, 'cm', 1];
+  if (mm < 1e6) return [mm / 1000, 'm', 1];
+  return [mm / 1e6, 'km', mm < 1e8 ? 2 : 0];
+}
+
+// ───────────────────────── Prozent und Faktor ─────────────────────────
+
+/** Werte nach jeder Änderung: [Start, nach p₁, nach p₁ und p₂, …]. */
+export function chainValues(start: number, changes: readonly number[]): number[] {
+  const out = [start];
+  for (const p of changes) out.push(out[out.length - 1]! * growthFactor(p));
+  return out;
+}
+
+/** Gesamte prozentuale Änderung bei mehreren Änderungen nacheinander. */
+export function totalChange(changes: readonly number[]): number {
+  return (changes.reduce((f, p) => f * growthFactor(p), 1) - 1) * 100;
+}
+
+/** Prozentsatz, der eine Änderung um p wieder rückgängig macht. */
+export function undoPercent(p: number): number {
+  return (1 / growthFactor(p) - 1) * 100;
+}
+
+// ───────────────────────── Linear oder exponentiell ─────────────────────────
+
+export type SequenceKind = 'linear' | 'exp' | 'neither';
+
+const close = (x: number, y: number) => Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x), Math.abs(y));
+
+export const differences = (v: readonly number[]): number[] => v.slice(1).map((x, i) => x - v[i]!);
+export const quotients = (v: readonly number[]): number[] => v.slice(1).map((x, i) => (v[i] === 0 ? NaN : x / v[i]!));
+
+/** Gleiche Differenzen → linear, gleiche Quotienten → exponentiell. */
+export function classify(values: readonly number[]): SequenceKind {
+  const d = differences(values);
+  if (d.every((x) => close(x, d[0]!))) return 'linear';
+  const q = quotients(values);
+  if (q.every((x) => Number.isFinite(x) && close(x, q[0]!))) return 'exp';
+  return 'neither';
+}
+
+// ───────────────────────── Exponentialgleichung a · bᵗ = z ─────────────────────────
+
+export interface Solution {
+  /** ok: Lösung t > 0 · start: z = a (t = 0) · past: t < 0 · never: keine Lösung */
+  status: 'ok' | 'start' | 'past' | 'never';
+  t: number;
+  /** Erste ganze Schrittzahl, ab der der Zielwert erreicht oder überschritten (Abnahme: unterschritten) ist. */
+  whole: number;
+}
+
+export function solveTarget(a: number, p: number, z: number): Solution {
+  const b = growthFactor(p);
+  if (a <= 0 || z <= 0 || b <= 0) return { status: 'never', t: NaN, whole: NaN };
+  if (z === a) return { status: 'start', t: 0, whole: 0 };
+  if (b === 1) return { status: 'never', t: NaN, whole: NaN };
+  const t = Math.log(z / a) / Math.log(b);
+  if (t < 0) return { status: 'past', t, whole: NaN };
+  return { status: 'ok', t, whole: Math.ceil(t - 1e-9) };
+}
+
+export interface ProbeRow {
+  t: number;
+  value: number;
+  /** Ziel erreicht (Wachstum: ≥ z, Abnahme: ≤ z) */
+  reached: boolean;
+}
+
+/** Lösung durch Probieren: ganze Schritte um die Lösung, dann Zehntelschritte. */
+export function probeRows(a: number, p: number, z: number): { whole: ProbeRow[]; tenth: ProbeRow[] } {
+  const s = solveTarget(a, p, z);
+  if (s.status !== 'ok') return { whole: [], tenth: [] };
+  const up = p > 0;
+  const row = (t: number): ProbeRow => {
+    const value = exponential(a, p, t);
+    return { t, value, reached: up ? value >= z - 1e-9 : value <= z + 1e-9 };
+  };
+  const hi = s.whole;
+  const whole: number[] = [];
+  for (let k = Math.max(0, hi - 3); k <= hi + 1; k++) whole.push(k);
+  if (whole[0]! > 0) whole.unshift(0);
+  const tenth: ProbeRow[] = [];
+  for (let k = 0; k <= 10; k++) {
+    const r = row(Math.round((hi - 1 + k / 10) * 10) / 10);
+    tenth.push(r);
+    if (r.reached) break;
+  }
+  return { whole: whole.map(row), tenth: tenth.slice(-4) };
 }
