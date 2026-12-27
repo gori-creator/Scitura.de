@@ -11041,6 +11041,17 @@ Schemata, Kerne, Kurven und Zahlen zeichnet die Simulation selbst; die Fotos zei
 9. > A tidy generic power plant control room desk with blank dark screens and rows of unlabeled buttons, no people
 10. > A cutaway industrial steam condenser: a horizontal steel drum with many thin tubes inside
 
+## Runde 192 · Biologie: Bilder für `osmose` · offen (26.12.2026)
+
+Alle Ansichten sind ohne diese Bilder fertig (Ersatz gezeichnet). Format 512 × 512, freigestellt (transparent), Ordner `src/assets/sims/osmose/`.
+
+| Nr. | Datei | Stelle | Ersatzgrafik | Prompt |
+|---|---|---|---|---|
+| 1 | `kirsche.webp` | Alltag: Kirschen im Regen (unverletzt) | gezeichnete Kirsche | A single ripe dark red sweet cherry with a long green stem and one small leaf, a few water droplets on the skin, front view, isolated on a fully transparent background, photorealistic, no text |
+| 2 | `kirsche-geplatzt.webp` | Alltag: Kirschen im Regen (gerissen) | gezeichneter Riss | The same single ripe dark red sweet cherry with a long green stem, the skin split open with one vertical crack showing the juicy flesh, a few water droplets, front view, isolated on a fully transparent background, photorealistic, no text |
+| 3 | `salat-frisch.webp` | Alltag: Salat vorher | gezeichnete Blätter | A white bowl of very fresh crisp green lettuce leaves, front view slightly from above, isolated on a fully transparent background, photorealistic, no text |
+| 4 | `salat-schlaff.webp` | Alltag: Salat nach dem Dressing | gezeichnete hängende Blätter | The same white bowl of green lettuce leaves, now limp and wilted with glossy dressing, front view slightly from above, isolated on a fully transparent background, photorealistic, no text |
+| 5 | `zwiebel-rot.webp` | Pflanzenzelle: Herkunft der Zellen (kleines Bild) | keines (entfällt) | A red onion cut in half next to one thin peeled red skin piece, front view, isolated on a fully transparent background, photorealistic, no text |
 ## Runde 202 · Biologie: Bilder für `enzyme` · offen (27.12.2026)
 
 Zweig `bilder/r202-<lauf>`, Steckbrief `docs/biologie/steckbriefe/enzyme.md`. Bewegtes, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst.
