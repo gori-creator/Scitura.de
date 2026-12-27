@@ -123,9 +123,10 @@ function drawLoop(v: View, r: Rect, s: RecycleView): void {
   if (numbered) legendH = paragraph(v, steps.map((k, i) => `${i + 1} ${v.tr(k)}`).join(' · '), x0, by + boxH + 34, w, { size: 11, color: v.th.muted }) + 4;
   // Ketten vorher und nachher
   const cy = by + boxH + 44 + legendH;
-  const area = r.y + r.h - cy - 40;
-  const rows = 6;
-  const rowH = Math.max(12, Math.min(22, area / (2 * rows + 2)));
+  // so viele Kettenzeilen, wie in die Karte passen (am Handy weniger, nichts wird abgeschnitten)
+  const area = r.y + r.h - cy - 48 - (s.foreign > 0 ? 18 : 0);
+  const rows = Math.max(2, Math.min(6, Math.floor(area / 24)));
+  const rowH = Math.max(10, Math.min(22, area / (2 * rows)));
   const step = Math.max(4, (w - 20) / 40);
   label(v, v.tr('chainsNew'), x0, cy + 4, { size: 11.5, color: v.th.muted });
   for (let i = 0; i < rows; i++) chainLine(v, x0 + 6, cy + 18 + i * rowH, 38 - (i % 3) * 2, step, v.th.series[0]!, i);
@@ -169,12 +170,15 @@ function drawQuality(v: View, r: Rect, s: RecycleView): void {
   const curve = (f: number, fn: (n: number, f: number) => number): [number, number][] => Array.from({ length: 81 }, (_, i) => [i / 10, 100 * fn(i / 10, f)] as [number, number]);
   // Grenze für hochwertige Produkte
   polyline(v, ax, [[0, QUALITY_MIN * 100], [8, QUALITY_MIN * 100]], withAlpha(v.th.muted, 0.8), { width: 1.4, dash: [5, 4] });
-  label(v, v.tr('downLine'), ax.left + 8, ax.Y(QUALITY_MIN * 100) + 10, { size: 10.5, color: v.th.muted, halo: true });
   polyline(v, ax, curve(0, (n) => chainAfter(n)), withAlpha(v.th.series[0]!, 0.7), { width: 1.8, dash: [7, 4] });
   if (s.foreign > 0) polyline(v, ax, curve(0, strength), withAlpha(v.th.series[4]!, 0.5), { width: 1.6 });
   polyline(v, ax, curve(s.foreign, strength), v.th.series[4]!, { width: 2.6 });
   dot(v, ax.X(s.passes), ax.Y(100 * strength(s.passes, s.foreign)), v.th.series[4]!, 5, true);
-  label(v, v.tr('legChainLen'), ax.left + 8, ax.Y(100 * chainAfter(1)) - 10, { size: 10.5, color: v.th.series[0], halo: true });
+  // Beschriftungen abseits der Kurven: „Downcycling“ unten links, Legende der gestrichelten Kurve oben rechts
+  label(v, v.tr('downLine'), ax.left + 8, ax.Y(12), { size: 11, color: v.th.muted, halo: true });
+  label(v, v.tr('legChainLen'), ax.right, ax.Y(94), { size: 11, color: v.th.series[0], align: 'right' });
+  const lx = ax.right - measure(v, v.tr('legChainLen'), 11) - 6;
+  polyline(v, ax, [[ax.invX(lx - 18), 94], [ax.invX(lx), 94]], withAlpha(v.th.series[0]!, 0.7), { width: 1.8, dash: [7, 4] });
   const x0 = r.x + 16;
   const w = r.w - 32;
   let ty = r.y + r.h - infoH + 8;

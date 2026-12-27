@@ -1,6 +1,6 @@
 import { defineSimulation, drawCard, drawImageFit, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TaskSheet, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
-import { drawSphere, drawThermometer, elementBySymbol, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
-import { drawAttraction, drawForceChip, drawHBond, drawMolecule, drawPot, drawStrengthBars, drawTempPartials, forceColorIndex } from './draw';
+import { beakerProfile, drawLabBench, drawSphere, drawThermometer, drawVessel, elementBySymbol, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { drawAttraction, drawForceChip, drawHBond, drawMolecule, drawStrengthBars, drawTempPartials, forceColorIndex } from './draw';
 import {
   arrangeField,
   atomAt,
@@ -82,6 +82,8 @@ export default defineSimulation({
     ethanol: 'ethanol.webp',
     propan: 'propangasflasche.webp',
     iod: 'ampulle-iod.webp',
+    tisch: 'labortisch.webp',
+    platte: 'heizplatte.webp',
   },
   params: [
     {
@@ -265,6 +267,48 @@ export default defineSimulation({
       g.textAlign = o.align ?? 'left';
       g.textBaseline = o.base ?? 'alphabetic';
       g.fillText(t, x, y);
+      g.restore();
+    }
+
+    /** deckende Plakette hinter Text auf Fotos und Diagrammen */
+    function plate(x: number, y: number, w: number, h: number): void {
+      const g = surface.g;
+      g.save();
+      g.fillStyle = withAlpha(th().bg, 0.94);
+      roundRect(g, x, y, w, h, 6);
+      g.fill();
+      g.restore();
+    }
+
+    const textW = (text: string, size: number, weight = 600) => measureSubText(surface.g, text, { size, family: th().font, color: th().text, weight });
+
+    /**
+     * Eine lange Heizplatte: Foto in drei Teilen (linkes Ende, gestreckte Mitte, rechtes Ende mit Knopf),
+     * ohne Foto gezeichnet. `y` ist die Stellfläche der Gefäße.
+     */
+    function hotPlate(x: number, y: number, w: number, h: number, heat: number): void {
+      const g = surface.g;
+      const t = th();
+      const img = ctx.images.get('platte') as (CanvasImageSource & { width: number; height: number }) | null;
+      const top = y - h * 0.12;
+      if (img && img.width > 0) {
+        const k = h / img.height;
+        const a = img.width * 0.12;
+        const b = img.width * 0.22;
+        g.drawImage(img, 0, 0, a, img.height, x, top, a * k, h);
+        g.drawImage(img, a, 0, img.width - a - b, img.height, x + a * k - 0.5, top, w - (a + b) * k + 1, h);
+        g.drawImage(img, img.width - b, 0, b, img.height, x + w - b * k, top, b * k, h);
+      } else {
+        g.save();
+        g.fillStyle = mixColor(t.text, t.bg, 0.6);
+        roundRect(g, x, top, w, h, 8);
+        g.fill();
+        g.restore();
+      }
+      g.save();
+      g.fillStyle = withAlpha(t.series[1]!, 0.1 + 0.8 * Math.max(0, Math.min(1, heat)));
+      roundRect(g, x + w * 0.03, y - 1, w * 0.94, 3, 1.5);
+      g.fill();
       g.restore();
     }
 
@@ -576,7 +620,9 @@ export default defineSimulation({
       const hi = Math.ceil((Math.max(...all) + 15) / 50) * 50;
       const plot: Rect = { x: box.x + 52, y: box.y + 40, w: box.w - 70, h: box.h - (ser.lines.length > 1 ? 104 : 84) - legendExtra };
       const xs = ser.x;
-      const X = (v: number) => plot.x + ((v - xs[0]!) / Math.max(1, xs[xs.length - 1]! - xs[0]!)) * plot.w;
+      // Rand links: die Formeln der ersten Punkte stehen neben der Linie, nicht darauf
+      const padL = 42;
+      const X = (v: number) => plot.x + padL + ((v - xs[0]!) / Math.max(1, xs[xs.length - 1]! - xs[0]!)) * (plot.w - padL - 10);
       const Y = (v: number) => plot.y + plot.h - ((v - lo) / (hi - lo)) * plot.h;
       // Gitter und Achsen
       g.save();
@@ -614,9 +660,14 @@ export default defineSimulation({
         g.lineTo(plot.x + plot.w, Y(ROOM));
         g.stroke();
         g.restore();
-        label(tx('Raumtemperatur', 'room temperature'), plot.x + plot.w - 4, Y(ROOM) - 5, { align: 'right', size: 11, color: t.series[3] });
+        // bei einer Linie links, wo sie die Raumtemperatur nicht schneidet (fallend: unter der Strichlinie)
+        const first = SUBSTANCES[ser.lines[0]!.items[0]!].bp;
+        const single = ser.lines.length === 1;
+        const falling = single && first > ROOM;
+        label(tx('Raumtemperatur', 'room temperature'), single ? plot.x + 4 : plot.x + plot.w - 4, Y(ROOM) + (falling ? 13 : -5), { align: single ? 'left' : 'right', size: 11, color: t.series[3] });
       }
       const lineCols = [t.series[5]!, t.series[3]!, t.series[0]!, t.series[1]!];
+      const tags: (() => void)[] = [];
       ser.lines.forEach((ln, li) => {
         const col = ser.lines.length > 1 ? lineCols[li % 4]! : t.series[0]!;
         g.save();
@@ -651,12 +702,29 @@ export default defineSimulation({
           const sameF = ln.items.every((o) => SUBSTANCES[o].f === SUBSTANCES[ln.items[0]!].f);
           const dense = plot.w / ln.items.length < 44 && k % 2 === 1 && !sel;
           if (!sameF && !dense && (ser.lines.length === 1 || k === 0 || sel)) {
-            const right = x > plot.x + plot.w - 56;
-            formula(s.f, right ? x - 10 : x + 12, right ? y + 19 : y - 13, { size: 11.5, color: sel ? t.text : col, weight: sel ? 800 : 600, align: right ? 'right' : 'left' });
+            const size = 11.5;
+            const w = textW(idx(s.f), size, sel ? 800 : 600);
+            let tx0: number;
+            let base: number;
+            if (ser.lines.length > 1 && k === 0) {
+              tx0 = x - w - 11;
+              base = y + 4;
+            } else {
+              // steigende Linie: links über dem Punkt, sonst rechts darüber
+              const other = SUBSTANCES[ln.items[k + 1] ?? ln.items[k - 1]!].bp;
+              const rising = k + 1 < ln.items.length ? other > s.bp : s.bp > other;
+              tx0 = rising || x + 12 + w > plot.x + plot.w ? x - w - 8 : x + 10;
+              base = y - 11;
+            }
+            tags.push(() => {
+              plate(tx0 - 3, base - 11, w + 6, 16);
+              formula(s.f, tx0, base, { size, color: sel ? t.text : col, weight: sel ? 800 : 600 });
+            });
           }
           hits.push({ id: `pkt:${id}`, rect: { x: x - 12, y: y - 12, w: 24, h: 24 }, label: `${s.name[lang()]}: ${degC(s.bp)}` });
         });
       });
+      tags.forEach((draw) => draw());
       // Legende für mehrere Linien
       if (ser.lines.length > 1) {
         const perRow = Math.ceil(ser.lines.length / legendRows);
@@ -792,10 +860,13 @@ export default defineSimulation({
       }
       // Legende
       const ly = box.y + box.h - 14;
+      let flow = box.x + 18;
       (['vdw', 'dipole', 'hbond'] as Force[]).forEach((f, i) => {
-        const lx = box.x + 18 + i * Math.min(170, (box.w - 30) / 3);
+        const txt = wide ? FORCE_NAMES[f][lang()] : FORCE_LEGEND[f][lang()];
+        const lx = wide ? box.x + 18 + i * Math.min(170, (box.w - 30) / 3) : flow;
         drawForceChip(g, lx, ly - 4, FORCE_SHORT[f], forceCol(f), t.font);
-        label(wide ? FORCE_NAMES[f][lang()] : FORCE_LEGEND[f][lang()], lx + 14, ly, { size: 11 });
+        label(txt, lx + 14, ly, { size: 11 });
+        flow = lx + 14 + textW(txt, 11) + 20;
       });
       // rechte Spalte
       const colX = wide ? box.x + box.w + 10 : 8;
@@ -839,9 +910,13 @@ export default defineSimulation({
       const chartBottom = H - infoH - 34;
       const all = subs.map((s) => s.bp);
       if (p.rt) all.push(ROOM);
-      const lo = Math.floor((Math.min(...all, 0) - 10) / 50) * 50;
-      const hi = Math.ceil((Math.max(...all) + 10) / 50) * 50;
-      const Y = (v: number) => chartBottom - ((v - lo) / (hi - lo)) * (chartBottom - chartTop);
+      // Skala nutzt die ganze Fläche; unter und über den Balken bleibt Platz für die Zahlen
+      const min = Math.min(...all, 0);
+      const max = Math.max(...all, 0);
+      const padBottom = min < 0 ? 24 : 4;
+      const padTop = 22;
+      const unit = (chartBottom - chartTop - padBottom - padTop) / Math.max(1, max - min);
+      const Y = (v: number) => chartBottom - padBottom - (v - min) * unit;
       // Nulllinie und Raumtemperatur
       g.save();
       g.strokeStyle = t.axis;
@@ -851,7 +926,7 @@ export default defineSimulation({
       g.lineTo(W - 8, Y(0));
       g.stroke();
       g.restore();
-      label('0 °C', 10, Y(0) - 4, { size: 11 });
+      label('0 °C', 8, Y(0) - 4, { size: 11 });
       if (p.rt) {
         g.save();
         g.strokeStyle = withAlpha(t.series[3]!, 0.8);
@@ -861,7 +936,7 @@ export default defineSimulation({
         g.lineTo(W - 8, Y(ROOM));
         g.stroke();
         g.restore();
-        label(tx('20 °C', '20 °C'), W - 10, Y(ROOM) - 4, { size: 11, align: 'right', color: t.series[3] });
+        label('20 °C', 8, Y(ROOM) - 4, { size: 11, color: t.series[3] });
       }
       subs.forEach((s, i) => {
         const x = 8 + i * (colW + 8);
@@ -871,7 +946,9 @@ export default defineSimulation({
         moleculeIn(s, { x: x + 4, y: top + 26, w: colW - 8, h: picH - 20 }, { partials: true });
         label(`${ctx.fmt.fixed(massOf(s), 0)} g/mol`, x + 10, top + picH + 22, { size: 11.5, color: t.muted });
         chips(s, narrow ? x - 2 : x + colW - 80, narrow ? top + picH + 62 : top + picH + 18);
-        label(s.name[lang()], x + 10, top + picH + 42, { size: narrow ? 11 : 12, color: t.text, weight: 600 });
+        const nameSize = narrow ? 11 : 12;
+        const fit = Math.min(1, (colW - 14) / textW(s.name[lang()], nameSize));
+        label(s.name[lang()], x + (fit < 1 ? 7 : 10), top + picH + 42, { size: Math.max(9.5, nameSize * fit), color: t.text, weight: 600 });
         // Balken
         const bw = Math.min(60, colW * 0.4);
         const bx = x + colW / 2 - bw / 2;
@@ -927,27 +1004,30 @@ export default defineSimulation({
       const subs = evapSubs();
       const narrow = W < 600;
       const halfW = (W - 24) / 2;
-      // schmal: Gefäße etwas schmaler und nach links, damit die Thermometerzahlen rechts nicht abgeschnitten werden
-      const potW = Math.min(halfW * (narrow ? 0.5 : 0.6), 200);
-      // breit, aber niedrig: Gefäße etwas kleiner, damit die Erklärkarte unten mindestens einen ganzen Absatz fasst
-      const potH = Math.min(H * (narrow ? 0.38 : 0.5), 240, narrow ? Infinity : H - 64 - 150);
-      const potY = narrow ? 70 : 64;
-      let anyTwo = false;
+      const lines = evapLines();
+      // Gefäße so groß, wie es die Karte darunter erlaubt
+      const potW = Math.min(halfW * (narrow ? 0.54 : 0.6), 200);
+      const plateH = Math.max(54, Math.min(66, H * 0.11));
+      const potY = narrow ? 94 : 48;
+      const potH = Math.max(110, Math.min(H * (narrow ? 0.46 : 0.56), 260, H - potY - plateH - cardNeed(W - 16, lines) - 26));
+      const floor = potY + potH;
+      const plateBottom = floor + plateH * 0.88;
+      const cy = plateBottom + 16;
+      drawLabBench(g, { x: 8, y: 8, w: W - 16, h: cy - 14, top: plateBottom - 6, theme: t, image: ctx.images.get('tisch') as (CanvasImageSource & { width: number; height: number }) | null });
+      hotPlate(12, floor, W - 24, plateH, (p.temp - 20) / 130);
+      const heading = `${tx('Heizplatte', 'Hot plate')}: ${degC(p.temp)}`;
+      const headW = textW(heading, 13, 700);
+      plate(W / 2 - headW / 2 - 8, 12, headW + 16, 22);
+      label(heading, W / 2, 28, { align: 'center', size: 13, color: t.text, weight: 700 });
       ([0, 1] as const).forEach((i) => {
         const s = subs[i];
         const st = evap[i];
         const cx = 8 + i * (halfW + 8) + halfW / 2;
-        const x = cx - potW / 2 + (narrow ? -14 : -16);
-        formula(s.f, x, potY - 34, { size: 15 });
-        label(s.name[lang()], x, potY - 16, { size: 12, color: t.muted });
+        const x = cx - potW / 2 - (narrow ? 13 : 16);
         const level = levelOf(st);
-        const ly = potY + potH - level * potH;
-        // Flüssigkeit
+        // Becherglas mit Flüssigkeit
         const col = liquidColor(t, s.id === 'h2o' ? 0 : s.id === 'aceton' || s.id === 'ethanol' || s.id === 'propanol' ? 5 : 3);
-        g.save();
-        g.fillStyle = withAlpha(col, 0.55);
-        g.fillRect(x + 2, ly, potW - 4, potY + potH - ly - 2);
-        g.restore();
+        drawVessel(g, beakerProfile(potH, potW), { x: x + potW / 2, y: floor, theme: t, fillHeight: level * potH, liquid: withAlpha(col, 0.55) });
         // Teilchen der Flüssigkeit, dicht gepackt, zittern mit der Temperatur
         const per = 10;
         const n = st.liquid;
@@ -960,7 +1040,7 @@ export default defineSimulation({
           const row = Math.floor(k / per);
           const c = k % per;
           const px = x + 5 + cell * (c + 0.5) + (row % 2 ? cell * 0.25 : 0) + Math.sin(time * 6 + k * 1.7) * amp;
-          const py = potY + potH - rowH * (row + 0.5) + Math.cos(time * 5 + k * 2.1) * amp;
+          const py = floor - rowH * (row + 0.5) - 1 + Math.cos(time * 5 + k * 2.1) * amp;
           drawSphere(g, px, py, pr, mixColor(forceCol(mainForce(s)), t.bg, 0.15), { dark: t.dark });
         }
         // Blasen
@@ -970,7 +1050,7 @@ export default defineSimulation({
           g.fillStyle = withAlpha(t.bg, 0.7);
           g.lineWidth = 1.2;
           g.beginPath();
-          g.arc(x + b.x * potW, potY + potH - b.y * potH, Math.max(3, b.r * potH), 0, Math.PI * 2);
+          g.arc(x + b.x * potW, floor - b.y * potH, Math.max(3, b.r * potH), 0, Math.PI * 2);
           g.fill();
           g.stroke();
           g.restore();
@@ -978,25 +1058,36 @@ export default defineSimulation({
         // Gasteilchen
         for (const q of st.gas) {
           const gx = x + q.x * potW;
-          const gy = potY + potH - q.y * potH;
+          const gy = floor - q.y * potH;
           g.save();
           g.globalAlpha = 0.9;
           drawSphere(g, gx, gy, pr, mixColor(forceCol(mainForce(s)), t.bg, 0.15), { dark: t.dark });
           g.restore();
         }
-        drawPot(g, x, potY, potW, potH, t, (p.temp - 20) / 130);
-        // Thermometer
-        drawThermometer(g, { x: x + potW + 22, top: potY - 10, bottom: potY + potH, theme: t, lang: lang(), value: st.t, min: 0, max: 150, labelStep: 50, step: 10 });
+        // Name auf Plakette über dem Gefäß (nach den Teilchen, damit Dampf nicht darüber liegt)
+        const fw = textW(idx(s.f), 15, 700);
+        const nw = textW(s.name[lang()], 12);
+        const nameY = narrow ? 52 : 28;
+        const nx = Math.max(12, x - 4);
+        // zu breit für die Spalte: Name unter die Formel
+        const stacked = fw + nw + 20 > halfW;
+        plate(nx - 4, nameY - 16, stacked ? Math.max(fw, nw) + 8 : fw + nw + 16, stacked ? 38 : 22);
+        formula(s.f, nx, nameY, { size: 15 });
+        label(s.name[lang()], stacked ? nx : nx + fw + 8, stacked ? nameY + 17 : nameY, { size: 12, color: t.muted });
+        // Thermometer (mit Hinterlegung, damit die Zahlen vor den Fliesen lesbar sind)
+        const thX = x + potW + 20;
+        plate(thX - 17, potY - 16, 50, potH + 20);
+        drawThermometer(g, { x: thX, top: potY - 10, bottom: floor, theme: t, lang: lang(), value: st.t, min: 0, max: 150, labelStep: 50, step: 10 });
         // Siedetemperatur-Marke
         if (s.bp >= 0 && s.bp <= 150) {
           // gleiche Skala wie im Kern-Thermometer: Röhrchenbreite, Kugel, Skalenenden
           const thTop = potY - 10;
           const thH = potH + 10;
           const tw = Math.max(6, Math.min(14, thH * 0.05));
-          const s0 = potY + potH - tw * 0.95 * 2.2;
+          const s0 = floor - tw * 0.95 * 2.2;
           const s1 = thTop + tw;
           const tY = s0 + (s.bp / 150) * (s1 - s0);
-          const tx0 = x + potW + 22 - tw / 2;
+          const tx0 = thX - tw / 2;
           g.save();
           g.fillStyle = t.series[1]!;
           g.beginPath();
@@ -1007,33 +1098,38 @@ export default defineSimulation({
           g.fill();
           g.restore();
         }
+        // Zustand und Siedetemperatur auf einer Plakette vor der Heizplatte
         const word = evapWord(i);
         const boiling = isBoiling(s, st, p.temp);
-        // Zustandszeile: passt sie nicht in die Spalte, steht sie zweizeilig (Temperatur / Wort)
         const stateTxt = st.liquid > 0 ? `${degC(st.t)} · ${word}` : word;
-        g.font = `700 13px ${t.font}`;
-        const two = st.liquid > 0 && g.measureText(stateTxt).width > halfW - 12;
-        if (two) {
-          anyTwo = true;
-          label(degC(st.t), x, potY + potH + 34, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
-          label(word, x, potY + potH + 49, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
-        } else label(stateTxt, x, potY + potH + 34, { size: 13, color: boiling ? t.series[1] : t.text, weight: 700 });
-        const dy2 = two ? 14 : 0;
-        label(`${tx('Siedetemperatur', 'boiling point')} ${degC(s.bp)}`, x, potY + potH + 52 + dy2, { size: 11.5 });
+        const bpTxt = `${tx('Siedetemperatur', 'boiling point')} ${degC(s.bp)}`;
+        const plW = Math.min(halfW - 2, Math.max(textW(stateTxt, 13, 700), textW(bpTxt, 11.5) + 12) + 14);
+        const py0 = floor + 8;
+        plate(cx - plW / 2, py0, plW, 38);
+        const style = { size: 13, color: boiling ? t.series[1] : t.text, weight: 700, align: 'center' as const };
+        const fit = Math.min(1, (plW - 8) / textW(stateTxt, 13, 700));
+        label(stateTxt, cx, py0 + 16, { ...style, size: Math.max(11, 13 * fit) });
+        label(bpTxt, cx + 6, py0 + 32, { size: 11.5, color: t.muted, align: 'center' });
+        const mx = cx + 6 - textW(bpTxt, 11.5) / 2 - 4;
         g.save();
         g.fillStyle = t.series[1]!;
         g.beginPath();
-        g.moveTo(x - 2, potY + potH + 48 + dy2);
-        g.lineTo(x - 9, potY + potH + 43 + dy2);
-        g.lineTo(x - 9, potY + potH + 53 + dy2);
+        g.moveTo(mx, py0 + 28);
+        g.lineTo(mx - 7, py0 + 23);
+        g.lineTo(mx - 7, py0 + 33);
         g.closePath();
-        if (!narrow) g.fill();
+        g.fill();
         g.restore();
       });
-      label(`${tx('Heizplatte', 'Hot plate')}: ${degC(p.temp)}`, W / 2, 20, { align: 'center', size: 13, color: t.text, weight: 700 });
-      const [a, b] = subs;
+      card({ x: 8, y: cy, w: W - 16, h: H - cy - 8 }, tx('Verdunsten und Sieden', 'Evaporation and boiling'), lines, t.series[1]);
+    }
+
+    /** Textzeilen der Karte in der Ansicht „Verdampfen“ */
+    function evapLines(): Line[] {
+      const t = th();
+      const [a, b] = evapSubs();
       const both = [isBoiling(a, evap[0], p.temp), isBoiling(b, evap[1], p.temp)];
-      const lines: Line[] = [
+      const out: Line[] = [
         {
           text: tx(
             'Beim Sieden bilden sich Dampfblasen in der Flüssigkeit. Die Temperatur steigt dabei nicht weiter – die Energie wird gebraucht, um die Moleküle voneinander zu lösen.',
@@ -1042,9 +1138,8 @@ export default defineSimulation({
         },
         { text: tx('Die Moleküle bleiben dabei ganz: Nur die Kräfte zwischen ihnen werden überwunden.', 'The molecules stay intact: only the forces between them are overcome.'), color: t.muted },
       ];
-      if (both[0] !== both[1]) lines.unshift({ text: tx('Gleiche Heizplatte, verschiedene Stoffe: Nur einer siedet.', 'Same hot plate, different substances: only one boils.'), bold: true });
-      const cy = potY + potH + 62 + (anyTwo ? 14 : 0);
-      card({ x: 8, y: cy, w: W - 16, h: H - cy - 8 }, tx('Verdunsten und Sieden', 'Evaporation and boiling'), lines, t.series[1]);
+      if (both[0] !== both[1]) out.unshift({ text: tx('Gleiche Heizplatte, verschiedene Stoffe: Nur einer siedet.', 'Same hot plate, different substances: only one boils.'), bold: true });
+      return out;
     }
 
     /* -------------------------------------------------------------- */
