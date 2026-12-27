@@ -8487,3 +8487,14 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original.
 | `konfidenzintervall` | `jar` | `src/assets/sims/konfidenzintervall/urne.webp` (aus `baumdiagramm/urne.webp`) | 1000 × 886 | Spiel: Urne mit den Ja-/Nein-Antworten | gezeichnetes Glas |
 | `konfidenzintervall` | `clipboard` | `src/assets/sims/konfidenzintervall/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 512 × 384 | Spiel und Üben (Umfrage, Prüfung) | gezeichnetes Klemmbrett |
 | `konfidenzintervall` | `dice` | `src/assets/sims/konfidenzintervall/wuerfel.webp` (aus `verteilungen/wuerfel.webp`) | wie dort | Üben: Würfelaufgabe | gezeichnete Würfel |
+
+## Biologie: Osmose (`osmose`, 26.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 192.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `osmose` | `beaker` | `src/assets/sims/osmose/becherglas.webp` (aus `teilchenmodell/becherglas.webp`) | 816 × 1000 | Kartoffel-Versuch: sechs Becher | gezeichnetes Glas |
+| `osmose` | `cucumber` | `src/assets/sims/osmose/gurke.webp` (aus `naehrstoffe/gurke.webp`) | 384 × 384 | Alltag: Gurkenscheiben mit Salz | gezeichnete Scheiben |
+| `osmose` | `bag` | `src/assets/sims/osmose/infusionsbeutel.webp` (aus `konzentration/infusionsbeutel.webp`) | 384 × 640 | Alltag: Infusion | gezeichneter Beutel |
+| `osmose` | `sea` | `src/assets/sims/osmose/meer.webp` (aus `treibhauseffekt/meer.webp`) | 480 × 320 | Alltag: Meerwasser (Hintergrund) | einfarbiger Hintergrund |
