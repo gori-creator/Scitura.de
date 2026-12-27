@@ -12,6 +12,7 @@ import {
   chromosomePoses,
   extent,
   innerSister,
+  BUD,
   isPinch,
   LENGTH,
   lerp,
@@ -75,7 +76,11 @@ function shapePath(g: CanvasRenderingContext2D, f: Frame, shape: Ellipse | Pinch
   const from = a.pos - a.along;
   const to = b.pos + b.along;
   const neck = (shape.neck * (a.half + b.half)) / 2;
+  const uneven = Math.min(a.half, b.half) < BUD * Math.max(a.half, b.half);
+  const round = (s: typeof a, w: number) => s.half * Math.sqrt(Math.max(0, 1 - ((w - s.pos) / s.along) ** 2));
   const half = (w: number): number => {
+    // Knospe: beide Umrisse vereinigt, dazwischen ein schmaler werdender Hals
+    if (uneven) return Math.max(round(a, w), round(b, w), w > a.pos && w < b.pos ? shape.neck * 0.9 * Math.min(a.half, b.half) : 0);
     if (w <= a.pos) return a.half * Math.sqrt(Math.max(0, 1 - ((w - a.pos) / a.along) ** 2));
     if (w >= b.pos) return b.half * Math.sqrt(Math.max(0, 1 - ((w - b.pos) / b.along) ** 2));
     const lo = w < shape.split;
@@ -128,6 +133,7 @@ function organelles(v: BioView, f: Frame, cell: Body): void {
   const list = isPinch(cell.shape) ? [cell.shape.a, cell.shape.b] : [cell.shape];
   list.forEach((e, k) => {
     const r = Math.min(e.rx, e.ry);
+    if (r < 0.4) return;
     for (const [ang, rot] of [
       [2.3, 0.6],
       [-2.2, -0.5],
@@ -194,7 +200,7 @@ function envelope(v: BioView, f: Frame, x: number, y: number, rx: number, ry: nu
   for (let i = 0; i < pieces; i++) {
     const a0 = (i / pieces) * Math.PI * 2 + broken * 0.3;
     const a1 = ((i + 1) / pieces) * Math.PI * 2 - broken * 0.3 + (broken < 0.02 ? 0.02 : 0);
-    const out = broken * (0.08 + 0.05 * (i % 3));
+    const out = broken * (0.08 + 0.05 * (i % 3)) * Math.min(1, rx * 1.4);
     const mid = (a0 + a1) / 2;
     g.beginPath();
     g.ellipse(px + Math.cos(mid) * out * f.u, py + Math.sin(mid) * out * f.u, rx * f.u, ry * f.u, 0, a0, a1);

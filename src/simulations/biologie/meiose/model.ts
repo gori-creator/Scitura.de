@@ -205,7 +205,7 @@ const PAIR_Y: Record<Pair, number> = { lang: -0.24, kurz: 0.36 };
 /** Abstand der Homologen in der Metaphase I */
 const PAIR_X = 0.14;
 /** Lage der Chromosomen nebeneinander (quer) in der Meiose II */
-const ROW_X: Record<Pair, number> = { lang: -0.18, kurz: 0.31 };
+const ROW_X: Record<Pair, number> = { lang: -0.22, kurz: 0.35 };
 
 interface II {
   /** Zellmitte nach der Meiose I */
@@ -253,7 +253,7 @@ export function chromosomePoses(t: number, co: boolean, kind: Kind = 'sp', sides
       const meet = smooth(t, 13, 19);
       const line = smooth(t, 23, 30);
       const e1 = smooth(t, T_SPLIT1, 47);
-      const pairSpot = { x: side * 0.135 + (pair === 'lang' ? -0.2 : 0.22), y: pair === 'lang' ? -0.14 : 0.22 };
+      const pairSpot = { x: side * 0.135 + (pair === 'lang' ? -0.24 : 0.26), y: pair === 'lang' ? -0.18 : 0.28 };
       let x = lerp(lerp(st.x, pairSpot.x, meet), bx, line);
       let y = lerp(lerp(st.y, pairSpot.y, meet), by, line);
       let angle = st.a * (1 - meet);
@@ -284,6 +284,8 @@ export function chromosomePoses(t: number, co: boolean, kind: Kind = 'sp', sides
         const late = smooth(t, 82, 90);
         const fit = kind === 'ei' && side === -1 && k === 0 ? lerp(1, 0.5, e2) : 1;
         const tx = two.cx + ROW_X[pair] * two.scale * fit;
+        // im zweiten Polkörperchen: mittig, bis es sich ganz abgelöst hat
+        const lag = kind === 'ei' && side === -1 && k === 0 ? 0.21 * (1 - smooth(t, T_DIV2, 95)) : 0;
         const s = scale * fit * lerp(1, 0.9, late);
         // zu Beginn liegen die Schwestern nebeneinander wie im Chromosom
         out.push({
@@ -291,7 +293,7 @@ export function chromosomePoses(t: number, co: boolean, kind: Kind = 'sp', sides
           origin,
           chromatids: [c],
           x: lerp(x, tx, e2),
-          y: lerp(y + dir * 0.045 * scale, two.end[k], e2),
+          y: lerp(y + dir * 0.045 * scale, two.end[k] + lag, e2),
           angle,
           len: s,
           thick: s,
@@ -390,6 +392,9 @@ interface Target {
   role: Body['role'];
 }
 
+/** Unter diesem Verhältnis der Breiten gilt eine Hälfte als Knospe (Polkörperchen) */
+export const BUD = 0.6;
+
 /** Teilung von `p` entlang `axis` in zwei Zellen (`a` in negativer Richtung). */
 export function divide(p: Ellipse, role: Body['role'], axis: 'x' | 'y', a: Target, b: Target, k: number, neckU: number, sep: number): Body[] {
   if (k <= 0 && neckU <= 0) return [{ role, shape: p }];
@@ -400,9 +405,11 @@ export function divide(p: Ellipse, role: Body['role'], axis: 'x' | 'y', a: Targe
   const B = x ? p.ry : p.rx;
   const s = c + a.along - b.along;
   const make = (t: Target, dir: -1 | 1): Ellipse => {
-    const pos = lerp(lerp(c, s + dir * t.along, k), t.end, sep);
-    const along = lerp(A, t.along, k);
-    const half = lerp(B, t.cross, k);
+    // Ein Polkörperchen wächst klein aus dem Rand heraus, statt aus der halben Zelle zu schrumpfen.
+    const bud = t.cross < BUD * B && t.role === 'pk' && role === 'ei';
+    const pos = lerp(lerp(bud ? c + dir * (A - t.along) : c, s + dir * t.along, k), t.end, sep);
+    const along = bud ? t.along : lerp(A, t.along, k);
+    const half = bud ? t.cross : lerp(B, t.cross, k);
     return x ? { x: pos, y: cross, rx: along, ry: half } : { x: cross, y: pos, rx: half, ry: along };
   };
   const ea = make(a, -1);
@@ -449,7 +456,8 @@ export function cellsAt(t: number, kind: Kind): Body[] {
       a = { along: 0.23, cross: 0.29, end: -0.27, role: 'pk' };
       b = { ...a, end: 0.27 };
     }
-    const parts = divide(p, body.role, 'y', a, b, k, neck, sep);
+    // das zweite Polkörperchen wölbt sich mit den ankommenden Chromatiden vor
+    const parts = divide(p, body.role, 'y', a, b, egg && i === 0 ? smooth(t, T_SPLIT2, 80) : k, neck, sep);
     // Spermienzellen: aus der runden Zelle wird ein kleiner Kopf
     const m = egg ? 0 : smooth(t, 92, 99);
     if (m <= 0) return parts;

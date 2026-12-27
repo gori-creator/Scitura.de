@@ -83,7 +83,7 @@ export function drawFaultView(v: BioView, r: Rect, s: FaultState): void {
     T(v, 'nach der Befruchtung', 'after fertilisation'),
   ];
   names.forEach((n, i) => {
-    if (narrow) label(v, n, inner.x + 14, top + rh * i + 9, { size: 12, color: v.th.muted });
+    if (narrow) label(v, n, inner.x + 14, top + rh * i + 9, { size: 12, color: v.th.muted, halo: true });
     else paragraph(v, n, inner.x + 14, yc(i) - 9, label0 - 16, { size: 13, color: v.th.muted, maxH: 36 });
   });
   const gx = (i: number) => x0 + col * (i + 0.5);
@@ -100,7 +100,7 @@ export function drawFaultView(v: BioView, r: Rect, s: FaultState): void {
   res.first.forEach((units, k) => cell(v, mx[k]!, yc(1), rad, units, true, !s.hidden && m1));
   res.gametes.forEach((units, i) => {
     cell(v, gx(i), yc(2), rad, units, false, !s.hidden && kurz(units) !== 1);
-    cell(v, gx(i), yc(3), rad, units, false, kurz(units) !== 1, true);
+    cell(v, gx(i), yc(3), rad, units, false, !s.hidden && kurz(units) !== 1, true);
     const n = units.length;
     const z = zygoteCount(units);
     const tag = (text: string, y: number) => label(v, s.hidden ? '?' : text, gx(i), y, { size: 12.5, weight: 700, align: 'center', halo: true });
@@ -108,12 +108,9 @@ export function drawFaultView(v: BioView, r: Rect, s: FaultState): void {
     tag(z === 4 ? '2n' : z > 4 ? '2n + 1' : '2n − 1', yc(3) + rad + 10);
   });
   // Stelle des Fehlers
-  const fx = m1 ? root : mx[0]!;
-  const fy = m1 ? (yc(0) + yc(1)) / 2 : (yc(1) + yc(2)) / 2;
-  const what = m1 ? T(v, 'Paar trennt sich nicht', 'pair does not separate') : T(v, 'Chromatiden trennen sich nicht', 'chromatids do not separate');
-  // am Handy rechts neben die Zeilenüberschrift, sonst neben die fehlerhafte Verzweigung
-  if (narrow) label(v, what, inner.x + inner.w - 12, top + rh * (m1 ? 1 : 2) + 9, { size: 12, weight: 700, align: 'right', halo: true });
-  else label(v, what, m1 ? fx + 8 : Math.max(inner.x + 10, fx - 40), fy, { size: 12.5, weight: 700, halo: true });
+  const what = narrow ? T(v, '← Fehler', '← error') : m1 ? T(v, '← Paar trennt sich nicht', '← pair does not separate') : T(v, '← Chromatiden trennen sich nicht', '← chromatids do not separate');
+  // rechts neben die Zelle, in der die Trennung ausbleibt
+  label(v, what, (m1 ? root : mx[0]!) + rad + 8, m1 ? yc(0) : yc(1), { size: 12.5, weight: 700, color: v.th.series[3]!, halo: true });
   const ty = inner.y + inner.h - foot + 8;
   const text = s.hidden
     ? T(v, 'Zähle die kurzen Chromosomen: Welche Keimzellen weichen ab, und was folgt nach der Befruchtung?', 'Count the short chromosomes: which gametes differ, and what follows after fertilisation?')

@@ -118,7 +118,7 @@ function buildTask(n: number): QuizTask {
     case 8:
       return choice(
         'advanced',
-        L('Warum ist die Meiose II keine zweite Verdopplung und Halbierung des Satzes?', 'Why does meiosis II not halve the chromosome set again?'),
+        L('Warum halbiert die Meiose II den Chromosomensatz nicht noch einmal?', 'Why does meiosis II not halve the chromosome set again?'),
         L('Es werden nur die Schwesterchromatiden getrennt; jede Zelle behält n Chromosomen.', 'Only the sister chromatids separate; each cell keeps n chromosomes.'),
         [L('In der Meiose II trennen sich die homologen Chromosomen.', 'The homologous chromosomes separate in meiosis II.'), L('Vor der Meiose II wird die DNA noch einmal verdoppelt.', 'The DNA is copied again before meiosis II.'), L('Die Zellen teilen sich nicht wirklich.', 'The cells do not actually divide.')],
         L('Der Satz wurde in der Meiose I halbiert. Die Meiose II verteilt die Chromatiden, wie die Mitose.', 'The set was halved in meiosis I. Meiosis II distributes the chromatids, like mitosis.'),
