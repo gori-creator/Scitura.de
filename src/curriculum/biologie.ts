@@ -33,7 +33,21 @@ export const biologie: Subject = {
         ]),
         topic('stofftransport', L('Membran und Stofftransport', 'Membranes and transport'), [
           // Nr. 2
-          planned('osmose', L('Osmose: Wasser wandert durch die Membran', 'Osmosis: water moves through the membrane'), [9, 12]),
+          {
+            id: 'osmose',
+            status: 'ready',
+            slug: L('osmose', 'osmosis'),
+            title: L('Osmose: Wasser wandert durch die Membran', 'Osmosis: water moves through the membrane'),
+            summary: L(
+              'Wasserteilchen gehen durch eine teildurchlässige Membran in beide Richtungen. Zwiebelzelle in Zuckerlösung (Plasmolyse), rote Blutkörperchen in Salzlösung, Kartoffel-Versuch mit isotonischer Konzentration, Beispiele aus dem Alltag und Aufgaben.',
+              'Water particles cross a partially permeable membrane in both directions. Onion cell in sugar solution (plasmolysis), red blood cells in salt solution, potato experiment with the isotonic concentration, everyday examples and tasks.',
+            ),
+            keywords: L(
+              ['Osmose', 'Diffusion', 'Membran', 'Plasmolyse', 'Turgor', 'Hämolyse', 'isotonisch', 'osmotischer Druck', 'Kartoffel'],
+              ['osmosis', 'diffusion', 'membrane', 'plasmolysis', 'turgor', 'haemolysis', 'isotonic', 'osmotic pressure', 'potato'],
+            ),
+            grades: [9, 12],
+          },
         ]),
       ],
     }),
