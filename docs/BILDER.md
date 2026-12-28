@@ -8551,3 +8551,13 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `fotosynthese-faktoren` | `bench` | `src/assets/sims/fotosynthese-faktoren/labortisch.webp` (aus `zellatmung-fotosynthese/labortisch.webp`) | 1600 × 1000 | Versuch: Hintergrund | gezeichneter Labortisch |
 | `fotosynthese-faktoren` | `weed` | `src/assets/sims/fotosynthese-faktoren/wasserpest.webp` (aus `zellatmung-fotosynthese/wasserpest.webp`) | 384 × 640 | Versuch: Wasserpest im Becherglas | gezeichnete Sprosse |
 | `fotosynthese-faktoren` | `leaf` | `src/assets/sims/fotosynthese-faktoren/blatt.webp` (aus `binaerbaum/blatt.webp`) | 384 × 384 | Licht, CO₂, Temperatur, Was begrenzt?: Blatt | gezeichnetes Blatt |
+
+## Biologie: Herz und Blutkreislauf (`herz-kreislauf`, 27.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 204. Herz, Klappen, Kreislauf, Gefäße, Zellen und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `herz-kreislauf` | `body` | `src/assets/sims/herz-kreislauf/koerper.webp` (aus `druck/koerper-kreislauf.webp`) | 512 × 1024 | Zwei Kreisläufe, Belastung: Körper mit Blutgefäßen | Belastung: gezeichneter Körperumriss; Zwei Kreisläufe: Karte ohne Bild |
+| `herz-kreislauf` | `cuff` | `src/assets/sims/herz-kreislauf/blutdruckmessgeraet.webp` (aus `druck/blutdruckmessgeraet.webp`) | 512 × 384 | Blutgefäße: Arterie | nur Text |
+| `herz-kreislauf` | `cells` | `src/assets/sims/herz-kreislauf/blutkoerperchen.webp` (aus `potenzgesetze/blutkoerperchen.webp`) | 512 × 512 | Blutgefäße: Kapillare | nur Text; Blutkörperchen sind im Längsschnitt gezeichnet |
