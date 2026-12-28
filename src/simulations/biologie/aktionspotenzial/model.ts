@@ -4,6 +4,8 @@
  * Tempofaktor 3 für etwa 16 °C). Spannung in mV, Zeit in ms, Reiz in µA/cm².
  */
 
+import type { NaGate } from '../../../sim-core/bio';
+
 /* ---------- Ruhepotenzial ---------- */
 
 /** RT/F bei 37 °C in mV */
@@ -192,8 +194,7 @@ export function phaseAt(s: readonly Sample[], t: number): PhaseId {
   return cur;
 }
 
-/** Zustand der spannungsgesteuerten Na⁺-Kanäle: geschlossen, offen, inaktiviert */
-export type NaGate = 'zu' | 'offen' | 'inaktiv';
+/** Zustand der spannungsgesteuerten Na⁺-Kanäle */
 export const naGate = (x: Sample): NaGate => (x.h > 0.15 && x.m ** 3 * x.h > 0.015 ? 'offen' : x.h < 0.35 ? 'inaktiv' : 'zu');
 /** K⁺-Kanäle offen? */
 export const kOpen = (x: Sample): boolean => x.n ** 4 > 0.05;

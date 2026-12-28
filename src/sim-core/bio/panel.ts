@@ -135,7 +135,7 @@ export function chart(v: PanelView, r: Rect, o: ChartOptions): Axes {
   g.lineTo(right + 4, bottom);
   g.stroke();
   // Nulllinie, wenn es negative Werte gibt
-  if (y0 < 0) {
+  if (y0 < 0 && o.y1 >= 0) {
     g.beginPath();
     g.moveTo(left, Y(0));
     g.lineTo(right, Y(0));

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <path d="M136 6V24C136 44 66 40 60 72C58 90 70 98 88 98H232C250 98 262 90 260 72C254 40 184 44 184 24V6Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+  <circle cx="104" cy="70" r="13" fill="none" stroke="currentColor" stroke-width="4" />
+  <circle cx="142" cy="60" r="13" fill="none" stroke="currentColor" stroke-width="4" />
+  <circle cx="182" cy="72" r="13" fill="none" stroke="currentColor" stroke-width="4" />
+  <circle cx="220" cy="64" r="13" fill="none" stroke="currentColor" stroke-width="4" />
+  <circle cx="112" cy="114" r="4.5" fill="currentColor" />
+  <circle cx="140" cy="124" r="4.5" fill="currentColor" />
+  <circle cx="164" cy="112" r="4.5" fill="currentColor" />
+  <circle cx="192" cy="122" r="4.5" fill="currentColor" />
+  <circle cx="216" cy="112" r="4.5" fill="currentColor" />
+  <path d="M10 148H82M112 148H146M176 148H210M240 148H310" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+  <rect x="85" y="134" width="24" height="28" rx="7" fill="currentColor" fill-opacity="0.65" />
+  <rect x="149" y="134" width="24" height="28" rx="7" fill="currentColor" fill-opacity="0.65" />
+  <rect x="213" y="134" width="24" height="28" rx="7" fill="currentColor" fill-opacity="0.65" />
+</svg>

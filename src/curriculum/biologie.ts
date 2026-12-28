@@ -242,7 +242,21 @@ export const biologie: Subject = {
       topics: [
         topic('erregungsleitung', L('Erregung und Übertragung', 'Excitation and transmission'), [
           // Nr. 12
-          planned('synapse', L('Synapse', 'Synapse'), [9, 13]),
+          {
+            id: 'synapse',
+            status: 'ready',
+            slug: L('synapse', 'synapse'),
+            title: L('Synapse', 'Synapse'),
+            summary: L(
+              'Verfolge ein Signal in sieben Schritten von der Nervenzelle zum Muskel. Mit Karten zum Ordnen, EPSP und IPSP, Verrechnung, Giften und Medikamenten und Aufgaben.',
+              'Follow a signal in seven steps from the nerve cell to the muscle. With cards to put in order, EPSP and IPSP, summation, poisons and medicines and tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Synapse', 'Nervenzelle', 'Endknöpfchen', 'synaptischer Spalt', 'Botenstoff', 'Neurotransmitter', 'Acetylcholin', 'Vesikel', 'Rezeptor', 'motorische Endplatte', 'EPSP', 'IPSP', 'Summation', 'Verrechnung', 'Axonhügel', 'Curare', 'Botulinumtoxin', 'Atropin', 'Nikotin', 'Acetylcholin-Esterase'],
+              ['synapse', 'nerve cell', 'terminal button', 'synaptic cleft', 'transmitter', 'neurotransmitter', 'acetylcholine', 'vesicle', 'receptor', 'neuromuscular junction', 'EPSP', 'IPSP', 'summation', 'axon hillock', 'curare', 'botulinum toxin', 'atropine', 'nicotine', 'acetylcholinesterase'],
+            ),
+          },
           // Nr. 11
           {
             id: 'aktionspotenzial',
