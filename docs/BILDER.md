@@ -8525,3 +8525,68 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `osmose` | `cucumber` | `src/assets/sims/osmose/gurke.webp` (aus `naehrstoffe/gurke.webp`) | 384 × 384 | Alltag: Gurkenscheiben mit Salz | gezeichnete Scheiben |
 | `osmose` | `bag` | `src/assets/sims/osmose/infusionsbeutel.webp` (aus `konzentration/infusionsbeutel.webp`) | 384 × 640 | Alltag: Infusion | gezeichneter Beutel |
 | `osmose` | `sea` | `src/assets/sims/osmose/meer.webp` (aus `treibhauseffekt/meer.webp`) | 480 × 320 | Alltag: Meerwasser (Hintergrund) | einfarbiger Hintergrund |
+
+## Biologie: Enzyme (`enzyme`, 27.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 202. Enzyme, Substrat, Wasserbad, Tüpfelplatte, Körperumriss und Kurven zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `enzyme` | `bench` | `src/assets/sims/enzyme/labortisch.webp` (aus `zellatmung-fotosynthese/labortisch.webp`) | 1600 × 1000 | Temperatur und Versuch: Hintergrund | gezeichneter Labortisch |
+| `enzyme` | `rack` | `src/assets/sims/enzyme/staender.webp` (aus `zellatmung-fotosynthese/staender.webp`) | 640 × 443 | Versuch: Reagenzglasständer | gezeichneter Ständer |
+| `enzyme` | `potato` | `src/assets/sims/enzyme/kartoffel.webp` (aus `naehrstoffe/kartoffel.webp`) | 384 × 384 | Versuch: Lebensmittel mit Stärke | gezeichnete Kartoffel |
+| `enzyme` | `bread` | `src/assets/sims/enzyme/brot.webp` (aus `naehrstoffe/brot.webp`) | 384 × 384 | Versuch: Lebensmittel mit Stärke | gezeichnete Brotscheibe |
+| `enzyme` | `milk` | `src/assets/sims/enzyme/milch.webp` (aus `kohlenhydrate/milch.webp`) | 384 × 384 | Schlüssel und Schloss: Milchzucker | gezeichnetes Glas Milch |
+| `enzyme` | `malt` | `src/assets/sims/enzyme/malz.webp` (aus `kohlenhydrate/malz.webp`) | 384 × 384 | Schlüssel und Schloss: Malzzucker | gezeichnete Körner |
+| `enzyme` | `sugar` | `src/assets/sims/enzyme/zuckerwuerfel.webp` (aus `kohlenhydrate/zuckerwuerfel.webp`) | 400 × 400 | Schlüssel und Schloss: Haushaltszucker | gezeichneter Würfel |
+| `enzyme` | `eggRaw` | `src/assets/sims/enzyme/eiklar.webp` (aus `proteine/eiklar.webp`) | 384 × 384 | Temperatur: Eiklar roh | gezeichnetes rohes Ei |
+| `enzyme` | `eggSet` | `src/assets/sims/enzyme/ei-gekocht.webp` (aus `proteine/ei-gekocht.webp`) | 384 × 384 | Temperatur: Eiklar gestockt | gezeichnetes gestocktes Ei |
+
+## Biologie: Fotosynthese: Licht, CO₂ und Temperatur (`fotosynthese-faktoren`, 27.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 203. Lampe, Becherglas, Stoppuhr, Sonne, Blattquerschnitt, Moleküle, Gewächshaus und Tomatenpflanzen zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `fotosynthese-faktoren` | `bench` | `src/assets/sims/fotosynthese-faktoren/labortisch.webp` (aus `zellatmung-fotosynthese/labortisch.webp`) | 1600 × 1000 | Versuch: Hintergrund | gezeichneter Labortisch |
+| `fotosynthese-faktoren` | `weed` | `src/assets/sims/fotosynthese-faktoren/wasserpest.webp` (aus `zellatmung-fotosynthese/wasserpest.webp`) | 384 × 640 | Versuch: Wasserpest im Becherglas | gezeichnete Sprosse |
+| `fotosynthese-faktoren` | `leaf` | `src/assets/sims/fotosynthese-faktoren/blatt.webp` (aus `binaerbaum/blatt.webp`) | 384 × 384 | Licht, CO₂, Temperatur, Was begrenzt?: Blatt | gezeichnetes Blatt |
+
+## Biologie: Herz und Blutkreislauf (`herz-kreislauf`, 27.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 204. Herz, Klappen, Kreislauf, Gefäße, Zellen und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `herz-kreislauf` | `body` | `src/assets/sims/herz-kreislauf/koerper.webp` (aus `druck/koerper-kreislauf.webp`) | 512 × 1024 | Zwei Kreisläufe, Belastung: Körper mit Blutgefäßen | Belastung: gezeichneter Körperumriss; Zwei Kreisläufe: Karte ohne Bild |
+| `herz-kreislauf` | `cuff` | `src/assets/sims/herz-kreislauf/blutdruckmessgeraet.webp` (aus `druck/blutdruckmessgeraet.webp`) | 512 × 384 | Blutgefäße: Arterie | nur Text |
+| `herz-kreislauf` | `cells` | `src/assets/sims/herz-kreislauf/blutkoerperchen.webp` (aus `potenzgesetze/blutkoerperchen.webp`) | 512 × 512 | Blutgefäße: Kapillare | nur Text; Blutkörperchen sind im Längsschnitt gezeichnet |
+
+## Biologie: Nervenzelle: Ruhe- und Aktionspotenzial (`aktionspotenzial`, 27.12.2026)
+
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 205. Membran, Kanäle, Pumpe, Ionen, Axon und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `aktionspotenzial` | `scope` | `src/assets/sims/aktionspotenzial/oszilloskop.webp` (aus `schall/oszilloskop.webp`) | 768 × 512 | Schwelle: Ergebnis des Versuchs | nur Text |
+
+## Biologie: Synapse (`synapse`, 27.12.2026)
+
+Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Synapse, Teilchen, Muskel, Auge und Nervenzelle zeichnet die Simulation selbst.
+
+## Biologie: Räuber und Beute (`raeuber-beute`, 27.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 208. Hase, Fuchs, Luchs, Hecken und Handelsbuch zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `raeuber-beute` | `meadow` | `src/assets/sims/raeuber-beute/wiese.webp` (aus `dynamische-systeme/wiese.webp`) | 900 × 900 | Lebensraum und begrenzte Nahrung: Boden | grüne Fläche |
+| `raeuber-beute` | `wood` | `src/assets/sims/raeuber-beute/wald.webp` (aus `dynamische-systeme/wald.webp`) | 480 × 320 | Waldrand im Hintergrund | dunkelgrüner Streifen |
+
+## Biologie: Natürliche Selektion (`selektion`, 27.12.2026)
+
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 207. Falter, Rinde, Finken, Bakterien, Inseln und Käfer zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `selektion` | `dish` | `src/assets/sims/selektion/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Antibiotikum: Schale unter der Lupe | gezeichnete Schale |

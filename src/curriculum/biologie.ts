@@ -1,4 +1,4 @@
-import { L, area, planned, topic } from './helpers';
+import { L, area, topic } from './helpers';
 import type { Subject } from './types';
 
 /**
@@ -75,11 +75,39 @@ export const biologie: Subject = {
       topics: [
         topic('fotosynthese', L('Fotosynthese', 'Photosynthesis'), [
           // Nr. 4
-          planned('fotosynthese-faktoren', L('Fotosynthese: Licht, CO₂ und Temperatur', 'Photosynthesis: light, CO₂ and temperature'), [7, 12]),
+          {
+            id: 'fotosynthese-faktoren',
+            status: 'ready',
+            slug: L('fotosynthese-licht-co2-temperatur', 'photosynthesis-light-co2-temperature'),
+            title: L('Fotosynthese: Licht, CO₂ und Temperatur', 'Photosynthesis: light, CO₂ and temperature'),
+            summary: L(
+              'Zähle Gasbläschen an der Wasserpest, vergleiche Sonnen- und Schattenblatt und finde heraus, ob Licht, CO₂ oder Temperatur die Fotosynthese bremst. Mit Gewächshaus und Aufgaben.',
+              'Count gas bubbles from waterweed, compare sun and shade leaves and find out whether light, CO₂ or temperature limits photosynthesis. With a greenhouse and tasks.',
+            ),
+            grades: [7, 12],
+            keywords: L(
+              ['Fotosynthese', 'Photosynthese', 'Licht', 'Kohlenstoffdioxid', 'CO₂', 'Temperatur', 'Wasserpest', 'begrenzender Faktor', 'Lichtkompensationspunkt', 'Lichtsättigung', 'Brutto', 'Netto', 'Zellatmung', 'Sonnenblatt', 'Schattenblatt', 'Gewächshaus', 'Temperaturoptimum', 'Lichtfarbe'],
+              ['photosynthesis', 'light', 'carbon dioxide', 'CO₂', 'temperature', 'waterweed', 'limiting factor', 'light compensation point', 'light saturation', 'gross', 'net', 'respiration', 'sun leaf', 'shade leaf', 'greenhouse', 'temperature optimum', 'colour of light'],
+            ),
+          },
         ]),
         topic('enzyme', L('Enzyme', 'Enzymes'), [
           // Nr. 3
-          planned('enzyme', L('Enzyme', 'Enzymes'), [9, 12]),
+          {
+            id: 'enzyme',
+            status: 'ready',
+            slug: L('enzyme', 'enzymes'),
+            title: L('Enzyme', 'Enzymes'),
+            summary: L(
+              'Zieh das Substrat ins aktive Zentrum und miss, wie Temperatur, pH-Wert, Substratmenge und Hemmstoffe die Geschwindigkeit ändern. Mit Versuch zum Stärkeabbau und Aufgaben.',
+              'Drag the substrate into the active site and measure how temperature, pH, amount of substrate and inhibitors change the rate. With an experiment on breaking down starch and tasks.',
+            ),
+            grades: [9, 12],
+            keywords: L(
+              ['Enzyme', 'Schlüssel-Schloss-Modell', 'aktives Zentrum', 'Substratspezifität', 'Wirkungsspezifität', 'induzierte Passform', 'Denaturierung', 'RGT-Regel', 'Temperaturoptimum', 'pH-Optimum', 'Pepsin', 'Trypsin', 'Amylase', 'Lactase', 'Sättigung', 'Michaelis-Menten', 'Hemmung', 'kompetitiv', 'Iod-Stärke-Probe'],
+              ['enzymes', 'lock and key', 'active site', 'substrate specificity', 'reaction specificity', 'induced fit', 'denaturation', 'Q10 rule', 'temperature optimum', 'pH optimum', 'pepsin', 'trypsin', 'amylase', 'lactase', 'saturation', 'Michaelis-Menten', 'inhibition', 'competitive', 'iodine-starch test'],
+            ),
+          },
         ]),
       ],
     }),
@@ -92,7 +120,21 @@ export const biologie: Subject = {
       topics: [
         topic('herz-kreislauf', L('Herz und Blutkreislauf', 'Heart and circulation'), [
           // Nr. 5
-          planned('herz-kreislauf', L('Herz und Blutkreislauf', 'Heart and blood circulation'), [5, 10]),
+          {
+            id: 'herz-kreislauf',
+            status: 'ready',
+            slug: L('herz-und-blutkreislauf', 'heart-and-blood-circulation'),
+            title: L('Herz und Blutkreislauf', 'Heart and blood circulation'),
+            summary: L(
+              'Sieh dem Herzen beim Schlagen zu, begleite ein Blutkörperchen durch Lunge und Körper, vergleiche Arterie, Vene und Kapillare und finde heraus, was sich bei Belastung ändert. Mit Druckkurven und Aufgaben.',
+              'Watch the heart beat, follow a blood cell through lungs and body, compare artery, vein and capillary and find out what changes during exercise. With pressure curves and tasks.',
+            ),
+            grades: [5, 12],
+            keywords: L(
+              ['Herz', 'Blutkreislauf', 'Lungenkreislauf', 'Körperkreislauf', 'Vorhof', 'Herzkammer', 'Herzklappen', 'Segelklappe', 'Taschenklappe', 'Systole', 'Diastole', 'Arterie', 'Vene', 'Kapillare', 'Puls', 'Schlagvolumen', 'Herzminutenvolumen', 'Blutdruck', 'Aorta', 'Muskelpumpe'],
+              ['heart', 'circulation', 'pulmonary circuit', 'systemic circuit', 'atrium', 'ventricle', 'heart valves', 'systole', 'diastole', 'artery', 'vein', 'capillary', 'pulse', 'stroke volume', 'cardiac output', 'blood pressure', 'aorta', 'muscle pump'],
+            ),
+          },
         ]),
       ],
     }),
@@ -200,9 +242,37 @@ export const biologie: Subject = {
       topics: [
         topic('erregungsleitung', L('Erregung und Übertragung', 'Excitation and transmission'), [
           // Nr. 12
-          planned('synapse', L('Synapse', 'Synapse'), [9, 13]),
+          {
+            id: 'synapse',
+            status: 'ready',
+            slug: L('synapse', 'synapse'),
+            title: L('Synapse', 'Synapse'),
+            summary: L(
+              'Verfolge ein Signal in sieben Schritten von der Nervenzelle zum Muskel. Mit Karten zum Ordnen, EPSP und IPSP, Verrechnung, Giften und Medikamenten und Aufgaben.',
+              'Follow a signal in seven steps from the nerve cell to the muscle. With cards to put in order, EPSP and IPSP, summation, poisons and medicines and tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Synapse', 'Nervenzelle', 'Endknöpfchen', 'synaptischer Spalt', 'Botenstoff', 'Neurotransmitter', 'Acetylcholin', 'Vesikel', 'Rezeptor', 'motorische Endplatte', 'EPSP', 'IPSP', 'Summation', 'Verrechnung', 'Axonhügel', 'Curare', 'Botulinumtoxin', 'Atropin', 'Nikotin', 'Acetylcholin-Esterase'],
+              ['synapse', 'nerve cell', 'terminal button', 'synaptic cleft', 'transmitter', 'neurotransmitter', 'acetylcholine', 'vesicle', 'receptor', 'neuromuscular junction', 'EPSP', 'IPSP', 'summation', 'axon hillock', 'curare', 'botulinum toxin', 'atropine', 'nicotine', 'acetylcholinesterase'],
+            ),
+          },
           // Nr. 11
-          planned('aktionspotenzial', L('Nervenzelle: Ruhe- und Aktionspotenzial', 'Nerve cell: resting and action potential'), [11, 13]),
+          {
+            id: 'aktionspotenzial',
+            status: 'ready',
+            slug: L('ruhe-und-aktionspotenzial', 'resting-and-action-potential'),
+            title: L('Nervenzelle: Ruhe- und Aktionspotenzial', 'Nerve cell: resting and action potential'),
+            summary: L(
+              'Stelle Ionen und Kanäle ein, löse ein Aktionspotenzial aus und verfolge, welche Kanäle dabei öffnen und schließen. Mit Schwelle, Refraktärzeit, Reizstärke, Wettlauf zweier Axone und Aufgaben.',
+              'Set ions and channels, trigger an action potential and see which channels are open. With threshold, refractory period, stimulus strength, a race between two axons and tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Nervenzelle', 'Neuron', 'Axon', 'Ruhepotenzial', 'Aktionspotenzial', 'Natriumkanal', 'Kaliumkanal', 'Natrium-Kalium-Pumpe', 'Depolarisation', 'Repolarisation', 'Hyperpolarisation', 'Schwelle', 'Alles-oder-nichts', 'Refraktärzeit', 'Myelin', 'Schnürring', 'saltatorisch', 'Erregungsleitung', 'Goldman', 'Hodgkin-Huxley'],
+              ['nerve cell', 'neuron', 'axon', 'resting potential', 'action potential', 'sodium channel', 'potassium channel', 'sodium-potassium pump', 'depolarisation', 'repolarisation', 'hyperpolarisation', 'threshold', 'all or nothing', 'refractory period', 'myelin', 'node of Ranvier', 'saltatory', 'conduction', 'Goldman', 'Hodgkin-Huxley'],
+            ),
+          },
         ]),
       ],
     }),
@@ -214,8 +284,21 @@ export const biologie: Subject = {
       kmk: [],
       topics: [
         topic('populationen', L('Populationen', 'Populations'), [
-          // Nr. 14
-          planned('raeuber-beute', L('Räuber und Beute', 'Predators and prey'), [7, 13]),
+          {
+            id: 'raeuber-beute',
+            status: 'ready',
+            slug: L('raeuber-und-beute', 'predators-and-prey'),
+            title: L('Räuber und Beute', 'Predators and prey'),
+            summary: L(
+              'Hasen und Füchse auf der Wiese: Zähle mit, probiere Hecken, Gift und knappe Nahrung aus und entdecke die Lotka-Volterra-Regeln. Mit Freilandversuch und Aufgaben.',
+              'Hares and foxes on the meadow: count along, try hedges, poison and scarce food and discover the Lotka-Volterra rules. With a field experiment and tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Räuber', 'Beute', 'Räuber-Beute-Beziehung', 'Lotka-Volterra', 'Population', 'Populationsdynamik', 'Fuchs', 'Hase', 'Luchs', 'Schneeschuhhase', 'Nahrungskette', 'Nahrungsnetz', 'Ökosystem', 'Kapazität', 'Schädlingsbekämpfung', 'Ökologie'],
+              ['predator', 'prey', 'predator-prey relationship', 'Lotka-Volterra', 'population', 'population dynamics', 'fox', 'hare', 'lynx', 'snowshoe hare', 'food chain', 'food web', 'ecosystem', 'carrying capacity', 'pest control', 'ecology'],
+            ),
+          },
         ]),
       ],
     }),
@@ -228,7 +311,21 @@ export const biologie: Subject = {
       topics: [
         topic('evolutionsfaktoren', L('Evolutionsfaktoren', 'Evolutionary factors'), [
           // Nr. 13
-          planned('selektion', L('Natürliche Selektion', 'Natural selection'), [9, 13]),
+          {
+            id: 'selektion',
+            status: 'ready',
+            slug: L('natuerliche-selektion', 'natural-selection'),
+            title: L('Natürliche Selektion', 'Natural selection'),
+            summary: L(
+              'Jage als Vogel helle und dunkle Falter und verfolge ihre Anteile über viele Generationen. Mit Antibiotikum, Formen der Selektion, Gendrift und Aufgaben.',
+              'Hunt light and dark moths as a bird and follow their shares over many generations. With an antibiotic, forms of selection, genetic drift and tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Selektion', 'Evolution', 'natürliche Auslese', 'Birkenspanner', 'Industriemelanismus', 'Tarnung', 'Allelhäufigkeit', 'Hardy-Weinberg', 'Antibiotikaresistenz', 'Bakterien', 'Gendrift', 'Darwinfinken', 'Mutation', 'Population', 'Darwin', 'Fitness'],
+              ['selection', 'evolution', 'natural selection', 'peppered moth', 'industrial melanism', 'camouflage', 'allele frequency', 'Hardy-Weinberg', 'antibiotic resistance', 'bacteria', 'genetic drift', "Darwin's finches", 'mutation', 'population', 'Darwin', 'fitness'],
+            ),
+          },
         ]),
       ],
     }),
