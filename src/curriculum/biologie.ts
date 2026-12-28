@@ -75,7 +75,21 @@ export const biologie: Subject = {
       topics: [
         topic('fotosynthese', L('Fotosynthese', 'Photosynthesis'), [
           // Nr. 4
-          planned('fotosynthese-faktoren', L('Fotosynthese: Licht, CO₂ und Temperatur', 'Photosynthesis: light, CO₂ and temperature'), [7, 12]),
+          {
+            id: 'fotosynthese-faktoren',
+            status: 'ready',
+            slug: L('fotosynthese-licht-co2-temperatur', 'photosynthesis-light-co2-temperature'),
+            title: L('Fotosynthese: Licht, CO₂ und Temperatur', 'Photosynthesis: light, CO₂ and temperature'),
+            summary: L(
+              'Zähle Gasbläschen an der Wasserpest, vergleiche Sonnen- und Schattenblatt und finde heraus, ob Licht, CO₂ oder Temperatur die Fotosynthese bremst. Mit Gewächshaus und Aufgaben.',
+              'Count gas bubbles from waterweed, compare sun and shade leaves and find out whether light, CO₂ or temperature limits photosynthesis. With a greenhouse and tasks.',
+            ),
+            grades: [7, 12],
+            keywords: L(
+              ['Fotosynthese', 'Photosynthese', 'Licht', 'Kohlenstoffdioxid', 'CO₂', 'Temperatur', 'Wasserpest', 'begrenzender Faktor', 'Lichtkompensationspunkt', 'Lichtsättigung', 'Brutto', 'Netto', 'Zellatmung', 'Sonnenblatt', 'Schattenblatt', 'Gewächshaus', 'Temperaturoptimum', 'Lichtfarbe'],
+              ['photosynthesis', 'light', 'carbon dioxide', 'CO₂', 'temperature', 'waterweed', 'limiting factor', 'light compensation point', 'light saturation', 'gross', 'net', 'respiration', 'sun leaf', 'shade leaf', 'greenhouse', 'temperature optimum', 'colour of light'],
+            ),
+          },
         ]),
         topic('enzyme', L('Enzyme', 'Enzymes'), [
           // Nr. 3

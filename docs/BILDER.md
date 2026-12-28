@@ -8541,3 +8541,13 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `enzyme` | `sugar` | `src/assets/sims/enzyme/zuckerwuerfel.webp` (aus `kohlenhydrate/zuckerwuerfel.webp`) | 400 × 400 | Schlüssel und Schloss: Haushaltszucker | gezeichneter Würfel |
 | `enzyme` | `eggRaw` | `src/assets/sims/enzyme/eiklar.webp` (aus `proteine/eiklar.webp`) | 384 × 384 | Temperatur: Eiklar roh | gezeichnetes rohes Ei |
 | `enzyme` | `eggSet` | `src/assets/sims/enzyme/ei-gekocht.webp` (aus `proteine/ei-gekocht.webp`) | 384 × 384 | Temperatur: Eiklar gestockt | gezeichnetes gestocktes Ei |
+
+## Biologie: Fotosynthese: Licht, CO₂ und Temperatur (`fotosynthese-faktoren`, 27.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 203. Lampe, Becherglas, Stoppuhr, Sonne, Blattquerschnitt, Moleküle, Gewächshaus und Tomatenpflanzen zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `fotosynthese-faktoren` | `bench` | `src/assets/sims/fotosynthese-faktoren/labortisch.webp` (aus `zellatmung-fotosynthese/labortisch.webp`) | 1600 × 1000 | Versuch: Hintergrund | gezeichneter Labortisch |
+| `fotosynthese-faktoren` | `weed` | `src/assets/sims/fotosynthese-faktoren/wasserpest.webp` (aus `zellatmung-fotosynthese/wasserpest.webp`) | 384 × 640 | Versuch: Wasserpest im Becherglas | gezeichnete Sprosse |
+| `fotosynthese-faktoren` | `leaf` | `src/assets/sims/fotosynthese-faktoren/blatt.webp` (aus `binaerbaum/blatt.webp`) | 384 × 384 | Licht, CO₂, Temperatur, Was begrenzt?: Blatt | gezeichnetes Blatt |
