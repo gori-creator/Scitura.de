@@ -244,7 +244,21 @@ export const biologie: Subject = {
           // Nr. 12
           planned('synapse', L('Synapse', 'Synapse'), [9, 13]),
           // Nr. 11
-          planned('aktionspotenzial', L('Nervenzelle: Ruhe- und Aktionspotenzial', 'Nerve cell: resting and action potential'), [11, 13]),
+          {
+            id: 'aktionspotenzial',
+            status: 'ready',
+            slug: L('ruhe-und-aktionspotenzial', 'resting-and-action-potential'),
+            title: L('Nervenzelle: Ruhe- und Aktionspotenzial', 'Nerve cell: resting and action potential'),
+            summary: L(
+              'Stelle Ionen und Kanäle ein, löse ein Aktionspotenzial aus und verfolge, welche Kanäle dabei öffnen und schließen. Mit Schwelle, Refraktärzeit, Reizstärke, Wettlauf zweier Axone und Aufgaben.',
+              'Set ions and channels, trigger an action potential and see which channels are open. With threshold, refractory period, stimulus strength, a race between two axons and tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Nervenzelle', 'Neuron', 'Axon', 'Ruhepotenzial', 'Aktionspotenzial', 'Natriumkanal', 'Kaliumkanal', 'Natrium-Kalium-Pumpe', 'Depolarisation', 'Repolarisation', 'Hyperpolarisation', 'Schwelle', 'Alles-oder-nichts', 'Refraktärzeit', 'Myelin', 'Schnürring', 'saltatorisch', 'Erregungsleitung', 'Goldman', 'Hodgkin-Huxley'],
+              ['nerve cell', 'neuron', 'axon', 'resting potential', 'action potential', 'sodium channel', 'potassium channel', 'sodium-potassium pump', 'depolarisation', 'repolarisation', 'hyperpolarisation', 'threshold', 'all or nothing', 'refractory period', 'myelin', 'node of Ranvier', 'saltatory', 'conduction', 'Goldman', 'Hodgkin-Huxley'],
+            ),
+          },
         ]),
       ],
     }),

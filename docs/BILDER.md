@@ -8561,3 +8561,11 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `herz-kreislauf` | `body` | `src/assets/sims/herz-kreislauf/koerper.webp` (aus `druck/koerper-kreislauf.webp`) | 512 × 1024 | Zwei Kreisläufe, Belastung: Körper mit Blutgefäßen | Belastung: gezeichneter Körperumriss; Zwei Kreisläufe: Karte ohne Bild |
 | `herz-kreislauf` | `cuff` | `src/assets/sims/herz-kreislauf/blutdruckmessgeraet.webp` (aus `druck/blutdruckmessgeraet.webp`) | 512 × 384 | Blutgefäße: Arterie | nur Text |
 | `herz-kreislauf` | `cells` | `src/assets/sims/herz-kreislauf/blutkoerperchen.webp` (aus `potenzgesetze/blutkoerperchen.webp`) | 512 × 512 | Blutgefäße: Kapillare | nur Text; Blutkörperchen sind im Längsschnitt gezeichnet |
+
+## Biologie: Nervenzelle: Ruhe- und Aktionspotenzial (`aktionspotenzial`, 27.12.2026)
+
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 205. Membran, Kanäle, Pumpe, Ionen, Axon und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `aktionspotenzial` | `scope` | `src/assets/sims/aktionspotenzial/oszilloskop.webp` (aus `schall/oszilloskop.webp`) | 768 × 512 | Schwelle: Ergebnis des Versuchs | nur Text |
