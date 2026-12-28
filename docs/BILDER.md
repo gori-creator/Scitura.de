@@ -8574,6 +8574,15 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 
 Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Synapse, Teilchen, Muskel, Auge und Nervenzelle zeichnet die Simulation selbst.
 
+## Biologie: Räuber und Beute (`raeuber-beute`, 27.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 208. Hase, Fuchs, Luchs, Hecken und Handelsbuch zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `raeuber-beute` | `meadow` | `src/assets/sims/raeuber-beute/wiese.webp` (aus `dynamische-systeme/wiese.webp`) | 900 × 900 | Lebensraum und begrenzte Nahrung: Boden | grüne Fläche |
+| `raeuber-beute` | `wood` | `src/assets/sims/raeuber-beute/wald.webp` (aus `dynamische-systeme/wald.webp`) | 480 × 320 | Waldrand im Hintergrund | dunkelgrüner Streifen |
+
 ## Biologie: Natürliche Selektion (`selektion`, 27.12.2026)
 
 Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 207. Falter, Rinde, Finken, Bakterien, Inseln und Käfer zeichnet die Simulation selbst.

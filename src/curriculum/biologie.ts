@@ -1,4 +1,4 @@
-import { L, area, planned, topic } from './helpers';
+import { L, area, topic } from './helpers';
 import type { Subject } from './types';
 
 /**
@@ -284,8 +284,21 @@ export const biologie: Subject = {
       kmk: [],
       topics: [
         topic('populationen', L('Populationen', 'Populations'), [
-          // Nr. 14
-          planned('raeuber-beute', L('Räuber und Beute', 'Predators and prey'), [7, 13]),
+          {
+            id: 'raeuber-beute',
+            status: 'ready',
+            slug: L('raeuber-und-beute', 'predators-and-prey'),
+            title: L('Räuber und Beute', 'Predators and prey'),
+            summary: L(
+              'Hasen und Füchse auf der Wiese: Zähle mit, probiere Hecken, Gift und knappe Nahrung aus und entdecke die Lotka-Volterra-Regeln. Mit Freilandversuch und Aufgaben.',
+              'Hares and foxes on the meadow: count along, try hedges, poison and scarce food and discover the Lotka-Volterra rules. With a field experiment and tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Räuber', 'Beute', 'Räuber-Beute-Beziehung', 'Lotka-Volterra', 'Population', 'Populationsdynamik', 'Fuchs', 'Hase', 'Luchs', 'Schneeschuhhase', 'Nahrungskette', 'Nahrungsnetz', 'Ökosystem', 'Kapazität', 'Schädlingsbekämpfung', 'Ökologie'],
+              ['predator', 'prey', 'predator-prey relationship', 'Lotka-Volterra', 'population', 'population dynamics', 'fox', 'hare', 'lynx', 'snowshoe hare', 'food chain', 'food web', 'ecosystem', 'carrying capacity', 'pest control', 'ecology'],
+            ),
+          },
         ]),
       ],
     }),
