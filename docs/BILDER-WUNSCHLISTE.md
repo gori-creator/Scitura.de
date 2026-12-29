@@ -11329,4 +11329,27 @@ Zweig `bilder/r210-<lauf>`, Steckbrief `docs/biologie/steckbriefe/immunsystem.md
 3. > A scanning electron microscope style image of a macrophage with long thin extensions catching several rod shaped bacteria, soft monochrome with a slight warm tint
 
 **Titelbild** `immunsystem.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: several Y shaped antibodies attaching to the surface knobs of one round virus particle, a large soft immune cell with extensions in the background
+## Runde 209 · Biologie: Bilder für `verdauung` · offen (29.12.2026)
+
+Zweig `bilder/r209-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verdauung.md`. Körper, Organe, Moleküle, Tropfen und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `butterbrot.webp` | 384 × 384 | transparent | Mahlzeit: Butterbrot | Brotscheibe mit Butterstück |
+| 2 | `bohnen.webp` | 384 × 384 | transparent | Mahlzeit: Bohnen | gezeichnete Schale mit Bohnen |
+| 3 | `glas-oel-wasser.webp` | 384 × 512 | transparent | Galle und Lipase: Vergleich ohne Galle (noch nicht eingebaut) | gezeichnetes Becherglas |
+| 4 | `glas-emulsion.webp` | 384 × 512 | transparent | Galle und Lipase: Vergleich mit Galle (noch nicht eingebaut) | gezeichnetes Becherglas |
+
+Brot, gekochtes Ei, Apfel und Butter sind schon vorhanden und übernommen.
+
+**Prompts**
+
+1. > A slice of wholemeal bread spread with a thin even layer of butter, seen slightly from above, same view and light as a single slice of bread product photo
+2. > A small plain white ceramic bowl filled with cooked red kidney beans, seen slightly from above
+3. > A clear drinking glass of water with a distinct yellow layer of cooking oil floating on top, exact side view
+4. > A clear drinking glass filled with a uniformly milky pale yellow emulsion of oil and water, exact side view
+
+**Titelbild** `verdauung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic human digestive system seen from the front without any person: gullet, stomach, liver and coiled intestines in friendly flat colours, a few small coloured spheres as nutrient building blocks beside it
 

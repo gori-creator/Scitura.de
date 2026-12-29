@@ -61,7 +61,7 @@ Nur Themen, die in praktisch jedem Lehrplan stehen. Es baut die Leitung (Sitzung
 
 | Nr. | ID | Titel | Klasse | Kern der Simulation |
 |---|---|---|---|---|
-| 15 | `verdauung` | Verdauung | 5–10 | Ein Bissen auf dem Weg durch den Körper, Enzyme und Nährstoffe, Oberfläche des Dünndarms |
+| 15 ✓ | `verdauung` | Verdauung | 5–10 | Ein Bissen auf dem Weg durch den Körper, Enzyme und Nährstoffe, Oberfläche des Dünndarms |
 | 16 | `atmung` | Atmung und Lunge | 5–10 | Zwerchfell und Brustkorb, Lungenvolumen, Gasaustausch in den Lungenbläschen |
 | 17 | `immunsystem` | Immunsystem und Impfung | 8–12 | Abwehr Schritt für Schritt, Gedächtniszellen, aktive und passive Immunisierung, Herdenschutz |
 | 18 | `blutzucker` | Blutzucker und Hormone | 8–12 | Regelkreis mit Insulin und Glucagon, Störungen des Regelkreises |
