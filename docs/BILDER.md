@@ -8590,3 +8590,12 @@ Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Syna
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `selektion` | `dish` | `src/assets/sims/selektion/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Antibiotikum: Schale unter der Lupe | gezeichnete Schale |
+
+## Biologie: Atmung und Lunge (`atmung`, 29.12.2026)
+
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 211. Körper, Atemwege, Lunge, Glockenmodell, Waschflaschen, Bläschen und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `atmung` | `bike` | `src/assets/sims/atmung/fahrrad.webp` (aus `leistung/fahrrad.webp`) | 768 × 512 | Belastung: Zeichen über dem Brustkorb (nur breite Ansicht) | ohne Bild nur der Brustkorb |
+

@@ -11309,3 +11309,26 @@ Zweig `bilder/r194-<lauf>`, Steckbrief `docs/biologie/steckbriefe/meiose.md`. Ze
 1. > Close-up of an open lily flower showing six stamens with large pollen-covered anthers and the pistil, blurred green background
 
 **Titelbild** `meiose.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: one large translucent cell dividing into four smaller cells, each containing small blue and magenta chromosomes with swapped segments
+
+## Runde 211 · Biologie: Bilder für `atmung` · offen (29.12.2026)
+
+Zweig `bilder/r211-<lauf>`, Steckbrief `docs/biologie/steckbriefe/atmung.md`. Bewegtes (Zwerchfell, Ballons, Bläschen, Flüssigkeit, Kurven) und alle Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `glockenmodell.webp` | 512 × 640 | transparent | Atembewegung, Glockenmodell | gezeichnete Glocke mit zwei Ballons |
+| 2 | `waschflasche-klar.webp` | 384 × 640 | transparent | Luft rein, Luft raus, Flasche 1 | gezeichnete Waschflasche |
+| 3 | `waschflasche-trueb.webp` | 384 × 640 | transparent | Luft rein, Luft raus, Flasche 2 | gezeichnete Waschflasche |
+| 4 | `spirometer.webp` | 512 × 384 | transparent | Lungenvolumen | nur Kurve |
+
+**Prompts**
+
+1. > A school teaching model of the lungs: a clear bell jar with a rubber stopper, a Y-shaped glass tube holding two small pink rubber balloons inside, and a flexible rubber sheet closing the bottom, front view
+2. > A glass laboratory gas washing bottle with a two-tube stopper, one tube reaching deep into a perfectly clear colourless liquid, front view
+3. > The same glass laboratory gas washing bottle with a two-tube stopper, filled with a milky white cloudy liquid, front view, same framing and lighting as the clear version
+4. > A modern handheld spirometer with a disposable cardboard mouthpiece and a blank dark display, three quarter view
+
+**Titelbild** `atmung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic front view of a human chest with windpipe, two pink lungs with branching bronchi and a curved red diaphragm below, soft blue arrows showing air flowing in
+
