@@ -150,4 +150,4 @@ Die Antwort wirkt der Abweichung entgegen. Ist der Wert hoch, senkt Insulin ihn.
 - Im Spiel „Du regelst“ bietet sich an, die Verzögerung der Hormonwirkung zu besprechen.
 - Hormon und Nerv lassen sich in einer Tabelle gegenüberstellen.
 - Zum Thema Diabetes kann eine behutsame, sachliche Sprache verabredet werden. Niemand muss über die eigene Gesundheit sprechen.
-- Ob die Begriffe Rezeptor und Rückkopplung in eurer Klassenstufe verlangt sind, bitte am Lehrplan prüfen.
+- Ob die Begriffe Rezeptor und Rückkopplung in der Klassenstufe verlangt sind, bitte am Lehrplan prüfen.
