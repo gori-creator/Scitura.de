@@ -56,7 +56,7 @@ In der Mitte des gelben Flecks sitzen nur Zapfen. Darum sieht man nachts einen s
 
 ### Blinder Fleck
 
-Dort, wo der Sehnerv das Auge verlässt, gibt es keine Sehzellen. Im Gesichtsfeld liegt diese Lücke etwa **15°** zur Schläfenseite. Bei 8 cm Abstand zwischen Kreuz und Punkt verschwindet der Punkt bei $8\ \text{cm} : \tan 15^\circ \approx 30$ cm Augenabstand.
+Dort, wo der Sehnerv das Auge verlässt, gibt es keine Sehzellen. Im Gesichtsfeld liegt diese Lücke etwa **15°** zur Schläfenseite. Bei 8 cm Abstand zwischen Kreuz und Punkt verschwindet der Punkt bei $8\ \text{cm} : \tan 15^\circ \approx 30$ cm Abstand zum Auge.
 
 ### Kurzsichtig und weitsichtig
 
@@ -210,4 +210,4 @@ Eine Sammellinse. Im Modell sind es +2 dpt.
   - „Die Linse bricht das Licht am stärksten.“ Es ist die Hornhaut.
   - „Beim Nahsehen zieht der Muskel die Linse flach.“ Umgekehrt: Sie wird rund.
   - „Die Pupille ist ein schwarzer Fleck.“ Sie ist ein Loch.
-  - „Das Bild wird im Auge wieder umgedreht.“ Es steht auf dem Kopf.
+  - „Das Bild wird im Auge wieder umgedreht.“ Es steht auf dem Kopf. Das Gehirn wertet die Signale aus.

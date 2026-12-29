@@ -260,7 +260,7 @@ export function makeTask(n: number, level: Level): EyeTask {
       const cm = [50, 25, 100, 20, 200][(round * 2 + nn) % 5]!;
       const res = -100 / cm;
       return numeric(
-        L(`Jemand ist kurzsichtig und sieht nur bis ${cm} cm scharf. Welche Brillenstärke braucht er für die Ferne (in dpt, mit Vorzeichen)?`, `Someone is short-sighted and sees sharply only up to ${cm} cm. What strength of glasses is needed for far vision (in D, with sign)?`),
+        L(`Jemand ist kurzsichtig und sieht nur bis ${cm} cm scharf. Welche Brillenstärke ist für die Ferne nötig (in dpt, mit Vorzeichen)?`, `Someone is short-sighted and sees sharply only up to ${cm} cm. What strength of glasses is needed for far vision (in D, with sign)?`),
         res,
         0.001,
         'dpt',

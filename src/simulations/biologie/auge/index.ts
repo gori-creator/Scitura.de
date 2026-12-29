@@ -112,7 +112,7 @@ export default defineSimulation({
     { key: 'flaeche', label: L('Fläche (zu 2 mm)', 'Area (vs. 2 mm)'), spoiler: true },
     { key: 'zellen', label: L('Aktive Sehzellen', 'Active light cells'), spoiler: true },
     { key: 'zapfen', label: L('Zapfen im Ausschnitt', 'Cones in the field'), spoiler: true },
-    { key: 'auge', label: L('Augenabstand', 'Distance to the eye'), spoiler: true },
+    { key: 'auge', label: L('Abstand zum Auge', 'Distance to the eye'), spoiler: true },
     { key: 'linse', label: L('Brillenlinse', 'Spectacle lens') },
     { key: 'punkte', label: L('Punkte', 'Score') },
   ],
