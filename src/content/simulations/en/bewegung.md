@@ -91,7 +91,7 @@ The muscle gets the order to tense from nerves. The simulation [Synapse](../../n
 ## Try it out
 
 1. Let only the flexor pull. What happens to the triceps? [Load example](?mode=arm&mus=beuger&w=130)
-2. Choose “neither”. Why does the arm still drop? [Load example](?mode=arm&mus=keiner&w=90&last=5)
+2. Choose “neither”. Then press play. Why does the arm drop? [Load example](?mode=arm&mus=keiner&w=90&last=5)
 3. Compare shoulder and elbow. How many directions does each allow? [Load example](?mode=gelenke&g=kugel&a=2)
 4. Remove the cartilage in the knee. [Load example](?mode=knie&gt=knorpel&kn=0)
 5. Shorten the sarcomere. Do the filaments get shorter? [Load example](?mode=faser&st=3&k=100)

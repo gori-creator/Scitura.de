@@ -140,16 +140,21 @@ function knee(v: PanelView, s: KneeState): void {
   });
 
   /** färbt nur den Bereich eines Knochens, der zum Gelenk gehört */
-  const area = (shape: () => void, y: number, h: number) => {
+  const area = (shape: () => void, y: number, h: number, from: 'top' | 'bottom') => {
     g.save();
     shape();
     g.clip();
-    g.fillStyle = withAlpha(hi, 0.5);
+    // weich auslaufen, der Rest des Knochens bleibt ungefärbt
+    const edge = from === 'top' ? y : y + h;
+    const fade = g.createLinearGradient(0, edge, 0, edge + (from === 'top' ? 24 : -14));
+    fade.addColorStop(0, withAlpha(hi, 0));
+    fade.addColorStop(1, withAlpha(hi, 0.5));
+    g.fillStyle = fade;
     g.fillRect(40, y, 140, h);
     g.restore();
     g.save();
     g.beginPath();
-    g.rect(40, y, 140, h);
+    g.rect(40, from === 'top' ? y + 14 : y, 140, from === 'top' ? h - 14 : h - 8);
     g.clip();
     g.shadowColor = hi;
     g.shadowBlur = 14;
@@ -159,8 +164,8 @@ function knee(v: PanelView, s: KneeState): void {
     g.stroke();
     g.restore();
   };
-  if (markOf('kopf')) area(femur, 128, 60);
-  if (markOf('pfanne')) lower(() => area(tibia, 180, 30));
+  if (markOf('kopf')) area(femur, 128, 60, 'top');
+  if (markOf('pfanne')) lower(() => area(tibia, 180, 30, 'bottom'));
 
   // Kniescheibe
   blob(g, [[52, 108], [65, 112], [70, 128], [62, 142], [52, 138], [46, 122]], 0.9);
@@ -295,6 +300,9 @@ function stage(v: PanelView, r: Rect, s: KneeState): void {
     const oy = area.y + area.h / 2 - ((BOX.y0 + BOX.y1) / 2) * k;
     const g = v.g;
     g.save();
+    g.beginPath();
+    g.rect(r.x, r.y, r.w, r.h - 21);
+    g.clip();
     g.translate(ox, oy);
     g.scale(k, k);
     knee(v, s);

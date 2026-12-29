@@ -145,7 +145,7 @@ describe('Muskeln und Gelenke: Aufgaben', () => {
   });
   it('Ordnen: vom Muskel zur Myofibrille', () => {
     for (const t of all.filter((x) => x.kind === 'folge')) {
-      const items = (t.figure as { items: { de: string }[] }).items;
+      const items = (t.figure as unknown as { items: { de: string }[] }).items;
       const names = String(t.answer)
         .split('')
         .map((d) => items[Number(d) - 1]!.de);

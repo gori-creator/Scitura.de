@@ -52,7 +52,7 @@ const TEXTS = {
   gb_dreh: ['erster und zweiter Halswirbel', 'first and second neck vertebra'],
   gt_kugel: ['Kugelkopf an einem Stativ', 'ball head of a tripod'],
   gt_scharnier: ['Türscharnier', 'door hinge'],
-  gt_sattel: ['Reitsattel: vor und seitlich kippen', 'riding saddle: tips two ways'],
+  gt_sattel: ['Reitsattel', 'riding saddle'],
   gt_dreh: ['Scheibe auf einem Drehzapfen', 'disc on a pivot pin'],
   gDirs: ['Bewegungsrichtung ausprobieren', 'Try a direction of movement'],
   d_kugel_1: ['vor und zurück', 'forwards and back'],

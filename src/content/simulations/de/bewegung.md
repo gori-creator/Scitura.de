@@ -91,7 +91,7 @@ Den Befehl zum Anspannen bekommt der Muskel von Nerven. Wie das geht, zeigt die 
 ## Ausprobieren
 
 1. Lass nur den Beuger ziehen. Was geschieht mit dem Trizeps? [Beispiel laden](?mode=arm&mus=beuger&w=130)
-2. Wähle „keiner“. Warum sinkt der Arm trotzdem? [Beispiel laden](?mode=arm&mus=keiner&w=90&last=5)
+2. Wähle „keiner“. Drücke dann auf Abspielen. Warum sinkt der Arm? [Beispiel laden](?mode=arm&mus=keiner&w=90&last=5)
 3. Vergleiche Schulter und Ellenbogen. Wie viele Richtungen gehen jeweils? [Beispiel laden](?mode=gelenke&g=kugel&a=2)
 4. Entferne den Knorpel im Knie. [Beispiel laden](?mode=knie&gt=knorpel&kn=0)
 5. Verkürze das Sarkomer. Werden die Filamente kürzer? [Beispiel laden](?mode=faser&st=3&k=100)
