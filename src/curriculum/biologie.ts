@@ -154,7 +154,21 @@ export const biologie: Subject = {
         ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
           // Nr. 17
-          planned('immunsystem', L('Immunsystem und Impfung', 'Immune system and vaccination'), [8, 12]),
+          {
+            id: 'immunsystem',
+            status: 'ready',
+            slug: L('immunsystem-impfung', 'immune-system-vaccination'),
+            title: L('Immunsystem und Impfung', 'Immune system and vaccination'),
+            summary: L(
+              'Verfolge, wie der Körper einen Erreger abwehrt. Mit Antigen und Antikörper, Gedächtniszellen, aktiver und passiver Impfung, Schutz in der Gruppe und Aufgaben.',
+              'Follow how the body fights off a pathogen. With antigens and antibodies, memory cells, active and passive immunisation, protection in a group and tasks.',
+            ),
+            grades: [8, 12],
+            keywords: L(
+              ['Immunsystem', 'Impfung', 'Antigen', 'Antikörper', 'Schlüssel-Schloss-Prinzip', 'Fresszelle', 'T-Helferzelle', 'T-Killerzelle', 'B-Zelle', 'Plasmazelle', 'Gedächtniszelle', 'Lymphozyten', 'angeborene Abwehr', 'erworbene Abwehr', 'Klonselektion', 'Erstreaktion', 'Zweitreaktion', 'aktive Immunisierung', 'passive Immunisierung', 'Herdenschutz', 'Antibiotika'],
+              ['immune system', 'vaccination', 'antigen', 'antibody', 'lock and key', 'phagocyte', 'T helper cell', 'T killer cell', 'B cell', 'plasma cell', 'memory cell', 'lymphocyte', 'innate immunity', 'adaptive immunity', 'clonal selection', 'primary response', 'secondary response', 'active immunisation', 'passive immunisation', 'herd immunity', 'antibiotics'],
+            ),
+          },
         ]),
         topic('hormone', L('Hormone', 'Hormones'), [
           // Nr. 18
