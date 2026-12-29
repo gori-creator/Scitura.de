@@ -10,8 +10,8 @@ const PHOTO: Partial<Record<JointId, string>> = { kugel: 'ballHead', scharnier: 
 const VIEW: Record<JointId, { body: [number, number, number]; tech: [number, number, number] }> = {
   kugel: { body: [-1, 8, 9.2], tech: [-0.6, 7, 8.8] },
   scharnier: { body: [-0.2, 10, 10.4], tech: [0, 7.5, 7] },
-  sattel: { body: [1, 6, 8.6], tech: [-1.4, 9.6, 7] },
-  dreh: { body: [0.6, 6.2, 8.4], tech: [-0.8, 6, 6] },
+  sattel: { body: [0.75, 6, 9.6], tech: [-1.4, 9.6, 7] },
+  dreh: { body: [0.35, 6.2, 9.8], tech: [-0.8, 6, 6] },
 };
 
 function stage(v: PanelView, r: Rect, pose: JointPose, which: 'body' | 'tech'): void {

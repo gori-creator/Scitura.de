@@ -16,7 +16,7 @@ Adults have about **206 bones** and around **650 skeletal muscles**.
 | Support | spine, pelvis, leg bones |
 | Movement | arm and leg bones as levers for the muscles |
 
-**Bones are alive.** They have blood vessels. Some contain **bone marrow**. Broken bones can heal.
+**Bones are alive.** They have blood vessels. Inside them is **bone marrow**. Broken bones can heal.
 
 ### Four kinds of joints
 

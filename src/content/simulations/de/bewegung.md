@@ -16,7 +16,7 @@ Erwachsene haben etwa **206 Knochen** und rund **650 Skelettmuskeln**.
 | Stütze | Wirbelsäule, Becken, Beinknochen |
 | Bewegung | Arm- und Beinknochen als Hebel für die Muskeln |
 
-**Knochen leben.** Sie haben Blutgefäße. In manchen liegt **Knochenmark**. Gebrochene Knochen können heilen.
+**Knochen leben.** Sie haben Blutgefäße. In ihrem Inneren liegt **Knochenmark**. Gebrochene Knochen können heilen.
 
 ### Vier Gelenkarten
 

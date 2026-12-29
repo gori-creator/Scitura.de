@@ -153,7 +153,7 @@ function info(v: PanelView, r: Rect, s: LeverScene, inner: number, narrow: boole
       const line = `F · ${v.fmt.num(BICEPS_ARM, 0)} cm = ${v.fmt.num(fl, 0)} N · ${v.fmt.num(arm, arm % 1 > 0.05 && arm % 1 < 0.95 ? 1 : 0)} cm`;
       label(v, line, x, y + 8, { size: fit(v, line, size, w) });
       y += 20;
-      const res = `F ≈ ${v.fmt.num(fm, 0)} N`;
+      const res = `F ${Math.abs(fm - Math.round(fm)) < 0.01 ? '=' : '≈'} ${v.fmt.num(fm, 0)} N`;
       label(v, res, x, y + 8, { size: 15, weight: 750, color: c.muscleActive });
       y += 26;
     }

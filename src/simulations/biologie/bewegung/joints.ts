@@ -34,15 +34,15 @@ export function bodyModel(v: PanelView, sc: Scene3, p: JointPose): void {
   if (p.joint === 'kugel') {
     // Schulterblatt mit Gelenkpfanne und Oberarmknochen
     const m = mover('kugel', p.dir, p.f);
-    sc.face([[-3.6, 3.1, -1.6], [-0.3, 1.5, -1.5], [-0.8, -0.4, -1.5], [-2.6, -2.2, -1.7]], bone, { line: true, bias: -2 });
+    scapula(sc, bone, c.boneDark);
     sc.rod([-1.6, 1.4, -1.2], [-0.4, 0.9, -0.5], 0.55, 0.6, bone, -1);
     socket(sc, bone, c.cartilage);
     sc.ball(m([0, 0, 0]), 1.02, c.boneLight);
     sc.rod(m([0, -0.7, 0]), m([0, -4.4, 0]), 0.62, 0.45, bone);
     sc.ball(m([0, -4.5, 0]), 0.62, bone);
     // Unterarm zeigt, ob der Arm gedreht ist
-    sc.rod(m([0, -4.55, 0.2]), m([0, -4.55, 2.6]), 0.4, 0.3, bone);
-    sc.ball(m([0, -4.55, 3]), 0.45, c.skin);
+    for (const x of [-0.2, 0.24]) sc.rod(m([x, -4.55, 0.2]), m([x * 1.5, -4.55, 2.5]), 0.26, 0.2, bone);
+    hand(sc, bone, m);
   } else if (p.joint === 'scharnier') {
     const about: V3 = [0, 0, 0];
     const angle = rad(70 + p.f * RANGE.scharnier[0]!);
@@ -88,11 +88,53 @@ export function bodyModel(v: PanelView, sc: Scene3, p: JointPose): void {
     sc.tube(ring.slice(0, 13), 0.36, bone, -0.2);
     sc.tube(ring.slice(12), 0.36, bone, 0.2);
     for (const x of [-1, 1]) sc.rod(m([x * 1.7, -0.75, 0]), m([x * 2.75, -0.75, -0.1]), 0.34, 0.24, bone);
-    // Kopf darüber mit Nase als Zeiger
-    sc.ball(m([0, 2.6, 0]), 1.65, c.skin, 0.2);
-    sc.rod(m([0, 2.4, 1.45]), m([0, 2.2, 2.25]), 0.3, 0.18, c.skin, 0.9);
-    for (const x of [-0.55, 0.55]) sc.ball(m([x, 2.9, 1.5]), 0.16, mixColor(c.boneDark, '#000000', 0.5), 1.2);
+    skull(sc, bone, c.boneLight, mixColor(c.boneDark, '#000000', 0.6), m);
   }
+}
+
+/** Schulterblatt: gewölbter Umriss mit verstärktem Rand und Grat */
+function scapula(sc: Scene3, bone: string, dark: string): void {
+  const corners: V3[] = [[-3.5, 3, -1.6], [-0.35, 1.7, -1.5], [-2.5, -2.6, -1.7]];
+  const bends: V3[] = [[-2, 2.75, -1.6], [-1.25, -0.6, -1.6], [-3.75, 0.3, -1.65]];
+  const rim: V3[] = [];
+  corners.forEach((a, i) => {
+    const b = corners[(i + 1) % 3]!;
+    const q = bends[i]!;
+    for (let k = 0; k < 8; k++) {
+      const t = k / 8;
+      const mix = (n: 0 | 1 | 2) => (1 - t) ** 2 * a[n] + 2 * t * (1 - t) * q[n] + t * t * b[n];
+      rim.push([mix(0), mix(1), mix(2)]);
+    }
+  });
+  sc.face(rim, mixColor(bone, dark, 0.25), { bias: -2 });
+  sc.tube([...rim, rim[0]!], 0.17, bone, -1.9);
+  sc.rod([-3.3, 1.5, -1.3], [-0.9, 1.8, -1.1], 0.14, 0.26, bone, -1.6);
+}
+
+/** Handknochen: Mittelhand und Finger, nach vorn gestreckt */
+function hand(sc: Scene3, bone: string, m: (p: V3) => V3): void {
+  sc.ball(m([0, -4.55, 2.75]), 0.4, bone);
+  for (let k = 0; k < 4; k++) {
+    const x = -0.45 + k * 0.3;
+    const end = 4.1 - Math.abs(k - 1.4) * 0.18;
+    sc.rod(m([x * 0.7, -4.55, 2.9]), m([x, -4.55, 3.4]), 0.15, 0.13, bone, 0.1);
+    sc.rod(m([x, -4.55, 3.5]), m([x * 1.15, -4.55, end]), 0.13, 0.09, bone, 0.2);
+  }
+  sc.rod(m([0.4, -4.5, 2.85]), m([0.95, -4.45, 3.3]), 0.15, 0.1, bone, 0.2);
+}
+
+/** Schädel über dem Atlas: Hirnschädel, Gesicht mit Augen- und Nasenhöhle, Unterkiefer */
+function skull(sc: Scene3, bone: string, light: string, hole: string, m: (p: V3) => V3): void {
+  const jaw = Array.from({ length: 13 }, (_, k) => {
+    const a = -Math.PI / 2 + (Math.PI * k) / 12;
+    return m([Math.sin(a) * 0.85, 1.75 - 0.6 * Math.cos(a), 0.15 + Math.cos(a) * 1.15]);
+  });
+  sc.tube(jaw, 0.24, bone, 0.6);
+  sc.rod(m([0, 2.35, 0.75]), m([0, 1.75, 0.85]), 0.85, 0.6, bone, 0.4);
+  sc.ball(m([0, 3.05, -0.1]), 1.6, light, 0.5);
+  for (const x of [-0.52, 0.52]) sc.ball(m([x, 2.55, 1.35]), 0.34, hole, 0.9);
+  sc.ball(m([0, 2.08, 1.55]), 0.17, hole, 0.9);
+  for (let k = 0; k < 6; k++) sc.ball(m([(k - 2.5) * 0.19, 1.6, 1.45 - Math.abs(k - 2.5) * 0.06]), 0.11, mixColor(light, '#ffffff', 0.5), 0.8);
 }
 
 /** Gelenkpfanne: Kappe über dem Kopf, zum Schulterblatt hin geneigt, mit Knorpelrand */
