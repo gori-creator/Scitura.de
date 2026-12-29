@@ -8591,6 +8591,13 @@ Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Syna
 |---|---|---|---|---|---|
 | `selektion` | `dish` | `src/assets/sims/selektion/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Antibiotikum: Schale unter der Lupe | gezeichnete Schale |
 
+## Biologie: Immunsystem und Impfung (`immunsystem`, 29.12.2026)
+
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 210. Zellen, Erreger, Antikörper, Kurven und Punkte zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `immunsystem` | `pills` | `src/assets/sims/immunsystem/tabletten.webp` (aus `exponentielles-wachstum/tabletten.webp`) | 487 × 297, transparent | Üben: Aufgaben zu Antibiotika | gezeichnete Tabletten |
 ## Biologie: Verdauung (`verdauung`, 29.12.2026)
 
 Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 209. Körper, Organe, Enzyme, Moleküle, Zotte und Becherglas zeichnet die Simulation selbst, weil sich alles bewegt.

@@ -11310,6 +11310,25 @@ Zweig `bilder/r194-<lauf>`, Steckbrief `docs/biologie/steckbriefe/meiose.md`. Ze
 
 **Titelbild** `meiose.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: one large translucent cell dividing into four smaller cells, each containing small blue and magenta chromosomes with swapped segments
 
+## Runde 210 · Biologie: Bilder für `immunsystem` · offen (29.12.2026)
+
+Zweig `bilder/r210-<lauf>`, Steckbrief `docs/biologie/steckbriefe/immunsystem.md`. Zellen, Antikörper, Kurven, Punkte und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no faces“. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no faces“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `pflaster.webp` | 512 × 384 | transparent | Abwehr im Überblick, kleine Wunde in der Haut | gezeichnete Haut mit Lücke |
+| 2 | `impfbesteck.webp` | 512 × 384 | transparent | Impfung, „Was wird gegeben“ | gezeichnetes Fläschchen |
+| 3 | `fresszelle-rem.webp` | 512 × 384 | deckend | Abwehr im Überblick, Fresszelle zum Vergleich mit dem Modell | keine (Zeichnung ist vollständig) |
+
+**Prompts**
+
+1. > A forearm seen from above with one small adhesive plaster covering a tiny wound, only the forearm in the picture, neutral skin, no jewellery
+2. > A small metal medical tray with one unlabelled glass vial and one capped syringe lying beside it, clean and neutral, no needle in skin, no hands
+3. > A scanning electron microscope style image of a macrophage with long thin extensions catching several rod shaped bacteria, soft monochrome with a slight warm tint
+
+**Titelbild** `immunsystem.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: several Y shaped antibodies attaching to the surface knobs of one round virus particle, a large soft immune cell with extensions in the background
 ## Runde 209 · Biologie: Bilder für `verdauung` · offen (29.12.2026)
 
 Zweig `bilder/r209-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verdauung.md`. Körper, Organe, Moleküle, Tropfen und Zahlen zeichnet die Simulation selbst.
