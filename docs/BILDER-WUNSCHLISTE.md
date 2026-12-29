@@ -11310,6 +11310,31 @@ Zweig `bilder/r194-<lauf>`, Steckbrief `docs/biologie/steckbriefe/meiose.md`. Ze
 
 **Titelbild** `meiose.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: one large translucent cell dividing into four smaller cells, each containing small blue and magenta chromosomes with swapped segments
 
+## Runde 212 · Biologie: Bilder für `blutzucker` · offen (29.12.2026)
+
+Zweig `bilder/r212-<lauf>`, Steckbrief `docs/biologie/steckbriefe/blutzucker.md`. Organe, Zellen, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst. Wiederverwendet werden Zuckerwürfel, Brot, Fahrrad und das Glas Saft.
+## Runde 211 · Biologie: Bilder für `atmung` · offen (29.12.2026)
+
+Zweig `bilder/r211-<lauf>`, Steckbrief `docs/biologie/steckbriefe/atmung.md`. Bewegtes (Zwerchfell, Ballons, Bläschen, Flüssigkeit, Kurven) und alle Zahlen zeichnet die Simulation selbst.
+## Runde 210 · Biologie: Bilder für `immunsystem` · offen (29.12.2026)
+
+Zweig `bilder/r210-<lauf>`, Steckbrief `docs/biologie/steckbriefe/immunsystem.md`. Zellen, Antikörper, Kurven, Punkte und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no faces“. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no faces“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `pflaster.webp` | 512 × 384 | transparent | Abwehr im Überblick, kleine Wunde in der Haut | gezeichnete Haut mit Lücke |
+| 2 | `impfbesteck.webp` | 512 × 384 | transparent | Impfung, „Was wird gegeben“ | gezeichnetes Fläschchen |
+| 3 | `fresszelle-rem.webp` | 512 × 384 | deckend | Abwehr im Überblick, Fresszelle zum Vergleich mit dem Modell | keine (Zeichnung ist vollständig) |
+
+**Prompts**
+
+1. > A forearm seen from above with one small adhesive plaster covering a tiny wound, only the forearm in the picture, neutral skin, no jewellery
+2. > A small metal medical tray with one unlabelled glass vial and one capped syringe lying beside it, clean and neutral, no needle in skin, no hands
+3. > A scanning electron microscope style image of a macrophage with long thin extensions catching several rod shaped bacteria, soft monochrome with a slight warm tint
+
+**Titelbild** `immunsystem.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: several Y shaped antibodies attaching to the surface knobs of one round virus particle, a large soft immune cell with extensions in the background
 ## Runde 209 · Biologie: Bilder für `verdauung` · offen (29.12.2026)
 
 Zweig `bilder/r209-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verdauung.md`. Körper, Organe, Moleküle, Tropfen und Zahlen zeichnet die Simulation selbst.
@@ -11318,6 +11343,30 @@ Zweig `bilder/r209-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verdauung.md`.
 
 | Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
 |---|---|---|---|---|---|
+| 1 | `messgeraet.webp` | 384 × 384 | transparent | Regelkreis im Körper, neben dem Messwert | gezeichnetes Messgerät mit Anzeige |
+| 2 | `zuckergetraenk.webp` | 384 × 512 | transparent | Störungen, Überschrift des Diagramms | Foto Glas Saft, sonst gezeichnetes Glas |
+| 3 | `fruehstueck.webp` | 384 × 384 | transparent | Ein Tag, Zeitleiste | Scheibe Brot, sonst gezeichneter Teller |
+
+**Prompts**
+
+1. > A small handheld blood glucose meter with a completely blank dark grey screen and one round button, plain white and grey plastic, front view
+2. > A tall clear drinking glass filled with a pale yellow sugary soft drink, no straw, no ice, side view
+3. > A simple breakfast on a plain white plate with one slice of bread and a few apple slices, seen from above
+
+**Titelbild** `blutzucker.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a stylised liver and pancreas connected by a gently curved red blood vessel, small orange hexagons and blue diamonds drifting inside the vessel
+| 1 | `glockenmodell.webp` | 512 × 640 | transparent | Atembewegung, Glockenmodell | gezeichnete Glocke mit zwei Ballons |
+| 2 | `waschflasche-klar.webp` | 384 × 640 | transparent | Luft rein, Luft raus, Flasche 1 | gezeichnete Waschflasche |
+| 3 | `waschflasche-trueb.webp` | 384 × 640 | transparent | Luft rein, Luft raus, Flasche 2 | gezeichnete Waschflasche |
+| 4 | `spirometer.webp` | 512 × 384 | transparent | Lungenvolumen | nur Kurve |
+
+**Prompts**
+
+1. > A school teaching model of the lungs: a clear bell jar with a rubber stopper, a Y-shaped glass tube holding two small pink rubber balloons inside, and a flexible rubber sheet closing the bottom, front view
+2. > A glass laboratory gas washing bottle with a two-tube stopper, one tube reaching deep into a perfectly clear colourless liquid, front view
+3. > The same glass laboratory gas washing bottle with a two-tube stopper, filled with a milky white cloudy liquid, front view, same framing and lighting as the clear version
+4. > A modern handheld spirometer with a disposable cardboard mouthpiece and a blank dark display, three quarter view
+
+**Titelbild** `atmung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic front view of a human chest with windpipe, two pink lungs with branching bronchi and a curved red diaphragm below, soft blue arrows showing air flowing in
 | 1 | `butterbrot.webp` | 384 × 384 | transparent | Mahlzeit: Butterbrot | Brotscheibe mit Butterstück |
 | 2 | `bohnen.webp` | 384 × 384 | transparent | Mahlzeit: Bohnen | gezeichnete Schale mit Bohnen |
 | 3 | `glas-oel-wasser.webp` | 384 × 512 | transparent | Galle und Lipase: Vergleich ohne Galle (noch nicht eingebaut) | gezeichnetes Becherglas |
@@ -11338,6 +11387,9 @@ Brot, gekochtes Ei, Apfel und Butter sind schon vorhanden und übernommen.
 ## Runde 214 · Biologie: Bilder für `auge` · offen (29.12.2026)
 
 Zweig `bilder/r214-<lauf>`, Steckbrief `docs/biologie/steckbriefe/auge.md`. Auge, Strahlen, Sehzellen, Linsenquerschnitte und die Zeichen zum blinden Fleck zeichnet die Simulation selbst. Die Dämmerung rechnet die Simulation aus der Tagaufnahme.
+## Runde 213 · Biologie: Bilder für `bewegung` · offen (29.12.2026)
+
+Zweig `bilder/r213-<lauf>`, Steckbrief `docs/biologie/steckbriefe/bewegung.md`. Arm, Skelett, Gelenke, Muskeln, Fasern, Filamente, Pfeile und Zahlen zeichnet die Simulation selbst.
 
 **Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“.
 
@@ -11356,3 +11408,19 @@ Buch, Baum und Landschaft sind schon vorhanden und übernommen.
 3. > A pair of simple dark-rimmed eyeglasses seen exactly from the front, clear lenses of a strong plus strength: bulging lenses with a bright curved highlight in the middle, thin edges
 
 **Titelbild** `auge.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic horizontal section of a human eye with the curved cornea, brown iris, golden lens, orange retina and a few golden light rays meeting at the back of the eye, a small book to the left as the object, friendly flat colours, no person, no face
+| 1 | `tuerscharnier.webp` | 384 × 384 | transparent | Gelenkarten: kleines Bild neben dem Türscharnier | gezeichnetes bewegliches Scharnier |
+| 2 | `stativkopf.webp` | 384 × 384 | transparent | Gelenkarten: kleines Bild neben dem Kugelkopf | gezeichneter Kugelkopf |
+| 3 | `reitsattel.webp` | 384 × 384 | transparent | Gelenkarten: kleines Bild neben dem Sattel | gezeichneter Sattel auf einer Walze |
+| 4 | `hantel.webp` | 512 × 384 | transparent | Gegenspieler und Hebel: Last in der Hand | gezeichnete Hantel |
+
+In `hebelgesetz` gibt es ein Hakengewicht, das nicht in eine Hand passt. Sonst wurde kein vorhandenes Motiv übernommen.
+
+**Prompts**
+
+1. > A simple steel door hinge with two flat leaves and a pin, half opened, seen slightly from the side, brushed metal
+2. > A generic black and silver ball head for a camera tripod, metal ball visible in its socket, plain design without any brand, seen from the side
+3. > A brown leather English riding saddle without stirrups, seen from the side
+4. > A single small dumbbell with black cast iron discs and a chrome grip, seen at a slight three-quarter angle from the front, the grip running from lower left to upper right
+
+**Titelbild** `bewegung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a friendly schematic arm seen from the side without any person: upper arm bone and forearm bones bent at a right angle, a red biceps muscle tensed and a relaxed triceps behind, a small dumbbell in the hand bones
+
