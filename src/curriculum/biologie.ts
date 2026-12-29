@@ -156,7 +156,21 @@ export const biologie: Subject = {
         ]),
         topic('atmung', L('Atmung', 'Breathing'), [
           // Nr. 16
-          planned('atmung', L('Atmung und Lunge', 'Breathing and lungs'), [5, 10]),
+          {
+            id: 'atmung',
+            status: 'ready',
+            slug: L('atmung-und-lunge', 'breathing-and-lungs'),
+            title: L('Atmung und Lunge', 'Breathing and lungs'),
+            summary: L(
+              'Begleite die Luft von der Nase bis zu den Lungenbläschen, lass das Zwerchfell arbeiten, sieh den Gasaustausch und miss Lungenvolumen und Atemminutenvolumen. Mit Glockenmodell, Kalkwasserversuch und Aufgaben.',
+              'Follow the air from the nose to the air sacs, make the diaphragm work, watch gas exchange and measure lung volume and breathing volume per minute. With bell jar model, limewater experiment and tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Atmung', 'Lunge', 'Zwerchfell', 'Zwischenrippenmuskeln', 'Bauchatmung', 'Brustatmung', 'Lungenbläschen', 'Alveolen', 'Gasaustausch', 'Diffusion', 'Sauerstoff', 'Kohlenstoffdioxid', 'Luftröhre', 'Bronchien', 'Flimmerhärchen', 'Spirometer', 'Vitalkapazität', 'Restvolumen', 'Atemminutenvolumen', 'Glockenmodell', 'Kalkwasser'],
+              ['breathing', 'lungs', 'diaphragm', 'intercostal muscles', 'belly breathing', 'chest breathing', 'air sacs', 'alveoli', 'gas exchange', 'diffusion', 'oxygen', 'carbon dioxide', 'windpipe', 'bronchi', 'cilia', 'spirometer', 'vital capacity', 'residual volume', 'minute volume', 'bell jar model', 'limewater'],
+            ),
+          },
         ]),
         topic('bewegung', L('Bewegung', 'Movement'), [
           // Nr. 19
@@ -182,11 +196,39 @@ export const biologie: Subject = {
         ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
           // Nr. 17
-          planned('immunsystem', L('Immunsystem und Impfung', 'Immune system and vaccination'), [8, 12]),
+          {
+            id: 'immunsystem',
+            status: 'ready',
+            slug: L('immunsystem-impfung', 'immune-system-vaccination'),
+            title: L('Immunsystem und Impfung', 'Immune system and vaccination'),
+            summary: L(
+              'Verfolge, wie der Körper einen Erreger abwehrt. Mit Antigen und Antikörper, Gedächtniszellen, aktiver und passiver Impfung, Schutz in der Gruppe und Aufgaben.',
+              'Follow how the body fights off a pathogen. With antigens and antibodies, memory cells, active and passive immunisation, protection in a group and tasks.',
+            ),
+            grades: [8, 12],
+            keywords: L(
+              ['Immunsystem', 'Impfung', 'Antigen', 'Antikörper', 'Schlüssel-Schloss-Prinzip', 'Fresszelle', 'T-Helferzelle', 'T-Killerzelle', 'B-Zelle', 'Plasmazelle', 'Gedächtniszelle', 'Lymphozyten', 'angeborene Abwehr', 'erworbene Abwehr', 'Klonselektion', 'Erstreaktion', 'Zweitreaktion', 'aktive Immunisierung', 'passive Immunisierung', 'Herdenschutz', 'Antibiotika'],
+              ['immune system', 'vaccination', 'antigen', 'antibody', 'lock and key', 'phagocyte', 'T helper cell', 'T killer cell', 'B cell', 'plasma cell', 'memory cell', 'lymphocyte', 'innate immunity', 'adaptive immunity', 'clonal selection', 'primary response', 'secondary response', 'active immunisation', 'passive immunisation', 'herd immunity', 'antibiotics'],
+            ),
+          },
         ]),
         topic('hormone', L('Hormone', 'Hormones'), [
           // Nr. 18
-          planned('blutzucker', L('Blutzucker und Hormone', 'Blood sugar and hormones'), [8, 12]),
+          {
+            id: 'blutzucker',
+            status: 'ready',
+            slug: L('blutzucker-hormone', 'blood-sugar-hormones'),
+            title: L('Blutzucker und Hormone', 'Blood sugar and hormones'),
+            summary: L(
+              'Halte den Blutzucker im Regelkreis mit Insulin und Glucagon. Mit Zelle und Rezeptor, einem Tag mit Mahlzeiten und Sport, einem Regelspiel, Diabetes Typ 1 und 2, Hormonen und Aufgaben.',
+              'Keep blood sugar in a control loop with insulin and glucagon. With cell and receptor, a day with meals and exercise, a control game, type 1 and type 2 diabetes, hormones and tasks.',
+            ),
+            grades: [8, 12],
+            keywords: L(
+              ['Blutzucker', 'Glucose', 'Hormon', 'Insulin', 'Glucagon', 'Adrenalin', 'Thyroxin', 'Bauchspeicheldrüse', 'Leber', 'Glykogen', 'Regelkreis', 'negative Rückkopplung', 'Rezeptor', 'Glucosetransporter', 'Diabetes', 'Typ 1', 'Typ 2', 'Langerhans-Inseln', 'B-Zellen', 'A-Zellen'],
+              ['blood sugar', 'glucose', 'hormone', 'insulin', 'glucagon', 'adrenaline', 'thyroxine', 'pancreas', 'liver', 'glycogen', 'control loop', 'negative feedback', 'receptor', 'glucose transporter', 'diabetes', 'type 1', 'type 2', 'islets of Langerhans', 'B cells', 'A cells'],
+            ),
+          },
         ]),
       ],
     }),

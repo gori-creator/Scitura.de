@@ -8591,6 +8591,33 @@ Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Syna
 |---|---|---|---|---|---|
 | `selektion` | `dish` | `src/assets/sims/selektion/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Antibiotikum: Schale unter der Lupe | gezeichnete Schale |
 
+## Biologie: Blutzucker und Hormone (`blutzucker`, 29.12.2026)
+
+Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe, Zellen und Teilchen sind immer gezeichnet. Die Bilder `messgeraet.webp`, `zuckergetraenk.webp` und `fruehstueck.webp` stehen als Runde 212 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert.
+
+- `src/assets/sims/blutzucker/zuckerwuerfel.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `zucker`; Regelkreis; Ersatz: gezeichneter Würfel).
+- `src/assets/sims/blutzucker/brot.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `brot`; Zeitleiste; Ersatz: gezeichnetes Brot).
+- `src/assets/sims/blutzucker/saft.webp` – Kopie aus `src/assets/sims/naehrstoffe/apfelsaft.webp`, Prompt dort (Schlüssel `saft`; Störungen; Ersatz: gezeichnetes Glas).
+- `src/assets/sims/blutzucker/fahrrad.webp` – Kopie aus `src/assets/sims/entscheidungsbaum/`, Prompt dort (Schlüssel `fahrrad`; Zeitleiste und Spiel; Ersatz: gezeichnetes Fahrrad).
+- `src/assets/sims/blutzucker/messgeraet.webp` – noch nicht geliefert, Runde 212 Nr. 1 (Schlüssel `messgeraet`; Regelkreis; Ersatz: gezeichnetes Messgerät).
+- `src/assets/sims/blutzucker/zuckergetraenk.webp` – noch nicht geliefert, Runde 212 Nr. 2 (Schlüssel `getraenk`; Störungen; Ersatz: Glas Saft).
+- `src/assets/sims/blutzucker/fruehstueck.webp` – noch nicht geliefert, Runde 212 Nr. 3 (Schlüssel `fruehstueck`; Zeitleiste; Ersatz: Brot).
+
+## Biologie: Atmung und Lunge (`atmung`, 29.12.2026)
+
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 211. Körper, Atemwege, Lunge, Glockenmodell, Waschflaschen, Bläschen und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `atmung` | `bike` | `src/assets/sims/atmung/fahrrad.webp` (aus `leistung/fahrrad.webp`) | 768 × 512 | Belastung: Zeichen über dem Brustkorb (nur breite Ansicht) | ohne Bild nur der Brustkorb |
+
+## Biologie: Immunsystem und Impfung (`immunsystem`, 29.12.2026)
+
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 210. Zellen, Erreger, Antikörper, Kurven und Punkte zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `immunsystem` | `pills` | `src/assets/sims/immunsystem/tabletten.webp` (aus `exponentielles-wachstum/tabletten.webp`) | 487 × 297, transparent | Üben: Aufgaben zu Antibiotika | gezeichnete Tabletten |
 ## Biologie: Verdauung (`verdauung`, 29.12.2026)
 
 Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 209. Körper, Organe, Enzyme, Moleküle, Zotte und Becherglas zeichnet die Simulation selbst, weil sich alles bewegt.
