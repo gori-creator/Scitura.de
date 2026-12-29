@@ -138,7 +138,21 @@ export const biologie: Subject = {
         ]),
         topic('verdauung', L('Ernährung und Verdauung', 'Nutrition and digestion'), [
           // Nr. 15
-          planned('verdauung', L('Verdauung', 'Digestion'), [5, 10]),
+          {
+            id: 'verdauung',
+            status: 'ready',
+            slug: L('verdauung', 'digestion'),
+            title: L('Verdauung', 'Digestion'),
+            summary: L(
+              'Begleite einen Bissen durch den Körper, zerlege Nährstoffe mit Enzymen, teste Galle und Lipase und finde heraus, warum der Dünndarm innen so riesig ist. Mit Aufgaben.',
+              'Follow a bite through the body, break down nutrients with enzymes, test bile and lipase and find out why the small intestine is so huge inside. With tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Verdauung', 'Verdauungsorgane', 'Magen', 'Dünndarm', 'Dickdarm', 'Speiseröhre', 'Peristaltik', 'Leber', 'Gallenblase', 'Galle', 'Bauchspeicheldrüse', 'Enzyme', 'Amylase', 'Pepsin', 'Lipase', 'Nährstoffe', 'Zotten', 'Mikrovilli', 'Lymphe', 'Ernährung'],
+              ['digestion', 'digestive organs', 'stomach', 'small intestine', 'large intestine', 'gullet', 'peristalsis', 'liver', 'gall bladder', 'bile', 'pancreas', 'enzymes', 'amylase', 'pepsin', 'lipase', 'nutrients', 'villi', 'microvilli', 'lymph', 'nutrition'],
+            ),
+          },
         ]),
         topic('atmung', L('Atmung', 'Breathing'), [
           // Nr. 16
