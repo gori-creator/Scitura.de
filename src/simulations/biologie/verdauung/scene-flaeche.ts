@@ -222,7 +222,7 @@ function numbers(v: PanelView, r: Rect, s: AreaState, inner: number): void {
     const rowH = Math.min(34, (r.y + r.h - y - 26) / rows);
     const x = r.x + inner;
     const w = r.w - 2 * inner;
-    const max = Math.log(areaAt(3) / 0.1);
+    const max = areaAt(3);
     for (let i = 0; i < rows; i++) {
       const yy = y + i * rowH;
       const on = i <= s.stufe;
@@ -234,7 +234,7 @@ function numbers(v: PanelView, r: Rect, s: AreaState, inner: number): void {
       g.fillStyle = withAlpha(v.th.text, 0.08);
       g.fill();
       if (!v.hide) {
-        roundRect(g, bx, yy + rowH / 2 - 5, Math.max(10, (bw * Math.log(areaAt(i) / 0.1)) / max), 10, 5);
+        roundRect(g, bx, yy + rowH / 2 - 5, Math.max(3, (bw * areaAt(i)) / max), 10, Math.min(5, Math.max(1.5, (bw * areaAt(i)) / max / 2)));
         g.fillStyle = i === s.stufe ? v.th.series[0]! : withAlpha(v.th.series[0]!, on ? 0.5 : 0.2);
         g.fill();
       }

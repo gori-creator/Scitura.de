@@ -60,7 +60,7 @@ function glass(v: PanelView, cx: number, floor: number, h: number, bile: boolean
   const span = w - 16;
   g.save();
   g.beginPath();
-  g.rect(cx - w / 2, top, w, bottom - top + 6);
+  g.rect(cx - w / 2, top - h * 0.12, w, bottom - top + h * 0.12 + 6);
   g.clip();
   const drop = (x: number, y: number, rx: number, ry: number) => {
     const gr = g.createRadialGradient(x - rx * 0.3, y - ry * 0.4, ry * 0.1, x, y, Math.max(rx, ry) * 1.1);
@@ -79,7 +79,7 @@ function glass(v: PanelView, cx: number, floor: number, h: number, bile: boolean
     // ein großer Tropfen, der oben schwimmt
     const rx = w * 0.3 * rest + 3;
     const ry = h * 0.16 * rest + 2;
-    const y = top + ry + 6 + Math.sin(t * 1.2) * 1.5;
+    const y = top + ry * 0.72 + Math.sin(t * 1.2) * 1.5;
     drop(cx, y, rx, ry);
     if (lipase)
       for (let i = 0; i < 8; i++) {
