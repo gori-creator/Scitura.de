@@ -8604,3 +8604,15 @@ Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Syna
 
 | `verdauung` | `sandwich` | `src/assets/sims/verdauung/butterbrot.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Butterbrot | Brotscheibe mit Butterstück |
 | `verdauung` | `beans` | `src/assets/sims/verdauung/bohnen.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Bohnen | gezeichnete Schale mit Bohnen |
+
+## Biologie: Muskeln und Gelenke (`bewegung`, 29.12.2026)
+
+Arm, Skelett, Gelenke, Muskeln und Filamente zeichnet die Simulation selbst. Fotos nur als Beiwerk (Runde 213, noch nicht vorhanden). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 213.
+
+| Simulation | Schlüssel | Datei | Größe | Stelle | Ersatz ohne Bild |
+|---|---|---|---|---|---|
+| `bewegung` | `hinge` | `src/assets/sims/bewegung/tuerscharnier.webp` (noch nicht vorhanden, Runde 213) | 384 × 384 | Gelenkarten: Scharniergelenk | gezeichnetes bewegliches Scharnier |
+| `bewegung` | `ballHead` | `src/assets/sims/bewegung/stativkopf.webp` (noch nicht vorhanden, Runde 213) | 384 × 384 | Gelenkarten: Kugelgelenk | gezeichneter Kugelkopf |
+| `bewegung` | `saddle` | `src/assets/sims/bewegung/reitsattel.webp` (noch nicht vorhanden, Runde 213) | 384 × 384 | Gelenkarten: Sattelgelenk | gezeichneter Sattel |
+| `bewegung` | `dumbbell` | `src/assets/sims/bewegung/hantel.webp` (noch nicht vorhanden, Runde 213) | 512 × 384 | Gegenspieler, Hebel | gezeichnete Hantel |
+

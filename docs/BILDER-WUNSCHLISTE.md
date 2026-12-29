@@ -11334,3 +11334,27 @@ Brot, gekochtes Ei, Apfel und Butter sind schon vorhanden und übernommen.
 
 **Titelbild** `verdauung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic human digestive system seen from the front without any person: gullet, stomach, liver and coiled intestines in friendly flat colours, a few small coloured spheres as nutrient building blocks beside it
 
+## Runde 213 · Biologie: Bilder für `bewegung` · offen (29.12.2026)
+
+Zweig `bilder/r213-<lauf>`, Steckbrief `docs/biologie/steckbriefe/bewegung.md`. Arm, Skelett, Gelenke, Muskeln, Fasern, Filamente, Pfeile und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `tuerscharnier.webp` | 384 × 384 | transparent | Gelenkarten: kleines Bild neben dem Türscharnier | gezeichnetes bewegliches Scharnier |
+| 2 | `stativkopf.webp` | 384 × 384 | transparent | Gelenkarten: kleines Bild neben dem Kugelkopf | gezeichneter Kugelkopf |
+| 3 | `reitsattel.webp` | 384 × 384 | transparent | Gelenkarten: kleines Bild neben dem Sattel | gezeichneter Sattel auf einer Walze |
+| 4 | `hantel.webp` | 512 × 384 | transparent | Gegenspieler und Hebel: Last in der Hand | gezeichnete Hantel |
+
+In `hebelgesetz` gibt es ein Hakengewicht, das nicht in eine Hand passt. Sonst wurde kein vorhandenes Motiv übernommen.
+
+**Prompts**
+
+1. > A simple steel door hinge with two flat leaves and a pin, half opened, seen slightly from the side, brushed metal
+2. > A generic black and silver ball head for a camera tripod, metal ball visible in its socket, plain design without any brand, seen from the side
+3. > A brown leather English riding saddle without stirrups, seen from the side
+4. > A single small dumbbell with black cast iron discs and a chrome grip, seen at a slight three-quarter angle from the front, the grip running from lower left to upper right
+
+**Titelbild** `bewegung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a friendly schematic arm seen from the side without any person: upper arm bone and forearm bones bent at a right angle, a red biceps muscle tensed and a relaxed triceps behind, a small dumbbell in the hand bones
+
