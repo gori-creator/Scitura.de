@@ -158,7 +158,21 @@ export const biologie: Subject = {
         ]),
         topic('hormone', L('Hormone', 'Hormones'), [
           // Nr. 18
-          planned('blutzucker', L('Blutzucker und Hormone', 'Blood sugar and hormones'), [8, 12]),
+          {
+            id: 'blutzucker',
+            status: 'ready',
+            slug: L('blutzucker-hormone', 'blood-sugar-hormones'),
+            title: L('Blutzucker und Hormone', 'Blood sugar and hormones'),
+            summary: L(
+              'Halte den Blutzucker im Regelkreis mit Insulin und Glucagon. Mit Zelle und Rezeptor, einem Tag mit Mahlzeiten und Sport, einem Regelspiel, Diabetes Typ 1 und 2, Hormonen und Aufgaben.',
+              'Keep blood sugar in a control loop with insulin and glucagon. With cell and receptor, a day with meals and exercise, a control game, type 1 and type 2 diabetes, hormones and tasks.',
+            ),
+            grades: [8, 12],
+            keywords: L(
+              ['Blutzucker', 'Glucose', 'Hormon', 'Insulin', 'Glucagon', 'Adrenalin', 'Thyroxin', 'Bauchspeicheldrüse', 'Leber', 'Glykogen', 'Regelkreis', 'negative Rückkopplung', 'Rezeptor', 'Glucosetransporter', 'Diabetes', 'Typ 1', 'Typ 2', 'Langerhans-Inseln', 'B-Zellen', 'A-Zellen'],
+              ['blood sugar', 'glucose', 'hormone', 'insulin', 'glucagon', 'adrenaline', 'thyroxine', 'pancreas', 'liver', 'glycogen', 'control loop', 'negative feedback', 'receptor', 'glucose transporter', 'diabetes', 'type 1', 'type 2', 'islets of Langerhans', 'B cells', 'A cells'],
+            ),
+          },
         ]),
       ],
     }),

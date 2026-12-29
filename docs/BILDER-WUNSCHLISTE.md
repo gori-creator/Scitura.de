@@ -11309,3 +11309,24 @@ Zweig `bilder/r194-<lauf>`, Steckbrief `docs/biologie/steckbriefe/meiose.md`. Ze
 1. > Close-up of an open lily flower showing six stamens with large pollen-covered anthers and the pistil, blurred green background
 
 **Titelbild** `meiose.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: one large translucent cell dividing into four smaller cells, each containing small blue and magenta chromosomes with swapped segments
+
+## Runde 212 · Biologie: Bilder für `blutzucker` · offen (29.12.2026)
+
+Zweig `bilder/r212-<lauf>`, Steckbrief `docs/biologie/steckbriefe/blutzucker.md`. Organe, Zellen, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst. Wiederverwendet werden Zuckerwürfel, Brot, Fahrrad und das Glas Saft.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `messgeraet.webp` | 384 × 384 | transparent | Regelkreis im Körper, neben dem Messwert | gezeichnetes Messgerät mit Anzeige |
+| 2 | `zuckergetraenk.webp` | 384 × 512 | transparent | Störungen, Überschrift des Diagramms | Foto Glas Saft, sonst gezeichnetes Glas |
+| 3 | `fruehstueck.webp` | 384 × 384 | transparent | Ein Tag, Zeitleiste | Scheibe Brot, sonst gezeichneter Teller |
+
+**Prompts**
+
+1. > A small handheld blood glucose meter with a completely blank dark grey screen and one round button, plain white and grey plastic, front view
+2. > A tall clear drinking glass filled with a pale yellow sugary soft drink, no straw, no ice, side view
+3. > A simple breakfast on a plain white plate with one slice of bread and a few apple slices, seen from above
+
+**Titelbild** `blutzucker.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a stylised liver and pancreas connected by a gently curved red blood vessel, small orange hexagons and blue diamonds drifting inside the vessel
+

@@ -8590,3 +8590,13 @@ Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Syna
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `selektion` | `dish` | `src/assets/sims/selektion/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Antibiotikum: Schale unter der Lupe | gezeichnete Schale |
+
+## Biologie: Blutzucker und Hormone (`blutzucker`, 29.12.2026)
+
+Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe, Zellen und Teilchen sind immer gezeichnet. Die Bilder `messgeraet.webp`, `zuckergetraenk.webp` und `fruehstueck.webp` stehen als Runde 212 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert.
+
+- `src/assets/sims/blutzucker/zuckerwuerfel.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `zucker`; Regelkreis; Ersatz: gezeichneter Würfel).
+- `src/assets/sims/blutzucker/brot.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `brot`; Zeitleiste; Ersatz: gezeichnetes Brot).
+- `src/assets/sims/blutzucker/saft.webp` – Kopie aus `src/assets/sims/naehrstoffe/apfelsaft.webp`, Prompt dort (Schlüssel `saft`; Störungen; Ersatz: gezeichnetes Glas).
+- `src/assets/sims/blutzucker/fahrrad.webp` – Kopie aus `src/assets/sims/entscheidungsbaum/`, Prompt dort (Schlüssel `fahrrad`; Zeitleiste und Spiel; Ersatz: gezeichnetes Fahrrad).
+
