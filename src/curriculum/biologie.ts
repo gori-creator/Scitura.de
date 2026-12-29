@@ -174,7 +174,21 @@ export const biologie: Subject = {
         ]),
         topic('bewegung', L('Bewegung', 'Movement'), [
           // Nr. 19
-          planned('bewegung', L('Muskeln und Gelenke', 'Muscles and joints'), [5, 8]),
+          {
+            id: 'bewegung',
+            status: 'ready',
+            slug: L('muskeln-und-gelenke', 'muscles-and-joints'),
+            title: L('Muskeln und Gelenke', 'Muscles and joints'),
+            summary: L(
+              'Beuge und strecke einen Arm mit Bizeps und Trizeps, teste vier Gelenkarten, schau in ein Knie, erkunde das Skelett und vergrößere einen Muskel. Mit Hebel und Aufgaben.',
+              'Bend and stretch an arm with biceps and triceps, try four kinds of joints, look inside a knee, explore the skeleton and zoom into a muscle. With the lever and tasks.',
+            ),
+            grades: [5, 8],
+            keywords: L(
+              ['Muskeln', 'Gelenke', 'Skelett', 'Knochen', 'Bizeps', 'Trizeps', 'Gegenspieler', 'Beuger', 'Strecker', 'Sehnen', 'Bänder', 'Kugelgelenk', 'Scharniergelenk', 'Sattelgelenk', 'Drehgelenk', 'Kniegelenk', 'Knorpel', 'Hebel', 'Sarkomer', 'Bewegungsapparat'],
+              ['muscles', 'joints', 'skeleton', 'bones', 'biceps', 'triceps', 'antagonists', 'flexor', 'extensor', 'tendons', 'ligaments', 'ball-and-socket joint', 'hinge joint', 'saddle joint', 'pivot joint', 'knee joint', 'cartilage', 'lever', 'sarcomere', 'musculoskeletal system'],
+            ),
+          },
         ]),
         topic('sinne', L('Sinne', 'Senses'), [
           // Nr. 20
