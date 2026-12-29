@@ -113,12 +113,12 @@ In 5 L Blut sind 80 mg/dL Glucose. Wie viel Gramm sind das? [Aufgabe laden](?mod
 
 ### Aufgabe 5: Störungen
 
-Drei Kurven zeigen dasselbe Zuckergetränk. Woran erkennst du Typ 1 ohne Behandlung? [Aufgabe laden](?mode=stoerung&typ=typ1&_hide=1)
+Drei Personen trinken dasselbe Zuckergetränk: ohne Störung, mit Typ 1 ohne Behandlung und mit Typ 2. Wie verläuft die Kurve bei Typ 1? Vermute und begründe, dann decke auf. [Aufgabe laden](?mode=stoerung&typ=typ1&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
 
-Die Kurve beginnt schon erhöht, steigt am höchsten und bleibt hoch. Es fehlt Insulin, weil das Immunsystem die B-Zellen zerstört hat.
+Die Kurve bei Typ 1 beginnt schon erhöht, steigt am höchsten und bleibt hoch. Es fehlt Insulin, weil das Immunsystem die B-Zellen zerstört hat.
 
 </details>
 

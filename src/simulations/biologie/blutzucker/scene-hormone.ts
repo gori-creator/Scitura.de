@@ -2,7 +2,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, chip, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
 import { along, at, BODY, CENTER, drawOrgan, drawTorso, drawVessel, type OrganId, type Placed } from './organs';
-import { drawParticle, nameLines, particleColor, type ParticleId } from './parts';
+import { drawParticle, nameLines, particleColor } from './parts';
 
 export type HormoneId = 'insulin' | 'glukagon' | 'adrenalin' | 'thyroxin';
 export const HORMONES: readonly HormoneId[] = ['insulin', 'glukagon', 'adrenalin', 'thyroxin'];

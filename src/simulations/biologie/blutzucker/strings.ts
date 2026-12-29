@@ -89,7 +89,7 @@ const TEXTS = {
   cellNoIns: ['Ohne Insulin bleiben die meisten Transporter in den Bläschen. Nur wenig Glucose gelangt in die Zelle.', 'Without insulin most transporters stay in the vesicles. Only little glucose enters the cell.'],
   cellNoRec: ['Insulin ist da, findet aber keinen passenden Rezeptor. Die Zelle antwortet nicht. Hormone wirken nur auf Zellen mit passendem Rezeptor.', 'Insulin is there but finds no matching receptor. The cell does not respond. Hormones act only on cells with a matching receptor.'],
   cellNone: ['Ohne Insulin und ohne passenden Rezeptor gibt es kein Signal. Die Transporter bleiben in den Bläschen.', 'Without insulin and without a matching receptor there is no signal. The transporters stay in the vesicles.'],
-  cellAsk: ['Was passiert, wenn Insulin am Rezeptor bindet? Verfolge die Bläschen und die Glucose.', 'What happens when insulin binds to the receptor? Follow the vesicles and the glucose.'],
+  cellAsk: ['Beobachte Rezeptor, Bläschen und Glucose. Was geschieht an der Zelle, und warum?', 'Watch receptor, vesicles and glucose. What happens at the cell, and why?'],
 
   // Tag
   dayTitle: ['Glucose über einen Tag', 'Glucose over one day'],

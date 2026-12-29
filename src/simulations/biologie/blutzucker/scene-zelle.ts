@@ -99,7 +99,7 @@ function cell(v: PanelView, r: Rect, s: ZelleState): void {
   drawOrganelle(g, v.th, 'mitochondrion', r.x + r.w * 0.31, r.y + r.h * 0.92, nr * 0.7);
   drawOrganelle(g, v.th, 'mitochondrion', r.x + r.w * 0.9, r.y + r.h * 0.57, nr * 0.65);
   // ein Vorratsbläschen bleibt im Zellinneren
-  vesicle(v, r.x + r.w * 0.72, r.y + r.h * 0.91, Math.min(20, r.w * 0.04, r.h * 0.065), 1);
+  vesicle(v, r.x + r.w * 0.53, r.y + r.h * 0.92, Math.min(20, r.w * 0.04, r.h * 0.065), 1);
 
   const t = v.still ? 0.4 : v.time;
   const works = s.insulin && s.rezeptor;

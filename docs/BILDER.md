@@ -8599,4 +8599,7 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 - `src/assets/sims/blutzucker/brot.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `brot`; Zeitleiste; Ersatz: gezeichnetes Brot).
 - `src/assets/sims/blutzucker/saft.webp` – Kopie aus `src/assets/sims/naehrstoffe/apfelsaft.webp`, Prompt dort (Schlüssel `saft`; Störungen; Ersatz: gezeichnetes Glas).
 - `src/assets/sims/blutzucker/fahrrad.webp` – Kopie aus `src/assets/sims/entscheidungsbaum/`, Prompt dort (Schlüssel `fahrrad`; Zeitleiste und Spiel; Ersatz: gezeichnetes Fahrrad).
+- `src/assets/sims/blutzucker/messgeraet.webp` – noch nicht geliefert, Runde 212 Nr. 1 (Schlüssel `messgeraet`; Regelkreis; Ersatz: gezeichnetes Messgerät).
+- `src/assets/sims/blutzucker/zuckergetraenk.webp` – noch nicht geliefert, Runde 212 Nr. 2 (Schlüssel `getraenk`; Störungen; Ersatz: Glas Saft).
+- `src/assets/sims/blutzucker/fruehstueck.webp` – noch nicht geliefert, Runde 212 Nr. 3 (Schlüssel `fruehstueck`; Zeitleiste; Ersatz: Brot).
 

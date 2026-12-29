@@ -113,12 +113,12 @@ $126 \div 18 = 7$ mmol/L.
 
 ### Task 5: Disorders
 
-Three curves show the same sugary drink. How do you recognise untreated type 1? [Load task](?mode=stoerung&typ=typ1&_hide=1)
+Three people have the same sugary drink: no disorder, untreated type 1 and type 2. What does the curve look like in type 1? Make a guess, give a reason, then reveal it. [Load task](?mode=stoerung&typ=typ1&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-The curve already starts raised, rises the most and stays high. Insulin is missing because the immune system has destroyed the B cells.
+The type 1 curve already starts raised, rises the most and stays high. Insulin is missing because the immune system has destroyed the B cells.
 
 </details>
 

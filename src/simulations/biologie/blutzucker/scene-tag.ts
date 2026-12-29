@@ -40,6 +40,15 @@ export function mealIcon(v: PanelView, key: MealKey, x: number, y: number, size:
   if (img) {
     const s = size / Math.max(img.width, img.height);
     const k = key === 'sport' ? 1.25 : 1;
+    if (key === 'sport' && v.th.dark) {
+      // dunkles Rad auf dunklem Grund: helle Scheibe dahinter
+      g.save();
+      g.fillStyle = withAlpha('#ffffff', 0.75);
+      g.beginPath();
+      g.ellipse(x, y, size * 0.72, size * 0.52, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
     g.drawImage(img, x - (img.width * s * k) / 2, y - (img.height * s * k) / 2, img.width * s * k, img.height * s * k);
     return;
   }

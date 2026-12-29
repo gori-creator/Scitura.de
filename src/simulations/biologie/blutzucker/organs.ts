@@ -153,8 +153,8 @@ function tissue(g: CanvasRenderingContext2D, x: number, y: number, r: number, bg
   g.stroke();
 }
 
-const DRAW: Record<OrganId, (v: PanelView, g: CanvasRenderingContext2D, c: ReturnType<typeof organColors>) => void> = {
-  gehirn(v, g, c) {
+const DRAW: Record<OrganId, (g: CanvasRenderingContext2D, c: ReturnType<typeof organColors>, dark: boolean) => void> = {
+  gehirn(g, c) {
     shape(
       g,
       () => {
@@ -181,7 +181,7 @@ const DRAW: Record<OrganId, (v: PanelView, g: CanvasRenderingContext2D, c: Retur
     g.bezierCurveTo(98, 18, 104, 20, 100, 26);
     g.stroke();
   },
-  leber(v, g, c) {
+  leber(g, c) {
     shape(
       g,
       () => {
@@ -202,7 +202,7 @@ const DRAW: Record<OrganId, (v: PanelView, g: CanvasRenderingContext2D, c: Retur
     g.bezierCurveTo(60, 160, 78, 158, 92, 163);
     g.stroke();
   },
-  pankreas(v, g, c) {
+  pankreas(g, c) {
     shape(
       g,
       () => {
@@ -223,8 +223,8 @@ const DRAW: Record<OrganId, (v: PanelView, g: CanvasRenderingContext2D, c: Retur
       g.fill();
     }
   },
-  muskel(v, g, c) {
-    tissue(g, 166, 292, 27, mixColor(c.muscle, v.th.dark ? '#10161f' : '#ffffff', 0.62), c.edge, () => {
+  muskel(g, c, dark) {
+    tissue(g, 166, 292, 27, mixColor(c.muscle, dark ? '#10161f' : '#ffffff', 0.62), c.edge, () => {
       for (let i = 0; i < 5; i++) {
         const y = 272 + i * 10;
         g.beginPath();
@@ -242,8 +242,8 @@ const DRAW: Record<OrganId, (v: PanelView, g: CanvasRenderingContext2D, c: Retur
       }
     });
   },
-  fett(v, g, c) {
-    tissue(g, 34, 292, 27, mixColor(c.fat, v.th.dark ? '#10161f' : '#ffffff', v.th.dark ? 0.6 : 0.55), c.edge, () => {
+  fett(g, c, dark) {
+    tissue(g, 34, 292, 27, mixColor(c.fat, dark ? '#10161f' : '#ffffff', dark ? 0.6 : 0.55), c.edge, () => {
       for (const [x, y, r] of [
         [20, 279, 12],
         [42, 276, 11],
@@ -267,7 +267,7 @@ const DRAW: Record<OrganId, (v: PanelView, g: CanvasRenderingContext2D, c: Retur
       }
     });
   },
-  schilddruese(v, g, c) {
+  schilddruese(g, c) {
     shape(
       g,
       () => {
@@ -283,7 +283,7 @@ const DRAW: Record<OrganId, (v: PanelView, g: CanvasRenderingContext2D, c: Retur
       c.edge,
     );
   },
-  nebenniere(v, g, c) {
+  nebenniere(g, c) {
     for (const [x, m] of [
       [66, 1],
       [134, -1],
@@ -311,7 +311,7 @@ const DRAW: Record<OrganId, (v: PanelView, g: CanvasRenderingContext2D, c: Retur
       );
     }
   },
-  herz(v, g, c) {
+  herz(g, c) {
     shape(
       g,
       () => {
@@ -344,7 +344,7 @@ export function drawOrgan(v: PanelView, p: Placed, id: OrganId, o: { glow?: stri
     g.shadowColor = o.glow;
     g.shadowBlur = 18 * p.s;
   }
-  DRAW[id](v, g, organColors(v));
+  DRAW[id](g, organColors(v), v.th.dark);
   g.restore();
 }
 
