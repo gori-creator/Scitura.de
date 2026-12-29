@@ -55,6 +55,28 @@ Die Klassenstufen sind geschätzt und werden in Phase 3 geprüft.
 - `naehrstoffe`, `kohlenhydrate`, `proteine`, `fette`, `boden`, `nachhaltigkeit` (Chemie); `loesen-diffusion` als Grundlage für Nr. 2, `katalyse` für Nr. 3
 - `systemdynamik` (Informatik) und `dynamische-systeme` (Mathe): Nr. 14 zeigt Lebewesen und Lebensraum; vorher ansehen und klar abgrenzen
 
+## Welle 2 (Entscheidung von Louis, 29.12.2026: gleich weiterbauen)
+
+Nur Themen, die in praktisch jedem Lehrplan stehen. Es baut die Leitung (Sitzung A) mit Helfern. Steckbrief je Simulation in `docs/biologie/steckbriefe/`.
+
+| Nr. | ID | Titel | Klasse | Kern der Simulation |
+|---|---|---|---|---|
+| 15 | `verdauung` | Verdauung | 5–10 | Ein Bissen auf dem Weg durch den Körper, Enzyme und Nährstoffe, Oberfläche des Dünndarms |
+| 16 | `atmung` | Atmung und Lunge | 5–10 | Zwerchfell und Brustkorb, Lungenvolumen, Gasaustausch in den Lungenbläschen |
+| 17 | `immunsystem` | Immunsystem und Impfung | 8–12 | Abwehr Schritt für Schritt, Gedächtniszellen, aktive und passive Immunisierung, Herdenschutz |
+| 18 | `blutzucker` | Blutzucker und Hormone | 8–12 | Regelkreis mit Insulin und Glucagon, Störungen des Regelkreises |
+| 19 | `bewegung` | Muskeln und Gelenke | 5–8 | Gegenspieler, Gelenkarten, Hebel am Arm |
+| 20 | `auge` | Auge und Sehen | 7–12 | Nah- und Fernsicht, Pupille, Stäbchen und Zapfen, blinder Fleck (Optik steht in `linsen`) |
+| 21 | `bluetenpflanzen` | Von der Blüte zur Frucht | 5–8 | Blütenbau, Bestäubung, Befruchtung, Keimungsversuch |
+| 22 | `nahrungsnetz` | Nahrungsnetz und Energiefluss | 5–12 | Netz knüpfen, eine Art entfernen, Energiepyramide |
+| 23 | `oekologische-nische` | Umweltfaktoren und ökologische Nische | 7–13 | Toleranzkurve, Konkurrenz, physiologische und ökologische Potenz |
+| 24 | `gentechnik` | PCR und Gelelektrophorese | 10–13 | Zyklen und Verdopplung, Banden auswerten |
+| 25 | `genregulation` | Genregulation bei Bakterien | 11–13 | Lac- und Trp-Operon |
+| 26 | `artbildung` | Artbildung | 10–13 | Trennung, Isolation, Auffächerung |
+| 27 | `verwandtschaft` | Stammbäume und Verwandtschaft | 10–13 | DNA-Unterschiede zählen, Stammbaum aufstellen, Homologie und Analogie |
+
+Bilderrunden: ab 209, je Simulation eine.
+
 ## Regeln für Biologie
 
 - Es gelten `CLAUDE.md`, `docs/ABLAUF-NEUE-SIMULATION.md` und `docs/agenten/QUALITAETSSICHERUNG.md`. Der Punkt „Länder-Lehrpläne“ entfällt vorerst und wird in Phase 3 nachgeholt.
