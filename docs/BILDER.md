@@ -8632,6 +8632,18 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 | `verdauung` | `sandwich` | `src/assets/sims/verdauung/butterbrot.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Butterbrot | Brotscheibe mit Butterstück |
 | `verdauung` | `beans` | `src/assets/sims/verdauung/bohnen.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Bohnen | gezeichnete Schale mit Bohnen |
 
+## Biologie: Auge und Sehen (`auge`, 29.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 214. Auge, Strahlen, Sehzellen, Linsen und die Zeichen zum blinden Fleck zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `auge` | `book` | `src/assets/sims/auge/buch.webp` (aus `goldener-schnitt/buch.webp`) | 512 × 384 | Nah und fern: naher Gegenstand | gezeichnetes Buch |
+| `auge` | `tree` | `src/assets/sims/auge/baum.webp` (aus `strahlensaetze/baum.webp`) | 666 × 1000 | Nah und fern, Brille, Straßenszene: ferner Gegenstand | gezeichneter Baum |
+| `auge` | `land` | `src/assets/sims/auge/landstrasse.webp` (aus `newtonsche-gesetze/landstrasse.webp`) | 1600 × 900 | Netzhaut: Hintergrund der Straßenszene | Himmel und Wiese in Farbflächen |
+| `auge` | `street` | `src/assets/sims/auge/strasse-szene.webp` (noch nicht vorhanden, Runde 214) | 960 × 540 | Netzhaut: Szene bei Tag und Dämmerung | zusammengesetzte Szene mit Baum, rotem Auto und Schild |
+| `auge` | `glassesMinus` | `src/assets/sims/auge/brille-zerstreuung.webp` (noch nicht vorhanden, Runde 214) | 640 × 300 | Fehlsichtigkeit: Brille mit Zerstreuungslinsen | gezeichnete Brille |
+| `auge` | `glassesPlus` | `src/assets/sims/auge/brille-sammel.webp` (noch nicht vorhanden, Runde 214) | 640 × 300 | Fehlsichtigkeit: Brille mit Sammellinsen | gezeichnete Brille |
 ## Biologie: Muskeln und Gelenke (`bewegung`, 29.12.2026)
 
 Arm, Skelett, Gelenke, Muskeln und Filamente zeichnet die Simulation selbst. Fotos nur als Beiwerk (Runde 213, noch nicht vorhanden). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 213.

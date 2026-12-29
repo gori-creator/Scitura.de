@@ -11383,6 +11383,10 @@ Brot, gekochtes Ei, Apfel und Butter sind schon vorhanden und übernommen.
 
 **Titelbild** `verdauung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic human digestive system seen from the front without any person: gullet, stomach, liver and coiled intestines in friendly flat colours, a few small coloured spheres as nutrient building blocks beside it
 
+
+## Runde 214 · Biologie: Bilder für `auge` · offen (29.12.2026)
+
+Zweig `bilder/r214-<lauf>`, Steckbrief `docs/biologie/steckbriefe/auge.md`. Auge, Strahlen, Sehzellen, Linsenquerschnitte und die Zeichen zum blinden Fleck zeichnet die Simulation selbst. Die Dämmerung rechnet die Simulation aus der Tagaufnahme.
 ## Runde 213 · Biologie: Bilder für `bewegung` · offen (29.12.2026)
 
 Zweig `bilder/r213-<lauf>`, Steckbrief `docs/biologie/steckbriefe/bewegung.md`. Arm, Skelett, Gelenke, Muskeln, Fasern, Filamente, Pfeile und Zahlen zeichnet die Simulation selbst.
@@ -11391,6 +11395,19 @@ Zweig `bilder/r213-<lauf>`, Steckbrief `docs/biologie/steckbriefe/bewegung.md`. 
 
 | Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
 |---|---|---|---|---|---|
+| 1 | `strasse-szene.webp` | 960 × 540 | gefüllt | Netzhaut: Szene bei Tag und Dämmerung | zusammengesetzte Szene |
+| 2 | `brille-zerstreuung.webp` | 640 × 300 | transparent | Fehlsichtigkeit: Zerstreuungslinsen | gezeichnete Brille |
+| 3 | `brille-sammel.webp` | 640 × 300 | transparent | Fehlsichtigkeit: Sammellinsen | gezeichnete Brille |
+
+Buch, Baum und Landschaft sind schon vorhanden und übernommen.
+
+**Prompts**
+
+1. > A quiet European village street in clear daylight, eye-level view straight down the road, a bright red parked car on the right, a large green leafy tree on the left, a round blue traffic sign without any symbols or letters, a few yellow and blue flowers at the roadside, clear saturated colours, photorealistic, no people, no text, no numbers, no logos, no number plates
+2. > A pair of simple dark-rimmed eyeglasses seen exactly from the front, clear lenses of a strong minus strength: the face outline behind is not visible, the lens edges look thick and ring-like, subtle reflections
+3. > A pair of simple dark-rimmed eyeglasses seen exactly from the front, clear lenses of a strong plus strength: bulging lenses with a bright curved highlight in the middle, thin edges
+
+**Titelbild** `auge.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic horizontal section of a human eye with the curved cornea, brown iris, golden lens, orange retina and a few golden light rays meeting at the back of the eye, a small book to the left as the object, friendly flat colours, no person, no face
 | 1 | `tuerscharnier.webp` | 384 × 384 | transparent | Gelenkarten: kleines Bild neben dem Türscharnier | gezeichnetes bewegliches Scharnier |
 | 2 | `stativkopf.webp` | 384 × 384 | transparent | Gelenkarten: kleines Bild neben dem Kugelkopf | gezeichneter Kugelkopf |
 | 3 | `reitsattel.webp` | 384 × 384 | transparent | Gelenkarten: kleines Bild neben dem Sattel | gezeichneter Sattel auf einer Walze |

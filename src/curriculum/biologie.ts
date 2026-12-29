@@ -192,7 +192,21 @@ export const biologie: Subject = {
         ]),
         topic('sinne', L('Sinne', 'Senses'), [
           // Nr. 20
-          planned('auge', L('Auge und Sehen', 'Eye and vision'), [7, 12]),
+          {
+            id: 'auge',
+            status: 'ready',
+            slug: L('auge-und-sehen', 'eye-and-vision'),
+            title: L('Auge und Sehen', 'Eye and vision'),
+            summary: L(
+              'Erkunde den Schnitt durch das Auge, stelle auf Nah und Fern ein, verändere das Licht für die Pupille, sieh Stäbchen und Zapfen, finde deinen blinden Fleck und wähle die passende Brille. Mit Aufgaben.',
+              'Explore a section through the eye, focus near and far, change the light for the pupil, see rods and cones, find your blind spot and choose the matching glasses. With tasks.',
+            ),
+            grades: [7, 12],
+            keywords: L(
+              ['Auge', 'Sehen', 'Hornhaut', 'Linse', 'Iris', 'Pupille', 'Netzhaut', 'Stäbchen', 'Zapfen', 'gelber Fleck', 'blinder Fleck', 'Sehnerv', 'Akkommodation', 'Nahpunkt', 'Kurzsichtigkeit', 'Weitsichtigkeit', 'Brille', 'Dioptrien', 'Farbensehen', 'Dämmerungssehen'],
+              ['eye', 'vision', 'cornea', 'lens', 'iris', 'pupil', 'retina', 'rods', 'cones', 'yellow spot', 'blind spot', 'optic nerve', 'accommodation', 'near point', 'short-sightedness', 'long-sightedness', 'glasses', 'dioptre', 'colour vision', 'night vision'],
+            ),
+          },
         ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
           // Nr. 17
