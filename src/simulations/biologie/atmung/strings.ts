@@ -44,7 +44,7 @@ const TEXTS = {
   lRippe: ['Rippen', 'ribs'],
   lZr: ['Zwischenrippen-|muskeln', 'intercostal|muscles'],
   lZf: ['Zwerchfell', 'diaphragm'],
-  offMuscle: ['ruht', 'at rest'],
+  offMuscle: ['entspannt', 'relaxed'],
   toggleZf: ['Zwerchfell ein- oder ausschalten', 'Switch diaphragm on or off'],
   toggleZr: ['Zwischenrippenmuskeln ein- oder ausschalten', 'Switch intercostal muscles on or off'],
   ph_ein: ['Einatmen', 'Breathing in'],
