@@ -1,9 +1,9 @@
-import { L, area, topic } from './helpers';
+import { L, area, planned, topic } from './helpers';
 import type { Subject } from './types';
 
 /**
  * Biologie: im Aufbau, nur per Link erreichbar (hidden), mit noindex.
- * Auftrag und Aufteilung: docs/agenten/AUFTRAG-BIOLOGIE-SITZUNG.md (Welle 1, 14 Simulationen).
+ * Auftrag und Aufteilung: docs/agenten/AUFTRAG-BIOLOGIE-SITZUNG.md (Welle 1: Nr. 1–14, Welle 2: Nr. 15–27).
  * Entwurf (26.12.2026): Die Lehrpläne sind noch nicht ausgewertet, Klassenstufen sind geschätzt.
  * Wer eine Simulation fertig baut, ersetzt nur ihren `planned(...)`-Eintrag durch den
  * vollständigen Eintrag (status 'ready', slug, summary, keywords); Bereiche und Themen
@@ -136,6 +136,30 @@ export const biologie: Subject = {
             ),
           },
         ]),
+        topic('verdauung', L('Ernährung und Verdauung', 'Nutrition and digestion'), [
+          // Nr. 15
+          planned('verdauung', L('Verdauung', 'Digestion'), [5, 10]),
+        ]),
+        topic('atmung', L('Atmung', 'Breathing'), [
+          // Nr. 16
+          planned('atmung', L('Atmung und Lunge', 'Breathing and lungs'), [5, 10]),
+        ]),
+        topic('bewegung', L('Bewegung', 'Movement'), [
+          // Nr. 19
+          planned('bewegung', L('Muskeln und Gelenke', 'Muscles and joints'), [5, 8]),
+        ]),
+        topic('sinne', L('Sinne', 'Senses'), [
+          // Nr. 20
+          planned('auge', L('Auge und Sehen', 'Eye and vision'), [7, 12]),
+        ]),
+        topic('abwehr', L('Immunsystem', 'Immune system'), [
+          // Nr. 17
+          planned('immunsystem', L('Immunsystem und Impfung', 'Immune system and vaccination'), [8, 12]),
+        ]),
+        topic('hormone', L('Hormone', 'Hormones'), [
+          // Nr. 18
+          planned('blutzucker', L('Blutzucker und Hormone', 'Blood sugar and hormones'), [8, 12]),
+        ]),
       ],
     }),
     area({
@@ -231,6 +255,12 @@ export const biologie: Subject = {
             ),
           },
         ]),
+        topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
+          // Nr. 24
+          planned('gentechnik', L('PCR und Gelelektrophorese', 'PCR and gel electrophoresis'), [10, 13]),
+          // Nr. 25
+          planned('genregulation', L('Genregulation bei Bakterien', 'Gene regulation in bacteria'), [11, 13]),
+        ]),
       ],
     }),
     area({
@@ -283,6 +313,16 @@ export const biologie: Subject = {
       description: L('Lebewesen und ihre Beziehungen im Lebensraum.', 'Living things and their relationships in a habitat.'),
       kmk: [],
       topics: [
+        topic('pflanzen', L('Blütenpflanzen', 'Flowering plants'), [
+          // Nr. 21
+          planned('bluetenpflanzen', L('Von der Blüte zur Frucht', 'From flower to fruit'), [5, 8]),
+        ]),
+        topic('oekosystem', L('Ökosystem', 'Ecosystem'), [
+          // Nr. 22
+          planned('nahrungsnetz', L('Nahrungsnetz und Energiefluss', 'Food web and energy flow'), [5, 12]),
+          // Nr. 23
+          planned('oekologische-nische', L('Umweltfaktoren und ökologische Nische', 'Environmental factors and ecological niche'), [7, 13]),
+        ]),
         topic('populationen', L('Populationen', 'Populations'), [
           {
             id: 'raeuber-beute',
@@ -326,6 +366,12 @@ export const biologie: Subject = {
               ['selection', 'evolution', 'natural selection', 'peppered moth', 'industrial melanism', 'camouflage', 'allele frequency', 'Hardy-Weinberg', 'antibiotic resistance', 'bacteria', 'genetic drift', "Darwin's finches", 'mutation', 'population', 'Darwin', 'fitness'],
             ),
           },
+        ]),
+        topic('arten', L('Arten und Verwandtschaft', 'Species and relationships'), [
+          // Nr. 26
+          planned('artbildung', L('Artbildung', 'Speciation'), [10, 13]),
+          // Nr. 27
+          planned('verwandtschaft', L('Stammbäume und Verwandtschaft', 'Family trees and relationships'), [10, 13]),
         ]),
       ],
     }),
