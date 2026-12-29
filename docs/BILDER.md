@@ -8603,3 +8603,31 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 - `src/assets/sims/blutzucker/zuckergetraenk.webp` – noch nicht geliefert, Runde 212 Nr. 2 (Schlüssel `getraenk`; Störungen; Ersatz: Glas Saft).
 - `src/assets/sims/blutzucker/fruehstueck.webp` – noch nicht geliefert, Runde 212 Nr. 3 (Schlüssel `fruehstueck`; Zeitleiste; Ersatz: Brot).
 
+## Biologie: Atmung und Lunge (`atmung`, 29.12.2026)
+
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 211. Körper, Atemwege, Lunge, Glockenmodell, Waschflaschen, Bläschen und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `atmung` | `bike` | `src/assets/sims/atmung/fahrrad.webp` (aus `leistung/fahrrad.webp`) | 768 × 512 | Belastung: Zeichen über dem Brustkorb (nur breite Ansicht) | ohne Bild nur der Brustkorb |
+
+## Biologie: Immunsystem und Impfung (`immunsystem`, 29.12.2026)
+
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 210. Zellen, Erreger, Antikörper, Kurven und Punkte zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `immunsystem` | `pills` | `src/assets/sims/immunsystem/tabletten.webp` (aus `exponentielles-wachstum/tabletten.webp`) | 487 × 297, transparent | Üben: Aufgaben zu Antibiotika | gezeichnete Tabletten |
+## Biologie: Verdauung (`verdauung`, 29.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 209. Körper, Organe, Enzyme, Moleküle, Zotte und Becherglas zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `verdauung` | `bread` | `src/assets/sims/verdauung/brot.webp` (aus `enzyme/brot.webp`) | 384 × 384 | Mahlzeit: Brot, Butterbrot | gezeichnete Brotscheibe |
+| `verdauung` | `egg` | `src/assets/sims/verdauung/ei-gekocht.webp` (aus `enzyme/ei-gekocht.webp`) | 384 × 384 | Mahlzeit: Ei | gezeichnetes halbes Ei |
+| `verdauung` | `apple` | `src/assets/sims/verdauung/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 384 × 384 | Mahlzeit: Apfel | gezeichneter Apfel |
+| `verdauung` | `butter` | `src/assets/sims/verdauung/butter.webp` (aus `naehrstoffe/butter.webp`) | 384 × 384 | Mahlzeit: Butterbrot (mit der Brotscheibe) | gezeichnetes Butterbrot |
+
+| `verdauung` | `sandwich` | `src/assets/sims/verdauung/butterbrot.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Butterbrot | Brotscheibe mit Butterstück |
+| `verdauung` | `beans` | `src/assets/sims/verdauung/bohnen.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Bohnen | gezeichnete Schale mit Bohnen |

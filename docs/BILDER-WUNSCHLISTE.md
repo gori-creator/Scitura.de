@@ -11313,6 +11313,31 @@ Zweig `bilder/r194-<lauf>`, Steckbrief `docs/biologie/steckbriefe/meiose.md`. Ze
 ## Runde 212 · Biologie: Bilder für `blutzucker` · offen (29.12.2026)
 
 Zweig `bilder/r212-<lauf>`, Steckbrief `docs/biologie/steckbriefe/blutzucker.md`. Organe, Zellen, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst. Wiederverwendet werden Zuckerwürfel, Brot, Fahrrad und das Glas Saft.
+## Runde 211 · Biologie: Bilder für `atmung` · offen (29.12.2026)
+
+Zweig `bilder/r211-<lauf>`, Steckbrief `docs/biologie/steckbriefe/atmung.md`. Bewegtes (Zwerchfell, Ballons, Bläschen, Flüssigkeit, Kurven) und alle Zahlen zeichnet die Simulation selbst.
+## Runde 210 · Biologie: Bilder für `immunsystem` · offen (29.12.2026)
+
+Zweig `bilder/r210-<lauf>`, Steckbrief `docs/biologie/steckbriefe/immunsystem.md`. Zellen, Antikörper, Kurven, Punkte und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no faces“. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no faces“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `pflaster.webp` | 512 × 384 | transparent | Abwehr im Überblick, kleine Wunde in der Haut | gezeichnete Haut mit Lücke |
+| 2 | `impfbesteck.webp` | 512 × 384 | transparent | Impfung, „Was wird gegeben“ | gezeichnetes Fläschchen |
+| 3 | `fresszelle-rem.webp` | 512 × 384 | deckend | Abwehr im Überblick, Fresszelle zum Vergleich mit dem Modell | keine (Zeichnung ist vollständig) |
+
+**Prompts**
+
+1. > A forearm seen from above with one small adhesive plaster covering a tiny wound, only the forearm in the picture, neutral skin, no jewellery
+2. > A small metal medical tray with one unlabelled glass vial and one capped syringe lying beside it, clean and neutral, no needle in skin, no hands
+3. > A scanning electron microscope style image of a macrophage with long thin extensions catching several rod shaped bacteria, soft monochrome with a slight warm tint
+
+**Titelbild** `immunsystem.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: several Y shaped antibodies attaching to the surface knobs of one round virus particle, a large soft immune cell with extensions in the background
+## Runde 209 · Biologie: Bilder für `verdauung` · offen (29.12.2026)
+
+Zweig `bilder/r209-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verdauung.md`. Körper, Organe, Moleküle, Tropfen und Zahlen zeichnet die Simulation selbst.
 
 **Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“.
 
@@ -11329,4 +11354,32 @@ Zweig `bilder/r212-<lauf>`, Steckbrief `docs/biologie/steckbriefe/blutzucker.md`
 3. > A simple breakfast on a plain white plate with one slice of bread and a few apple slices, seen from above
 
 **Titelbild** `blutzucker.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a stylised liver and pancreas connected by a gently curved red blood vessel, small orange hexagons and blue diamonds drifting inside the vessel
+| 1 | `glockenmodell.webp` | 512 × 640 | transparent | Atembewegung, Glockenmodell | gezeichnete Glocke mit zwei Ballons |
+| 2 | `waschflasche-klar.webp` | 384 × 640 | transparent | Luft rein, Luft raus, Flasche 1 | gezeichnete Waschflasche |
+| 3 | `waschflasche-trueb.webp` | 384 × 640 | transparent | Luft rein, Luft raus, Flasche 2 | gezeichnete Waschflasche |
+| 4 | `spirometer.webp` | 512 × 384 | transparent | Lungenvolumen | nur Kurve |
+
+**Prompts**
+
+1. > A school teaching model of the lungs: a clear bell jar with a rubber stopper, a Y-shaped glass tube holding two small pink rubber balloons inside, and a flexible rubber sheet closing the bottom, front view
+2. > A glass laboratory gas washing bottle with a two-tube stopper, one tube reaching deep into a perfectly clear colourless liquid, front view
+3. > The same glass laboratory gas washing bottle with a two-tube stopper, filled with a milky white cloudy liquid, front view, same framing and lighting as the clear version
+4. > A modern handheld spirometer with a disposable cardboard mouthpiece and a blank dark display, three quarter view
+
+**Titelbild** `atmung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic front view of a human chest with windpipe, two pink lungs with branching bronchi and a curved red diaphragm below, soft blue arrows showing air flowing in
+| 1 | `butterbrot.webp` | 384 × 384 | transparent | Mahlzeit: Butterbrot | Brotscheibe mit Butterstück |
+| 2 | `bohnen.webp` | 384 × 384 | transparent | Mahlzeit: Bohnen | gezeichnete Schale mit Bohnen |
+| 3 | `glas-oel-wasser.webp` | 384 × 512 | transparent | Galle und Lipase: Vergleich ohne Galle (noch nicht eingebaut) | gezeichnetes Becherglas |
+| 4 | `glas-emulsion.webp` | 384 × 512 | transparent | Galle und Lipase: Vergleich mit Galle (noch nicht eingebaut) | gezeichnetes Becherglas |
+
+Brot, gekochtes Ei, Apfel und Butter sind schon vorhanden und übernommen.
+
+**Prompts**
+
+1. > A slice of wholemeal bread spread with a thin even layer of butter, seen slightly from above, same view and light as a single slice of bread product photo
+2. > A small plain white ceramic bowl filled with cooked red kidney beans, seen slightly from above
+3. > A clear drinking glass of water with a distinct yellow layer of cooking oil floating on top, exact side view
+4. > A clear drinking glass filled with a uniformly milky pale yellow emulsion of oil and water, exact side view
+
+**Titelbild** `verdauung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic human digestive system seen from the front without any person: gullet, stomach, liver and coiled intestines in friendly flat colours, a few small coloured spheres as nutrient building blocks beside it
 

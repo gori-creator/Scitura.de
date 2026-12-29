@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <path d="M148 8V34C148 44 154 48 162 52" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" />
+  <path d="M158 50C170 42 188 36 204 42C232 54 226 94 188 100C172 102 160 98 150 94V82C168 82 176 76 174 66C172 58 166 56 160 58Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+  <path d="M86 56C90 36 126 36 154 48C142 60 134 62 126 72C112 82 88 76 86 56Z" fill="currentColor" fill-opacity="0.65" />
+  <path d="M108 166V108C108 94 124 100 160 104C200 108 212 94 212 112V148C212 166 184 166 166 166V176" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M126 122C150 112 196 122 192 130C188 138 130 128 130 140C130 150 192 136 192 148C190 156 140 154 130 150" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="7" stroke-linecap="round" />
+  <circle cx="54" cy="128" r="9" fill="currentColor" />
+  <circle cx="34" cy="142" r="9" fill="currentColor" fill-opacity="0.6" />
+  <circle cx="262" cy="66" r="9" fill="currentColor" />
+  <circle cx="286" cy="80" r="9" fill="currentColor" fill-opacity="0.6" />
+  <path d="M44 135L60 123M270 70L278 76" fill="none" stroke="currentColor" stroke-width="3" />
+</svg>

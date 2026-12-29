@@ -138,11 +138,39 @@ export const biologie: Subject = {
         ]),
         topic('verdauung', L('Ernährung und Verdauung', 'Nutrition and digestion'), [
           // Nr. 15
-          planned('verdauung', L('Verdauung', 'Digestion'), [5, 10]),
+          {
+            id: 'verdauung',
+            status: 'ready',
+            slug: L('verdauung', 'digestion'),
+            title: L('Verdauung', 'Digestion'),
+            summary: L(
+              'Begleite einen Bissen durch den Körper, zerlege Nährstoffe mit Enzymen, teste Galle und Lipase und finde heraus, warum der Dünndarm innen so riesig ist. Mit Aufgaben.',
+              'Follow a bite through the body, break down nutrients with enzymes, test bile and lipase and find out why the small intestine is so huge inside. With tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Verdauung', 'Verdauungsorgane', 'Magen', 'Dünndarm', 'Dickdarm', 'Speiseröhre', 'Peristaltik', 'Leber', 'Gallenblase', 'Galle', 'Bauchspeicheldrüse', 'Enzyme', 'Amylase', 'Pepsin', 'Lipase', 'Nährstoffe', 'Zotten', 'Mikrovilli', 'Lymphe', 'Ernährung'],
+              ['digestion', 'digestive organs', 'stomach', 'small intestine', 'large intestine', 'gullet', 'peristalsis', 'liver', 'gall bladder', 'bile', 'pancreas', 'enzymes', 'amylase', 'pepsin', 'lipase', 'nutrients', 'villi', 'microvilli', 'lymph', 'nutrition'],
+            ),
+          },
         ]),
         topic('atmung', L('Atmung', 'Breathing'), [
           // Nr. 16
-          planned('atmung', L('Atmung und Lunge', 'Breathing and lungs'), [5, 10]),
+          {
+            id: 'atmung',
+            status: 'ready',
+            slug: L('atmung-und-lunge', 'breathing-and-lungs'),
+            title: L('Atmung und Lunge', 'Breathing and lungs'),
+            summary: L(
+              'Begleite die Luft von der Nase bis zu den Lungenbläschen, lass das Zwerchfell arbeiten, sieh den Gasaustausch und miss Lungenvolumen und Atemminutenvolumen. Mit Glockenmodell, Kalkwasserversuch und Aufgaben.',
+              'Follow the air from the nose to the air sacs, make the diaphragm work, watch gas exchange and measure lung volume and breathing volume per minute. With bell jar model, limewater experiment and tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Atmung', 'Lunge', 'Zwerchfell', 'Zwischenrippenmuskeln', 'Bauchatmung', 'Brustatmung', 'Lungenbläschen', 'Alveolen', 'Gasaustausch', 'Diffusion', 'Sauerstoff', 'Kohlenstoffdioxid', 'Luftröhre', 'Bronchien', 'Flimmerhärchen', 'Spirometer', 'Vitalkapazität', 'Restvolumen', 'Atemminutenvolumen', 'Glockenmodell', 'Kalkwasser'],
+              ['breathing', 'lungs', 'diaphragm', 'intercostal muscles', 'belly breathing', 'chest breathing', 'air sacs', 'alveoli', 'gas exchange', 'diffusion', 'oxygen', 'carbon dioxide', 'windpipe', 'bronchi', 'cilia', 'spirometer', 'vital capacity', 'residual volume', 'minute volume', 'bell jar model', 'limewater'],
+            ),
+          },
         ]),
         topic('bewegung', L('Bewegung', 'Movement'), [
           // Nr. 19
@@ -154,7 +182,21 @@ export const biologie: Subject = {
         ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
           // Nr. 17
-          planned('immunsystem', L('Immunsystem und Impfung', 'Immune system and vaccination'), [8, 12]),
+          {
+            id: 'immunsystem',
+            status: 'ready',
+            slug: L('immunsystem-impfung', 'immune-system-vaccination'),
+            title: L('Immunsystem und Impfung', 'Immune system and vaccination'),
+            summary: L(
+              'Verfolge, wie der Körper einen Erreger abwehrt. Mit Antigen und Antikörper, Gedächtniszellen, aktiver und passiver Impfung, Schutz in der Gruppe und Aufgaben.',
+              'Follow how the body fights off a pathogen. With antigens and antibodies, memory cells, active and passive immunisation, protection in a group and tasks.',
+            ),
+            grades: [8, 12],
+            keywords: L(
+              ['Immunsystem', 'Impfung', 'Antigen', 'Antikörper', 'Schlüssel-Schloss-Prinzip', 'Fresszelle', 'T-Helferzelle', 'T-Killerzelle', 'B-Zelle', 'Plasmazelle', 'Gedächtniszelle', 'Lymphozyten', 'angeborene Abwehr', 'erworbene Abwehr', 'Klonselektion', 'Erstreaktion', 'Zweitreaktion', 'aktive Immunisierung', 'passive Immunisierung', 'Herdenschutz', 'Antibiotika'],
+              ['immune system', 'vaccination', 'antigen', 'antibody', 'lock and key', 'phagocyte', 'T helper cell', 'T killer cell', 'B cell', 'plasma cell', 'memory cell', 'lymphocyte', 'innate immunity', 'adaptive immunity', 'clonal selection', 'primary response', 'secondary response', 'active immunisation', 'passive immunisation', 'herd immunity', 'antibiotics'],
+            ),
+          },
         ]),
         topic('hormone', L('Hormone', 'Hormones'), [
           // Nr. 18
