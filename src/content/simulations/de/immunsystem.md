@@ -60,6 +60,7 @@ Masern sind ein Lehrbuchbeispiel für ein hohes R₀ von etwa 12 bis 18.
 
 - **Farben, Formen und Größen sind Modell.** Ein Antikörper ist viel kleiner als eine Zelle. Antigene haben in Wirklichkeit keine einfachen geometrischen Formen.
 - Die Teilung alle 12 Stunden, die Halbwertszeit von 21 Tagen und die Mengen 1 und 100 sind Modellwerte.
+- Nach einer aktiven Impfung sinkt die Menge der Antikörper im Modell so schnell wie nach einer passiven. In Wirklichkeit bilden langlebige Plasmazellen oft noch lange Antikörper nach.
 - Beim Schutz in der Gruppe wird angenommen, dass die Impfung vollständig vor Ansteckung schützt und alle sich gleich oft treffen. Beides stimmt in Wirklichkeit nur ungefähr.
 - Die Simulation gibt **keinen medizinischen Rat** und keine Impfempfehlung.
 

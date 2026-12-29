@@ -115,7 +115,7 @@ const KINDS_OF_IMMUNITY: readonly Loc[] = [L('aktive Immunisierung', 'active imm
 const SCENARIOS: readonly { q: Loc; at: 0 | 1; why: Loc }[] = [
   { q: L('Jemand bekommt fertige Antikörper gespritzt.', 'Someone is injected with ready-made antibodies.'), at: 1, why: L('Der Körper bildet nichts selbst. Der Schutz ist sofort da und hält nur Wochen.', 'The body makes nothing itself. Protection is immediate and lasts only weeks.') },
   { q: L('Jemand bekommt abgeschwächte Erreger.', 'Someone is given weakened pathogens.'), at: 0, why: L('Der Körper bildet selbst Antikörper und Gedächtniszellen.', 'The body makes antibodies and memory cells itself.') },
-  { q: L('Ein Säugling erhält Antikörper der Mutter mit der Muttermilch.', 'A baby receives antibodies from its mother in breast milk.'), at: 1, why: L('Die Antikörper kommen von außen. Gedächtniszellen entstehen dabei nicht.', 'The antibodies come from outside. No memory cells are formed.') },
+  { q: L('Ein Kind erhält vor der Geburt Antikörper der Mutter über die Plazenta.', 'Before birth a child receives antibodies from its mother through the placenta.'), at: 1, why: L('Die Antikörper kommen von außen. Gedächtniszellen entstehen dabei nicht.', 'The antibodies come from outside. No memory cells are formed.') },
   { q: L('Jemand bekommt nur ein einzelnes Eiweiß der Hülle eines Erregers.', 'Someone is given just one protein from the coat of a pathogen.'), at: 0, why: L('Das Eiweiß wirkt als Antigen. Der Körper reagiert selbst darauf.', 'The protein acts as an antigen. The body responds to it itself.') },
 ];
 

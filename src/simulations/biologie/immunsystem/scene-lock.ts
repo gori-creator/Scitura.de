@@ -268,13 +268,13 @@ export function drawClone(v: PanelView, r: Rect, s: CloneState): void {
     if (grow < 1) {
       B_CELLS.forEach((sh, i) => {
         const gx = area.x + area.w * (0.135 + 0.243 * (i % 4));
-        const gy = area.y + area.h * (0.34 + 0.25 * Math.floor(i / 4));
+        const gy = area.y + area.h * (0.38 + 0.25 * Math.floor(i / 4));
         const own = i === match;
         const x = own ? lerp(gx, mcx, grow) : gx;
         const y = own ? lerp(gy, mcy, grow) : gy + (v.still ? 0 : Math.sin(t * 1.1 + i) * 2);
         if (own && !v.hide) {
           g.beginPath();
-          g.arc(x, y, rb * 1.95, 0, Math.PI * 2);
+          g.arc(x, y - rb * 0.35, rb * 1.55, 0, Math.PI * 2);
           g.fillStyle = withAlpha(cellColor(v, 'bzelle'), 0.14 * (1 - grow));
           g.fill();
           g.strokeStyle = withAlpha(cellColor(v, 'bzelle'), 1 - grow);
@@ -283,7 +283,7 @@ export function drawClone(v: PanelView, r: Rect, s: CloneState): void {
           g.stroke();
           g.setLineDash([]);
         }
-        if (!own || s.tag < 0.05) drawCell(v, 'bzelle', x, y, rb, { receptor: sh, alpha: own ? 1 : 1 - grow * 0.9, phase: i });
+        if (!own || s.tag < 0.05) drawCell(v, 'bzelle', x, y, rb * 0.72, { receptor: sh, few: true, alpha: own ? 1 : 1 - grow * 0.9, phase: i });
       });
       drawVirus(v, area.x + area.w * 0.5, area.y + rb * 1.5, rb * 0.72, shape, { rot: Math.PI / 2 + Math.sin(t * 0.8) * 0.12, alpha: 1 - grow });
       label(v, v.tr('pathogen', { x: NAMES[s.ag - 1]! }), area.x + area.w * 0.5 + rb * 1.7, area.y + rb * 1.5, { size: 13, weight: 700, halo: true });

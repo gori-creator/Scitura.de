@@ -97,6 +97,8 @@ function dot(g: CanvasRenderingContext2D, x: number, y: number, r: number, fill:
 export interface CellOptions {
   /** Form der Rezeptoren (B-Zelle, Gedächtniszelle) */
   receptor?: Shape;
+  /** nur drei große Rezeptoren, damit ihre Form erkennbar ist (B-Zelle) */
+  few?: boolean;
   alpha?: number;
   phase?: number;
   /** Antigen-Stücke auf der Oberfläche (Fresszelle) */
@@ -174,9 +176,9 @@ export function drawCell(v: PanelView, id: CellId, x: number, y: number, r: numb
       g.setLineDash([]);
     }
     if (id === 'bzelle' || id === 'memory')
-      for (let i = 0; i < 7; i++) {
-        const a = -Math.PI / 2 + (i * TAU) / 7;
-        const s = r * 0.62;
+      for (let i = 0; i < (o.few ? 3 : 7); i++) {
+        const a = -Math.PI / 2 + (o.few ? (i - 1) * 0.95 : (i * TAU) / 7);
+        const s = r * (o.few ? 1.6 : 0.62);
         drawAntibody(v, x + Math.cos(a) * (r + s * 0.34), y + Math.sin(a) * (r + s * 0.34), s, a + Math.PI / 2, o.receptor ?? 'dreieck', { color: c });
       }
     else

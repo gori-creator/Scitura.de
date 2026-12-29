@@ -60,6 +60,7 @@ Measles is a textbook example of a high R₀ of about 12 to 18.
 
 - **Colours, shapes and sizes are a model.** An antibody is much smaller than a cell. Real antigens do not have simple geometric shapes.
 - The division every 12 hours, the half-life of 21 days and the amounts 1 and 100 are model values.
+- After active vaccination the amount of antibodies falls as fast in the model as after passive immunisation. In reality long-lived plasma cells often keep making antibodies for a long time.
 - Protection in a group assumes that the vaccine protects completely from infection and that everyone meets everyone equally often. Both are only roughly true in reality.
 - The simulation gives **no medical advice** and no vaccination recommendation.
 
