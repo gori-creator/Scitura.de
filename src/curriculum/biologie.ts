@@ -156,7 +156,21 @@ export const biologie: Subject = {
         ]),
         topic('atmung', L('Atmung', 'Breathing'), [
           // Nr. 16
-          planned('atmung', L('Atmung und Lunge', 'Breathing and lungs'), [5, 10]),
+          {
+            id: 'atmung',
+            status: 'ready',
+            slug: L('atmung-und-lunge', 'breathing-and-lungs'),
+            title: L('Atmung und Lunge', 'Breathing and lungs'),
+            summary: L(
+              'Begleite die Luft von der Nase bis zu den Lungenbläschen, lass das Zwerchfell arbeiten, sieh den Gasaustausch und miss Lungenvolumen und Atemminutenvolumen. Mit Glockenmodell, Kalkwasserversuch und Aufgaben.',
+              'Follow the air from the nose to the air sacs, make the diaphragm work, watch gas exchange and measure lung volume and breathing volume per minute. With bell jar model, limewater experiment and tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Atmung', 'Lunge', 'Zwerchfell', 'Zwischenrippenmuskeln', 'Bauchatmung', 'Brustatmung', 'Lungenbläschen', 'Alveolen', 'Gasaustausch', 'Diffusion', 'Sauerstoff', 'Kohlenstoffdioxid', 'Luftröhre', 'Bronchien', 'Flimmerhärchen', 'Spirometer', 'Vitalkapazität', 'Restvolumen', 'Atemminutenvolumen', 'Glockenmodell', 'Kalkwasser'],
+              ['breathing', 'lungs', 'diaphragm', 'intercostal muscles', 'belly breathing', 'chest breathing', 'air sacs', 'alveoli', 'gas exchange', 'diffusion', 'oxygen', 'carbon dioxide', 'windpipe', 'bronchi', 'cilia', 'spirometer', 'vital capacity', 'residual volume', 'minute volume', 'bell jar model', 'limewater'],
+            ),
+          },
         ]),
         topic('bewegung', L('Bewegung', 'Movement'), [
           // Nr. 19
