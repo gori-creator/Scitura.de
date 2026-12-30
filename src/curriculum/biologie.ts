@@ -357,7 +357,21 @@ export const biologie: Subject = {
             ),
           },
           // Nr. 25
-          planned('genregulation', L('Genregulation bei Bakterien', 'Gene regulation in bacteria'), [11, 13]),
+          {
+            id: 'genregulation',
+            status: 'ready',
+            slug: L('genregulation-lac-operon', 'gene-regulation-lac-operon'),
+            title: L('Genregulation bei Bakterien', 'Gene regulation in bacteria'),
+            summary: L(
+              'Schalte Lactose, Glucose und Tryptophan ein und aus. So reagieren Lac- und Trp-Operon. Mit Zeitverlauf, Wachstum mit zwei Zuckern, Mutanten und Aufgaben.',
+              'Switch lactose, glucose and tryptophan on and off. This is how the lac and trp operons react. With time course, growth on two sugars, mutants and tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Genregulation', 'Operon', 'Lac-Operon', 'Trp-Operon', 'Operator', 'Promotor', 'Repressor', 'Regulatorgen', 'Strukturgene', 'Substratinduktion', 'Endprodukt-Repression', 'Katabolitrepression', 'cAMP', 'CAP', 'Diauxie', 'Jacob-Monod-Modell', 'Mutanten', 'Bakterien', 'Lactose', 'Tryptophan'],
+              ['gene regulation', 'operon', 'lac operon', 'trp operon', 'operator', 'promoter', 'repressor', 'regulator gene', 'structural genes', 'substrate induction', 'end-product repression', 'catabolite repression', 'cAMP', 'CAP', 'diauxic growth', 'Jacob-Monod model', 'mutants', 'bacteria', 'lactose', 'tryptophan'],
+            ),
+          },
         ]),
       ],
     }),
@@ -509,7 +523,21 @@ export const biologie: Subject = {
         ]),
         topic('arten', L('Arten und Verwandtschaft', 'Species and relationships'), [
           // Nr. 26
-          planned('artbildung', L('Artbildung', 'Speciation'), [10, 13]),
+          {
+            id: 'artbildung',
+            status: 'ready',
+            slug: L('artbildung', 'speciation'),
+            title: L('Artbildung', 'Speciation'),
+            summary: L(
+              'Prüfe, was eine Art ist, trenne Käfer durch eine Schlucht, ordne Schranken zu und verfolge Finken, Weizen und Krähen. Mit Aufgaben.',
+              'Test what a species is, separate beetles with a gorge, match barriers and follow finches, wheat and crows. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Artbildung', 'Art', 'Artbegriff', 'Evolution', 'allopatrisch', 'sympatrisch', 'Isolation', 'Isolationsmechanismen', 'Gendrift', 'Gründereffekt', 'Darwinfinken', 'adaptive Radiation', 'Polyploidie', 'Weizen', 'Maultier', 'Hybride', 'Rabenkrähe', 'Nebelkrähe', 'Genfluss'],
+              ['speciation', 'species', 'species concept', 'evolution', 'allopatric', 'sympatric', 'isolation', 'reproductive barriers', 'genetic drift', 'founder effect', "Darwin's finches", 'adaptive radiation', 'polyploidy', 'wheat', 'mule', 'hybrid', 'carrion crow', 'hooded crow', 'gene flow'],
+            ),
+          },
           // Nr. 27
           {
             id: 'verwandtschaft',

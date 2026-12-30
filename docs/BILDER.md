@@ -8699,6 +8699,34 @@ Arm, Skelett, Gelenke, Muskeln und Filamente zeichnet die Simulation selbst. Fot
 | `bewegung` | `saddle` | `src/assets/sims/bewegung/reitsattel.webp` (noch nicht vorhanden, Runde 213) | 384 × 384 | Gelenkarten: Sattelgelenk | gezeichneter Sattel |
 | `bewegung` | `dumbbell` | `src/assets/sims/bewegung/hantel.webp` (noch nicht vorhanden, Runde 213) | 512 × 384 | Gegenspieler, Hebel | gezeichnete Hantel |
 
+## Biologie: Genregulation bei Bakterien (`genregulation`, 30.12.2026)
+
+Ein Foto ist aus `naehrstoffe` übernommen (Kopie, Prompt dort). Neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 219. DNA, Proteine, Zuckermoleküle, Zelle, Kulturkolben und Kurven zeichnet die Simulation selbst, weil sich alles bewegt und ändert.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `genregulation` | `milk` | `src/assets/sims/genregulation/milch.webp` (aus `naehrstoffe/milch.webp`) | 384 × 384 | Schalter „Lactose“ (Lac-Operon, Mutanten, Zustandsaufgabe) | gezeichnetes Milchglas |
+| `genregulation` | `shaker` | `src/assets/sims/genregulation/schuettler.webp` (noch nicht vorhanden, Runde 219) | 768 × 320 | Zwei Zucker: unter dem Kulturkolben | gezeichnete Schüttelplatte mit Lämpchen |
+
+## Biologie: Artbildung (`artbildung`, 30.12.2026)
+
+Keine vorhandenen Bilder übernommen: Der Hund aus `entscheidungsbaum` ist weder Dogge noch Dackel, die vorhandenen Frösche sind Laubfrösche. Alle Fotos kommen mit Runde 220; bis dahin zeichnet die Simulation selbst. Landschaft, Käfer, Frösche, Finken, Chromosomen und Diagramme bleiben gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `artbildung` | `dogge` | `src/assets/sims/artbildung/dogge.webp` (noch nicht vorhanden, Runde 220) | 512 × 384, transparent | Gleiche Art?, Üben | gezeichnete Dogge |
+| `artbildung` | `dackel` | `src/assets/sims/artbildung/dackel.webp` (noch nicht vorhanden, Runde 220) | 512 × 384, transparent | Gleiche Art?, Üben | gezeichneter Dackel |
+| `artbildung` | `pferd` | `src/assets/sims/artbildung/pferd.webp` (noch nicht vorhanden, Runde 220) | 512 × 384, transparent | Gleiche Art?, Isolation, Üben | gezeichnetes Pferd |
+| `artbildung` | `esel` | `src/assets/sims/artbildung/esel.webp` (noch nicht vorhanden, Runde 220) | 512 × 384, transparent | Gleiche Art?, Isolation, Üben | gezeichneter Esel |
+| `artbildung` | `maultier` | `src/assets/sims/artbildung/maultier.webp` (noch nicht vorhanden, Runde 220) | 512 × 384, transparent | Gleiche Art?, Isolation | gezeichnetes Maultier |
+| `artbildung` | `amsel` | `src/assets/sims/artbildung/amsel.webp` (noch nicht vorhanden, Runde 220) | 384 × 384, transparent | Gleiche Art?, Üben | gezeichnete Amsel |
+| `artbildung` | `singdrossel` | `src/assets/sims/artbildung/singdrossel.webp` (noch nicht vorhanden, Runde 220) | 384 × 384, transparent | Gleiche Art?, Üben | gezeichnete Singdrossel |
+| `artbildung` | `rabenkraehe` | `src/assets/sims/artbildung/rabenkraehe.webp` (noch nicht vorhanden, Runde 220) | 384 × 384, transparent | Gleiche Art?, Krähen | gezeichnete Rabenkrähe |
+| `artbildung` | `nebelkraehe` | `src/assets/sims/artbildung/nebelkraehe.webp` (noch nicht vorhanden, Runde 220) | 384 × 384, transparent | Gleiche Art?, Krähen | gezeichnete Nebelkrähe |
+| `artbildung` | `zilpzalp` | `src/assets/sims/artbildung/zilpzalp.webp` (noch nicht vorhanden, Runde 220) | 384 × 384, transparent | Isolation: Verhalten | gezeichneter Zilpzalp |
+| `artbildung` | `fitis` | `src/assets/sims/artbildung/fitis.webp` (noch nicht vorhanden, Runde 220) | 384 × 384, transparent | Isolation: Verhalten | gezeichneter Fitis |
+| `artbildung` | `emmer` | `src/assets/sims/artbildung/aehre-emmer.webp` (noch nicht vorhanden, Runde 220) | 256 × 640, transparent | Weizen: Emmer | gezeichnete Ähre |
+| `artbildung` | `weizen` | `src/assets/sims/artbildung/aehre-saatweizen.webp` (noch nicht vorhanden, Runde 220) | 256 × 640, transparent | Weizen: Saatweizen | gezeichnete Ähre |
 
 ## Biologie: Ökologische Nische (`oekologische-nische`, 30.12.2026)
 
