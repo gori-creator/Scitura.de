@@ -361,7 +361,21 @@ export const biologie: Subject = {
         ]),
         topic('oekosystem', L('Ökosystem', 'Ecosystem'), [
           // Nr. 22
-          planned('nahrungsnetz', L('Nahrungsnetz und Energiefluss', 'Food web and energy flow'), [5, 12]),
+          {
+            id: 'nahrungsnetz',
+            status: 'ready',
+            slug: L('nahrungsnetz-energiefluss', 'food-web-energy-flow'),
+            title: L('Nahrungsnetz und Energiefluss', 'Food web and energy flow'),
+            summary: L(
+              'Lege Nahrungsketten, knüpfe das Nahrungsnetz von Wald, See und Wiese, nimm eine Art weg und verfolge die Energie durch die Stufen. Mit Pyramiden, Stoffkreislauf und Aufgaben.',
+              'Build food chains, weave the food web of forest, lake and meadow, take a species away and follow the energy through the levels. With pyramids, matter cycle and tasks.',
+            ),
+            grades: [5, 12],
+            keywords: L(
+              ['Nahrungsnetz', 'Nahrungskette', 'Produzent', 'Konsument', 'Destruent', 'Ernährungsstufe', 'Trophieebene', 'Energiefluss', 'Stoffkreislauf', 'Energiepyramide', 'Biomassepyramide', 'Zahlenpyramide', 'Ökosystem', 'Wald', 'See', 'Wiese', 'Räuber', 'Beute', 'Ökologie'],
+              ['food web', 'food chain', 'producer', 'consumer', 'decomposer', 'trophic level', 'energy flow', 'matter cycle', 'pyramid of energy', 'pyramid of biomass', 'pyramid of numbers', 'ecosystem', 'forest', 'lake', 'meadow', 'predator', 'prey', 'ecology'],
+            ),
+          },
           // Nr. 23
           planned('oekologische-nische', L('Umweltfaktoren und ökologische Nische', 'Environmental factors and ecological niche'), [7, 13]),
         ]),
