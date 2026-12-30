@@ -8718,3 +8718,34 @@ Keine vorhandenen Bilder übernommen: Der Hund aus `entscheidungsbaum` ist weder
 | `artbildung` | `fitis` | `src/assets/sims/artbildung/fitis.webp` (noch nicht vorhanden, Runde 220) | 384 × 384, transparent | Isolation: Verhalten | gezeichneter Fitis |
 | `artbildung` | `emmer` | `src/assets/sims/artbildung/aehre-emmer.webp` (noch nicht vorhanden, Runde 220) | 256 × 640, transparent | Weizen: Emmer | gezeichnete Ähre |
 | `artbildung` | `weizen` | `src/assets/sims/artbildung/aehre-saatweizen.webp` (noch nicht vorhanden, Runde 220) | 256 × 640, transparent | Weizen: Saatweizen | gezeichnete Ähre |
+
+## Biologie: Ökologische Nische (`oekologische-nische`, 30.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 217. Becken, Temperaturorgel, Insekten, Pantoffeltierchen, Gräser, Ökogramm und Seequerschnitt zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `oekologische-nische` | `maus` | `src/assets/sims/oekologische-nische/maus.webp` (aus `zellatmung-fotosynthese/maus.webp`) | 512 × 384 | Körpertemperatur | gezeichnete Hausmaus |
+| `oekologische-nische` | `forelle` | `src/assets/sims/oekologische-nische/bachforelle.webp` (noch nicht vorhanden, Runde 217) | 800 × 400 | Toleranzkurve: Becken, Auswahl | gezeichnete Bachforelle |
+| `oekologische-nische` | `karpfen` | `src/assets/sims/oekologische-nische/karpfen.webp` (noch nicht vorhanden, Runde 217) | 800 × 400 | Toleranzkurve: Becken, Auswahl | gezeichneter Karpfen |
+| `oekologische-nische` | `eidechse` | `src/assets/sims/oekologische-nische/zauneidechse.webp` (noch nicht vorhanden, Runde 217) | 800 × 400 | Körpertemperatur | gezeichnete Zauneidechse |
+| `oekologische-nische` | `reiherente` | `src/assets/sims/oekologische-nische/reiherente.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichnete Reiherente |
+| `oekologische-nische` | `haubentaucher` | `src/assets/sims/oekologische-nische/haubentaucher.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Haubentaucher |
+| `oekologische-nische` | `schwan` | `src/assets/sims/oekologische-nische/hoeckerschwan.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Höckerschwan |
+| `oekologische-nische` | `stockente` | `src/assets/sims/oekologische-nische/stockente.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichnete Stockente |
+| `oekologische-nische` | `graureiher` | `src/assets/sims/oekologische-nische/graureiher.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Graureiher |
+| `oekologische-nische` | `w_buche` | `src/assets/sims/oekologische-nische/buchenwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Rotbuche | gezeichneter Buchenwald |
+| `oekologische-nische` | `w_eiche` | `src/assets/sims/oekologische-nische/eichenwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Stieleiche | gezeichneter Eichenwald |
+| `oekologische-nische` | `w_kiefer` | `src/assets/sims/oekologische-nische/kiefernwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Waldkiefer | gezeichneter Kiefernwald |
+| `oekologische-nische` | `w_erle` | `src/assets/sims/oekologische-nische/erlenbruch.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Schwarzerle | gezeichneter Erlenbruch |
+## Biologie: PCR und Gelelektrophorese (`gentechnik`, 30.12.2026)
+
+Zweig `biologie/gentechnik`, Bilderrunde 218. DNA, Basen, Banden, Kabel, Gelkammer, Pfeile und Zahlen zeichnet die Simulation selbst. Zu jedem Bild gibt es eine gezeichnete Ersatzgrafik. Die vorhandene Tropfpipette aus `nachweise` passt nicht als Mikropipette und wurde nicht übernommen.
+
+| Simulation | Schlüssel | Datei | Größe | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `gentechnik` | `netz` | `src/assets/sims/gentechnik/netzgeraet.webp` (aus `ohmsches-gesetz/netzgeraet.webp`) | 347 × 251 | Gel laufen lassen: Netzgerät mit Spannung in der Anzeige | gezeichnetes Netzgerät |
+| `gentechnik` | `cycler` | `src/assets/sims/gentechnik/thermocycler.webp` (noch nicht vorhanden, Runde 218) | 640 × 480 | Ein PCR-Zyklus | gezeichneter Thermocycler mit Anzeige |
+| `gentechnik` | `tube` | `src/assets/sims/gentechnik/reaktionsgefaess.webp` (noch nicht vorhanden, Runde 218) | 512 × 768 | Was fehlt im Gefäß? (Flüssigkeit und Teilchen werden darüber gezeichnet) | gezeichnetes Reaktionsgefäß |
+| `gentechnik` | `pipette` | `src/assets/sims/gentechnik/mikropipette.webp` (noch nicht vorhanden, Runde 218) | 256 × 1024 | Was fehlt im Gefäß? | gezeichnete Mikropipette |
+| `gentechnik` | `table` | `src/assets/sims/gentechnik/leuchttisch.webp` (noch nicht vorhanden, Runde 218) | 768 × 768 | Gel auf dem blauen Leuchttisch (Banden werden darüber gezeichnet) | blauer Verlauf |

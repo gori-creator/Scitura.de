@@ -341,7 +341,21 @@ export const biologie: Subject = {
         ]),
         topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
           // Nr. 24
-          planned('gentechnik', L('PCR und Gelelektrophorese', 'PCR and gel electrophoresis'), [10, 13]),
+          {
+            id: 'gentechnik',
+            status: 'ready',
+            slug: L('pcr-und-gelelektrophorese', 'pcr-and-gel-electrophoresis'),
+            title: L('PCR und Gelelektrophorese', 'PCR and gel electrophoresis'),
+            summary: L(
+              'Vervielfältige einen DNA-Abschnitt Zyklus für Zyklus, schneide DNA mit Enzymen, lass Banden im Gel laufen und vergleiche genetische Fingerabdrücke. Mit Aufgaben.',
+              'Copy a DNA section cycle by cycle, cut DNA with enzymes, run bands through a gel and compare genetic fingerprints. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['PCR', 'Polymerase-Kettenreaktion', 'Gelelektrophorese', 'Primer', 'Thermocycler', 'DNA-Polymerase', 'Nukleotide', 'Restriktionsenzym', 'EcoRI', 'klebrige Enden', 'Agarose', 'Banden', 'Größenmarker', 'genetischer Fingerabdruck', 'STR', 'Gentechnik'],
+              ['PCR', 'polymerase chain reaction', 'gel electrophoresis', 'primer', 'thermocycler', 'DNA polymerase', 'nucleotides', 'restriction enzyme', 'EcoRI', 'sticky ends', 'agarose', 'bands', 'size marker', 'genetic fingerprint', 'STR', 'genetic engineering'],
+            ),
+          },
           // Nr. 25
           planned('genregulation', L('Genregulation bei Bakterien', 'Gene regulation in bacteria'), [11, 13]),
         ]),
@@ -433,7 +447,21 @@ export const biologie: Subject = {
             ),
           },
           // Nr. 23
-          planned('oekologische-nische', L('Umweltfaktoren und ökologische Nische', 'Environmental factors and ecological niche'), [7, 13]),
+          {
+            id: 'oekologische-nische',
+            status: 'ready',
+            slug: L('oekologische-nische', 'ecological-niche'),
+            title: L('Umweltfaktoren und ökologische Nische', 'Environmental factors and ecological niche'),
+            summary: L(
+              'Ziehe den Punkt auf der Toleranzkurve, teste eine Temperaturorgel, lass Arten um Nahrung und Platz konkurrieren und entdecke, warum eine ökologische Nische kein Ort ist. Mit Aufgaben.',
+              'Drag the point on the tolerance curve, try a temperature gradient trough, let species compete for food and space and discover why an ecological niche is not a place. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Ökologie', 'Umweltfaktoren', 'abiotisch', 'biotisch', 'Toleranzkurve', 'Optimum', 'Pessimum', 'Vorzugsbereich', 'Temperaturorgel', 'Konkurrenz', 'Konkurrenzausschluss', 'Konkurrenzvermeidung', 'ökologische Nische', 'physiologische Potenz', 'ökologische Potenz', 'Lotka-Volterra', 'Pantoffeltierchen', 'Hohenheimer Versuch', 'Ökogramm', 'gleichwarm', 'wechselwarm'],
+              ['ecology', 'environmental factors', 'abiotic', 'biotic', 'tolerance curve', 'optimum', 'pessimum', 'preferred range', 'temperature gradient trough', 'competition', 'competitive exclusion', 'competition avoidance', 'ecological niche', 'physiological potential', 'ecological potential', 'Lotka-Volterra', 'paramecium', 'water table experiment', 'ecogram', 'warm-blooded', 'cold-blooded'],
+            ),
+          },
         ]),
         topic('populationen', L('Populationen', 'Populations'), [
           {
