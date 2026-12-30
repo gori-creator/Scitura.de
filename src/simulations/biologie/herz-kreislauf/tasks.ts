@@ -167,10 +167,12 @@ export function makeTask(n: number, level: Level): HeartTask {
       let items = mix(r, next);
       if (items.join() === next.join()) items = [...items].reverse();
       const digits = next.map((x) => items.indexOf(x) + 1).join('');
+      // Das Beispiel in der Frage darf nie die Lösung sein
+      const example = digits === '2143' ? '3142' : '2143';
       const way = (lang: 'de' | 'en') => next.map((x) => STRINGS[lang][`st_${x}`]).join(' → ');
       const st = T(`st_${ids[s]!}`);
       return numeric(
-        L(`Weg des Blutes ordnen: Start ist „${st.de}“. Gib die vier Ziffern in der Reihenfolge ein, in der das Blut die Stationen erreicht (z. B. 2143).`, `Put the path of the blood in order: it starts at “${st.en}”. Enter the four digits in the order in which the blood reaches the stations (e.g. 2143).`),
+        L(`Weg des Blutes ordnen: Start ist „${st.de}“. Gib die vier Ziffern in der Reihenfolge ein, in der das Blut die Stationen erreicht (z. B. ${example}).`, `Put the path of the blood in order: it starts at “${st.en}”. Enter the four digits in the order in which the blood reaches the stations (e.g. ${example}).`),
         Number(digits),
         0,
         '',

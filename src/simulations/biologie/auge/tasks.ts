@@ -200,9 +200,11 @@ export function makeTask(n: number, level: Level): EyeTask {
       let items = mix(r, names);
       if (items.every((x, i) => x === names[i])) items = [...items].reverse();
       const digits = names.map((x) => items.indexOf(x) + 1).join('');
+      // Das Beispiel in der Frage darf nie die Lösung sein
+      const example = digits === '2143' ? '3142' : '2143';
       const way = (lang: 'de' | 'en') => names.map((x) => x[lang]).join(' → ');
       return numeric(
-        L('In welcher Reihenfolge trifft das Licht diese Teile? Gib die vier Nummern ein (z. B. 2143).', 'In which order does light reach these parts? Enter the four numbers (e.g. 2143).'),
+        L(`In welcher Reihenfolge trifft das Licht diese Teile? Gib die vier Nummern ein (z. B. ${example}).`, `In which order does light reach these parts? Enter the four numbers (e.g. ${example}).`),
         Number(digits),
         0,
         '',
