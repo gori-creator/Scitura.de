@@ -11517,6 +11517,45 @@ In `hebelgesetz` gibt es ein Hakengewicht, das nicht in eine Hand passt. Sonst w
 
 **Titelbild** `bewegung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a friendly schematic arm seen from the side without any person: upper arm bone and forearm bones bent at a right angle, a red biceps muscle tensed and a relaxed triceps behind, a small dumbbell in the hand bones
 
+
+## Runde 217 · Biologie: Bilder für `oekologische-nische` · offen (30.12.2026)
+
+Zweig `bilder/r217-<lauf>`, Steckbrief `docs/biologie/steckbriefe/oekologische-nische.md`. Becken, Temperaturorgel, Insekten, Pantoffeltierchen, Gräser, Ökogramm, Seequerschnitt (auch die Vögel in den Tauchhaltungen) und Diagramme zeichnet die Simulation selbst. Die Hausmaus ist vorhanden (aus `zellatmung-fotosynthese`). Der Graureiher kommt aus Runde 216 (`nahrungsnetz`) und wird nach der Lieferung nach `src/assets/sims/oekologische-nische/graureiher.webp` kopiert.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no water, no ground, no text, no numbers, no logos, no labels, no people, no hands“. Alle Tiere seitlich, Kopf nach **rechts**, in Ruhe.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `bachforelle.webp` | 800 × 400 | transparent | Toleranzkurve: Becken und Auswahl | gezeichnete Bachforelle |
+| 2 | `karpfen.webp` | 800 × 400 | transparent | Toleranzkurve: Becken und Auswahl | gezeichneter Karpfen |
+| 3 | `zauneidechse.webp` | 800 × 400 | transparent | Körpertemperatur | gezeichnete Zauneidechse |
+| 4 | `reiherente.webp` | 384 × 384 | transparent | Nischen am See: Auswahl und Infokarte | gezeichnete Reiherente |
+| 5 | `haubentaucher.webp` | 384 × 384 | transparent | Nischen am See: Auswahl und Infokarte | gezeichneter Haubentaucher |
+| 6 | `hoeckerschwan.webp` | 384 × 384 | transparent | Nischen am See: Auswahl und Infokarte | gezeichneter Höckerschwan |
+| 7 | `stockente.webp` | 384 × 384 | transparent | Nischen am See: Auswahl und Infokarte | gezeichnete Stockente |
+| 8 | `buchenwald.webp` | 1024 × 768 | gefüllt | Bäume im Wald: Rotbuche | gezeichneter Buchenwald |
+| 9 | `eichenwald.webp` | 1024 × 768 | gefüllt | Bäume im Wald: Stieleiche | gezeichneter Eichenwald |
+| 10 | `kiefernwald.webp` | 1024 × 768 | gefüllt | Bäume im Wald: Waldkiefer | gezeichneter Kiefernwald |
+| 11 | `erlenbruch.webp` | 1024 × 768 | gefüllt | Bäume im Wald: Schwarzerle | gezeichneter Erlenbruch |
+
+**Prompts**
+
+1. > A single brown trout (Salmo trutta) seen exactly from the side, head facing right, olive-brown back, golden flanks with black spots and red spots with pale rims, landscape format 2 : 1
+2. > A single common carp (Cyprinus carpio) seen exactly from the side, head facing right, deep golden-olive body with large scales, long dorsal fin and two pairs of short barbels, landscape format 2 : 1
+3. > A single adult male sand lizard (Lacerta agilis) seen exactly from the side, head facing right, green flanks, brown dorsal stripe with dark spots, the whole tail visible, landscape format 2 : 1
+4. > A single male tufted duck (Aythya fuligula) in side view, head facing right, black with white flanks, drooping crest, yellow eye, whole body including feet
+5. > A single great crested grebe (Podiceps cristatus) in breeding plumage, side view, head facing right, black crest and chestnut head frills, slender white neck, whole body
+6. > A single mute swan (Cygnus olor) in side view, head facing right, white plumage, S-curved neck, orange bill with black knob, whole body including feet
+7. > A single male mallard (Anas platyrhynchos) in side view, head facing right, green head, white neck ring, brown breast, grey body, whole body including feet
+
+**Fotos** (ohne den Zusatz für transparente Bilder, dafür: „eye-level view, natural daylight, photorealistic, no people, no animals, no paths signs, no text, no logos“, Format 4 : 3):
+
+8. > A central European beech forest (Fagus sylvatica) with tall smooth grey trunks, closed canopy and a floor of brown leaves
+9. > An open central European forest of old pedunculate oaks (Quercus robur) with gnarled trunks and a grassy floor on acidic soil
+10. > A dry open Scots pine forest (Pinus sylvestris) with reddish upper trunks on sandy soil with heather and grass
+11. > A swampy black alder carr (Alnus glutinosa) with several trunks standing in shallow dark water and tussocks of sedge
+
+**Titelbild** `oekologische-nische.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic lake cross-section in friendly flat colours with a heron wading in the shallows, a diving duck and a diving grebe at different depths, reeds at the shore, a smooth bell-shaped curve floating in the sky above, no people
 ## Runde 218 · Biologie: Bilder für `gentechnik` · offen (30.12.2026)
 
 Zweig `bilder/r218-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gentechnik.md`. DNA mit Basen, Banden, Gelkammer, Elektroden, Kabel, Enzyme und Zahlen zeichnet die Simulation selbst. Das Netzgerät ist schon vorhanden und übernommen.

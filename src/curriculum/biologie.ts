@@ -447,7 +447,21 @@ export const biologie: Subject = {
             ),
           },
           // Nr. 23
-          planned('oekologische-nische', L('Umweltfaktoren und ökologische Nische', 'Environmental factors and ecological niche'), [7, 13]),
+          {
+            id: 'oekologische-nische',
+            status: 'ready',
+            slug: L('oekologische-nische', 'ecological-niche'),
+            title: L('Umweltfaktoren und ökologische Nische', 'Environmental factors and ecological niche'),
+            summary: L(
+              'Ziehe den Punkt auf der Toleranzkurve, teste eine Temperaturorgel, lass Arten um Nahrung und Platz konkurrieren und entdecke, warum eine ökologische Nische kein Ort ist. Mit Aufgaben.',
+              'Drag the point on the tolerance curve, try a temperature gradient trough, let species compete for food and space and discover why an ecological niche is not a place. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Ökologie', 'Umweltfaktoren', 'abiotisch', 'biotisch', 'Toleranzkurve', 'Optimum', 'Pessimum', 'Vorzugsbereich', 'Temperaturorgel', 'Konkurrenz', 'Konkurrenzausschluss', 'Konkurrenzvermeidung', 'ökologische Nische', 'physiologische Potenz', 'ökologische Potenz', 'Lotka-Volterra', 'Pantoffeltierchen', 'Hohenheimer Versuch', 'Ökogramm', 'gleichwarm', 'wechselwarm'],
+              ['ecology', 'environmental factors', 'abiotic', 'biotic', 'tolerance curve', 'optimum', 'pessimum', 'preferred range', 'temperature gradient trough', 'competition', 'competitive exclusion', 'competition avoidance', 'ecological niche', 'physiological potential', 'ecological potential', 'Lotka-Volterra', 'paramecium', 'water table experiment', 'ecogram', 'warm-blooded', 'cold-blooded'],
+            ),
+          },
         ]),
         topic('populationen', L('Populationen', 'Populations'), [
           {
