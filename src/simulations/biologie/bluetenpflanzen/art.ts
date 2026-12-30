@@ -1,5 +1,5 @@
 /** Gezeichnete Pflanzen und Tiere: Kirschblüte, Biene, Pollen, Kirsche, Keimling. */
-import { roundRect, softShadow, withAlpha, type Rect } from '../../../sim-core';
+import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import type { PanelView } from '../../../sim-core/bio';
 import { drawSphere, mixColor } from '../../../sim-core/chem';
 import type { PartId } from './model';
@@ -205,7 +205,7 @@ export function drawFlowerSection(v: PanelView, p: Placement, o: { mark?: PartId
   g.save();
   g.translate(p.x, p.y);
   g.scale(p.s, p.s);
-  softShadow(g, v.th, 100, 216, 46, 5);
+  oval(g, 100, 216, 46, 5, 'rgba(0,0,0,0.12)');
   // Blütenstiel
   stroke(g, () => {
     g.moveTo(100, 188);

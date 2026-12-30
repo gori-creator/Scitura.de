@@ -2,7 +2,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, chip, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
 import { ANCHORS, at, colors, drawFlowerSection, fitFlower, oval, petal, sepal, shade } from './art';
-import { PARTS, type PartId } from './model';
+import type { PartId } from './model';
 
 export interface BauState {
   part: PartId | null;
@@ -149,7 +149,7 @@ export function drawBau(v: PanelView, r: Rect, s: BauState): void {
   g.fillStyle = shade(g, 0, left.y, 0, left.y + left.h, v.th.dark ? '#15273f' : '#cfe4fb', v.th.dark ? '#111a26' : '#f2f8ff');
   g.fillRect(left.x, left.y, left.w, left.h);
   g.restore();
-  flowerWithLabels(v, { x: left.x, y: left.y, w: left.w, h: left.h - 16 }, v.hide ? s.part : s.part);
+  flowerWithLabels(v, { x: left.x, y: left.y, w: left.w, h: left.h - 16 }, s.part);
   label(v, v.tr('bauNote'), left.x + left.w / 2, left.y + left.h - 11, { size: fit(v, v.tr('bauNote'), 11.5, left.w - 20), align: 'center', color: v.th.muted });
 
   card(v, info, v.th.series[0]!);
@@ -182,8 +182,7 @@ export function drawBau(v: PanelView, r: Rect, s: BauState): void {
       yy += paragraph(v, s.part ? v.tr(`pd_${s.part}`) : v.tr('bauAllText'), info.x + inner, yy, w, { size: f.narrow ? 14 : 15, maxH: bottom - yy }) + 10;
       if (!f.narrow) partPicture(v, { x: info.x + inner, y: yy, w, h: bottom - yy - 4 }, s.part, c);
     }
-    const n = 1;
-    const cw = Math.min(170, bx.w / n);
+    const cw = Math.min(170, bx.w);
     const q: Rect = { x: bx.x + (bx.w - cw) / 2, y: bx.y, w: cw, h: bx.h };
     chip(v, q, v.tr('dg_button'), s.diagram, v.th.series[0]!);
     v.hit('diag', q, v.tr('dg_button'));
@@ -203,7 +202,7 @@ function partPicture(v: PanelView, r: Rect, part: PartId | null, c: ReturnType<t
     else for (let i = 0; i < 5; i++) petal(v, c, cx, cy, i * 1.2566 - 1.5708, R, R * 0.92);
     oval(g, cx, cy, R * 0.16, R * 0.16, c.cup, c.cupDark, 1.2);
     g.restore();
-    label(v, part === 'kelch' ? '5' : '5', cx, cy, { size: 13, weight: 700, align: 'center' });
+    label(v, '5', cx, cy, { size: 13, weight: 700, align: 'center' });
     return;
   }
   const s = R / 62;
@@ -226,5 +225,3 @@ function partPicture(v: PanelView, r: Rect, part: PartId | null, c: ReturnType<t
   g.stroke();
   g.restore();
 }
-
-export { PARTS };

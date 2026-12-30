@@ -357,7 +357,21 @@ export const biologie: Subject = {
       topics: [
         topic('pflanzen', L('Blütenpflanzen', 'Flowering plants'), [
           // Nr. 21
-          planned('bluetenpflanzen', L('Von der Blüte zur Frucht', 'From flower to fruit'), [5, 8]),
+          {
+            id: 'bluetenpflanzen',
+            status: 'ready',
+            slug: L('bluete-und-frucht', 'flower-and-fruit'),
+            title: L('Von der Blüte zur Frucht', 'From flower to fruit'),
+            summary: L(
+              'Schneide eine Kirschblüte auf, lass Biene und Wind bestäuben, verfolge den Pollenschlauch, mache Keimungsversuche und sieh, wie Samen reisen. Mit Aufgaben.',
+              'Cut open a cherry flower, let bee and wind pollinate, follow the pollen tube, run germination experiments and see how seeds travel. With tasks.',
+            ),
+            grades: [5, 8],
+            keywords: L(
+              ['Blütenpflanzen', 'Blüte', 'Kirschblüte', 'Bestäubung', 'Befruchtung', 'Pollen', 'Pollenschlauch', 'Staubblatt', 'Fruchtblatt', 'Narbe', 'Griffel', 'Fruchtknoten', 'Samenanlage', 'Frucht', 'Samen', 'Keimung', 'Keimungsversuch', 'Bohne', 'Kresse', 'Honigbiene', 'Hasel', 'Windbestäubung', 'Samenverbreitung', 'Blütendiagramm'],
+              ['flowering plants', 'flower', 'cherry blossom', 'pollination', 'fertilisation', 'pollen', 'pollen tube', 'stamen', 'carpel', 'stigma', 'style', 'ovary', 'ovule', 'fruit', 'seed', 'germination', 'germination experiment', 'bean', 'cress', 'honeybee', 'hazel', 'wind pollination', 'seed dispersal', 'floral diagram'],
+            ),
+          },
         ]),
         topic('oekosystem', L('Ökosystem', 'Ecosystem'), [
           // Nr. 22
