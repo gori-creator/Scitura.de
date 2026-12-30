@@ -11517,6 +11517,45 @@ In `hebelgesetz` gibt es ein Hakengewicht, das nicht in eine Hand passt. Sonst w
 
 **Titelbild** `bewegung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a friendly schematic arm seen from the side without any person: upper arm bone and forearm bones bent at a right angle, a red biceps muscle tensed and a relaxed triceps behind, a small dumbbell in the hand bones
 
+## Runde 220 · Biologie: Bilder für `artbildung` · offen (30.12.2026)
+
+Zweig `bilder/r220-<lauf>`, Steckbrief `docs/biologie/steckbriefe/artbildung.md`. Landschaft, Käfer, Frösche, Seeigel, Finkenköpfe, Chromosomen und Diagramme zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, feet touching the lower edge of the subject area, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“. Alle Tiere in der Ruhe.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `dogge.webp` | 512 × 384 | transparent | Gleiche Art?, Üben | gezeichnete Dogge |
+| 2 | `dackel.webp` | 512 × 384 | transparent | Gleiche Art?, Üben | gezeichneter Dackel |
+| 3 | `pferd.webp` | 512 × 384 | transparent | Gleiche Art?, Isolation, Üben | gezeichnetes Pferd |
+| 4 | `esel.webp` | 512 × 384 | transparent | Gleiche Art?, Isolation, Üben | gezeichneter Esel |
+| 5 | `maultier.webp` | 512 × 384 | transparent | Gleiche Art?, Isolation | gezeichnetes Maultier |
+| 6 | `amsel.webp` | 384 × 384 | transparent | Gleiche Art?, Üben | gezeichnete Amsel |
+| 7 | `singdrossel.webp` | 384 × 384 | transparent | Gleiche Art?, Üben | gezeichnete Singdrossel |
+| 8 | `rabenkraehe.webp` | 384 × 384 | transparent | Gleiche Art?, Krähen | gezeichnete Rabenkrähe |
+| 9 | `nebelkraehe.webp` | 384 × 384 | transparent | Gleiche Art?, Krähen | gezeichnete Nebelkrähe |
+| 10 | `zilpzalp.webp` | 384 × 384 | transparent | Isolation: Verhalten | gezeichneter Zilpzalp |
+| 11 | `fitis.webp` | 384 × 384 | transparent | Isolation: Verhalten | gezeichneter Fitis |
+| 12 | `aehre-emmer.webp` | 256 × 640 | transparent | Weizen: Emmer | gezeichnete Ähre |
+| 13 | `aehre-saatweizen.webp` | 256 × 640 | transparent | Weizen: Saatweizen | gezeichnete Ähre |
+
+**Prompts**
+
+1. > A Great Dane dog standing, full body in exact side view facing right, short fawn coat with black face mask, natural uncropped hanging ears, long tail, no collar
+2. > A smooth-haired red dachshund standing, full body in exact side view facing right, long body, very short legs, long hanging ears, no collar
+3. > A bay horse standing quietly, full body in exact side view facing right, black mane and tail, no saddle, no bridle, no halter
+4. > A grey donkey standing quietly, full body in exact side view facing right, long ears, pale muzzle and belly, dark shoulder stripe, no halter
+5. > A dark brown mule standing quietly, full body in exact side view facing right, long ears, pale muzzle, horse-like body, no saddle, no halter
+6. > A male common blackbird (Turdus merula) standing, exact side view facing right, deep black plumage, orange-yellow bill and eye ring
+7. > A song thrush (Turdus philomelos) standing, exact side view facing right, warm brown back, cream breast with dark arrow-shaped spots
+8. > A carrion crow (Corvus corone) standing, exact side view facing right, completely black glossy plumage
+9. > A hooded crow (Corvus cornix) standing, exact side view facing right, ash grey body with black head, throat bib, wings and tail, same pose as the carrion crow
+10. > A common chiffchaff (Phylloscopus collybita) perched, exact side view facing right, dull olive-brown plumage, faint eyebrow stripe, dark legs, beak closed
+11. > A willow warbler (Phylloscopus trochilus) perched, exact side view facing right, yellowish olive plumage, clear pale eyebrow stripe, pale orange-brown legs, beak closed, same pose as the chiffchaff
+12. > A single ripe ear of emmer wheat (Triticum dicoccum) on a short straw, upright, side view, flat two-rowed ear with long awns
+13. > A single ripe ear of bread wheat (Triticum aestivum) on a short straw, upright, side view, dense thick ear without awns
+
+**Titelbild** `artbildung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a branching tree drawn as a gnarled stem that splits into three, at the end of each branch the head of a small finch with a clearly different beak (thick, medium, thin), schematic islands in blue water in the background, friendly flat colours, no person
 
 ## Runde 217 · Biologie: Bilder für `oekologische-nische` · offen (30.12.2026)
 
