@@ -2,6 +2,36 @@
 
 **Stand-Spalte:** Nur Zeilen mit **offen** erzeugen. „übernommen aus …“ und „geliefert“ sind erledigt. „Kopie von …“ heißt: Das Motiv ist an anderer Stelle bestellt; nicht neu erzeugen, nach der Lieferung kopiert `node scripts/bilder-kopien.mjs` die Datei in den Ordner. Vor neuen Bestellungen prüfen, ob es das Motiv schon gibt oder schon bestellt ist.
 
+## Runde 215 · Biologie: Bilder für `bluetenpflanzen` · offen (30.12.2026)
+
+Zweig `bilder/r215-<lauf>`, Steckbrief `docs/biologie/steckbriefe/bluetenpflanzen.md`. Blüte im Schnitt, Pollenschlauch, wachsende Kirsche, Keimlinge und Bohne zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, clear contrast so it reads on light and dark backgrounds, no text, no numbers, no logos, no labels, no people, no hands“. Watte (`kohlenhydrate`) und Hund (`entscheidungsbaum`) sind schon übernommen.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `honigbiene.webp` | 768 × 512 | transparent | Bestäubung | gezeichnete Honigbiene |
+| 2 | `loewenzahn.webp` | 512 × 512 | transparent | Samen reisen: Löwenzahn | gezeichnete Pusteblume |
+| 3 | `klette.webp` | 384 × 384 | transparent | Samen reisen: Klette | gezeichnete Klette |
+| 4 | `kokosnuss.webp` | 512 × 384 | transparent | Samen reisen: Kokosnuss | gezeichnete Kokosfrucht |
+| 5 | `kirschzweig.webp` | 768 × 512 | transparent | Von der Blüte zur Frucht (noch nicht eingebaut) | gezeichneter Zweig |
+| 6 | `kirschen-reif.webp` | 512 × 512 | transparent | Reife Frucht (noch nicht eingebaut) | gezeichnete Kirsche |
+| 7 | `haselkaetzchen.webp` | 512 × 640 | transparent | Bestäubung durch Wind (noch nicht eingebaut) | gezeichnete Kätzchen |
+| 8 | `bohnensamen.webp` | 384 × 384 | transparent | Keimung der Bohne (noch nicht eingebaut) | gezeichneter Samen |
+
+**Prompts**
+
+1. > A single honeybee (Apis mellifera) seen exactly from the side, head pointing to the right, fuzzy hairy thorax, striped abdomen, six legs, two pairs of translucent wings, a yellow pollen basket on the hind leg, macro photograph
+2. > A dandelion seed head (blowball) on a short stem, about a third of the parachute seeds already gone on the right side, macro photograph
+3. > A single ripe burdock burr with many clearly hooked bracts, close-up, side view
+4. > A whole coconut fruit with its smooth brownish fibrous outer husk, not opened, side view
+5. > A branch of sweet cherry in full bloom with white five-petalled flowers and a few small young leaves, side view
+6. > Two ripe dark red sweet cherries with green stems and one leaf, front view
+7. > A bare hazel twig in late winter with several long yellow male catkins and one tiny female flower bud with red stigmas, side view
+8. > Three dry reddish brown kidney beans, one showing the white hilum, top view, raw garden bean seeds
+
+**Titelbild** `bluetenpflanzen.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a large cherry flower cut lengthwise showing petals, stamens, style and ovary, with a honeybee approaching from the right and a small red cherry beside it
+
 ## Runde 195 · Biologie: Bilder für `mendel` · offen (27.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r195-<lauf>`.

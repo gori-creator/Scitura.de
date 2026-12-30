@@ -131,7 +131,7 @@ export function makeTask(n: number, level: Level): FlowerTask {
     const digits = o.steps.map((x) => items.indexOf(x) + 1).join('');
     const way = (lang: 'de' | 'en') => o.steps.map((x) => x[lang]).join(' → ');
     return numeric(
-      L(`${o.title.de}: In welcher Reihenfolge geschieht das? Gib die vier Nummern ein (z. B. 2143).`, `${o.title.en}: in which order does this happen? Enter the four numbers (e.g. 2143).`),
+      L(`${o.title.de}: In welcher Reihenfolge geschieht das? Gib die vier Nummern ein (z.\u00a0B. 2143).`, `${o.title.en}: in which order does this happen? Enter the four numbers (e.g. 2143).`),
       Number(digits),
       '',
       L(`${way('de')}. Also ${digits}.`, `${way('en')}. So ${digits}.`),

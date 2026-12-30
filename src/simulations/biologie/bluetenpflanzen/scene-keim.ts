@@ -2,7 +2,7 @@
 import { roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
 import { card, chip, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
 import { mixColor } from '../../../sim-core/chem';
-import { beanSeed, colors, drop, leafShape, oval, shade, stroke } from './art';
+import { beanSeed, colors, leafShape, oval, shade, stroke } from './art';
 import { changedConditions, CONTROL, germDay, germinated, germRate, MAX_DAY, SEEDS, TEMP, type Conditions, type SeedKind } from './model';
 
 export interface KeimState {
@@ -10,6 +10,8 @@ export interface KeimState {
   cond: Conditions;
   /** Tag, stetig */
   day: number;
+  /** Tag in der Überschrift, falls die Schale einen anderen zeigt (verdeckte Lösung) */
+  shownDay?: number;
 }
 
 /** Ein Samen oder Keimling; (x, y) liegt auf der Watte, `len` ist die Länge im Licht nach fünf Tagen */
@@ -104,11 +106,11 @@ function vessel(v: PanelView, r: Rect, s: KeimState, cond: Conditions): void {
   const jar = !cond.luft;
   const glass = v.th.dark ? 'rgba(200,225,255,0.55)' : 'rgba(90,120,160,0.6)';
   const rx = Math.min(r.w * 0.44, r.h * 1.15);
-  const ry = Math.min(rx * 0.26, r.h * 0.16);
+  const ry = Math.min(rx * 0.22, r.h * 0.14);
   const cx = r.x + r.w / 2;
-  const cy = r.y + r.h - ry - 16;
+  const cy = r.y + r.h - ry - 10;
   const space = cy - ry - r.y - 6;
-  const len = Math.max(12, Math.min(space / (s.kind === 'bohne' ? 2.2 : 2), rx * (s.kind === 'bohne' ? 0.4 : 0.34)));
+  const len = Math.max(12, Math.min(space / (s.kind === 'bohne' ? 2.1 : 1.85), rx * (s.kind === 'bohne' ? 0.4 : 0.34)));
   const wall = jar ? Math.min(space * 0.72, rx * 0.8) : ry * 0.9;
   // Glas hinten
   oval(g, cx, cy + 7, rx * 1.06, ry * 1.12, 'rgba(0,0,0,0.14)');
@@ -189,11 +191,11 @@ function panel(v: PanelView, r: Rect, s: KeimState, cond: Conditions, title: str
   const ink = !cond.licht ? '#f4f6fb' : v.th.text;
   const soft = !cond.licht ? '#c5cddb' : v.th.muted;
   label(v, title, r.x + 14, r.y + 19, { size: 15, weight: 700, color: ink });
-  const day = v.tr('day', { d: Math.floor(s.day) });
+  const day = v.tr('day', { d: Math.floor(s.shownDay ?? s.day) });
   label(v, day, r.x + r.w - 12, r.y + 19, { size: 13.5, weight: 700, align: 'right', color: ink });
   const y = r.y + 32;
   const th = paragraph(v, conditionText(v, cond), r.x + 14, y, r.w - 28, { size: 12.5, color: soft, maxH: 34 });
-  const foot = 40;
+  const foot = 32;
   const room: Rect = { x: r.x + 6, y: y + th, w: r.w - 12, h: r.h - (y + th - r.y) - foot };
   vessel(v, room, s, cond);
   if (!cond.warm) {
@@ -210,10 +212,9 @@ function panel(v: PanelView, r: Rect, s: KeimState, cond: Conditions, title: str
       }, !cond.licht ? '#a9d2ff' : '#3f8ae0', 2);
     }
   }
-  if (cond.wasser && cond.luft) drop(g, r.x + 18, y + th + 14, 5, '#3f8ae0');
   const n = germinated(s.kind, cond, Math.floor(s.day));
   const count = v.hide ? '?' : `${v.tr('sprouted', { n, a: SEEDS })} · ${v.tr('rate', { p: v.fmt.num(germRate(n, SEEDS) * 100, 0) })}`;
-  label(v, count, r.x + r.w / 2, r.y + r.h - 17, { size: fit(v, count, 14, r.w - 20, 700), weight: 700, align: 'center', color: ink });
+  label(v, count, r.x + r.w / 2, r.y + r.h - 15, { size: fit(v, count, 14, r.w - 20, 700), weight: 700, align: 'center', color: ink });
   g.restore();
 }
 
@@ -269,14 +270,16 @@ export function drawKeim(v: PanelView, r: Rect, s: KeimState): void {
   const H = r.h - 2 * pad;
   const ctrlH = narrow ? Math.min(210, Math.round(H * 0.3)) : Math.min(172, Math.round(H * 0.34));
   const top = H - ctrlH - gap;
+  // verdeckte Lösung: die eigene Schale bleibt beim Anfang, sonst verrät sie das Ergebnis
+  const own: KeimState = v.hide ? { ...s, day: 0, shownDay: s.day } : s;
   if (narrow) {
     const h = (top - gap) / 2;
     panel(v, { x: pad, y: pad, w: full, h }, s, CONTROL, v.tr('control'), v.th.series[2]!);
-    panel(v, { x: pad, y: pad + h + gap, w: full, h }, s, s.cond, v.tr('yours'), v.th.series[0]!);
+    panel(v, { x: pad, y: pad + h + gap, w: full, h }, own, s.cond, v.tr('yours'), v.th.series[0]!);
   } else {
     const w = (full - gap) / 2;
     panel(v, { x: pad, y: pad, w, h: top }, s, CONTROL, v.tr('control'), v.th.series[2]!);
-    panel(v, { x: pad + w + gap, y: pad, w, h: top }, s, s.cond, v.tr('yours'), v.th.series[0]!);
+    panel(v, { x: pad + w + gap, y: pad, w, h: top }, own, s.cond, v.tr('yours'), v.th.series[0]!);
   }
   controls(v, { x: pad, y: pad + top + gap, w: full, h: ctrlH }, s, inner, narrow);
 }
@@ -284,7 +287,8 @@ export function drawKeim(v: PanelView, r: Rect, s: KeimState): void {
 /** Bild zur Aufgabe: Schale mit ihren Bedingungen am Anfang, ohne Ergebnis */
 export function dishFigure(v: PanelView, r: Rect, cond: Conditions): void {
   const w = Math.min(r.w, r.h * 1.7, 420);
-  const q: Rect = { x: r.x + (r.w - w) / 2, y: r.y, w, h: r.h };
+  const h = Math.min(r.h, w * 0.75);
+  const q: Rect = { x: r.x + (r.w - w) / 2, y: r.y + (r.h - h) / 2, w, h };
   if (!cond.licht) {
     roundRect(v.g, q.x, q.y, q.w, q.h, 12);
     v.g.fillStyle = v.th.dark ? '#05080d' : '#3a4354';

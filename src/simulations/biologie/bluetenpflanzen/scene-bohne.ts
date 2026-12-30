@@ -1,6 +1,6 @@
 /** Ansicht „Keimung der Bohne“: Schnitt durch die Erde, 14 Tage, dazu der aufgeklappte Samen. */
 import { roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, chip, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
+import { card, cardTitle, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
 import { mixColor } from '../../../sim-core/chem';
 import { beanSeed, colors, drop, oval, pill, shade, stroke } from './art';
 import { beanShape, beanStage, MAX_DAY } from './model';
@@ -208,7 +208,7 @@ function soilScene(v: PanelView, r: Rect, s: BohneState): void {
   }
   plant(v, s.day);
   // Wasser beim Quellen
-  if (s.day > 0.2 && s.day < 3.2) {
+  if (s.day > 0.7 && s.day < 3.2) {
     for (let i = 0; i < 5; i++) {
       const a = -2.9 + i * 1.45;
       const phase = v.still ? 0.4 : (v.time * 0.6 + i * 0.23) % 1;
@@ -322,9 +322,9 @@ function openSeed(v: PanelView, r: Rect): void {
     }, v.th.muted, 1);
     label(v, text, x, y, { size: 12, weight: 600, halo: true });
   };
-  tag('lb_schale', 56, -30, 96, -58);
+  tag('lb_schale', 56, -30, 110, -42);
   tag('lb_blaetter', 40, 16, 98, 52);
-  tag('lb_primaer', 8, -14, -40, -66);
+  tag('lb_primaer', 8, -14, -52, -68);
   tag('lb_stengel', -22, 4, -112, -14);
   tag('lb_wurzel', -50, 30, -100, 64);
 }
@@ -338,7 +338,7 @@ export function drawBohne(v: PanelView, r: Rect, s: BohneState): void {
   const side: Rect = narrow ? { x: pad, y: scene.y + scene.h + gap, w: full, h: Hh - scene.h - gap } : { x: scene.x + scene.w + gap, y: pad, w: full - scene.w - gap, h: Hh };
   soilScene(v, scene, s);
   const stage = beanStage(s.day);
-  const textH = Math.round(side.h * (narrow ? 0.46 : 0.44));
+  const textH = Math.round(side.h * (narrow ? 0.42 : 0.44));
   const info: Rect = { x: side.x, y: side.y, w: side.w, h: textH };
   card(v, info, v.th.series[2]!);
   clipTo(v, info, () => {
@@ -352,8 +352,5 @@ export function drawBohne(v: PanelView, r: Rect, s: BohneState): void {
   clipTo(v, seed, () => {
     const y = cardTitle(v, seed, v.tr('openSeed'), v.th.series[3]!);
     openSeed(v, { x: seed.x + 6, y, w: seed.w - 12, h: seed.y + seed.h - y - 6 });
-    const q: Rect = { x: seed.x + seed.w - 82, y: seed.y + 8, w: 72, h: 26 };
-    chip(v, q, v.tr('day', { d: 0 }), s.day < 0.5, v.th.series[3]!, 12.5);
-    v.hit('day_0', q, v.tr('day', { d: 0 }));
   });
 }

@@ -1,7 +1,7 @@
 /** Ansicht „Bestäubung“: Honigbiene von Blüte zu Blüte, oder Haselpollen im Wind; dazu der Vergleich. */
 import { roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
-import { colors, drawBee, drawBlossom, leafShape, oval, pill, pollenGrain, shade, stroke } from './art';
+import { colors, drawBee, drawBlossom, leafShape, oval, pill, shade, stroke } from './art';
 import { TRAITS, type PollinationKind } from './model';
 
 export interface BestState {
@@ -91,10 +91,11 @@ function insectScene(v: PanelView, r: Rect, z: number): void {
   g.restore();
   const pos = q(fly);
   const flying = fly > 0 && fly < 1;
-  const flap = flying && !v.still ? Math.abs(Math.sin(v.time * 26)) : 0.1;
+  // im Sitzen zittern die Flügel nur leicht
+  const flap = v.still ? 0.1 : flying ? Math.abs(Math.sin(v.time * 26)) : 0.12 + 0.1 * Math.sin(v.time * 7);
   const dust = z < 0.34 ? Math.round(12 * clamp(z / 0.3)) : Math.round(12 - 6 * arrived);
   const s = Math.max(0.55, Math.min(1.5, (R * 1.55) / 100));
-  drawBee(v, pos.x, pos.y + (flying && !v.still ? Math.sin(v.time * 9) * 2 : 0), s, { flap, pollen: dust });
+  drawBee(v, pos.x, pos.y + (v.still ? 0 : Math.sin(v.time * (flying ? 9 : 3)) * (flying ? 2 : 3)), s, { flap, pollen: dust });
   tag(v, v.tr('lblFlowerA'), A.x, A.y + R * 0.98, r);
   tag(v, v.tr('lblFlowerB'), B.x, B.y + R * 0.98, r);
 }
@@ -280,6 +281,4 @@ export function drawBest(v: PanelView, r: Rect, s: BestState): void {
     paragraph(v, v.tr(`bSide_${s.kind}`), story.x + inner, y, w, { size: narrow ? 12.5 : 13.5, color: v.th.muted, maxH: story.y + story.h - y - 6 });
   });
   compare(v, { x: side.x, y: story.y + story.h + gap, w: side.w, h: side.h - story.h - gap }, s, inner);
-  // Pollenkörner als kleines Zeichen neben der Überschrift des Vergleichs
-  pollenGrain(v, side.x + side.w - 22, story.y + story.h + gap + 20, 8);
 }

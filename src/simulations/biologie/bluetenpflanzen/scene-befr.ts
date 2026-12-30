@@ -237,7 +237,7 @@ export function drawBefr(v: PanelView, r: Rect, s: BefrState): void {
     if (!v.hide) {
       const text = step === 'befruchtet' && s.double ? v.tr('fd_doppelt') : v.tr(`fd_${step}`);
       y += paragraph(v, text, info.x + inner, y, w, { size: narrow ? 13.5 : 15, maxH: bottom - y }) + 10;
-      if (!narrow) {
+      {
         // Liste der Schritte
         FERT_STEPS.forEach((k, i) => {
           if (y + 22 > bottom) return;

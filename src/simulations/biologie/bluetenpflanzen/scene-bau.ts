@@ -93,14 +93,15 @@ export function drawDiagram(v: PanelView, cx: number, cy: number, R: number): vo
   // Kelch (außen) und Krone in den Lücken
   for (let i = 0; i < 5; i++) {
     const a = -Math.PI / 2 + (i * Math.PI * 2) / 5 + Math.PI / 5;
-    const arc = (rad: number, spread: number, w: number, color: string) => {
-      g.beginPath();
-      g.arc(cx, cy, rad, a - spread, a + spread);
-      g.quadraticCurveTo(cx + Math.cos(a) * (rad + w), cy + Math.sin(a) * (rad + w), cx + Math.cos(a - spread) * rad, cy + Math.sin(a - spread) * rad);
-      g.fillStyle = color;
-      g.fill();
-    };
-    arc(R * 0.94, 0.42, R * 0.13, c.sepal);
+    g.beginPath();
+    g.arc(cx, cy, R * 0.93, a - 0.45, a + 0.45);
+    g.lineCap = 'round';
+    g.strokeStyle = c.sepalDark;
+    g.lineWidth = R * 0.11;
+    g.stroke();
+    g.strokeStyle = c.sepal;
+    g.lineWidth = R * 0.07;
+    g.stroke();
   }
   for (let i = 0; i < 5; i++) {
     const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
@@ -167,7 +168,9 @@ export function drawBau(v: PanelView, r: Rect, s: BauState): void {
         drawDiagram(v, info.x + inner + R, y + R + 2, R);
         const tx = info.x + inner + 2 * R + 10;
         const tw = info.x + info.w - inner - tx;
-        const h = paragraph(v, v.tr('dg_formula'), tx, y, tw, { size: 13, weight: 700, color: v.th.series[0], maxH: (bottom - y) * 0.5 });
+        const parts = v.tr('dg_formula').split(' · ');
+        parts.forEach((t, i) => label(v, t, tx, y + 9 + i * 16, { size: fit(v, t, 13, tw, 700), weight: 700, color: v.th.series[0] }));
+        const h = parts.length * 16 + 2;
         paragraph(v, v.tr('dg_text'), tx, y + h + 4, tw, { size: 13, maxH: bottom - y - h - 4 });
       } else {
         drawDiagram(v, info.x + info.w / 2, y + R + 4, R);
@@ -180,7 +183,7 @@ export function drawBau(v: PanelView, r: Rect, s: BauState): void {
     } else {
       let yy = y;
       yy += paragraph(v, s.part ? v.tr(`pd_${s.part}`) : v.tr('bauAllText'), info.x + inner, yy, w, { size: f.narrow ? 14 : 15, maxH: bottom - yy }) + 10;
-      if (!f.narrow) partPicture(v, { x: info.x + inner, y: yy, w, h: bottom - yy - 4 }, s.part, c);
+      partPicture(v, { x: info.x + inner, y: yy, w, h: bottom - yy - 4 }, s.part, c);
     }
     const cw = Math.min(170, bx.w);
     const q: Rect = { x: bx.x + (bx.w - cw) / 2, y: bx.y, w: cw, h: bx.h };

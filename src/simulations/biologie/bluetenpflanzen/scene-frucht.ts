@@ -21,7 +21,8 @@ export function growingCherry(v: PanelView, x: number, y: number, R: number, z: 
   const dry = span(z, 0.18, 0.45);
   // Stiel wird länger
   const stalk = R * (0.9 + 0.9 * span(z, 0.1, 0.7));
-  const cx = x + R * 0.12;
+  // Frucht und Blüte pendeln leicht im Wind
+  const cx = x + R * 0.12 + (v.still ? 0 : Math.sin(v.time * 1.8) * R * 0.07);
   const cy = y + stalk + rad * 0.6;
   stroke(g, () => {
     g.moveTo(x, y);

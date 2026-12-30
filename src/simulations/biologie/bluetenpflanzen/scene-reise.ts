@@ -375,7 +375,8 @@ function cherryBird(v: PanelView, r: Rect): void {
   const flying = fly > 0 && fly < 1;
   const s = (R * 3.2) / 60;
   blackbird(v, bx, by, s, { dir: fly === 0 ? -1 : 1, wing: flying && !v.still ? Math.sin(v.time * 18) * 0.8 : 0.3, flying });
-  if (!eaten) drawCherry(v, r.x + r.w * 0.245, perch.y - R * 0.3 + Math.sin(t * 10) * 2, R * 0.9, 1);
+  // Kirsche vor dem Schnabel
+  if (!eaten) drawCherry(v, perch.x - 47 * s - R * 0.5, perch.y - 8 * s + Math.sin(t * 40) * 2, R * 0.75, 1);
   // Stein fällt aus und keimt später
   const sx = r.x + r.w * 0.82;
   if (t > 0.72) {
@@ -508,7 +509,7 @@ const SCENES: Record<TravelId, (v: PanelView, r: Rect) => void> = { loewenzahn: 
 /** kleines Zeichen für die Auswahl; auch für die Aufgaben */
 export function travelIcon(v: PanelView, id: TravelId, x: number, y: number, s: number): void {
   const g = v.g;
-  if (id === 'loewenzahn') dandelionSeed(v, x, y - s * 0.08, s * 0.62, 0.15);
+  if (id === 'loewenzahn') dandelionSeed(v, x, y + s * 0.08, s * 0.5, 0.15);
   else if (id === 'ahorn') maple(v, x - s * 0.34, y + s * 0.1, s * 0.58, -0.45);
   else if (id === 'klette') bur(v, x, y, s * 0.28);
   else if (id === 'kirsche') {
