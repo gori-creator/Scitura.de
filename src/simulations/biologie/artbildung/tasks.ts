@@ -175,15 +175,15 @@ const ORDERS: readonly { steps: readonly Loc[] }[] = [
     steps: [
       L('Ein Gebirge trennt eine Art', 'mountains split a species'),
       L('Mutationen ändern jede Gruppe', 'mutations change each group'),
-      L('Auslese und Zufall wirken lange', 'selection and chance act for long'),
+      L('Auslese wirkt lange auf diese Änderungen', 'selection acts on these changes for long'),
       L('Keine fruchtbaren Nachkommen mehr', 'no fertile offspring any more'),
     ],
   },
   {
     steps: [
       L('Wenige Tiere erreichen eine Insel', 'a few animals reach an island'),
-      L('Die kleine Gruppe schwankt stark', 'the small group fluctuates a lot'),
-      L('Die Gruppe verändert sich nach und nach', 'the group changes bit by bit'),
+      L('Dort wächst eine kleine Gruppe heran', 'a small group grows up there'),
+      L('Über lange Zeit häufen sich Unterschiede an', 'over a long time differences add up'),
       L('Sie wird zu einer neuen Art', 'it becomes a new species'),
     ],
   },
