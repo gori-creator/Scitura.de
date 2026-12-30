@@ -11517,3 +11517,24 @@ In `hebelgesetz` gibt es ein Hakengewicht, das nicht in eine Hand passt. Sonst w
 
 **Titelbild** `bewegung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a friendly schematic arm seen from the side without any person: upper arm bone and forearm bones bent at a right angle, a red biceps muscle tensed and a relaxed triceps behind, a small dumbbell in the hand bones
 
+## Runde 218 · Biologie: Bilder für `gentechnik` · offen (30.12.2026)
+
+Zweig `bilder/r218-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gentechnik.md`. DNA mit Basen, Banden, Gelkammer, Elektroden, Kabel, Enzyme und Zahlen zeichnet die Simulation selbst. Das Netzgerät ist schon vorhanden und übernommen.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `thermocycler.webp` | 640 × 480 | transparent | Ein PCR-Zyklus | gezeichneter Thermocycler |
+| 2 | `reaktionsgefaess.webp` | 512 × 768 | transparent | Was fehlt im Gefäß? | gezeichnetes Reaktionsgefäß |
+| 3 | `mikropipette.webp` | 256 × 1024 | transparent | Was fehlt im Gefäß? | gezeichnete Mikropipette |
+| 4 | `leuchttisch.webp` | 768 × 768 | gefüllt | Gel auf dem Leuchttisch, Hintergrund hinter den Banden | blauer Verlauf |
+
+**Prompts**
+
+1. > A generic laboratory PCR thermal cycler with its lid open, showing a metal heating block with rows of small round wells, a completely blank dark display on the front, plain white and grey plastic without any brand, seen from the front and slightly from above
+2. > A single empty clear plastic microcentrifuge tube of 0.2 to 1.5 millilitres with a conical bottom, cap open and standing upright, exact side view, no liquid inside, no printed scale
+3. > A single adjustable laboratory micropipette with an empty clear disposable tip, standing exactly upright with the tip pointing straight down, exact side view, generic white and blue design without any brand, the small volume window blank
+4. > A blue light transilluminator glass surface seen exactly from above, evenly glowing deep dark blue with a very soft brighter centre, completely empty, no gel, no frame, no reflections of people, photorealistic, no text, no numbers, no logos
+
+**Titelbild** `gentechnik.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a small reaction tube, a short double stranded DNA segment being copied, and an agarose gel with several glowing green bands on a dark blue background, friendly flat colours, no person, no text

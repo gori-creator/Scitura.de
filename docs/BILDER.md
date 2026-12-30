@@ -8699,3 +8699,14 @@ Arm, Skelett, Gelenke, Muskeln und Filamente zeichnet die Simulation selbst. Fot
 | `bewegung` | `saddle` | `src/assets/sims/bewegung/reitsattel.webp` (noch nicht vorhanden, Runde 213) | 384 × 384 | Gelenkarten: Sattelgelenk | gezeichneter Sattel |
 | `bewegung` | `dumbbell` | `src/assets/sims/bewegung/hantel.webp` (noch nicht vorhanden, Runde 213) | 512 × 384 | Gegenspieler, Hebel | gezeichnete Hantel |
 
+## Biologie: PCR und Gelelektrophorese (`gentechnik`, 30.12.2026)
+
+Zweig `biologie/gentechnik`, Bilderrunde 218. DNA, Basen, Banden, Kabel, Gelkammer, Pfeile und Zahlen zeichnet die Simulation selbst. Zu jedem Bild gibt es eine gezeichnete Ersatzgrafik. Die vorhandene Tropfpipette aus `nachweise` passt nicht als Mikropipette und wurde nicht übernommen.
+
+| Simulation | Schlüssel | Datei | Größe | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `gentechnik` | `netz` | `src/assets/sims/gentechnik/netzgeraet.webp` (aus `ohmsches-gesetz/netzgeraet.webp`) | 347 × 251 | Gel laufen lassen: Netzgerät mit Spannung in der Anzeige | gezeichnetes Netzgerät |
+| `gentechnik` | `cycler` | `src/assets/sims/gentechnik/thermocycler.webp` (noch nicht vorhanden, Runde 218) | 640 × 480 | Ein PCR-Zyklus | gezeichneter Thermocycler mit Anzeige |
+| `gentechnik` | `tube` | `src/assets/sims/gentechnik/reaktionsgefaess.webp` (noch nicht vorhanden, Runde 218) | 512 × 768 | Was fehlt im Gefäß? (Flüssigkeit und Teilchen werden darüber gezeichnet) | gezeichnetes Reaktionsgefäß |
+| `gentechnik` | `pipette` | `src/assets/sims/gentechnik/mikropipette.webp` (noch nicht vorhanden, Runde 218) | 256 × 1024 | Was fehlt im Gefäß? | gezeichnete Mikropipette |
+| `gentechnik` | `table` | `src/assets/sims/gentechnik/leuchttisch.webp` (noch nicht vorhanden, Runde 218) | 768 × 768 | Gel auf dem blauen Leuchttisch (Banden werden darüber gezeichnet) | blauer Verlauf |
