@@ -8699,6 +8699,15 @@ Arm, Skelett, Gelenke, Muskeln und Filamente zeichnet die Simulation selbst. Fot
 | `bewegung` | `saddle` | `src/assets/sims/bewegung/reitsattel.webp` (noch nicht vorhanden, Runde 213) | 384 × 384 | Gelenkarten: Sattelgelenk | gezeichneter Sattel |
 | `bewegung` | `dumbbell` | `src/assets/sims/bewegung/hantel.webp` (noch nicht vorhanden, Runde 213) | 512 × 384 | Gegenspieler, Hebel | gezeichnete Hantel |
 
+## Biologie: Genregulation bei Bakterien (`genregulation`, 30.12.2026)
+
+Ein Foto ist aus `naehrstoffe` übernommen (Kopie, Prompt dort). Neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 219. DNA, Proteine, Zuckermoleküle, Zelle, Kulturkolben und Kurven zeichnet die Simulation selbst, weil sich alles bewegt und ändert.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `genregulation` | `milk` | `src/assets/sims/genregulation/milch.webp` (aus `naehrstoffe/milch.webp`) | 384 × 384 | Schalter „Lactose“ (Lac-Operon, Mutanten, Zustandsaufgabe) | gezeichnetes Milchglas |
+| `genregulation` | `shaker` | `src/assets/sims/genregulation/schuettler.webp` (noch nicht vorhanden, Runde 219) | 768 × 320 | Zwei Zucker: unter dem Kulturkolben | gezeichnete Schüttelplatte mit Lämpchen |
+
 ## Biologie: Artbildung (`artbildung`, 30.12.2026)
 
 Keine vorhandenen Bilder übernommen: Der Hund aus `entscheidungsbaum` ist weder Dogge noch Dackel, die vorhandenen Frösche sind Laubfrösche. Alle Fotos kommen mit Runde 220; bis dahin zeichnet die Simulation selbst. Landschaft, Käfer, Frösche, Finken, Chromosomen und Diagramme bleiben gezeichnet.
