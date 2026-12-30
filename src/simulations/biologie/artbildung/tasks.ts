@@ -116,8 +116,8 @@ const BARRIER_NAMES = {
   oeko: L('ökologische Isolation', 'habitat isolation'),
   verhalten: L('Verhaltensisolation', 'behavioural isolation'),
   mechanik: L('mechanische Isolation', 'mechanical isolation'),
-  gameten: L('Isolation der Zellen', 'gamete isolation'),
-  danach: L('Sterilität danach', 'hybrid sterility'),
+  gameten: L('gametische Isolation', 'gametic isolation'),
+  danach: L('Hybridsterilität', 'hybrid sterility'),
 } as const;
 type BarrierKey = keyof typeof BARRIER_NAMES;
 

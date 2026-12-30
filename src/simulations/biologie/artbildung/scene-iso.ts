@@ -387,7 +387,7 @@ export function drawIsolation(v: PanelView, r: Rect, s: IsoState): void {
     const split = 14;
     const w = (full - split - 4 * 6) / 6;
     early.forEach((b, i) => slot(v, { x: pad + i * (w + 6), y: barY + headH, w, h: slotH }, b, s, false));
-    slot(v, { x: pad + 5 * (w + 6) + split - 6, y: barY + headH, w: w + 6, h: slotH }, 'danach', s, false);
+    slot(v, { x: pad + 5 * (w + 6) + split - 6, y: barY + headH, w, h: slotH }, 'danach', s, false);
     groupLabel(v.tr('before'), pad, 5 * w + 4 * 6);
     const after = v.tr('after').replace('|', ' ');
     groupLabel(measure(v, after, 11, 700) > w + 6 ? v.tr('afterShort') : after, pad + 5 * (w + 6) + split - 6, w + 6);
