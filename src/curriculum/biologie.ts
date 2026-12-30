@@ -481,7 +481,21 @@ export const biologie: Subject = {
         ]),
         topic('arten', L('Arten und Verwandtschaft', 'Species and relationships'), [
           // Nr. 26
-          planned('artbildung', L('Artbildung', 'Speciation'), [10, 13]),
+          {
+            id: 'artbildung',
+            status: 'ready',
+            slug: L('artbildung', 'speciation'),
+            title: L('Artbildung', 'Speciation'),
+            summary: L(
+              'Prüfe, was eine Art ist, trenne Käfer durch eine Schlucht, ordne Schranken zu und verfolge Finken, Weizen und Krähen. Mit Aufgaben.',
+              'Test what a species is, separate beetles with a gorge, match barriers and follow finches, wheat and crows. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Artbildung', 'Art', 'Artbegriff', 'Evolution', 'allopatrisch', 'sympatrisch', 'Isolation', 'Isolationsmechanismen', 'Gendrift', 'Gründereffekt', 'Darwinfinken', 'adaptive Radiation', 'Polyploidie', 'Weizen', 'Maultier', 'Hybride', 'Rabenkrähe', 'Nebelkrähe', 'Genfluss'],
+              ['speciation', 'species', 'species concept', 'evolution', 'allopatric', 'sympatric', 'isolation', 'reproductive barriers', 'genetic drift', 'founder effect', "Darwin's finches", 'adaptive radiation', 'polyploidy', 'wheat', 'mule', 'hybrid', 'carrion crow', 'hooded crow', 'gene flow'],
+            ),
+          },
           // Nr. 27
           planned('verwandtschaft', L('Stammbäume und Verwandtschaft', 'Family trees and relationships'), [10, 13]),
         ]),
