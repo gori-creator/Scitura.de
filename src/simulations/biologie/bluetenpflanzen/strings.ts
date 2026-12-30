@@ -38,7 +38,7 @@ const TEXTS = {
   pd_knoten: ['Der verdickte Teil unten. Aus seiner Wand wird die Frucht.', 'The thick part at the bottom. Its wall becomes the fruit.'],
   pd_anlage: ['Sie liegt im Fruchtknoten und enthält die Eizelle. Aus ihr wird der Samen.', 'It lies inside the ovary and contains the egg cell. It becomes the seed.'],
   pd_becher: ['Er trägt Kelch, Krone und Staubblätter. Der Fruchtknoten sitzt frei darin.', 'It carries sepals, petals and stamens. The ovary sits freely inside.'],
-  bauAll: ['Kirschblüte, der Länge nach aufgeschnitten', 'Cherry flower, cut lengthwise'],
+  bauAll: ['Kirschblüte im Längsschnitt', 'Cherry flower cut lengthwise'],
   bauAllText: ['Narbe, Griffel und Fruchtknoten bilden zusammen das Fruchtblatt. Die Kirsche hat eins. Außen stehen etwa 20 bis 30 Staubblätter. Tippe ein Teil an.', 'Stigma, style and ovary together form the carpel. A cherry has one. Around it stand about 20 to 30 stamens. Tap a part.'],
   bauNote: ['Schema: Farben und Größen vereinfacht', 'Diagram: colours and sizes simplified'],
   bauHidden: ['Name und Aufgabe sind verdeckt.', 'Name and job are hidden.'],
