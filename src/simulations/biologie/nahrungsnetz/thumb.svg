@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <path d="M92 138L76 108M118 138L180 112M230 140L236 112M74 72L96 46M196 76L140 46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+  <path d="M70 102L86 108L74 119ZM189 108L177 121L172 107ZM237 103L245 118L229 117ZM103 38L101 54L88 45ZM131 41L147 42L140 56Z" fill="currentColor" />
+  <path d="M100 176C96 168 100 160 98 154C84 160 70 150 80 140C72 126 92 118 104 128C116 118 134 130 126 142C136 154 120 162 108 155C106 162 108 170 112 176Z" fill="currentColor" fill-opacity="0.55" />
+  <path d="M226 176C224 164 216 156 208 150C216 150 224 154 228 160C226 148 226 140 232 132C236 142 236 152 234 160C240 150 250 146 258 146C248 154 240 162 236 176Z" fill="currentColor" fill-opacity="0.55" />
+  <path d="M44 92C40 76 56 68 70 76C76 66 92 70 92 80C100 82 100 92 92 94C84 104 56 104 44 92Z" fill="currentColor" fill-opacity="0.75" />
+  <path d="M190 96C190 82 208 76 222 82L232 70L236 86C248 88 256 80 264 72C264 92 250 104 232 102C216 108 194 106 190 96Z" fill="currentColor" fill-opacity="0.75" />
+  <path d="M96 30C98 14 118 10 126 22L140 20L130 30C130 42 114 48 104 42L86 50L96 36Z" fill="currentColor" />
+  <circle cx="118" cy="22" r="3" fill="none" />
+  <circle cx="80" cy="80" r="3" fill="none" />
+  <path d="M276 46a22 22 0 1 0 0.1 0Z" fill="none" stroke="currentColor" stroke-width="4" />
+  <path d="M276 18v10M276 108v10M248 68h-8M304 68h10M256 48l-6 -6M296 48l6 -6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+</svg>

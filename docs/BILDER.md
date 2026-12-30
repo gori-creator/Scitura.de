@@ -8632,6 +8632,50 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 | `verdauung` | `sandwich` | `src/assets/sims/verdauung/butterbrot.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Butterbrot | Brotscheibe mit Butterstück |
 | `verdauung` | `beans` | `src/assets/sims/verdauung/bohnen.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Bohnen | gezeichnete Schale mit Bohnen |
 
+## Biologie: Nahrungsnetz und Energiefluss (`nahrungsnetz`, 30.12.2026)
+
+Ein Foto ist aus `raeuber-beute` übernommen (Kopie). Alle übrigen Bilder kommen mit Runde 216; bis dahin zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| `nahrungsnetz` | `bgWald` | `src/assets/sims/nahrungsnetz/wald.webp` (aus `raeuber-beute/wald.webp`) | 480 × 320 | Hintergrund Lebensraum Wald | gemalter Wald |
+| `nahrungsnetz` | `eiche` | `src/assets/sims/nahrungsnetz/eiche.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Eiche in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `graeser` | `src/assets/sims/nahrungsnetz/graeser.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Gräser und Kräuter in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `raupe` | `src/assets/sims/nahrungsnetz/raupe.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Eichenwickler-Raupe in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `waldmaus` | `src/assets/sims/nahrungsnetz/waldmaus.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Waldmaus in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `reh` | `src/assets/sims/nahrungsnetz/reh.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Reh in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `blaumeise` | `src/assets/sims/nahrungsnetz/blaumeise.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Blaumeise in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `fuchs` | `src/assets/sims/nahrungsnetz/fuchs.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Fuchs in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `sperber` | `src/assets/sims/nahrungsnetz/sperber.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Sperber in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `waldkauz` | `src/assets/sims/nahrungsnetz/waldkauz.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Waldkauz in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `algen` | `src/assets/sims/nahrungsnetz/algen.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Algen in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `schilf` | `src/assets/sims/nahrungsnetz/schilf.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Schilf in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `wasserfloh` | `src/assets/sims/nahrungsnetz/wasserfloh.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Wasserfloh in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `schnecke` | `src/assets/sims/nahrungsnetz/schnecke.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Schlammschnecke in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `rotauge` | `src/assets/sims/nahrungsnetz/rotauge.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Rotauge in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `hecht` | `src/assets/sims/nahrungsnetz/hecht.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Hecht in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `graureiher` | `src/assets/sims/nahrungsnetz/graureiher.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Graureiher in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `wgras` | `src/assets/sims/nahrungsnetz/wgras.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Gräser (Wiese) in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `klee` | `src/assets/sims/nahrungsnetz/klee.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Klee in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `feldmaus` | `src/assets/sims/nahrungsnetz/feldmaus.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Feldmaus in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `heuschrecke` | `src/assets/sims/nahrungsnetz/heuschrecke.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Heuschrecke in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `spinne` | `src/assets/sims/nahrungsnetz/spinne.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Kreuzspinne in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `bussard` | `src/assets/sims/nahrungsnetz/bussard.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Mäusebussard in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `storch` | `src/assets/sims/nahrungsnetz/storch.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Weißstorch in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `regenwurm` | `src/assets/sims/nahrungsnetz/regenwurm.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Regenwurm in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+| `nahrungsnetz` | `pilze` | `src/assets/sims/nahrungsnetz/pilze.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Pilze in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+## Biologie: Von der Blüte zur Frucht (`bluetenpflanzen`, 30.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 215. Blüte, Pollenschlauch, Kirsche, Keimlinge und Bohne zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `bluetenpflanzen` | `cotton` | `src/assets/sims/bluetenpflanzen/watte.webp` (aus `kohlenhydrate/watte.webp`) | 384 × 384 | Keimungsversuch: Watte in den Schalen | gezeichnete Wattebäusche |
+| `bluetenpflanzen` | `dog` | `src/assets/sims/bluetenpflanzen/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Samen reisen: Klette im Fell | gezeichneter Hund |
+| `bluetenpflanzen` | `bee` | `src/assets/sims/bluetenpflanzen/honigbiene.webp` (noch nicht vorhanden, Runde 215) | 768 × 512 | Bestäubung | gezeichnete Honigbiene |
+| `bluetenpflanzen` | `dandelion` | `src/assets/sims/bluetenpflanzen/loewenzahn.webp` (noch nicht vorhanden, Runde 215) | 512 × 512 | Samen reisen: Löwenzahn | gezeichnete Pusteblume |
+| `bluetenpflanzen` | `bur` | `src/assets/sims/bluetenpflanzen/klette.webp` (noch nicht vorhanden, Runde 215) | 384 × 384 | Samen reisen: Klette | gezeichnete Klette |
+| `bluetenpflanzen` | `coconut` | `src/assets/sims/bluetenpflanzen/kokosnuss.webp` (noch nicht vorhanden, Runde 215) | 512 × 384 | Samen reisen: Kokosnuss | gezeichnete Kokosfrucht |
 ## Biologie: Auge und Sehen (`auge`, 29.12.2026)
 
 Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 214. Auge, Strahlen, Sehzellen, Linsen und die Zeichen zum blinden Fleck zeichnet die Simulation selbst, weil sich alles bewegt.
@@ -8675,3 +8719,14 @@ Arm, Skelett, Gelenke, Muskeln und Filamente zeichnet die Simulation selbst. Fot
 | `oekologische-nische` | `w_eiche` | `src/assets/sims/oekologische-nische/eichenwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Stieleiche | gezeichneter Eichenwald |
 | `oekologische-nische` | `w_kiefer` | `src/assets/sims/oekologische-nische/kiefernwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Waldkiefer | gezeichneter Kiefernwald |
 | `oekologische-nische` | `w_erle` | `src/assets/sims/oekologische-nische/erlenbruch.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Schwarzerle | gezeichneter Erlenbruch |
+## Biologie: PCR und Gelelektrophorese (`gentechnik`, 30.12.2026)
+
+Zweig `biologie/gentechnik`, Bilderrunde 218. DNA, Basen, Banden, Kabel, Gelkammer, Pfeile und Zahlen zeichnet die Simulation selbst. Zu jedem Bild gibt es eine gezeichnete Ersatzgrafik. Die vorhandene Tropfpipette aus `nachweise` passt nicht als Mikropipette und wurde nicht übernommen.
+
+| Simulation | Schlüssel | Datei | Größe | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `gentechnik` | `netz` | `src/assets/sims/gentechnik/netzgeraet.webp` (aus `ohmsches-gesetz/netzgeraet.webp`) | 347 × 251 | Gel laufen lassen: Netzgerät mit Spannung in der Anzeige | gezeichnetes Netzgerät |
+| `gentechnik` | `cycler` | `src/assets/sims/gentechnik/thermocycler.webp` (noch nicht vorhanden, Runde 218) | 640 × 480 | Ein PCR-Zyklus | gezeichneter Thermocycler mit Anzeige |
+| `gentechnik` | `tube` | `src/assets/sims/gentechnik/reaktionsgefaess.webp` (noch nicht vorhanden, Runde 218) | 512 × 768 | Was fehlt im Gefäß? (Flüssigkeit und Teilchen werden darüber gezeichnet) | gezeichnetes Reaktionsgefäß |
+| `gentechnik` | `pipette` | `src/assets/sims/gentechnik/mikropipette.webp` (noch nicht vorhanden, Runde 218) | 256 × 1024 | Was fehlt im Gefäß? | gezeichnete Mikropipette |
+| `gentechnik` | `table` | `src/assets/sims/gentechnik/leuchttisch.webp` (noch nicht vorhanden, Runde 218) | 768 × 768 | Gel auf dem blauen Leuchttisch (Banden werden darüber gezeichnet) | blauer Verlauf |

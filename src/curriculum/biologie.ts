@@ -341,7 +341,21 @@ export const biologie: Subject = {
         ]),
         topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
           // Nr. 24
-          planned('gentechnik', L('PCR und Gelelektrophorese', 'PCR and gel electrophoresis'), [10, 13]),
+          {
+            id: 'gentechnik',
+            status: 'ready',
+            slug: L('pcr-und-gelelektrophorese', 'pcr-and-gel-electrophoresis'),
+            title: L('PCR und Gelelektrophorese', 'PCR and gel electrophoresis'),
+            summary: L(
+              'Vervielfältige einen DNA-Abschnitt Zyklus für Zyklus, schneide DNA mit Enzymen, lass Banden im Gel laufen und vergleiche genetische Fingerabdrücke. Mit Aufgaben.',
+              'Copy a DNA section cycle by cycle, cut DNA with enzymes, run bands through a gel and compare genetic fingerprints. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['PCR', 'Polymerase-Kettenreaktion', 'Gelelektrophorese', 'Primer', 'Thermocycler', 'DNA-Polymerase', 'Nukleotide', 'Restriktionsenzym', 'EcoRI', 'klebrige Enden', 'Agarose', 'Banden', 'Größenmarker', 'genetischer Fingerabdruck', 'STR', 'Gentechnik'],
+              ['PCR', 'polymerase chain reaction', 'gel electrophoresis', 'primer', 'thermocycler', 'DNA polymerase', 'nucleotides', 'restriction enzyme', 'EcoRI', 'sticky ends', 'agarose', 'bands', 'size marker', 'genetic fingerprint', 'STR', 'genetic engineering'],
+            ),
+          },
           // Nr. 25
           planned('genregulation', L('Genregulation bei Bakterien', 'Gene regulation in bacteria'), [11, 13]),
         ]),
@@ -399,11 +413,39 @@ export const biologie: Subject = {
       topics: [
         topic('pflanzen', L('Blütenpflanzen', 'Flowering plants'), [
           // Nr. 21
-          planned('bluetenpflanzen', L('Von der Blüte zur Frucht', 'From flower to fruit'), [5, 8]),
+          {
+            id: 'bluetenpflanzen',
+            status: 'ready',
+            slug: L('bluete-und-frucht', 'flower-and-fruit'),
+            title: L('Von der Blüte zur Frucht', 'From flower to fruit'),
+            summary: L(
+              'Schneide eine Kirschblüte auf, lass Biene und Wind bestäuben, verfolge den Pollenschlauch, prüfe im Versuch, was Samen zum Keimen brauchen, und vergleiche, wie sie reisen. Mit Aufgaben.',
+              'Cut open a cherry flower, let bee and wind pollinate, follow the pollen tube, run germination experiments and see how seeds travel. With tasks.',
+            ),
+            grades: [5, 8],
+            keywords: L(
+              ['Blütenpflanzen', 'Blüte', 'Kirschblüte', 'Bestäubung', 'Befruchtung', 'Pollen', 'Pollenschlauch', 'Staubblatt', 'Fruchtblatt', 'Narbe', 'Griffel', 'Fruchtknoten', 'Samenanlage', 'Frucht', 'Samen', 'Keimung', 'Keimungsversuch', 'Bohne', 'Kresse', 'Honigbiene', 'Hasel', 'Windbestäubung', 'Samenverbreitung', 'Blütendiagramm'],
+              ['flowering plants', 'flower', 'cherry blossom', 'pollination', 'fertilisation', 'pollen', 'pollen tube', 'stamen', 'carpel', 'stigma', 'style', 'ovary', 'ovule', 'fruit', 'seed', 'germination', 'germination experiment', 'bean', 'cress', 'honeybee', 'hazel', 'wind pollination', 'seed dispersal', 'floral diagram'],
+            ),
+          },
         ]),
         topic('oekosystem', L('Ökosystem', 'Ecosystem'), [
           // Nr. 22
-          planned('nahrungsnetz', L('Nahrungsnetz und Energiefluss', 'Food web and energy flow'), [5, 12]),
+          {
+            id: 'nahrungsnetz',
+            status: 'ready',
+            slug: L('nahrungsnetz-energiefluss', 'food-web-energy-flow'),
+            title: L('Nahrungsnetz und Energiefluss', 'Food web and energy flow'),
+            summary: L(
+              'Lege Nahrungsketten, knüpfe das Nahrungsnetz von Wald, See und Wiese, nimm eine Art weg und verfolge die Energie durch die Stufen. Mit Pyramiden, Stoffkreislauf und Aufgaben.',
+              'Build food chains, weave the food web of forest, lake and meadow, take a species away and follow the energy through the levels. With pyramids, matter cycle and tasks.',
+            ),
+            grades: [5, 12],
+            keywords: L(
+              ['Nahrungsnetz', 'Nahrungskette', 'Produzent', 'Konsument', 'Destruent', 'Ernährungsstufe', 'Trophieebene', 'Energiefluss', 'Stoffkreislauf', 'Energiepyramide', 'Biomassepyramide', 'Zahlenpyramide', 'Ökosystem', 'Wald', 'See', 'Wiese', 'Räuber', 'Beute', 'Ökologie'],
+              ['food web', 'food chain', 'producer', 'consumer', 'decomposer', 'trophic level', 'energy flow', 'matter cycle', 'pyramid of energy', 'pyramid of biomass', 'pyramid of numbers', 'ecosystem', 'forest', 'lake', 'meadow', 'predator', 'prey', 'ecology'],
+            ),
+          },
           // Nr. 23
           {
             id: 'oekologische-nische',
