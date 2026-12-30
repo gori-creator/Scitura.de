@@ -363,7 +363,7 @@ export const biologie: Subject = {
             slug: L('bluete-und-frucht', 'flower-and-fruit'),
             title: L('Von der Blüte zur Frucht', 'From flower to fruit'),
             summary: L(
-              'Schneide eine Kirschblüte auf, lass Biene und Wind bestäuben, verfolge den Pollenschlauch, mache Keimungsversuche und sieh, wie Samen reisen. Mit Aufgaben.',
+              'Schneide eine Kirschblüte auf, lass Biene und Wind bestäuben, verfolge den Pollenschlauch, prüfe im Versuch, was Samen zum Keimen brauchen, und vergleiche, wie sie reisen. Mit Aufgaben.',
               'Cut open a cherry flower, let bee and wind pollinate, follow the pollen tube, run germination experiments and see how seeds travel. With tasks.',
             ),
             grades: [5, 8],
