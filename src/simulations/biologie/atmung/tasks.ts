@@ -178,9 +178,11 @@ export function makeTask(n: number, level: Level): BreathTask {
       let items = mix(r, next);
       if (items.join() === next.join()) items = [...items].reverse();
       const digits = next.map((x) => items.indexOf(x) + 1).join('');
+      // Das Beispiel in der Frage darf nie die Lösung sein
+      const example = digits === '2143' ? '3142' : '2143';
       const way = (lang: 'de' | 'en') => next.map((x) => STRINGS[lang][`st_${x}`]).join(' → ');
       return numeric(
-        L(`Ordne den Weg beim Einatmen. Gib die vier Ziffern in der Reihenfolge ein, in der die Luft ankommt (z. B. 2143).`, `Put the way of the inhaled air in order. Enter the four digits in the order in which the air arrives (e.g. 2143).`),
+        L(`Ordne den Weg beim Einatmen. Gib die vier Ziffern in der Reihenfolge ein, in der die Luft ankommt (z. B. ${example}).`, `Put the way of the inhaled air in order. Enter the four digits in the order in which the air arrives (e.g. ${example}).`),
         Number(digits),
         0,
         '',

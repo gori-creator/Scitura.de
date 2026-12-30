@@ -129,9 +129,11 @@ export function makeTask(n: number, level: Level): FlowerTask {
     let items = mix(r, o.steps);
     if (items.every((x, i) => x === o.steps[i])) items = [...items].reverse();
     const digits = o.steps.map((x) => items.indexOf(x) + 1).join('');
+    // Das Beispiel in der Frage darf nie die Lösung sein
+    const example = digits === '2143' ? '3142' : '2143';
     const way = (lang: 'de' | 'en') => o.steps.map((x) => x[lang]).join(' → ');
     return numeric(
-      L(`${o.title.de}: In welcher Reihenfolge geschieht das? Gib die vier Nummern ein (z.\u00a0B. 2143).`, `${o.title.en}: in which order does this happen? Enter the four numbers (e.g. 2143).`),
+      L(`${o.title.de}: In welcher Reihenfolge geschieht das? Gib die vier Nummern ein (z.\u00a0B. ${example}).`, `${o.title.en}: in which order does this happen? Enter the four numbers (e.g. ${example}).`),
       Number(digits),
       '',
       L(`${way('de')}. Also ${digits}.`, `${way('en')}. So ${digits}.`),
