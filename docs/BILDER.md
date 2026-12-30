@@ -8632,6 +8632,18 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 | `verdauung` | `sandwich` | `src/assets/sims/verdauung/butterbrot.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Butterbrot | Brotscheibe mit Butterstück |
 | `verdauung` | `beans` | `src/assets/sims/verdauung/bohnen.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Bohnen | gezeichnete Schale mit Bohnen |
 
+## Biologie: Von der Blüte zur Frucht (`bluetenpflanzen`, 30.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 215. Blüte, Pollenschlauch, Kirsche, Keimlinge und Bohne zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `bluetenpflanzen` | `cotton` | `src/assets/sims/bluetenpflanzen/watte.webp` (aus `kohlenhydrate/watte.webp`) | 384 × 384 | Keimungsversuch: Watte in den Schalen | gezeichnete Wattebäusche |
+| `bluetenpflanzen` | `dog` | `src/assets/sims/bluetenpflanzen/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Samen reisen: Klette im Fell | gezeichneter Hund |
+| `bluetenpflanzen` | `bee` | `src/assets/sims/bluetenpflanzen/honigbiene.webp` (noch nicht vorhanden, Runde 215) | 768 × 512 | Bestäubung | gezeichnete Honigbiene |
+| `bluetenpflanzen` | `dandelion` | `src/assets/sims/bluetenpflanzen/loewenzahn.webp` (noch nicht vorhanden, Runde 215) | 512 × 512 | Samen reisen: Löwenzahn | gezeichnete Pusteblume |
+| `bluetenpflanzen` | `bur` | `src/assets/sims/bluetenpflanzen/klette.webp` (noch nicht vorhanden, Runde 215) | 384 × 384 | Samen reisen: Klette | gezeichnete Klette |
+| `bluetenpflanzen` | `coconut` | `src/assets/sims/bluetenpflanzen/kokosnuss.webp` (noch nicht vorhanden, Runde 215) | 512 × 384 | Samen reisen: Kokosnuss | gezeichnete Kokosfrucht |
 ## Biologie: Auge und Sehen (`auge`, 29.12.2026)
 
 Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 214. Auge, Strahlen, Sehzellen, Linsen und die Zeichen zum blinden Fleck zeichnet die Simulation selbst, weil sich alles bewegt.
