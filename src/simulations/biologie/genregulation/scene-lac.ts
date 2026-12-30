@@ -106,7 +106,7 @@ export function drawLac(v: PanelView, r: Rect, s: { lac: boolean; glu: boolean }
       l.info,
       narrow,
       v.tr(`h_lac${state}`),
-      `${v.tr(`x_lac${state}`)}${state === 'Off' && st.camp ? ` ${v.tr('x_lacOffCamp')}` : ''}`,
+      `${v.tr(`x_lac${state}`)}${state === 'Off' && st.camp && !narrow ? ` ${v.tr('x_lacOffCamp')}` : ''}`,
       color,
       st.mrna,
       [v.tr(st.camp ? 'campMuch' : 'campLittle'), v.tr(st.bound ? 'repOnShort' : 'repOffShort')],

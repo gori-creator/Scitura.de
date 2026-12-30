@@ -264,7 +264,7 @@ export function drawScene(v: PanelView, r: Rect, s: SceneState): void {
   }
   if (lac) label(v, v.tr('outside'), r.x + 8, r.y + 10, { size: 12, color: v.th.muted });
   // auf schmalen Flächen ohne diese Schrift: dort schwimmen Moleküle bis an die Membran
-  if (!small) label(v, v.tr('inside'), r.x + 22, my + 19, { size: 12, color: v.th.muted });
+  if (!small && cytoH >= 150) label(v, v.tr('inside'), r.x + 22, my + 19, { size: 12, color: v.th.muted });
 
   drawDna(v, segs, dy, { height: bh, notches: rw, defect });
   // Defekt sichtbar markieren
@@ -338,7 +338,9 @@ export function drawScene(v: PanelView, r: Rect, s: SceneState): void {
   } else if (s.level === 0) {
     // blockiert: stößt gegen den Repressor
     const bump = v.still ? 0 : Math.max(0, Math.sin(t * 2.4)) * 5;
-    polymerase(v, xBlocked - 5 + bump, dy + 4, pw);
+    // rechts neben CAP, damit beide zu sehen sind; der Repressor liegt davor
+    const beside = lac ? P.x + capW * 0.84 + pw * 0.54 : 0;
+    polymerase(v, Math.max(xBlocked - 5 + bump, beside), dy + 4, pw);
   } else {
     const period = s.level === 2 ? 7 : 12;
     const list = s.level === 2 ? [0, 0.5] : [0];
@@ -382,7 +384,8 @@ export function drawScene(v: PanelView, r: Rect, s: SceneState): void {
   const jig = (i: number) => ({ x: v.still ? 0 : Math.sin(t * 0.8 + i * 2.1) * 5, y: v.still ? 0 : Math.cos(t * 1.05 + i) * 4 });
   const er = 17 * u;
   const spot = (fx: number, fy: number, i: number) => ({ x: r.x + r.w * fx + jig(i).x, y: my + cytoH * fy + jig(i).y });
-  if (s.level === 2) {
+  // in flachen Darstellungen fehlt dafür der Platz
+  if (s.level === 2 && cytoH >= 150) {
     const a = spot(0.3, small ? 0.2 : 0.22, 9);
     const at = mrnaStrand(v, a, { x: a.x + r.w * 0.2, y: a.y - 4 }, 3.4 * u);
     for (const q of [0.3, 0.75]) {
