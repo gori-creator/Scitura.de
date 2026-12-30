@@ -11632,3 +11632,25 @@ Zweig `bilder/r218-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gentechnik.md`
 4. > A blue light transilluminator glass surface seen exactly from above, evenly glowing deep dark blue with a very soft brighter centre, completely empty, no gel, no frame, no reflections of people, photorealistic, no text, no numbers, no logos
 
 **Titelbild** `gentechnik.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a small reaction tube, a short double stranded DNA segment being copied, and an agarose gel with several glowing green bands on a dark blue background, friendly flat colours, no person, no text
+
+## Runde 221 · Biologie: Bilder für `verwandtschaft` · offen (30.12.2026)
+
+Zweig `bilder/r221-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verwandtschaft.md`. Stammbäume, DNA, Tabellen, Knochen, Pferdezehen, Zahn, Hautschuppe, Krokodil und die Kopfsilhouette des Menschen zeichnet die Simulation selbst. Maus, Delfin, Fledermaus und Schmetterling sind vorhanden. Bachforelle und Zauneidechse kommen aus Runde 217, die Amsel aus Runde 220; nach der Lieferung werden sie nach `src/assets/sims/verwandtschaft/` kopiert (nicht neu bestellen).
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“. Alle Tiere seitlich, Kopf nach **rechts**, in Ruhe.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `grasfrosch.webp` | 384 × 384 | transparent | Stammbaum: Spitze „Frosch“ | gezeichneter Grasfrosch |
+| 2 | `hai.webp` | 800 × 400 | transparent | Delfin und Hai | gezeichneter Hai |
+| 3 | `maulwurf.webp` | 640 × 480 | transparent | Grabbeine | gezeichneter Maulwurf |
+| 4 | `maulwurfsgrille.webp` | 640 × 480 | transparent | Grabbeine | gezeichnete Maulwurfsgrille |
+
+**Prompts**
+
+1. > A single common frog (Rana temporaria) sitting, seen from the side, head facing right, brown skin with dark spots and a dark patch behind the eye, striped hind legs folded, whole body visible, square format
+2. > A single blue shark (Prionace glauca) swimming, seen exactly from the side, head facing right, slender streamlined body, dark blue back and white belly, triangular dorsal fin, five gill slits, the whole tail fin visible, landscape format 2 : 1
+3. > A single European mole (Talpa europaea) seen from the side, head facing right, dense velvety black fur, pink pointed snout, very broad pink digging forefeet with claws clearly visible, landscape format 4 : 3
+4. > A single European mole cricket (Gryllotalpa gryllotalpa) seen from the side, head facing right, velvety brown body, broad shovel-like digging forelegs clearly visible, long antennae, landscape format 4 : 3
+
+**Titelbild** `verwandtschaft.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic branching phylogenetic tree with rounded branches in friendly flat colours, a fish, a frog, a lizard, a blackbird and a mouse sitting at the branch tips which all end on the same vertical line, no people
