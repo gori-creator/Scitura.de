@@ -511,7 +511,21 @@ export const biologie: Subject = {
           // Nr. 26
           planned('artbildung', L('Artbildung', 'Speciation'), [10, 13]),
           // Nr. 27
-          planned('verwandtschaft', L('Stammbäume und Verwandtschaft', 'Family trees and relationships'), [10, 13]),
+          {
+            id: 'verwandtschaft',
+            status: 'ready',
+            slug: L('stammbaeume-und-verwandtschaft', 'phylogenetic-trees'),
+            title: L('Stammbäume und Verwandtschaft', 'Family trees and relationships'),
+            summary: L(
+              'Lies Stammbäume, zähle Unterschiede in der DNA, baue daraus selbst einen Baum, unterscheide homologe und analoge Merkmale und nutze die molekulare Uhr. Mit Aufgaben.',
+              'Read phylogenetic trees, count differences in DNA, build a tree from them, tell homologous from analogous traits and use the molecular clock. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Stammbaum', 'Phylogenie', 'Verwandtschaft', 'letzter gemeinsamer Vorfahr', 'Schwestergruppe', 'DNA-Vergleich', 'UPGMA', 'Homologie', 'Analogie', 'Konvergenz', 'Homologiekriterien', 'monophyletisch', 'abgeleitete Merkmale', 'molekulare Uhr', 'Wirbeltiere', 'Vordergliedmaßen', 'Evolution'],
+              ['phylogenetic tree', 'phylogeny', 'relationship', 'last common ancestor', 'sister group', 'DNA comparison', 'UPGMA', 'homology', 'analogy', 'convergence', 'criteria of homology', 'monophyletic', 'derived traits', 'molecular clock', 'vertebrates', 'forelimbs', 'evolution'],
+            ),
+          },
         ]),
       ],
     }),
