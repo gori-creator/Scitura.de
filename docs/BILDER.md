@@ -8591,6 +8591,18 @@ Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Syna
 |---|---|---|---|---|---|
 | `selektion` | `dish` | `src/assets/sims/selektion/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Antibiotikum: Schale unter der Lupe | gezeichnete Schale |
 
+## Biologie: Blutzucker und Hormone (`blutzucker`, 29.12.2026)
+
+Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe, Zellen und Teilchen sind immer gezeichnet. Die Bilder `messgeraet.webp`, `zuckergetraenk.webp` und `fruehstueck.webp` stehen als Runde 212 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert.
+
+- `src/assets/sims/blutzucker/zuckerwuerfel.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `zucker`; Regelkreis; Ersatz: gezeichneter Würfel).
+- `src/assets/sims/blutzucker/brot.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `brot`; Zeitleiste; Ersatz: gezeichnetes Brot).
+- `src/assets/sims/blutzucker/saft.webp` – Kopie aus `src/assets/sims/naehrstoffe/apfelsaft.webp`, Prompt dort (Schlüssel `saft`; Störungen; Ersatz: gezeichnetes Glas).
+- `src/assets/sims/blutzucker/fahrrad.webp` – Kopie aus `src/assets/sims/entscheidungsbaum/`, Prompt dort (Schlüssel `fahrrad`; Zeitleiste und Spiel; Ersatz: gezeichnetes Fahrrad).
+- `src/assets/sims/blutzucker/messgeraet.webp` – noch nicht geliefert, Runde 212 Nr. 1 (Schlüssel `messgeraet`; Regelkreis; Ersatz: gezeichnetes Messgerät).
+- `src/assets/sims/blutzucker/zuckergetraenk.webp` – noch nicht geliefert, Runde 212 Nr. 2 (Schlüssel `getraenk`; Störungen; Ersatz: Glas Saft).
+- `src/assets/sims/blutzucker/fruehstueck.webp` – noch nicht geliefert, Runde 212 Nr. 3 (Schlüssel `fruehstueck`; Zeitleiste; Ersatz: Brot).
+
 ## Biologie: Atmung und Lunge (`atmung`, 29.12.2026)
 
 Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 211. Körper, Atemwege, Lunge, Glockenmodell, Waschflaschen, Bläschen und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
@@ -8652,3 +8664,38 @@ Ein Foto ist aus `raeuber-beute` übernommen (Kopie). Alle übrigen Bilder komme
 | `nahrungsnetz` | `storch` | `src/assets/sims/nahrungsnetz/storch.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Weißstorch in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
 | `nahrungsnetz` | `regenwurm` | `src/assets/sims/nahrungsnetz/regenwurm.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Regenwurm in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
 | `nahrungsnetz` | `pilze` | `src/assets/sims/nahrungsnetz/pilze.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Pilze in Kette, Netz, Pyramide und Aufgaben | gezeichnet |
+## Biologie: Von der Blüte zur Frucht (`bluetenpflanzen`, 30.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 215. Blüte, Pollenschlauch, Kirsche, Keimlinge und Bohne zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `bluetenpflanzen` | `cotton` | `src/assets/sims/bluetenpflanzen/watte.webp` (aus `kohlenhydrate/watte.webp`) | 384 × 384 | Keimungsversuch: Watte in den Schalen | gezeichnete Wattebäusche |
+| `bluetenpflanzen` | `dog` | `src/assets/sims/bluetenpflanzen/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Samen reisen: Klette im Fell | gezeichneter Hund |
+| `bluetenpflanzen` | `bee` | `src/assets/sims/bluetenpflanzen/honigbiene.webp` (noch nicht vorhanden, Runde 215) | 768 × 512 | Bestäubung | gezeichnete Honigbiene |
+| `bluetenpflanzen` | `dandelion` | `src/assets/sims/bluetenpflanzen/loewenzahn.webp` (noch nicht vorhanden, Runde 215) | 512 × 512 | Samen reisen: Löwenzahn | gezeichnete Pusteblume |
+| `bluetenpflanzen` | `bur` | `src/assets/sims/bluetenpflanzen/klette.webp` (noch nicht vorhanden, Runde 215) | 384 × 384 | Samen reisen: Klette | gezeichnete Klette |
+| `bluetenpflanzen` | `coconut` | `src/assets/sims/bluetenpflanzen/kokosnuss.webp` (noch nicht vorhanden, Runde 215) | 512 × 384 | Samen reisen: Kokosnuss | gezeichnete Kokosfrucht |
+## Biologie: Auge und Sehen (`auge`, 29.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 214. Auge, Strahlen, Sehzellen, Linsen und die Zeichen zum blinden Fleck zeichnet die Simulation selbst, weil sich alles bewegt.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `auge` | `book` | `src/assets/sims/auge/buch.webp` (aus `goldener-schnitt/buch.webp`) | 512 × 384 | Nah und fern: naher Gegenstand | gezeichnetes Buch |
+| `auge` | `tree` | `src/assets/sims/auge/baum.webp` (aus `strahlensaetze/baum.webp`) | 666 × 1000 | Nah und fern, Brille, Straßenszene: ferner Gegenstand | gezeichneter Baum |
+| `auge` | `land` | `src/assets/sims/auge/landstrasse.webp` (aus `newtonsche-gesetze/landstrasse.webp`) | 1600 × 900 | Netzhaut: Hintergrund der Straßenszene | Himmel und Wiese in Farbflächen |
+| `auge` | `street` | `src/assets/sims/auge/strasse-szene.webp` (noch nicht vorhanden, Runde 214) | 960 × 540 | Netzhaut: Szene bei Tag und Dämmerung | zusammengesetzte Szene mit Baum, rotem Auto und Schild |
+| `auge` | `glassesMinus` | `src/assets/sims/auge/brille-zerstreuung.webp` (noch nicht vorhanden, Runde 214) | 640 × 300 | Fehlsichtigkeit: Brille mit Zerstreuungslinsen | gezeichnete Brille |
+| `auge` | `glassesPlus` | `src/assets/sims/auge/brille-sammel.webp` (noch nicht vorhanden, Runde 214) | 640 × 300 | Fehlsichtigkeit: Brille mit Sammellinsen | gezeichnete Brille |
+## Biologie: Muskeln und Gelenke (`bewegung`, 29.12.2026)
+
+Arm, Skelett, Gelenke, Muskeln und Filamente zeichnet die Simulation selbst. Fotos nur als Beiwerk (Runde 213, noch nicht vorhanden). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 213.
+
+| Simulation | Schlüssel | Datei | Größe | Stelle | Ersatz ohne Bild |
+|---|---|---|---|---|---|
+| `bewegung` | `hinge` | `src/assets/sims/bewegung/tuerscharnier.webp` (noch nicht vorhanden, Runde 213) | 384 × 384 | Gelenkarten: Scharniergelenk | gezeichnetes bewegliches Scharnier |
+| `bewegung` | `ballHead` | `src/assets/sims/bewegung/stativkopf.webp` (noch nicht vorhanden, Runde 213) | 384 × 384 | Gelenkarten: Kugelgelenk | gezeichneter Kugelkopf |
+| `bewegung` | `saddle` | `src/assets/sims/bewegung/reitsattel.webp` (noch nicht vorhanden, Runde 213) | 384 × 384 | Gelenkarten: Sattelgelenk | gezeichneter Sattel |
+| `bewegung` | `dumbbell` | `src/assets/sims/bewegung/hantel.webp` (noch nicht vorhanden, Runde 213) | 512 × 384 | Gegenspieler, Hebel | gezeichnete Hantel |
+
