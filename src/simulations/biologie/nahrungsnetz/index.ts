@@ -12,7 +12,7 @@ import { drawNet } from './scene-netz';
 import { drawPyramid } from './scene-pyr';
 import { drawTaskFigure } from './scene-quiz';
 import { drawGone } from './scene-weg';
-import { name, NAMES, STRINGS } from './strings';
+import { goneTitle, name, NAMES, STRINGS } from './strings';
 import { checkTask, makeTask, type Level, type WebTask } from './tasks';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -313,7 +313,7 @@ export default defineSimulation({
           sel = null;
           ctx.set({ art: s });
           restart();
-          ctx.announce(tr('gTitle', { s: name(s, lang()) }));
+          ctx.announce(goneTitle(s, lang()));
         }
       } else if (what === 'eff') sel = a as SpeciesId;
       else if (what === 'typ') ctx.set({ typ: a as PyramidType });

@@ -4,7 +4,7 @@
  */
 import { joinThousands, groupThousands, seededRandom } from '../../../sim-core';
 import { cascade, energy, HABITATS, level, preyOf, speciesOf, WEBS, type DecomposerId, type Habitat, type SpeciesId, type Tendency } from './model';
-import { NAMES, name, subject } from './strings';
+import { isPlural, NAMES, name, object, subject } from './strings';
 
 export type Loc = { de: string; en: string };
 export type Level = 'grund' | 'erhoeht';
@@ -53,6 +53,9 @@ export function num(x: number, lang: 'de' | 'en'): string {
 }
 
 const nm = (s: SpeciesId | DecomposerId): Loc => L(name(s, 'de'), name(s, 'en'));
+/** „Die Raupe frisst die Eiche.“ */
+const eats = (eater: SpeciesId, food: SpeciesId): Loc =>
+  L(`${subject(eater, 'de')} ${isPlural(eater) ? 'fressen' : 'frisst'} ${food === 'eiche' ? 'Teile der Eiche' : object(food, 'de')}.`, `${subject(eater, 'en')} ${isPlural(eater) ? 'eat' : 'eats'} ${food === 'eiche' ? 'parts of the oak' : object(food, 'en')}.`);
 const low = (s: SpeciesId, lang: 'de' | 'en'): string => (lang === 'de' ? NAMES[s][1] : `the ${NAMES[s][3]}`);
 const HAB: Record<Habitat, Loc> = { wald: L('Im Wald', 'In the forest'), see: L('Im See', 'In the lake'), wiese: L('Auf der Wiese', 'On the meadow') };
 const ROLE: readonly Loc[] = [L('Produzent', 'producer'), L('Konsument 1. Ordnung', 'primary consumer'), L('Konsument 2. Ordnung', 'secondary consumer'), L('Konsument 3. Ordnung', 'tertiary consumer')];
@@ -168,11 +171,11 @@ export function makeTask(n: number, lvl: Level): WebTask {
       const b = to;
       return choice(
         L(`Was bedeutet der Pfeil ${name(a, 'de')} → ${name(b, 'de')}?`, `What does the arrow ${name(a, 'en')} → ${name(b, 'en')} mean?`),
-        L(`${name(a, 'de')} dient als Nahrung für ${name(b, 'de')}.`, `${name(a, 'en')} is food for ${name(b, 'en')}.`),
+        eats(b, a),
         [
-          L(`${name(b, 'de')} dient als Nahrung für ${name(a, 'de')}.`, `${name(b, 'en')} is food for ${name(a, 'en')}.`),
-          L(`${name(a, 'de')} verwandelt sich in ${name(b, 'de')}.`, `${name(a, 'en')} turns into ${name(b, 'en')}.`),
-          L(`${name(a, 'de')} lebt immer bei ${name(b, 'de')}.`, `${name(a, 'en')} always lives near ${name(b, 'en')}.`),
+          eats(a, b),
+          L(`${subject(a, 'de')} ${isPlural(a) ? 'verwandeln' : 'verwandelt'} sich in ${object(b, 'de')}.`, `${subject(a, 'en')} ${isPlural(a) ? 'turn' : 'turns'} into ${object(b, 'en')}.`),
+          L(`${subject(a, 'de')} ${isPlural(a) ? 'verdrängen' : 'verdrängt'} ${object(b, 'de')}.`, `${subject(a, 'en')} ${isPlural(a) ? 'displace' : 'displaces'} ${object(b, 'en')}.`),
         ],
         L('Der Pfeil heißt „wird gefressen von“. Er zeigt den Weg der Stoffe und der Energie.', 'The arrow means “is eaten by”. It shows the way of matter and energy.'),
         { h: hab, a, b },
@@ -270,7 +273,7 @@ export function makeTask(n: number, lvl: Level): WebTask {
         ),
         right,
         [...Object.values(TENDENCY).filter((x) => x !== right), SAME],
-        L(`${subject(gone, 'de')} fehlt. Die Folge läuft Schritt für Schritt durch das Netz. Es ist nur eine Tendenz.`, `${subject(gone, 'en')} is missing. The effect travels step by step through the web. It is only a tendency.`),
+        L(`${subject(gone, 'de')} ${isPlural(gone) ? 'fehlen' : 'fehlt'}. Die Folge läuft Schritt für Schritt durch das Netz. Es ist nur eine Tendenz.`, `${subject(gone, 'en')} ${isPlural(gone) ? 'are' : 'is'} missing. The effect travels step by step through the web. It is only a tendency.`),
         { h, gone, target, t: e.tendency },
         { type: 'arten', items: [gone, target] },
       );

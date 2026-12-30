@@ -43,6 +43,12 @@ export const object = (s: SpeciesId, lang: Lang): string => (lang === 'de' ? NAM
 /** Mehrzahl-Namen brauchen die Mehrzahl des Verbs */
 export const isPlural = (s: SpeciesId): boolean => s === 'graeser' || s === 'algen' || s === 'wgras';
 
+/** „Was passiert, wenn der Fuchs fehlt?“ */
+export function goneTitle(s: SpeciesId, lang: Lang): string {
+  if (lang === 'de') return `Was passiert, wenn ${NAMES[s][1]} ${isPlural(s) ? 'fehlen' : 'fehlt'}?`;
+  return `What happens if the ${NAMES[s][3].replace(', ', ' and ')} ${isPlural(s) ? 'are' : 'is'} missing?`;
+}
+
 /** „Der Fuchs frisst die Eiche nicht.“ */
 export function notEaten(food: SpeciesId, eater: SpeciesId, lang: Lang): string {
   if (lang === 'de') return `${subject(eater, lang)} ${isPlural(eater) ? 'fressen' : 'frisst'} ${object(food, lang)} nicht.`;
@@ -98,7 +104,6 @@ const de: Record<string, string> = {
   nAll: 'Alle {n} Verbindungen gefunden. Stark!',
   nLegend: 'Farbe = Ernährungsstufe, sobald alles gefunden ist.',
 
-  gTitle: 'Was passiert, wenn {s} fehlt?',
   gPick: 'Tippe eine Art an, die fehlen soll.',
   gGone: 'fehlt',
   gMore: 'mehr',
@@ -232,7 +237,6 @@ const en: Record<string, string> = {
   nAll: 'All {n} links found. Great!',
   nLegend: 'Colour = trophic level, once everything is found.',
 
-  gTitle: 'What happens if {s} is missing?',
   gPick: 'Tap a species that is to be removed.',
   gGone: 'missing',
   gMore: 'more',

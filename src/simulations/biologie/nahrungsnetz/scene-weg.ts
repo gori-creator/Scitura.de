@@ -2,6 +2,7 @@
 import { roundRect, textOn, withAlpha, type Rect } from '../../../sim-core';
 import { card, clipTo, fit, frame, label, measure, paragraph, wrap, type PanelView } from '../../../sim-core/bio';
 import { speciesName } from './common';
+import { goneTitle, isPlural } from './strings';
 import { cascade, trace, WEBS, type Cause, type Effect, type Habitat, type SpeciesId, type Tendency } from './model';
 import { scenery } from './bg';
 import { habitatTabs } from './scene-netz';
@@ -73,7 +74,7 @@ export function reason(v: PanelView, e: Effect): string {
 export function chainText(v: PanelView, all: readonly Effect[], id: SpeciesId): string {
   return trace(all, id)
     .map((s, i) => {
-      if (!i) return `${speciesName(v, s)} ${v.tr('gGone')}`;
+      if (!i) return `${speciesName(v, s)} ${v.lang === 'de' && isPlural(s) ? 'fehlen' : v.tr('gGone')}`;
       const t = all.find((e) => e.id === s)!.tendency;
       return `${speciesName(v, s)} ${t === 'mehr' ? '↑' : t === 'weniger' ? '↓' : '?'}`;
     })
@@ -83,7 +84,7 @@ export function chainText(v: PanelView, all: readonly Effect[], id: SpeciesId): 
 function list(v: PanelView, r: Rect, s: GoneState, all: readonly Effect[], seen: readonly Effect[], inner: number): void {
   card(v, r, v.th.series[1]!);
   clipTo(v, r, () => {
-    const title = v.tr('gTitle', { s: speciesName(v, s.gone) });
+    const title = goneTitle(s.gone, v.lang);
     let y = r.y + 14;
     const tw = r.w - 2 * inner;
     for (const line of wrap(v, title, tw, 15, 700).slice(0, 2)) {
