@@ -174,11 +174,39 @@ export const biologie: Subject = {
         ]),
         topic('bewegung', L('Bewegung', 'Movement'), [
           // Nr. 19
-          planned('bewegung', L('Muskeln und Gelenke', 'Muscles and joints'), [5, 8]),
+          {
+            id: 'bewegung',
+            status: 'ready',
+            slug: L('muskeln-und-gelenke', 'muscles-and-joints'),
+            title: L('Muskeln und Gelenke', 'Muscles and joints'),
+            summary: L(
+              'Beuge und strecke einen Arm mit Bizeps und Trizeps, teste vier Gelenkarten, schau in ein Knie, erkunde das Skelett und vergrößere einen Muskel. Mit Hebel und Aufgaben.',
+              'Bend and stretch an arm with biceps and triceps, try four kinds of joints, look inside a knee, explore the skeleton and zoom into a muscle. With the lever and tasks.',
+            ),
+            grades: [5, 8],
+            keywords: L(
+              ['Muskeln', 'Gelenke', 'Skelett', 'Knochen', 'Bizeps', 'Trizeps', 'Gegenspieler', 'Beuger', 'Strecker', 'Sehnen', 'Bänder', 'Kugelgelenk', 'Scharniergelenk', 'Sattelgelenk', 'Drehgelenk', 'Kniegelenk', 'Knorpel', 'Hebel', 'Sarkomer', 'Bewegungsapparat'],
+              ['muscles', 'joints', 'skeleton', 'bones', 'biceps', 'triceps', 'antagonists', 'flexor', 'extensor', 'tendons', 'ligaments', 'ball-and-socket joint', 'hinge joint', 'saddle joint', 'pivot joint', 'knee joint', 'cartilage', 'lever', 'sarcomere', 'musculoskeletal system'],
+            ),
+          },
         ]),
         topic('sinne', L('Sinne', 'Senses'), [
           // Nr. 20
-          planned('auge', L('Auge und Sehen', 'Eye and vision'), [7, 12]),
+          {
+            id: 'auge',
+            status: 'ready',
+            slug: L('auge-und-sehen', 'eye-and-vision'),
+            title: L('Auge und Sehen', 'Eye and vision'),
+            summary: L(
+              'Erkunde den Schnitt durch das Auge, stelle auf Nah und Fern ein, verändere das Licht für die Pupille, sieh Stäbchen und Zapfen, finde deinen blinden Fleck und wähle die passende Brille. Mit Aufgaben.',
+              'Explore a section through the eye, focus near and far, change the light for the pupil, see rods and cones, find your blind spot and choose the matching glasses. With tasks.',
+            ),
+            grades: [7, 12],
+            keywords: L(
+              ['Auge', 'Sehen', 'Hornhaut', 'Linse', 'Iris', 'Pupille', 'Netzhaut', 'Stäbchen', 'Zapfen', 'gelber Fleck', 'blinder Fleck', 'Sehnerv', 'Akkommodation', 'Nahpunkt', 'Kurzsichtigkeit', 'Weitsichtigkeit', 'Brille', 'Dioptrien', 'Farbensehen', 'Dämmerungssehen'],
+              ['eye', 'vision', 'cornea', 'lens', 'iris', 'pupil', 'retina', 'rods', 'cones', 'yellow spot', 'blind spot', 'optic nerve', 'accommodation', 'near point', 'short-sightedness', 'long-sightedness', 'glasses', 'dioptre', 'colour vision', 'night vision'],
+            ),
+          },
         ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
           // Nr. 17
@@ -200,7 +228,21 @@ export const biologie: Subject = {
         ]),
         topic('hormone', L('Hormone', 'Hormones'), [
           // Nr. 18
-          planned('blutzucker', L('Blutzucker und Hormone', 'Blood sugar and hormones'), [8, 12]),
+          {
+            id: 'blutzucker',
+            status: 'ready',
+            slug: L('blutzucker-hormone', 'blood-sugar-hormones'),
+            title: L('Blutzucker und Hormone', 'Blood sugar and hormones'),
+            summary: L(
+              'Halte den Blutzucker im Regelkreis mit Insulin und Glucagon. Mit Zelle und Rezeptor, einem Tag mit Mahlzeiten und Sport, einem Regelspiel, Diabetes Typ 1 und 2, Hormonen und Aufgaben.',
+              'Keep blood sugar in a control loop with insulin and glucagon. With cell and receptor, a day with meals and exercise, a control game, type 1 and type 2 diabetes, hormones and tasks.',
+            ),
+            grades: [8, 12],
+            keywords: L(
+              ['Blutzucker', 'Glucose', 'Hormon', 'Insulin', 'Glucagon', 'Adrenalin', 'Thyroxin', 'Bauchspeicheldrüse', 'Leber', 'Glykogen', 'Regelkreis', 'negative Rückkopplung', 'Rezeptor', 'Glucosetransporter', 'Diabetes', 'Typ 1', 'Typ 2', 'Langerhans-Inseln', 'B-Zellen', 'A-Zellen'],
+              ['blood sugar', 'glucose', 'hormone', 'insulin', 'glucagon', 'adrenaline', 'thyroxine', 'pancreas', 'liver', 'glycogen', 'control loop', 'negative feedback', 'receptor', 'glucose transporter', 'diabetes', 'type 1', 'type 2', 'islets of Langerhans', 'B cells', 'A cells'],
+            ),
+          },
         ]),
       ],
     }),
