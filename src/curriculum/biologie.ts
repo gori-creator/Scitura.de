@@ -343,7 +343,21 @@ export const biologie: Subject = {
           // Nr. 24
           planned('gentechnik', L('PCR und Gelelektrophorese', 'PCR and gel electrophoresis'), [10, 13]),
           // Nr. 25
-          planned('genregulation', L('Genregulation bei Bakterien', 'Gene regulation in bacteria'), [11, 13]),
+          {
+            id: 'genregulation',
+            status: 'ready',
+            slug: L('genregulation-lac-operon', 'gene-regulation-lac-operon'),
+            title: L('Genregulation bei Bakterien', 'Gene regulation in bacteria'),
+            summary: L(
+              'Schalte Lactose, Glucose und Tryptophan ein und aus. So reagieren Lac- und Trp-Operon. Mit Zeitverlauf, Wachstum mit zwei Zuckern, Mutanten und Aufgaben.',
+              'Switch lactose, glucose and tryptophan on and off. This is how the lac and trp operons react. With time course, growth on two sugars, mutants and tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Genregulation', 'Operon', 'Lac-Operon', 'Trp-Operon', 'Operator', 'Promotor', 'Repressor', 'Regulatorgen', 'Strukturgene', 'Substratinduktion', 'Endprodukt-Repression', 'Katabolitrepression', 'cAMP', 'CAP', 'Diauxie', 'Jacob-Monod-Modell', 'Mutanten', 'Bakterien', 'Lactose', 'Tryptophan'],
+              ['gene regulation', 'operon', 'lac operon', 'trp operon', 'operator', 'promoter', 'repressor', 'regulator gene', 'structural genes', 'substrate induction', 'end-product repression', 'catabolite repression', 'cAMP', 'CAP', 'diauxic growth', 'Jacob-Monod model', 'mutants', 'bacteria', 'lactose', 'tryptophan'],
+            ),
+          },
         ]),
       ],
     }),

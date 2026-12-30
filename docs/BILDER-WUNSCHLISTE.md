@@ -11517,3 +11517,19 @@ In `hebelgesetz` gibt es ein Hakengewicht, das nicht in eine Hand passt. Sonst w
 
 **Titelbild** `bewegung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a friendly schematic arm seen from the side without any person: upper arm bone and forearm bones bent at a right angle, a red biceps muscle tensed and a relaxed triceps behind, a small dumbbell in the hand bones
 
+## Runde 219 · Biologie: Bilder für `genregulation` · offen (30.12.2026)
+
+Zweig `bilder/r219-<lauf>`, Steckbrief `docs/biologie/steckbriefe/genregulation.md`. DNA, Proteine, Zuckermoleküle, Zelle und Kurven zeichnet die Simulation selbst. Das Milchglas ist aus `naehrstoffe` übernommen. Der Kulturkolben wird gezeichnet, weil die Trübung mit der Zellzahl wächst. Eine Petrischale mit blauen und weißen Kolonien wird nicht gebraucht, weil der Text sie nicht benutzt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An den Prompt mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `schuettler.webp` | 768 × 320 | transparent | Zwei Zucker, unter dem gezeichneten Kulturkolben | gezeichnete Schüttelplatte |
+
+**Prompts**
+
+1. > A flat laboratory orbital shaker platform without any vessel on it, a square non-slip rubber mat on top, a low light grey metal housing with one round knob and a blank dark display, seen straight from the front at table height
+
+**Titelbild** `genregulation.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a stylised rod-shaped bacterium cut open, inside a horizontal DNA strand with coloured segments, a two-part pink repressor protein sitting on one segment and a large blue-grey polymerase next to it, small linked hexagon sugar molecules floating nearby
+
