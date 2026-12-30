@@ -37,7 +37,7 @@ Nach der Trennung sammeln **beide** Linien Änderungen in der DNA. Bei gleichmä
 
 ## Bedienung
 
-- **Stammbaum lesen:** zwei Arten antippen. Ein Knoten antippen dreht die Äste.
+- **Stammbaum lesen:** zwei Arten antippen. Einen Knoten antippen, um die Äste zu drehen.
 - **DNA vergleichen:** Zeilen oder Tabellenfelder antippen und Unterschiede zählen.
 - **Baum bauen:** die nächsten Gruppen Schritt für Schritt zusammenfassen (Verfahren UPGMA).
 - **Homolog oder analog?:** Beispiel wählen und urteilen.

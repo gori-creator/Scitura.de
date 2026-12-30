@@ -156,7 +156,10 @@ export function drawHomo(v: PanelView, r: Rect, s: HomoState): void {
       g.ellipse(inner.x + inner.w / 2 + inner.w * 0.02, cy, inner.w * 0.4, h * 0.34, 0, 0, Math.PI * 2);
       g.stroke();
       g.restore();
-      drawSpecies(v, kind, { x: inner.x + 4, y: cy - h / 2 + s.flap * 2, w: inner.w - 8, h }, { tilt: kind === 'delfin' ? 0.62 : 0 });
+      // das Delfinbild ist quadratisch mit Rand, daher größer; der Hai füllt seine Fläche ganz aus
+      const zoom = kind === 'delfin' ? 1.18 : 1;
+      const bw = inner.w * (kind === 'delfin' ? 0.98 : 0.86);
+      drawSpecies(v, kind, { x: inner.x + (inner.w - bw) / 2, y: cy - (h * zoom) / 2 + s.flap * 2, w: bw, h: h * zoom }, { tilt: kind === 'delfin' ? 0.62 : 0 });
       label(v, v.tr('outline'), inner.x + inner.w / 2, inner.y + inner.h - 9, { size: 12, color: v.th.muted, align: 'center' });
     }
   } else {

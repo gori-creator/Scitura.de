@@ -104,7 +104,7 @@ const ANALOG: readonly Question[] = [
   {
     q: L('Maulwurf und Maulwurfsgrille haben breite Grabbeine. Was trifft zu?', 'Mole and mole cricket have broad digging legs. Which is true?'),
     right: L('Analog: ähnliche Form, anderes Skelett.', 'Analogous: similar shape, other skeleton.'),
-    wrong: [L('Homolog: gleiche Knochen in den Beinen.', 'Homologous: the same bones in the legs.'), L('Homolog: beide sind nah verwandte Arten.', 'Homologous: both are closely related.'), L('Analog: beide Beine sind aus den Knochen.', 'Analogous: both legs are made of bones.')],
+    wrong: [L('Homolog: gleiche Knochen in den Beinen.', 'Homologous: the same bones in the legs.'), L('Homolog: beide sind nah verwandte Arten.', 'Homologous: both are closely related.'), L('Analog: beide Beine bestehen aus Knochen.', 'Analogous: both legs are made of bones.')],
     why: L('Der Maulwurf hat Knochen, die Grille ein Außenskelett aus Chitin.', 'The mole has bones, the cricket an outer skeleton of chitin.'),
   },
 ];
@@ -123,7 +123,7 @@ const KRIT: readonly Question[] = [
     why: L('Die Stetigkeit: eine Reihe von Zwischenformen.', 'Continuity: a series of intermediate forms.'),
   },
   {
-    q: L('Hautschuppe des Hais und Zahn haben Schmelz, Zahnbein und Zahnmark. Welches Kriterium ist das?', 'The skin scale of a shark and a tooth have enamel, dentine and pulp. Which criterion is this?'),
+    q: L('Hautschuppe des Hais und Zahn haben eine harte Außenschicht, Zahnbein und Zahnmark. Welches Kriterium ist das?', 'The skin scale of a shark and a tooth have a hard outer layer, dentine and pulp. Which criterion is this?'),
     right: T('k_qualitaet'),
     wrong: [T('k_lage'), T('k_kontinuitaet'), L('Aufgabe', 'Function')],
     why: L('Viele Einzelheiten im Feinbau stimmen überein: spezifische Qualität.', 'Many details of the fine structure match: specific quality.'),

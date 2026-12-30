@@ -100,7 +100,7 @@ export default defineSimulation({
     { id: 'example', label: L('Nächstes Beispiel', 'Next example'), primary: true, visibleIf: (v) => v.mode === 'homo' },
     { id: 'crit', label: L('Nächstes Kriterium', 'Next criterion'), primary: true, visibleIf: (v) => v.mode === 'krit' },
     { id: 'solve', label: L('Auflösen', 'Reveal'), visibleIf: (v) => (v.mode === 'homo' && v.bsp !== 'vorder') || v.mode === 'merkmal' },
-    { id: 'reset', label: L('Zurücksetzen', 'Reset'), visibleIf: (v) => v.mode === 'merkmal' },
+    { id: 'reset', label: L('Merkmale weglegen', 'Clear traits'), visibleIf: (v) => v.mode === 'merkmal' },
     { id: 'calib', label: L('Am Fossil eichen', 'Calibrate with the fossil'), primary: true, visibleIf: (v) => v.mode === 'uhr' },
     { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.mode === 'ueben' },
     { id: 'next', label: L('Nächste Aufgabe', 'Next task'), visibleIf: (v) => v.mode === 'ueben' },
