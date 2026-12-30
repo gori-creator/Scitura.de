@@ -2,6 +2,36 @@
 
 **Stand-Spalte:** Nur Zeilen mit **offen** erzeugen. „übernommen aus …“ und „geliefert“ sind erledigt. „Kopie von …“ heißt: Das Motiv ist an anderer Stelle bestellt; nicht neu erzeugen, nach der Lieferung kopiert `node scripts/bilder-kopien.mjs` die Datei in den Ordner. Vor neuen Bestellungen prüfen, ob es das Motiv schon gibt oder schon bestellt ist.
 
+## Runde 215 · Biologie: Bilder für `bluetenpflanzen` · offen (30.12.2026)
+
+Zweig `bilder/r215-<lauf>`, Steckbrief `docs/biologie/steckbriefe/bluetenpflanzen.md`. Blüte im Schnitt, Pollenschlauch, wachsende Kirsche, Keimlinge und Bohne zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, clear contrast so it reads on light and dark backgrounds, no text, no numbers, no logos, no labels, no people, no hands“. Watte (`kohlenhydrate`) und Hund (`entscheidungsbaum`) sind schon übernommen.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `honigbiene.webp` | 768 × 512 | transparent | Bestäubung | gezeichnete Honigbiene |
+| 2 | `loewenzahn.webp` | 512 × 512 | transparent | Samen reisen: Löwenzahn | gezeichnete Pusteblume |
+| 3 | `klette.webp` | 384 × 384 | transparent | Samen reisen: Klette | gezeichnete Klette |
+| 4 | `kokosnuss.webp` | 512 × 384 | transparent | Samen reisen: Kokosnuss | gezeichnete Kokosfrucht |
+| 5 | `kirschzweig.webp` | 768 × 512 | transparent | Von der Blüte zur Frucht (noch nicht eingebaut) | gezeichneter Zweig |
+| 6 | `kirschen-reif.webp` | 512 × 512 | transparent | Reife Frucht (noch nicht eingebaut) | gezeichnete Kirsche |
+| 7 | `haselkaetzchen.webp` | 512 × 640 | transparent | Bestäubung durch Wind (noch nicht eingebaut) | gezeichnete Kätzchen |
+| 8 | `bohnensamen.webp` | 384 × 384 | transparent | Keimung der Bohne (noch nicht eingebaut) | gezeichneter Samen |
+
+**Prompts**
+
+1. > A single honeybee (Apis mellifera) seen exactly from the side, head pointing to the right, fuzzy hairy thorax, striped abdomen, six legs, two pairs of translucent wings, a yellow pollen basket on the hind leg, macro photograph
+2. > A dandelion seed head (blowball) on a short stem, about a third of the parachute seeds already gone on the right side, macro photograph
+3. > A single ripe burdock burr with many clearly hooked bracts, close-up, side view
+4. > A whole coconut fruit with its smooth brownish fibrous outer husk, not opened, side view
+5. > A branch of sweet cherry in full bloom with white five-petalled flowers and a few small young leaves, side view
+6. > Two ripe dark red sweet cherries with green stems and one leaf, front view
+7. > A bare hazel twig in late winter with several long yellow male catkins and one tiny female flower bud with red stigmas, side view
+8. > Three dry reddish brown kidney beans, one showing the white hilum, top view, raw garden bean seeds
+
+**Titelbild** `bluetenpflanzen.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a large cherry flower cut lengthwise showing petals, stamens, style and ovary, with a honeybee approaching from the right and a small red cherry beside it
+
 ## Runde 195 · Biologie: Bilder für `mendel` · offen (27.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r195-<lauf>`.
@@ -11384,6 +11414,69 @@ Brot, gekochtes Ei, Apfel und Butter sind schon vorhanden und übernommen.
 **Titelbild** `verdauung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic human digestive system seen from the front without any person: gullet, stomach, liver and coiled intestines in friendly flat colours, a few small coloured spheres as nutrient building blocks beside it
 
 
+## Runde 216 · Biologie: Bilder für `nahrungsnetz` · offen (30.12.2026)
+
+Zweig `bilder/r216-<lauf>`, Steckbrief `docs/biologie/steckbriefe/nahrungsnetz.md`. Pfeile, Hintergründe für See und Wiese, Bakterien und Diagramme zeichnet die Simulation selbst. Der Waldhintergrund ist schon vorhanden (aus `raeuber-beute`).
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands“. Alle Tiere in der Ruhe, keine Jagd- oder Tötungsszenen.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `eiche.webp` | 384 × 384 | transparent | Eiche | gezeichnet |
+| 2 | `graeser.webp` | 384 × 384 | transparent | Gräser und Kräuter | gezeichnet |
+| 3 | `raupe.webp` | 384 × 384 | transparent | Eichenwickler-Raupe | gezeichnet |
+| 4 | `waldmaus.webp` | 384 × 384 | transparent | Waldmaus | gezeichnet |
+| 5 | `reh.webp` | 384 × 384 | transparent | Reh | gezeichnet |
+| 6 | `blaumeise.webp` | 384 × 384 | transparent | Blaumeise | gezeichnet |
+| 7 | `fuchs.webp` | 384 × 384 | transparent | Fuchs | gezeichnet |
+| 8 | `sperber.webp` | 384 × 384 | transparent | Sperber | gezeichnet |
+| 9 | `waldkauz.webp` | 384 × 384 | transparent | Waldkauz | gezeichnet |
+| 10 | `algen.webp` | 384 × 384 | transparent | Algen | gezeichnet |
+| 11 | `schilf.webp` | 384 × 384 | transparent | Schilf | gezeichnet |
+| 12 | `wasserfloh.webp` | 384 × 384 | transparent | Wasserfloh | gezeichnet |
+| 13 | `schnecke.webp` | 384 × 384 | transparent | Schlammschnecke | gezeichnet |
+| 14 | `rotauge.webp` | 384 × 384 | transparent | Rotauge | gezeichnet |
+| 15 | `hecht.webp` | 384 × 384 | transparent | Hecht | gezeichnet |
+| 16 | `graureiher.webp` | 384 × 384 | transparent | Graureiher | gezeichnet |
+| 17 | `wgras.webp` | 384 × 384 | transparent | Gräser (Wiese) | gezeichnet |
+| 18 | `klee.webp` | 384 × 384 | transparent | Klee | gezeichnet |
+| 19 | `feldmaus.webp` | 384 × 384 | transparent | Feldmaus | gezeichnet |
+| 20 | `heuschrecke.webp` | 384 × 384 | transparent | Heuschrecke | gezeichnet |
+| 21 | `spinne.webp` | 384 × 384 | transparent | Kreuzspinne | gezeichnet |
+| 22 | `bussard.webp` | 384 × 384 | transparent | Mäusebussard | gezeichnet |
+| 23 | `storch.webp` | 384 × 384 | transparent | Weißstorch | gezeichnet |
+| 24 | `regenwurm.webp` | 384 × 384 | transparent | Regenwurm | gezeichnet |
+| 25 | `pilze.webp` | 384 × 384 | transparent | Pilze | gezeichnet |
+
+**Prompts**
+
+1. > A single mature pedunculate oak tree with a broad rounded crown and a short sturdy trunk, a few acorns visible, side view
+2. > A small tuft of wild grasses with two yellow dandelion flowers and low broad-leaved herbs, side view
+3. > One green oak leaf roller caterpillar with a dark head crawling on a single oak leaf, side view
+4. > A wood mouse with large ears, big dark eyes, white belly and a long tail, sitting, exact side view facing left
+5. > A European roe deer buck with short three-point antlers and pale rump patch, standing, exact side view facing left
+6. > A Eurasian blue tit with blue cap, white cheeks and yellow belly perched on a thin twig, side view facing left
+7. > A red fox with bushy white-tipped tail and black legs, standing, exact side view facing left
+8. > A Eurasian sparrowhawk with slate-blue back and barred breast perched on a branch, side view facing left
+9. > A tawny owl with dark eyes and mottled brown plumage perched on a branch, front view
+10. > Microscopic freshwater phytoplankton: a diatom, a small colony of green algae cells and a green filament, arranged together, scientific macro photograph
+11. > A small clump of common reed with long leaves and feathery brown seed heads, side view
+12. > A single water flea (Daphnia) with transparent body, branched antennae and one dark eye, side view, microscope photograph
+13. > A great pond snail with tall pointed brown shell and triangular tentacles, side view facing left
+14. > A common roach fish with silver scales, red eye and reddish fins, exact side view facing left
+15. > A northern pike with olive green body and pale spots, long duck-bill snout, exact side view facing left
+16. > A grey heron standing with its neck in an S shape, long yellow beak, side view facing left
+17. > A tuft of meadow grasses with several flowering seed heads, side view
+18. > A small clump of red and white clover with three-part leaves with pale chevrons and one flower head, side view
+19. > A common vole with rounded body, blunt snout, small ears and short tail, exact side view facing left
+20. > A green meadow grasshopper with long hind legs and antennae, exact side view facing left
+21. > A European garden spider (Araneus diadematus) with white cross on the abdomen in the centre of its web, seen from above
+22. > A common buzzard soaring with spread wings and fanned tail, seen from below
+23. > A white stork with black wing tips, long red legs and red beak, standing, side view facing left
+24. > A single earthworm with a pale saddle band lying in a gentle curve on a little soil, seen from above
+25. > A small group of brown-capped mushrooms growing on a piece of decaying wood, side view
+
+**Titelbild** `nahrungsnetz.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a simple food web in a forest without any people: an oak, a caterpillar, a blue tit and a sparrowhawk connected by soft curved arrows from food to eater, a small sun in the corner, friendly flat colours
 ## Runde 214 · Biologie: Bilder für `auge` · offen (29.12.2026)
 
 Zweig `bilder/r214-<lauf>`, Steckbrief `docs/biologie/steckbriefe/auge.md`. Auge, Strahlen, Sehzellen, Linsenquerschnitte und die Zeichen zum blinden Fleck zeichnet die Simulation selbst. Die Dämmerung rechnet die Simulation aus der Tagaufnahme.
