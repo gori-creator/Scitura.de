@@ -50,9 +50,9 @@ A **size marker** with known lengths (10,000, 5000, 3000, 2000, 1000, 500 and 25
 
 ### Genetic fingerprint
 
-At certain places in the DNA short sections repeat (**STR**). The number of repeats differs between people. At every locus each person has two lengths, one from the mother and one from the father. If both are equal you see only one band. Only lengths are compared. The pattern says nothing about looks or traits.
+At certain places in the DNA short sections repeat (**STR**). The number of repeats differs between people. At every locus each person has two lengths, one from the mother and one from the father. If both are equal you see only one band. Relationships between animals can be tested in the same way. Only lengths are compared. The pattern says nothing about looks or traits.
 
-If a match happens by chance with share $p$ per locus, then for $k$ independent loci it is $p^k$. With $p = 0.1$ and $k = 6$ that is one in a million.
+If one locus matches by chance in a share $p$ of all people, then $k$ independent loci match by chance in a share $p^k$. With $p = 0.1$ and $k = 6$ that is one in a million.
 
 ## Controls
 
@@ -62,7 +62,7 @@ If a match happens by chance with share $p$ per locus, then for $k$ independent 
 - **Cutting DNA:** choose an enzyme.
 - **Running the gel:** change voltage and agarose, then use the light table.
 - **Reading the bands:** drag the line onto the band with mouse or finger.
-- **Genetic fingerprint:** tap a person and compare.
+- **Genetic fingerprint:** tap a person or a male dog to compare.
 - **Practice:** tasks on two levels.
 
 ## Limits of the model
@@ -163,14 +163,14 @@ Person B. Their lengths agree at locus 1 (9 and 12), locus 2 (14) and locus 3 (7
 
 </details>
 
-### Task 8: Paternity
+### Task 8: Who is the father?
 
-Which man can be the father of the child? [Load task](?mode=finger&fall=eltern&_hide=1)
+Which male dog can be the father of the pup? [Load task](?mode=finger&fall=eltern&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-Man 2. At every locus the child has one length from the mother and one from the father. The paternal lengths are 9, 14 and 7. Only man 2 has all three.
+Male 2. At every locus the pup has one length from the mother and one from the father. The paternal lengths are 9, 14 and 7. Only male 2 has all three.
 
 </details>
 

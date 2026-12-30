@@ -50,9 +50,9 @@ Ein **Größenmarker** mit bekannten Längen (10 000, 5000, 3000, 2000, 1000, 50
 
 ### Genetischer Fingerabdruck
 
-An bestimmten Stellen der DNA wiederholen sich kurze Abschnitte (**STR**). Die Zahl der Wiederholungen ist von Mensch zu Mensch verschieden. Jeder Mensch hat an jedem Ort zwei Längen, eine von der Mutter und eine vom Vater. Sind beide gleich, sieht man nur eine Bande. Verglichen werden nur Längen. Über Aussehen oder Eigenschaften sagt das Muster nichts.
+An bestimmten Stellen der DNA wiederholen sich kurze Abschnitte (**STR**). Die Zahl der Wiederholungen ist von Mensch zu Mensch verschieden. Jeder Mensch hat an jedem Ort zwei Längen, eine von der Mutter und eine vom Vater. Sind beide gleich, sieht man nur eine Bande. Auch bei Tieren kann man so Verwandtschaft prüfen. Verglichen werden nur Längen. Über Aussehen oder Eigenschaften sagt das Muster nichts.
 
-Stimmt die Übereinstimmung zufällig mit dem Anteil $p$ je Ort, so ist sie bei $k$ unabhängigen Orten $p^k$. Bei $p = 0{,}1$ und $k = 6$ ist das eins zu einer Million.
+Passt ein Ort zufällig bei einem Anteil $p$ aller Menschen, so passen $k$ unabhängige Orte zufällig beim Anteil $p^k$. Bei $p = 0{,}1$ und $k = 6$ ist das eins zu einer Million.
 
 ## Bedienung
 
@@ -62,7 +62,7 @@ Stimmt die Übereinstimmung zufällig mit dem Anteil $p$ je Ort, so ist sie bei 
 - **DNA schneiden:** ein Enzym wählen.
 - **Gel laufen lassen:** Spannung und Agarose ändern, dann auf den Leuchttisch.
 - **Banden auswerten:** die Linie mit Maus oder Finger auf die Bande ziehen.
-- **Genetischer Fingerabdruck:** eine Person antippen und vergleichen.
+- **Genetischer Fingerabdruck:** zum Vergleichen eine Person oder einen Rüden antippen.
 - **Üben:** Aufgaben auf zwei Niveaus.
 
 ## Modellgrenzen
@@ -163,14 +163,14 @@ Person B. Ihre Längen stimmen an Ort 1 (9 und 12), Ort 2 (14) und Ort 3 (7 und 
 
 </details>
 
-### Aufgabe 8: Vaterschaft
+### Aufgabe 8: Wer ist der Vater?
 
-Welcher Mann kann der Vater des Kindes sein? [Aufgabe laden](?mode=finger&fall=eltern&_hide=1)
+Welcher Rüde kann der Vater des Welpen sein? [Aufgabe laden](?mode=finger&fall=eltern&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
 
-Mann 2. Das Kind hat an jedem Ort eine Länge von der Mutter und eine vom Vater. Die väterlichen Längen sind 9, 14 und 7. Nur Mann 2 hat alle drei.
+Rüde 2. Der Welpe hat an jedem Ort eine Länge von der Mutter und eine vom Vater. Die väterlichen Längen sind 9, 14 und 7. Nur Rüde 2 hat alle drei.
 
 </details>
 

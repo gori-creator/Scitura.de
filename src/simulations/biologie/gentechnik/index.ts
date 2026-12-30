@@ -117,7 +117,7 @@ export default defineSimulation({
       label: L('Fall', 'Case'),
       options: [
         { value: 'spur', label: L('Spur am Pokal', 'Trace on the cup') },
-        { value: 'eltern', label: L('Wer ist Vater?', 'Who is the father?') },
+        { value: 'eltern', label: L('Vater des Welpen', 'Father of the pup') },
       ],
       default: 'spur',
       visibleIf: (v) => v.mode === 'finger',
@@ -125,11 +125,11 @@ export default defineSimulation({
     {
       key: 'wahl',
       type: 'choice',
-      label: L('Person vergleichen', 'Compare a person'),
+      label: L('Vergleichen mit', 'Compare with'),
       options: [
         { value: '0', label: L('keine', 'none') },
-        { value: '1', label: L('A oder Mann 1', 'A or man 1') },
-        { value: '2', label: L('B oder Mann 2', 'B or man 2') },
+        { value: '1', label: L('A oder Rüde 1', 'A or male 1') },
+        { value: '2', label: L('B oder Rüde 2', 'B or male 2') },
         { value: '3', label: L('C (nur bei der Spur)', 'C (trace case only)') },
       ],
       default: '0',
@@ -171,13 +171,13 @@ export default defineSimulation({
               : v.mode === 'banden'
                 ? L('Ziehe die Linie auf die Bande.', 'Drag the line onto the band.')
                 : v.mode === 'finger'
-                  ? L('Tippe eine Person an und vergleiche.', 'Tap a person and compare.')
+                  ? L('Tippe zum Vergleichen an.', 'Tap to compare.')
                   : L('Tippe eine Antwort an oder gib die Zahl ein, dann „Prüfen“.', 'Tap an answer or enter the number, then “Check”.'),
   readouts: [
     { key: 'schritt', label: L('Schritt', 'Step'), spoiler: true },
     { key: 'temp', label: L('Temperatur', 'Temperature'), spoiler: true },
     { key: 'ideal', label: L('Doppelstränge (ideal)', 'Double strands (ideal)'), spoiler: true },
-    { key: 'ziel', label: L('beide Stränge Zielstück', 'both strands target'), spoiler: true },
+    { key: 'ziel', label: L('Zielstücke (ideal)', 'target pieces (ideal)'), spoiler: true },
     { key: 'ergebnis', label: L('Ergebnis', 'Result'), spoiler: true },
     { key: 'stuecke', label: L('Stücke', 'Pieces'), spoiler: true },
     { key: 'laenge', label: L('Länge an der Linie', 'Length at the line'), spoiler: true },
@@ -202,7 +202,7 @@ export default defineSimulation({
     { id: 'viel', label: L('Viel Agarose', 'Much agarose'), values: { mode: 'gel', agarose: '20', z: 100, licht: true } },
     { id: 'probea', label: L('Probe A ablesen', 'Read sample A'), values: { mode: 'banden', probe: 'a', h: 20 } },
     { id: 'spur', label: L('Spur am Pokal', 'Trace on the cup'), values: { mode: 'finger', fall: 'spur', wahl: '0' } },
-    { id: 'vater', label: L('Wer ist Vater?', 'Who is the father?'), values: { mode: 'finger', fall: 'eltern', wahl: '0' } },
+    { id: 'vater', label: L('Vater des Welpen', 'Father of the pup'), values: { mode: 'finger', fall: 'eltern', wahl: '0' } },
     { id: 'ueben', label: L('Üben', 'Practice'), values: { mode: 'ueben', niv: 'grund', nr: 1 } },
   ],
   strings: STRINGS,

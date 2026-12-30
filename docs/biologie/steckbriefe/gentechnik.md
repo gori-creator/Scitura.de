@@ -29,7 +29,7 @@ Klassenstufen: 10–13 (geschätzt) · Voraussetzung: Aufbau der DNA. Verweise: 
 4. **DNA schneiden** (`schnitt`; `enzym` = ecori/hindiii/smai): Sequenz mit Erkennungsstellen, Enzym setzt an, klebrige oder glatte Enden, Längen der Stücke eines linearen Stücks von 5000 bp.
 5. **Gel laufen lassen** (`gel`; `spann`, `z` Zeit, `agarose`): Gelkammer mit Taschen, Minus- und Pluspol, Proben laufen, Farbstoffe, Marker. Danach UV-freier blauer Leuchttisch mit Banden.
 6. **Banden auswerten** (`banden`; `probe`): Größe einer unbekannten Bande über die Markergerade (Strecke gegen lg der Länge) ablesen, Hilfslinie ziehen.
-7. **Genetischer Fingerabdruck** (`finger`; `fall` = spur/eltern): Muster vergleichen: Spur mit drei Personen oder Kind mit möglichen Eltern. Nur ausgedachte, neutrale Fälle ohne Gewalt (zum Beispiel: Wem gehört das Haar am Fundstück?).
+7. **Genetischer Fingerabdruck** (`finger`; `fall` = spur/eltern): Muster vergleichen: Spur mit drei Personen oder Hundewelpe mit möglichen Vätern. Nur ausgedachte, neutrale Fälle ohne Gewalt (zum Beispiel: Wem gehört das Haar am Fundstück?).
 8. **Üben** (`ueben`): mindestens 12 Aufgabenarten, zwei Niveaus.
 
 ## Prüfwerte

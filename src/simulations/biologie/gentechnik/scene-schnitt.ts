@@ -79,7 +79,8 @@ function sequenceCard(v: PanelView, r: Rect, s: CutState): void {
   if (leave < 1) {
     const mid = x0 + (site0 + e.site.length / 2) * pitch;
     for (const dir of [-1, 1] as const) {
-      const y = cy + dir * (2.15 * h + (1 - near) * h * 2.6 + leave * h * 2);
+      // nie über die Knöpfe oder den Text hinaus
+      const y = cy + dir * Math.min(2.15 * h + (1 - near) * h * 2.6 + leave * h * 2, area.h / 2 - h * 0.76);
       const x = mid + dir * (1 - near) * pitch * 4;
       const gr = g.createRadialGradient(x - pitch, y - h * 0.5, 3, x, y, pitch * 4);
       gr.addColorStop(0, withAlpha(mixColor(enzyme, '#ffffff', 0.6), 0.95 * (1 - leave)));
