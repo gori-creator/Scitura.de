@@ -8655,3 +8655,23 @@ Arm, Skelett, Gelenke, Muskeln und Filamente zeichnet die Simulation selbst. Fot
 | `bewegung` | `saddle` | `src/assets/sims/bewegung/reitsattel.webp` (noch nicht vorhanden, Runde 213) | 384 × 384 | Gelenkarten: Sattelgelenk | gezeichneter Sattel |
 | `bewegung` | `dumbbell` | `src/assets/sims/bewegung/hantel.webp` (noch nicht vorhanden, Runde 213) | 512 × 384 | Gegenspieler, Hebel | gezeichnete Hantel |
 
+
+## Biologie: Ökologische Nische (`oekologische-nische`, 30.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 217. Becken, Temperaturorgel, Insekten, Pantoffeltierchen, Gräser, Ökogramm und Seequerschnitt zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `oekologische-nische` | `maus` | `src/assets/sims/oekologische-nische/maus.webp` (aus `zellatmung-fotosynthese/maus.webp`) | 512 × 384 | Körpertemperatur | gezeichnete Hausmaus |
+| `oekologische-nische` | `forelle` | `src/assets/sims/oekologische-nische/bachforelle.webp` (noch nicht vorhanden, Runde 217) | 800 × 400 | Toleranzkurve: Becken, Auswahl | gezeichnete Bachforelle |
+| `oekologische-nische` | `karpfen` | `src/assets/sims/oekologische-nische/karpfen.webp` (noch nicht vorhanden, Runde 217) | 800 × 400 | Toleranzkurve: Becken, Auswahl | gezeichneter Karpfen |
+| `oekologische-nische` | `eidechse` | `src/assets/sims/oekologische-nische/zauneidechse.webp` (noch nicht vorhanden, Runde 217) | 800 × 400 | Körpertemperatur | gezeichnete Zauneidechse |
+| `oekologische-nische` | `reiherente` | `src/assets/sims/oekologische-nische/reiherente.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichnete Reiherente |
+| `oekologische-nische` | `haubentaucher` | `src/assets/sims/oekologische-nische/haubentaucher.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Haubentaucher |
+| `oekologische-nische` | `schwan` | `src/assets/sims/oekologische-nische/hoeckerschwan.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Höckerschwan |
+| `oekologische-nische` | `stockente` | `src/assets/sims/oekologische-nische/stockente.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichnete Stockente |
+| `oekologische-nische` | `graureiher` | `src/assets/sims/oekologische-nische/graureiher.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Graureiher |
+| `oekologische-nische` | `w_buche` | `src/assets/sims/oekologische-nische/buchenwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Rotbuche | gezeichneter Buchenwald |
+| `oekologische-nische` | `w_eiche` | `src/assets/sims/oekologische-nische/eichenwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Stieleiche | gezeichneter Eichenwald |
+| `oekologische-nische` | `w_kiefer` | `src/assets/sims/oekologische-nische/kiefernwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Waldkiefer | gezeichneter Kiefernwald |
+| `oekologische-nische` | `w_erle` | `src/assets/sims/oekologische-nische/erlenbruch.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Schwarzerle | gezeichneter Erlenbruch |
