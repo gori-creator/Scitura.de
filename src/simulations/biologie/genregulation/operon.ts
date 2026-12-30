@@ -264,7 +264,7 @@ export function drawScene(v: PanelView, r: Rect, s: SceneState): void {
   }
   if (lac) label(v, v.tr('outside'), r.x + 8, r.y + 10, { size: 12, color: v.th.muted });
   // auf schmalen Flächen ohne diese Schrift: dort schwimmen Moleküle bis an die Membran
-  if (!small && cytoH >= 150) label(v, v.tr('inside'), r.x + 22, my + 19, { size: 12, color: v.th.muted });
+  if (!small && cytoH >= 150) label(v, v.tr('inside'), r.x + 40, my + 21, { size: 12, color: v.th.muted });
 
   drawDna(v, segs, dy, { height: bh, notches: rw, defect });
   // Defekt sichtbar markieren

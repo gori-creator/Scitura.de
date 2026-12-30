@@ -97,7 +97,8 @@ export function drawOperonMap(v: PanelView, r: Rect, mark: Part, labels = true, 
       const size = fit(v, t, 12.5, small ? r.w * 0.32 : r.w * 0.22);
       // am Rand innerhalb der Zelle halten
       const half = measure(v, t, size, 650) / 2;
-      const tx = Math.max(r.x + 14 + half, Math.min(r.x + r.w - 14 - half, x));
+      const inset = stagger ? 30 : 14; // unten ist die Zelle runder
+      const tx = Math.max(r.x + inset + half, Math.min(r.x + r.w - inset - half, x));
       label(v, t, tx, prodY + er + 15 + stagger, { size, weight: 650, align: 'center', halo: true });
     }
   });
@@ -121,7 +122,7 @@ export function drawBuild(v: PanelView, r: Rect, part: Part): void {
   const ch = narrow ? 34 : 38;
   PARTS.forEach((id, i) => {
     const q: Rect = { x: pad + (i % cols) * (cw + 6), y: pad + Math.floor(i / cols) * (ch + 6), w: cw, h: ch };
-    chip(v, q, v.tr(`pn_${id}`), id === part, v.th.series[0]!, 13.5);
+    chip(v, q, v.tr(`pn_${id}`), !v.hide && id === part, v.th.series[0]!, 13.5);
     v.hit(`teil_${id}`, q, v.tr(`pn_${id}`));
   });
   const y = pad + Math.ceil(6 / cols) * (ch + 6);
