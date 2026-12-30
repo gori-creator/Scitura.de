@@ -231,7 +231,7 @@ export function makeTask(n: number, level: Level): DigestTask {
     if (items.every((x, i) => x === names[i])) items = [...items].reverse();
     const digits = names.map((x) => items.indexOf(x) + 1).join('');
     const way = (lang: 'de' | 'en') => names.map((x) => x[lang]).join(' → ');
-    return numeric(question('2143'), Number(digits), 0, '', L(`${way('de')}. Also ${digits}.`, `${way('en')}. So ${digits}.`), data, { type: 'liste', items });
+    return numeric(question(digits === '2143' ? '3142' : '2143'), Number(digits), 0, '', L(`${way('de')}. Also ${digits}.`, `${way('en')}. So ${digits}.`), data, { type: 'liste', items });
   };
   switch (kind) {
     case 'ordnen': {

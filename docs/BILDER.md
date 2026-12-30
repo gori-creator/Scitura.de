@@ -8758,3 +8758,21 @@ Zweig `biologie/gentechnik`, Bilderrunde 218. DNA, Basen, Banden, Kabel, Gelkamm
 | `gentechnik` | `tube` | `src/assets/sims/gentechnik/reaktionsgefaess.webp` (noch nicht vorhanden, Runde 218) | 512 × 768 | Was fehlt im Gefäß? (Flüssigkeit und Teilchen werden darüber gezeichnet) | gezeichnetes Reaktionsgefäß |
 | `gentechnik` | `pipette` | `src/assets/sims/gentechnik/mikropipette.webp` (noch nicht vorhanden, Runde 218) | 256 × 1024 | Was fehlt im Gefäß? | gezeichnete Mikropipette |
 | `gentechnik` | `table` | `src/assets/sims/gentechnik/leuchttisch.webp` (noch nicht vorhanden, Runde 218) | 768 × 768 | Gel auf dem blauen Leuchttisch (Banden werden darüber gezeichnet) | blauer Verlauf |
+
+## Biologie: Stammbäume und Verwandtschaft (`verwandtschaft`, 30.12.2026)
+
+Teils aus vorhandenen Bildern übernommen (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 221. Stammbaum, DNA, Knochen, Pferdezehen, Zahn, Krokodil und die Kopfsilhouette des Menschen zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `verwandtschaft` | `maus` | `src/assets/sims/verwandtschaft/maus.webp` (aus `oekologische-nische/maus.webp`) | 512 × 384 | Stammbaum: Maus | gezeichnete Maus |
+| `verwandtschaft` | `delfin` | `src/assets/sims/verwandtschaft/delfin.webp` (aus `sensoren/delfin.webp`) | 384 × 384 | Delfin und Hai | gezeichneter Delfin |
+| `verwandtschaft` | `fledermaus` | `src/assets/sims/verwandtschaft/fledermaus.webp` (aus `entscheidungsbaum/fledermaus.webp`) | 384 × 384 | Vergleich mit Fledermaus | gezeichnete Fledermaus |
+| `verwandtschaft` | `schmetterling` | `src/assets/sims/verwandtschaft/schmetterling.webp` (aus `spiegelung/schmetterling.webp`) | 735 × 478 | Vogel und Falter | gezeichneter Schmetterling |
+| `verwandtschaft` | `forelle` | `src/assets/sims/verwandtschaft/bachforelle.webp` (noch nicht vorhanden, Mitnutzung Runde 217) | 800 × 400 | Stammbaum: Forelle | gezeichnete Forelle |
+| `verwandtschaft` | `eidechse` | `src/assets/sims/verwandtschaft/zauneidechse.webp` (noch nicht vorhanden, Mitnutzung Runde 217) | 800 × 400 | Stammbaum: Eidechse | gezeichnete Eidechse |
+| `verwandtschaft` | `amsel` | `src/assets/sims/verwandtschaft/amsel.webp` (noch nicht vorhanden, Mitnutzung Runde 220) | 384 × 384 | Stammbaum: Amsel | gezeichnete Amsel |
+| `verwandtschaft` | `frosch` | `src/assets/sims/verwandtschaft/grasfrosch.webp` (noch nicht vorhanden, Runde 221) | 384 × 384 | Stammbaum: Frosch | gezeichneter Grasfrosch |
+| `verwandtschaft` | `hai` | `src/assets/sims/verwandtschaft/hai.webp` (noch nicht vorhanden, Runde 221) | 800 × 400 | Delfin und Hai | gezeichneter Hai |
+| `verwandtschaft` | `maulwurf` | `src/assets/sims/verwandtschaft/maulwurf.webp` (noch nicht vorhanden, Runde 221) | 640 × 480 | Grabbeine | gezeichneter Maulwurf |
+| `verwandtschaft` | `grille` | `src/assets/sims/verwandtschaft/maulwurfsgrille.webp` (noch nicht vorhanden, Runde 221) | 640 × 480 | Grabbeine | gezeichnete Maulwurfsgrille |
