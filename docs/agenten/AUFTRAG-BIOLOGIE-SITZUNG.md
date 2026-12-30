@@ -69,8 +69,8 @@ Nur Themen, die in praktisch jedem Lehrplan stehen. Es baut die Leitung (Sitzung
 | 20 ✓ | `auge` | Auge und Sehen | 7–12 | Nah- und Fernsicht, Pupille, Stäbchen und Zapfen, blinder Fleck (Optik steht in `linsen`) |
 | 21 ✓ | `bluetenpflanzen` | Von der Blüte zur Frucht | 5–8 | Blütenbau, Bestäubung, Befruchtung, Keimungsversuch |
 | 22 ✓ | `nahrungsnetz` | Nahrungsnetz und Energiefluss | 5–12 | Netz knüpfen, eine Art entfernen, Energiepyramide |
-| 23 | `oekologische-nische` | Umweltfaktoren und ökologische Nische | 7–13 | Toleranzkurve, Konkurrenz, physiologische und ökologische Potenz |
-| 24 | `gentechnik` | PCR und Gelelektrophorese | 10–13 | Zyklen und Verdopplung, Banden auswerten |
+| 23 ✓ | `oekologische-nische` | Umweltfaktoren und ökologische Nische | 7–13 | Toleranzkurve, Konkurrenz, physiologische und ökologische Potenz |
+| 24 ✓ | `gentechnik` | PCR und Gelelektrophorese | 10–13 | Zyklen und Verdopplung, Banden auswerten |
 | 25 | `genregulation` | Genregulation bei Bakterien | 11–13 | Lac- und Trp-Operon |
 | 26 | `artbildung` | Artbildung | 10–13 | Trennung, Isolation, Auffächerung |
 | 27 | `verwandtschaft` | Stammbäume und Verwandtschaft | 10–13 | DNA-Unterschiede zählen, Stammbaum aufstellen, Homologie und Analogie |
