@@ -341,7 +341,21 @@ export const biologie: Subject = {
         ]),
         topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
           // Nr. 24
-          planned('gentechnik', L('PCR und Gelelektrophorese', 'PCR and gel electrophoresis'), [10, 13]),
+          {
+            id: 'gentechnik',
+            status: 'ready',
+            slug: L('pcr-und-gelelektrophorese', 'pcr-and-gel-electrophoresis'),
+            title: L('PCR und Gelelektrophorese', 'PCR and gel electrophoresis'),
+            summary: L(
+              'Vervielfältige einen DNA-Abschnitt Zyklus für Zyklus, schneide DNA mit Enzymen, lass Banden im Gel laufen und vergleiche genetische Fingerabdrücke. Mit Aufgaben.',
+              'Copy a DNA section cycle by cycle, cut DNA with enzymes, run bands through a gel and compare genetic fingerprints. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['PCR', 'Polymerase-Kettenreaktion', 'Gelelektrophorese', 'Primer', 'Thermocycler', 'DNA-Polymerase', 'Nukleotide', 'Restriktionsenzym', 'EcoRI', 'klebrige Enden', 'Agarose', 'Banden', 'Größenmarker', 'genetischer Fingerabdruck', 'STR', 'Gentechnik'],
+              ['PCR', 'polymerase chain reaction', 'gel electrophoresis', 'primer', 'thermocycler', 'DNA polymerase', 'nucleotides', 'restriction enzyme', 'EcoRI', 'sticky ends', 'agarose', 'bands', 'size marker', 'genetic fingerprint', 'STR', 'genetic engineering'],
+            ),
+          },
           // Nr. 25
           planned('genregulation', L('Genregulation bei Bakterien', 'Gene regulation in bacteria'), [11, 13]),
         ]),
