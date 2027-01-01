@@ -25,6 +25,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
           code: "MNT1",
           title: L("MNT 5/6: Die Vielfalt der Lebewesen", "MNT 5/6: the diversity of living things"),
           summary: L("Lebewesen Gruppen zuordnen und von Unbelebtem abgrenzen.", "Sorting living things into groups and telling them apart from non-living ones."),
+          simulations: ["bestimmen"],
         },
         {
           code: "MNT2",
@@ -47,6 +48,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT2.3",
               title: L("Pflanzenfamilien und Bedeutung", "Plant families and importance"),
               summary: L("Pflanzen nach Merkmalen in Familien ordnen; Bedeutung für Natur und Mensch.", "Grouping plants into families; importance for nature and people."),
+              simulations: ["bestimmen"],
             },
           ],
         },

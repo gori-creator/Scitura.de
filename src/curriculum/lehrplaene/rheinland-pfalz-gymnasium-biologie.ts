@@ -47,7 +47,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "TF4.1",
               title: L("Lebensräume und Nahrungsbeziehungen", "Habitats and food relationships"),
               summary: L("Nahrungsketten und -netze, Räuber und Beute, Angepasstheit und Arten bestimmen.", "Food chains and webs, predator and prey, adaptation and identifying species."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "bestimmen"],
             },
             {
               code: "TF4.2",
@@ -99,7 +99,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF1",
           title: L("Themenfeld 1: Vielfalt", "Topic field 1: diversity"),
           summary: L("Kennzeichen des Lebendigen, Systematik und Artenkenntnis, Biodiversität.", "Characteristics of life, classification and species knowledge, biodiversity."),
-          simulations: ["biodiversitaet"],
+          simulations: ["biodiversitaet", "bestimmen"],
         },
         {
           code: "TF2",

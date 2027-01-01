@@ -55,7 +55,8 @@
                 "en": "Structure, reproduction and importance of seed plants, germination experiments. Optional: herbarium and identification key."
               },
               "simulations": [
-                "bluetenpflanzen"
+                "bluetenpflanzen",
+                "bestimmen"
               ]
             },
             {
@@ -255,8 +256,9 @@
                 "de": "Arten bestimmen; Bau, Fortpflanzung und Bedeutung der Insekten. Optional: weitere Wirbellose, Parasiten und Symbionten.",
                 "en": "Identifying species; structure, reproduction and importance of insects. Optional: other invertebrates, parasites and symbionts."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "2.1.2",

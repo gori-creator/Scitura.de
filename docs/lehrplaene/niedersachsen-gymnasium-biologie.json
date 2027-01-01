@@ -212,8 +212,9 @@
                 "de": "Arten einer ausgewählten Gruppe kennen; Angepasstheit von Lebewesen an die Jahreszeiten und an ihre Lebensweise.",
                 "en": "Knowing species of a selected group; adaptedness of living things to the seasons and their way of life."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "FW7.3",
@@ -446,8 +447,9 @@
             "de": "Arten nach Ähnlichkeiten im Körperbau in ein gestuftes System einordnen.",
             "en": "Arranging species in a hierarchical system according to similarities in body structure."
           },
-          "simulations": [],
-          "luecke": "Bestimmen und Ordnen"
+          "simulations": [
+            "bestimmen"
+          ]
         }
       ],
       "note": {

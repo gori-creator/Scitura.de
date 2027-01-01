@@ -496,6 +496,22 @@ export const biologie: Subject = {
               ['food web', 'food chain', 'producer', 'consumer', 'decomposer', 'trophic level', 'energy flow', 'matter cycle', 'pyramid of energy', 'pyramid of biomass', 'pyramid of numbers', 'ecosystem', 'forest', 'lake', 'meadow', 'predator', 'prey', 'ecology'],
             ),
           },
+          // Nr. 32
+          {
+            id: 'bestimmen',
+            status: 'ready',
+            slug: L('bestimmen-und-ordnen', 'identifying-and-classifying'),
+            title: L('Bestimmen und Ordnen', 'Identifying and classifying'),
+            summary: L(
+              'Bestimme kleine Tiere und Baumblätter mit Ja-Nein-Fragen, baue einen eigenen Schlüssel, ordne Tiere nach verschiedenen Merkmalen und vergleiche Arten vom Reich bis zur Art. Mit Aufgaben.',
+              'Identify small animals and tree leaves with yes-no questions, build your own key, sort animals by different features and compare species from kingdom to species. With tasks.',
+            ),
+            grades: [5, 12],
+            keywords: L(
+              ['Bestimmungsschlüssel', 'dichotomer Schlüssel', 'Bestimmen', 'Ordnen', 'Systematik', 'Artenkenntnis', 'Laubbäume', 'Nadelbäume', 'Blattform', 'Insekten', 'Spinnentiere', 'Wirbellose', 'Wirbeltiere', 'Art', 'Gattung', 'Familie', 'Klasse', 'Stamm', 'Reich', 'Doppelname', 'Linné', 'Verwandtschaft'],
+              ['identification key', 'dichotomous key', 'identifying', 'classification', 'taxonomy', 'trees', 'conifers', 'leaf shape', 'insects', 'arachnids', 'invertebrates', 'vertebrates', 'species', 'genus', 'family', 'class', 'phylum', 'kingdom', 'binomial name', 'Linnaeus', 'relationship'],
+            ),
+          },
           // Nr. 29
           {
             id: 'biodiversitaet',

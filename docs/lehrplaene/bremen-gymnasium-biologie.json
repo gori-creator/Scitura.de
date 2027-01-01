@@ -41,8 +41,9 @@
                 "de": "Bedingungen für das Vorkommen von Lebewesen benennen und die Vielfalt ordnen.",
                 "en": "Naming the conditions under which living things occur and putting their diversity in order."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "1.2",
@@ -255,7 +256,8 @@
                 "en": "Comparing invertebrates, vertebrates and flowering plants; how an identification key is built."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "bestimmen"
               ]
             },
             {

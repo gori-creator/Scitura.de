@@ -150,7 +150,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A3.3",
               title: L("Angepasstheit, Artbildung und Verwandtschaft", "Adaptation, speciation and relationships"),
               summary: L("Anpassungen vergleichen, Artbildung, Stammbäume und Systematik.", "Comparing adaptations, speciation, family trees and classification."),
-              simulations: ["artbildung", "verwandtschaft"],
+              simulations: ["artbildung", "verwandtschaft", "bestimmen"],
             },
             {
               code: "A3.4",
@@ -181,7 +181,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A4.3",
               title: L("Artenkenntnis, Biodiversität und Naturschutz", "Species knowledge, biodiversity and conservation"),
               summary: L("Heimische Arten kennen und Vielfalt schützen.", "Knowing native species and protecting diversity."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "bestimmen"],
             },
             {
               code: "A4.4",

@@ -83,7 +83,8 @@
                 "en": "Food chains and webs, predator and prey, adaptation and identifying species."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "bestimmen"
               ]
             },
             {
@@ -194,7 +195,8 @@
             "en": "Characteristics of life, classification and species knowledge, biodiversity."
           },
           "simulations": [
-            "biodiversitaet"
+            "biodiversitaet",
+            "bestimmen"
           ]
         },
         {

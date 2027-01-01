@@ -153,8 +153,9 @@
             "de": "Pflanzen bestimmen, Umweltfaktoren messen und intensive mit extensiver Bewirtschaftung vergleichen.",
             "en": "Identifying plants, measuring environmental factors and comparing intensive with extensive land use."
           },
-          "simulations": [],
-          "luecke": "Biodiversität und Naturschutz"
+          "simulations": [
+            "bestimmen"
+          ]
         }
       ],
       "note": {
@@ -348,7 +349,8 @@
             "en": "Measuring abiotic factors, identifying species, the food web and human influences."
           },
           "simulations": [
-            "nahrungsnetz"
+            "nahrungsnetz",
+            "bestimmen"
           ]
         }
       ],
@@ -948,7 +950,8 @@
               },
               "simulations": [
                 "verwandtschaft",
-                "evolution-mensch"
+                "evolution-mensch",
+                "bestimmen"
               ]
             },
             {

@@ -64,6 +64,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.5.1",
               title: L("Merkmale von Tieren und Pflanzen", "Characteristics of animals and plants"),
               summary: L("Merkmale des Lebens, Körperbau, Fortpflanzung, Entwicklung und Verhalten; Arten mit einfachen Hilfen bestimmen.", "Signs of life, body structure, reproduction, development and behaviour; identifying species with simple keys."),
+              simulations: ["bestimmen"],
             },
             {
               code: "3.5.2",
@@ -192,7 +193,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1",
               title: L("Gliederung eines Ökosystems und Umweltfaktoren", "Structure of an ecosystem and environmental factors"),
               summary: L("Belebte und unbelebte Faktoren, Konkurrenz, Symbiose und Parasitismus; Arten bestimmen und im Gelände untersuchen.", "Living and non-living factors, competition, symbiosis and parasitism; identifying species and fieldwork."),
-              simulations: ["oekologische-nische"],
+              simulations: ["oekologische-nische", "bestimmen"],
             },
             {
               code: "3.2.2",

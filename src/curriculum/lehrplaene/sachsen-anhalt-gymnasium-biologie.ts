@@ -87,6 +87,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K4.3",
               title: L("Pflanzen bestimmen und einordnen", "Identifying and classifying plants"),
               summary: L("Samenpflanzen nach Merkmalen bestimmen.", "Identifying seed plants by their features."),
+              simulations: ["bestimmen"],
             },
           ],
         },

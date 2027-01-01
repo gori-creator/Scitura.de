@@ -30,6 +30,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "1.1",
               title: L("Vielfalt ordnen", "Classifying diversity"),
               summary: L("Bedingungen für das Vorkommen von Lebewesen benennen und die Vielfalt ordnen.", "Naming the conditions under which living things occur and putting their diversity in order."),
+              simulations: ["bestimmen"],
             },
             {
               code: "1.2",
@@ -128,7 +129,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.1",
               title: L("Artenkenntnis und Biodiversität", "Species knowledge and biodiversity"),
               summary: L("Wirbellose, Wirbeltiere und Blütenpflanzen vergleichen; Aufbau eines Bestimmungsschlüssels.", "Comparing invertebrates, vertebrates and flowering plants; how an identification key is built."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "bestimmen"],
             },
             {
               code: "2.2",

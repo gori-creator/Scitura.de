@@ -11699,6 +11699,12 @@ Zweig `bilder/r225-<lauf>`, Steckbrief `docs/biologie/steckbriefe/evolution-mens
 
 **Titelbild** `evolution-mensch.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a wide branching bush with five friendly stylised hominin skulls in side view at different branch tips, only one branch reaching the top edge, a teardrop-shaped stone hand axe in front, warm savannah colours, no people, no text
 
+## Runde 226 · Biologie: Titelbild für `bestimmen` · offen (01.01.2027)
+
+Zweig `bilder/r226-<lauf>`, Steckbrief `docs/biologie/steckbriefe/bestimmen.md`. Alle Tierfotos sind vorhanden, die Blätter zeichnet die Simulation selbst. Es fehlt nur das Titelbild.
+
+**Titelbild** `bestimmen.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a branching wooden path seen from above that splits twice like a decision tree, at its ends an oak leaf with round lobes, a maple leaf with pointed lobes, a red ladybird with black spots and a brown snail with a shell, a magnifying glass lying at the start of the path, fresh green meadow colours, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

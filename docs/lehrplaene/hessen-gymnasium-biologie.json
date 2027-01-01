@@ -54,7 +54,8 @@
                 "en": "Species concept, extinction, sorting into kingdoms and vertebrate classes, fossils."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "bestimmen"
               ]
             }
           ]
@@ -139,7 +140,8 @@
             "en": "Germination, organs, photosynthesis as a word equation, flowers, pollination, fruits and identification."
           },
           "simulations": [
-            "bluetenpflanzen"
+            "bluetenpflanzen",
+            "bestimmen"
           ]
         }
       ],

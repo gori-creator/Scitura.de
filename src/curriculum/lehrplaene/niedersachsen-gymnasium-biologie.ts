@@ -103,6 +103,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW7.2",
               title: L("Artenkenntnis und Jahreszeiten", "Knowing species and the seasons"),
               summary: L("Arten einer ausgewählten Gruppe kennen; Angepasstheit von Lebewesen an die Jahreszeiten und an ihre Lebensweise.", "Knowing species of a selected group; adaptedness of living things to the seasons and their way of life."),
+              simulations: ["bestimmen"],
             },
             {
               code: "FW7.3",
@@ -208,6 +209,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
           code: "FW8",
           title: L("Geschichte und Verwandtschaft", "History and relationships"),
           summary: L("Arten nach Ähnlichkeiten im Körperbau in ein gestuftes System einordnen.", "Arranging species in a hierarchical system according to similarities in body structure."),
+          simulations: ["bestimmen"],
         },
       ],
     },

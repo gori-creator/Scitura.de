@@ -34,8 +34,9 @@
             "de": "Lebewesen Gruppen zuordnen und von Unbelebtem abgrenzen.",
             "en": "Sorting living things into groups and telling them apart from non-living ones."
           },
-          "simulations": [],
-          "luecke": "Kennzeichen des Lebendigen"
+          "simulations": [
+            "bestimmen"
+          ]
         },
         {
           "code": "MNT2",
@@ -86,8 +87,9 @@
                 "de": "Pflanzen nach Merkmalen in Familien ordnen; Bedeutung für Natur und Mensch.",
                 "en": "Grouping plants into families; importance for nature and people."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             }
           ]
         },

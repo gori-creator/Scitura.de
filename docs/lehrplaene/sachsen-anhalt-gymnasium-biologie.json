@@ -178,8 +178,9 @@
                 "de": "Samenpflanzen nach Merkmalen bestimmen.",
                 "en": "Identifying seed plants by their features."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             }
           ]
         }

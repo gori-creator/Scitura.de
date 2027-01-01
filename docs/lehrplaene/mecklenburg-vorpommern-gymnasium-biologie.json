@@ -196,8 +196,9 @@
                 "de": "Merkmale wichtiger Familien, Nackt- und Bedecktsamer, Bestimmungsübungen, Nutzung und Züchtung.",
                 "en": "Features of important families, gymnosperms and angiosperms, identification, use and breeding."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "6.1.3",
@@ -687,8 +688,9 @@
                 "de": "Natürliche und vom Menschen geprägte Ökosysteme, Exkursion, Artenkenntnis und Datenerfassung.",
                 "en": "Natural and human-shaped ecosystems, field trip, species identification and data collection."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "9.1.2",

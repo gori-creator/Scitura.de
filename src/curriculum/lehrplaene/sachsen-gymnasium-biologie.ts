@@ -116,6 +116,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.3",
               title: L("Pflanzenfamilien und Herbarium", "Plant families and herbarium"),
               summary: L("Kreuz-, Lippen- und Schmetterlingsblütler untersuchen, mit Schlüssel bestimmen und ein Herbar anlegen.", "Examining three flowering plant families, identifying with a key and making a herbarium."),
+              simulations: ["bestimmen"],
             },
           ],
         },
@@ -140,6 +141,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB3",
           title: L("LB 3: Systematisierung", "Area 3: systematic review"),
           summary: L("Wirbellose und Wirbeltiere nach Skelett, Atmungsorganen und Fortpflanzung vergleichen.", "Comparing invertebrates and vertebrates by skeleton, respiratory organs and reproduction."),
+          simulations: ["bestimmen"],
         },
         {
           code: "LB4",
@@ -339,7 +341,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.1",
               title: L("Bestimmen, Herbarisieren und Blüte", "Identification, herbarium and flower"),
               summary: L("Pflanzenfamilien bestimmen; Blütenbau, Bestäubung, Fruchtbildung und Samenverbreitung.", "Identifying plant families; flower structure, pollination, fruit formation and seed dispersal."),
-              simulations: ["bluetenpflanzen"],
+              simulations: ["bluetenpflanzen", "bestimmen"],
             },
             {
               code: "LB1.2",
@@ -624,6 +626,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               title: L("Ökologische Exkursion", "Ecology field trip"),
               summary: L("Abiotische Faktoren messen, Arten bestimmen und den Zustand eines Ökosystems einschätzen.", "Measuring abiotic factors, identifying species and assessing an ecosystem."),
               method: true,
+              simulations: ["bestimmen"],
             },
           ],
         },
