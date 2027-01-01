@@ -267,8 +267,9 @@
                 "de": "Ringelwürmer, Spinnen, Krebse, Weichtiere, Biodiversität und Neozoen.",
                 "en": "Annelids, spiders, crustaceans, molluscs, biodiversity and introduced species."
               },
-              "simulations": [],
-              "luecke": "Wirbellose Tiere"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "K3.2",
@@ -321,7 +322,8 @@
                 "en": "Respiratory system, breathing rate and energy release by cellular respiration."
               },
               "simulations": [
-                "atmung"
+                "atmung",
+                "zellatmung"
               ]
             },
             {
@@ -535,8 +537,9 @@
                 "de": "Bedeutung des Waldes, Biodiversität, Neobiota und Nachhaltigkeit.",
                 "en": "Importance of forests, biodiversity, introduced species and sustainability."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         }
@@ -760,8 +763,9 @@
                 "de": "Mitochondrium, Teilschritte, ATP und Redoxreaktionen. Auf erhöhtem Niveau zusätzlich: Milchsäuregärung, Modell der Atmungskette, Tracer-Methode.",
                 "en": "Mitochondrion, stages, ATP and redox reactions. Advanced level also: lactic fermentation, respiratory chain model, tracer method."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "K1.4",

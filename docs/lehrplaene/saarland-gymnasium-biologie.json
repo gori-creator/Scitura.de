@@ -390,7 +390,8 @@
                 "en": "Leaves as the site of photosynthesis, making nutrients with light, respiration in plants."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             }
           ]
@@ -429,8 +430,9 @@
                 "de": "Leben im Bienenstaat, Bedrohung und Schutz von Insekten.",
                 "en": "Life in a bee colony, threats to insects and their protection."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -469,8 +471,9 @@
                 "de": "Lebewesen im Mischwald, Stockwerke und Bedrohung des Waldes.",
                 "en": "Organisms in mixed forest, its layers and threats to it."
               },
-              "simulations": [],
-              "luecke": "Ökosystem Wald"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         }
@@ -1236,8 +1239,9 @@
                 "de": "Zellatmung und ATP. Im Leistungskurs zusätzlich: Nährstoffspaltung und Gärung.",
                 "en": "Cellular respiration and ATP. Advanced course also: digestion of nutrients and fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "S.3",
@@ -1276,8 +1280,9 @@
                 "de": "Kopplung von Auf- und Abbau im Kohlenstoffkreislauf.",
                 "en": "Coupling of build-up and breakdown in the carbon cycle."
               },
-              "simulations": [],
-              "luecke": "Stoffkreisläufe"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         }
@@ -1356,8 +1361,9 @@
                 "de": "Einflüsse des Menschen, Erhaltung und Biodiversität. Im Leistungskurs zusätzlich: eigene Handlungsmöglichkeiten.",
                 "en": "Human influence, conservation and biodiversity. Advanced course also: personal options for action."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -1383,7 +1389,8 @@
                 "en": "Biodiversity, adaptation, selection and building blocks of the theory."
               },
               "simulations": [
-                "selektion"
+                "selektion",
+                "biodiversitaet"
               ]
             },
             {

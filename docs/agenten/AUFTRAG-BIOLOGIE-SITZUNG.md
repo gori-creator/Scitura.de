@@ -33,20 +33,20 @@ Die Klassenstufen sind geschätzt und werden in Phase 3 geprüft.
 
 | Nr. | ID | Titel | Klasse | Kern der Simulation |
 |---|---|---|---|---|
-| 1 | `zelle-mikroskop` | Zellen unter dem Mikroskop | 5–11 | Scharf stellen und vergrößern; Tier-, Pflanzen- und Bakterienzelle vergleichen; Organellen und Aufgaben |
-| 2 | `osmose` | Osmose: Wasser wandert durch die Membran | 9–12 | Konzentrationen einstellen; Zwiebelzelle (Plasmolyse) und rotes Blutkörperchen vergleichen |
-| 3 | `enzyme` | Enzyme | 9–12 | Schlüssel-Schloss-Modell; Temperatur, pH-Wert und Substratmenge; Hemmung als Vertiefung |
-| 4 | `fotosynthese-faktoren` | Fotosynthese: Licht, CO₂ und Temperatur | 7–12 | Messreihen, begrenzender Faktor, Lichtkompensationspunkt |
-| 5 | `herz-kreislauf` | Herz und Blutkreislauf | 5–10 | Herzzyklus mit Klappen und Druck, Körper- und Lungenkreislauf, Puls bei Belastung |
-| 6 | `mitose` | Mitose und Zellzyklus | 9–12 | Phasen Schritt für Schritt, Chromosomen zählen |
-| 7 | `meiose` | Meiose | 9–12 | Reduktions- und Äquationsteilung, Neukombination, Vergleich mit der Mitose |
-| 8 | `mendel` | Mendelsche Regeln | 9–12 | Kreuzungsschema, Zufall gegen erwartetes Verhältnis, dihybrid als Vertiefung |
-| 9 | `dna-replikation` | DNA: Aufbau und Verdopplung | 9–12 | Basenpaarung selbst legen, Replikation Schritt für Schritt |
-| 10 | `proteinbiosynthese` | Vom Gen zum Protein | 9–12 | Transkription, Translation mit Code-Sonne, Mutationen und ihre Folgen |
-| 11 | `aktionspotenzial` | Nervenzelle: Ruhe- und Aktionspotenzial | 11–13 | Ionenkanäle und Spannungskurve gekoppelt, Schwelle, Refraktärzeit |
-| 12 | `synapse` | Synapse | 9–13 | Übertragung Schritt für Schritt, Verrechnung, Wirkung von Giften |
-| 13 | `selektion` | Natürliche Selektion | 9–13 | Variation, Selektion und Zufall über Generationen, Häufigkeiten im Diagramm |
-| 14 | `raeuber-beute` | Räuber und Beute | 7–13 | Population im Lebensraum und Kurven gekoppelt, Lotka-Volterra-Regeln und Grenzen des Modells |
+| 1 ✓ | `zelle-mikroskop` | Zellen unter dem Mikroskop | 5–11 | Scharf stellen und vergrößern; Tier-, Pflanzen- und Bakterienzelle vergleichen; Organellen und Aufgaben |
+| 2 ✓ | `osmose` | Osmose: Wasser wandert durch die Membran | 9–12 | Konzentrationen einstellen; Zwiebelzelle (Plasmolyse) und rotes Blutkörperchen vergleichen |
+| 3 ✓ | `enzyme` | Enzyme | 9–12 | Schlüssel-Schloss-Modell; Temperatur, pH-Wert und Substratmenge; Hemmung als Vertiefung |
+| 4 ✓ | `fotosynthese-faktoren` | Fotosynthese: Licht, CO₂ und Temperatur | 7–12 | Messreihen, begrenzender Faktor, Lichtkompensationspunkt |
+| 5 ✓ | `herz-kreislauf` | Herz und Blutkreislauf | 5–10 | Herzzyklus mit Klappen und Druck, Körper- und Lungenkreislauf, Puls bei Belastung |
+| 6 ✓ | `mitose` | Mitose und Zellzyklus | 9–12 | Phasen Schritt für Schritt, Chromosomen zählen |
+| 7 ✓ | `meiose` | Meiose | 9–12 | Reduktions- und Äquationsteilung, Neukombination, Vergleich mit der Mitose |
+| 8 ✓ | `mendel` | Mendelsche Regeln | 9–12 | Kreuzungsschema, Zufall gegen erwartetes Verhältnis, dihybrid als Vertiefung |
+| 9 ✓ | `dna-replikation` | DNA: Aufbau und Verdopplung | 9–12 | Basenpaarung selbst legen, Replikation Schritt für Schritt |
+| 10 ✓ | `proteinbiosynthese` | Vom Gen zum Protein | 9–12 | Transkription, Translation mit Code-Sonne, Mutationen und ihre Folgen |
+| 11 ✓ | `aktionspotenzial` | Nervenzelle: Ruhe- und Aktionspotenzial | 11–13 | Ionenkanäle und Spannungskurve gekoppelt, Schwelle, Refraktärzeit |
+| 12 ✓ | `synapse` | Synapse | 9–13 | Übertragung Schritt für Schritt, Verrechnung, Wirkung von Giften |
+| 13 ✓ | `selektion` | Natürliche Selektion | 9–13 | Variation, Selektion und Zufall über Generationen, Häufigkeiten im Diagramm |
+| 14 ✓ | `raeuber-beute` | Räuber und Beute | 7–13 | Population im Lebensraum und Kurven gekoppelt, Lotka-Volterra-Regeln und Grenzen des Modells |
 
 **Warum diese Reihenfolge:** Zelle und Membran zuerst, weil Osmose, Nervenzelle und Synapse darauf aufbauen. Nr. 3 bis 5 bringen früh Themen für die Sekundarstufe I. Danach folgt die Genetik in der Reihenfolge des Verstehens: Chromosomen (6, 7), Vererbung (8), DNA (9), Protein (10). Neurobiologie, Evolution und Ökologie runden die Welle ab, damit jeder große Bereich vertreten ist. Je PR eine bis zwei Simulationen.
 
@@ -76,6 +76,27 @@ Nur Themen, die in praktisch jedem Lehrplan stehen. Es baut die Leitung (Sitzung
 | 27 ✓ | `verwandtschaft` | Stammbäume und Verwandtschaft | 10–13 | DNA-Unterschiede zählen, Stammbaum aufstellen, Homologie und Analogie |
 
 Bilderrunden: ab 209, je Simulation eine.
+
+## Welle 3 (Auftrag von Louis, 01.01.2027)
+
+Es baut Sitzung I. Auswahl: alle Themen ohne Simulation, die mindestens zehn Länder verlangen (`docs/lehrplaene/BIOLOGIE-UEBERSICHT.md`), in dieser Reihenfolge. Steckbrief je Simulation in `docs/biologie/steckbriefe/`, Zuordnung zu den Ländern gleich mit dem Bau. Je Simulation ein PR, höchstens vier offen.
+
+| Nr. | ID | Titel | Klasse | Länder | Kern der Simulation |
+|---|---|---|---|---|---|
+| 28 ✓ | `zellatmung` | Zellatmung und Gärung | 9–13 | 16 | Mitochondrium, vier Schritte mit Energiebilanz, mit und ohne Sauerstoff, Hefeversuch (Überblick und Wortgleichung stehen in `zellatmung-fotosynthese`) |
+| 29 ✓ | `biodiversitaet` | Artenvielfalt und Naturschutz | 5–13 | 16 | Arten zählen auf Probeflächen, Vielfalt vergleichen, Lebensräume verbinden, eingewanderte Arten |
+| 30 | `zyklus` | Pubertät, Zyklus und Schwangerschaft | 5–10 | 15 | Hormone und Zyklus als Kurve, Befruchtung, Entwicklung vor der Geburt; sachlich, nur schematische Zeichnungen |
+| 31 | `evolution-mensch` | Evolution des Menschen | 7–13 | 15 | Zeitstrahl der Funde, Schädel und Becken vergleichen, Ausbreitung, verzweigter Stammbusch statt Leiter |
+| 32 | `bestimmen` | Bestimmen und Ordnen | 5–10 | 12 | Bestimmungsschlüssel benutzen und selbst bauen, Verwandtschaft oder Ähnlichkeit |
+| 33 | `verhalten` | Verhalten bei Tieren | 5–13 | 12 | Angeboren oder erlernt, Konditionierung, Prägung, Kosten und Nutzen |
+| 34 | `wirbeltiere` | Die fünf Wirbeltierklassen | 5–6 | 11 | Haut, Atmung, Fortpflanzung und Körpertemperatur vergleichen |
+| 35 | `angepasstheit` | Leben im Winter, in der Wüste und im Wasser | 5–13 | 11 | Überwintern, Wärmehaushalt und Körpergröße, Wasser sparen; ohne Zweckdeutung |
+| 36 | `gehirn-lernen` | Gehirn und Lernen | 7–13 | 11 | Bereiche des Gehirns, Reflex und Reaktion, Gedächtnis, Lernkurve |
+| 37 | `stress-hormone` | Hormone und Stress | 7–13 | 11 | Schnelle und langsame Stressreaktion, Nerven und Hormone im Vergleich, Regelkreis |
+| 38 | `haustiere` | Vom Wolf zum Hund: Züchtung | 5–7 | 10 | Auslese durch den Menschen über Generationen, Haus- und Wildtier, Haltung |
+| 39 | `kennzeichen-lebendiges` | Was lebt? | 5–9 | 10 | Kennzeichen des Lebendigen an Lebewesen, Kerze, Roboter und Samen prüfen |
+
+Titel und Klassenstufen sind Entwürfe. Nächste Themen danach (sechs bis acht Länder): Insekten, Humangenetik und Stammbaum, Ernährung, Reaktionen der Fotosynthese, Epigenetik, Mutation. Verhütung, Sucht und Infektionskrankheiten erst nach Durchsicht durch eine Lehrkraft.
 
 ## Regeln für Biologie
 

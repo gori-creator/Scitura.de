@@ -358,6 +358,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.5",
               title: L("Zellatmung und Vergleich", "Cellular respiration and comparison"),
               summary: L("Mitochondrien, Gleichung und Nachweise der Zellatmung; Assimilation und Dissimilation vergleichen.", "Mitochondria, equation and evidence of respiration; comparing assimilation and dissimilation."),
+              simulations: ["zellatmung"],
             },
           ],
         },
@@ -562,11 +563,13 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.3",
               title: L("Zellatmung", "Cellular respiration"),
               summary: L("Mitochondrium, Glykolyse, Citratzyklus, Atmungskette und Energiebilanz.", "Mitochondrion, glycolysis, citric acid cycle, respiratory chain and energy balance."),
+              simulations: ["zellatmung"],
             },
             {
               code: "LB2.4",
               title: L("Chemosynthese und Gärung (Leistungskurs)", "Chemosynthesis and fermentation (advanced)"),
               summary: L("Nur im Leistungskurs: Stickstoffbakterien, Milchsäure- und alkoholische Gärung im Vergleich zur Atmung.", "Advanced course only: nitrifying bacteria, lactic and alcoholic fermentation compared with respiration."),
+              simulations: ["zellatmung"],
             },
             {
               code: "LB2.5",
@@ -609,6 +612,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB3.5",
               title: L("Schutz, Management und Nachhaltigkeit", "Protection, management and sustainability"),
               summary: L("Naturschutz, Klimawandel, Ökosystemmanagement, Schädlingsbekämpfung. Im Leistungskurs zusätzlich: Monokultur, ökologischer Fußabdruck, hormonartige Umweltstoffe.", "Conservation, climate change, ecosystem management, pest control. Advanced course also: monoculture, ecological footprint, endocrine disruptors."),
+              simulations: ["biodiversitaet"],
             },
             {
               code: "LB3.6",

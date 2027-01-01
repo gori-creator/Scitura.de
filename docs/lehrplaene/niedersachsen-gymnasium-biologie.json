@@ -386,7 +386,8 @@
                 "en": "Nutrients are broken down for absorption; cellular respiration releases energy."
               },
               "simulations": [
-                "verdauung"
+                "verdauung",
+                "zellatmung"
               ]
             },
             {
@@ -400,7 +401,8 @@
                 "en": "Producers, consumers, decomposers and food webs; human impact on biodiversity."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "biodiversitaet"
               ]
             }
           ]
@@ -759,8 +761,9 @@
                 "de": "Redoxreaktionen, Teilschritte und Bilanz der Zellatmung, Mitochondrium und chemiosmotische ATP-Bildung.",
                 "en": "Redox reactions, stages and balance of respiration, mitochondrion and chemiosmotic ATP synthesis."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "QP1.3",
@@ -772,8 +775,9 @@
                 "de": "Milchsäure- und alkoholische Gärung unter Sauerstoffmangel.",
                 "en": "Lactic acid and alcoholic fermentation without oxygen."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "QP1.4",
@@ -951,7 +955,8 @@
               },
               "simulations": [
                 "oekologische-nische",
-                "raeuber-beute"
+                "raeuber-beute",
+                "biodiversitaet"
               ]
             },
             {
@@ -991,8 +996,9 @@
                 "de": "Nachhaltige Nutzung von Ressourcen, Erhaltung und Renaturierung.",
                 "en": "Sustainable use of resources, conservation and restoration."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },

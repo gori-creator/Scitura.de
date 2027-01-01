@@ -53,6 +53,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A1.5",
               title: L("Zellatmung", "Cellular respiration"),
               summary: L("Abbau energiereicher Stoffe zur Energiegewinnung.", "Breaking down energy-rich substances to release energy."),
+              simulations: ["zellatmung"],
             },
             {
               code: "A1.6",
@@ -178,6 +179,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A4.3",
               title: L("Artenkenntnis, Biodiversität und Naturschutz", "Species knowledge, biodiversity and conservation"),
               summary: L("Heimische Arten kennen und Vielfalt schützen.", "Knowing native species and protecting diversity."),
+              simulations: ["biodiversitaet"],
             },
             {
               code: "A4.4",
@@ -226,6 +228,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
           code: "B3",
           title: L("Biodiversität, Nachhaltigkeit und Klimawandel", "Biodiversity, sustainability and climate change"),
           summary: L("Nachhaltigkeitsziele, Naturschutz und Klimafolgen vertiefen.", "Sustainability goals, conservation and climate impacts in depth."),
+          simulations: ["biodiversitaet"],
         },
         {
           code: "B4",
@@ -310,6 +313,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB1.4",
               title: L("Zellatmung und Gärung", "Cellular respiration and fermentation"),
               summary: L("Mitochondrium, Teilschritte mit Bilanzen, alkoholische und Milchsäuregärung.", "Mitochondrion, stages with balances, alcoholic and lactic fermentation."),
+              simulations: ["zellatmung"],
             },
           ],
         },
@@ -364,6 +368,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB3.4",
               title: L("Einfluss des Menschen und Nachhaltigkeit", "Human impact and sustainability"),
               summary: L("Treibhauseffekt, Ökosystemmanagement, hormonartige Stoffe, Fußabdruck und Arterfassung.", "Greenhouse effect, ecosystem management, endocrine disruptors, footprint and species surveys."),
+              simulations: ["biodiversitaet"],
             },
           ],
         },

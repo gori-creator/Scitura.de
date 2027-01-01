@@ -485,8 +485,9 @@
                 "de": "Energiebereitstellung in den Mitochondrien im Überblick, ATP.",
                 "en": "Overview of energy release in mitochondria, ATP."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },
@@ -751,8 +752,9 @@
                 "de": "Zusammenspiel von Licht- und Dunkelreaktion, Zellatmung im Überblick, Blattgewebe mikroskopieren.",
                 "en": "How light-dependent and light-independent reactions link, overview of respiration, microscopy of leaf tissue."
               },
-              "simulations": [],
-              "luecke": "Fotosynthese Reaktionen"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "9.2.3",
@@ -764,8 +766,9 @@
                 "de": "Biodiversität, Naturschutz, Nachhaltigkeit und Folgen des Klimawandels.",
                 "en": "Biodiversity, nature conservation, sustainability and effects of climate change."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         }
@@ -934,8 +937,9 @@
                 "de": "Artenvielfalt, Verlust der Biodiversität und Klimafolgen.",
                 "en": "Species richness, loss of biodiversity and climate impacts."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -1120,8 +1124,9 @@
                 "de": "Mitochondrium, Teilschritte und Bilanz der Zellatmung, alkoholische Gärung. Im Leistungskurs zusätzlich: Abläufe im Detail und Milchsäuregärung.",
                 "en": "Mitochondrion, stages and balance of respiration, alcoholic fermentation. Advanced course also: detailed steps and lactic acid fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },
@@ -1229,7 +1234,8 @@
                 "en": "Competition, ecological niche, parasitism, symbiosis and invasive species. Advanced course also: defence chemicals, camouflage and mimicry."
               },
               "simulations": [
-                "oekologische-nische"
+                "oekologische-nische",
+                "biodiversitaet"
               ]
             },
             {
@@ -1270,8 +1276,9 @@
                 "de": "Schadstoffe, Schädlingsbekämpfung, Treibhauseffekt und Naturschutz. Im Leistungskurs zusätzlich: Eutrophierung, saurer Regen und Nachhaltigkeit.",
                 "en": "Pollutants, pest control, greenhouse effect and conservation. Advanced course also: eutrophication, acid rain and sustainability."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
