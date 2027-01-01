@@ -35,7 +35,8 @@
             "en": "Sorting living things into groups and telling them apart from non-living ones."
           },
           "simulations": [
-            "bestimmen"
+            "bestimmen",
+            "kennzeichen-lebendiges"
           ]
         },
         {
@@ -114,8 +115,9 @@
                 "de": "Klassen zuordnen, Skelette vergleichen, Atmung, Körperbedeckung, Temperatur und Fortpflanzung gegenüberstellen.",
                 "en": "Assigning classes, comparing skeletons, breathing, covering, temperature and reproduction."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "MNT3.2",
@@ -127,8 +129,10 @@
                 "de": "Säugetiere, Fische, Lurche, Kriechtiere und Vögel am Beispiel, mit Modellversuchen.",
                 "en": "Mammals, fish, amphibians, reptiles and birds by example, with model experiments."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "wirbeltiere",
+                "angepasstheit"
+              ]
             },
             {
               "code": "MNT3.3",
@@ -314,7 +318,8 @@
                 "en": "Eye or ear, stimulus–response chain, neuron, learning and staying healthy."
               },
               "simulations": [
-                "auge"
+                "auge",
+                "gehirn-lernen"
               ]
             },
             {
@@ -805,7 +810,8 @@
                 "en": "Advanced only: sliding filament theory, structure of the nervous system, learning and disorders."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "gehirn-lernen"
               ]
             },
             {
@@ -819,7 +825,8 @@
                 "en": "Advanced only: hormone action, blood sugar, stress response, tropisms and plant defences."
               },
               "simulations": [
-                "blutzucker"
+                "blutzucker",
+                "stress-hormone"
               ]
             }
           ]

@@ -46,7 +46,8 @@
                 "en": "Characteristics of life, how biology works, examining and drawing animal and plant cells."
               },
               "simulations": [
-                "zelle-mikroskop"
+                "zelle-mikroskop",
+                "kennzeichen-lebendiges"
               ]
             },
             {
@@ -59,8 +60,9 @@
                 "de": "Wirbeltierklassen vergleichen; Angepasstheiten von Säugetieren und Vögeln, auch am Knochenbau.",
                 "en": "Comparing vertebrate classes; adaptations of mammals and birds, including bone structure."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "IF1.3",
@@ -72,8 +74,9 @@
                 "de": "Wild- und Nutztiere vergleichen, Haltungsformen und Tierschutz bewerten.",
                 "en": "Comparing wild and farm animals, judging husbandry systems and animal welfare."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "IF1.4",
@@ -248,7 +251,8 @@
                 "en": "Abiotic and biotic factors, parasitism, symbiosis and coexistence of species."
               },
               "simulations": [
-                "oekologische-nische"
+                "oekologische-nische",
+                "angepasstheit"
               ]
             },
             {
@@ -473,7 +477,8 @@
                 "en": "Stimulus and response, reflexes, simple models of neuron and synapse."
               },
               "simulations": [
-                "synapse"
+                "synapse",
+                "gehirn-lernen"
               ]
             },
             {
@@ -486,8 +491,9 @@
                 "de": "Wirkungen von Suchtmitteln und Reaktionen des Körpers auf Stress.",
                 "en": "Effects of addictive substances and the body’s response to stress."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "stress-hormone"
+              ]
             }
           ]
         },
@@ -700,8 +706,10 @@
                 "de": "Im Leistungskurs zusätzlich: Hormonwirkung und Verschränkung mit Nerven, zelluläre Lernprozesse und Störungen des Nervensystems.",
                 "en": "Advanced course also: hormone action and interplay with nerves, cellular basis of learning and disorders of the nervous system."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen",
+                "stress-hormone"
+              ]
             }
           ]
         },

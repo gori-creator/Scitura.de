@@ -33,8 +33,10 @@
             "de": "Lebewesen von Unbelebtem unterscheiden, Merkmale des Lebens und Überblick über Wirbeltiere in ihren Lebensräumen (ca. 5 Std.).",
             "en": "Telling living from non-living things, features of life and an overview of vertebrates in their habitats (approx. 5 lessons)."
           },
-          "simulations": [],
-          "luecke": "Kennzeichen des Lebendigen"
+          "simulations": [
+            "wirbeltiere",
+            "kennzeichen-lebendiges"
+          ]
         },
         {
           "code": "5.2",
@@ -46,8 +48,9 @@
             "de": "Körperbau, Anpassungen an das Wasserleben, Kiemenatmung, Ernährung, Fortpflanzung und Schutz der Gewässer (ca. 8 Std.).",
             "en": "Body structure, adaptations to life in water, gill breathing, feeding, reproduction and protecting waters (approx. 8 lessons)."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "5.3",
@@ -59,8 +62,9 @@
             "de": "Schwanz- und Froschlurche, Atmung, Wechselwärme, Metamorphose und Schutz (ca. 7 Std.).",
             "en": "Newts and frogs, breathing, being cold-blooded, metamorphosis and conservation (approx. 7 lessons)."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "5.4",
@@ -72,8 +76,10 @@
             "de": "Anpassungen an das Landleben, Lunge, innere Befruchtung, Eiablage, Überwinterung und Naturschutz (ca. 7 Std.).",
             "en": "Adaptations to life on land, lungs, internal fertilisation, egg laying, overwintering and conservation (approx. 7 lessons)."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere",
+            "angepasstheit"
+          ]
         },
         {
           "code": "5.5",
@@ -85,8 +91,9 @@
             "de": "Körperbau und Fliegen, Gefieder, Vogellunge, Gleichwärme, Ei, Brutpflege, Vogelzug und Haltung (ca. 11 Std.).",
             "en": "Body structure and flight, plumage, bird lung, being warm-blooded, egg, brood care, migration and husbandry (approx. 11 lessons)."
           },
-          "simulations": [],
-          "luecke": "Vogelflug"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "5.6",
@@ -109,8 +116,10 @@
                 "de": "Gemeinsame Merkmale und Vielfalt der Säugetiere, Gebisstypen, artgerechte Haustierhaltung.",
                 "en": "Shared features and diversity of mammals, types of teeth, keeping pets appropriately."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere",
+                "haustiere"
+              ]
             },
             {
               "code": "5.6.2",
@@ -392,8 +401,9 @@
                 "de": "Belebtes und Unbelebtes, Zusammenhang von Zelle, Gewebe, Organ und Organsystem.",
                 "en": "Living and non-living, links between cell, tissue, organ and organ system."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "7.1.2",
@@ -642,7 +652,8 @@
                 "en": "Stimulus and response, reflexes, structure of the nerve cell and the chemical synapse."
               },
               "simulations": [
-                "synapse"
+                "synapse",
+                "gehirn-lernen"
               ]
             },
             {
@@ -1199,8 +1210,9 @@
                 "de": "Im Leistungskurs zusätzlich: neurodegenerative Erkrankungen, Hormondrüsen, Hormonwirkung und Verschränkung mit dem Nervensystem.",
                 "en": "Advanced course also: neurodegenerative diseases, endocrine glands, hormone action and links with the nervous system."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "stress-hormone"
+              ]
             }
           ]
         },

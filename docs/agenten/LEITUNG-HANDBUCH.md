@@ -94,6 +94,8 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - **Sichtbare Vermerke für Lehrkräfte:** „Entwurf“, „Annahme, bitte prüfen“ wirken auf der Seite unfertig. Unsicheres weiter kennzeichnen, aber sachlich: „(Überschrift sinngemäß)“, „(eigene Einteilung; maßgeblich ist der Lehrplan)“, „etwa Klasse 8“. Infoseiten siezen (Lehrkräfte), Simulationen und Lernmaterial duzen (Schülerinnen und Schüler).
 - **Kopfleiste (05.12.2026):** Hauptpunkte nur Fächer, Alle Simulationen, Für Lehrkräfte. Die Zahlenfabrik steht im Menü „Fächer“ unter einem Strich („Lernspiel · Klasse 5–9“), außerdem auf der Startseite und in der Fußleiste. Der Bundesland-Knopf zeigt ab 1100 px den Namen des gewählten Landes (sonst „Bundesland“).
 - **Git-Falle:** Schlägt `git add` mit „pathspec did not match“ fehl und steht `git commit` in derselben Zeile mit `;`, wird trotzdem committet, was schon vorgemerkt war (z. B. ein `git mv`). Danach `git show --stat HEAD` prüfen.
+- **Verlinktes `node_modules`:** In Arbeitsordnern ist `node_modules` oft nur eine Verknüpfung. `git add -A` nahm sie mit (so in #1119), danach scheiterten alle Merges von `main` in anderen Arbeitsordnern. `.gitignore` fängt sie seit #1120 ab; trotzdem gezielt `git add -- src docs tests` verwenden.
+- **Nach dem Erneuern der Referenzbilder** startet der Commit des Automaten keine Prüfung. Danach braucht es einen eigenen Commit mit Inhalt.
 
 ## 7. Simulationen: Maßstab und Fallen
 

@@ -44,8 +44,9 @@
                 "de": "Belebtes und Unbelebtes anhand von Merkmalen unterscheiden.",
                 "en": "Telling living from non-living things by their features."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "NW5.1.2",
@@ -138,8 +139,10 @@
                 "de": "Kennzeichen der Säugetiere, Recherche zu einem Haustier und artgerechte Haltung.",
                 "en": "Features of mammals, research on a pet and appropriate husbandry."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "wirbeltiere",
+                "haustiere"
+              ]
             },
             {
               "code": "NW5.3.2",
@@ -151,8 +154,9 @@
                 "de": "Hund und Katze als Jäger, Rind und Pferd, Züchtung und Folgen der Nutztierhaltung.",
                 "en": "Dogs and cats as hunters, cattle and horses, breeding and effects of livestock farming."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "NW5.3.3",
@@ -251,8 +255,9 @@
                 "de": "Bau des Vogelkörpers für den Flug, Entwicklung und Schutz.",
                 "en": "Bird anatomy for flight, development and protection."
               },
-              "simulations": [],
-              "luecke": "Vogelflug"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "NW6.5.2",
@@ -264,8 +269,9 @@
                 "de": "Leben an Land und im Wasser, Individual- und Stammesentwicklung, Bedrohung.",
                 "en": "Life on land and in water, individual and evolutionary development, threats."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "NW6.5.3",
@@ -277,8 +283,9 @@
                 "de": "Angepasstheiten an das Wasser, Entwicklung und Artenschutz.",
                 "en": "Adaptations to water, development and protection."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             }
           ]
         }
@@ -545,8 +552,9 @@
                 "de": "Hormonelle Stressreaktion und Entspannungstechniken.",
                 "en": "Hormonal stress response and relaxation techniques."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "stress-hormone"
+              ]
             },
             {
               "code": "F.5",
@@ -713,8 +721,9 @@
                 "de": "Veränderung des Gehirns beim Lernen und Lernstress.",
                 "en": "How learning changes the brain, and study stress."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             }
           ]
         },
@@ -1505,8 +1514,9 @@
                 "de": "Im Leistungskurs zusätzlich: Wirkung des Lernens auf Synapsen und Krankheiten des Nervensystems. Fakultativ: Sucht, Emotionen und im Grundkurs auch Nervenkrankheiten.",
                 "en": "Advanced course also: effect of learning on synapses and diseases of the nervous system. Optional: addiction, emotions and, in the basic course, nervous diseases as well."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             },
             {
               "code": "Inf.5",
@@ -1518,8 +1528,9 @@
                 "de": "Im Leistungskurs zusätzlich: vegetatives Nervensystem, Hormone und Stress. Im Grundkurs fakultativ: vegetatives Nervensystem.",
                 "en": "Advanced course also: autonomic nervous system, hormones and stress. Optional in the basic course: autonomic nervous system."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "stress-hormone"
+              ]
             }
           ]
         }

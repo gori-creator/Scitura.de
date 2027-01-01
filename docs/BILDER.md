@@ -9064,3 +9064,105 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung.  Neue Wün
 | `verhalten` | `schnecke` | `src/assets/sims/verhalten/schnecke.webp` (aus `biodiversitaet/schnecke.webp`) | 384 × 384 | Kosten und Nutzen | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `spinne` | `src/assets/sims/verhalten/spinne.webp` (aus `biodiversitaet/spinne.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `walnuss` | `src/assets/sims/verhalten/walnuss.webp` (aus `hebelgesetz/walnuss.webp`, verkleinert) | 352 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+
+## Biologie: Die fünf Wirbeltierklassen (`wirbeltiere`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Der Pinguin ist verkleinert. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 228.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `wirbeltiere` | `amsel` | `src/assets/sims/wirbeltiere/amsel.webp` (aus `bestimmen/amsel.webp`) | 384 × 384 | alle Ansichten außer Frosch | Name als Text |
+| `wirbeltiere` | `delfin` | `src/assets/sims/wirbeltiere/delfin.webp` (aus `bestimmen/delfin.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `fledermaus` | `src/assets/sims/wirbeltiere/fledermaus.webp` (aus `bestimmen/fledermaus.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `forelle` | `src/assets/sims/wirbeltiere/forelle.webp` (aus `bestimmen/forelle.webp`) | 384 × 384 | alle Ansichten außer Frosch | Name als Text |
+| `wirbeltiere` | `grasfrosch` | `src/assets/sims/wirbeltiere/grasfrosch.webp` (aus `bestimmen/grasfrosch.webp`) | 384 × 384 | alle Ansichten | Name als Text |
+| `wirbeltiere` | `hai` | `src/assets/sims/wirbeltiere/hai.webp` (aus `bestimmen/hai.webp`) | 800 × 400 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `hund` | `src/assets/sims/wirbeltiere/hund.webp` (aus `bestimmen/hund.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `igel` | `src/assets/sims/wirbeltiere/igel.webp` (aus `entscheidungsbaum/igel.webp`) | 384 × 384 | alle Ansichten außer Frosch | Name als Text |
+| `wirbeltiere` | `pinguin` | `src/assets/sims/wirbeltiere/pinguin.webp` (aus `entscheidungsbaum/pinguin.webp`) | 237 × 420 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `schnabeltier` | `src/assets/sims/wirbeltiere/schnabeltier.webp` (aus `entscheidungsbaum/schnabeltier.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `strauss` | `src/assets/sims/wirbeltiere/strauss.webp` (aus `entscheidungsbaum/strauss.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `zauneidechse` | `src/assets/sims/wirbeltiere/zauneidechse.webp` (aus `bestimmen/zauneidechse.webp`) | 800 × 400 | alle Ansichten außer Frosch | Name als Text |
+
+## Biologie: Angepasst an Kälte, Wüste und Wasser (`angepasstheit`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die beiden Landschaften sind auf höchstens 1000 px verkleinert. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 229.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `angepasstheit` | `delfin` | `src/assets/sims/angepasstheit/delfin.webp` (aus `wirbeltiere/delfin.webp`) | 384 × 384 | Aufgaben | Name als Text |
+| `angepasstheit` | `igel` | `src/assets/sims/angepasstheit/igel.webp` (aus `wirbeltiere/igel.webp`) | 384 × 384 | Durch den Winter, Winterschlaf, Aufgaben | Name als Text |
+| `angepasstheit` | `pinguin` | `src/assets/sims/angepasstheit/pinguin.webp` (aus `wirbeltiere/pinguin.webp`) | 237 × 420 | Pinguine, Aufgaben | Name als Text |
+| `angepasstheit` | `reh` | `src/assets/sims/angepasstheit/reh.webp` (aus `biodiversitaet/reh.webp`) | 384 × 384 | Durch den Winter, Aufgaben | Name als Text |
+| `angepasstheit` | `storch` | `src/assets/sims/angepasstheit/storch.webp` (aus `biodiversitaet/storch.webp`) | 384 × 384 | Durch den Winter, Aufgaben | Name als Text |
+| `angepasstheit` | `walnuss` | `src/assets/sims/angepasstheit/walnuss.webp` (aus `verhalten/walnuss.webp`) | 352 × 384 | Durch den Winter, Aufgaben | Name als Text |
+| `angepasstheit` | `winterlandschaft` | `src/assets/sims/angepasstheit/winterlandschaft.webp` (aus `solarzelle/winterlandschaft.webp`) | 1000 × 563 | Durch den Winter, Winterschlaf, Groß oder klein? | Name als Text |
+| `angepasstheit` | `wueste` | `src/assets/sims/angepasstheit/wueste.webp` (aus `treibhauseffekt/wueste.webp`) | 1000 × 750 | Wasser sparen, Aufgaben | Name als Text |
+| `angepasstheit` | `zauneidechse` | `src/assets/sims/angepasstheit/zauneidechse.webp` (aus `wirbeltiere/zauneidechse.webp`) | 800 × 400 | Durch den Winter, Aufgaben | Name als Text |
+
+## Biologie: Gehirn und Lernen (`gehirn-lernen`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Bilder sind verkleinert. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 230.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `gehirn-lernen` | `buch` | `src/assets/sims/gehirn-lernen/buch.webp` (aus `auge/buch.webp`) | 360 × 270 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `fahrrad` | `src/assets/sims/gehirn-lernen/fahrrad.webp` (aus `aenderungsrate/fahrrad.webp`) | 420 × 230 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `fussball` | `src/assets/sims/gehirn-lernen/fussball.webp` (aus `3d-modellierung/fussball.webp`) | 256 × 256 | Kachel, bewusste Reaktion, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `hand-haelt` | `src/assets/sims/gehirn-lernen/hand-haelt.webp` (aus `freier-fall/hand-haelt.webp`) | 640 × 384 | Reaktionstest | Name als Text |
+| `gehirn-lernen` | `hand-offen` | `src/assets/sims/gehirn-lernen/hand-offen.webp` (aus `freier-fall/hand-offen.webp`) | 640 × 384 | Reaktionstest | Name als Text |
+| `gehirn-lernen` | `landkarte` | `src/assets/sims/gehirn-lernen/landkarte.webp` (aus `graphen/landkarte.webp`) | 360 × 360 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `luftballon` | `src/assets/sims/gehirn-lernen/luftballon.webp` (aus `ladungen-coulomb/luftballon.webp`) | 240 × 300 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `trompete` | `src/assets/sims/gehirn-lernen/trompete.webp` (aus `rotationskoerper/trompete.webp`) | 360 × 125 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `vogelfeder` | `src/assets/sims/gehirn-lernen/vogelfeder.webp` (aus `kleine-schritte/vogelfeder.webp`) | 360 × 135 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+
+## Biologie: Hormone und Stress (`stress-hormone`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. `koerper` ist ein Ausschnitt ohne Beine. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 231.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `stress-hormone` | `basketball` | `src/assets/sims/stress-hormone/basketball.webp` (aus `parameterkurven/basketball.webp`) | 249 × 249 | Auslöser, Übungsaufgaben | Name als Text |
+| `stress-hormone` | `hund` | `src/assets/sims/stress-hormone/hund.webp` (aus `wissensbasis/hund.webp`) | 384 × 384 | Auslöser, Übungsaufgaben | Name als Text |
+| `stress-hormone` | `koerper` | `src/assets/sims/stress-hormone/koerper.webp` (aus `herz-kreislauf/koerper.webp`) | 432 × 630 | Zwei Wege, Organe, Bremse | Name als Text |
+| `stress-hormone` | `mikrofon` | `src/assets/sims/stress-hormone/mikrofon.webp` (aus `parameterkurven/mikrofon.webp`) | 384 × 384 | Auslöser, Übungsaufgaben | Name als Text |
+| `stress-hormone` | `schluessel` | `src/assets/sims/stress-hormone/schluessel.webp` (aus `synchronisation/schluessel.webp`) | 100 × 300 | Übungsaufgabe Empfänger | Name als Text |
+
+## Biologie: Vom Wolf zum Hund: Züchtung (`haustiere`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die sechs Wildtiere sind Schattenrisse aus den eigenen Fotos mit ergänzten Hörnern, Ohren und Schwänzen. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 232.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `haustiere` | `auerochse` | `src/assets/sims/haustiere/auerochse.webp` (aus `Schattenriss, aus rind`) | 375 × 327 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `bezoarziege` | `src/assets/sims/haustiere/bezoarziege.webp` (aus `Schattenriss, aus ziege`) | 408 × 485 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `dackel` | `src/assets/sims/haustiere/dackel.webp` (aus `artbildung/dackel.webp`) | 512 × 384 | Übungsaufgabe Zuchtziele | Name als Text |
+| `haustiere` | `falbkatze` | `src/assets/sims/haustiere/falbkatze.webp` (aus `Schattenriss, aus katze`) | 366 × 251 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `hund-dunkel` | `src/assets/sims/haustiere/hund-dunkel.webp` (aus `verhalten/hund.webp, umgefärbt`) | 384 × 384 | Hunde züchten, Aufgaben | Name als Text |
+| `haustiere` | `hund-hell` | `src/assets/sims/haustiere/hund-hell.webp` (aus `verhalten/hund.webp, umgefärbt`) | 384 × 384 | Hunde züchten, Aufgaben | Name als Text |
+| `haustiere` | `hund` | `src/assets/sims/haustiere/hund.webp` (aus `verhalten/hund.webp`) | 384 × 384 | Hunde züchten, Wildtier und Haustier, Seit wann, Aufgaben | Name als Text |
+| `haustiere` | `katze` | `src/assets/sims/haustiere/katze.webp` (aus `verhalten/katze.webp`) | 384 × 384 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `pferd` | `src/assets/sims/haustiere/pferd.webp` (aus `artbildung/pferd.webp`) | 512 × 384 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `rind` | `src/assets/sims/haustiere/rind.webp` (aus `treibhauseffekt/kuh.webp`) | 384 × 384 | Wildtier und Haustier, Seit wann, Milch | Name als Text |
+| `haustiere` | `schwein` | `src/assets/sims/haustiere/schwein.webp` (aus `fette/schwein.webp`) | 384 × 384 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `wildpferd` | `src/assets/sims/haustiere/wildpferd.webp` (aus `Schattenriss, aus pferd`) | 405 × 365 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `wildschwein` | `src/assets/sims/haustiere/wildschwein.webp` (aus `Schattenriss, aus schwein`) | 381 × 241 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `wolf` | `src/assets/sims/haustiere/wolf.webp` (aus `Schattenriss, aus hund`) | 367 × 287 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `ziege` | `src/assets/sims/haustiere/ziege.webp` (aus `ziegenproblem/ziege.webp`) | 500 × 500 | Wildtier und Haustier | Name als Text |
+
+## Biologie: Was lebt? Kennzeichen des Lebendigen (`kennzeichen-lebendiges`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Bohnen, Keimling, Topfpflanze, Kieselsteine und Gläser sind gezeichnet. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 233.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `kennzeichen-lebendiges` | `alaunkristall` | `src/assets/sims/kennzeichen-lebendiges/alaunkristall.webp` (aus `kristalle/alaunkristall.webp`) | 512 × 512 | Lebt das?, Reaktion auf Licht, Wachsen, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `auto` | `src/assets/sims/kennzeichen-lebendiges/auto.webp` (aus `leistung/auto.webp, verkleinert`) | 640 × 274 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `eiche` | `src/assets/sims/kennzeichen-lebendiges/eiche.webp` (aus `biodiversitaet/eiche.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `hund` | `src/assets/sims/kennzeichen-lebendiges/hund.webp` (aus `verhalten/hund.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `kerze-aus` | `src/assets/sims/kennzeichen-lebendiges/kerze-aus.webp` (aus `linsen/kerze.webp`) | 540 × 1352 | Atemversuch | Name als Text |
+| `kennzeichen-lebendiges` | `kerze` | `src/assets/sims/kennzeichen-lebendiges/kerze.webp` (aus `wachstumsmodelle/kerze.webp`) | 384 × 640 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `leinsamen` | `src/assets/sims/kennzeichen-lebendiges/leinsamen.webp` (aus `verteilungen/leinsamen.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `lernroboter` | `src/assets/sims/kennzeichen-lebendiges/lernroboter.webp` (aus `halteproblem/lernroboter.webp`) | 512 × 384 | Lebt das?, Reaktion auf Licht, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `pilze` | `src/assets/sims/kennzeichen-lebendiges/pilze.webp` (aus `biodiversitaet/pilze.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `schneckenhaus` | `src/assets/sims/kennzeichen-lebendiges/schneckenhaus.webp` (aus `goldener-schnitt/schneckenhaus.webp`) | 512 × 384 | Lebt das?, Aufgaben | Name als Text |

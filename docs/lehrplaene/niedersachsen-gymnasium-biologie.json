@@ -93,8 +93,9 @@
                 "de": "Energiereiche Nahrung als Voraussetzung für Bewegung und Körperwärme; Körpertemperatur und Beweglichkeit von Tieren.",
                 "en": "Energy-rich food as the basis for movement and body heat; body temperature and how fast animals move."
               },
-              "simulations": [],
-              "luecke": "Ernährung und Nährstoffe"
+              "simulations": [
+                "angepasstheit"
+              ]
             }
           ]
         },
@@ -199,8 +200,9 @@
                 "de": "Individuen einer Art unterscheiden sich; Züchtung durch Auswahl geeigneter Varianten.",
                 "en": "Individuals of a species differ; breeding by selecting suitable variants."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "FW7.2",
@@ -213,7 +215,8 @@
                 "en": "Knowing species of a selected group; adaptedness of living things to the seasons and their way of life."
               },
               "simulations": [
-                "bestimmen"
+                "bestimmen",
+                "angepasstheit"
               ]
             },
             {
@@ -252,8 +255,9 @@
                 "de": "Ähnlichkeiten in der Familie und zwischen Haustieren und Wildformen durch gemeinsame Vorfahren.",
                 "en": "Similarities within families and between domestic animals and wild forms due to common ancestors."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "FW8.2",
@@ -265,8 +269,9 @@
                 "de": "Merkmale von Säugetieren, Vögeln, Reptilien, Amphibien und Fischen.",
                 "en": "Features of mammals, birds, reptiles, amphibians and fish."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             }
           ]
         }
@@ -1044,8 +1049,9 @@
                 "de": "Wirkung von Peptid- und Steroidhormonen und ihre Verknüpfung mit dem Nervensystem.",
                 "en": "Action of peptide and steroid hormones and their link with the nervous system."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "stress-hormone"
+              ]
             },
             {
               "code": "QP4.3",
@@ -1057,8 +1063,9 @@
                 "de": "Neuronale Plastizität als Umbau beim Lernen.",
                 "en": "Neuronal plasticity as remodelling during learning."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             }
           ]
         }

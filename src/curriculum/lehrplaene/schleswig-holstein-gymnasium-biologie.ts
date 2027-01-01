@@ -30,6 +30,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A1.1",
               title: L("Kennzeichen des Lebendigen", "Characteristics of living things"),
               summary: L("Woran man Lebewesen erkennt.", "How living things can be recognised."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "A1.2",
@@ -150,7 +151,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A3.3",
               title: L("Angepasstheit, Artbildung und Verwandtschaft", "Adaptation, speciation and relationships"),
               summary: L("Anpassungen vergleichen, Artbildung, Stammbäume und Systematik.", "Comparing adaptations, speciation, family trees and classification."),
-              simulations: ["artbildung", "verwandtschaft", "bestimmen"],
+              simulations: ["artbildung", "verwandtschaft", "bestimmen", "angepasstheit"],
             },
             {
               code: "A3.4",
@@ -340,6 +341,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB2.3",
               title: L("Sinneszellen, Hormone und Lernen", "Sensory cells, hormones and learning"),
               summary: L("Rezeptorpotenzial, Hormonwirkung, neuronale Plastizität, Störungen und Messverfahren.", "Receptor potential, hormone action, neuronal plasticity, disorders and methods."),
+              simulations: ["gehirn-lernen", "stress-hormone"],
             },
           ],
         },

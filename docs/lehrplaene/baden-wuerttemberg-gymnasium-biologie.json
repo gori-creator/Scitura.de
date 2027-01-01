@@ -59,8 +59,9 @@
             "de": "Bedeutung des Wassers für Lebewesen und die Merkmale der Fische als Angepasstheit an Atmen, Schwimmen und Schweben.",
             "en": "Why water matters for living things, and the features of fish as adaptations for breathing, swimming and buoyancy."
           },
-          "simulations": [],
-          "luecke": "Angepasstheit an den Lebensraum"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "3.1.4",
@@ -97,8 +98,9 @@
                 "de": "Wie Tiere durch das Jahr kommen (Winterschlaf, Kältestarre, Vogelzug) und wie Körperform und Skelett beim Schwimmen und Fliegen Energie sparen.",
                 "en": "How animals get through the year (hibernation, torpor, migration) and how body shape and skeleton save energy in swimming and flying."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "angepasstheit"
+              ]
             }
           ]
         },
@@ -123,8 +125,9 @@
                 "de": "Lebewesen an gemeinsamen Merkmalen erkennen und von Unbelebtem abgrenzen.",
                 "en": "Recognising living things by shared characteristics and distinguishing them from non-living objects."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "3.1.5.2",
@@ -136,8 +139,9 @@
                 "de": "Körperbau und Lebensweise von Säugetieren in menschlicher Obhut vergleichen und Haltungsbedingungen bewerten.",
                 "en": "Comparing body structure and way of life of domestic mammals and judging how they are kept."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "3.1.5.3",
@@ -162,8 +166,9 @@
                 "de": "Die fünf Wirbeltiergruppen nach Merkmalen ordnen, Fortpflanzung und Jungentypen vergleichen, Gefährdung und Schutz der Amphibien.",
                 "en": "Sorting the five vertebrate groups by features, comparing reproduction and types of young, threats to amphibians and their protection."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             }
           ]
         },
@@ -409,7 +414,8 @@
                 "en": "Hormones as messengers, blood sugar regulation, diabetes, the stress response and coping with stress."
               },
               "simulations": [
-                "blutzucker"
+                "blutzucker",
+                "stress-hormone"
               ]
             },
             {
@@ -625,7 +631,8 @@
                 "en": "Biosphere, biotope and community, measuring abiotic factors, indicator species and adaptations."
               },
               "simulations": [
-                "oekologische-nische"
+                "oekologische-nische",
+                "angepasstheit"
               ]
             },
             {
@@ -873,7 +880,8 @@
             "en": "Hormonal control of metabolism and action via membrane or cytoplasmic receptors."
           },
           "simulations": [
-            "blutzucker"
+            "blutzucker",
+            "stress-hormone"
           ]
         },
         {

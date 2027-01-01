@@ -45,8 +45,9 @@
                 "de": "Stoffwechsel, Bewegung, Reizbarkeit, Wachstum und Fortpflanzung.",
                 "en": "Metabolism, movement, response to stimuli, growth and reproduction."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "K1.2",
@@ -58,8 +59,9 @@
                 "de": "Bedeutung von Nutztieren und art- und verhaltensgerechte Haltung.",
                 "en": "Importance of farm animals and species-appropriate keeping."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             }
           ]
         },
@@ -97,8 +99,10 @@
                 "de": "Säugetiere, Vögel, Fische, Lurche und Kriechtiere mit Modellversuchen und Sezieren.",
                 "en": "Mammals, birds, fish, amphibians and reptiles with model experiments and dissection."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "wirbeltiere",
+                "angepasstheit"
+              ]
             },
             {
               "code": "K2.3",
@@ -444,8 +448,9 @@
                 "de": "Reiz und Reaktion, Nervensystemtypen, Gehirnbereiche und Wirkung von Suchtstoffen.",
                 "en": "Stimulus and response, types of nervous system, brain regions and effects of drugs."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             },
             {
               "code": "K1.2",
@@ -472,7 +477,8 @@
                 "en": "Regulation in humans, diabetes, nerves and hormones, avoiding stress."
               },
               "simulations": [
-                "blutzucker"
+                "blutzucker",
+                "stress-hormone"
               ]
             }
           ]
@@ -499,7 +505,8 @@
                 "en": "Levels of organisation, light for plants and temperature for animals."
               },
               "simulations": [
-                "oekologische-nische"
+                "oekologische-nische",
+                "angepasstheit"
               ]
             },
             {
@@ -838,7 +845,9 @@
                 "en": "eA only: photoreceptors, hormone action, stress, reflex and conditioning, sign stimuli, neuronal plasticity."
               },
               "simulations": [
-                "verhalten"
+                "verhalten",
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             }
           ]
@@ -1087,7 +1096,8 @@
                 "en": "Fitness concept, altruism, cost–benefit, sexual selection and coevolution. Advanced level also: climate rules."
               },
               "simulations": [
-                "verhalten"
+                "verhalten",
+                "angepasstheit"
               ]
             },
             {

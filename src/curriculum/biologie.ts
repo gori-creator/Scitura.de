@@ -27,6 +27,24 @@ export const biologie: Subject = {
       description: L('Aufbau der Zelle, Membran und Stofftransport.', 'Cell structure, membranes and transport.'),
       kmk: [],
       topics: [
+        topic('kennzeichen', L('Kennzeichen des Lebendigen', 'Signs of life'), [
+          // Nr. 39
+          {
+            id: 'kennzeichen-lebendiges',
+            status: 'ready',
+            slug: L('was-lebt', 'what-is-alive'),
+            title: L('Was lebt? Kennzeichen des Lebendigen', 'What is alive? Signs of life'),
+            summary: L(
+              'Prüfe Hund, Samen, Kerze, Roboter und Virus an sechs Kennzeichen. Mit Keimungsversuch, Atemversuch, Reaktion auf Licht, Wachsen von Kristall und Pflanze und Aufgaben.',
+              'Check dog, seed, candle, robot and virus against six signs. With a germination test, a respiration test, reaction to light, growth of crystal and plant and tasks.',
+            ),
+            grades: [5, 9],
+            keywords: L(
+              ['Kennzeichen des Lebendigen', 'Kennzeichen der Lebewesen', 'Lebewesen', 'lebendig', 'unbelebt', 'Stoffwechsel', 'Bewegung', 'Wachstum', 'Fortpflanzung', 'Reizbarkeit', 'Zellen', 'Keimung', 'Samen', 'Kerze', 'Roboter', 'Virus', 'Kristall', 'Atmung'],
+              ['signs of life', 'characteristics of life', 'living things', 'alive', 'non-living', 'metabolism', 'movement', 'growth', 'reproduction', 'sensitivity', 'cells', 'germination', 'seed', 'candle', 'robot', 'virus', 'crystal', 'respiration'],
+            ),
+          },
+        ]),
         topic('zellaufbau', L('Aufbau der Zelle', 'Cell structure'), [
           // Nr. 1
           {
@@ -263,6 +281,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('hormone', L('Hormone', 'Hormones'), [
+          // Nr. 37
+          {
+            id: 'stress-hormone',
+            status: 'ready',
+            slug: L('hormone-und-stress', 'hormones-and-stress'),
+            title: L('Hormone und Stress', 'Hormones and stress'),
+            summary: L(
+              'Verfolge, wie Nerven und Hormone den Körper bei Stress in Alarm versetzen. Mit Adrenalin und Cortisol im Blut, sechs Organen, passenden Empfängern, der Bremse im Regelkreis und Aufgaben.',
+              'Follow how nerves and hormones put the body on alert during stress. With adrenaline and cortisol in the blood, six organs, matching receptors, the brake in the control loop and tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Stress', 'Stressreaktion', 'Hormon', 'Adrenalin', 'Cortisol', 'CRH', 'ACTH', 'Nebenniere', 'Nebennierenmark', 'Nebennierenrinde', 'Hypothalamus', 'Hypophyse', 'Sympathikus', 'Parasympathikus', 'vegetatives Nervensystem', 'negative Rückkopplung', 'Regelkreis', 'Rezeptor', 'Zielzelle', 'Tagesrhythmus', 'Halbwertszeit'],
+              ['stress', 'stress response', 'hormone', 'adrenaline', 'cortisol', 'CRH', 'ACTH', 'adrenal gland', 'adrenal medulla', 'adrenal cortex', 'hypothalamus', 'pituitary gland', 'sympathetic nervous system', 'parasympathetic nervous system', 'autonomic nervous system', 'negative feedback', 'control loop', 'receptor', 'target cell', 'daily rhythm', 'half-life'],
+            ),
+          },
           // Nr. 18
           {
             id: 'blutzucker',
@@ -415,7 +449,7 @@ export const biologie: Subject = {
       id: 'neurobiologie',
       slug: L('neurobiologie', 'neurobiology'),
       title: L('Nerven und Verhalten', 'Nerves and behaviour'),
-      description: L('Verhalten von Tieren, Nervenzellen, elektrische Signale und Synapsen.', 'Animal behaviour, nerve cells, electrical signals and synapses.'),
+      description: L('Verhalten von Tieren, Gehirn und Lernen, Nervenzellen, elektrische Signale und Synapsen.', 'Animal behaviour, brain and learning, nerve cells, electrical signals and synapses.'),
       kmk: [],
       topics: [
         topic('verhalten-tiere', L('Verhalten', 'Behaviour'), [
@@ -433,6 +467,24 @@ export const biologie: Subject = {
             keywords: L(
               ['Verhalten', 'angeboren', 'erlernt', 'Instinkt', 'Schlüsselreiz', 'Attrappe', 'Prägung', 'klassische Konditionierung', 'operante Konditionierung', 'Lernen am Erfolg', 'Pawlow', 'Lorenz', 'Tinbergen', 'Skinner', 'Kosten-Nutzen-Analyse', 'Verhaltensökologie', 'proximate und ultimate Ursachen', 'Kaspar-Hauser-Versuch'],
               ['behaviour', 'innate', 'learned', 'instinct', 'key stimulus', 'dummy', 'imprinting', 'classical conditioning', 'operant conditioning', 'learning by success', 'Pavlov', 'Lorenz', 'Tinbergen', 'Skinner', 'cost-benefit analysis', 'behavioural ecology', 'proximate and ultimate causes', 'isolation experiment'],
+            ),
+          },
+        ]),
+        topic('gehirn', L('Gehirn und Lernen', 'Brain and learning'), [
+          // Nr. 36
+          {
+            id: 'gehirn-lernen',
+            status: 'ready',
+            slug: L('gehirn-und-lernen', 'brain-and-learning'),
+            title: L('Gehirn und Lernen', 'Brain and learning'),
+            summary: L(
+              'Entdecke, welcher Teil des Gehirns wobei hilft, vergleiche Reflex und bewusste Reaktion, teste deine Reaktionszeit und dein Gedächtnis. Die Vergessenskurve zeigt, warum Wiederholen wirkt. Mit Aufgaben.',
+              'Discover which part of the brain helps with what, compare reflex and conscious reaction and test your reaction time and your memory. The forgetting curve shows why repetition works. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Gehirn', 'Großhirn', 'Kleinhirn', 'Hirnstamm', 'Stirnlappen', 'Scheitellappen', 'Schläfenlappen', 'Hinterhauptslappen', 'Reflex', 'Kniesehnenreflex', 'Reflexbogen', 'Rückenmark', 'Reiz-Reaktions-Schema', 'Reaktionszeit', 'Lernen', 'Gedächtnis', 'Arbeitsgedächtnis', 'Vergessenskurve', 'Ebbinghaus', 'verteiltes Wiederholen', 'neuronale Plastizität'],
+              ['brain', 'cerebrum', 'cerebellum', 'brain stem', 'frontal lobe', 'parietal lobe', 'temporal lobe', 'occipital lobe', 'reflex', 'knee-jerk reflex', 'reflex arc', 'spinal cord', 'stimulus and response', 'reaction time', 'learning', 'memory', 'working memory', 'forgetting curve', 'Ebbinghaus', 'spaced repetition', 'neuronal plasticity'],
             ),
           },
         ]),
@@ -479,6 +531,56 @@ export const biologie: Subject = {
       description: L('Lebewesen und ihre Beziehungen im Lebensraum.', 'Living things and their relationships in a habitat.'),
       kmk: [],
       topics: [
+        topic('tiere', L('Tiere', 'Animals'), [
+          // Nr. 34
+          {
+            id: 'wirbeltiere',
+            status: 'ready',
+            slug: L('wirbeltierklassen', 'vertebrate-classes'),
+            title: L('Die fünf Wirbeltierklassen', 'The five classes of vertebrates'),
+            summary: L(
+              'Ordne zwölf Tiere ihren Klassen zu, betrachte ihre Haut unter der Lupe, vergleiche Atmung, Körpertemperatur und Nachwuchs und begleite eine Kaulquappe bis zum Frosch. Mit Aufgaben.',
+              'Sort twelve animals into their classes, look at their skin under the magnifier, compare breathing, body temperature and young, and follow a tadpole until it is a frog. With tasks.',
+            ),
+            grades: [5, 6],
+            keywords: L(
+              ['Wirbeltiere', 'Wirbeltierklassen', 'Fische', 'Amphibien', 'Lurche', 'Reptilien', 'Kriechtiere', 'Vögel', 'Säugetiere', 'Körperbedeckung', 'Schuppen', 'Federn', 'Fell', 'Kiemen', 'Lunge', 'Hautatmung', 'gleichwarm', 'wechselwarm', 'Laich', 'Kaulquappe', 'Metamorphose', 'Grasfrosch'],
+              ['vertebrates', 'classes of vertebrates', 'fish', 'amphibians', 'reptiles', 'birds', 'mammals', 'body covering', 'scales', 'feathers', 'fur', 'gills', 'lungs', 'skin breathing', 'warm-blooded', 'cold-blooded', 'spawn', 'tadpole', 'metamorphosis', 'common frog'],
+            ),
+          },
+          // Nr. 38
+          {
+            id: 'haustiere',
+            status: 'ready',
+            slug: L('vom-wolf-zum-hund', 'from-wolf-to-dog'),
+            title: L('Vom Wolf zum Hund: Züchtung', 'From wolf to dog: breeding'),
+            summary: L(
+              'Züchte Hunde über zwölf Generationen und beobachte, wie Auslese wirkt. Mit Wildtier und Haustier im Vergleich, Zeitleiste, Eiern und Milch, Haltung von Hennen und Aufgaben.',
+              'Breed dogs over twelve generations and watch how selection works. With wild and domestic animals compared, a timeline, eggs and milk, the keeping of hens and tasks.',
+            ),
+            grades: [5, 7],
+            keywords: L(
+              ['Haustiere', 'Nutztiere', 'Züchtung', 'Auslese', 'Zuchtwahl', 'Hund', 'Wolf', 'Rasse', 'Wildtier', 'Domestikation', 'Auerochse', 'Wildschwein', 'Falbkatze', 'Abstammung', 'Vererbung', 'Variation', 'Hennenhaltung', 'Tierschutz', 'artgerechte Haltung', 'Eier', 'Milch'],
+              ['domestic animals', 'farm animals', 'breeding', 'selection', 'artificial selection', 'dog', 'wolf', 'breed', 'wild animal', 'domestication', 'aurochs', 'wild boar', 'wildcat', 'ancestry', 'heredity', 'variation', 'hen keeping', 'animal welfare', 'appropriate housing', 'eggs', 'milk'],
+            ),
+          },
+          // Nr. 35
+          {
+            id: 'angepasstheit',
+            status: 'ready',
+            slug: L('angepasst-an-kaelte-und-wueste', 'adapted-to-cold-and-desert'),
+            title: L('Angepasst an Kälte, Wüste und Wasser', 'Adapted to cold, desert and water'),
+            summary: L(
+              'Begleite fünf Tiere durch den Winter, vergleiche den Igel wach und im Winterschlaf, untersuche Körpergröße, Fell und Fett und finde heraus, wie ein Dromedar Wasser spart. Mit Aufgaben.',
+              'Follow five animals through the winter, compare the hedgehog awake and hibernating, explore body size, fur and fat, and find out how a dromedary saves water. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Angepasstheit', 'Anpassung', 'Überwinterung', 'Winterschlaf', 'Winterruhe', 'Kältestarre', 'Winterstarre', 'winteraktiv', 'Vogelzug', 'Igel', 'Eichhörnchen', 'Reh', 'Zauneidechse', 'Weißstorch', 'Pinguin', 'Bergmannsche Regel', 'Oberfläche und Volumen', 'Wärmedämmung', 'Winterfell', 'Fettschicht', 'Dromedar', 'Wüste', 'Wasserhaushalt'],
+              ['adaptation', 'overwintering', 'hibernation', 'winter rest', 'cold torpor', 'migration', 'hedgehog', 'squirrel', 'roe deer', 'sand lizard', 'white stork', 'penguin', 'Bergmann’s rule', 'surface and volume', 'insulation', 'winter coat', 'layer of fat', 'dromedary', 'desert', 'water balance'],
+            ),
+          },
+        ]),
         topic('pflanzen', L('Blütenpflanzen', 'Flowering plants'), [
           // Nr. 21
           {

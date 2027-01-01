@@ -36,6 +36,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "1.2",
               title: L("Angepasstheit und Überwinterung", "Adaptation and overwintering"),
               summary: L("Körperbau, Lebensraum und Lebensweise im Zusammenhang; Winterschlaf, Winterruhe, Winterstarre, Wanderungen und Versuche zur Wärmeisolation.", "Linking body structure, habitat and way of life; hibernation, winter rest, torpor, migration and experiments on heat insulation."),
+              simulations: ["angepasstheit"],
             },
             {
               code: "1.3",
@@ -111,6 +112,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "1.1",
               title: L("Kennzeichen des Lebendigen", "Signs of life"),
               summary: L("Kennzeichen und Organisationsebenen des Lebendigen; Tiere, Pflanzen und Pilze vergleichen.", "Signs of life and levels of organisation; comparing animals, plants and fungi."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "1.2",
@@ -184,6 +186,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "5.2",
               title: L("Das Nervensystem", "The nervous system"),
               summary: L("Zentrales und peripheres Nervensystem, Reiz-Reaktions-Schema, Nervenzelle.", "Central and peripheral nervous system, stimulus-response scheme, nerve cell."),
+              simulations: ["gehirn-lernen"],
             },
             {
               code: "5.3",
@@ -393,7 +396,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q1.4",
               title: L("Sinne, Lernen und Hormone (Leistungskurs)", "Senses, learning and hormones (advanced course)"),
               summary: L("Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, neuronale Plastizität, Störungen, Hormonwirkung und Tracer-Methode.", "Advanced course only: sensory cells and receptor potential, neuronal plasticity, disorders, hormone action and the tracer method."),
-              simulations: ["blutzucker"],
+              simulations: ["blutzucker", "gehirn-lernen", "stress-hormone"],
             },
           ],
         },

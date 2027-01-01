@@ -64,12 +64,13 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.5.1",
               title: L("Merkmale von Tieren und Pflanzen", "Characteristics of animals and plants"),
               summary: L("Merkmale des Lebens, Körperbau, Fortpflanzung, Entwicklung und Verhalten; Arten mit einfachen Hilfen bestimmen.", "Signs of life, body structure, reproduction, development and behaviour; identifying species with simple keys."),
-              simulations: ["bestimmen", "verhalten"],
+              simulations: ["bestimmen", "verhalten", "wirbeltiere"],
             },
             {
               code: "3.5.2",
               title: L("Angepasstheit an Jahreszeiten und Lebensraum", "Adaptation to seasons and habitat"),
               summary: L("Winterschlaf, Winterruhe und Winterstarre, Tierwanderungen, Frühblüher sowie Wachstumsbedingungen von Pflanzen.", "Hibernation, winter rest and winter torpor, animal migration, early-flowering plants and the conditions plants need to grow."),
+              simulations: ["angepasstheit"],
             },
             {
               code: "3.5.3",
@@ -181,6 +182,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.1.2",
               title: L("Kennzeichen des Lebendigen und Organisationsebenen", "Signs of life and levels of organisation"),
               summary: L("Woran man Lebendiges erkennt und wie Zellen Gewebe, Organe und Organismen bilden; Einzeller und spezialisierte Zellen.", "How living things can be recognised and how cells form tissues, organs and organisms; single-celled organisms and specialised cells."),
+              simulations: ["kennzeichen-lebendiges"],
             },
           ],
         },
@@ -318,6 +320,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.6.2",
               title: L("Nervenzelle und Nervensystem", "Nerve cell and nervous system"),
               summary: L("Bau der Nervenzelle und Synapse, zentrales, peripheres und vegetatives System, Reflex und Reiz-Reaktions-Schema, Lernen und Stress.", "Structure of the nerve cell and synapse, central, peripheral and autonomic system, reflex and stimulus-response scheme, learning and stress."),
+              simulations: ["gehirn-lernen", "stress-hormone"],
             },
             {
               code: "3.6.3",
@@ -427,6 +430,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1.6",
               title: L("Sinne, Hormone und Lernen (Leistungskurs)", "Senses, hormones and learning (advanced course)"),
               summary: L("Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, Hormonwirkung und Verschränkung mit dem Nervensystem, zelluläre Grundlagen des Lernens und Störungen.", "Advanced course only: sensory cells and receptor potential, hormone action and its link with the nervous system, cellular basis of learning and disorders."),
+              simulations: ["gehirn-lernen", "stress-hormone"],
             },
           ],
         },
@@ -439,7 +443,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.1",
               title: L("Ökosysteme und abiotische Umwelt", "Ecosystems and abiotic environment"),
               summary: L("Biotop und Biozönose, Toleranzkurven und ökologische Potenz, Temperatur und Licht. Im Leistungskurs zusätzlich: Klimaregeln und Wasser.", "Biotope and biocoenosis, tolerance curves and ecological potency, temperature and light. Advanced course additionally: ecogeographical rules and water."),
-              simulations: ["oekologische-nische"],
+              simulations: ["oekologische-nische", "angepasstheit"],
             },
             {
               code: "3.2.2.2",

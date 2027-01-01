@@ -53,6 +53,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "TF4.2",
               title: L("Nutz- und Haustiere, Züchtung und Schutz", "Domestic animals, breeding and protection"),
               summary: L("Vom Wildtier zum Haustier, artgerechte Haltung und Verantwortung für die Natur.", "From wild animal to pet, species-appropriate keeping and responsibility for nature."),
+              simulations: ["haustiere"],
             },
           ],
         },
@@ -60,7 +61,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF5",
           title: L("Themenfeld 5: Sonne – Wetter – Jahreszeiten (biologischer Anteil)", "Topic field 5: sun, weather and seasons (biological part)"),
           summary: L("Pflanzenorgane und Fotosynthese, Keimen, Blühen und Fruchten im Jahreslauf und Überwinterung.", "Plant organs and photosynthesis, germination, flowering and fruiting over the year, and overwintering."),
-          simulations: ["bluetenpflanzen", "fotosynthese-faktoren"],
+          simulations: ["bluetenpflanzen", "fotosynthese-faktoren", "angepasstheit"],
         },
         {
           code: "TF8",
@@ -99,7 +100,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF1",
           title: L("Themenfeld 1: Vielfalt", "Topic field 1: diversity"),
           summary: L("Kennzeichen des Lebendigen, Systematik und Artenkenntnis, Biodiversität.", "Characteristics of life, classification and species knowledge, biodiversity."),
-          simulations: ["biodiversitaet", "bestimmen"],
+          simulations: ["biodiversitaet", "bestimmen", "kennzeichen-lebendiges"],
         },
         {
           code: "TF2",
@@ -135,7 +136,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF7",
           title: L("Themenfeld 7: Informationen empfangen, verarbeiten, speichern", "Topic field 7: receiving, processing and storing information"),
           summary: L("Ein Sinnesorgan, Nervenzelle und Synapse, Gehirn, Lernen und Wirkung von Drogen.", "A sense organ, neuron and synapse, brain, learning and the effects of drugs."),
-          simulations: ["auge", "synapse"],
+          simulations: ["auge", "synapse", "gehirn-lernen"],
         },
         {
           code: "TF8",
@@ -359,17 +360,19 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT5.2",
               title: L("Neuronale und hormonelle Kommunikation: Synapse und Hormone", "Neural and hormonal communication: synapses and hormones"),
               summary: L("Erregende und neuromuskuläre Synapse und Stoffwirkungen. Im Leistungsfach zusätzlich: Summation, Hormonwirkung, Second Messenger.", "Excitatory and neuromuscular synapse, effects of substances. Advanced course also: summation, hormone action, second messengers."),
-              simulations: ["synapse"],
+              simulations: ["synapse", "stress-hormone"],
             },
             {
               code: "LT5.3",
               title: L("Leistungen des Gehirns – Wahrnehmung, Bewegung, Lernen", "Brain functions: perception, movement, learning"),
               summary: L("Sinnesorgan und Signalumwandlung, Muskulatur und Reflexe, Gehirn und Lernen. Im Leistungsfach zusätzlich: Sinneszelltypen, Lernen auf Zellebene, neurodegenerative Erkrankungen.", "Sense organ and transduction, muscles and reflexes, brain and learning. Advanced course also: types of sensory cells, cellular learning, neurodegenerative diseases."),
+              simulations: ["gehirn-lernen"],
             },
             {
               code: "LT5.W",
               title: L("Wahlpflichtbausteine zur Informationsverarbeitung", "Elective modules on information processing"),
               summary: L("Zwei werden gewählt: Evolution, Stress, Emotionen, Schmerz, Sucht, Erkrankungen, Chronobiologie, Pflanzen und Einzeller, Sinnesleistungen, Sprache, Neuroethik, Psychoneuroimmunologie, Verhaltensforschung.", "Two are chosen: evolution, stress, emotions, pain, addiction, diseases, chronobiology, plants and protists, special senses, language, neuroethics, psychoneuroimmunology, behavioural research."),
+              simulations: ["stress-hormone"],
             },
             {
               code: "LT5.M",

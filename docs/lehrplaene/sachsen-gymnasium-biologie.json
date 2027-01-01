@@ -33,8 +33,9 @@
             "de": "Lebewesen von Unbelebtem unterscheiden und erste Arbeitsweisen der Biologie kennenlernen.",
             "en": "Telling living things from non-living ones and first methods of biology."
           },
-          "simulations": [],
-          "luecke": "Kennzeichen des Lebendigen"
+          "simulations": [
+            "kennzeichen-lebendiges"
+          ]
         },
         {
           "code": "LB2",
@@ -46,8 +47,9 @@
             "de": "Bau, Kiemenatmung und Fortpflanzung der Fische als Angepasstheit ans Wasser; Schutz der Bestände.",
             "en": "Structure, gill breathing and reproduction of fish as adaptations to water; protecting stocks."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "LB3",
@@ -59,8 +61,9 @@
             "de": "Merkmale, Metamorphose, Wanderung zum Laichgewässer und Schutz heimischer Lurche.",
             "en": "Features, metamorphosis, migration to breeding waters and protection of native amphibians."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "LB4",
@@ -72,8 +75,9 @@
             "de": "Hornhaut, Lungenatmung und Eiablage an Land als Angepasstheit; heimische und ausgestorbene Formen, Artenschutz.",
             "en": "Horny skin, lung breathing and egg-laying on land as adaptations; native and extinct forms, species protection."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "LB5",
@@ -86,7 +90,8 @@
             "en": "Feathers, body plan and air sacs for flight, beak shapes, reproduction and the hen’s egg, behaviour and bird protection."
           },
           "simulations": [
-            "verhalten"
+            "verhalten",
+            "wirbeltiere"
           ]
         },
         {
@@ -110,8 +115,9 @@
                 "de": "Typische Merkmale, heimische Wildtiere, Haustierrassen und ihre Abstammung, Schutz.",
                 "en": "Typical features, native wild animals, domestic breeds and their ancestry, protection."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "LB6.2",
@@ -180,8 +186,9 @@
             "de": "Wirbeltierklassen nach Atmung, Körperbedeckung und Fortpflanzung in Bezug zum Lebensraum vergleichen.",
             "en": "Comparing the vertebrate classes by breathing, body covering and reproduction in relation to habitat."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "WB",
@@ -193,8 +200,10 @@
             "de": "Wahlthemen zu Überwinterungsstrategien, ausgestorbenen Kriechtieren und artgerechter Haltung.",
             "en": "Options on overwintering strategies, extinct reptiles and species-appropriate keeping."
           },
-          "simulations": [],
-          "luecke": "Wahlthemen Wirbeltiere"
+          "simulations": [
+            "angepasstheit",
+            "haustiere"
+          ]
         }
       ]
     },
@@ -307,7 +316,8 @@
             "en": "Comparing invertebrates and vertebrates by skeleton, respiratory organs and reproduction."
           },
           "simulations": [
-            "bestimmen"
+            "bestimmen",
+            "wirbeltiere"
           ]
         },
         {
@@ -599,8 +609,10 @@
                 "de": "Gehirn, Rückenmark, peripheres und vegetatives Nervensystem, Reflexe, Schlaf und Stress.",
                 "en": "Brain, spinal cord, peripheral and autonomic system, reflexes, sleep and stress."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen",
+                "stress-hormone"
+              ]
             },
             {
               "code": "LB1.3",
@@ -640,7 +652,8 @@
                 "en": "Endocrine glands, mode of action, feedback loop, interplay with the nervous system and diabetes."
               },
               "simulations": [
-                "blutzucker"
+                "blutzucker",
+                "stress-hormone"
               ]
             }
           ]
@@ -710,8 +723,9 @@
             "de": "Wahlthemen zu Stressbewältigung, Sinneswahrnehmung und Erster Hilfe.",
             "en": "Options on coping with stress, sensory perception and first aid."
           },
-          "simulations": [],
-          "luecke": "Wahlthemen Gesundheit"
+          "simulations": [
+            "stress-hormone"
+          ]
         }
       ]
     },
@@ -837,7 +851,8 @@
                 "en": "Tolerance range and light, temperature and water with the related adaptations."
               },
               "simulations": [
-                "oekologische-nische"
+                "oekologische-nische",
+                "angepasstheit"
               ]
             },
             {
@@ -1106,8 +1121,9 @@
             "de": "Wahlthemen zu Gentechnikanwendungen, Hypothesen zur Lebensentstehung und Gedächtnis.",
             "en": "Options on uses of genetic engineering, hypotheses on the origin of life and memory."
           },
-          "simulations": [],
-          "luecke": "Wahlthemen Genetik, Evolution"
+          "simulations": [
+            "gehirn-lernen"
+          ]
         }
       ]
     },
@@ -1407,8 +1423,9 @@
             "de": "Grundkurs: Wüste, Energiehaushalt, Gärung, Fließgewässer. Leistungskurs: Wüste, Stadtökologie, Bioindikation, invasive Arten, nachwachsende Rohstoffe, Energiehaushalt.",
             "en": "Basic: desert, energy budget, fermentation, running waters. Advanced: desert, urban ecology, bioindication, invasive species, renewable raw materials, energy budget."
           },
-          "simulations": [],
-          "luecke": "Wahlthemen Ökologie"
+          "simulations": [
+            "angepasstheit"
+          ]
         }
       ]
     },
@@ -1565,8 +1582,10 @@
                 "de": "Nur im Leistungskurs: neuronale Plastizität, Messverfahren wie EEG, Zusammenspiel von Hormon- und Nervensystem.",
                 "en": "Advanced course only: neuronal plasticity, methods such as EEG, interplay of hormones and nerves."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "gehirn-lernen",
+                "stress-hormone"
+              ]
             }
           ]
         },

@@ -55,8 +55,9 @@
                 "de": "Körperbau, Lebensraum und Lebensweise im Zusammenhang; Winterschlaf, Winterruhe, Winterstarre, Wanderungen und Versuche zur Wärmeisolation.",
                 "en": "Linking body structure, habitat and way of life; hibernation, winter rest, torpor, migration and experiments on heat insulation."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "angepasstheit"
+              ]
             },
             {
               "code": "1.3",
@@ -215,8 +216,9 @@
                 "de": "Kennzeichen und Organisationsebenen des Lebendigen; Tiere, Pflanzen und Pilze vergleichen.",
                 "en": "Signs of life and levels of organisation; comparing animals, plants and fungi."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "1.2",
@@ -382,8 +384,9 @@
                 "de": "Zentrales und peripheres Nervensystem, Reiz-Reaktions-Schema, Nervenzelle.",
                 "en": "Central and peripheral nervous system, stimulus-response scheme, nerve cell."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             },
             {
               "code": "5.3",
@@ -845,7 +848,9 @@
                 "en": "Advanced course only: sensory cells and receptor potential, neuronal plasticity, disorders, hormone action and the tracer method."
               },
               "simulations": [
-                "blutzucker"
+                "blutzucker",
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             }
           ]

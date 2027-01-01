@@ -30,6 +30,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "PTL.1",
               title: L("Kennzeichen des Lebendigen", "Signs of life"),
               summary: L("Woran man Lebewesen erkennt, an Beispielen.", "How living things are recognised, using examples."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "PTL.2",
@@ -41,11 +42,13 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "PTL.3",
               title: L("Die fünf Klassen der Wirbeltiere", "The five classes of vertebrates"),
               summary: L("Wirbeltierklassen und ihre Anpassungen an den Lebensraum. Optional: Gefährdung von Arten und Lebensräumen.", "Vertebrate classes and their adaptations to habitats. Optional: threats to species and habitats."),
+              simulations: ["wirbeltiere"],
             },
             {
               code: "PTL.4",
               title: L("Züchtung – Auslese durch den Menschen", "Breeding – selection by humans"),
               summary: L("Wie gezielte Auslese Arten verändert, etwa beim Hund. Optional: natürliche Auslese.", "How targeted selection changes species, for example dogs. Optional: natural selection."),
+              simulations: ["haustiere"],
             },
           ],
         },
@@ -165,7 +168,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1",
               title: L("Sinne und Hormone", "Senses and hormones"),
               summary: L("Reizarten und ein Sinnesorgan, etwa das Auge; hormonelle Steuerung, z. B. Blutzucker oder Zyklus. Optional: Nervensystem und Reflexe.", "Types of stimuli and one sense organ such as the eye; hormonal control, e.g. blood sugar or the cycle. Optional: nervous system and reflexes."),
-              simulations: ["auge", "blutzucker", "zyklus"],
+              simulations: ["auge", "blutzucker", "zyklus", "stress-hormone"],
             },
             {
               code: "3.2.2",
@@ -297,6 +300,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.3",
               title: L("Sinne, Hormone und Plastizität (erhöhtes Niveau)", "Senses, hormones and plasticity (advanced level)"),
               summary: L("Nur erhöhtes Niveau: Sinneszellen, Rezeptorpotenzial, Hormonwirkung, Störungen, zelluläres Lernen und Untersuchungsverfahren.", "Advanced level only: sensory cells, receptor potential, hormone action, disorders, cellular learning and investigation methods."),
+              simulations: ["gehirn-lernen", "stress-hormone"],
             },
           ],
         },

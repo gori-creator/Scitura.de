@@ -38,6 +38,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           code: "3.1.3",
           title: L("Wasser – ein lebenswichtiger Stoff: Fische", "Water, a vital substance: fish"),
           summary: L("Bedeutung des Wassers für Lebewesen und die Merkmale der Fische als Angepasstheit an Atmen, Schwimmen und Schweben.", "Why water matters for living things, and the features of fish as adaptations for breathing, swimming and buoyancy."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "3.1.4",
@@ -54,6 +55,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.4.2",
               title: L("Überwinterung und energiesparende Fortbewegung", "Overwintering and energy-saving locomotion"),
               summary: L("Wie Tiere durch das Jahr kommen (Winterschlaf, Kältestarre, Vogelzug) und wie Körperform und Skelett beim Schwimmen und Fliegen Energie sparen.", "How animals get through the year (hibernation, torpor, migration) and how body shape and skeleton save energy in swimming and flying."),
+              simulations: ["angepasstheit"],
             },
           ],
         },
@@ -66,11 +68,13 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.5.1",
               title: L("Kennzeichen der Lebewesen", "Characteristics of living things"),
               summary: L("Lebewesen an gemeinsamen Merkmalen erkennen und von Unbelebtem abgrenzen.", "Recognising living things by shared characteristics and distinguishing them from non-living objects."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "3.1.5.2",
               title: L("Haus- und Nutztiere", "Pets and farm animals"),
               summary: L("Körperbau und Lebensweise von Säugetieren in menschlicher Obhut vergleichen und Haltungsbedingungen bewerten.", "Comparing body structure and way of life of domestic mammals and judging how they are kept."),
+              simulations: ["haustiere"],
             },
             {
               code: "3.1.5.3",
@@ -81,6 +85,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.5.4",
               title: L("Wirbeltierklassen, Fortpflanzung und Amphibienschutz", "Vertebrate classes, reproduction and amphibian protection"),
               summary: L("Die fünf Wirbeltiergruppen nach Merkmalen ordnen, Fortpflanzung und Jungentypen vergleichen, Gefährdung und Schutz der Amphibien.", "Sorting the five vertebrate groups by features, comparing reproduction and types of young, threats to amphibians and their protection."),
+              simulations: ["wirbeltiere"],
             },
           ],
         },
@@ -193,7 +198,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.4.2",
               title: L("Informationssysteme: Hormone, Blutzucker und Stress", "Information systems: hormones, blood sugar and stress"),
               summary: L("Hormone als Botenstoffe, Regelung des Blutzuckers, Diabetes sowie Stressreaktion und Stressbewältigung.", "Hormones as messengers, blood sugar regulation, diabetes, the stress response and coping with stress."),
-              simulations: ["blutzucker"],
+              simulations: ["blutzucker", "stress-hormone"],
             },
             {
               code: "3.2.2.4.3",
@@ -292,7 +297,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.3.3.1",
               title: L("Ökosysteme und Umweltfaktoren", "Ecosystems and environmental factors"),
               summary: L("Biosphäre, Biotop und Biozönose, abiotische Faktoren messen, Zeigerarten und Angepasstheiten.", "Biosphere, biotope and community, measuring abiotic factors, indicator species and adaptations."),
-              simulations: ["oekologische-nische"],
+              simulations: ["oekologische-nische", "angepasstheit"],
             },
             {
               code: "3.3.3.2",
@@ -406,7 +411,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           code: "3.5.4.2",
           title: L("Hormonsystem (nur Leistungsfach)", "Hormone system (advanced course only)"),
           summary: L("Hormonelle Regelung des Stoffwechsels und Wirkung über Rezeptoren in Membran oder Zellplasma.", "Hormonal control of metabolism and action via membrane or cytoplasmic receptors."),
-          simulations: ["blutzucker"],
+          simulations: ["blutzucker", "stress-hormone"],
         },
         {
           code: "3.5.4.3",
