@@ -189,6 +189,8 @@ export function drawLayer(v: PanelView, r: Rect, l: Layer, d: number, t: number,
   const n = (x: number, k = 0) => v.fmt.num(x, k);
   const col = (k: Layer) => v.th.series[k === 'fell' ? 2 : k === 'fett' ? 3 : 0]!;
   const P = heatLoss(l, d, t);
+  // Achse wächst mit, damit der Punkt immer auf der Kurve liegt
+  const yMax = [400, 800, 2000, 4000, 8000].find((x) => P <= x) ?? 8000;
   card(v, p, col(l));
   const y0 = cardTitle(v, p, T(v, `${loc(v, LAYER[l])}, ${n(d, 1)} cm dick`, `${loc(v, LAYER[l])}, ${n(d, 1)} cm thick`), col(l));
   const by = p.y + p.h - 46;
@@ -292,9 +294,9 @@ export function drawLayer(v: PanelView, r: Rect, l: Layer, d: number, t: number,
     title: v.hide ? T(v, 'Wärmeverlust je m² Haut', 'Heat loss per m² of skin') : T(v, `Verlust: ${n(P)} W je m² Haut`, `Loss: ${n(P)} W per m² of skin`),
     accent: v.th.series[1]!,
     x1: 10,
-    y1: 400,
+    y1: yMax,
     xTicks: [0, 2, 4, 6, 8, 10],
-    yTicks: [0, 100, 200, 300, 400],
+    yTicks: [0, 1, 2, 3, 4].map((i) => (i * yMax) / 4),
     xLabel: T(v, 'Dicke der Schicht in cm', 'thickness of the layer in cm'),
     yLabel: T(v, 'Wärmeverlust in W je m²', 'heat loss in W per m²'),
   });
@@ -304,7 +306,7 @@ export function drawLayer(v: PanelView, r: Rect, l: Layer, d: number, t: number,
   } else {
     LAYERS.forEach((k) => curve(v, ax, 10, (x) => heatLoss(k, x, t), k === l ? col(k) : withAlpha(col(k), 0.45), { x0: 0.05, width: k === l ? 3.2 : 2 }));
     LAYERS.forEach((k, i) => label(v, loc(v, LAYER[k]), ax.right - 4, ax.top + 4 + (2 - i) * 19, { size: 13, weight: k === l ? 700 : 500, align: 'right', color: col(k) }));
-    handle(v, ax, d, Math.min(400, P), col(l));
+    handle(v, ax, d, P, col(l));
   }
   v.grab('d', { x: ax.left - 8, y: ax.top, w: ax.right - ax.left + 16, h: ax.bottom - ax.top + 8 }, (x) => set(Math.round(Math.max(0.5, Math.min(10, ax.invX(x))) * 2) / 2));
 }
