@@ -44,15 +44,15 @@ Die Simulation zeichnet Erbsenpflanzen, Blüten, Samen, Kreuzungsschema, Zahlen 
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `erbsenbluete-lila.webp` | 512 × 384 | transparent | mendel | hoch | offen |
-| 2 | `erbsenbluete-weiss.webp` | 512 × 384 | transparent | mendel | hoch | offen |
+| 1 | `erbsenbluete-lila.webp` | 512 × 384 | transparent | mendel | hoch | eingebaut |
+| 2 | `erbsenbluete-weiss.webp` | 512 × 384 | transparent | mendel | hoch | eingebaut |
 | 3 | `erbse-gelb-rund.webp` | 512 × 384 | transparent | mendel | hoch | eingebaut |
 | 4 | `erbse-gruen-rund.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
 | 5 | `erbse-gelb-kantig.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
 | 6 | `erbse-gruen-kantig.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
 | 7 | `wunderblume-rot.webp` | 512 × 384 | transparent | mendel | mittel | neu bestellen: zeigt Hibiskus |
-| 8 | `wunderblume-rosa.webp` | 512 × 384 | transparent | mendel | mittel | offen |
-| 9 | `wunderblume-weiss.webp` | 512 × 384 | transparent | mendel | mittel | offen |
+| 8 | `wunderblume-rosa.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
+| 9 | `wunderblume-weiss.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
 | 10 | `klostergarten.webp` | 1280 × 720 | voll | mendel | niedrig | offen |
 
 ### Prompts
@@ -78,10 +78,10 @@ Die Simulation zeichnet Mikroskop, Sehfelder, Zellen und Beschriftungen selbst; 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
 | 1 | `lichtmikroskop.webp` | 768 × 896 | transparent | zelle-mikroskop | hoch | geliefert, nicht eingebaut (Zeichnung besser) |
-| 2 | `sehfeld-zwiebelhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
-| 3 | `sehfeld-wasserpest.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
-| 4 | `sehfeld-mundschleimhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
-| 5 | `sehfeld-bakterien.webp` | 1024 × 1024 | deckend | zelle-mikroskop | niedrig | offen |
+| 2 | `sehfeld-zwiebelhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | eingebaut |
+| 3 | `sehfeld-wasserpest.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | eingebaut |
+| 4 | `sehfeld-mundschleimhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | eingebaut |
+| 5 | `sehfeld-bakterien.webp` | 1024 × 1024 | deckend | zelle-mikroskop | niedrig | eingebaut |
 | 6 | `kuechenzwiebel.webp` | 512 × 512 | transparent | zelle-mikroskop | mittel | eingebaut |
 | 7 | `wattestaebchen.webp` | 512 × 512 | transparent | zelle-mikroskop | niedrig | offen |
 | 8 | `petrischale-kolonien.webp` | 512 × 384 | transparent | zelle-mikroskop | niedrig | eingebaut |
