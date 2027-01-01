@@ -1499,7 +1499,8 @@
          "w": 512,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "quantenpunkte",
@@ -1512,7 +1513,8 @@
          "w": 512,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "uv-lampe",
@@ -4565,7 +4567,8 @@
          "w": 512,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "kuppel",
@@ -6307,7 +6310,8 @@
          "w": 512,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "erbsenbluete-weiss",
@@ -6320,7 +6324,8 @@
          "w": 512,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "wunderblume-rosa",
@@ -12831,7 +12836,8 @@
          "w": 512,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "himmelsglobus",
@@ -15967,7 +15973,8 @@
          "w": 384,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "faden",
@@ -17978,7 +17985,8 @@
          "w": 384,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "staffelstaebe",
@@ -17991,7 +17999,8 @@
          "w": 384,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "schachbrett",
@@ -18017,7 +18026,8 @@
          "w": 384,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       }
      ],
      "id": "P46-C",
@@ -18054,7 +18064,8 @@
          "w": 384,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "puppenhaus",
@@ -18723,7 +18734,8 @@
          "w": 384,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "strichliste",
@@ -19835,7 +19847,8 @@
          "w": 512,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "handspiegel",
@@ -20135,7 +20148,8 @@
          "w": 384,
          "h": 384
         }
-       ]
+       ],
+       "keepKey": true
       },
       {
        "name": "smiley",
