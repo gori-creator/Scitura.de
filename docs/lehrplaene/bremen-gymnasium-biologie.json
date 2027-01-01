@@ -216,8 +216,9 @@
                 "de": "Kennzeichen und Organisationsebenen des Lebendigen; Tiere, Pflanzen und Pilze vergleichen.",
                 "en": "Signs of life and levels of organisation; comparing animals, plants and fungi."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "1.2",

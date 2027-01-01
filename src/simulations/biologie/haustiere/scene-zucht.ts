@@ -99,6 +99,22 @@ export function drawBreeding(v: PanelView, r: Rect, goal: Goal, pairs: string, s
   if (th) paragraph(v, loc(v, GOAL_WHY[goal]), q.x + 6, q.y + q.h - th + 2, q.w - 12, { size: 14, maxH: th });
 }
 
+/** Körperlänge des Wildtiers geteilt durch die des Haustiers (gerundet) */
+const SIZE: Record<Pet, number> = { hund: 1.18, rind: 1.12, schwein: 0.92, ziege: 1.04, katze: 1, pferd: 0.87 };
+/** sichtbarer Teil der Fotos: links, rechts, unten als Anteil */
+const SEEN: Record<string, readonly [number, number, number]> = {
+  hund: [0.044, 0.956, 0.849], wolf: [0.064, 0.938, 0.961], rind: [0.021, 0.977, 0.859], auerochse: [0.041, 0.961, 0.875], schwein: [0.021, 0.977, 0.792], wildschwein: [0.041, 0.961, 0.922],
+  ziege: [0.086, 0.902, 0.948], bezoarziege: [0.04, 0.96, 0.912], katze: [0.044, 0.956, 0.859], falbkatze: [0.041, 0.961, 0.948], pferd: [0.109, 0.891, 0.961], wildpferd: [0.041, 0.961, 0.94],
+};
+/** Tier mit sichtbarer Breite `w` mittig auf den Boden stellen, höchstens `h` hoch */
+function stand(v: PanelView, key: string, cx: number, ground: number, w: number, h: number): void {
+  const im = v.image(key);
+  const [a, b, c] = SEEN[key] ?? [0, 1, 1];
+  const asp = im ? im.height / im.width : 0.75;
+  const full = Math.min(w / (b - a), (h * 1.12) / (asp * c));
+  photo(v, key, { x: cx - (full * (a + b)) / 2, y: ground + 3 - full * asp * c, w: full, h: full * asp });
+}
+
 export function drawPairs(v: PanelView, r: Rect, pet: Pet, guess: string): void {
   const g = v.g;
   const f = frame(r);
@@ -122,10 +138,12 @@ export function drawPairs(v: PanelView, r: Rect, pet: Pet, guess: string): void 
       g.fillStyle = 'rgba(20,40,10,0.22)';
       g.fill();
     }
-    if (shown) photo(v, WILD[shown], L0);
+    // im richtigen Größenverhältnis, Füße auf dem Boden
+    const wide = w * 1.02;
+    const ratio = SIZE[shown ?? pet];
+    if (shown) stand(v, WILD[shown], L0.x + w / 2, ground, wide * Math.min(1, ratio), h);
     else label(v, '?', L0.x + w / 2, ground - h * 0.45, { size: 64, weight: 750, align: 'center', color: v.th.series[4]! });
-    // Fotos haben einen freien Rand von rund 15 % unten
-    photo(v, pet, { x: R0.x - w * 0.02, y: R0.y, w: w * 1.04, h: h * 1.13 });
+    stand(v, pet, R0.x + w / 2, ground, v.hide ? w * 0.9 : wide * Math.min(1, 1 / ratio), h);
     const cx = m.x + m.w * 0.5;
     const cy = ground - h * 0.35;
     g.strokeStyle = acc;
@@ -168,7 +186,6 @@ export function drawPairs(v: PanelView, r: Rect, pet: Pet, guess: string): void 
         y += Math.max(24, paragraph(v, loc(v, b), p.x + 150, y, p.w - 164, { size: 14.5, maxH: 40 }) + 4);
       }
     }
-    if (!f.narrow) label(v, T(v, 'Die Wildtiere sind als Schattenriss gezeichnet.', 'The wild animals are drawn as silhouettes.'), p.x + 14, p.y + p.h - 15, { size: 12.5, color: v.th.muted });
   }
 
   card(v, q);

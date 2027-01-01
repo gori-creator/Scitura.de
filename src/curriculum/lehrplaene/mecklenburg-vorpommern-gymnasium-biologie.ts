@@ -24,7 +24,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
           code: "5.1",
           title: L("Lebendes und Nichtlebendes", "Living and non-living things"),
           summary: L("Lebewesen von Unbelebtem unterscheiden, Merkmale des Lebens und Überblick über Wirbeltiere in ihren Lebensräumen (ca. 5 Std.).", "Telling living from non-living things, features of life and an overview of vertebrates in their habitats (approx. 5 lessons)."),
-          simulations: ["wirbeltiere"],
+          simulations: ["wirbeltiere", "kennzeichen-lebendiges"],
         },
         {
           code: "5.2",
@@ -190,6 +190,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "7.1.1",
               title: L("Kennzeichen des Lebendigen", "Characteristics of life"),
               summary: L("Belebtes und Unbelebtes, Zusammenhang von Zelle, Gewebe, Organ und Organsystem.", "Living and non-living, links between cell, tissue, organ and organ system."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "7.1.2",

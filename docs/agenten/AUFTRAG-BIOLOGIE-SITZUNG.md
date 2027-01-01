@@ -89,14 +89,75 @@ Es baut Sitzung I. Auswahl: alle Themen ohne Simulation, die mindestens zehn Lä
 | 31 ✓ | `evolution-mensch` | Evolution des Menschen | 7–13 | 15 | Zeitstrahl der Funde, Schädel und Becken vergleichen, Ausbreitung, verzweigter Stammbusch statt Leiter |
 | 32 ✓ | `bestimmen` | Bestimmen und Ordnen | 5–10 | 12 | Bestimmungsschlüssel benutzen und selbst bauen, Verwandtschaft oder Ähnlichkeit |
 | 33 ✓ | `verhalten` | Verhalten bei Tieren | 5–13 | 12 | Angeboren oder erlernt, Konditionierung, Prägung, Kosten und Nutzen |
-| 34 ✓ | `wirbeltiere` | Die fünf Wirbeltierklassen | 5–6 | 11 | Haut, Atmung, Fortpflanzung und Körpertemperatur vergleichen |
-| 35 ✓ | `angepasstheit` | Leben im Winter, in der Wüste und im Wasser | 5–13 | 11 | Überwintern, Wärmehaushalt und Körpergröße, Wasser sparen; ohne Zweckdeutung |
-| 36 ✓ | `gehirn-lernen` | Gehirn und Lernen | 7–13 | 11 | Bereiche des Gehirns, Reflex und Reaktion, Gedächtnis, Lernkurve |
-| 37 ✓ | `stress-hormone` | Hormone und Stress | 7–13 | 11 | Schnelle und langsame Stressreaktion, Nerven und Hormone im Vergleich, Regelkreis |
-| 38 ✓ | `haustiere` | Vom Wolf zum Hund: Züchtung | 5–7 | 10 | Auslese durch den Menschen über Generationen, Haus- und Wildtier, Haltung |
-| 39 | `kennzeichen-lebendiges` | Was lebt? | 5–9 | 10 | Kennzeichen des Lebendigen an Lebewesen, Kerze, Roboter und Samen prüfen |
+| 34 ✓ abgenommen | `wirbeltiere` | Die fünf Wirbeltierklassen | 5–6 | 11 | Haut, Atmung, Fortpflanzung und Körpertemperatur vergleichen |
+| 35 ✓ abgenommen | `angepasstheit` | Leben im Winter, in der Wüste und im Wasser | 5–13 | 11 | Überwintern, Wärmehaushalt und Körpergröße, Wasser sparen; ohne Zweckdeutung |
+| 36 ✓ abgenommen | `gehirn-lernen` | Gehirn und Lernen | 7–13 | 11 | Bereiche des Gehirns, Reflex und Reaktion, Gedächtnis, Lernkurve |
+| 37 ✓ abgenommen | `stress-hormone` | Hormone und Stress | 7–13 | 11 | Schnelle und langsame Stressreaktion, Nerven und Hormone im Vergleich, Regelkreis |
+| 38 ✓ abgenommen | `haustiere` | Vom Wolf zum Hund: Züchtung | 5–7 | 10 | Auslese durch den Menschen über Generationen, Haus- und Wildtier, Haltung |
+| 39 ✓ abgenommen | `kennzeichen-lebendiges` | Was lebt? | 5–9 | 10 | Kennzeichen des Lebendigen an Lebewesen, Kerze, Roboter und Samen prüfen |
 
-Titel und Klassenstufen sind Entwürfe. Nächste Themen danach (sechs bis acht Länder): Insekten, Humangenetik und Stammbaum, Ernährung, Reaktionen der Fotosynthese, Epigenetik, Mutation. Verhütung, Sucht und Infektionskrankheiten erst nach Durchsicht durch eine Lehrkraft.
+Titel und Klassenstufen sind Entwürfe. Weiter geht es mit den Wellen 4 bis 6.
+
+## Wellen 4 bis 6 (Auftrag von Louis, 01.01.2027: alles Restliche planen)
+
+Damit ist jedes Thema aus `docs/lehrplaene/BIOLOGIE-UEBERSICHT.md` versorgt: 36 Simulationen, danach hat Biologie 75. Reihenfolge nach der Zahl der Länder. Die Bilder sind vorab bestellt (`docs/bilder-pakete/`, ab P54); gelieferte Dateien liegen unter `incoming/<id>/` und ziehen beim Bau nach `src/assets/sims/<id>/` um. „Vorhandene Fotos“ aus anderen Simulationen übernehmen, nicht neu bestellen. Steckbrief, Zuordnung zu den Ländern und Abgrenzung wie in Welle 3.
+
+Schon versorgt und kein eigener Bau: Verhütung und Schwangerschaft (`zyklus`), Biomoleküle (`kohlenhydrate`, `proteine`, `fette` in Chemie), Kohlenstoffkreislauf (`kohlenstoffkreislauf`), Hefe und Gärung (`zellatmung`), Nervengifte (`synapse`), Evolution und Gesellschaft (Lernmaterial zu `selektion` und `evolution-mensch`).
+
+**Vor dem Veröffentlichen von einer Lehrkraft lesen lassen:** `sucht`, `erste-hilfe`, `bakterien-viren`, `allergien`, `krebs`, `ernaehrung`, `humangenetik`, `klonen`.
+
+### Welle 4
+
+| Nr. | ID | Titel | Klasse | Länder | Kern der Simulation | Vorhandene Fotos |
+|---|---|---|---|---|---|---|
+| 40 | `insekten` | Insekten | 5–9 | 8 | Körperbau an der Biene, vollständige und unvollständige Verwandlung, Mundwerkzeuge, Atmung durch Tracheen, Bienenstaat | honigbiene, heuschrecke, schmetterling, raupe, marienkaefer, kaefer-eier, kaefer-larve |
+| 41 | `humangenetik` | Stammbäume beim Menschen | 9–13 | 7 | Stammbaum lesen, Erbgang durch Ausschluss finden, Wahrscheinlichkeit für Kinder, Chromosomenbild; sachlich und ohne Wertung | blutroehrchen |
+| 42 | `mutation` | Mutationen und ihre Folgen | 9–13 | 6 | Gen-, Chromosomen- und Genommutation, Reparatur, Mutation und Modifikation unterscheiden (Basentausch im Gen steht in `proteinbiosynthese`) | erythrozyt-rund, erythrozyt-sichel, sonnencreme |
+| 43 | `fotosynthese-reaktionen` | Die Reaktionen der Fotosynthese | 9–13 | 6 | Chloroplast, Lichtreaktionen und Calvin-Zyklus mit Bilanz, Blattfarbstoffe und Spektrum, C4-Pflanzen als Vertiefung | blatt |
+| 44 | `epigenetik` | Epigenetik: Gene an und aus | 11–13 | 6 | Methylierung, Histone, Transkriptionsfaktoren, X-Inaktivierung; was gesichert ist und was nicht | honigbiene |
+| 45 | `ernaehrung` | Ernährung und Energiebedarf | 5–10 | 6 | Mahlzeit zusammenstellen, Nährstoffe und Energie ablesen, Bedarf bei Ruhe und Sport; keine Diät- oder Gewichtsratschläge (Nachweise stehen in `naehrstoffe`) | apfel, banane, kaese, nuesse, lachs, joghurt, spiegelei, nudeln, kartoffel, cola |
+| 46 | `ohr` | Ohr und Hören | 5–10 | 5 | Weg des Schalls bis zur Hörschnecke, Tonhöhe und Ort auf der Basilarmembran, Lautstärke und Hörschutz, Gleichgewicht (Schallwellen stehen in `schall`) | hoergeraet, kopfhoerer, stimmgabel, kirchenglocke |
+| 47 | `sinne` | Sinne und Wahrnehmung | 5–9 | 5 | Reiz, Sinneszelle, Wahrnehmung; Warm-kalt-Versuch, Tastpunkte, Täuschungen, Sinne der Tiere | fledermaus, hai, waldkauz, zitrone, eiswuerfel, feder |
+| 48 | `bakterien-viren` | Bakterien und Viren | 7–10 | 5 | Bau im Vergleich, Vermehrung als Kurve, Virus in der Wirtszelle, Antibiotika und Resistenz, Ausbreitung (Abwehr steht in `immunsystem`) | petrischale-kolonien, virusmodell, tabletten |
+| 49 | `krebs` | Krebs: wenn die Zellteilung entgleist | 10–13 | 5 | Kontrollpunkte im Zellzyklus, Onkogene und Tumorsuppressorgene, Mutationen sammeln sich an, Wirkung von Therapien | sonnencreme |
+
+### Welle 5
+
+| Nr. | ID | Titel | Klasse | Länder | Kern der Simulation | Vorhandene Fotos |
+|---|---|---|---|---|---|---|
+| 50 | `wirbellose` | Wirbellose Tiere | 5–8 | 4 | Tiergruppen erkennen, Regenwurm und Boden, Schnecke, Spinne und Krebs vergleichen (Insekten in `insekten`) | regenwurm, schnecke, spinne, kalmar, seestern, koralle |
+| 51 | `klimawandel-lebewesen` | Lebewesen im Klimawandel | 7–13 | 4 | Verschobene Jahreszeiten, Verbreitungsgebiete, Korallenbleiche, Folgen im Nahrungsnetz; nur belegte Zahlen (Treibhauseffekt steht in Physik) | raupe, kohlmeise, biene, polarmeer |
+| 52 | `einzeller` | Vom Einzeller zum Vielzeller | 5–8 | 4 | Pantoffeltierchen und Amöbe beobachten, Zellkolonie, Arbeitsteilung, Zelle bis Organismus | - |
+| 53 | `gentechnik-nutzen` | Gentechnik: Anwendungen | 9–13 | 7 | Insulin aus Bakterien, veränderte Pflanzen, Genschere CRISPR/Cas, Nutzen und Risiken abwägen ohne Vorgabe (Verfahren stehen in `gentechnik`) | reagenzglasstaender, mikropipette |
+| 54 | `vogelflug` | Vögel und Fliegen | 5–6 | 3 | Auftrieb am Flügel, Gleiten und Schlagen, leichte Knochen, Federn, Flügelformen | feder, strauss, pinguin, storch, bussard |
+| 55 | `wald` | Der Wald im Jahr | 5–8 | 3 | Stockwerke, Licht am Boden im Jahreslauf, Tiere und Pflanzen, Zersetzung, Monokultur und Mischwald | buchenwald, kiefernwald, farn, reh, fuchs, eichhoernchen, waldkauz, pilze |
+| 56 | `gewaesser` | Bach und See | 7–9 | 2 | Zeigertiere und Wassergüte, Schichtung des Sees im Jahr, Nährstoffe und Algenblüte, Selbstreinigung, Meer als Vergleich | forelle, hecht, karpfen, seerose, schilf, wasserfloh, graureiher, wasserpest |
+| 57 | `populationswachstum` | Populationen wachsen | 10–13 | 3 | Exponentiell und begrenzt, Kapazität, r- und K-Strategie, dichteabhängige Faktoren, nachhaltiger Fang (Räuber und Beute in `raeuber-beute`) | kaninchen, elefant, feldmaus |
+| 58 | `pflanzenorgane` | Wurzel, Spross, Blatt: Wasser in der Pflanze | 5–9 | 3 | Aufgaben der Organe, Versuch mit gefärbtem Wasser, Transpirationssog, Gewebe im Querschnitt, abgewandelte Organe | karotten, kartoffel, kuechenzwiebel, blatt, wurzelwerk |
+| 59 | `stickstoffkreislauf` | Stickstoffkreislauf | 9–13 | 4 | Stationen und Umwandlungen durch Bakterien, Knöllchen, Düngung und Auswaschung (Kohlenstoff steht in `kohlenstoffkreislauf`) | klee, kuh, duengersack, gewitter, boden |
+| 60 | `blut` | Blut und Blutgruppen | 7–10 | 2 | Bestandteile trennen, Gerinnung, AB0 und Rhesus, Verträglichkeit bei Blutspenden | blutroehrchen, erythrozyt-rund, pflaster |
+| 61 | `niere` | Niere und Haut | 7–8 | 2 | Filtern und Zurückholen im Nephron, Harn und Trinkmenge, Dialyse, Haut als Organ | wasser, salz |
+
+### Welle 6
+
+| Nr. | ID | Titel | Klasse | Länder | Kern der Simulation | Vorhandene Fotos |
+|---|---|---|---|---|---|---|
+| 62 | `fossilien` | Fossilien und Belege der Evolution | 7–13 | 2 | Entstehung eines Fossils, Schichten und Alter, Übergangsformen, Rudimente (Altersbestimmung mit ¹⁴C steht in `radioaktivitaet`) | - |
+| 63 | `entstehung-leben` | Entstehung des Lebens | 10–13 | 1 | Miller-Urey-Versuch, Schritte zur Zelle als Hypothesen, Endosymbiose, Zeitachse der Erde | vulkankegel, blitz |
+| 64 | `allergien` | Allergien | 8–9 | 2 | Erster und zweiter Kontakt, Mastzellen und Histamin, Pollenkalender, Hilfe im Notfall nur nach Leitlinie | haselkaetzchen, nuesse, katze |
+| 65 | `biomembran` | Bau der Biomembran | 11–13 | 2 | Doppelschicht baut sich selbst, Flüssig-Mosaik-Modell, Temperatur und Beweglichkeit, Membranmodelle im Lauf der Zeit (Osmose steht in `osmose`) | oel, seifenblasen, rote-bete |
+| 66 | `stammzellen` | Stammzellen und Entwicklung | 11–13 | 2 | Von der Eizelle zum Gewebe, Potenz der Zellen, Gene als Schalter, Regeneration; ethische Fragen offen stellen | stickstoffgefaess |
+| 67 | `lichtsinneszelle` | Vom Licht zum Nervensignal | 11–13 | 3 | Stäbchen im Dunkeln und im Licht, Signalkette mit Verstärkung, Membranspannung, Vergleich mit anderen Sinneszellen | karotten |
+| 68 | `sucht` | Wie Sucht entsteht | 7–10 | 8 | Belohnungssystem als Modell, Gewöhnung, Auslöser und Ausstieg, Hilfsangebote; keine Mengen- oder Wirkungsanleitungen | handy, kaffeetasse |
+| 69 | `pflanzenbewegung` | Pflanzen bewegen sich | 6–9 | 1 | Krümmung zum Licht, Schwerkraft, Ranken, Mimose und Venusfliegenfalle, Versuche mit der Keimspitze | sonnenblume, blumentopf |
+| 70 | `sukzession` | Sukzession: wie Lebensräume sich wandeln | 7–13 | 1 | Vom kahlen Boden zum Wald, Pionierarten, Artenzahl im Verlauf, Störungen | wiese, buchenwald |
+| 71 | `erste-hilfe` | Erste Hilfe und Wiederbelebung | 6–9 | 2 | Prüfen, Rufen, Drücken; Takt und Drucktiefe üben, Defibrillator, stabile Seitenlage; nur nach geltender Leitlinie | rettungsdecke, handy, pflaster |
+| 72 | `bionik` | Bionik: von der Natur abgeschaut | 5–6 | 1 | Vorbild und Technik zuordnen, Klette, Lotusblatt, Haihaut, Ahornfrucht; Versuch am Modell | lotusblatt, klette, hai, loewenzahn, fallschirm |
+| 73 | `parasiten` | Parasiten und ihre Wirte | 6–8 | 1 | Entwicklungskreis des Bandwurms, Zecke, Mistel, Kuckuck; Parasitismus und Symbiose unterscheiden, Hygiene | erreger |
+| 74 | `skelett` | Skelett und Haltung | 5–6 | 1 | Knochen benennen, Aufbau und Festigkeit, Wirbelsäule als Feder, Heben und Tragen, Tierskelette vergleichen (Gelenke in `bewegung`) | roentgenbild-hand, rucksack |
+| 75 | `klonen` | Klonen und Fortpflanzung im Labor | 9–13 | 2 | Ungeschlechtliche Vermehrung bei Pflanzen, Klonschaf, künstliche Befruchtung, Chancen und Grenzen abwägen ohne Vorgabe | petrischale, kartoffel |
+
+Die Länderzahlen sind nach Themen-Namen gezählt und überschneiden sich zum Teil.
 
 ## Regeln für Biologie
 

@@ -30,7 +30,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF1.1",
               title: L("Merkmale von Lebewesen und Zellen", "Features of living things and cells"),
               summary: L("Kennzeichen des Lebendigen, Arbeitsweise der Biologie, Tier- und Pflanzenzellen mikroskopieren und zeichnen.", "Characteristics of life, how biology works, examining and drawing animal and plant cells."),
-              simulations: ["zelle-mikroskop"],
+              simulations: ["zelle-mikroskop", "kennzeichen-lebendiges"],
             },
             {
               code: "IF1.2",

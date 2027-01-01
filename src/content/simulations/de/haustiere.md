@@ -42,7 +42,6 @@ Züchtung nützt Menschen, kann Tieren aber schaden. Sehr kurze Beine oder sehr 
 ## Modellgrenzen
 
 - Die Hunde sind Fotos eines Hundes, deren Beine gestreckt oder gestaucht sind. Die Prozentwerte und die Streuung im Wurf sind **Modellwerte**. Echte Züchtung dauert meist länger, und Merkmale hängen von vielen Genen ab.
-- Die Wildtiere sind als **Schattenriss** gezeichnet.
 - Wann Tiere zu Haustieren wurden, ist nicht genau bekannt. Gestreifte Balken zeigen frühere, unsichere Angaben.
 - Bei der Milch sind nur die Werte für 1950 und 2023 gemessen. Die Linie dazwischen ist vereinfacht.
 - Wildhühner legen nicht jedes Jahr gleich viele Eier. 20 ist ein Richtwert.

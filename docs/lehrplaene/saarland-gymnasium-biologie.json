@@ -44,8 +44,9 @@
                 "de": "Belebtes und Unbelebtes anhand von Merkmalen unterscheiden.",
                 "en": "Telling living from non-living things by their features."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "NW5.1.2",

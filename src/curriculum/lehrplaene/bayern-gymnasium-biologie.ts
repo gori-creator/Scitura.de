@@ -30,7 +30,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "NT5 2.2",
           title: L("Biologie – die Wissenschaft von den Lebewesen", "Biology, the science of living things"),
           summary: L("Lebewesen von Unbelebtem abgrenzen, Gewebe mikroskopieren und Tier- mit Pflanzenzellen vergleichen.", "Distinguishing living from non-living things, examining tissues under the microscope and comparing animal and plant cells."),
-          simulations: ["zelle-mikroskop"],
+          simulations: ["zelle-mikroskop", "kennzeichen-lebendiges"],
         },
         {
           code: "NT5 2.3",

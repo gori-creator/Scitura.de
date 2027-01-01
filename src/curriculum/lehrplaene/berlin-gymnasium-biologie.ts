@@ -182,6 +182,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.1.2",
               title: L("Kennzeichen des Lebendigen und Organisationsebenen", "Signs of life and levels of organisation"),
               summary: L("Woran man Lebendiges erkennt und wie Zellen Gewebe, Organe und Organismen bilden; Einzeller und spezialisierte Zellen.", "How living things can be recognised and how cells form tissues, organs and organisms; single-celled organisms and specialised cells."),
+              simulations: ["kennzeichen-lebendiges"],
             },
           ],
         },

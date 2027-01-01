@@ -45,8 +45,9 @@
                 "de": "Stoffwechsel, Bewegung, Reizbarkeit, Wachstum und Fortpflanzung.",
                 "en": "Metabolism, movement, response to stimuli, growth and reproduction."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "K1.2",

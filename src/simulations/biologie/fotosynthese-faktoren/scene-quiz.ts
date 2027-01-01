@@ -1,10 +1,27 @@
 /** Bilder zu den Übungsaufgaben: Lichtkurve mit Kompensationspunkt, zwei Blattquerschnitte. */
-import type { Rect } from '../../../sim-core';
+import { drawImageFit, roundRect, type Rect } from '../../../sim-core';
 import { curve, fit, label, type Axes, type PanelView } from '../../../sim-core/bio';
 import { drawSection } from './shapes';
 import type { TaskFigure } from './tasks';
 
 export function drawTaskFigure(v: PanelView, r: Rect, f: TaskFigure): void {
+  if (f.type === 'haus') {
+    const img = v.image('greenhouse');
+    // Foto im Seitenverhältnis 2 : 1 mit Bildunterschrift
+    const w = Math.min(r.w, (r.h - 24) * 2, 420);
+    const h = w / 2;
+    if (!img || h < 40) return;
+    const x = r.x + (r.w - w) / 2;
+    const y = r.y + (r.h - h - 24) / 2;
+    v.g.save();
+    roundRect(v.g, x, y, w, h, 10);
+    v.g.clip();
+    drawImageFit(v.g, img, { x, y, w, h }, 'cover');
+    v.g.restore();
+    const t = v.tr('phHouse');
+    label(v, t, r.x + r.w / 2, y + h + 14, { size: fit(v, t, 12.5, r.w), color: v.th.muted, align: 'center' });
+    return;
+  }
   if (f.type === 'blaetter') {
     const flat = r.w > r.h;
     const R = flat ? Math.min(r.w * 0.23, (r.h - 30) / 2) : Math.min(r.w * 0.42, (r.h - 60) / 4);

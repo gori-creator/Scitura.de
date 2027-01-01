@@ -30,6 +30,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K1.1",
               title: L("Merkmale des Lebendigen", "Features of living things"),
               summary: L("Stoffwechsel, Bewegung, Reizbarkeit, Wachstum und Fortpflanzung.", "Metabolism, movement, response to stimuli, growth and reproduction."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "K1.2",

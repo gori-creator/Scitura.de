@@ -94,6 +94,8 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - **Sichtbare Vermerke für Lehrkräfte:** „Entwurf“, „Annahme, bitte prüfen“ wirken auf der Seite unfertig. Unsicheres weiter kennzeichnen, aber sachlich: „(Überschrift sinngemäß)“, „(eigene Einteilung; maßgeblich ist der Lehrplan)“, „etwa Klasse 8“. Infoseiten siezen (Lehrkräfte), Simulationen und Lernmaterial duzen (Schülerinnen und Schüler).
 - **Kopfleiste (05.12.2026):** Hauptpunkte nur Fächer, Alle Simulationen, Für Lehrkräfte. Die Zahlenfabrik steht im Menü „Fächer“ unter einem Strich („Lernspiel · Klasse 5–9“), außerdem auf der Startseite und in der Fußleiste. Der Bundesland-Knopf zeigt ab 1100 px den Namen des gewählten Landes (sonst „Bundesland“).
 - **Git-Falle:** Schlägt `git add` mit „pathspec did not match“ fehl und steht `git commit` in derselben Zeile mit `;`, wird trotzdem committet, was schon vorgemerkt war (z. B. ein `git mv`). Danach `git show --stat HEAD` prüfen.
+- **Verlinktes `node_modules`:** In Arbeitsordnern ist `node_modules` oft nur eine Verknüpfung. `git add -A` nahm sie mit (so in #1119), danach scheiterten alle Merges von `main` in anderen Arbeitsordnern. `.gitignore` fängt sie seit #1120 ab; trotzdem gezielt `git add -- src docs tests` verwenden.
+- **Nach dem Erneuern der Referenzbilder** startet der Commit des Automaten keine Prüfung. Danach braucht es einen eigenen Commit mit Inhalt.
 
 ## 7. Simulationen: Maßstab und Fallen
 
@@ -271,3 +273,5 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - **Tausendertrennung in Antworten:** Bei Lösungen ab 1000 tippen viele „28.800“ oder „28 800“; daraus wurde 28,8. Neue `checkTask`-Funktionen rufen zuerst `joinThousands(eingabe, task.answer)` aus dem Kern auf. `tests/tausendertrennung.test.ts` prüft alle Simulationen.
 - **Beispiele, Aufgaben und Lernmaterial:** Texte auf der Bühne müssen zu jedem Zustand passen, auch am Anfang, im Gleichgewicht und bei ausgeblendeter Lösung (Hervorhebung darf die Antwort nicht verraten).
 - **Zellteilung ungleich:** Ein Polkörperchen wächst als kleine Knospe aus der Eizelle; beide Hälften gleich groß zu beginnen und eine schrumpfen zu lassen sieht falsch aus.
+- **Tiere nebeneinander:** Immer im richtigen Größenverhältnis zeichnen (Auerochse größer als Hausrind). Fotos haben verschieden breite freie Ränder; den sichtbaren Teil als Anteil hinterlegen und die Füße auf den Boden stellen (`haustiere/scene-zucht.ts`, `stand`).
+- **Fotos laden erst beim Zeichnen** (`sim-core/images.ts`). Gehören mehrere zusammen, alle auf einmal anfordern (`['a', 'b'].map((k) => v.image(k)).every(Boolean)`), nicht mit `&&`.

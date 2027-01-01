@@ -24,6 +24,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB1",
           title: L("LB 1: Merkmale des Lebens", "Area 1: characteristics of life"),
           summary: L("Lebewesen von Unbelebtem unterscheiden und erste Arbeitsweisen der Biologie kennenlernen.", "Telling living things from non-living ones and first methods of biology."),
+          simulations: ["kennzeichen-lebendiges"],
         },
         {
           code: "LB2",

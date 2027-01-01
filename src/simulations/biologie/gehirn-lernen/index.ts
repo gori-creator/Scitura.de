@@ -25,7 +25,7 @@ export default defineSimulation({
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
   animated: true,
   animatedIf: (v) => v.mode !== 'vergessen' && v.mode !== 'ueben',
-  images: Object.fromEntries(['hand-offen', 'hand-haelt', 'fussball', 'buch', 'trompete', 'vogelfeder', 'fahrrad', 'landkarte', 'luftballon'].map((k) => [k, `${k}.webp`])),
+  images: Object.fromEntries(['hand-offen', 'hand-haelt', 'fussball', 'buch', 'trompete', 'vogelfeder', 'fahrrad', 'landkarte', 'schlafmaske', 'reflexhammer'].map((k) => [k, `${k}.webp`])),
   params: [
     {
       key: 'mode',
