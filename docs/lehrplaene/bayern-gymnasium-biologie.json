@@ -268,8 +268,9 @@
                 "de": "Nahrungserwerb, Atmung in Wasser und Luft, Körpertemperatur und Überwinterung.",
                 "en": "Feeding strategies, breathing in water and air, body temperature and overwintering."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "angepasstheit"
+              ]
             },
             {
               "code": "NT6 1.3.3",

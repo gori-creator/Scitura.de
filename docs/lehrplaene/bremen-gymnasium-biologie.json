@@ -55,8 +55,9 @@
                 "de": "Körperbau, Lebensraum und Lebensweise im Zusammenhang; Winterschlaf, Winterruhe, Winterstarre, Wanderungen und Versuche zur Wärmeisolation.",
                 "en": "Linking body structure, habitat and way of life; hibernation, winter rest, torpor, migration and experiments on heat insulation."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "angepasstheit"
+              ]
             },
             {
               "code": "1.3",

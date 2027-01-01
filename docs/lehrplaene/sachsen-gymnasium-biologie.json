@@ -198,8 +198,9 @@
             "de": "Wahlthemen zu Überwinterungsstrategien, ausgestorbenen Kriechtieren und artgerechter Haltung.",
             "en": "Options on overwintering strategies, extinct reptiles and species-appropriate keeping."
           },
-          "simulations": [],
-          "luecke": "Wahlthemen Wirbeltiere"
+          "simulations": [
+            "angepasstheit"
+          ]
         }
       ]
     },
@@ -843,7 +844,8 @@
                 "en": "Tolerance range and light, temperature and water with the related adaptations."
               },
               "simulations": [
-                "oekologische-nische"
+                "oekologische-nische",
+                "angepasstheit"
               ]
             },
             {
@@ -1413,8 +1415,9 @@
             "de": "Grundkurs: Wüste, Energiehaushalt, Gärung, Fließgewässer. Leistungskurs: Wüste, Stadtökologie, Bioindikation, invasive Arten, nachwachsende Rohstoffe, Energiehaushalt.",
             "en": "Basic: desert, energy budget, fermentation, running waters. Advanced: desert, urban ecology, bioindication, invasive species, renewable raw materials, energy budget."
           },
-          "simulations": [],
-          "luecke": "Wahlthemen Ökologie"
+          "simulations": [
+            "angepasstheit"
+          ]
         }
       ]
     },

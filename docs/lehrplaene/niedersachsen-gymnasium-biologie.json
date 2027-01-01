@@ -93,8 +93,9 @@
                 "de": "Energiereiche Nahrung als Voraussetzung für Bewegung und Körperwärme; Körpertemperatur und Beweglichkeit von Tieren.",
                 "en": "Energy-rich food as the basis for movement and body heat; body temperature and how fast animals move."
               },
-              "simulations": [],
-              "luecke": "Ernährung und Nährstoffe"
+              "simulations": [
+                "angepasstheit"
+              ]
             }
           ]
         },
@@ -213,7 +214,8 @@
                 "en": "Knowing species of a selected group; adaptedness of living things to the seasons and their way of life."
               },
               "simulations": [
-                "bestimmen"
+                "bestimmen",
+                "angepasstheit"
               ]
             },
             {

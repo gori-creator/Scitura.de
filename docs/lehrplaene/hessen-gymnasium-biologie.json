@@ -883,8 +883,9 @@
             "de": "Thermoregulation und Wasserhaushalt der Pflanzen. Im Leistungskurs zusätzlich: Torpor und Winterschlaf.",
             "en": "Thermoregulation and plant water balance. Advanced course also: torpor and hibernation."
           },
-          "simulations": [],
-          "luecke": "Angepasstheit an den Lebensraum"
+          "simulations": [
+            "angepasstheit"
+          ]
         },
         {
           "code": "Q4.1",

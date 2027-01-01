@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **223 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **216 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,13 +305,12 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (201)
+## Biologie (194)
 
-### Baden-Württemberg · Gymnasium (10)
+### Baden-Württemberg · Gymnasium (9)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | 3.1.4.2 | Energie effizient nutzen (biologischer Anteil) › Überwinterung und energiesparende Fortbewegung | Wie Tiere durch das Jahr kommen (Winterschlaf, Kältestarre, Vogelzug) und wie Körperform und Skelett beim Schwimmen und Fliegen Energie sparen. |
 | 5/6 | 3.1.5.1 | Wirbeltiere › Kennzeichen der Lebewesen | Lebewesen an gemeinsamen Merkmalen erkennen und von Unbelebtem abgrenzen. |
 | 5/6 | 3.1.5.2 | Wirbeltiere › Haus- und Nutztiere | Körperbau und Lebensweise von Säugetieren in menschlicher Obhut vergleichen und Haltungsbedingungen bewerten. |
 | 5/6 | 3.1.5.3 | Wirbeltiere › Heimische Säugetiere und Einfluss des Menschen | Körperbau heimischer Säugetiere als Angepasstheit erklären und veränderte Lebensweisen, etwa bei Kulturfolgern, bewerten. |
@@ -322,14 +321,13 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | 3.4.4.2 | Molekularbiologische Verfahren und Gentechnik › Transgene Organismen und Bewertung | Genübertragung und Selektion, Chancen und Risiken in Medizin und Landwirtschaft. Im Basisfach auch moderne Therapieansätze. |
 | 11/12 | 3.4.5 | Reproduktionsbiologie | Geschlechtliche und ungeschlechtliche Fortpflanzung, Klonen, künstliche Befruchtung, Keimbahntherapie und Pränataldiagnostik bewerten. Im Leistungsfach zusätzlich: Präimplantationsdiagnostik und ein moderner Therapieansatz (etwa bei Krebs oder mit Stammzellen). |
 
-### Bayern · Gymnasium (18)
+### Bayern · Gymnasium (17)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5 | NT5 2.3.1 | Der Mensch als Lebewesen › Informationsaufnahme, -verarbeitung und Reaktion | Sinnesorgane im Überblick, Reiz-Reaktions-Kette, Schutz der Sinne und Einfluss von Suchtmitteln auf die Reaktion. |
 | 6 | NT6 1.2.3 | Samenpflanzen als Lebewesen › Reizbarkeit der Pflanzen | Reaktionen auf Licht wie die Krümmung zum Licht und Vergleich mit der Reiz-Reaktions-Kette. |
 | 6 | NT6 1.3.1 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Aktive Bewegung | Fortbewegung im Wasser, an Land und in der Luft und Übertragung auf Technik. |
-| 6 | NT6 1.3.2 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Stoffaufnahme und Energiehaushalt | Nahrungserwerb, Atmung in Wasser und Luft, Körpertemperatur und Überwinterung. |
 | 6 | NT6 1.3.3 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Fortpflanzung und Individualentwicklung | Befruchtung, Eier, Metamorphose, Jungentypen, Brutpflege und Signale bei der Balz. |
 | 6 | NT6 1.3.4 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Informationsaufnahme | Besondere Sinnesleistungen wie Ultraschallortung oder Seitenlinienorgan. |
 | 6 | NT6 1.4.2 | Verwandtschaft der Wirbeltiere und Evolution › Züchtung, Nutz- und Heimtiere | Züchtung mit natürlicher Evolution vergleichen und Haltung bewerten. |
@@ -345,14 +343,13 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | B13 2.3 | Neuronale Informationsverarbeitung › Lernen, Störungen, Stresshormone und Sinne (nur erhöhtes Niveau) | Neuronale Plastizität, Messverfahren, Erkrankungen, Stressachsen und Cortisol, Signalumwandlung im Auge und Sehphänomene. |
 | 13 | B13 4.3 | Ökologie und Biodiversität › Ökologie der Biosphäre | Zusammenarbeit von Disziplinen und Abwägen von Handlungsoptionen bei globalen Veränderungen. Auf erhöhtem Niveau zusätzlich: Wechselwirkungen von Biomen, Umweltchemikalien, Mikroplastik und invasive Arten. |
 
-### Berlin · Gymnasium (14)
+### Berlin · Gymnasium (13)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 3.1 | Von den Sinnen zum Messen | Sinnesorgane nehmen Reize auf, aus denen eine Wahrnehmung entsteht; Sinne sind auf bestimmte Reize spezialisiert und haben Grenzen. |
 | 5/6 | 3.2 | Stoffe im Alltag | Stoffe mit den Sinnen nach Aussehen, Geruch und Geschmack wahrnehmen; Kompostierung als Stoffumwandlung durch Lebewesen. |
 | 5/6 | 3.3.2 | Die Sonne als Energiequelle › Wärmeisolation und Sonnenschutz | Wie sich Lebewesen vor Wärmeverlust schützen und wie die Haut auf Sonnenstrahlung reagiert. |
-| 5/6 | 3.5.2 | Pflanzen, Tiere, Lebensräume › Angepasstheit an Jahreszeiten und Lebensraum | Winterschlaf, Winterruhe und Winterstarre, Tierwanderungen, Frühblüher sowie Wachstumsbedingungen von Pflanzen. |
 | 5/6 | 3.6.1 | Bewegung zu Wasser, zu Lande und in der Luft › Fortbewegung von Tieren | Gehen, Laufen, Fliegen und Schwimmen; Vogelkörper, Flügel, Federn und Schwimmblase als Angepasstheiten. |
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
 | 7/8 | 3.1.2 | Die Zelle – kleinste Funktionseinheit des Lebendigen › Kennzeichen des Lebendigen und Organisationsebenen | Woran man Lebendiges erkennt und wie Zellen Gewebe, Organe und Organismen bilden; Einzeller und spezialisierte Zellen. |
@@ -364,14 +361,13 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 | 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 
-### Brandenburg · Gymnasium (14)
+### Brandenburg · Gymnasium (13)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 3.1 | Von den Sinnen zum Messen | Sinnesorgane nehmen Reize auf, aus denen eine Wahrnehmung entsteht; Sinne sind auf bestimmte Reize spezialisiert und haben Grenzen. |
 | 5/6 | 3.2 | Stoffe im Alltag | Stoffe mit den Sinnen nach Aussehen, Geruch und Geschmack wahrnehmen; Kompostierung als Stoffumwandlung durch Lebewesen. |
 | 5/6 | 3.3.2 | Die Sonne als Energiequelle › Wärmeisolation und Sonnenschutz | Wie sich Lebewesen vor Wärmeverlust schützen und wie die Haut auf Sonnenstrahlung reagiert. |
-| 5/6 | 3.5.2 | Pflanzen, Tiere, Lebensräume › Angepasstheit an Jahreszeiten und Lebensraum | Winterschlaf, Winterruhe und Winterstarre, Tierwanderungen, Frühblüher sowie Wachstumsbedingungen von Pflanzen. |
 | 5/6 | 3.6.1 | Bewegung zu Wasser, zu Lande und in der Luft › Fortbewegung von Tieren | Gehen, Laufen, Fliegen und Schwimmen; Vogelkörper, Flügel, Federn und Schwimmblase als Angepasstheiten. |
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
 | 7/8 | 3.1.2 | Die Zelle – kleinste Funktionseinheit des Lebendigen › Kennzeichen des Lebendigen und Organisationsebenen | Woran man Lebendiges erkennt und wie Zellen Gewebe, Organe und Organismen bilden; Einzeller und spezialisierte Zellen. |
@@ -383,11 +379,10 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 | 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 
-### Bremen · Gymnasium (10)
+### Bremen · Gymnasium (9)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | 1.2 | Pflanzen und Tiere in ihrem Lebensraum kennen lernen › Angepasstheit und Überwinterung | Körperbau, Lebensraum und Lebensweise im Zusammenhang; Winterschlaf, Winterruhe, Winterstarre, Wanderungen und Versuche zur Wärmeisolation. |
 | 5/6 | 2.1.2 | Gesund bleiben › Ohr | Bau des Ohrs und Aufgaben seiner Teile. |
 | 7–9 | 1.1 | Lebewesen bestehen aus Zellen › Kennzeichen des Lebendigen | Kennzeichen und Organisationsebenen des Lebendigen; Tiere, Pflanzen und Pilze vergleichen. |
 | 7–9 | 3.2 | Der Einfluss des Menschen auf Lebensräume › Klimawandel | Kohlenstoffkreislauf und Treibhauseffekt, Folgen für Arten und eigene Handlungsmöglichkeiten. |
@@ -409,7 +404,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | 2.3 | Informationsverarbeitung in Lebewesen › Sinne, Hormone und Plastizität (erhöhtes Niveau) | Nur erhöhtes Niveau: Sinneszellen, Rezeptorpotenzial, Hormonwirkung, Störungen, zelluläres Lernen und Untersuchungsverfahren. |
 | 11/12 | 4.1 | Vielfalt des Lebens › Genregulation, Mutationen und Humangenetik | Transkriptionsfaktoren und Methylierung, Genmutationen, Stammbäume, Gentests und Gentherapie. Auf erhöhtem Niveau zusätzlich: Histone, RNA-Interferenz, Krebs. |
 
-### Hessen · Gymnasium (15)
+### Hessen · Gymnasium (14)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -426,7 +421,6 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Q2.2 | Spannungsfeld Evolutionstheorie (nicht verbindlich) | Ethische Fragen und Verhältnis von Wissenschaft und Religion. Im Leistungskurs zusätzlich: Missbrauch der Evolutionstheorie. |
 | 12 | Q2.3.3 | Neurobiologie › Hormone, Lernen und Störungen (Leistungskurs) | Rezeptorpotenzial und Sinneszellen, Hormonwirkung, Lernen, neurologische Erkrankungen und bildgebende Verfahren. |
 | 12 | Q2.4 | Sinnesorgane und Gehirn (nicht verbindlich) | Aufbau und Signalumwandlung eines Sinnesorgans. Im Leistungskurs zusätzlich: Aufbau und Funktion des Gehirns. |
-| 13 | Q3.3 | Adaptationen von Pflanzen und Tieren an ihre Umwelt (nicht verbindlich) | Thermoregulation und Wasserhaushalt der Pflanzen. Im Leistungskurs zusätzlich: Torpor und Winterschlaf. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
 ### Mecklenburg-Vorpommern · Gymnasium (21)
@@ -455,7 +449,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | G.8 | Genetik › CRISPR-Cas | Im Leistungskurs zusätzlich: Grundprinzip, Chancen und Risiken der Genschere. |
 | 11/12 | E.1 | Evolution › Entstehung von Leben | Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen. |
 
-### Niedersachsen · Gymnasium (18)
+### Niedersachsen · Gymnasium (17)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -463,7 +457,6 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | FW2 | Kompartimentierung | Arbeitsteilung im Körper am Beispiel ausgewählter Organe. |
 | 5/6 | FW3 | Steuerung und Regelung | Tiere als gleichwarm oder wechselwarm einordnen. |
 | 5/6 | FW4.1 | Stoff- und Energieumwandlung › Bedürfnisse der Pflanzen | Licht, Mineralstoffe und Wasser als wichtige Faktoren für Pflanzen. |
-| 5/6 | FW4.2 | Stoff- und Energieumwandlung › Nahrung, Körpertemperatur und Bewegung | Energiereiche Nahrung als Voraussetzung für Bewegung und Körperwärme; Körpertemperatur und Beweglichkeit von Tieren. |
 | 5/6 | FW5.1 | Information und Kommunikation › Verständigung bei Tieren | Artgenossen verständigen sich mit arttypischen Signalen. |
 | 5/6 | FW5.2 | Information und Kommunikation › Wahrnehmungswelten | Unterschiedliche Sinnesleistungen bei Mensch und Tieren. |
 | 5/6 | FW7.1 | Variabilität und Angepasstheit › Variation und Züchtung | Individuen einer Art unterscheiden sich; Züchtung durch Auswahl geeigneter Varianten. |

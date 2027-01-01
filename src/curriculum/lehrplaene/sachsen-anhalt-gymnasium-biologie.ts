@@ -52,7 +52,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K2.2",
               title: L("Angepasstheiten an Lebensraum und Ernährung", "Adaptations to habitat and feeding"),
               summary: L("Säugetiere, Vögel, Fische, Lurche und Kriechtiere mit Modellversuchen und Sezieren.", "Mammals, birds, fish, amphibians and reptiles with model experiments and dissection."),
-              simulations: ["wirbeltiere"],
+              simulations: ["wirbeltiere", "angepasstheit"],
             },
             {
               code: "K2.3",
@@ -237,7 +237,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K2.1",
               title: L("Umweltfaktoren und Toleranz", "Environmental factors and tolerance"),
               summary: L("Systemebenen, Licht bei Pflanzen und Temperatur bei Tieren.", "Levels of organisation, light for plants and temperature for animals."),
-              simulations: ["oekologische-nische"],
+              simulations: ["oekologische-nische", "angepasstheit"],
             },
             {
               code: "K2.2",
@@ -500,7 +500,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K6.3",
               title: L("Fitness und Verhalten", "Fitness and behaviour"),
               summary: L("Fitnesskonzept, Altruismus, Kosten-Nutzen, sexuelle Selektion und Koevolution. Auf erhöhtem Niveau zusätzlich: Klimaregeln.", "Fitness concept, altruism, cost–benefit, sexual selection and coevolution. Advanced level also: climate rules."),
-              simulations: ["verhalten"],
+              simulations: ["verhalten", "angepasstheit"],
             },
             {
               code: "K6.4",

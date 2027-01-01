@@ -98,8 +98,9 @@
                 "de": "Wie Tiere durch das Jahr kommen (Winterschlaf, Kältestarre, Vogelzug) und wie Körperform und Skelett beim Schwimmen und Fliegen Energie sparen.",
                 "en": "How animals get through the year (hibernation, torpor, migration) and how body shape and skeleton save energy in swimming and flying."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "angepasstheit"
+              ]
             }
           ]
         },
@@ -627,7 +628,8 @@
                 "en": "Biosphere, biotope and community, measuring abiotic factors, indicator species and adaptations."
               },
               "simulations": [
-                "oekologische-nische"
+                "oekologische-nische",
+                "angepasstheit"
               ]
             },
             {

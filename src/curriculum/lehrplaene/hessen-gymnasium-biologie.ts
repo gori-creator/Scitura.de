@@ -404,6 +404,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q3.3",
           title: L("Adaptationen von Pflanzen und Tieren an ihre Umwelt (nicht verbindlich)", "Adaptations of plants and animals to their environment (optional)"),
           summary: L("Thermoregulation und Wasserhaushalt der Pflanzen. Im Leistungskurs zusätzlich: Torpor und Winterschlaf.", "Thermoregulation and plant water balance. Advanced course also: torpor and hibernation."),
+          simulations: ["angepasstheit"],
         },
         {
           code: "Q4.1",

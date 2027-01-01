@@ -50,6 +50,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW4.2",
               title: L("Nahrung, Körpertemperatur und Bewegung", "Food, body temperature and movement"),
               summary: L("Energiereiche Nahrung als Voraussetzung für Bewegung und Körperwärme; Körpertemperatur und Beweglichkeit von Tieren.", "Energy-rich food as the basis for movement and body heat; body temperature and how fast animals move."),
+              simulations: ["angepasstheit"],
             },
           ],
         },
@@ -103,7 +104,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW7.2",
               title: L("Artenkenntnis und Jahreszeiten", "Knowing species and the seasons"),
               summary: L("Arten einer ausgewählten Gruppe kennen; Angepasstheit von Lebewesen an die Jahreszeiten und an ihre Lebensweise.", "Knowing species of a selected group; adaptedness of living things to the seasons and their way of life."),
-              simulations: ["bestimmen"],
+              simulations: ["bestimmen", "angepasstheit"],
             },
             {
               code: "FW7.3",

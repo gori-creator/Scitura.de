@@ -98,7 +98,8 @@
                 "en": "Mammals, birds, fish, amphibians and reptiles with model experiments and dissection."
               },
               "simulations": [
-                "wirbeltiere"
+                "wirbeltiere",
+                "angepasstheit"
               ]
             },
             {
@@ -500,7 +501,8 @@
                 "en": "Levels of organisation, light for plants and temperature for animals."
               },
               "simulations": [
-                "oekologische-nische"
+                "oekologische-nische",
+                "angepasstheit"
               ]
             },
             {
@@ -1088,7 +1090,8 @@
                 "en": "Fitness concept, altruism, cost–benefit, sexual selection and coevolution. Advanced level also: climate rules."
               },
               "simulations": [
-                "verhalten"
+                "verhalten",
+                "angepasstheit"
               ]
             },
             {

@@ -36,6 +36,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "1.2",
               title: L("Angepasstheit und Überwinterung", "Adaptation and overwintering"),
               summary: L("Körperbau, Lebensraum und Lebensweise im Zusammenhang; Winterschlaf, Winterruhe, Winterstarre, Wanderungen und Versuche zur Wärmeisolation.", "Linking body structure, habitat and way of life; hibernation, winter rest, torpor, migration and experiments on heat insulation."),
+              simulations: ["angepasstheit"],
             },
             {
               code: "1.3",

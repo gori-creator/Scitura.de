@@ -42,7 +42,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
           code: "5.4",
           title: L("Wirbeltierklasse Kriechtiere", "Vertebrate class: reptiles"),
           summary: L("Anpassungen an das Landleben, Lunge, innere Befruchtung, Eiablage, Überwinterung und Naturschutz (ca. 7 Std.).", "Adaptations to life on land, lungs, internal fertilisation, egg laying, overwintering and conservation (approx. 7 lessons)."),
-          simulations: ["wirbeltiere"],
+          simulations: ["wirbeltiere", "angepasstheit"],
         },
         {
           code: "5.5",

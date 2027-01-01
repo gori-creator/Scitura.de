@@ -55,6 +55,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.4.2",
               title: L("Überwinterung und energiesparende Fortbewegung", "Overwintering and energy-saving locomotion"),
               summary: L("Wie Tiere durch das Jahr kommen (Winterschlaf, Kältestarre, Vogelzug) und wie Körperform und Skelett beim Schwimmen und Fliegen Energie sparen.", "How animals get through the year (hibernation, torpor, migration) and how body shape and skeleton save energy in swimming and flying."),
+              simulations: ["angepasstheit"],
             },
           ],
         },
@@ -294,7 +295,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.3.3.1",
               title: L("Ökosysteme und Umweltfaktoren", "Ecosystems and environmental factors"),
               summary: L("Biosphäre, Biotop und Biozönose, abiotische Faktoren messen, Zeigerarten und Angepasstheiten.", "Biosphere, biotope and community, measuring abiotic factors, indicator species and adaptations."),
-              simulations: ["oekologische-nische"],
+              simulations: ["oekologische-nische", "angepasstheit"],
             },
             {
               code: "3.3.3.2",

@@ -137,8 +137,9 @@
                 "de": "Winterschlaf, Winterruhe und Winterstarre, Tierwanderungen, Frühblüher sowie Wachstumsbedingungen von Pflanzen.",
                 "en": "Hibernation, winter rest and winter torpor, animal migration, early-flowering plants and the conditions plants need to grow."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "angepasstheit"
+              ]
             },
             {
               "code": "3.5.3",
@@ -948,7 +949,8 @@
                 "en": "Biotope and biocoenosis, tolerance curves and ecological potency, temperature and light. Advanced course additionally: ecogeographical rules and water."
               },
               "simulations": [
-                "oekologische-nische"
+                "oekologische-nische",
+                "angepasstheit"
               ]
             },
             {

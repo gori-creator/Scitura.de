@@ -131,6 +131,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT6 1.3.2",
               title: L("Stoffaufnahme und Energiehaushalt", "Uptake of substances and energy budget"),
               summary: L("Nahrungserwerb, Atmung in Wasser und Luft, Körpertemperatur und Überwinterung.", "Feeding strategies, breathing in water and air, body temperature and overwintering."),
+              simulations: ["angepasstheit"],
             },
             {
               code: "NT6 1.3.3",

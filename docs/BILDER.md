@@ -9057,3 +9057,19 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Der Pingui
 | `wirbeltiere` | `schnabeltier` | `src/assets/sims/wirbeltiere/schnabeltier.webp` (aus `entscheidungsbaum/schnabeltier.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
 | `wirbeltiere` | `strauss` | `src/assets/sims/wirbeltiere/strauss.webp` (aus `entscheidungsbaum/strauss.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
 | `wirbeltiere` | `zauneidechse` | `src/assets/sims/wirbeltiere/zauneidechse.webp` (aus `bestimmen/zauneidechse.webp`) | 800 × 400 | alle Ansichten außer Frosch | Name als Text |
+
+## Biologie: Angepasst an Kälte, Wüste und Wasser (`angepasstheit`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die beiden Landschaften sind auf höchstens 1000 px verkleinert. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 229.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `angepasstheit` | `delfin` | `src/assets/sims/angepasstheit/delfin.webp` (aus `wirbeltiere/delfin.webp`) | 384 × 384 | Aufgaben | Name als Text |
+| `angepasstheit` | `igel` | `src/assets/sims/angepasstheit/igel.webp` (aus `wirbeltiere/igel.webp`) | 384 × 384 | Durch den Winter, Winterschlaf, Aufgaben | Name als Text |
+| `angepasstheit` | `pinguin` | `src/assets/sims/angepasstheit/pinguin.webp` (aus `wirbeltiere/pinguin.webp`) | 237 × 420 | Pinguine, Aufgaben | Name als Text |
+| `angepasstheit` | `reh` | `src/assets/sims/angepasstheit/reh.webp` (aus `biodiversitaet/reh.webp`) | 384 × 384 | Durch den Winter, Aufgaben | Name als Text |
+| `angepasstheit` | `storch` | `src/assets/sims/angepasstheit/storch.webp` (aus `biodiversitaet/storch.webp`) | 384 × 384 | Durch den Winter, Aufgaben | Name als Text |
+| `angepasstheit` | `walnuss` | `src/assets/sims/angepasstheit/walnuss.webp` (aus `verhalten/walnuss.webp`) | 352 × 384 | Durch den Winter, Aufgaben | Name als Text |
+| `angepasstheit` | `winterlandschaft` | `src/assets/sims/angepasstheit/winterlandschaft.webp` (aus `solarzelle/winterlandschaft.webp`) | 1000 × 563 | Durch den Winter, Winterschlaf, Groß oder klein? | Name als Text |
+| `angepasstheit` | `wueste` | `src/assets/sims/angepasstheit/wueste.webp` (aus `treibhauseffekt/wueste.webp`) | 1000 × 750 | Wasser sparen, Aufgaben | Name als Text |
+| `angepasstheit` | `zauneidechse` | `src/assets/sims/angepasstheit/zauneidechse.webp` (aus `wirbeltiere/zauneidechse.webp`) | 800 × 400 | Durch den Winter, Aufgaben | Name als Text |

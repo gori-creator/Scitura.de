@@ -70,6 +70,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.5.2",
               title: L("Angepasstheit an Jahreszeiten und Lebensraum", "Adaptation to seasons and habitat"),
               summary: L("Winterschlaf, Winterruhe und Winterstarre, Tierwanderungen, Frühblüher sowie Wachstumsbedingungen von Pflanzen.", "Hibernation, winter rest and winter torpor, animal migration, early-flowering plants and the conditions plants need to grow."),
+              simulations: ["angepasstheit"],
             },
             {
               code: "3.5.3",
@@ -439,7 +440,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.1",
               title: L("Ökosysteme und abiotische Umwelt", "Ecosystems and abiotic environment"),
               summary: L("Biotop und Biozönose, Toleranzkurven und ökologische Potenz, Temperatur und Licht. Im Leistungskurs zusätzlich: Klimaregeln und Wasser.", "Biotope and biocoenosis, tolerance curves and ecological potency, temperature and light. Advanced course additionally: ecogeographical rules and water."),
-              simulations: ["oekologische-nische"],
+              simulations: ["oekologische-nische", "angepasstheit"],
             },
             {
               code: "3.2.2.2",

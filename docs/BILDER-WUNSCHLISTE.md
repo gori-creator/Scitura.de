@@ -11747,6 +11747,28 @@ Zweig `bilder/r228-<lauf>`, Steckbrief `docs/biologie/steckbriefe/wirbeltiere.md
 
 **Titelbild** `wirbeltiere.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a pond at the edge of a meadow, a trout under water, a brown frog on a stone, a green lizard on a sunny rock, a blackbird on a branch and a hedgehog in the grass, clear morning light, no people, no text
 
+## Runde 229 · Biologie: Bilder für `angepasstheit` · offen (01.01.2027)
+
+Zweig `bilder/r229-<lauf>`, Steckbrief `docs/biologie/steckbriefe/angepasstheit.md`. Laubhaufen, Steinhaufen, Kobel, Haut mit Fell oder Fett und die Würfel zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `eichhoernchen.webp` | 384 × 384 | transparent | Durch den Winter | Walnuss (vorhanden) |
+| 2 | `dromedar.webp` | 640 × 640 | transparent | Wasser sparen | gezeichnetes Dromedar |
+| 3 | `igel-schlafend.webp` | 384 × 384 | transparent | Winterschlaf | stehender Igel (vorhanden) |
+| 4 | `galapagospinguin.webp`, `humboldtpinguin.webp`, `magellanpinguin.webp`, `koenigspinguin.webp` | je 384 × 384 | transparent | Pinguine | verkleinerter Kaiserpinguin |
+
+**Prompts**
+
+1. > A single red squirrel with a bushy tail and winter ear tufts, sitting upright in side view facing right, holding nothing, square format
+2. > A single dromedary camel with one hump, no saddle and no bridle, standing in exact side view facing right, all four legs visible, square format
+3. > A single hedgehog curled up in a tight ball, sleeping, spines pointing outwards, seen from the side, square format
+4. > A single adult {Galápagos penguin / Humboldt penguin / Magellanic penguin / king penguin}, standing upright in side view facing right, feet visible, square format
+
+**Titelbild** `angepasstheit.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: split landscape without a hard line, on the left a snowy forest edge with a hedgehog asleep in a pile of leaves and a red squirrel on a branch, on the right sand dunes in warm light with a dromedary, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

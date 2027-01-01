@@ -496,6 +496,22 @@ export const biologie: Subject = {
               ['vertebrates', 'classes of vertebrates', 'fish', 'amphibians', 'reptiles', 'birds', 'mammals', 'body covering', 'scales', 'feathers', 'fur', 'gills', 'lungs', 'skin breathing', 'warm-blooded', 'cold-blooded', 'spawn', 'tadpole', 'metamorphosis', 'common frog'],
             ),
           },
+          // Nr. 35
+          {
+            id: 'angepasstheit',
+            status: 'ready',
+            slug: L('angepasst-an-kaelte-und-wueste', 'adapted-to-cold-and-desert'),
+            title: L('Angepasst an Kälte, Wüste und Wasser', 'Adapted to cold, desert and water'),
+            summary: L(
+              'Begleite fünf Tiere durch den Winter, vergleiche den Igel wach und im Winterschlaf, untersuche Körpergröße, Fell und Fett und finde heraus, wie ein Dromedar Wasser spart. Mit Aufgaben.',
+              'Follow five animals through the winter, compare the hedgehog awake and hibernating, explore body size, fur and fat, and find out how a dromedary saves water. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Angepasstheit', 'Anpassung', 'Überwinterung', 'Winterschlaf', 'Winterruhe', 'Kältestarre', 'Winterstarre', 'winteraktiv', 'Vogelzug', 'Igel', 'Eichhörnchen', 'Reh', 'Zauneidechse', 'Weißstorch', 'Pinguin', 'Bergmannsche Regel', 'Oberfläche und Volumen', 'Wärmedämmung', 'Winterfell', 'Fettschicht', 'Dromedar', 'Wüste', 'Wasserhaushalt'],
+              ['adaptation', 'overwintering', 'hibernation', 'winter rest', 'cold torpor', 'migration', 'hedgehog', 'squirrel', 'roe deer', 'sand lizard', 'white stork', 'penguin', 'Bergmann’s rule', 'surface and volume', 'insulation', 'winter coat', 'layer of fat', 'dromedary', 'desert', 'water balance'],
+            ),
+          },
         ]),
         topic('pflanzen', L('Blütenpflanzen', 'Flowering plants'), [
           // Nr. 21

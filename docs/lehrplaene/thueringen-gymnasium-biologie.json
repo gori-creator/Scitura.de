@@ -129,7 +129,8 @@
                 "en": "Mammals, fish, amphibians, reptiles and birds by example, with model experiments."
               },
               "simulations": [
-                "wirbeltiere"
+                "wirbeltiere",
+                "angepasstheit"
               ]
             },
             {

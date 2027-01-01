@@ -60,7 +60,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF5",
           title: L("Themenfeld 5: Sonne – Wetter – Jahreszeiten (biologischer Anteil)", "Topic field 5: sun, weather and seasons (biological part)"),
           summary: L("Pflanzenorgane und Fotosynthese, Keimen, Blühen und Fruchten im Jahreslauf und Überwinterung.", "Plant organs and photosynthesis, germination, flowering and fruiting over the year, and overwintering."),
-          simulations: ["bluetenpflanzen", "fotosynthese-faktoren"],
+          simulations: ["bluetenpflanzen", "fotosynthese-faktoren", "angepasstheit"],
         },
         {
           code: "TF8",
