@@ -86,3 +86,61 @@ export function roundTo(v: number, d: number): number {
 export function isExactAt(v: number, d: number): boolean {
   return Math.abs(v - roundTo(v, d)) < 1e-9 * Math.max(1, Math.abs(v));
 }
+
+// ───────────────────────── Von links und rechts ─────────────────────────
+
+export type SideId = 'x2' | 'abs' | 'bend' | 'smooth' | 'root3' | 'jump';
+
+export interface SideDef {
+  f: (x: number) => number;
+  /** Untersuchte Stelle. */
+  at: number;
+  /** Grenzwerte des Differenzenquotienten (±∞ möglich). */
+  left: number;
+  right: number;
+  terms: readonly string[];
+  /** Sprungstelle: Der Graph wird dort getrennt gezeichnet. */
+  jump?: boolean;
+}
+
+export const SIDES: Record<SideId, SideDef> = {
+  x2: { f: (x) => x * x, at: 1, left: 2, right: 2, terms: ['f(x) = x²'] },
+  abs: { f: Math.abs, at: 0, left: -1, right: 1, terms: ['f(x) = |x|'] },
+  bend: { f: (x) => (x <= 1 ? x * x : 2 - x), at: 1, left: 2, right: -1, terms: ['f(x) = x², x ≤ 1', 'f(x) = 2 − x, x > 1'] },
+  smooth: { f: (x) => (x <= 1 ? x * x : 2 * x - 1), at: 1, left: 2, right: 2, terms: ['f(x) = x², x ≤ 1', 'f(x) = 2x − 1, x > 1'] },
+  root3: { f: Math.cbrt, at: 0, left: Infinity, right: Infinity, terms: ['f(x) = ∛x'] },
+  jump: { f: (x) => (x <= 1 ? 0.5 * x : 0.5 * x + 1), at: 1, left: 0.5, right: Infinity, terms: ['f(x) = 0,5x, x ≤ 1', 'f(x) = 0,5x + 1, x > 1'], jump: true },
+};
+
+/** Differenzierbar, wenn beide Grenzwerte endlich und gleich sind. */
+export const sameLimit = (d: SideDef): boolean => Number.isFinite(d.left) && d.left === d.right;
+
+// ───────────────────────── Tangente und Normale ─────────────────────────
+
+/** Gerade y = mx + b. */
+export interface Line {
+  m: number;
+  b: number;
+}
+
+export function tangentLine(f: (x: number) => number, df: (x: number) => number, x0: number): Line {
+  const m = df(x0);
+  return { m, b: f(x0) - m * x0 };
+}
+
+/** Normale; bei waagrechter Tangente `null` (senkrechte Gerade x = x₀). */
+export function normalLine(f: (x: number) => number, df: (x: number) => number, x0: number): Line | null {
+  const m = df(x0);
+  if (Math.abs(m) < 1e-9) return null;
+  return { m: -1 / m, b: f(x0) + x0 / m };
+}
+
+/** Steigungswinkel in Grad. */
+export const slopeAngle = (m: number): number => (Math.atan(m) * 180) / Math.PI;
+
+// ───────────────────────── Steigung am Berg ─────────────────────────
+
+export const TRAIL = 200;
+/** Höhe der (erfundenen) Mountainbike-Strecke in m, x = waagrechte Entfernung in m. */
+export const trail = (x: number): number => 16 - 11 * Math.cos((Math.PI * x) / 100) + 2.5 * Math.sin((Math.PI * x) / 50);
+export const trailSlope = (x: number): number => 0.11 * Math.PI * Math.sin((Math.PI * x) / 100) + 0.05 * Math.PI * Math.cos((Math.PI * x) / 50);
