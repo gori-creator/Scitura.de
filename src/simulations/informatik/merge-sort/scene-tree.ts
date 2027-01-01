@@ -88,7 +88,7 @@ export function drawTree(v: View, r: Rect, s: TreeState): void {
     { label: v.tr('stDepth'), value: q(levels.length), color: deepColor(v) },
     { label: v.tr('cMerges'), value: q(s.calls.filter((x) => x.kids.length).length), color: okColor(v) },
   ];
-  const pw = wide ? 330 : r.w - 16;
+  const pw = wide ? 286 : r.w - 16;
   const lines = s.hidden ? ['?'] : callText(v, s);
   const ph = wide ? bottom - y : 98;
   panel(v, { x: 8, y, w: pw, h: ph });
@@ -104,7 +104,7 @@ export function drawTree(v: View, r: Rect, s: TreeState): void {
   }
   // Vergleiche je Ebene
   const lx = 8 + pw + 14;
-  const lw = 206;
+  const lw = 196;
   heading(v, v.tr('cLevels'), lx, y + 12);
   levels.forEach((l, d) => {
     const yy = y + 32 + d * 19;
@@ -115,5 +115,5 @@ export function drawTree(v: View, r: Rect, s: TreeState): void {
   const x = lx + lw + 16;
   const w = r.w - x - 8;
   stats(v, { x, y: bottom - 52, w, h: 52 }, box);
-  drawTile(v, { x, y, w, h: bottom - y - 60 }, 'baum', v.tr('tTree'));
+  if (bottom - y - 60 >= 56) drawTile(v, { x, y, w, h: bottom - y - 60 }, 'baum', bottom - y - 60 >= 100 ? v.tr('tTree') : '');
 }

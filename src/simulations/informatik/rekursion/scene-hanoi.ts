@@ -54,12 +54,12 @@ export function drawHanoi(v: View, r: Rect, s: HanoiState): void {
   const min = minMoves(s.n);
   titleRow(v, `Tower of Hanoi${wide ? ` · ${v.tr('hDiscs', { n: s.n })}` : ''}`, r.w, s.self ? v.tr('hMoves', { k: s.at }) : s.hidden ? '' : v.tr('moveOf', { k: s.at, n: min }));
   const bottom = footer(v, r, hanoiMessage(v, s));
-  const towers: Rect = { x: 8, y: 34, w: wide ? 440 : r.w - 16, h: s.self ? (wide ? 300 : 196) : wide ? 228 : s.n <= 4 ? 126 : 184 };
+  const towers: Rect = { x: 8, y: 34, w: wide ? 440 : r.w - 16, h: s.self ? (wide ? 300 : 196) : wide ? Math.min(228, bottom - 34 - 152) : s.n <= 4 ? 126 : 184 };
   drawTowers(v, towers, s);
   let y = towers.y + towers.h + 10;
   if (!s.self) {
-    drawRuler(v, { x: 8, y, w: towers.w, h: wide ? 100 : 82 }, s);
-    y += wide ? 106 : 88;
+    drawRuler(v, { x: 8, y, w: towers.w, h: wide ? 80 : 82 }, s);
+    y += wide ? 86 : 88;
   }
   if (wide) {
     const x = 462;

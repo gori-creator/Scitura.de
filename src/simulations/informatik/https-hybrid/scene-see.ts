@@ -101,13 +101,21 @@ export function drawSee(v: View, r: Rect, s: SeeState): void {
   /* Sicht der gewählten Stelle */
   const lines = seenLines(v, s);
   const msg = seeMessage(v, s);
-  const bh = 26 + lines.length * 18 + 6;
+  // Knappe Höhe auf breiter Bühne: die Angaben in zwei Spalten, damit Kasten und Meldung passen
+  const two = !v.compact && w - tw <= 160 && y + 26 + lines.length * 18 + 6 + 54 > bottom;
+  const perCol = two ? Math.ceil(lines.length / 2) : lines.length;
+  // links die langen Werte (Adressen), deshalb breiter
+  const colW = (i: number) => (!two ? tw : i < perCol ? tw * 0.6 : tw * 0.4);
+  const bh = 26 + perCol * 18 + 6;
   box(v, { x, y, w: tw, h: bh }, { radius: 8 });
   fitted(v, v.tr('seen', { o: v.tr(`obs_${s.ob}`) }), x + 10, y + 16, tw - 20, { size: 13, weight: 700 });
   lines.forEach(([k, val], i) => {
-    const yy = y + 36 + i * 18;
-    fitted(v, k, x + 10, yy, tw * 0.38, { size: 12.5, color: v.th.muted });
-    fitted(v, val, x + tw * (v.compact ? 0.33 : 0.42), yy, tw * (v.compact ? 0.66 : 0.56), { size: 12.5, mono: true });
+    const yy = y + 36 + (i % perCol) * 18;
+    const cw = colW(i);
+    const cx = x + (i < perCol ? 0 : colW(0));
+    const at = v.compact ? 0.33 : two && i < perCol ? 0.3 : two ? 0.5 : 0.42;
+    fitted(v, k, cx + 10, yy, cw * at - 14, { size: 12.5, color: v.th.muted });
+    fitted(v, val, cx + cw * at, yy, cw * (1 - at) - 6, { size: 12.5, mono: true });
   });
   y += bh + 8;
   if (w - tw > 160) {

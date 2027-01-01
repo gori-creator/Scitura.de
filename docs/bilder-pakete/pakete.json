@@ -80,14 +80,7 @@
        "name": "mrt-geraet",
        "sim": "baendermodell",
        "prompt": "A generic white magnetic resonance imaging scanner with its round tunnel and an empty patient table",
-       "targets": [
-        {
-         "file": "incoming/baendermodell/mrt-geraet.webp",
-         "final": "src/assets/sims/baendermodell/mrt-geraet.webp",
-         "w": 512,
-         "h": 384
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P01-A",
@@ -799,14 +792,7 @@
        "name": "wasserstrahl",
        "sim": "ladungen-coulomb",
        "prompt": "A thin stream of water running from a chrome tap and bending clearly sideways towards a charged plastic rod held by a small laboratory clamp beside it",
-       "targets": [
-        {
-         "file": "incoming/ladungen-coulomb/wasserstrahl.webp",
-         "final": "src/assets/sims/ladungen-coulomb/wasserstrahl.webp",
-         "w": 512,
-         "h": 384
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P02-A",
@@ -1307,14 +1293,7 @@
        "name": "sicherheitsgurt",
        "sim": "newtonsche-gesetze",
        "prompt": "A car seat belt strap with its metal tongue plugged into a red buckle, short section, nothing else",
-       "targets": [
-        {
-         "file": "incoming/newtonsche-gesetze/sicherheitsgurt.webp",
-         "final": "src/assets/sims/newtonsche-gesetze/sicherheitsgurt.webp",
-         "w": 512,
-         "h": 384
-        }
-       ]
+       "targets": []
       },
       {
        "name": "gedeck",
@@ -8844,14 +8823,7 @@
        "name": "kryostat",
        "sim": "quantenbit",
        "prompt": "A generic laboratory dilution cooling apparatus with several horizontal copper and gold plates connected by thin tubes and cables, hanging from the top, no company name",
-       "targets": [
-        {
-         "file": "incoming/quantenbit/kryostat.webp",
-         "final": "src/assets/sims/quantenbit/kryostat.webp",
-         "w": 512,
-         "h": 384
-        }
-       ]
+       "targets": []
       },
       {
        "name": "quantenchip",
@@ -9653,14 +9625,7 @@
        "name": "auge",
        "sim": "auge",
        "prompt": "a schematic horizontal section of a human eye with the curved cornea, brown iris, golden lens, orange retina and a few golden light rays meeting at the back of the eye, a small book to the left as the object, friendly flat colours, no person, no face",
-       "targets": [
-        {
-         "file": "incoming/vorschau/auge.webp",
-         "final": "src/assets/vorschau/auge.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P23-D",
@@ -9924,14 +9889,7 @@
        "name": "meiose",
        "sim": "meiose",
        "prompt": "one large translucent cell dividing into four smaller cells, each containing small blue and magenta chromosomes with swapped segments",
-       "targets": [
-        {
-         "file": "incoming/vorschau/meiose.webp",
-         "final": "src/assets/vorschau/meiose.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P24-G",
@@ -9948,14 +9906,7 @@
        "name": "mendel",
        "sim": "mendel",
        "prompt": "a pea plant with a few pods between two flowers, one purple and one white, and a small square crossing grid with yellow and green peas in its cells",
-       "targets": [
-        {
-         "file": "incoming/vorschau/mendel.webp",
-         "final": "src/assets/vorschau/mendel.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P24-H",
@@ -9979,14 +9930,7 @@
        "name": "mitose",
        "sim": "mitose",
        "prompt": "a row of four round cells showing chromosomes lining up in the middle, being pulled apart and ending as two separate daughter cells",
-       "targets": [
-        {
-         "file": "incoming/vorschau/mitose.webp",
-         "final": "src/assets/vorschau/mitose.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P25-A",
@@ -10075,14 +10019,7 @@
        "name": "proteinbiosynthese",
        "sim": "proteinbiosynthese",
        "prompt": "a large two-part ribosome sliding along a thin purple strand, small adapter molecules docking, a chain of colourful beads rising out of it",
-       "targets": [
-        {
-         "file": "incoming/vorschau/proteinbiosynthese.webp",
-         "final": "src/assets/vorschau/proteinbiosynthese.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P25-E",
@@ -10202,14 +10139,7 @@
        "name": "verwandtschaft",
        "sim": "verwandtschaft",
        "prompt": "a schematic branching phylogenetic tree with rounded branches in friendly flat colours, a fish, a frog, a lizard, a blackbird and a mouse sitting at the branch tips which all end on the same vertical line, no people",
-       "targets": [
-        {
-         "file": "incoming/vorschau/verwandtschaft.webp",
-         "final": "src/assets/vorschau/verwandtschaft.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P26-B",
@@ -11149,14 +11079,7 @@
        "name": "lineare-regression",
        "sim": "lineare-regression",
        "prompt": "a glass ice cream dish and a thermometer next to a pin board with coloured pins and a straight string stretched through them",
-       "targets": [
-        {
-         "file": "incoming/vorschau/lineare-regression.webp",
-         "final": "src/assets/vorschau/lineare-regression.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P31-E",
@@ -12048,14 +11971,7 @@
        "name": "vigenere",
        "sim": "vigenere",
        "prompt": "a square grid of letter tiles with one row and one column highlighted, next to a key",
-       "targets": [
-        {
-         "file": "incoming/vorschau/vigenere.webp",
-         "final": "src/assets/vorschau/vigenere.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P36-A",
@@ -21058,6 +20974,625 @@
      "id": "P50-E",
      "size": "1536 × 1024",
      "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #FF00FF colour without shadows, gradients, floor or grid lines, and #FF00FF appears nowhere in the objects. Cell 1 (top left): A partly unfolded paper town map with coloured roads, green parks and a blue river, seen at a slight angle from above, no labels, no writing. Cell 2 (top centre): A vintage mechanical typewriter in dark green seen from the front at a slight angle, blank keys without letters. Cell 3 (top right): A short industrial conveyor belt with grey rollers carrying one orange box and one green box one behind the other, seen from the side, centred and filling about 85 % of the image width, landscape format 4 : 3. Cell 4 (bottom left): A cream-coloured recipe card with four green dots and blank lines standing in a small wooden card holder, a wooden spoon beside it, seen from the front, centred and filling about 85 % of the image height, landscape format 4 : 3. Cell 5 (bottom centre): Two short parallel conveyor belts with grey rollers, the rear one carrying three orange boxes, the front one carrying three green boxes, seen from the side at a slightly raised angle, centred and filling about 85 % of the image width, landscape format 4 : 3. Cell 6 (bottom right): A classic desk globe with blue oceans and green and beige continents on a wooden stand, no labels, no borders, no writing, front view. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    }
+   ]
+  },
+  {
+   "id": "P51",
+   "teil": 1,
+   "title": "Nachlieferung: Titelbilder",
+   "sheets": [
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "auge",
+       "sim": "auge",
+       "prompt": "a schematic horizontal section of a human eye with the curved cornea, brown iris, golden lens and orange retina; to the left a small upright arrow-shaped candle as the object; exactly two light paths: from the flame two golden rays spread out, pass the top and bottom of the lens and meet again in one single point low on the retina; from the foot of the candle two blue rays spread out, pass the lens and meet in one single point high on the retina, so the small image on the retina is upside down; friendly flat colours, no person, no face",
+       "targets": [
+        {
+         "file": "incoming/vorschau/auge.webp",
+         "final": "src/assets/vorschau/auge.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-A",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a schematic horizontal section of a human eye with the curved cornea, brown iris, golden lens and orange retina; to the left a small upright arrow-shaped candle as the object; exactly two light paths: from the flame two golden rays spread out, pass the top and bottom of the lens and meet again in one single point low on the retina; from the foot of the candle two blue rays spread out, pass the lens and meet in one single point high on the retina, so the small image on the retina is upside down; friendly flat colours, no person, no face, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "meiose",
+       "sim": "meiose",
+       "prompt": "one large translucent cell on the left containing two pairs of X-shaped chromosomes (one long blue and one long magenta, one short blue and one short magenta), an arrow, and on the right four smaller cells; each of the four small cells contains exactly two single rod-shaped chromosomes, one long and one short, never X-shaped; some of the rods are blue with a magenta tip or magenta with a blue tip",
+       "targets": [
+        {
+         "file": "incoming/vorschau/meiose.webp",
+         "final": "src/assets/vorschau/meiose.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-B",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, one large translucent cell on the left containing two pairs of X-shaped chromosomes (one long blue and one long magenta, one short blue and one short magenta), an arrow, and on the right four smaller cells; each of the four small cells contains exactly two single rod-shaped chromosomes, one long and one short, never X-shaped; some of the rods are blue with a magenta tip or magenta with a blue tip, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "mendel",
+       "sim": "mendel",
+       "prompt": "two separate pea plants side by side, the left plant with only purple flowers, the right plant with only white flowers, a few green pods on each, and in front a two by two crossing grid with three yellow peas and one green pea in its cells",
+       "targets": [
+        {
+         "file": "incoming/vorschau/mendel.webp",
+         "final": "src/assets/vorschau/mendel.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-C",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, two separate pea plants side by side, the left plant with only purple flowers, the right plant with only white flowers, a few green pods on each, and in front a two by two crossing grid with three yellow peas and one green pea in its cells, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "mitose",
+       "sim": "mitose",
+       "prompt": "a row of four stages of cell division: first a round cell with exactly four X-shaped chromosomes, two blue and two magenta, lined up in the middle; second a stretched cell in which four rod-shaped chromosomes move to the left end and four to the right end; third a cell pinched in the middle; fourth two separate round daughter cells, each with exactly four single rod-shaped chromosomes, two blue and two magenta",
+       "targets": [
+        {
+         "file": "incoming/vorschau/mitose.webp",
+         "final": "src/assets/vorschau/mitose.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-D",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a row of four stages of cell division: first a round cell with exactly four X-shaped chromosomes, two blue and two magenta, lined up in the middle; second a stretched cell in which four rod-shaped chromosomes move to the left end and four to the right end; third a cell pinched in the middle; fourth two separate round daughter cells, each with exactly four single rod-shaped chromosomes, two blue and two magenta, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "proteinbiosynthese",
+       "sim": "proteinbiosynthese",
+       "prompt": "a large two-part pale blue ribosome sitting on a thin purple strand, inside it two adapter molecules side by side, the right one carries one single coloured bead, the left one carries the growing chain of colourful beads that rises out of the ribosome; further left one empty adapter molecule without any bead drifts away; further right one adapter molecule with a single bead approaches",
+       "targets": [
+        {
+         "file": "incoming/vorschau/proteinbiosynthese.webp",
+         "final": "src/assets/vorschau/proteinbiosynthese.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-E",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a large two-part pale blue ribosome sitting on a thin purple strand, inside it two adapter molecules side by side, the right one carries one single coloured bead, the left one carries the growing chain of colourful beads that rises out of the ribosome; further left one empty adapter molecule without any bead drifts away; further right one adapter molecule with a single bead approaches, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "verwandtschaft",
+       "sim": "verwandtschaft",
+       "prompt": "a schematic branching family tree of vertebrates lying on its side with the root at the left, rounded branches in friendly flat colours; the first branch splits off a fish, the next branch splits off a frog, the next branch splits off a mouse, and the last fork ends in a lizard and a blackbird; the five animals stand one below the other at the right in exactly this order from top to bottom: fish, frog, mouse, lizard, blackbird, and all five branches end on the same vertical line, no people",
+       "targets": [
+        {
+         "file": "incoming/vorschau/verwandtschaft.webp",
+         "final": "src/assets/vorschau/verwandtschaft.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-F",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a schematic branching family tree of vertebrates lying on its side with the root at the left, rounded branches in friendly flat colours; the first branch splits off a fish, the next branch splits off a frog, the next branch splits off a mouse, and the last fork ends in a lizard and a blackbird; the five animals stand one below the other at the right in exactly this order from top to bottom: fish, frog, mouse, lizard, blackbird, and all five branches end on the same vertical line, no people, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "lineare-regression",
+       "sim": "lineare-regression",
+       "prompt": "a glass ice cream dish and a thermometer next to a pin board; on the board about nine coloured pins scattered loosely around one straight string that rises from the lower left to the upper right, some pins a little above and some a little below the string, thin short threads run vertically from a few pins to the string",
+       "targets": [
+        {
+         "file": "incoming/vorschau/lineare-regression.webp",
+         "final": "src/assets/vorschau/lineare-regression.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-G",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a glass ice cream dish and a thermometer next to a pin board; on the board about nine coloured pins scattered loosely around one straight string that rises from the lower left to the upper right, some pins a little above and some a little below the string, thin short threads run vertically from a few pins to the string, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "vigenere",
+       "sim": "vigenere",
+       "prompt": "a brass key lying next to three flat round cipher wheels of different colours on one axle, each wheel turned by a different amount, every wheel has small blank tiles around its rim, one blank sealed envelope in front, no letters, no digits, no writing",
+       "targets": [
+        {
+         "file": "incoming/vorschau/vigenere.webp",
+         "final": "src/assets/vorschau/vigenere.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-H",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a brass key lying next to three flat round cipher wheels of different colours on one axle, each wheel turned by a different amount, every wheel has small blank tiles around its rim, one blank sealed envelope in front, no letters, no digits, no writing, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    }
+   ]
+  },
+  {
+   "id": "P52",
+   "teil": 1,
+   "title": "Nachlieferung: Titelbilder und Fotos",
+   "sheets": [
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "zellatmung",
+       "sim": "zellatmung",
+       "prompt": "a cut-open mitochondrion with folded inner membrane in warm pink tones, a small chain of three grey carbon balls entering on the left, golden glowing round tokens leaving on the right, no people, no text",
+       "targets": [
+        {
+         "file": "incoming/vorschau/zellatmung.webp",
+         "final": "src/assets/vorschau/zellatmung.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P52-A",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a cut-open mitochondrion with folded inner membrane in warm pink tones, a small chain of three grey carbon balls entering on the left, golden glowing round tokens leaving on the right, no people, no text, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "biodiversitaet",
+       "sim": "biodiversitaet",
+       "prompt": "a colourful flower meadow seen slightly from above with a square white counting frame lying in it, inside the frame a butterfly, a grasshopper, clover and a small frog, a hedge and an old oak in the background, no people, no text",
+       "targets": [
+        {
+         "file": "incoming/vorschau/biodiversitaet.webp",
+         "final": "src/assets/vorschau/biodiversitaet.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P52-B",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a colourful flower meadow seen slightly from above with a square white counting frame lying in it, inside the frame a butterfly, a grasshopper, clover and a small frog, a hedge and an old oak in the background, no people, no text, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "zyklus",
+       "sim": "zyklus",
+       "prompt": "a tidy school desk with an open wall calendar with blank squares, a red apple, a small potted plant with a new shoot and a simple paper model of a uterus with two ovaries in soft red and pink paper, warm daylight, no people, no text",
+       "targets": [
+        {
+         "file": "incoming/vorschau/zyklus.webp",
+         "final": "src/assets/vorschau/zyklus.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P52-C",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a tidy school desk with an open wall calendar with blank squares, a red apple, a small potted plant with a new shoot and a simple paper model of a uterus with two ovaries in soft red and pink paper, warm daylight, no people, no text, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "evolution-mensch",
+       "sim": "evolution-mensch",
+       "prompt": "a wide branching bush with five friendly stylised hominin skulls in side view at different branch tips, only one branch reaching the top edge, a teardrop-shaped stone hand axe in front, warm savannah colours, no people, no text",
+       "targets": [
+        {
+         "file": "incoming/vorschau/evolution-mensch.webp",
+         "final": "src/assets/vorschau/evolution-mensch.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P52-D",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a wide branching bush with five friendly stylised hominin skulls in side view at different branch tips, only one branch reaching the top edge, a teardrop-shaped stone hand axe in front, warm savannah colours, no people, no text, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "objekt",
+     "key": "green",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "joghurt",
+       "sim": "zellatmung",
+       "prompt": "A small glass jar of plain white set yoghurt with a spoonful taken out so that the firm creamy texture is visible, slightly from above",
+       "targets": [
+        {
+         "file": "incoming/zellatmung/joghurt.webp",
+         "final": "src/assets/sims/zellatmung/joghurt.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "hefeteig",
+       "sim": "zellatmung",
+       "prompt": "A glass bowl with well-risen yeast dough, many gas bubbles visible through the glass, smooth domed surface, seen from the side slightly from above",
+       "targets": [
+        {
+         "file": "incoming/zellatmung/hefeteig.webp",
+         "final": "src/assets/sims/zellatmung/hefeteig.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "waschbaer",
+       "sim": "biodiversitaet",
+       "prompt": "A single raccoon (Procyon lotor) sitting, seen from the front at a slight angle, black face mask, ringed tail visible at the side, whole body visible",
+       "targets": [
+        {
+         "file": "incoming/biodiversitaet/waschbaer.webp",
+         "final": "src/assets/sims/biodiversitaet/waschbaer.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "springkraut",
+       "sim": "biodiversitaet",
+       "prompt": "A single flowering Himalayan balsam plant (Impatiens glandulifera), upper half of the plant, reddish stem, whorled toothed leaves, several pink helmet-shaped flowers",
+       "targets": [
+        {
+         "file": "incoming/biodiversitaet/springkraut.webp",
+         "final": "src/assets/sims/biodiversitaet/springkraut.webp",
+         "w": 384,
+         "h": 512
+        }
+       ]
+      },
+      {
+       "name": "kondom",
+       "sim": "zyklus",
+       "prompt": "A single sealed square foil condom packet, plain blue foil with a round outline showing through, unopened, seen slightly from above",
+       "targets": [
+        {
+         "file": "incoming/zyklus/kondom.webp",
+         "final": "src/assets/sims/zyklus/kondom.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "pille",
+       "sim": "zyklus",
+       "prompt": "A single blister pack of contraceptive pills, 21 small round pale tablets in three rows, silver foil and clear plastic, plain, seen slightly from above",
+       "targets": [
+        {
+         "file": "incoming/zyklus/pille.webp",
+         "final": "src/assets/sims/zyklus/pille.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P52-E",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #00FF00 colour without shadows, gradients, floor or grid lines, and #00FF00 appears nowhere in the objects. Cell 1 (top left): A small glass jar of plain white set yoghurt with a spoonful taken out so that the firm creamy texture is visible, slightly from above. Cell 2 (top centre): A glass bowl with well-risen yeast dough, many gas bubbles visible through the glass, smooth domed surface, seen from the side slightly from above. Cell 3 (top right): A single raccoon (Procyon lotor) sitting, seen from the front at a slight angle, black face mask, ringed tail visible at the side, whole body visible. Cell 4 (bottom left): A single flowering Himalayan balsam plant (Impatiens glandulifera), upper half of the plant, reddish stem, whorled toothed leaves, several pink helmet-shaped flowers. Cell 5 (bottom centre): A single sealed square foil condom packet, plain blue foil with a round outline showing through, unopened, seen slightly from above. Cell 6 (bottom right): A single blister pack of contraceptive pills, 21 small round pale tablets in three rows, silver foil and clear plastic, plain, seen slightly from above. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    },
+    {
+     "kind": "objekt",
+     "key": "green",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "spirale",
+       "sim": "zyklus",
+       "prompt": "A single small T-shaped copper intrauterine device (IUD), white plastic with fine copper wire around the stem and two thin threads at the lower end",
+       "targets": [
+        {
+         "file": "incoming/zyklus/spirale.webp",
+         "final": "src/assets/sims/zyklus/spirale.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "steinwerkzeug",
+       "sim": "evolution-mensch",
+       "prompt": "A single simple Oldowan-type stone tool, a rounded grey river cobble with a few flakes struck off one side forming a rough sharp edge",
+       "targets": [
+        {
+         "file": "incoming/evolution-mensch/steinwerkzeug.webp",
+         "final": "src/assets/sims/evolution-mensch/steinwerkzeug.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "faustkeil",
+       "sim": "evolution-mensch",
+       "prompt": "A single Acheulean hand axe of brown flint, teardrop-shaped, symmetrical, worked on both faces with clearly visible flake scars, pointed end up",
+       "targets": [
+        {
+         "file": "incoming/evolution-mensch/faustkeil.webp",
+         "final": "src/assets/sims/evolution-mensch/faustkeil.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "lagerfeuer",
+       "sim": "evolution-mensch",
+       "prompt": "A small campfire of a few crossed logs with bright orange flames and glowing embers",
+       "targets": [
+        {
+         "file": "incoming/evolution-mensch/lagerfeuer.webp",
+         "final": "src/assets/sims/evolution-mensch/lagerfeuer.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "holzspeer",
+       "sim": "evolution-mensch",
+       "prompt": "A single prehistoric wooden throwing spear made from a slender spruce trunk, sharpened at the tip, without any stone point, lying diagonally across the image",
+       "targets": [
+        {
+         "file": "incoming/evolution-mensch/holzspeer.webp",
+         "final": "src/assets/sims/evolution-mensch/holzspeer.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "hoehlenbild",
+       "sim": "evolution-mensch",
+       "prompt": "A piece of pale cave wall with a prehistoric painting of a bison in red ochre and black charcoal, irregular broken edges",
+       "targets": [
+        {
+         "file": "incoming/evolution-mensch/hoehlenbild.webp",
+         "final": "src/assets/sims/evolution-mensch/hoehlenbild.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P52-F",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #00FF00 colour without shadows, gradients, floor or grid lines, and #00FF00 appears nowhere in the objects. Cell 1 (top left): A single small T-shaped copper intrauterine device (IUD), white plastic with fine copper wire around the stem and two thin threads at the lower end. Cell 2 (top centre): A single simple Oldowan-type stone tool, a rounded grey river cobble with a few flakes struck off one side forming a rough sharp edge. Cell 3 (top right): A single Acheulean hand axe of brown flint, teardrop-shaped, symmetrical, worked on both faces with clearly visible flake scars, pointed end up. Cell 4 (bottom left): A small campfire of a few crossed logs with bright orange flames and glowing embers. Cell 5 (bottom centre): A single prehistoric wooden throwing spear made from a slender spruce trunk, sharpened at the tip, without any stone point, lying diagonally across the image. Cell 6 (bottom right): A piece of pale cave wall with a prehistoric painting of a bison in red ochre and black charcoal, irregular broken edges. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    },
+    {
+     "kind": "objekt",
+     "key": "green",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "tontafel",
+       "sim": "evolution-mensch",
+       "prompt": "A single small ancient clay tablet with rows of wedge-shaped cuneiform impressions, light brown, slightly worn edges",
+       "targets": [
+        {
+         "file": "incoming/evolution-mensch/tontafel.webp",
+         "final": "src/assets/sims/evolution-mensch/tontafel.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "mrt-geraet",
+       "sim": "baendermodell",
+       "prompt": "A generic white magnetic resonance imaging scanner with its round tunnel and an empty patient table",
+       "targets": [
+        {
+         "file": "incoming/baendermodell/mrt-geraet.webp",
+         "final": "src/assets/sims/baendermodell/mrt-geraet.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "wasserstrahl",
+       "sim": "ladungen-coulomb",
+       "prompt": "A thin stream of water running from a chrome tap and bending clearly sideways towards a charged plastic rod held by a small laboratory clamp beside it",
+       "targets": [
+        {
+         "file": "incoming/ladungen-coulomb/wasserstrahl.webp",
+         "final": "src/assets/sims/ladungen-coulomb/wasserstrahl.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "sicherheitsgurt",
+       "sim": "newtonsche-gesetze",
+       "prompt": "A car seat belt strap with its metal tongue plugged into a red buckle, short section, nothing else",
+       "targets": [
+        {
+         "file": "incoming/newtonsche-gesetze/sicherheitsgurt.webp",
+         "final": "src/assets/sims/newtonsche-gesetze/sicherheitsgurt.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "kryostat",
+       "sim": "quantenbit",
+       "prompt": "A generic laboratory dilution cooling apparatus with several horizontal copper and gold plates connected by thin tubes and cables, hanging from the top, no company name",
+       "targets": [
+        {
+         "file": "incoming/quantenbit/kryostat.webp",
+         "final": "src/assets/sims/quantenbit/kryostat.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "kopien",
+       "sim": "normalisierung",
+       "prompt": "Five identical light blue sheets of paper fanned out like a hand of cards, each with the same simple red circle in the middle, no writing, seen from above",
+       "targets": [
+        {
+         "file": "incoming/normalisierung/kopien.webp",
+         "final": "src/assets/sims/normalisierung/kopien.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P52-G",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #00FF00 colour without shadows, gradients, floor or grid lines, and #00FF00 appears nowhere in the objects. Cell 1 (top left): A single small ancient clay tablet with rows of wedge-shaped cuneiform impressions, light brown, slightly worn edges. Cell 2 (top centre): A generic white magnetic resonance imaging scanner with its round tunnel and an empty patient table. Cell 3 (top right): A thin stream of water running from a chrome tap and bending clearly sideways towards a charged plastic rod held by a small laboratory clamp beside it. Cell 4 (bottom left): A car seat belt strap with its metal tongue plugged into a red buckle, short section, nothing else. Cell 5 (bottom centre): A generic laboratory dilution cooling apparatus with several horizontal copper and gold plates connected by thin tubes and cables, hanging from the top, no company name. Cell 6 (bottom right): Five identical light blue sheets of paper fanned out like a hand of cards, each with the same simple red circle in the middle, no writing, seen from above. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    },
+    {
+     "kind": "objekt",
+     "key": "magenta",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "kamille",
+       "sim": "biodiversitaet",
+       "prompt": "A single pineappleweed plant (Matricaria discoidea), low and branched, finely divided feathery leaves, several greenish-yellow cone-shaped flower heads without any white petals",
+       "targets": [
+        {
+         "file": "incoming/biodiversitaet/kamille.webp",
+         "final": "src/assets/sims/biodiversitaet/kamille.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "kopiertrommel",
+       "sim": "ladungen-coulomb",
+       "prompt": "A photoconductor drum unit from a laser printer: a long green coated cylinder with black gear wheels at its ends",
+       "targets": [
+        {
+         "file": "incoming/ladungen-coulomb/kopiertrommel.webp",
+         "final": "src/assets/sims/ladungen-coulomb/kopiertrommel.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "petroleumlampe",
+       "sim": "alkane",
+       "prompt": "An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view",
+       "targets": [
+        {
+         "file": "incoming/alkane/petroleumlampe.webp",
+         "final": "src/assets/sims/alkane/petroleumlampe.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P52-H",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 3 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #FF00FF colour without shadows, gradients, floor or grid lines, and #FF00FF appears nowhere in the objects. Cell 1 (top left): A single pineappleweed plant (Matricaria discoidea), low and branched, finely divided feathery leaves, several greenish-yellow cone-shaped flower heads without any white petals. Cell 2 (top centre): A photoconductor drum unit from a laser printer: a long green coated cylinder with black gear wheels at its ends. Cell 3 (top right): An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view. Leave the remaining cells completely empty (only the background colour). Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
     }
    ]
   }

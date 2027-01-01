@@ -53,7 +53,7 @@ export function drawBack(v: View, r: Rect, s: BackView): void {
   const last = trail[trail.length - 1]!;
   const live = !s.hidden && last !== 0;
   const gw = wide ? 462 : r.w - 16;
-  const gh = wide ? 330 : 196;
+  const gh = wide ? Math.min(330, bottom - 82) : 196;
   const used = (a: number, b: number) => trail.some((k, i) => i > 0 && ((k === a && trail[i - 1] === b) || (k === b && trail[i - 1] === a)));
   drawGraph(v, { x: 8, y: 30, w: gw, h: gh }, graph, {
     node: (k) => ({
@@ -86,5 +86,5 @@ export function drawBack(v: View, r: Rect, s: BackView): void {
   const ch = codeBox(v, { x, y: 32 + h + 10, w, maxH: 140 }, code, line, '', false);
   const ty = 32 + h + 20 + ch;
   if (bottom - ty > 34) paragraph(v, v.tr('bStory'), x, ty, w, { size: 12.5, maxLines: Math.floor((bottom - ty) / 17) });
-  drawTile(v, { x: 8 + gw - 130, y: y - 2, w: 130, h: bottom - y + 2 }, 'brotkrumen');
+  if (bottom - y + 2 >= 70) drawTile(v, { x: 8 + gw - 130, y: y - 2, w: 130, h: bottom - y + 2 }, 'brotkrumen');
 }

@@ -83,9 +83,12 @@ export function drawModel(v: View, r: Rect, s: ModelView): void {
   paragraph(v, v.tr(`mStory_${s.kind}`), 156, ty, gw - 148, { size: 13, maxLines: Math.floor((bottom - ty) / 18) });
   const x = gw + 24;
   const w = r.w - x - 8;
+  // Matrix, Liste und Kennzahlen teilen sich die Höhe über der Meldung
+  const rh = Math.min(26, Math.floor((bottom - 54 - 6 - 48 - 24) / (2 * graph.n + 1)));
+  const listY = 48 + (graph.n + 1) * rh + 18;
   heading(v, v.tr('mMatrix'), x, 42);
-  drawMatrix(v, x, 48, { w: w / 7, h: 26 }, graph.n, cell, s.pick);
-  heading(v, v.tr('mList'), x, 248);
-  drawList(v, x, 254, lines, 18, s.pick, w);
+  drawMatrix(v, x, 48, { w: w / 7, h: rh }, graph.n, cell, s.pick);
+  heading(v, v.tr('mList'), x, listY);
+  drawList(v, x, listY + 6, lines, Math.min(18, rh - 1), s.pick, w);
   stats(v, { x, y: bottom - 54, w, h: 54 }, nums);
 }

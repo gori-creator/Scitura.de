@@ -79,7 +79,7 @@ export const STRINGS = {
     swDrop: '{b} hängt am selben Anschluss wie der Absender: Der Switch leitet nichts weiter.',
     swIgnored: 'verwirft',
     swTable: 'MAC-Tabelle im Switch',
-    swPort: 'Anschl.',
+    swPort: 'Port',
     swDev: 'Gerät',
     swEmpty: 'noch leer',
     swOne: 'Die anderen Geräte sehen diesen Rahmen nicht.',
