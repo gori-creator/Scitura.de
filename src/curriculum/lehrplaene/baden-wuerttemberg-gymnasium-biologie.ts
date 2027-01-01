@@ -26,6 +26,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           title: L("Denk- und Arbeitsweisen der Naturwissenschaften und der Technik (biologischer Anteil)", "Ways of thinking and working in science and technology (biological part)"),
           summary: L("Arbeitsgeräte nutzen, beobachten und experimentieren, Wirbellose untersuchen, Pflanzen bestimmen und archivieren, Modelle kritisch betrachten.", "Using lab equipment, observing and experimenting, examining invertebrates, identifying and archiving plants, and judging models critically."),
           method: true,
+          simulations: ["bestimmen"],
         },
         {
           code: "3.1.2",
@@ -98,6 +99,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.7.1",
               title: L("Vielfalt der Wirbellosen", "Diversity of invertebrates"),
               summary: L("Heimische Wirbellose nennen und begründet Gruppen zuordnen.", "Naming native invertebrates and assigning them to groups with reasons."),
+              simulations: ["bestimmen"],
             },
             {
               code: "3.1.7.2",
@@ -121,6 +123,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.8.2",
               title: L("Pflanzenfamilien und Bäume bestimmen", "Identifying plant families and trees"),
               summary: L("Vertreter von Pflanzenfamilien am Blütenbau erkennen und heimische Laub- und Nadelbäume bestimmen.", "Recognising members of plant families by flower structure and identifying native broadleaf and coniferous trees."),
+              simulations: ["bestimmen"],
             },
           ],
         },
@@ -128,6 +131,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           code: "3.1.9",
           title: L("Ökologie", "Ecology"),
           summary: L("Organismen eines Lebensraums bestimmen und jahreszeitliche Veränderungen mit Umweltfaktoren erklären.", "Identifying organisms of a habitat and explaining seasonal changes with environmental factors."),
+          simulations: ["bestimmen"],
         },
       ],
     },

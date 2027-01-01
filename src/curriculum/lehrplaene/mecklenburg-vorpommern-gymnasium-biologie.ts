@@ -95,6 +95,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.1.2",
               title: L("Pflanzenfamilien", "Plant families"),
               summary: L("Merkmale wichtiger Familien, Nackt- und Bedecktsamer, Bestimmungsübungen, Nutzung und Züchtung.", "Features of important families, gymnosperms and angiosperms, identification, use and breeding."),
+              simulations: ["bestimmen"],
             },
             {
               code: "6.1.3",
@@ -321,6 +322,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "9.1.1",
               title: L("Vielfalt von Ökosystemen", "Diversity of ecosystems"),
               summary: L("Natürliche und vom Menschen geprägte Ökosysteme, Exkursion, Artenkenntnis und Datenerfassung.", "Natural and human-shaped ecosystems, field trip, species identification and data collection."),
+              simulations: ["bestimmen"],
             },
             {
               code: "9.1.2",

@@ -1408,8 +1408,9 @@
                 "de": "Wechselseitige Anpassung und Verhalten als Ergebnis der Evolution.",
                 "en": "Mutual adaptation and behaviour as a product of evolution."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "E.3",

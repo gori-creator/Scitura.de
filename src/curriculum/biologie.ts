@@ -414,10 +414,28 @@ export const biologie: Subject = {
     area({
       id: 'neurobiologie',
       slug: L('neurobiologie', 'neurobiology'),
-      title: L('Neurobiologie', 'Neurobiology'),
-      description: L('Nervenzellen, elektrische Signale und Synapsen.', 'Nerve cells, electrical signals and synapses.'),
+      title: L('Nerven und Verhalten', 'Nerves and behaviour'),
+      description: L('Verhalten von Tieren, Nervenzellen, elektrische Signale und Synapsen.', 'Animal behaviour, nerve cells, electrical signals and synapses.'),
       kmk: [],
       topics: [
+        topic('verhalten-tiere', L('Verhalten', 'Behaviour'), [
+          // Nr. 33
+          {
+            id: 'verhalten',
+            status: 'ready',
+            slug: L('verhalten-bei-tieren', 'animal-behaviour'),
+            title: L('Verhalten bei Tieren', 'Animal behaviour'),
+            summary: L(
+              'Ordne Verhalten als angeboren oder erlernt ein, teste Attrappen mit Möwenküken, präge Entenküken, trainiere einen Hund mit der Glocke und finde die günstigste Abwurfhöhe der Krähe. Mit Aufgaben.',
+              'Classify behaviour as innate or learned, test dummies with gull chicks, imprint ducklings, train a dog with a bell and find the best drop height for a crow. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Verhalten', 'angeboren', 'erlernt', 'Instinkt', 'Schlüsselreiz', 'Attrappe', 'Prägung', 'klassische Konditionierung', 'operante Konditionierung', 'Lernen am Erfolg', 'Pawlow', 'Lorenz', 'Tinbergen', 'Skinner', 'Kosten-Nutzen-Analyse', 'Verhaltensökologie', 'proximate und ultimate Ursachen', 'Kaspar-Hauser-Versuch'],
+              ['behaviour', 'innate', 'learned', 'instinct', 'key stimulus', 'dummy', 'imprinting', 'classical conditioning', 'operant conditioning', 'learning by success', 'Pavlov', 'Lorenz', 'Tinbergen', 'Skinner', 'cost-benefit analysis', 'behavioural ecology', 'proximate and ultimate causes', 'isolation experiment'],
+            ),
+          },
+        ]),
         topic('erregungsleitung', L('Erregung und Übertragung', 'Excitation and transmission'), [
           // Nr. 12
           {
@@ -494,6 +512,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Nahrungsnetz', 'Nahrungskette', 'Produzent', 'Konsument', 'Destruent', 'Ernährungsstufe', 'Trophieebene', 'Energiefluss', 'Stoffkreislauf', 'Energiepyramide', 'Biomassepyramide', 'Zahlenpyramide', 'Ökosystem', 'Wald', 'See', 'Wiese', 'Räuber', 'Beute', 'Ökologie'],
               ['food web', 'food chain', 'producer', 'consumer', 'decomposer', 'trophic level', 'energy flow', 'matter cycle', 'pyramid of energy', 'pyramid of biomass', 'pyramid of numbers', 'ecosystem', 'forest', 'lake', 'meadow', 'predator', 'prey', 'ecology'],
+            ),
+          },
+          // Nr. 32
+          {
+            id: 'bestimmen',
+            status: 'ready',
+            slug: L('bestimmen-und-ordnen', 'identifying-and-classifying'),
+            title: L('Bestimmen und Ordnen', 'Identifying and classifying'),
+            summary: L(
+              'Bestimme kleine Tiere und Baumblätter mit Ja-Nein-Fragen, baue einen eigenen Schlüssel, ordne Tiere nach verschiedenen Merkmalen und vergleiche Arten vom Reich bis zur Art. Mit Aufgaben.',
+              'Identify small animals and tree leaves with yes-no questions, build your own key, sort animals by different features and compare species from kingdom to species. With tasks.',
+            ),
+            grades: [5, 12],
+            keywords: L(
+              ['Bestimmungsschlüssel', 'dichotomer Schlüssel', 'Bestimmen', 'Ordnen', 'Systematik', 'Artenkenntnis', 'Laubbäume', 'Nadelbäume', 'Blattform', 'Insekten', 'Spinnentiere', 'Wirbellose', 'Wirbeltiere', 'Art', 'Gattung', 'Familie', 'Klasse', 'Stamm', 'Reich', 'Doppelname', 'Linné', 'Verwandtschaft'],
+              ['identification key', 'dichotomous key', 'identifying', 'classification', 'taxonomy', 'trees', 'conifers', 'leaf shape', 'insects', 'arachnids', 'invertebrates', 'vertebrates', 'species', 'genus', 'family', 'class', 'phylum', 'kingdom', 'binomial name', 'Linnaeus', 'relationship'],
             ),
           },
           // Nr. 29

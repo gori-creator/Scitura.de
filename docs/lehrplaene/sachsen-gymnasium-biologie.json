@@ -85,8 +85,9 @@
             "de": "Federn, Körperbau und Luftsäcke für das Fliegen, Schnabelformen, Fortpflanzung mit Hühnerei, Verhalten und Vogelschutz.",
             "en": "Feathers, body plan and air sacs for flight, beak shapes, reproduction and the hen’s egg, behaviour and bird protection."
           },
-          "simulations": [],
-          "luecke": "Vogelflug"
+          "simulations": [
+            "verhalten"
+          ]
         },
         {
           "code": "LB6",
@@ -122,8 +123,9 @@
                 "de": "Sinnesleistungen, Verständigung und Zusammenleben, beobachtet an Haus- und Wildtieren.",
                 "en": "Senses, communication and social life, observed in domestic and wild animals."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "LB6.3",
@@ -249,8 +251,9 @@
                 "de": "Kreuz-, Lippen- und Schmetterlingsblütler untersuchen, mit Schlüssel bestimmen und ein Herbar anlegen.",
                 "en": "Examining three flowering plant families, identifying with a key and making a herbarium."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             }
           ]
         },
@@ -303,8 +306,9 @@
             "de": "Wirbellose und Wirbeltiere nach Skelett, Atmungsorganen und Fortpflanzung vergleichen.",
             "en": "Comparing invertebrates and vertebrates by skeleton, respiratory organs and reproduction."
           },
-          "simulations": [],
-          "luecke": "Bestimmen und Ordnen"
+          "simulations": [
+            "bestimmen"
+          ]
         },
         {
           "code": "LB4",
@@ -737,7 +741,8 @@
                 "en": "Identifying plant families; flower structure, pollination, fruit formation and seed dispersal."
               },
               "simulations": [
-                "bluetenpflanzen"
+                "bluetenpflanzen",
+                "bestimmen"
               ]
             },
             {
@@ -1057,8 +1062,9 @@
                 "de": "Unmittelbare und evolutionäre Ursachen von angeborenem Verhalten und Lernen.",
                 "en": "Proximate and ultimate causes of innate behaviour and learning."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "LB2.4",
@@ -1385,7 +1391,9 @@
                 "en": "Measuring abiotic factors, identifying species and assessing an ecosystem."
               },
               "method": true,
-              "simulations": []
+              "simulations": [
+                "bestimmen"
+              ]
             }
           ]
         },
@@ -1572,8 +1580,9 @@
             "de": "Ursachen und Anpassungswert von Verhalten. Im Leistungskurs zusätzlich: Methoden der Verhaltensforschung und Sozialverhalten von Primaten.",
             "en": "Causes and adaptive value of behaviour. Advanced course also: methods of ethology and primate social behaviour."
           },
-          "simulations": [],
-          "luecke": "Verhalten"
+          "simulations": [
+            "verhalten"
+          ]
         },
         {
           "code": "LB4",

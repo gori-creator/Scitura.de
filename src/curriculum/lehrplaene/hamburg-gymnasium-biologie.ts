@@ -35,7 +35,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "PTL.2",
               title: L("Samenpflanzen", "Seed plants"),
               summary: L("Bau, Fortpflanzung und Bedeutung von Samenpflanzen, Keimungsversuche. Optional: Herbarium und Bestimmungsschlüssel.", "Structure, reproduction and importance of seed plants, germination experiments. Optional: herbarium and identification key."),
-              simulations: ["bluetenpflanzen"],
+              simulations: ["bluetenpflanzen", "bestimmen"],
             },
             {
               code: "PTL.3",
@@ -128,6 +128,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1",
               title: L("Pflanzen und Tiere eines Ökosystems", "Plants and animals of an ecosystem"),
               summary: L("Arten bestimmen; Bau, Fortpflanzung und Bedeutung der Insekten. Optional: weitere Wirbellose, Parasiten und Symbionten.", "Identifying species; structure, reproduction and importance of insects. Optional: other invertebrates, parasites and symbionts."),
+              simulations: ["bestimmen"],
             },
             {
               code: "2.1.2",
@@ -350,7 +351,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "4.3",
               title: L("Evolution", "Evolution"),
               summary: L("Molekulare Homologien, Evolutionsfaktoren, Artbildung und Koevolution, synthetische Theorie, Anpassungswert von Verhalten.", "Molecular homologies, evolutionary factors, speciation and coevolution, modern synthesis, adaptive value of behaviour."),
-              simulations: ["selektion", "artbildung", "verwandtschaft"],
+              simulations: ["selektion", "artbildung", "verwandtschaft", "verhalten"],
             },
             {
               code: "4.4",

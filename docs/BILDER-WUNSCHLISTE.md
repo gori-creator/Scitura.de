@@ -11699,6 +11699,34 @@ Zweig `bilder/r225-<lauf>`, Steckbrief `docs/biologie/steckbriefe/evolution-mens
 
 **Titelbild** `evolution-mensch.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a wide branching bush with five friendly stylised hominin skulls in side view at different branch tips, only one branch reaching the top edge, a teardrop-shaped stone hand axe in front, warm savannah colours, no people, no text
 
+## Runde 226 · Biologie: Titelbild für `bestimmen` · offen (01.01.2027)
+
+Zweig `bilder/r226-<lauf>`, Steckbrief `docs/biologie/steckbriefe/bestimmen.md`. Alle Tierfotos sind vorhanden, die Blätter zeichnet die Simulation selbst. Es fehlt nur das Titelbild.
+
+**Titelbild** `bestimmen.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a branching wooden path seen from above that splits twice like a decision tree, at its ends an oak leaf with round lobes, a maple leaf with pointed lobes, a red ladybird with black spots and a brown snail with a shell, a magnifying glass lying at the start of the path, fresh green meadow colours, no people, no text
+
+## Runde 227 · Biologie: Bilder für `verhalten` · offen (01.01.2027)
+
+Zweig `bilder/r227-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verhalten.md`. Den Möwenkopf zeichnet die Simulation selbst (Attrappe aus Pappe).
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `ente-weibchen.webp` | 384 × 384 | transparent | Prägung, Angeboren oder erlernt? | umgefärbtes Foto einer Stockente (vorhanden) |
+| 2 | `entenkueken.webp` | 384 × 384 | transparent | Prägung | gezeichnetes Küken |
+| 3 | `moewenkueken.webp` | 384 × 384 | transparent | Möwenküken und Attrappe | gezeichnetes Küken |
+| 4 | `eichhoernchen.webp` | 384 × 384 | transparent | Angeboren oder erlernt? | Walnuss (vorhanden) |
+
+**Prompts**
+
+1. > A single female mallard duck standing in exact side view facing right, mottled brown plumage, brownish orange bill, blue wing patch, square format
+2. > A single yellow and brown mallard duckling walking in exact side view facing right, fluffy down, square format
+3. > A single fluffy herring gull chick, greyish beige down with dark spots, standing in exact side view facing right, looking slightly upwards, dark bill with pale tip, square format
+4. > A single red squirrel sitting in exact side view facing right, holding a hazelnut in its front paws, bushy tail raised, square format
+
+**Titelbild** `verhalten.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a row of five yellow ducklings walking behind a rolling black and white football across a green meadow, a brown female duck watching in the background, cheerful morning light, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

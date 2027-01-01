@@ -646,6 +646,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "E.2",
               title: L("Koevolution und Verhalten", "Coevolution and behaviour"),
               summary: L("Wechselseitige Anpassung und Verhalten als Ergebnis der Evolution.", "Mutual adaptation and behaviour as a product of evolution."),
+              simulations: ["verhalten"],
             },
             {
               code: "E.3",

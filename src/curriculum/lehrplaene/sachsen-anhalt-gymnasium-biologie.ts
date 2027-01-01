@@ -87,6 +87,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K4.3",
               title: L("Pflanzen bestimmen und einordnen", "Identifying and classifying plants"),
               summary: L("Samenpflanzen nach Merkmalen bestimmen.", "Identifying seed plants by their features."),
+              simulations: ["bestimmen"],
             },
           ],
         },
@@ -389,6 +390,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K2.3",
               title: L("Sinneszellen, Hormone, Stress und Lernen (eA)", "Sensory cells, hormones, stress and learning (advanced)"),
               summary: L("Nur eA: Fotorezeptoren, Hormonwirkung, Stress, Reflex und Konditionierung, Schlüsselreize, neuronale Plastizität.", "eA only: photoreceptors, hormone action, stress, reflex and conditioning, sign stimuli, neuronal plasticity."),
+              simulations: ["verhalten"],
             },
           ],
         },
@@ -497,6 +499,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K6.3",
               title: L("Fitness und Verhalten", "Fitness and behaviour"),
               summary: L("Fitnesskonzept, Altruismus, Kosten-Nutzen, sexuelle Selektion und Koevolution. Auf erhöhtem Niveau zusätzlich: Klimaregeln.", "Fitness concept, altruism, cost–benefit, sexual selection and coevolution. Advanced level also: climate rules."),
+              simulations: ["verhalten"],
             },
             {
               code: "K6.4",

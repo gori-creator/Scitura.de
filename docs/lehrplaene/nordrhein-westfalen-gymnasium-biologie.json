@@ -112,8 +112,9 @@
                 "de": "Heimische Samenpflanzen mit einem Bestimmungsschlüssel bestimmen.",
                 "en": "Identifying native seed plants with a key."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             }
           ]
         },
@@ -232,8 +233,9 @@
                 "de": "Biotop und Biozönose erkunden, Arten bestimmen, Jahreslauf, Wirbellose und Pilze.",
                 "en": "Exploring habitat and community, identifying species, seasons, invertebrates and fungi."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "IF4.2",
@@ -959,8 +961,9 @@
                 "de": "Im Leistungskurs zusätzlich: Ursachen des Verhaltens und Fortpflanzungsverhalten.",
                 "en": "Advanced course also: causes of behaviour and reproductive behaviour."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "Q.4.9",

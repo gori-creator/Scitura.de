@@ -57,6 +57,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF1.6",
               title: L("Artenkenntnis", "Identifying species"),
               summary: L("Heimische Samenpflanzen mit einem Bestimmungsschlüssel bestimmen.", "Identifying native seed plants with a key."),
+              simulations: ["bestimmen"],
             },
           ],
         },
@@ -114,6 +115,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF4.1",
               title: L("Merkmale eines Ökosystems", "Features of an ecosystem"),
               summary: L("Biotop und Biozönose erkunden, Arten bestimmen, Jahreslauf, Wirbellose und Pilze.", "Exploring habitat and community, identifying species, seasons, invertebrates and fungi."),
+              simulations: ["bestimmen"],
             },
             {
               code: "IF4.2",
@@ -437,6 +439,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.4.8",
               title: L("Sozialverhalten der Primaten", "Social behaviour of primates"),
               summary: L("Im Leistungskurs zusätzlich: Ursachen des Verhaltens und Fortpflanzungsverhalten.", "Advanced course also: causes of behaviour and reproductive behaviour."),
+              simulations: ["verhalten"],
             },
             {
               code: "Q.4.9",
