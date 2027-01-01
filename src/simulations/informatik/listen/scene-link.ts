@@ -104,7 +104,8 @@ export function drawLink(v: View, r: Rect, s: LinkView): void {
   titleRow(v, v.tr(`lTitle_${s.task.op}`), r.w);
   const bottom = footer(v, r, linkMessage(v, s));
   const lw = wide ? 480 : r.w - 16;
-  const h = 204;
+  // Breit: die Kette nimmt nur, was die drei Anweisungen übrig lassen
+  const h = wide ? Math.min(204, bottom - 204) : 204;
   drawChain(v, { x: 8, y: 32, w: lw, h }, s);
   let y = 32 + h + 8;
   /** Ziel und Werte ab start; `under`: Beschriftung über statt neben dem Wert. */
@@ -128,7 +129,7 @@ export function drawLink(v: View, r: Rect, s: LinkView): void {
   if (!wide) y = facts(8, y, lw, false) + 4;
   heading(v, v.tr('lHow'), 8, y + 12);
   y += 19;
-  const bh = wide ? 47 : 50;
+  const bh = wide ? 42 : 50;
   const off = s.state.done || s.hidden;
   MOVES[s.task.op].forEach((m) => {
     const box: Rect = { x: 8, y, w: lw, h: bh };

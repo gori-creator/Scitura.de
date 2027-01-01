@@ -50,9 +50,9 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
   const bottom = footer(v, r, selfMessage(v, s));
   const lw = wide ? r.w - 230 : r.w - 16;
   const btnH = 52;
-  drawCards(v, { x: 8, y: 56, w: lw, h: wide ? 118 : 78 }, s);
+  drawCards(v, { x: 8, y: 56, w: lw, h: wide ? 88 : 78 }, s);
   // Was sich das Programm merkt
-  let y = wide ? 242 : 196;
+  let y = wide ? 206 : 196;
   if (!p.done) {
     text(v, v.tr('hMemo', { m: p.m, b: p.f[p.m]! }), 8 + lw / 2, y, { size: wide ? 15 : 13.5, weight: 700, align: 'center', color: deepColor(v) });
     const bw = (lw - 10) / 2;
@@ -75,9 +75,9 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
     const w = r.w - x - 8;
     drawTile(v, { x, y: 40, w, h: 176 }, 'verdeckt', v.tr('tCovered'));
     drawTile(v, { x, y: 228, w, h: bottom - 228 }, 'apfelkorb', v.tr('tApples'));
-    heading(v, v.tr('hRule'), 8, y + 12);
-    paragraph(v, v.tr('hRuleText'), 8, y + 18, lw * 0.46 - 12, { size: 13.5, maxLines: 5 });
-    stats(v, { x: 8 + lw * 0.46, y, w: lw * 0.54, h: Math.min(62, bottom - y) }, box);
+    stats(v, { x: 8, y, w: lw, h: 48 }, box);
+    heading(v, v.tr('hRule'), 8, y + 64);
+    paragraph(v, v.tr('hRuleText'), 8, y + 70, lw, { size: 13, maxLines: Math.floor((bottom - y - 70) / 18) });
     return;
   }
   stats(v, { x: 8, y, w: r.w - 16, h: 50 }, box);

@@ -125,7 +125,9 @@ export function drawAll(v: View, r: Rect, s: AllView): void {
   const bottom = footer(v, r, allMessage(v, s));
   const { scan } = s;
   const live = !s.hidden;
-  const mr = mapRect(v, r.w);
+  const full = mapRect(v, r.w);
+  // Breit: unter der Karte müssen die Kennzahlen über der Meldung bleiben
+  const mr = wide ? { ...full, h: Math.min(full.h, bottom - full.y - 62) } : full;
   drawMap(v, mr, s.cities, {
     roads: [
       ...(live && scan.best ? roadsOf(scan.best, true, { color: withAlpha(okColor(v), 0.55), thick: 10 }) : []),

@@ -45,11 +45,11 @@ export function ruleMessage(v: Tv, s: RuleState): Message {
   if (s.hidden) return { text: `${who} ${v.tr('rAsk')}`, tone: 'info' };
   return { text: `${who} ${v.tr(s.on ? (s.next ? 'rStay' : 'rDie') : s.next ? 'rBirth' : 'rNone')}`, tone: s.next ? 'ok' : 'info' };
 }
-function pad(v: View, x: number, y: number, w: number, title: string, list: readonly number[], key: string, now: number | null): void {
+function pad(v: View, x: number, y: number, w: number, title: string, list: readonly number[], key: string, now: number | null, pitch = 48): void {
   heading(v, title, x, y + 11, key === 'b' ? okColor(v) : mainColor(v));
   const cw = (w - 8) / 3;
   for (let d = 0; d <= 8; d++) {
-    const q: Rect = { x: x + (d % 3) * (cw + 4), y: y + 17 + Math.floor(d / 3) * 48, w: cw, h: 44 };
+    const q: Rect = { x: x + (d % 3) * (cw + 4), y: y + 17 + Math.floor(d / 3) * pitch, w: cw, h: pitch - 4 };
     chip(v, q, String(d), { active: list.includes(d), accent: key === 'b' ? okColor(v) : mainColor(v), size: 15, mark: list.includes(d) ? 'ok' : null });
     if (d === now) {
       v.g.save();
@@ -105,8 +105,10 @@ export function drawRule(v: View, r: Rect, s: RuleState): void {
   let area: Rect;
   if (wide) {
     says(8, top + 3 * c + 8, 182);
-    pad(v, 206, y, 158, bTitle, s.rule.birth, 'b', s.on ? null : s.count);
-    pad(v, 206, y + 168, 158, sTitle, s.rule.stay, 's', s.on ? s.count : null);
+    // Beide Zahlenfelder müssen über der Meldung enden
+    const pitch = Math.min(48, Math.floor((end - y - 40) / 6));
+    pad(v, 206, y, 158, bTitle, s.rule.birth, 'b', s.on ? null : s.count, pitch);
+    pad(v, 206, y + 24 + 3 * pitch, 158, sTitle, s.rule.stay, 's', s.on ? s.count : null, pitch);
     area = { x: 382, y: y + 17, w: r.w - 390, h: end - y - 40 };
   } else {
     says(8 + 3 * c + 10, top, r.w - 3 * c - 26);

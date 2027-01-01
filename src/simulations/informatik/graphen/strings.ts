@@ -15,7 +15,7 @@ export const STRINGS = {
     mList: 'Adjazenzliste',
     mNodes: 'Knoten',
     mEdges: 'Kanten',
-    mDegrees: 'Gradsumme',
+    mDegrees: 'Σ Grade',
     mStart_freunde: 'Wer ist mit wem befreundet? Tippe zwei Personen an, um eine Kante zu ziehen oder zu löschen.',
     mStart_folgen: 'Wer folgt wem? Tippe zuerst an, wer folgt, dann wem.',
     mStart_strassen: 'Zwischen welchen Orten gibt es eine Straße? Tippe zwei Orte an. Das Gewicht ist die Länge in km.',

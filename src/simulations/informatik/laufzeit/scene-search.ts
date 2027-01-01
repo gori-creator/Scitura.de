@@ -123,6 +123,6 @@ export function drawSearch(v: View, r: Rect, s: SearchState): void {
   });
   if (!wide) return;
   const x = lw + 20;
-  drawTile(v, { x, y: 256, w: 110, h: bottom - 256 }, 'puzzle');
-  paragraph(v, v.tr('pNp'), x + 122, 256, r.w - x - 130, { size: 13, maxLines: 9 });
+  const used = paragraph(v, v.tr('pNp'), x, 254, r.w - x - 8, { size: 13, maxLines: Math.floor((bottom - 254) / 18) });
+  if (bottom - 262 - used > 60) drawTile(v, { x, y: 262 + used, w: r.w - x - 8, h: bottom - 262 - used }, 'puzzle');
 }
