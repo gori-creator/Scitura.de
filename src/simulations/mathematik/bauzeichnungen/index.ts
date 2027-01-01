@@ -1,10 +1,10 @@
 import { defineSimulation, Surface, type KeyTarget, type Rect } from '../../../sim-core';
-import { L, type Lang, type View } from './common';
+import { UNITS, L, type Lang, type View } from './common';
 import {
   BODY_IDS, FURNITURE, FURNITURE_IDS, MAX_PIECES, parseHeights, parsePieces, PLAN_IDS, PLANS, ROOF_IDS, writeHeights, writePieces,
   TOP_HEIGHT, fits, footprint, type BodyId, type FurnitureId, type Piece, type PlanId, type RoofId,
 } from './model';
-import { plain } from './math';
+import { plain } from '../../../sim-core/math-board';
 import { PRESETS } from './presets';
 import { cubeMessage, cubeResult, drawCubes, type CubeState } from './scene-cubes';
 import { drawOblique, obliqueMessage, obliqueResult, type ObliqueState } from './scene-oblique';
@@ -353,6 +353,7 @@ export default defineSimulation({
           say,
           hit: (id, r, label) => hits.push({ id, r, label }),
           compact: narrow,
+          units: UNITS,
           veiled: veiled(),
           image: (k) => ctx.images.get(k) ?? null,
         };

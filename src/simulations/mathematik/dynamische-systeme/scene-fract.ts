@@ -2,7 +2,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { areas, footer, formulaBox, formulaHeight, panel, stack, text, titleRow, type Message, type View } from './common';
 import { cantor, chaosGame, koch, kochAreaFactor, kochEdge, kochPerimeter, kochSegments, sierpinski, similarityDimension, type Pt } from './model';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles, type ImageKey } from './tiles';
 
 export type FractId = 'koch' | 'sierpinski' | 'cantor' | 'spiel';

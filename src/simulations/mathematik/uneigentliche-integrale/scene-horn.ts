@@ -5,9 +5,8 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { areas, column, footer, legend, panel, text, titleRow, veilCard, type Key, type Message, type View } from './common';
-import { drawChart, sampleLog } from './chart';
+import { drawChart, drawTable, sampleLog, tableHeight } from '../../../sim-core/math-board';
 import { HORN_B, hornBound, hornSurface, hornVolume } from './model';
-import { drawTable, tableHeight } from './table';
 import { drawTiles } from './tiles';
 
 export interface HornState {

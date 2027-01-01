@@ -8,7 +8,7 @@ import { circleEq, implicitEq, rootText } from './formulas';
 import { twoCircles, type Circle, type TwoCircles, type TwoKind } from './model';
 import { boundsOf, dot, drawPlane, ring, type Plane } from './plane';
 import { drawTiles, type ImageKey } from './tiles';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 
 export interface TwoState {
   k1: Circle;

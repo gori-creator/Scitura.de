@@ -5,9 +5,8 @@
  */
 import type { Rect } from '../../../sim-core';
 import { areas, column, footer, legend, titleRow, veilCard, type Key, type Message, type View } from './common';
-import { drawChart, sample } from './chart';
+import { drawChart, drawTable, sample, tableHeight } from '../../../sim-core/math-board';
 import { areaLimit, areaUnder, BODIES, C0, concentration, DOSE_MG, escapeSpeed, liftLimit, liftWork, R_LIST, T_LIST, TAU, VOLUME_L, waitDensity, waitMean, waitProbability, type AppId, type BodyId } from './model';
-import { drawTable, tableHeight } from './table';
 import { drawTiles, type ImageKey } from './tiles';
 
 export interface AppState {

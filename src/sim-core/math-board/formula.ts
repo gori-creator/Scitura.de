@@ -1,13 +1,12 @@
 /**
- * Formelsatz auf der Zeichenfläche: Hochzahlen, Indizes, Brüche mit
- * Bruchstrich, Wurzeln und Summenzeichen mit Grenzen. Angepasst aus dem
- * Formelhelfer der Simulation „Dynamische Systeme“ (Simulationen dürfen nicht
- * voneinander importieren).
+ * Formelsatz für Tafel-Ansichten: Hochzahlen, Indizes, Brüche mit Bruchstrich,
+ * Wurzeln, Integral- und Summenzeichen mit Grenzen.
  *
  * In Texten steht eine Formel zwischen Dollarzeichen, z. B.
  * „Summe $\\f{a}{1 − q}$“. Darin gilt: `x^{−2}` Hochzahl, `c_{0}` Index,
- * `\\f{a}{b}` Bruch, `\\r{x}` Wurzel, `\\s{k=1}{n}` Summenzeichen,
- * `\\t{d}` aufrecht. `plain` macht daraus reinen Text für Vorlesen und Ergebnisse.
+ * `\\f{a}{b}` Bruch, `\\r{x}` Wurzel, `\\i{a}{b}` Integral von a bis b,
+ * `\\s{k=1}{n}` Summenzeichen, `\\t{d}` aufrecht. `plain` macht daraus reinen Text
+ * für Vorlesen und Ergebnisse.
  */
 
 export interface FormulaStyle {
@@ -26,6 +25,7 @@ type Node =
   | { t: 'frac'; n: Node[]; d: Node[] }
   | { t: 'sqrt'; c: Node[] }
   | { t: 'sum'; lo: Node[]; hi: Node[] }
+  | { t: 'int'; lo: Node[]; hi: Node[] }
   | { t: 'color'; key: string; c: Node[] }
   | { t: 'bold'; c: Node[] }
   | { t: 'up'; c: Node[] };
@@ -72,7 +72,7 @@ function parse(src: string): Node[] {
     };
     while (i < src.length && src[i] !== end) {
       const ch = src[i]!;
-      if (ch === '\\' && i + 1 < src.length && 'frcbts'.includes(src[i + 1]!)) {
+      if (ch === '\\' && i + 1 < src.length && 'frcbtsi'.includes(src[i + 1]!)) {
         const cmd = src[i + 1]!;
         i += 2;
         flush();
@@ -80,6 +80,10 @@ function parse(src: string): Node[] {
           const n = group();
           out.push({ t: 'frac', n, d: group() });
         } else if (cmd === 'r') out.push({ t: 'sqrt', c: group() });
+        else if (cmd === 'i') {
+          const lo = group();
+          out.push({ t: 'int', lo, hi: group() });
+        }
         else if (cmd === 's') {
           const lo = group();
           out.push({ t: 'sum', lo, hi: group() });
@@ -181,6 +185,33 @@ function layout(g: CanvasRenderingContext2D, nodes: Node[], ctx: Ctx, style: For
             d.draw(g2, cx - d.w / 2, y - axis + gap + d.asc);
             g2.fillStyle = color;
             g2.fillRect(x + ctx.size * 0.08, y - axis - bar / 2, w, bar);
+          },
+        });
+        break;
+      }
+      case 'int': {
+        const small = { ...ctx, size: ctx.size * 0.74 };
+        const lo = layout(g, node.lo, small, style);
+        const hi = layout(g, node.hi, small, style);
+        const big = ctx.size * 1.55;
+        const font = `400 ${big}px ${style.mathFont}`;
+        g.font = font;
+        const gw = g.measureText('∫').width;
+        const color = ctx.color;
+        const top = big * 0.8;
+        const bottom = big * 0.28;
+        boxes.push({
+          w: gw + Math.max(lo.w + gw * 0.2, hi.w) + ctx.size * 0.22,
+          asc: top + hi.asc * 0.4,
+          desc: bottom + lo.desc + lo.asc * 0.25 + 1,
+          draw: (g2, x, y) => {
+            g2.font = font;
+            g2.fillStyle = color;
+            g2.textAlign = 'left';
+            g2.textBaseline = 'alphabetic';
+            g2.fillText('∫', x, y + big * 0.2);
+            hi.draw(g2, x + gw * 0.92, y - top + hi.asc * 0.95);
+            lo.draw(g2, x + gw * 0.68, y + bottom + lo.asc * 0.25);
           },
         });
         break;
@@ -324,6 +355,8 @@ function plainNodes(nodes: Node[], en: boolean): string {
           return `${wrapped(n.n)}/${wrapped(n.d)}`;
         case 'sqrt':
           return `√${wrapped(n.c)}`;
+        case 'int':
+          return en ? `integral from ${plainNodes(n.lo, en)} to ${plainNodes(n.hi, en)} of ` : `Integral von ${plainNodes(n.lo, en)} bis ${plainNodes(n.hi, en)} über `;
         case 'sum':
           return en ? `sum from ${plainNodes(n.lo, en)} to ${plainNodes(n.hi, en)} of ` : `Summe von ${plainNodes(n.lo, en)} bis ${plainNodes(n.hi, en)} über `;
         default:

@@ -5,9 +5,8 @@
  */
 import type { Rect } from '../../../sim-core';
 import { areas, column, footer, legend, titleRow, veilCard, type Key, type Message, type View } from './common';
-import { drawChart, sample } from './chart';
+import { drawChart, drawTable, sample, tableHeight } from '../../../sim-core/math-board';
 import { BOTH, bothLeft, bothLimit, bothRight, doubledLimit, roundedSum, type BothId } from './model';
-import { drawTable, tableHeight } from './table';
 import { drawTiles } from './tiles';
 
 export interface BothState {

@@ -5,9 +5,8 @@
  */
 import type { Rect } from '../../../sim-core';
 import { areas, column, fitSize, footer, legend, text, titleRow, veilCard, type Key, type Message, type View } from './common';
-import { drawChart, niceStep, pow10, sample, type Bar } from './chart';
+import { drawChart, drawTable, niceStep, pow10, sample, tableHeight, type Bar } from '../../../sim-core/math-board';
 import { decadeTail, powerIntegral, tailLimit, tailRatio } from './model';
-import { drawTable, tableHeight } from './table';
 import { drawTiles } from './tiles';
 
 export interface PowerState {

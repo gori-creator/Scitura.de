@@ -3,7 +3,7 @@ import type { Rect } from '../../../sim-core';
 import { areas, footer, legend, stack, titleRow, type Message, type View } from './common';
 import { drawChart, type Pt } from './chart';
 import { firstApart, separation } from './model';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 
 export interface SensState {
