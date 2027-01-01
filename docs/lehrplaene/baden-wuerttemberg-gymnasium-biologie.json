@@ -125,8 +125,9 @@
                 "de": "Lebewesen an gemeinsamen Merkmalen erkennen und von Unbelebtem abgrenzen.",
                 "en": "Recognising living things by shared characteristics and distinguishing them from non-living objects."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "3.1.5.2",

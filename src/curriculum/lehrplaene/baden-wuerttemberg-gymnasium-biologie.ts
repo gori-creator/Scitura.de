@@ -68,6 +68,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.5.1",
               title: L("Kennzeichen der Lebewesen", "Characteristics of living things"),
               summary: L("Lebewesen an gemeinsamen Merkmalen erkennen und von Unbelebtem abgrenzen.", "Recognising living things by shared characteristics and distinguishing them from non-living objects."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "3.1.5.2",

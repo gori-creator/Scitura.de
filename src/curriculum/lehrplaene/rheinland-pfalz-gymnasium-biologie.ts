@@ -100,7 +100,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF1",
           title: L("Themenfeld 1: Vielfalt", "Topic field 1: diversity"),
           summary: L("Kennzeichen des Lebendigen, Systematik und Artenkenntnis, Biodiversität.", "Characteristics of life, classification and species knowledge, biodiversity."),
-          simulations: ["biodiversitaet", "bestimmen"],
+          simulations: ["biodiversitaet", "bestimmen", "kennzeichen-lebendiges"],
         },
         {
           code: "TF2",

@@ -9123,3 +9123,20 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die sechs 
 | `haustiere` | `wildschwein` | `src/assets/sims/haustiere/wildschwein.webp` (aus `Schattenriss, aus schwein`) | 381 × 241 | Wildtier und Haustier | Name als Text |
 | `haustiere` | `wolf` | `src/assets/sims/haustiere/wolf.webp` (aus `Schattenriss, aus hund`) | 367 × 287 | Wildtier und Haustier | Name als Text |
 | `haustiere` | `ziege` | `src/assets/sims/haustiere/ziege.webp` (aus `ziegenproblem/ziege.webp`) | 500 × 500 | Wildtier und Haustier | Name als Text |
+
+## Biologie: Was lebt? Kennzeichen des Lebendigen (`kennzeichen-lebendiges`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Bohnen, Keimling, Topfpflanze, Kieselsteine und Gläser sind gezeichnet. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 233.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `kennzeichen-lebendiges` | `alaunkristall` | `src/assets/sims/kennzeichen-lebendiges/alaunkristall.webp` (aus `kristalle/alaunkristall.webp`) | 512 × 512 | Lebt das?, Reaktion auf Licht, Wachsen, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `auto` | `src/assets/sims/kennzeichen-lebendiges/auto.webp` (aus `leistung/auto.webp, verkleinert`) | 640 × 274 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `eiche` | `src/assets/sims/kennzeichen-lebendiges/eiche.webp` (aus `biodiversitaet/eiche.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `hund` | `src/assets/sims/kennzeichen-lebendiges/hund.webp` (aus `verhalten/hund.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `kerze-aus` | `src/assets/sims/kennzeichen-lebendiges/kerze-aus.webp` (aus `linsen/kerze.webp`) | 540 × 1352 | Atemversuch | Name als Text |
+| `kennzeichen-lebendiges` | `kerze` | `src/assets/sims/kennzeichen-lebendiges/kerze.webp` (aus `wachstumsmodelle/kerze.webp`) | 384 × 640 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `leinsamen` | `src/assets/sims/kennzeichen-lebendiges/leinsamen.webp` (aus `verteilungen/leinsamen.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `lernroboter` | `src/assets/sims/kennzeichen-lebendiges/lernroboter.webp` (aus `halteproblem/lernroboter.webp`) | 512 × 384 | Lebt das?, Reaktion auf Licht, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `pilze` | `src/assets/sims/kennzeichen-lebendiges/pilze.webp` (aus `biodiversitaet/pilze.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
+| `kennzeichen-lebendiges` | `schneckenhaus` | `src/assets/sims/kennzeichen-lebendiges/schneckenhaus.webp` (aus `goldener-schnitt/schneckenhaus.webp`) | 512 × 384 | Lebt das?, Aufgaben | Name als Text |

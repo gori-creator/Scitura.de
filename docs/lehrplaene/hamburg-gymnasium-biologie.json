@@ -41,8 +41,9 @@
                 "de": "Woran man Lebewesen erkennt, an Beispielen.",
                 "en": "How living things are recognised, using examples."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "PTL.2",

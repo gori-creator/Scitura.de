@@ -112,6 +112,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "1.1",
               title: L("Kennzeichen des Lebendigen", "Signs of life"),
               summary: L("Kennzeichen und Organisationsebenen des Lebendigen; Tiere, Pflanzen und Pilze vergleichen.", "Signs of life and levels of organisation; comparing animals, plants and fungi."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "1.2",

@@ -380,8 +380,9 @@
                 "de": "Woran man Lebendiges erkennt und wie Zellen Gewebe, Organe und Organismen bilden; Einzeller und spezialisierte Zellen.",
                 "en": "How living things can be recognised and how cells form tissues, organs and organisms; single-celled organisms and specialised cells."
               },
-              "simulations": [],
-              "luecke": "Einzeller und Zelldifferenzierung"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             }
           ]
         },

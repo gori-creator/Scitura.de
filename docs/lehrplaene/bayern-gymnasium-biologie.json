@@ -43,7 +43,8 @@
             "en": "Distinguishing living from non-living things, examining tissues under the microscope and comparing animal and plant cells."
           },
           "simulations": [
-            "zelle-mikroskop"
+            "zelle-mikroskop",
+            "kennzeichen-lebendiges"
           ]
         },
         {

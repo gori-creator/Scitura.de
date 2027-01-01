@@ -11821,6 +11821,26 @@ Zweig `bilder/r232-<lauf>`, Steckbrief `docs/biologie/steckbriefe/haustiere.md`.
 
 **Titelbild** `haustiere.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a grey wolf and a brown domestic dog standing side by side on a meadow in profile, warm morning light, no people, no text
 
+## Runde 233 · Biologie: Bilder für `kennzeichen-lebendiges` · offen (01.01.2027)
+
+Zweig `bilder/r233-<lauf>`, Steckbrief `docs/biologie/steckbriefe/kennzeichen-lebendiges.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „exact side view, whole object visible, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no people, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `bohnen-trocken.webp` | 512 × 320 | transparent | Atemversuch | gezeichnete Bohnen (vorhanden) |
+| 2 | `bohnen-keimend.webp` | 512 × 320 | transparent | Atemversuch | gezeichnete Bohnen (vorhanden) |
+| 3 | `kieselsteine.webp` | 512 × 320 | transparent | Atemversuch | gezeichnete Steine (vorhanden) |
+
+**Prompts**
+
+1. > A small heap of dry pale brown common beans (Phaseolus vulgaris), flat at the bottom
+2. > A small heap of swollen pale brown common beans, each with a short white root tip emerging, flat at the bottom
+3. > A small heap of smooth grey and beige river pebbles, flat at the bottom
+
+**Titelbild** `kennzeichen-lebendiges.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a young bean seedling in a glass next to a burning candle and a clear crystal on a wooden table, soft daylight, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

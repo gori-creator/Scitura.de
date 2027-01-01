@@ -30,6 +30,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "PTL.1",
               title: L("Kennzeichen des Lebendigen", "Signs of life"),
               summary: L("Woran man Lebewesen erkennt, an Beispielen.", "How living things are recognised, using examples."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "PTL.2",

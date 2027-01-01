@@ -29,6 +29,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "5.1.1",
               title: L("Kennzeichen der Lebewesen", "Characteristics of living things"),
               summary: L("Was Biologie untersucht und woran man Lebewesen erkennt.", "What biology studies and how living things are recognised."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "5.1.2",

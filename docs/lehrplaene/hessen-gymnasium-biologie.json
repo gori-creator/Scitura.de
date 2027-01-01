@@ -40,8 +40,9 @@
                 "de": "Was Biologie untersucht und woran man Lebewesen erkennt.",
                 "en": "What biology studies and how living things are recognised."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "5.1.2",

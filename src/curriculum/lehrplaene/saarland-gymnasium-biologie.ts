@@ -29,6 +29,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "NW5.1.1",
               title: L("Kennzeichen der Lebewesen", "Characteristics of living things"),
               summary: L("Belebtes und Unbelebtes anhand von Merkmalen unterscheiden.", "Telling living from non-living things by their features."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "NW5.1.2",

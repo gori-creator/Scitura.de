@@ -27,6 +27,24 @@ export const biologie: Subject = {
       description: L('Aufbau der Zelle, Membran und Stofftransport.', 'Cell structure, membranes and transport.'),
       kmk: [],
       topics: [
+        topic('kennzeichen', L('Kennzeichen des Lebendigen', 'Signs of life'), [
+          // Nr. 39
+          {
+            id: 'kennzeichen-lebendiges',
+            status: 'ready',
+            slug: L('was-lebt', 'what-is-alive'),
+            title: L('Was lebt? Kennzeichen des Lebendigen', 'What is alive? Signs of life'),
+            summary: L(
+              'Prüfe Hund, Samen, Kerze, Roboter und Virus an sechs Kennzeichen. Mit Keimungsversuch, Atemversuch, Reaktion auf Licht, Wachsen von Kristall und Pflanze und Aufgaben.',
+              'Check dog, seed, candle, robot and virus against six signs. With a germination test, a respiration test, reaction to light, growth of crystal and plant and tasks.',
+            ),
+            grades: [5, 9],
+            keywords: L(
+              ['Kennzeichen des Lebendigen', 'Kennzeichen der Lebewesen', 'Lebewesen', 'lebendig', 'unbelebt', 'Stoffwechsel', 'Bewegung', 'Wachstum', 'Fortpflanzung', 'Reizbarkeit', 'Zellen', 'Keimung', 'Samen', 'Kerze', 'Roboter', 'Virus', 'Kristall', 'Atmung'],
+              ['signs of life', 'characteristics of life', 'living things', 'alive', 'non-living', 'metabolism', 'movement', 'growth', 'reproduction', 'sensitivity', 'cells', 'germination', 'seed', 'candle', 'robot', 'virus', 'crystal', 'respiration'],
+            ),
+          },
+        ]),
         topic('zellaufbau', L('Aufbau der Zelle', 'Cell structure'), [
           // Nr. 1
           {

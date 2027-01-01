@@ -30,6 +30,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A1.1",
               title: L("Kennzeichen des Lebendigen", "Characteristics of living things"),
               summary: L("Woran man Lebewesen erkennt.", "How living things can be recognised."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "A1.2",

@@ -33,8 +33,9 @@
             "de": "Lebewesen von Unbelebtem unterscheiden und erste Arbeitsweisen der Biologie kennenlernen.",
             "en": "Telling living things from non-living ones and first methods of biology."
           },
-          "simulations": [],
-          "luecke": "Kennzeichen des Lebendigen"
+          "simulations": [
+            "kennzeichen-lebendiges"
+          ]
         },
         {
           "code": "LB2",

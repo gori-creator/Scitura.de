@@ -34,7 +34,8 @@
             "en": "Telling living from non-living things, features of life and an overview of vertebrates in their habitats (approx. 5 lessons)."
           },
           "simulations": [
-            "wirbeltiere"
+            "wirbeltiere",
+            "kennzeichen-lebendiges"
           ]
         },
         {
@@ -400,8 +401,9 @@
                 "de": "Belebtes und Unbelebtes, Zusammenhang von Zelle, Gewebe, Organ und Organsystem.",
                 "en": "Living and non-living, links between cell, tissue, organ and organ system."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "7.1.2",
