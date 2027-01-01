@@ -70,6 +70,7 @@ Titelbilder mit fachlichem Fehler.
 |---|---|---|---|
 | [P51](P51.md) | Nachlieferung: Titelbilder | 8 | 8 |
 | [P52](P52.md) | Nachlieferung: Titelbilder und Fotos | 8 | 25 |
+| [P53](P53.md) | Abschlusspaket: Titelbilder und Fotos | 15 | 41 |
 
 ### Teil 3: eher Deko (14 Pakete, 102 Bilder erzeugen, 595 Dateien)
 

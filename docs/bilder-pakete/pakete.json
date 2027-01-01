@@ -14367,14 +14367,7 @@
        "name": "glasaufzug",
        "sim": "vorzeichenregeln",
        "prompt": "a modern glass lift cabin with a metal frame and two cables above, empty, front view",
-       "targets": [
-        {
-         "file": "incoming/vorzeichenregeln/glasaufzug.webp",
-         "final": "src/assets/sims/vorzeichenregeln/glasaufzug.webp",
-         "w": 512,
-         "h": 384
-        }
-       ]
+       "targets": []
       },
       {
        "name": "pyramiden",
@@ -15095,14 +15088,7 @@
        "name": "punktezaehler",
        "sim": "binaer-rechnen",
        "prompt": "a retro tabletop score counter with a dark display window showing glowing blank segments, two round coloured buttons below, generic design without any brand",
-       "targets": [
-        {
-         "file": "incoming/binaer-rechnen/punktezaehler.webp",
-         "final": "src/assets/sims/binaer-rechnen/punktezaehler.webp",
-         "w": 512,
-         "h": 384
-        }
-       ]
+       "targets": []
       },
       {
        "name": "inhaltsverzeichnis",
@@ -21593,6 +21579,704 @@
      "id": "P52-H",
      "size": "1536 × 1024",
      "prompt": "A sheet of 3 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #FF00FF colour without shadows, gradients, floor or grid lines, and #FF00FF appears nowhere in the objects. Cell 1 (top left): A single pineappleweed plant (Matricaria discoidea), low and branched, finely divided feathery leaves, several greenish-yellow cone-shaped flower heads without any white petals. Cell 2 (top centre): A photoconductor drum unit from a laser printer: a long green coated cylinder with black gear wheels at its ends. Cell 3 (top right): An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view. Leave the remaining cells completely empty (only the background colour). Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    }
+   ]
+  },
+  {
+   "id": "P53",
+   "teil": 1,
+   "title": "Abschlusspaket: Titelbilder und Fotos",
+   "sheets": [
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "bestimmen",
+       "sim": "bestimmen",
+       "prompt": "a path that splits twice like a decision tree, starting at the bottom centre and ending at the top in four branch ends; on the ends from left to right an oak leaf with round lobes, a maple leaf with pointed lobes, a red ladybird with black spots and a brown snail with a shell; a magnifying glass lies at the start of the path; no people, no text, no letters, no digits",
+       "targets": [
+        {
+         "file": "incoming/vorschau/bestimmen.webp",
+         "final": "src/assets/vorschau/bestimmen.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P53-A",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** a path that splits twice like a decision tree, starting at the bottom centre and ending at the top in four branch ends; on the ends from left to right an oak leaf with round lobes, a maple leaf with pointed lobes, a red ladybird with black spots and a brown snail with a shell; a magnifying glass lies at the start of the path; no people, no text, no letters, no digits, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "verhalten",
+       "sim": "verhalten",
+       "prompt": "a row of five yellow ducklings walking in side view behind a rolling black and white football across a green meadow, a brown female mallard duck watching from behind, no people, no text, no letters, no digits",
+       "targets": [
+        {
+         "file": "incoming/vorschau/verhalten.webp",
+         "final": "src/assets/vorschau/verhalten.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P53-B",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** a row of five yellow ducklings walking in side view behind a rolling black and white football across a green meadow, a brown female mallard duck watching from behind, no people, no text, no letters, no digits, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "wirbeltiere",
+       "sim": "wirbeltiere",
+       "prompt": "five vertebrates at a pond with a meadow bank shown in section: a trout swimming under water, a brown frog sitting on a stone, a green lizard on a sunny rock, a blackbird on a branch and a hedgehog in the grass, no people, no text, no letters, no digits",
+       "targets": [
+        {
+         "file": "incoming/vorschau/wirbeltiere.webp",
+         "final": "src/assets/vorschau/wirbeltiere.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P53-C",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** five vertebrates at a pond with a meadow bank shown in section: a trout swimming under water, a brown frog sitting on a stone, a green lizard on a sunny rock, a blackbird on a branch and a hedgehog in the grass, no people, no text, no letters, no digits, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "angepasstheit",
+       "sim": "angepasstheit",
+       "prompt": "two landscape halves side by side: on the left a snowy forest edge with a hedgehog curled up asleep in a pile of leaves and a red squirrel on a branch, on the right warm sand dunes with one standing dromedary with a single hump, no people, no text, no letters, no digits",
+       "targets": [
+        {
+         "file": "incoming/vorschau/angepasstheit.webp",
+         "final": "src/assets/vorschau/angepasstheit.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P53-D",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** two landscape halves side by side: on the left a snowy forest edge with a hedgehog curled up asleep in a pile of leaves and a red squirrel on a branch, on the right warm sand dunes with one standing dromedary with a single hump, no people, no text, no letters, no digits, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "gehirn-lernen",
+       "sim": "gehirn-lernen",
+       "prompt": "a human brain in side view with the folded cerebrum, the small striped cerebellum at the lower back and the brain stem below, next to it an open book with blank lines, a small stack of blank flash cards and a ruler, no head, no people, no text, no letters, no digits",
+       "targets": [
+        {
+         "file": "incoming/vorschau/gehirn-lernen.webp",
+         "final": "src/assets/vorschau/gehirn-lernen.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P53-E",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** a human brain in side view with the folded cerebrum, the small striped cerebellum at the lower back and the brain stem below, next to it an open book with blank lines, a small stack of blank flash cards and a ruler, no head, no people, no text, no letters, no digits, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "stress-hormone",
+       "sim": "stress-hormone",
+       "prompt": "two bean-shaped red-brown kidneys, each with a small yellow cap-shaped adrenal gland sitting on top, a few small round hormone dots leaving the glands into a red blood vessel, next to them a stopwatch and a microphone on a stand, no people, no text, no letters, no digits",
+       "targets": [
+        {
+         "file": "incoming/vorschau/stress-hormone.webp",
+         "final": "src/assets/vorschau/stress-hormone.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P53-F",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** two bean-shaped red-brown kidneys, each with a small yellow cap-shaped adrenal gland sitting on top, a few small round hormone dots leaving the glands into a red blood vessel, next to them a stopwatch and a microphone on a stand, no people, no text, no letters, no digits, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "haustiere",
+       "sim": "haustiere",
+       "prompt": "a grey wolf and a brown domestic dog standing one behind the other in exact side view, both heads to the right, on a green meadow, each with exactly four legs, no people, no text, no letters, no digits",
+       "targets": [
+        {
+         "file": "incoming/vorschau/haustiere.webp",
+         "final": "src/assets/vorschau/haustiere.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P53-G",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** a grey wolf and a brown domestic dog standing one behind the other in exact side view, both heads to the right, on a green meadow, each with exactly four legs, no people, no text, no letters, no digits, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "kennzeichen-lebendiges",
+       "sim": "kennzeichen-lebendiges",
+       "prompt": "four objects in a row on a table: a sprouting bean seedling in a pot, a small brown mouse, a burning candle and a little wheeled toy robot; a magnifying glass lies in front of them, no people, no text, no letters, no digits",
+       "targets": [
+        {
+         "file": "incoming/vorschau/kennzeichen-lebendiges.webp",
+         "final": "src/assets/vorschau/kennzeichen-lebendiges.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P53-H",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** four objects in a row on a table: a sprouting bean seedling in a pot, a small brown mouse, a burning candle and a little wheeled toy robot; a magnifying glass lies in front of them, no people, no text, no letters, no digits, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "objekt",
+     "key": "green",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "ente-weibchen",
+       "sim": "verhalten",
+       "prompt": "A single female mallard duck standing in exact side view facing right, mottled brown plumage, brownish orange bill, blue wing patch",
+       "targets": [
+        {
+         "file": "incoming/verhalten/ente-weibchen.webp",
+         "final": "src/assets/sims/verhalten/ente-weibchen.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "entenkueken",
+       "sim": "verhalten",
+       "prompt": "A single yellow and brown mallard duckling walking in exact side view facing right, fluffy down",
+       "targets": [
+        {
+         "file": "incoming/verhalten/entenkueken.webp",
+         "final": "src/assets/sims/verhalten/entenkueken.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "moewenkueken",
+       "sim": "verhalten",
+       "prompt": "A single fluffy herring gull chick, greyish beige down with dark spots, standing in exact side view facing right, looking slightly upwards, dark bill with pale tip",
+       "targets": [
+        {
+         "file": "incoming/verhalten/moewenkueken.webp",
+         "final": "src/assets/sims/verhalten/moewenkueken.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "eichhoernchen",
+       "sim": "angepasstheit",
+       "prompt": "A single red squirrel with a bushy raised tail and ear tufts, sitting upright in side view facing right, holding a hazelnut in its front paws",
+       "targets": [
+        {
+         "file": "incoming/angepasstheit/eichhoernchen.webp",
+         "final": "src/assets/sims/angepasstheit/eichhoernchen.webp",
+         "w": 384,
+         "h": 384
+        },
+        {
+         "file": "incoming/verhalten/eichhoernchen.webp",
+         "final": "src/assets/sims/verhalten/eichhoernchen.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "feuersalamander",
+       "sim": "wirbeltiere",
+       "prompt": "A single fire salamander, glossy black skin with bright yellow spots, seen from the side facing right, all four legs visible",
+       "targets": [
+        {
+         "file": "incoming/wirbeltiere/feuersalamander.webp",
+         "final": "src/assets/sims/wirbeltiere/feuersalamander.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "dromedar",
+       "sim": "angepasstheit",
+       "prompt": "A single dromedary camel with exactly one hump, no saddle and no bridle, standing in exact side view facing right, all four legs visible",
+       "targets": [
+        {
+         "file": "incoming/angepasstheit/dromedar.webp",
+         "final": "src/assets/sims/angepasstheit/dromedar.webp",
+         "w": 640,
+         "h": 640
+        }
+       ]
+      }
+     ],
+     "id": "P53-I",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #00FF00 colour without shadows, gradients, floor or grid lines, and #00FF00 appears nowhere in the objects. Cell 1 (top left): A single female mallard duck standing in exact side view facing right, mottled brown plumage, brownish orange bill, blue wing patch. Cell 2 (top centre): A single yellow and brown mallard duckling walking in exact side view facing right, fluffy down. Cell 3 (top right): A single fluffy herring gull chick, greyish beige down with dark spots, standing in exact side view facing right, looking slightly upwards, dark bill with pale tip. Cell 4 (bottom left): A single red squirrel with a bushy raised tail and ear tufts, sitting upright in side view facing right, holding a hazelnut in its front paws. Cell 5 (bottom centre): A single fire salamander, glossy black skin with bright yellow spots, seen from the side facing right, all four legs visible. Cell 6 (bottom right): A single dromedary camel with exactly one hump, no saddle and no bridle, standing in exact side view facing right, all four legs visible. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    },
+    {
+     "kind": "objekt",
+     "key": "green",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "galapagospinguin",
+       "sim": "angepasstheit",
+       "prompt": "A single adult Galápagos penguin, standing upright in side view facing right, feet visible",
+       "targets": [
+        {
+         "file": "incoming/angepasstheit/galapagospinguin.webp",
+         "final": "src/assets/sims/angepasstheit/galapagospinguin.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "humboldtpinguin",
+       "sim": "angepasstheit",
+       "prompt": "A single adult Humboldt penguin with one black breast band and pink skin at the base of the bill, standing upright in side view facing right, feet visible",
+       "targets": [
+        {
+         "file": "incoming/angepasstheit/humboldtpinguin.webp",
+         "final": "src/assets/sims/angepasstheit/humboldtpinguin.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "magellanpinguin",
+       "sim": "angepasstheit",
+       "prompt": "A single adult Magellanic penguin with two black breast bands, standing upright in side view facing right, feet visible",
+       "targets": [
+        {
+         "file": "incoming/angepasstheit/magellanpinguin.webp",
+         "final": "src/assets/sims/angepasstheit/magellanpinguin.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "koenigspinguin",
+       "sim": "angepasstheit",
+       "prompt": "A single adult king penguin with orange ear patches, standing upright in side view facing right, feet visible",
+       "targets": [
+        {
+         "file": "incoming/angepasstheit/koenigspinguin.webp",
+         "final": "src/assets/sims/angepasstheit/koenigspinguin.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "schlafmaske",
+       "sim": "gehirn-lernen",
+       "prompt": "A small white pillow with a dark blue sleeping mask lying on it, seen from the front, slightly from above",
+       "targets": [
+        {
+         "file": "incoming/gehirn-lernen/schlafmaske.webp",
+         "final": "src/assets/sims/gehirn-lernen/schlafmaske.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "kopfhoerer",
+       "sim": "gehirn-lernen",
+       "prompt": "A pair of simple black over-ear headphones, standing upright, three-quarter view",
+       "targets": [
+        {
+         "file": "incoming/gehirn-lernen/kopfhoerer.webp",
+         "final": "src/assets/sims/gehirn-lernen/kopfhoerer.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P53-J",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #00FF00 colour without shadows, gradients, floor or grid lines, and #00FF00 appears nowhere in the objects. Cell 1 (top left): A single adult Galápagos penguin, standing upright in side view facing right, feet visible. Cell 2 (top centre): A single adult Humboldt penguin with one black breast band and pink skin at the base of the bill, standing upright in side view facing right, feet visible. Cell 3 (top right): A single adult Magellanic penguin with two black breast bands, standing upright in side view facing right, feet visible. Cell 4 (bottom left): A single adult king penguin with orange ear patches, standing upright in side view facing right, feet visible. Cell 5 (bottom centre): A small white pillow with a dark blue sleeping mask lying on it, seen from the front, slightly from above. Cell 6 (bottom right): A pair of simple black over-ear headphones, standing upright, three-quarter view. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    },
+    {
+     "kind": "objekt",
+     "key": "green",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "reflexhammer",
+       "sim": "gehirn-lernen",
+       "prompt": "A medical reflex hammer with a triangular orange-red rubber head on the left and a straight steel handle to the right, lying horizontally in exact side view",
+       "targets": [
+        {
+         "file": "incoming/gehirn-lernen/reflexhammer.webp",
+         "final": "src/assets/sims/gehirn-lernen/reflexhammer.webp",
+         "w": 640,
+         "h": 256
+        }
+       ]
+      },
+      {
+       "name": "wolf",
+       "sim": "haustiere",
+       "prompt": "A grey wolf with erect ears, long muzzle, closed mouth and a hanging bushy tail, standing, exact side view, head to the right, whole animal visible",
+       "targets": [
+        {
+         "file": "incoming/haustiere/wolf.webp",
+         "final": "src/assets/sims/haustiere/wolf.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "auerochse",
+       "sim": "haustiere",
+       "prompt": "A reconstruction of an aurochs bull: very dark brown, pale stripe along the back, tall muscular shoulders, long forward-curving light horns with dark tips, standing, exact side view, head to the right, whole animal visible",
+       "targets": [
+        {
+         "file": "incoming/haustiere/auerochse.webp",
+         "final": "src/assets/sims/haustiere/auerochse.webp",
+         "w": 512,
+         "h": 448
+        }
+       ]
+      },
+      {
+       "name": "wildschwein",
+       "sim": "haustiere",
+       "prompt": "A wild boar with dark bristly coat, high shoulders, long straight snout, small tusks and a straight tail with a tuft, standing, exact side view, head to the right, whole animal visible",
+       "targets": [
+        {
+         "file": "incoming/haustiere/wildschwein.webp",
+         "final": "src/assets/sims/haustiere/wildschwein.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "bezoarziege",
+       "sim": "haustiere",
+       "prompt": "A male bezoar ibex (Capra aegagrus) with long scimitar-shaped horns curving backwards, dark beard and brown-grey coat with dark shoulder stripe, standing, exact side view, head to the right, whole animal visible",
+       "targets": [
+        {
+         "file": "incoming/haustiere/bezoarziege.webp",
+         "final": "src/assets/sims/haustiere/bezoarziege.webp",
+         "w": 448,
+         "h": 512
+        }
+       ]
+      },
+      {
+       "name": "falbkatze",
+       "sim": "haustiere",
+       "prompt": "An African wildcat (Felis lybica), sandy grey coat with faint stripes, long legs, hanging tail with dark rings and black tip, standing, exact side view, head to the right, whole animal visible",
+       "targets": [
+        {
+         "file": "incoming/haustiere/falbkatze.webp",
+         "final": "src/assets/sims/haustiere/falbkatze.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P53-K",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #00FF00 colour without shadows, gradients, floor or grid lines, and #00FF00 appears nowhere in the objects. Cell 1 (top left): A medical reflex hammer with a triangular orange-red rubber head on the left and a straight steel handle to the right, lying horizontally in exact side view. Cell 2 (top centre): A grey wolf with erect ears, long muzzle, closed mouth and a hanging bushy tail, standing, exact side view, head to the right, whole animal visible. Cell 3 (top right): A reconstruction of an aurochs bull: very dark brown, pale stripe along the back, tall muscular shoulders, long forward-curving light horns with dark tips, standing, exact side view, head to the right, whole animal visible. Cell 4 (bottom left): A wild boar with dark bristly coat, high shoulders, long straight snout, small tusks and a straight tail with a tuft, standing, exact side view, head to the right, whole animal visible. Cell 5 (bottom centre): A male bezoar ibex (Capra aegagrus) with long scimitar-shaped horns curving backwards, dark beard and brown-grey coat with dark shoulder stripe, standing, exact side view, head to the right, whole animal visible. Cell 6 (bottom right): An African wildcat (Felis lybica), sandy grey coat with faint stripes, long legs, hanging tail with dark rings and black tip, standing, exact side view, head to the right, whole animal visible. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    },
+    {
+     "kind": "objekt",
+     "key": "green",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "wildpferd",
+       "sim": "haustiere",
+       "prompt": "A Przewalski's horse, sandy dun coat, short upright dark mane, pale muzzle, dark lower legs, standing, exact side view, head to the right, whole animal visible",
+       "targets": [
+        {
+         "file": "incoming/haustiere/wildpferd.webp",
+         "final": "src/assets/sims/haustiere/wildpferd.webp",
+         "w": 512,
+         "h": 448
+        }
+       ]
+      },
+      {
+       "name": "supermarktkasse",
+       "sim": "scheduling",
+       "prompt": "A supermarket checkout counter with a conveyor belt carrying a loaf of bread, a milk carton and apples, plain generic design",
+       "targets": [
+        {
+         "file": "incoming/scheduling/supermarktkasse.webp",
+         "final": "src/assets/sims/scheduling/supermarktkasse.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "wartenummer",
+       "sim": "scheduling",
+       "prompt": "A red wall-mounted queue ticket dispenser with one blank white paper ticket hanging out",
+       "targets": [
+        {
+         "file": "incoming/scheduling/wartenummer.webp",
+         "final": "src/assets/sims/scheduling/wartenummer.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "herd-toepfe",
+       "sim": "scheduling",
+       "prompt": "A free-standing stove top section with three steel cooking pots with lids on its hotplates, light steam, seen slightly from above",
+       "targets": [
+        {
+         "file": "incoming/scheduling/herd-toepfe.webp",
+         "final": "src/assets/sims/scheduling/herd-toepfe.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "eieruhr",
+       "sim": "scheduling",
+       "prompt": "A classic round mechanical kitchen timer in red with a white dial with tick marks only",
+       "targets": [
+        {
+         "file": "incoming/scheduling/eieruhr.webp",
+         "final": "src/assets/sims/scheduling/eieruhr.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "tablettstapel",
+       "sim": "scheduling",
+       "prompt": "A neat stack of eight orange canteen trays, seen from the side slightly from above",
+       "targets": [
+        {
+         "file": "incoming/scheduling/tablettstapel.webp",
+         "final": "src/assets/sims/scheduling/tablettstapel.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P53-L",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #00FF00 colour without shadows, gradients, floor or grid lines, and #00FF00 appears nowhere in the objects. Cell 1 (top left): A Przewalski's horse, sandy dun coat, short upright dark mane, pale muzzle, dark lower legs, standing, exact side view, head to the right, whole animal visible. Cell 2 (top centre): A supermarket checkout counter with a conveyor belt carrying a loaf of bread, a milk carton and apples, plain generic design. Cell 3 (top right): A red wall-mounted queue ticket dispenser with one blank white paper ticket hanging out. Cell 4 (bottom left): A free-standing stove top section with three steel cooking pots with lids on its hotplates, light steam, seen slightly from above. Cell 5 (bottom centre): A classic round mechanical kitchen timer in red with a white dial with tick marks only. Cell 6 (bottom right): A neat stack of eight orange canteen trays, seen from the side slightly from above. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    },
+    {
+     "kind": "objekt",
+     "key": "green",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "punktezaehler",
+       "sim": "binaer-rechnen",
+       "prompt": "A retro tabletop score counter with a dark display window showing glowing blank segments, two round coloured buttons below, generic design",
+       "targets": [
+        {
+         "file": "incoming/binaer-rechnen/punktezaehler.webp",
+         "final": "src/assets/sims/binaer-rechnen/punktezaehler.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "doppelpendel",
+       "sim": "doppelpendel",
+       "prompt": "A physics demonstration double pendulum: a black metal stand with one brass rod hanging from a bearing at the top and a second brass rod hanging from a joint at the lower end of the first rod, the second rod swung out to the right",
+       "targets": [
+        {
+         "file": "incoming/doppelpendel/doppelpendel.webp",
+         "final": "src/assets/sims/doppelpendel/doppelpendel.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "glasaufzug",
+       "sim": "vorzeichenregeln",
+       "prompt": "A modern panoramic glass lift cabin with a steel frame, empty, front view, whole cabin visible",
+       "targets": [
+        {
+         "file": "incoming/vorzeichenregeln/glasaufzug.webp",
+         "final": "src/assets/sims/vorzeichenregeln/glasaufzug.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P53-M",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 3 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #00FF00 colour without shadows, gradients, floor or grid lines, and #00FF00 appears nowhere in the objects. Cell 1 (top left): A retro tabletop score counter with a dark display window showing glowing blank segments, two round coloured buttons below, generic design. Cell 2 (top centre): A physics demonstration double pendulum: a black metal stand with one brass rod hanging from a bearing at the top and a second brass rod hanging from a joint at the lower end of the first rod, the second rod swung out to the right. Cell 3 (top right): A modern panoramic glass lift cabin with a steel frame, empty, front view, whole cabin visible. Leave the remaining cells completely empty (only the background colour). Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    },
+    {
+     "kind": "objekt",
+     "key": "magenta",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "ringelnatter",
+       "sim": "wirbeltiere",
+       "prompt": "A single grass snake, grey body with two yellow crescent marks behind the head, loosely curled, head facing right",
+       "targets": [
+        {
+         "file": "incoming/wirbeltiere/ringelnatter.webp",
+         "final": "src/assets/sims/wirbeltiere/ringelnatter.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "igeljunge",
+       "sim": "wirbeltiere",
+       "prompt": "A single very young hedgehog, a few weeks old, short pale and dark spines, small round body, standing in exact side view facing left",
+       "targets": [
+        {
+         "file": "incoming/wirbeltiere/igeljunge.webp",
+         "final": "src/assets/sims/wirbeltiere/igeljunge.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "igel-schlafend",
+       "sim": "angepasstheit",
+       "prompt": "A single hedgehog curled up in a tight ball, sleeping, spines pointing outwards, seen from the side",
+       "targets": [
+        {
+         "file": "incoming/angepasstheit/igel-schlafend.webp",
+         "final": "src/assets/sims/angepasstheit/igel-schlafend.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P53-N",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 3 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #FF00FF colour without shadows, gradients, floor or grid lines, and #FF00FF appears nowhere in the objects. Cell 1 (top left): A single grass snake, grey body with two yellow crescent marks behind the head, loosely curled, head facing right. Cell 2 (top centre): A single very young hedgehog, a few weeks old, short pale and dark spines, small round body, standing in exact side view facing left. Cell 3 (top right): A single hedgehog curled up in a tight ball, sleeping, spines pointing outwards, seen from the side. Leave the remaining cells completely empty (only the background colour). Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    },
+    {
+     "kind": "objekt",
+     "key": "green",
+     "cols": 2,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "pvc",
+       "sim": "elektrophile-addition",
+       "prompt": "Several straight grey PVC plastic pipes of different diameters lying next to each other with one elbow fitting in front",
+       "targets": [
+        {
+         "file": "incoming/elektrophile-addition/pvc.webp",
+         "final": "src/assets/sims/elektrophile-addition/pvc.webp",
+         "w": 1000,
+         "h": 600
+        }
+       ]
+      },
+      {
+       "name": "fette",
+       "sim": "elektrophile-addition",
+       "prompt": "A clear glass bottle of golden sunflower oil next to a small glass bowl with solid white coconut fat",
+       "targets": [
+        {
+         "file": "incoming/elektrophile-addition/fette.webp",
+         "final": "src/assets/sims/elektrophile-addition/fette.webp",
+         "w": 1000,
+         "h": 600
+        }
+       ]
+      }
+     ],
+     "id": "P53-O",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 2 separate photorealistic objects in a strict invisible grid of 2 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #00FF00 colour without shadows, gradients, floor or grid lines, and #00FF00 appears nowhere in the objects. Cell 1 (top left): Several straight grey PVC plastic pipes of different diameters lying next to each other with one elbow fitting in front. Cell 2 (top right): A clear glass bottle of golden sunflower oil next to a small glass bowl with solid white coconut fat. Leave the remaining cells completely empty (only the background colour). Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
     }
    ]
   }
