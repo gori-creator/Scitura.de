@@ -961,8 +961,9 @@
                 "de": "Im Leistungskurs zusätzlich: Ursachen des Verhaltens und Fortpflanzungsverhalten.",
                 "en": "Advanced course also: causes of behaviour and reproductive behaviour."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "Q.4.9",

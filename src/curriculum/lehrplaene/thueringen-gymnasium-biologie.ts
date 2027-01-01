@@ -434,7 +434,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.4.3",
               title: L("Entwicklung des Lebens", "Development of life"),
               summary: L("Synthetische Evolutionstheorie, Belege, Stammbäume, Endosymbiose, Abgrenzung zu anderen Vorstellungen. Im erhöhten Niveau zusätzlich: Entstehung des Lebens, Verhalten, Evolution des Menschen.", "Synthetic theory, evidence, trees, endosymbiosis, other views. Advanced also: origin of life, behaviour, human evolution."),
-              simulations: ["selektion", "artbildung", "verwandtschaft"],
+              simulations: ["selektion", "artbildung", "verwandtschaft", "verhalten"],
             },
           ],
         },

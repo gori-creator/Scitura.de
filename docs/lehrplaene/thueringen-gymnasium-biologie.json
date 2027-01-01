@@ -950,7 +950,8 @@
               "simulations": [
                 "selektion",
                 "artbildung",
-                "verwandtschaft"
+                "verwandtschaft",
+                "verhalten"
               ]
             }
           ]

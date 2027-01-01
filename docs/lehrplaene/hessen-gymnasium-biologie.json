@@ -70,8 +70,9 @@
             "de": "Gestalt, Verhalten, Abstammung des Hundes, Skelett und Organe, Gebiss und Verdauung sowie Fortpflanzung im Vergleich.",
             "en": "Body form, behaviour, descent of the dog, skeleton and organs, teeth and digestion, and reproduction compared."
           },
-          "simulations": [],
-          "luecke": "Haustiere und Abstammung"
+          "simulations": [
+            "verhalten"
+          ]
         },
         {
           "code": "5.3",
@@ -497,8 +498,9 @@
                 "de": "Verhalten bei Tieren und Menschen, auch innerhalb und zwischen Arten.",
                 "en": "Behaviour of animals and humans, within and between species."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "KC.3",
@@ -716,7 +718,8 @@
             "selektion",
             "artbildung",
             "verwandtschaft",
-            "evolution-mensch"
+            "evolution-mensch",
+            "verhalten"
           ]
         },
         {

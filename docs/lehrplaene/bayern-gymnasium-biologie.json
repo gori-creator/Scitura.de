@@ -468,8 +468,9 @@
             "de": "Auslösende Reize und innere Faktoren, angeborenes Verhalten, Prägung und Konditionierung.",
             "en": "Triggering stimuli and internal factors, innate behaviour, imprinting and conditioning."
           },
-          "simulations": [],
-          "luecke": "Verhalten"
+          "simulations": [
+            "verhalten"
+          ]
         },
         {
           "code": "B8 5",
@@ -982,8 +983,9 @@
             "de": "Anpassungswert und Fitness, Kosten und Nutzen, Nahrungserwerb, Kooperation, Aggression und Fortpflanzung. Auf erhöhtem Niveau zusätzlich: Kommunikation und Sozialverhalten von Primaten.",
             "en": "Adaptive value and fitness, costs and benefits, foraging, cooperation, aggression and reproduction. Advanced level also: communication and social behaviour of primates."
           },
-          "simulations": [],
-          "luecke": "Verhalten"
+          "simulations": [
+            "verhalten"
+          ]
         }
       ],
       "note": {

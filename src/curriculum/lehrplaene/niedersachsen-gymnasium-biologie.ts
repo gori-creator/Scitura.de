@@ -423,6 +423,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP2.7",
               title: L("Verhalten und Fitness", "Behaviour and fitness"),
               summary: L("Kosten und Nutzen von Verhalten, Sozial- und Paarungsverhalten bei Primaten.", "Costs and benefits of behaviour, social and mating behaviour of primates."),
+              simulations: ["verhalten"],
             },
             {
               code: "QP2.8",

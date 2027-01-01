@@ -9016,3 +9016,22 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die acht B
 | `bestimmen` | `sonnenblume` | `src/assets/sims/bestimmen/sonnenblume.webp` (aus `biodiversitaet`) | 384 × 768 | Vom Reich zur Art | gezeichneter Umriss |
 | `bestimmen` | `spinne` | `src/assets/sims/bestimmen/spinne.webp` (aus `biodiversitaet`) | 384 × 384 | Schlüssel oder Ordnen | gezeichneter Umriss |
 | `bestimmen` | `zauneidechse` | `src/assets/sims/bestimmen/zauneidechse.webp` (aus `biodiversitaet`) | 800 × 400 | Schlüssel oder Ordnen | gezeichneter Umriss |
+
+## Biologie: Verhalten bei Tieren (`verhalten`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung.  Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 227.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `verhalten` | `amsel` | `src/assets/sims/verhalten/amsel.webp` (aus `artbildung/amsel.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `ball` | `src/assets/sims/verhalten/ball.webp` (aus `schiefer-wurf/ball.webp`) | 256 × 256 | Prägung | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `blaumeise` | `src/assets/sims/verhalten/blaumeise.webp` (aus `nahrungsnetz/blaumeise.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `ente-weibchen` | `src/assets/sims/verhalten/ente-weibchen.webp` (aus `oekologische-nische/stockente.webp`, umgefärbt: braunes Gefieder wie beim Weibchen) | 384 × 384 | Prägung, Angeboren oder erlernt? | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `honigbiene` | `src/assets/sims/verhalten/honigbiene.webp` (aus `biodiversitaet/honigbiene.webp`) | 768 × 512 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `hund` | `src/assets/sims/verhalten/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Glocke und Futter, Angeboren oder erlernt? | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `katze` | `src/assets/sims/verhalten/katze.webp` (aus `entscheidungsbaum/katze.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `kohlmeise` | `src/assets/sims/verhalten/kohlmeise.webp` (aus `selektion/kohlmeise.webp`) | 384 × 384 | Lernen am Erfolg | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `rabenkraehe` | `src/assets/sims/verhalten/rabenkraehe.webp` (aus `artbildung/rabenkraehe.webp`) | 384 × 384 | Kosten und Nutzen | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `schnecke` | `src/assets/sims/verhalten/schnecke.webp` (aus `biodiversitaet/schnecke.webp`) | 384 × 384 | Kosten und Nutzen | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `spinne` | `src/assets/sims/verhalten/spinne.webp` (aus `biodiversitaet/spinne.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `walnuss` | `src/assets/sims/verhalten/walnuss.webp` (aus `hebelgesetz/walnuss.webp`, verkleinert) | 352 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |

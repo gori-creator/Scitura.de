@@ -42,6 +42,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "5.2",
           title: L("Das Lebensbild eines Säugetiers (12 Std.)", "Portrait of a mammal (12 h)"),
           summary: L("Gestalt, Verhalten, Abstammung des Hundes, Skelett und Organe, Gebiss und Verdauung sowie Fortpflanzung im Vergleich.", "Body form, behaviour, descent of the dog, skeleton and organs, teeth and digestion, and reproduction compared."),
+          simulations: ["verhalten"],
         },
         {
           code: "5.3",
@@ -231,6 +232,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "KC.2",
               title: L("Verhalten", "Behaviour"),
               summary: L("Verhalten bei Tieren und Menschen, auch innerhalb und zwischen Arten.", "Behaviour of animals and humans, within and between species."),
+              simulations: ["verhalten"],
             },
             {
               code: "KC.3",
@@ -327,7 +329,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q2.1",
           title: L("Entstehung und Entwicklung des Lebens", "Origin and development of life"),
           summary: L("Evolutionsbelege und -faktoren, synthetische Theorie, Stammbäume, Ursachen und Anpassungswert von Verhalten. Im Leistungskurs zusätzlich: Evolution des Menschen und Primatenverhalten.", "Evidence and factors of evolution, synthetic theory, trees, causes and adaptive value of behaviour. Advanced course also: human evolution and primate behaviour."),
-          simulations: ["selektion", "artbildung", "verwandtschaft", "evolution-mensch"],
+          simulations: ["selektion", "artbildung", "verwandtschaft", "evolution-mensch", "verhalten"],
         },
         {
           code: "Q2.2",

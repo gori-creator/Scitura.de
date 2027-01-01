@@ -414,10 +414,28 @@ export const biologie: Subject = {
     area({
       id: 'neurobiologie',
       slug: L('neurobiologie', 'neurobiology'),
-      title: L('Neurobiologie', 'Neurobiology'),
-      description: L('Nervenzellen, elektrische Signale und Synapsen.', 'Nerve cells, electrical signals and synapses.'),
+      title: L('Nerven und Verhalten', 'Nerves and behaviour'),
+      description: L('Verhalten von Tieren, Nervenzellen, elektrische Signale und Synapsen.', 'Animal behaviour, nerve cells, electrical signals and synapses.'),
       kmk: [],
       topics: [
+        topic('verhalten-tiere', L('Verhalten', 'Behaviour'), [
+          // Nr. 33
+          {
+            id: 'verhalten',
+            status: 'ready',
+            slug: L('verhalten-bei-tieren', 'animal-behaviour'),
+            title: L('Verhalten bei Tieren', 'Animal behaviour'),
+            summary: L(
+              'Ordne Verhalten als angeboren oder erlernt ein, teste Attrappen mit Möwenküken, präge Entenküken, trainiere einen Hund mit der Glocke und finde die günstigste Abwurfhöhe der Krähe. Mit Aufgaben.',
+              'Classify behaviour as innate or learned, test dummies with gull chicks, imprint ducklings, train a dog with a bell and find the best drop height for a crow. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Verhalten', 'angeboren', 'erlernt', 'Instinkt', 'Schlüsselreiz', 'Attrappe', 'Prägung', 'klassische Konditionierung', 'operante Konditionierung', 'Lernen am Erfolg', 'Pawlow', 'Lorenz', 'Tinbergen', 'Skinner', 'Kosten-Nutzen-Analyse', 'Verhaltensökologie', 'proximate und ultimate Ursachen', 'Kaspar-Hauser-Versuch'],
+              ['behaviour', 'innate', 'learned', 'instinct', 'key stimulus', 'dummy', 'imprinting', 'classical conditioning', 'operant conditioning', 'learning by success', 'Pavlov', 'Lorenz', 'Tinbergen', 'Skinner', 'cost-benefit analysis', 'behavioural ecology', 'proximate and ultimate causes', 'isolation experiment'],
+            ),
+          },
+        ]),
         topic('erregungsleitung', L('Erregung und Übertragung', 'Excitation and transmission'), [
           // Nr. 12
           {

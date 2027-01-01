@@ -918,8 +918,9 @@
                 "de": "Kosten und Nutzen von Verhalten, Sozial- und Paarungsverhalten bei Primaten.",
                 "en": "Costs and benefits of behaviour, social and mating behaviour of primates."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "QP2.8",

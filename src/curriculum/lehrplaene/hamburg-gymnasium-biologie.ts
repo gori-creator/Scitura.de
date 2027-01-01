@@ -351,7 +351,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "4.3",
               title: L("Evolution", "Evolution"),
               summary: L("Molekulare Homologien, Evolutionsfaktoren, Artbildung und Koevolution, synthetische Theorie, Anpassungswert von Verhalten.", "Molecular homologies, evolutionary factors, speciation and coevolution, modern synthesis, adaptive value of behaviour."),
-              simulations: ["selektion", "artbildung", "verwandtschaft"],
+              simulations: ["selektion", "artbildung", "verwandtschaft", "verhalten"],
             },
             {
               code: "4.4",

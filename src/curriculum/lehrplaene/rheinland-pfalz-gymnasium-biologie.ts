@@ -287,6 +287,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT3.3",
               title: L("Verhalten als Ergebnis von Evolution – Verhaltensökologie", "Behaviour as a product of evolution"),
               summary: L("Anpassungswert, proximate und ultimate Erklärungen, Sozialverhalten von Primaten. Im Leistungsfach zusätzlich: Ursachen von Verhalten, kulturelle Evolution und Paarungsstrategien.", "Adaptive value, proximate and ultimate explanations, primate social behaviour. Advanced course also: causes of behaviour, cultural evolution, mating strategies."),
+              simulations: ["verhalten"],
             },
             {
               code: "LT3.W",

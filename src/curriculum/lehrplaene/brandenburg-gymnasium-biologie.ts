@@ -64,7 +64,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.5.1",
               title: L("Merkmale von Tieren und Pflanzen", "Characteristics of animals and plants"),
               summary: L("Merkmale des Lebens, Körperbau, Fortpflanzung, Entwicklung und Verhalten; Arten mit einfachen Hilfen bestimmen.", "Signs of life, body structure, reproduction, development and behaviour; identifying species with simple keys."),
-              simulations: ["bestimmen"],
+              simulations: ["bestimmen", "verhalten"],
             },
             {
               code: "3.5.2",
@@ -536,6 +536,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.4.4",
               title: L("Verhalten und Evolution", "Behaviour and evolution"),
               summary: L("Anpassungswert von Verhalten und Kosten-Nutzen-Betrachtung. Im Leistungskurs zusätzlich: Sozial- und Fortpflanzungsverhalten bei Primaten.", "Adaptive value of behaviour and cost-benefit analysis. Advanced course additionally: social and reproductive behaviour of primates."),
+              simulations: ["verhalten"],
             },
             {
               code: "3.2.4.5",

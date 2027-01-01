@@ -220,6 +220,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B8 4",
           title: L("Verhalten – genetisch bedingt und erlernt", "Behaviour: innate and learned"),
           summary: L("Auslösende Reize und innere Faktoren, angeborenes Verhalten, Prägung und Konditionierung.", "Triggering stimuli and internal factors, innate behaviour, imprinting and conditioning."),
+          simulations: ["verhalten"],
         },
         {
           code: "B8 5",
@@ -447,6 +448,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B12 4",
           title: L("Verhaltensökologie – Evolution und Angepasstheit von Verhalten", "Behavioural ecology: evolution and adaptiveness of behaviour"),
           summary: L("Anpassungswert und Fitness, Kosten und Nutzen, Nahrungserwerb, Kooperation, Aggression und Fortpflanzung. Auf erhöhtem Niveau zusätzlich: Kommunikation und Sozialverhalten von Primaten.", "Adaptive value and fitness, costs and benefits, foraging, cooperation, aggression and reproduction. Advanced level also: communication and social behaviour of primates."),
+          simulations: ["verhalten"],
         },
       ],
     },

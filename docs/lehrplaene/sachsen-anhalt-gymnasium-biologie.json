@@ -837,8 +837,9 @@
                 "de": "Nur eA: Fotorezeptoren, Hormonwirkung, Stress, Reflex und Konditionierung, Schlüsselreize, neuronale Plastizität.",
                 "en": "eA only: photoreceptors, hormone action, stress, reflex and conditioning, sign stimuli, neuronal plasticity."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "verhalten"
+              ]
             }
           ]
         },
@@ -1085,8 +1086,9 @@
                 "de": "Fitnesskonzept, Altruismus, Kosten-Nutzen, sexuelle Selektion und Koevolution. Auf erhöhtem Niveau zusätzlich: Klimaregeln.",
                 "en": "Fitness concept, altruism, cost–benefit, sexual selection and coevolution. Advanced level also: climate rules."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "K6.4",

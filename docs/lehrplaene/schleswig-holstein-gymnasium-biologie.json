@@ -933,8 +933,9 @@
                 "de": "Anpassungswert von Verhalten, Kosten und Nutzen, Sozialverhalten.",
                 "en": "Adaptive value of behaviour, costs and benefits, social behaviour."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "IB4b.4",

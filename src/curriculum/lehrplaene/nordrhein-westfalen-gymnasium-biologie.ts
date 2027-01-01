@@ -439,6 +439,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.4.8",
               title: L("Sozialverhalten der Primaten", "Social behaviour of primates"),
               summary: L("Im Leistungskurs zusätzlich: Ursachen des Verhaltens und Fortpflanzungsverhalten.", "Advanced course also: causes of behaviour and reproductive behaviour."),
+              simulations: ["verhalten"],
             },
             {
               code: "Q.4.9",

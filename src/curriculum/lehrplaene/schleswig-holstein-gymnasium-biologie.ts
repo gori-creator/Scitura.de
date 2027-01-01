@@ -426,6 +426,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB4b.3",
               title: L("Verhalten und Primaten", "Behaviour and primates"),
               summary: L("Anpassungswert von Verhalten, Kosten und Nutzen, Sozialverhalten.", "Adaptive value of behaviour, costs and benefits, social behaviour."),
+              simulations: ["verhalten"],
             },
             {
               code: "IB4b.4",

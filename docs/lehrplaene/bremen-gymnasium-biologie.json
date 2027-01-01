@@ -1066,8 +1066,9 @@
                 "de": "Anpassungswert von Verhalten und Kosten-Nutzen-Analyse. Im Leistungskurs zusätzlich: Sozialverhalten der Primaten.",
                 "en": "Adaptive value of behaviour and cost-benefit analysis. Advanced course additionally: social behaviour of primates."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "Q4.4",

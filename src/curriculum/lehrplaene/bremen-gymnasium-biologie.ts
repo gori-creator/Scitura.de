@@ -491,6 +491,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q4.3",
               title: L("Verhalten, Fitness und Primaten", "Behaviour, fitness and primates"),
               summary: L("Anpassungswert von Verhalten und Kosten-Nutzen-Analyse. Im Leistungskurs zusätzlich: Sozialverhalten der Primaten.", "Adaptive value of behaviour and cost-benefit analysis. Advanced course additionally: social behaviour of primates."),
+              simulations: ["verhalten"],
             },
             {
               code: "Q4.4",
