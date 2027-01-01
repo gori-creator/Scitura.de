@@ -8973,3 +8973,12 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 | `biodiversitaet` | `waldkauz` | `src/assets/sims/biodiversitaet/waldkauz.webp` (aus `nahrungsnetz/waldkauz.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
 | `biodiversitaet` | `weizenaehren` | `src/assets/sims/biodiversitaet/weizenaehren.webp` (aus `lineare-optimierung/weizenaehren.webp`) | 256 × 512 | Weizenfeld beim Zählen | gezeichnetes Blatt |
 | `biodiversitaet` | `zauneidechse` | `src/assets/sims/biodiversitaet/zauneidechse.webp` (aus `oekologische-nische/zauneidechse.webp`) | 800 × 400 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+
+## Biologie: Pubertät, Zyklus und Schwangerschaft (`zyklus`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 224.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `zyklus` | `apfel` | `src/assets/sims/zyklus/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 384 × 384 | Größenvergleich am Lineal | roter Kreis |
+| `zyklus` | `kirsche` | `src/assets/sims/zyklus/kirsche.webp` (aus `osmose/kirsche.webp`) | wie Vorlage | Größenvergleich am Lineal | dunkelroter Kreis |

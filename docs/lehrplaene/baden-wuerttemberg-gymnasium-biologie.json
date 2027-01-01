@@ -175,8 +175,9 @@
             "de": "Geschlechtsorgane, Veränderungen in der Pubertät, Menstruationszyklus, Zeugung, Schwangerschaft, Geburt und Intimhygiene.",
             "en": "Reproductive organs, changes during puberty, the menstrual cycle, conception, pregnancy, birth and intimate hygiene."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "3.1.7",
@@ -374,8 +375,9 @@
                 "de": "Befruchtung, Schwangerschaft, Verhütung, Schutz vor sexuell übertragbaren Infektionen, sexuelle Vielfalt und Partnerschaft.",
                 "en": "Fertilisation, pregnancy, contraception, protection against sexually transmitted infections, sexual diversity and partnership."
               },
-              "simulations": [],
-              "luecke": "Schwangerschaft"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "3.2.2.4.1",

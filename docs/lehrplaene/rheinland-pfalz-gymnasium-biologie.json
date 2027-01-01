@@ -166,8 +166,9 @@
                 "de": "Geschlechtsmerkmale, Zyklus, Keimzellen, Befruchtung, Schwangerschaft, Verhütung und Schutz vor Missbrauch.",
                 "en": "Sex characteristics, cycle, gametes, fertilisation, pregnancy, contraception and protection from abuse."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         }
@@ -268,8 +269,9 @@
             "de": "Hormone, Zyklus, Befruchtung, Sexualität, Verhütung und Verantwortung.",
             "en": "Hormones, menstrual cycle, fertilisation, sexuality, contraception and responsibility."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "TF7",

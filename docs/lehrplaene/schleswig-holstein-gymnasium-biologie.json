@@ -266,8 +266,9 @@
                 "de": "Geschlechtsorgane, Zyklus, Schwangerschaft, Verhütung, Vielfalt und übertragbare Krankheiten.",
                 "en": "Reproductive organs, cycle, pregnancy, contraception, diversity and transmitted diseases."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },

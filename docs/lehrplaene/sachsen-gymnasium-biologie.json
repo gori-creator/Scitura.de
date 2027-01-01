@@ -162,8 +162,9 @@
                 "de": "Geschlechtsorgane, Pubertät, Eltern-Kind-Beziehung und Schutz vor Missbrauch.",
                 "en": "Reproductive organs, puberty, parent–child relationship and protection from abuse."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -661,8 +662,9 @@
                 "de": "Geschlechtsorgane, Keimzellen, Menstruationszyklus, sexuelle Vielfalt und Schutz vor Missbrauch.",
                 "en": "Reproductive organs, gametes, menstrual cycle, sexual diversity and protection from abuse."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "LB2.2",
@@ -674,8 +676,9 @@
                 "de": "Vorgeburtliche Entwicklung, Geburt und Verantwortung für das Kind.",
                 "en": "Prenatal development, birth and responsibility for the child."
               },
-              "simulations": [],
-              "luecke": "Schwangerschaft"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "LB2.3",
@@ -687,8 +690,9 @@
                 "de": "Verhütungsmethoden, Schwangerschaftsabbruch und sexuell übertragbare Krankheiten.",
                 "en": "Contraceptive methods, abortion and sexually transmitted diseases."
               },
-              "simulations": [],
-              "luecke": "Verhütung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },

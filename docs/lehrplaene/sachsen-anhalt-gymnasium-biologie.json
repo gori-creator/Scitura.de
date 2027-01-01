@@ -126,8 +126,9 @@
             "de": "Geschlechtsorgane, Hygiene, Menstruationszyklus und sexuelle Selbstbestimmung.",
             "en": "Reproductive organs, hygiene, menstrual cycle and sexual self-determination."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "K4",
@@ -364,8 +365,9 @@
                 "de": "Schutz des Ungeborenen, Entwicklung und Verhütungsmöglichkeiten; Hormone als Botenstoffe.",
                 "en": "Protecting the unborn child, development and contraception; hormones as messengers."
               },
-              "simulations": [],
-              "luecke": "Schwangerschaft"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },

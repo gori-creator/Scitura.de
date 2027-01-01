@@ -11653,6 +11653,26 @@ Zweig `bilder/r222-<lauf>`, Steckbrief `docs/biologie/steckbriefe/zellatmung.md`
 
 **Titelbild** `zellatmung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a cut-open mitochondrion with folded inner membrane in warm pink tones, a small chain of grey carbon balls entering on the left, golden glowing round tokens leaving on the right, no people, no text
 
+## Runde 224 · Biologie: Bilder für `zyklus` · offen (01.01.2027)
+
+Zweig `bilder/r224-<lauf>`, Steckbrief `docs/biologie/steckbriefe/zyklus.md`. Nur Gegenstände: Organe, Keim und Ungeborenes zeichnet die Simulation selbst schematisch.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `kondom.webp` | 384 × 384 | transparent | Verhütung vergleichen | nur Text |
+| 2 | `pille.webp` | 384 × 384 | transparent | Verhütung vergleichen | nur Text |
+| 3 | `spirale.webp` | 384 × 384 | transparent | Verhütung vergleichen | nur Text |
+
+**Prompts**
+
+1. > A single sealed square foil condom packet, plain blue foil with a round outline showing through, unopened, seen slightly from above, medical teaching material, square format
+2. > A single blister pack of contraceptive pills, 21 small round pale tablets in three rows, silver foil and clear plastic, plain, seen slightly from above, medical teaching material, square format
+3. > A single small T-shaped copper intrauterine device (IUD), white plastic with fine copper wire around the stem and two thin threads at the lower end, medical teaching material, square format
+
+**Titelbild** `zyklus.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a tidy school desk with an open wall calendar, a red apple, a small potted plant with a new shoot and a simple paper model of a uterus with two ovaries in soft red and pink paper, warm daylight, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

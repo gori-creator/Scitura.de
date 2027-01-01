@@ -196,8 +196,9 @@
             "de": "Pubertät, Geschlechtsorgane, Hygiene, Zyklus, Verhütung, Befruchtung, Schwangerschaft und Geburt.",
             "en": "Puberty, sex organs, hygiene, cycle, contraception, fertilisation, pregnancy and birth."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         }
       ]
     },
@@ -508,8 +509,9 @@
                 "de": "Hormonelle Steuerung des Zyklus und Embryonalentwicklung.",
                 "en": "Hormonal control of the cycle and embryonic development."
               },
-              "simulations": [],
-              "luecke": "Schwangerschaft"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "IF8.2",
@@ -521,8 +523,9 @@
                 "de": "Verhütungsmethoden und Pearl-Index, Schwangerschaftsabbruch, sexuelle Vielfalt.",
                 "en": "Contraceptive methods and the Pearl index, abortion, sexual diversity."
               },
-              "simulations": [],
-              "luecke": "Verhütung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         }

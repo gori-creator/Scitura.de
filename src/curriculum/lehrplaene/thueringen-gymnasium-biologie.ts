@@ -94,6 +94,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT4.3",
               title: L("Sexualität und Fortpflanzung", "Sexuality and reproduction"),
               summary: L("Geschlechtsorgane, Pubertät, Schwangerschaft, Geburt und Verhütung.", "Reproductive organs, puberty, pregnancy, birth and contraception."),
+              simulations: ["zyklus"],
             },
           ],
         },
@@ -142,6 +143,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.3.1",
               title: L("Fortpflanzung, Entwicklung und Sexualität", "Reproduction, development and sexuality"),
               summary: L("Hormone, Pubertät, Zyklus, vorgeburtliche Entwicklung, Vielfalt, Verhütung und übertragbare Krankheiten.", "Hormones, puberty, cycle, prenatal development, diversity, contraception and transmitted diseases."),
+              simulations: ["zyklus"],
             },
             {
               code: "2.1.1.3.2",

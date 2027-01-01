@@ -65,6 +65,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
           code: "K3",
           title: L("Die Entwicklung des Menschen in der Pubertät beschreiben", "Describing human development during puberty"),
           summary: L("Geschlechtsorgane, Hygiene, Menstruationszyklus und sexuelle Selbstbestimmung.", "Reproductive organs, hygiene, menstrual cycle and sexual self-determination."),
+          simulations: ["zyklus"],
         },
         {
           code: "K4",
@@ -171,6 +172,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K4.5",
               title: L("Schwangerschaft, Geburt und Verhütung", "Pregnancy, birth and contraception"),
               summary: L("Schutz des Ungeborenen, Entwicklung und Verhütungsmöglichkeiten; Hormone als Botenstoffe.", "Protecting the unborn child, development and contraception; hormones as messengers."),
+              simulations: ["zyklus"],
             },
           ],
         },

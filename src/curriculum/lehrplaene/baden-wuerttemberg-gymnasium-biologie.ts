@@ -87,6 +87,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           code: "3.1.6",
           title: L("Entwicklung des Menschen", "Human development"),
           summary: L("Geschlechtsorgane, Veränderungen in der Pubertät, Menstruationszyklus, Zeugung, Schwangerschaft, Geburt und Intimhygiene.", "Reproductive organs, changes during puberty, the menstrual cycle, conception, pregnancy, birth and intimate hygiene."),
+          simulations: ["zyklus"],
         },
         {
           code: "3.1.7",
@@ -176,6 +177,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.3",
               title: L("Fortpflanzung und Entwicklung", "Reproduction and development"),
               summary: L("Befruchtung, Schwangerschaft, Verhütung, Schutz vor sexuell übertragbaren Infektionen, sexuelle Vielfalt und Partnerschaft.", "Fertilisation, pregnancy, contraception, protection against sexually transmitted infections, sexual diversity and partnership."),
+              simulations: ["zyklus"],
             },
             {
               code: "3.2.2.4.1",
