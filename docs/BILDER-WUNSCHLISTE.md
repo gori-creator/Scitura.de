@@ -1,5 +1,7 @@
 # Bilder-Wunschliste
 
+**Reihenfolge seit 01.01.2027:** Alle offenen Bilder sind in `docs/bilder-pakete/` in „hilfreich“ und „Deko“ eingeteilt und dort als fertige Pakete zum Erzeugen abgelegt (`README.md`, `ANLEITUNG.md`). Neue Bilder weiter hier eintragen.
+
 **Stand-Spalte:** Nur Zeilen mit **offen** erzeugen. „übernommen aus …“ und „geliefert“ sind erledigt. „Kopie von …“ heißt: Das Motiv ist an anderer Stelle bestellt; nicht neu erzeugen, nach der Lieferung kopiert `node scripts/bilder-kopien.mjs` die Datei in den Ordner. Vor neuen Bestellungen prüfen, ob es das Motiv schon gibt oder schon bestellt ist.
 
 ## Runde 215 · Biologie: Bilder für `bluetenpflanzen` · offen (30.12.2026)
