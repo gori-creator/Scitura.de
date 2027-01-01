@@ -155,7 +155,7 @@ function drawFlat(v: View, r: Rect, s: PlanState): PlanFrame {
     const two = area && room.d * k > 62;
     const w = Math.max(measure(v, name, size, 700), two ? measure(v, area, 12) : 0) + 8;
     const h = two ? 33 : 18;
-    const cx = X(room.x + room.w / 2) - (room.id === active.id && room.w * k >= 130 ? 14 : 0);
+    const cx = X(room.x + room.w / 2) - (room.id === active.id && room.w * k >= 130 ? (room.w * k < 200 ? Math.max(14, Math.min(30, (room.w * k - w) / 2 - 4)) : 14) : 0);
     const cy = Y(room.y + room.d / 2) + (room.id === active.id && room.w * k >= 130 ? 6 : 0);
     g.save();
     roundRect(g, cx - w / 2, cy - h / 2, w, h, 4);
