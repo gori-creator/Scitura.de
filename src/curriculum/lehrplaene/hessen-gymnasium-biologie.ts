@@ -225,7 +225,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "KC.1",
               title: L("Evolution und Abstammung", "Evolution and descent"),
               summary: L("Variabilität, Mutation, Rekombination und Selektion, Veränderung von Arten, Stammbäume und Abstammung des Menschen.", "Variation, mutation, recombination and selection, change of species, phylogenetic trees and human descent."),
-              simulations: ["selektion", "verwandtschaft"],
+              simulations: ["selektion", "verwandtschaft", "evolution-mensch"],
             },
             {
               code: "KC.2",
@@ -327,7 +327,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q2.1",
           title: L("Entstehung und Entwicklung des Lebens", "Origin and development of life"),
           summary: L("Evolutionsbelege und -faktoren, synthetische Theorie, Stammbäume, Ursachen und Anpassungswert von Verhalten. Im Leistungskurs zusätzlich: Evolution des Menschen und Primatenverhalten.", "Evidence and factors of evolution, synthetic theory, trees, causes and adaptive value of behaviour. Advanced course also: human evolution and primate behaviour."),
-          simulations: ["selektion", "artbildung", "verwandtschaft"],
+          simulations: ["selektion", "artbildung", "verwandtschaft", "evolution-mensch"],
         },
         {
           code: "Q2.2",

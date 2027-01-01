@@ -496,8 +496,9 @@
                 "de": "Der Weg zum modernen Menschen anhand ausgewählter Fossilfunde.",
                 "en": "The path to modern humans based on selected fossil finds."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },
@@ -1014,8 +1015,9 @@
                 "de": "Besonderheiten der menschlichen Evolution und Bedeutung der kulturellen Evolution.",
                 "en": "Special features of human evolution and the role of cultural evolution."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

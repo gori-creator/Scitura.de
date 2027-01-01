@@ -810,8 +810,9 @@
                 "de": "Abstammung des Menschen, Vergleich von Schädeln.",
                 "en": "Human descent, comparing skulls."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }
@@ -1173,8 +1174,9 @@
                 "de": "Nur im Leistungskurs: Ursprung, Fossilgeschichte und Verbreitung des Menschen, kulturelle Evolution.",
                 "en": "Advanced course only: origin, fossil record and spread of humans, cultural evolution."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

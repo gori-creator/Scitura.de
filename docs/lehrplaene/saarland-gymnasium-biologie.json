@@ -963,8 +963,9 @@
                 "de": "Stammesgeschichte des Menschen.",
                 "en": "The evolutionary history of humans."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }
@@ -1434,8 +1435,9 @@
                 "de": "Im Leistungskurs zusätzlich: Vergleich mit Menschenaffen und Stellung des Menschen.",
                 "en": "Advanced course also: comparison with apes and the position of humans."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },

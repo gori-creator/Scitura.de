@@ -701,7 +701,8 @@
                 "en": "Fossils, mosaic forms, homologous organs and human relationships."
               },
               "simulations": [
-                "verwandtschaft"
+                "verwandtschaft",
+                "evolution-mensch"
               ]
             }
           ]
@@ -1096,8 +1097,9 @@
                 "de": "Nur eA: Fossilien, Ausbreitung, kulturelle Evolution und Sozialverhalten der Primaten.",
                 "en": "eA only: fossils, dispersal, cultural evolution and primate social behaviour."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

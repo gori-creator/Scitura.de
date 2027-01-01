@@ -314,6 +314,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.3.1.2.3",
               title: L("Evolution des Menschen", "Human evolution"),
               summary: L("Hominiden-Kladogramm, kulturelle Evolution und Widerlegung des Rassenbegriffs.", "Hominid cladogram, cultural evolution and refuting the concept of human races."),
+              simulations: ["evolution-mensch"],
             },
           ],
         },

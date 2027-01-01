@@ -426,6 +426,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP2.8",
               title: L("Evolution des Menschen", "Human evolution"),
               summary: L("Ursprung und Ausbreitung des Menschen, Fossilfunde, Stammbäume und kulturelle Evolution.", "Origin and dispersal of humans, fossil finds, phylogenetic trees and cultural evolution."),
+              simulations: ["evolution-mensch"],
             },
           ],
         },
