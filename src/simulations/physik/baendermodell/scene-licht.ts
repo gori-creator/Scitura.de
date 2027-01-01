@@ -217,10 +217,10 @@ export function drawLicht(v: View, r: Rect, s: LichtState): void {
       scene(v, { x: a.x, y, w: sw, h: Math.min(150, rest * 0.5) }, s);
       bandScheme(v, { x: a.x, y: y + Math.min(150, rest * 0.5) + 6, w: sw, h: rest - Math.min(150, rest * 0.5) - 6 }, st.gap, e, false, hid);
       table(v, a.x + sw + 8, y, a.w - sw - 8, [v.tr('lQty'), v.tr('lValue')], rows, { widths: [1, 1.35], rowH });
-      let yy = y + tableH + 18;
+      let yy = y + tableH + 16;
       for (const ln of v.tr('lNote').split(' | ')) {
         line(v, ln, a.x + sw + 8, yy, a.w - sw - 8, { size: 12.5, color: v.th.muted });
-        yy += 18;
+        yy += 17;
       }
     } else {
       const sh = rest - tableH - 6;
