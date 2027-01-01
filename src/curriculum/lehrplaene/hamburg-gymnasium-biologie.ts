@@ -298,6 +298,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.3",
               title: L("Sinne, Hormone und Plastizität (erhöhtes Niveau)", "Senses, hormones and plasticity (advanced level)"),
               summary: L("Nur erhöhtes Niveau: Sinneszellen, Rezeptorpotenzial, Hormonwirkung, Störungen, zelluläres Lernen und Untersuchungsverfahren.", "Advanced level only: sensory cells, receptor potential, hormone action, disorders, cellular learning and investigation methods."),
+              simulations: ["gehirn-lernen"],
             },
           ],
         },

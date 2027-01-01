@@ -383,8 +383,9 @@
                 "de": "Zentrales und peripheres Nervensystem, Reiz-Reaktions-Schema, Nervenzelle.",
                 "en": "Central and peripheral nervous system, stimulus-response scheme, nerve cell."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             },
             {
               "code": "5.3",
@@ -846,7 +847,8 @@
                 "en": "Advanced course only: sensory cells and receptor potential, neuronal plasticity, disorders, hormone action and the tracer method."
               },
               "simulations": [
-                "blutzucker"
+                "blutzucker",
+                "gehirn-lernen"
               ]
             }
           ]

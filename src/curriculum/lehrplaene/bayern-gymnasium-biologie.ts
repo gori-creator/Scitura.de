@@ -486,6 +486,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B13 2.3",
               title: L("Lernen, Störungen, Stresshormone und Sinne (nur erhöhtes Niveau)", "Learning, disorders, stress hormones and senses (advanced level only)"),
               summary: L("Neuronale Plastizität, Messverfahren, Erkrankungen, Stressachsen und Cortisol, Signalumwandlung im Auge und Sehphänomene.", "Neural plasticity, recording methods, diseases, stress axes and cortisol, transduction in the eye and visual phenomena."),
+              simulations: ["gehirn-lernen"],
             },
           ],
         },

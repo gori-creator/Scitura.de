@@ -1061,8 +1061,9 @@
                 "de": "Neuronale Plastizität, Messverfahren, Erkrankungen, Stressachsen und Cortisol, Signalumwandlung im Auge und Sehphänomene.",
                 "en": "Neural plasticity, recording methods, diseases, stress axes and cortisol, transduction in the eye and visual phenomena."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             }
           ]
         },

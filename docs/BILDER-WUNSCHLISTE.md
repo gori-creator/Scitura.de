@@ -11769,6 +11769,26 @@ Zweig `bilder/r229-<lauf>`, Steckbrief `docs/biologie/steckbriefe/angepasstheit.
 
 **Titelbild** `angepasstheit.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: split landscape without a hard line, on the left a snowy forest edge with a hedgehog asleep in a pile of leaves and a red squirrel on a branch, on the right sand dunes in warm light with a dromedary, no people, no text
 
+## Runde 230 · Biologie: Bilder für `gehirn-lernen` · offen (01.01.2027)
+
+Zweig `bilder/r230-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gehirn-lernen.md`. Gehirn mit Bereichen, Bein, Rückenmark und Synapse zeichnet die Simulation selbst, weil Bereiche und Signale einzeln leuchten.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `schlafmaske.webp` | 384 × 384 | transparent | Kachel „Im Schlaf atmen“ | Luftballon (vorhanden) |
+| 2 | `kopfhoerer.webp` | 384 × 384 | transparent | Kachel „Musik hören“ | Trompete (vorhanden) |
+| 3 | `reflexhammer.webp` | 640 × 256 | transparent | Kniesehnenreflex | gezeichneter Hammer |
+
+**Prompts**
+
+1. > A small white pillow with a dark blue sleeping mask lying on it, seen from the front, slightly from above, square format
+2. > A pair of simple black over-ear headphones, standing upright, three-quarter view, square format
+3. > A medical reflex hammer with a triangular orange-red rubber head on the left and a straight steel handle to the right, lying horizontally in exact side view
+
+**Titelbild** `gehirn-lernen.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a realistic anatomical model of a human brain in side view on a wooden desk, next to an open book, blank flash cards and a wooden ruler, warm daylight, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

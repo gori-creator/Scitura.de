@@ -213,6 +213,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K1.1",
               title: L("Reize, Reflexe, Nervensysteme und Gehirn", "Stimuli, reflexes, nervous systems and brain"),
               summary: L("Reiz und Reaktion, Nervensystemtypen, Gehirnbereiche und Wirkung von Suchtstoffen.", "Stimulus and response, types of nervous system, brain regions and effects of drugs."),
+              simulations: ["gehirn-lernen"],
             },
             {
               code: "K1.2",
@@ -391,7 +392,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K2.3",
               title: L("Sinneszellen, Hormone, Stress und Lernen (eA)", "Sensory cells, hormones, stress and learning (advanced)"),
               summary: L("Nur eA: Fotorezeptoren, Hormonwirkung, Stress, Reflex und Konditionierung, Schlüsselreize, neuronale Plastizität.", "eA only: photoreceptors, hormone action, stress, reflex and conditioning, sign stimuli, neuronal plasticity."),
-              simulations: ["verhalten"],
+              simulations: ["verhalten", "gehirn-lernen"],
             },
           ],
         },

@@ -679,8 +679,9 @@
                 "de": "Bau der Nervenzelle und Synapse, zentrales, peripheres und vegetatives System, Reflex und Reiz-Reaktions-Schema, Lernen und Stress.",
                 "en": "Structure of the nerve cell and synapse, central, peripheral and autonomic system, reflex and stimulus-response scheme, learning and stress."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             },
             {
               "code": "3.6.3",
@@ -922,8 +923,9 @@
                 "de": "Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, Hormonwirkung und Verschränkung mit dem Nervensystem, zelluläre Grundlagen des Lernens und Störungen.",
                 "en": "Advanced course only: sensory cells and receptor potential, hormone action and its link with the nervous system, cellular basis of learning and disorders."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             }
           ]
         },

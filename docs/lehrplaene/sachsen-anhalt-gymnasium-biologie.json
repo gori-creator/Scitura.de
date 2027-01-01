@@ -446,8 +446,9 @@
                 "de": "Reiz und Reaktion, Nervensystemtypen, Gehirnbereiche und Wirkung von Suchtstoffen.",
                 "en": "Stimulus and response, types of nervous system, brain regions and effects of drugs."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             },
             {
               "code": "K1.2",
@@ -841,7 +842,8 @@
                 "en": "eA only: photoreceptors, hormone action, stress, reflex and conditioning, sign stimuli, neuronal plasticity."
               },
               "simulations": [
-                "verhalten"
+                "verhalten",
+                "gehirn-lernen"
               ]
             }
           ]

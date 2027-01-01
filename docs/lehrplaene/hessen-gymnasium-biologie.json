@@ -377,8 +377,9 @@
                 "de": "Aufgaben des Großhirns und Wirkung von Narkose, Medikamenten, Giften und Drogen.",
                 "en": "Functions of the cerebrum and effects of anaesthesia, medicines, toxins and drugs."
               },
-              "simulations": [],
-              "luecke": "Drogen und Nervengifte"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             }
           ]
         },
@@ -788,8 +789,9 @@
                 "de": "Rezeptorpotenzial und Sinneszellen, Hormonwirkung, Lernen, neurologische Erkrankungen und bildgebende Verfahren.",
                 "en": "Receptor potential and sensory cells, hormone action, learning, neurological diseases and imaging methods."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             }
           ]
         },
@@ -803,8 +805,9 @@
             "de": "Aufbau und Signalumwandlung eines Sinnesorgans. Im Leistungskurs zusätzlich: Aufbau und Funktion des Gehirns.",
             "en": "Structure and signal transduction of a sense organ. Advanced course also: structure and function of the brain."
           },
-          "simulations": [],
-          "luecke": "Signaltransduktion Sinnesorgane"
+          "simulations": [
+            "gehirn-lernen"
+          ]
         }
       ],
       "note": {

@@ -221,7 +221,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF7.3",
               title: L("Neurobiologie", "Neurobiology"),
               summary: L("Reiz und Reaktion, Reflexe, einfache Modelle von Neuron und Synapse.", "Stimulus and response, reflexes, simple models of neuron and synapse."),
-              simulations: ["synapse"],
+              simulations: ["synapse", "gehirn-lernen"],
             },
             {
               code: "IF7.4",
@@ -327,6 +327,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.1.3",
               title: L("Hormone, Lernen und Störungen", "Hormones, learning and disorders"),
               summary: L("Im Leistungskurs zusätzlich: Hormonwirkung und Verschränkung mit Nerven, zelluläre Lernprozesse und Störungen des Nervensystems.", "Advanced course also: hormone action and interplay with nerves, cellular basis of learning and disorders of the nervous system."),
+              simulations: ["gehirn-lernen"],
             },
           ],
         },

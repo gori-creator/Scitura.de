@@ -303,7 +303,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.3.1",
               title: L("Nervenzellen und Erregungsübertragung", "Nerve cells and signal transmission"),
               summary: L("Reiz-Reaktions-Schema, Reflexe, Bau der Nervenzelle und chemische Synapse.", "Stimulus and response, reflexes, structure of the nerve cell and the chemical synapse."),
-              simulations: ["synapse"],
+              simulations: ["synapse", "gehirn-lernen"],
             },
             {
               code: "8.3.2",

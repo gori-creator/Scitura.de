@@ -340,6 +340,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB2.3",
               title: L("Sinneszellen, Hormone und Lernen", "Sensory cells, hormones and learning"),
               summary: L("Rezeptorpotenzial, Hormonwirkung, neuronale Plastizität, Störungen und Messverfahren.", "Receptor potential, hormone action, neuronal plasticity, disorders and methods."),
+              simulations: ["gehirn-lernen"],
             },
           ],
         },

@@ -135,7 +135,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF7",
           title: L("Themenfeld 7: Informationen empfangen, verarbeiten, speichern", "Topic field 7: receiving, processing and storing information"),
           summary: L("Ein Sinnesorgan, Nervenzelle und Synapse, Gehirn, Lernen und Wirkung von Drogen.", "A sense organ, neuron and synapse, brain, learning and the effects of drugs."),
-          simulations: ["auge", "synapse"],
+          simulations: ["auge", "synapse", "gehirn-lernen"],
         },
         {
           code: "TF8",
@@ -365,6 +365,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT5.3",
               title: L("Leistungen des Gehirns – Wahrnehmung, Bewegung, Lernen", "Brain functions: perception, movement, learning"),
               summary: L("Sinnesorgan und Signalumwandlung, Muskulatur und Reflexe, Gehirn und Lernen. Im Leistungsfach zusätzlich: Sinneszelltypen, Lernen auf Zellebene, neurodegenerative Erkrankungen.", "Sense organ and transduction, muscles and reflexes, brain and learning. Advanced course also: types of sensory cells, cellular learning, neurodegenerative diseases."),
+              simulations: ["gehirn-lernen"],
             },
             {
               code: "LT5.W",

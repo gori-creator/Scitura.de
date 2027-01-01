@@ -649,7 +649,8 @@
                 "en": "Stimulus and response, reflexes, structure of the nerve cell and the chemical synapse."
               },
               "simulations": [
-                "synapse"
+                "synapse",
+                "gehirn-lernen"
               ]
             },
             {

@@ -283,6 +283,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.2",
               title: L("Nervensystem, Reflexe und Gesunderhaltung", "Nervous system, reflexes and health"),
               summary: L("Gehirn, Rückenmark, peripheres und vegetatives Nervensystem, Reflexe, Schlaf und Stress.", "Brain, spinal cord, peripheral and autonomic system, reflexes, sleep and stress."),
+              simulations: ["gehirn-lernen"],
             },
             {
               code: "LB1.3",
@@ -508,6 +509,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "WB",
           title: L("Wahlbereiche: Transgene Organismen, Entstehung des Lebens, Lernen", "Electives: transgenic organisms, origin of life, learning"),
           summary: L("Wahlthemen zu Gentechnikanwendungen, Hypothesen zur Lebensentstehung und Gedächtnis.", "Options on uses of genetic engineering, hypotheses on the origin of life and memory."),
+          simulations: ["gehirn-lernen"],
         },
       ],
     },
@@ -712,6 +714,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.4",
               title: L("Lernen, Hormone und Stress (Leistungskurs)", "Learning, hormones and stress (advanced)"),
               summary: L("Nur im Leistungskurs: neuronale Plastizität, Messverfahren wie EEG, Zusammenspiel von Hormon- und Nervensystem.", "Advanced course only: neuronal plasticity, methods such as EEG, interplay of hormones and nerves."),
+              simulations: ["gehirn-lernen"],
             },
           ],
         },

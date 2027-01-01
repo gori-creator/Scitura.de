@@ -485,6 +485,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP4.3",
               title: L("Lernen und Gehirn", "Learning and the brain"),
               summary: L("Neuronale Plastizität als Umbau beim Lernen.", "Neuronal plasticity as remodelling during learning."),
+              simulations: ["gehirn-lernen"],
             },
           ],
         },

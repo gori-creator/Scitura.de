@@ -740,8 +740,9 @@
                 "de": "Rezeptorpotenzial, Hormonwirkung, neuronale Plastizität, Störungen und Messverfahren.",
                 "en": "Receptor potential, hormone action, neuronal plasticity, disorders and methods."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             }
           ]
         },

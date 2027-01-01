@@ -9073,3 +9073,19 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die beiden
 | `angepasstheit` | `winterlandschaft` | `src/assets/sims/angepasstheit/winterlandschaft.webp` (aus `solarzelle/winterlandschaft.webp`) | 1000 × 563 | Durch den Winter, Winterschlaf, Groß oder klein? | Name als Text |
 | `angepasstheit` | `wueste` | `src/assets/sims/angepasstheit/wueste.webp` (aus `treibhauseffekt/wueste.webp`) | 1000 × 750 | Wasser sparen, Aufgaben | Name als Text |
 | `angepasstheit` | `zauneidechse` | `src/assets/sims/angepasstheit/zauneidechse.webp` (aus `wirbeltiere/zauneidechse.webp`) | 800 × 400 | Durch den Winter, Aufgaben | Name als Text |
+
+## Biologie: Gehirn und Lernen (`gehirn-lernen`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Bilder sind verkleinert. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 230.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `gehirn-lernen` | `buch` | `src/assets/sims/gehirn-lernen/buch.webp` (aus `auge/buch.webp`) | 360 × 270 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `fahrrad` | `src/assets/sims/gehirn-lernen/fahrrad.webp` (aus `aenderungsrate/fahrrad.webp`) | 420 × 230 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `fussball` | `src/assets/sims/gehirn-lernen/fussball.webp` (aus `3d-modellierung/fussball.webp`) | 256 × 256 | Kachel, bewusste Reaktion, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `hand-haelt` | `src/assets/sims/gehirn-lernen/hand-haelt.webp` (aus `freier-fall/hand-haelt.webp`) | 640 × 384 | Reaktionstest | Name als Text |
+| `gehirn-lernen` | `hand-offen` | `src/assets/sims/gehirn-lernen/hand-offen.webp` (aus `freier-fall/hand-offen.webp`) | 640 × 384 | Reaktionstest | Name als Text |
+| `gehirn-lernen` | `landkarte` | `src/assets/sims/gehirn-lernen/landkarte.webp` (aus `graphen/landkarte.webp`) | 360 × 360 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `luftballon` | `src/assets/sims/gehirn-lernen/luftballon.webp` (aus `ladungen-coulomb/luftballon.webp`) | 240 × 300 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `trompete` | `src/assets/sims/gehirn-lernen/trompete.webp` (aus `rotationskoerper/trompete.webp`) | 360 × 125 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `vogelfeder` | `src/assets/sims/gehirn-lernen/vogelfeder.webp` (aus `kleine-schritte/vogelfeder.webp`) | 360 × 135 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |

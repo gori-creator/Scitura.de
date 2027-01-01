@@ -334,6 +334,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "N.5",
               title: L("NW-Zweig: Lernen und Gehirn", "Science track: learning and the brain"),
               summary: L("Veränderung des Gehirns beim Lernen und Lernstress.", "How learning changes the brain, and study stress."),
+              simulations: ["gehirn-lernen"],
             },
           ],
         },
@@ -693,6 +694,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Inf.4",
               title: L("Lernen und Erkrankungen", "Learning and disorders"),
               summary: L("Im Leistungskurs zusätzlich: Wirkung des Lernens auf Synapsen und Krankheiten des Nervensystems. Fakultativ: Sucht, Emotionen und im Grundkurs auch Nervenkrankheiten.", "Advanced course also: effect of learning on synapses and diseases of the nervous system. Optional: addiction, emotions and, in the basic course, nervous diseases as well."),
+              simulations: ["gehirn-lernen"],
             },
             {
               code: "Inf.5",

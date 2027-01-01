@@ -317,7 +317,8 @@
                 "en": "Eye or ear, stimulus–response chain, neuron, learning and staying healthy."
               },
               "simulations": [
-                "auge"
+                "auge",
+                "gehirn-lernen"
               ]
             },
             {
@@ -808,7 +809,8 @@
                 "en": "Advanced only: sliding filament theory, structure of the nervous system, learning and disorders."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "gehirn-lernen"
               ]
             },
             {

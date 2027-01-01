@@ -415,7 +415,7 @@ export const biologie: Subject = {
       id: 'neurobiologie',
       slug: L('neurobiologie', 'neurobiology'),
       title: L('Nerven und Verhalten', 'Nerves and behaviour'),
-      description: L('Verhalten von Tieren, Nervenzellen, elektrische Signale und Synapsen.', 'Animal behaviour, nerve cells, electrical signals and synapses.'),
+      description: L('Verhalten von Tieren, Gehirn und Lernen, Nervenzellen, elektrische Signale und Synapsen.', 'Animal behaviour, brain and learning, nerve cells, electrical signals and synapses.'),
       kmk: [],
       topics: [
         topic('verhalten-tiere', L('Verhalten', 'Behaviour'), [
@@ -433,6 +433,24 @@ export const biologie: Subject = {
             keywords: L(
               ['Verhalten', 'angeboren', 'erlernt', 'Instinkt', 'Schlüsselreiz', 'Attrappe', 'Prägung', 'klassische Konditionierung', 'operante Konditionierung', 'Lernen am Erfolg', 'Pawlow', 'Lorenz', 'Tinbergen', 'Skinner', 'Kosten-Nutzen-Analyse', 'Verhaltensökologie', 'proximate und ultimate Ursachen', 'Kaspar-Hauser-Versuch'],
               ['behaviour', 'innate', 'learned', 'instinct', 'key stimulus', 'dummy', 'imprinting', 'classical conditioning', 'operant conditioning', 'learning by success', 'Pavlov', 'Lorenz', 'Tinbergen', 'Skinner', 'cost-benefit analysis', 'behavioural ecology', 'proximate and ultimate causes', 'isolation experiment'],
+            ),
+          },
+        ]),
+        topic('gehirn', L('Gehirn und Lernen', 'Brain and learning'), [
+          // Nr. 36
+          {
+            id: 'gehirn-lernen',
+            status: 'ready',
+            slug: L('gehirn-und-lernen', 'brain-and-learning'),
+            title: L('Gehirn und Lernen', 'Brain and learning'),
+            summary: L(
+              'Entdecke, welcher Teil des Gehirns wobei hilft, vergleiche Reflex und bewusste Reaktion, teste deine Reaktionszeit und dein Gedächtnis. Die Vergessenskurve zeigt, warum Wiederholen wirkt. Mit Aufgaben.',
+              'Discover which part of the brain helps with what, compare reflex and conscious reaction and test your reaction time and your memory. The forgetting curve shows why repetition works. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Gehirn', 'Großhirn', 'Kleinhirn', 'Hirnstamm', 'Stirnlappen', 'Scheitellappen', 'Schläfenlappen', 'Hinterhauptslappen', 'Reflex', 'Kniesehnenreflex', 'Reflexbogen', 'Rückenmark', 'Reiz-Reaktions-Schema', 'Reaktionszeit', 'Lernen', 'Gedächtnis', 'Arbeitsgedächtnis', 'Vergessenskurve', 'Ebbinghaus', 'verteiltes Wiederholen', 'neuronale Plastizität'],
+              ['brain', 'cerebrum', 'cerebellum', 'brain stem', 'frontal lobe', 'parietal lobe', 'temporal lobe', 'occipital lobe', 'reflex', 'knee-jerk reflex', 'reflex arc', 'spinal cord', 'stimulus and response', 'reaction time', 'learning', 'memory', 'working memory', 'forgetting curve', 'Ebbinghaus', 'spaced repetition', 'neuronal plasticity'],
             ),
           },
         ]),

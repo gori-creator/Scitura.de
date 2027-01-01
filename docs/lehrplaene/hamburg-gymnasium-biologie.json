@@ -631,8 +631,9 @@
                 "de": "Nur erhöhtes Niveau: Sinneszellen, Rezeptorpotenzial, Hormonwirkung, Störungen, zelluläres Lernen und Untersuchungsverfahren.",
                 "en": "Advanced level only: sensory cells, receptor potential, hormone action, disorders, cellular learning and investigation methods."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             }
           ]
         },

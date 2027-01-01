@@ -153,7 +153,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.3.2",
               title: L("Nervensystem und Sinne", "Nervous system and senses"),
               summary: L("Auge oder Ohr, Reiz-Reaktions-Kette, Nervenzelle, Lernen und Gesunderhaltung.", "Eye or ear, stimulus–response chain, neuron, learning and staying healthy."),
-              simulations: ["auge"],
+              simulations: ["auge", "gehirn-lernen"],
             },
             {
               code: "2.1.1.3.3",
@@ -376,7 +376,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.2.3",
               title: L("Muskelkontraktion, Nervensystem und Lernen (eA)", "Muscle contraction, nervous system and learning (advanced)"),
               summary: L("Nur erhöhtes Niveau: Gleitfilamenttheorie, Aufbau des Nervensystems, Lernprozesse und Störungen.", "Advanced only: sliding filament theory, structure of the nervous system, learning and disorders."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "gehirn-lernen"],
             },
             {
               code: "4.1.2.4",

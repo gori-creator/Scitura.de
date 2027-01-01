@@ -319,6 +319,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.6.2",
               title: L("Nervenzelle und Nervensystem", "Nerve cell and nervous system"),
               summary: L("Bau der Nervenzelle und Synapse, zentrales, peripheres und vegetatives System, Reflex und Reiz-Reaktions-Schema, Lernen und Stress.", "Structure of the nerve cell and synapse, central, peripheral and autonomic system, reflex and stimulus-response scheme, learning and stress."),
+              simulations: ["gehirn-lernen"],
             },
             {
               code: "3.6.3",
@@ -428,6 +429,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1.6",
               title: L("Sinne, Hormone und Lernen (Leistungskurs)", "Senses, hormones and learning (advanced course)"),
               summary: L("Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, Hormonwirkung und Verschränkung mit dem Nervensystem, zelluläre Grundlagen des Lernens und Störungen.", "Advanced course only: sensory cells and receptor potential, hormone action and its link with the nervous system, cellular basis of learning and disorders."),
+              simulations: ["gehirn-lernen"],
             },
           ],
         },

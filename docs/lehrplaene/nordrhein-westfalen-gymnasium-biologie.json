@@ -475,7 +475,8 @@
                 "en": "Stimulus and response, reflexes, simple models of neuron and synapse."
               },
               "simulations": [
-                "synapse"
+                "synapse",
+                "gehirn-lernen"
               ]
             },
             {
@@ -702,8 +703,9 @@
                 "de": "Im Leistungskurs zusätzlich: Hormonwirkung und Verschränkung mit Nerven, zelluläre Lernprozesse und Störungen des Nervensystems.",
                 "en": "Advanced course also: hormone action and interplay with nerves, cellular basis of learning and disorders of the nervous system."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             }
           ]
         },

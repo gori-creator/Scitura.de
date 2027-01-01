@@ -288,7 +288,8 @@
           },
           "simulations": [
             "auge",
-            "synapse"
+            "synapse",
+            "gehirn-lernen"
           ]
         },
         {
@@ -806,8 +807,9 @@
                 "de": "Sinnesorgan und Signalumwandlung, Muskulatur und Reflexe, Gehirn und Lernen. Im Leistungsfach zusätzlich: Sinneszelltypen, Lernen auf Zellebene, neurodegenerative Erkrankungen.",
                 "en": "Sense organ and transduction, muscles and reflexes, brain and learning. Advanced course also: types of sensory cells, cellular learning, neurodegenerative diseases."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             },
             {
               "code": "LT5.W",
