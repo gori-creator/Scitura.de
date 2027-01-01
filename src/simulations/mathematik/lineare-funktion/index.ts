@@ -381,6 +381,7 @@ export default defineSimulation({
       hiddenChange: () => ctx.requestRender(),
 
       render() {
+        classic.showControls();
         if (isClassic()) {
           sheet.leave();
           classic.render();
