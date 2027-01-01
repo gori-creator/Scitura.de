@@ -1,5 +1,5 @@
 /** Wann holt das Auto das Fahrrad ein? Straße oben, Weg-Zeit-Graph darunter. */
-import { drawImageDimmed, type Rect } from '../../../sim-core';
+import { drawImageDimmed, roundRect, type Rect } from '../../../sim-core';
 import { fracText, isExactDecimal, value } from './model';
 import { bikeAt, carAt, meeting, tripSpan, type Trip } from './steps';
 import { cards, dot, line, paper, split, tag, type Card, type View } from './ui';
@@ -20,8 +20,7 @@ export function vehicle(v: View, img: HTMLImageElement | undefined, x: number, y
     drawImageDimmed(g, img, v.th.dark ? 0.86 : 1, -w / 2, -h, w, h);
   } else {
     g.fillStyle = color;
-    g.beginPath();
-    g.roundRect(-w / 2, -w * 0.34, w, w * 0.24, 5);
+    roundRect(g, -w / 2, -w * 0.34, w, w * 0.24, 5);
     g.fill();
     g.fillStyle = v.th.text;
     for (const sx of [-0.3, 0.3]) {
@@ -39,8 +38,7 @@ export function road(v: View, r: Rect): number {
   const dark = th.dark;
   const base = r.y + r.h - Math.min(38, r.h * 0.34);
   g.save();
-  g.beginPath();
-  g.roundRect(r.x, r.y, r.w, r.h, 12);
+  roundRect(g, r.x, r.y, r.w, r.h, 12);
   g.clip();
   const sky = g.createLinearGradient(0, r.y, 0, base);
   sky.addColorStop(0, dark ? '#152238' : '#bcdcf7');
