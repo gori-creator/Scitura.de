@@ -247,8 +247,15 @@ function meter(v: PanelView, r: Rect, value: string): void {
   const g = v.g;
   const img = v.image('messgeraet');
   if (img) {
-    const s = Math.min(r.w / img.width, r.h / img.height);
-    g.drawImage(img, r.x, r.y + (r.h - img.height * s) / 2, img.width * s, img.height * s);
+    // Foto 384 × 384: Gerät im Ausschnitt 206 × 353, der Wert steht im dunklen Anzeigefeld
+    const u = img.width / 384;
+    const h = r.h + 12;
+    const s = h / 353;
+    const x = r.x + (r.w - 206 * s) / 2;
+    const y = r.y - 4;
+    g.drawImage(img, 89 * u, 16 * u, 206 * u, 353 * u, x, y, 206 * s, h);
+    const cx = x + (192 - 89) * s;
+    label(v, value, cx, y + (128 - 16) * s, { size: fit(v, value, 15, 122 * s, 750), weight: 750, align: 'center', color: '#ffffff' });
     return;
   }
   g.save();

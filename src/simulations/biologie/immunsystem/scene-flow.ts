@@ -306,6 +306,28 @@ function portrait(v: PanelView, id: CellId, x: number, y: number, r: number): vo
   }
 }
 
+/** Fresszelle im Stil einer Elektronenmikroskop-Aufnahme; ohne Foto oder Platz entfällt sie */
+function comparePhoto(v: PanelView, r: Rect): void {
+  const img = v.image('macrophage');
+  // Bild links, Erklärung rechts daneben
+  const h = img && img.width > 0 ? Math.min(r.h, ((r.w - 100) * img.height) / img.width, 156) : 0;
+  if (!img || h < 60) return;
+  const g = v.g;
+  const w = (h * img.width) / img.height;
+  const y = r.y + (r.h - h) / 2;
+  g.save();
+  roundRect(g, r.x, y, w, h, 10);
+  g.clip();
+  g.drawImage(img, r.x, y, w, h);
+  if (v.th.dark) {
+    g.fillStyle = withAlpha(v.th.bg, 0.22);
+    g.fillRect(r.x, y, w, h);
+  }
+  g.restore();
+  const text = v.lang === 'de' ? 'Fresszelle fängt Bakterien, dargestellt wie im Elektronenmikroskop (nachgestellt).' : 'A phagocyte catching bacteria, shown as under an electron microscope (illustration).';
+  paragraph(v, text, r.x + w + 10, y + 2, r.w - w - 10, { size: 12, color: v.th.muted, maxH: Math.max(h, 60), lineHeight: 15 });
+}
+
 export function drawFlow(v: PanelView, r: Rect, s: FlowState): void {
   const f = frame(r);
   const { pad, gap, inner, narrow } = f;
@@ -368,6 +390,8 @@ export function drawFlow(v: PanelView, r: Rect, s: FlowState): void {
     const boxH = narrow ? 82 : 136;
     y += paragraph(v, v.tr(`tx_${STEPS[step]!}`), x, y, w, { size: 14, maxH: bottom - y - boxH - 8 });
     const by = Math.max(y + 8, bottom - boxH);
+    // zur Fresszelle, wenn dazwischen Platz ist: Vergleichsbild
+    if (selected === 'fress') comparePhoto(v, { x, y: y + 4, w, h: by - y - 10 });
     const box: Rect = { x, y: by, w, h: bottom - by };
     if (box.h < 60) return;
     const col = cellColor(v, selected);

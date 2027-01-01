@@ -39,6 +39,7 @@ const SPIN = 0.45;
  */
 export default defineSimulation({
   id: 'dna-replikation',
+  images: { strawberry: 'erdbeer-dna.webp', centrifuge: 'zentrifuge.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'helix' || v.mode === 'kopie',
   layout: { aspect: 1.55, aspectNarrow: 0.56 },
@@ -441,7 +442,7 @@ export default defineSimulation({
           fmt,
           tr,
           hit: (id, rect, label) => hits.push({ id, r: rect, label }),
-          image: () => null,
+          image: (key) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null,
           time,
           still: still(),
         };

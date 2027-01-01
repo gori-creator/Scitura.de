@@ -152,6 +152,8 @@ export default defineSimulation({
   strings: STRINGS,
   images: {
     wasserpest: 'wasserpest.webp',
+    onion: 'kuechenzwiebel.webp',
+    dish: 'petrischale-kolonien.webp',
   },
 
   mount(ctx) {

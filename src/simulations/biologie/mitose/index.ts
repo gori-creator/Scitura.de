@@ -23,6 +23,7 @@ const hasTime = (m: unknown) => isMode(m, 'phasen', 'zaehlen', 'zyklus');
  */
 export default defineSimulation({
   id: 'mitose',
+  images: { roots: 'zwiebel-wurzeln-glas.webp', slide: 'zwiebelwurzel-praeparat.webp' },
   animated: true,
   animatedIf: (v) => hasTime(v.mode),
   layout: { aspect: 1.65, aspectNarrow: 0.5, aspectPhone: 0.5 },
@@ -271,7 +272,7 @@ export default defineSimulation({
           fmt,
           tr,
           hit: (id, rect, label) => hits.push({ id, r: rect, label }),
-          image: () => null,
+          image: (key) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null,
           time,
           still: prefersReducedMotion(),
         };

@@ -1,8 +1,10 @@
 /** Ansichten „Räuber spielen“ und „Generationen“: Birkenspanner auf hellem und dunklem Stamm. */
-import { roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, chart, clipTo, curve, frame, label, legend, lineIcon, paragraph, slider, type PanelView } from '../../../sim-core/bio';
-import { darkColor, drawBark, drawMoth, lightColor } from './draw';
+import { darkColor, drawBark, drawMoth, lightColor, type Photo } from './draw';
 import { at, darkShare, GENS, HUNT_EAT, isDark, type Moth } from './model';
+
+const mothPhoto = (v: PanelView, dark: boolean): Photo | null => v.image(dark ? 'mothDark' : 'mothLight');
 
 /** Bild in einer runden Karte */
 export function picture(v: PanelView, r: Rect, draw: () => void): void {
@@ -41,8 +43,8 @@ export function drawHunt(v: PanelView, r: Rect, s: HuntState): void {
       const x = tree.x + 10 + m.x * (tree.w - 20);
       const y = tree.y + 9 + m.y * (tree.h - 18);
       const fly = s.last && s.last.i === i ? Math.min(1, s.last.t / 0.45) : 1;
-      if (!m.eaten) drawMoth(g, x, y, size, isDark(m), m.rot);
-      else if (fly < 1) drawMoth(g, x, y, size * (1 - 0.7 * fly), isDark(m), m.rot + fly, 1 - fly);
+      if (!m.eaten) drawMoth(g, x, y, size, isDark(m), m.rot, 1, mothPhoto(v, isDark(m)));
+      else if (fly < 1) drawMoth(g, x, y, size * (1 - 0.7 * fly), isDark(m), m.rot + fly, 1 - fly, mothPhoto(v, isDark(m)));
       if (!m.eaten && !full) v.hit(`m_${i}`, { x: x - size, y: y - size * 0.72, w: size * 2, h: size * 1.44 }, v.tr(isDark(m) ? 'mothD' : 'mothL'));
     });
     if (full) {
@@ -64,7 +66,14 @@ export function drawHunt(v: PanelView, r: Rect, s: HuntState): void {
     let y = cardTitle(v, info, v.tr('genN', { n: s.gen + 1 }), darkColor(v));
     const left = (dark: boolean) => s.moths.filter((m) => !m.eaten && isDark(m) === dark).length;
     const eaten = s.moths.filter((m) => m.eaten).length;
-    if (!narrow) y += paragraph(v, v.tr('huntHow', { n: HUNT_EAT }), x, y, w, { size: 13.5, maxH: 80 }) + 8;
+    // die Kohlmeise jagt mit: neben der Anleitung, schmal neben der Zahl der Gefressenen
+    const tit = v.image('tit');
+    const bird = (bx: number, by: number, s: number) => tit && drawImageFit(g, tit, { x: bx, y: by, w: s, h: s });
+    if (!narrow) {
+      const s = tit ? 66 : 0;
+      bird(x + w - s, y - 2, s);
+      y += Math.max(s ? s - 8 : 0, paragraph(v, v.tr('huntHow', { n: HUNT_EAT }), x, y, w - (s ? s + 6 : 0), { size: 13.5, maxH: 80 })) + 8;
+    }
     // Zählung
     const cw = (w - 8) / 2;
     [false, true].forEach((dark, i) => {
@@ -77,10 +86,11 @@ export function drawHunt(v: PanelView, r: Rect, s: HuntState): void {
       roundRect(g, bx + 5, y + 5, 42, bh - 10, 7);
       g.fillStyle = '#8d8374';
       g.fill();
-      drawMoth(g, bx + 26, y + bh / 2, narrow ? 15 : 18, dark);
+      drawMoth(g, bx + 26, y + bh / 2, narrow ? 15 : 18, dark, 0, 1, mothPhoto(v, dark));
       label(v, v.hide ? '?' : String(left(dark)), bx + cw - 12, y + bh / 2, { size: 19, weight: 750, align: 'right' });
     });
     y += narrow ? 42 : 58;
+    if (narrow) bird(x + w - 40, y - 2, 40);
     label(v, `${v.tr('eaten')}: ${eaten} / ${HUNT_EAT}`, x, y + 6, { size: 13, weight: 650 });
     y += 20;
     // Verlauf über die Generationen
@@ -133,7 +143,7 @@ export function mothGroup(v: PanelView, r: Rect, share: number, size: number, co
   order.forEach((slot, i) => {
     const x = r.x + r.w * (((slot % cols) + 0.5 + (rnd() - 0.5) * 0.14) / cols);
     const y = r.y + r.h * ((Math.floor(slot / cols) + 0.5 + (rnd() - 0.5) * 0.2) / rows);
-    drawMoth(v.g, x, y, size, i < nd, (rnd() - 0.5) * 1.1);
+    drawMoth(v.g, x, y, size, i < nd, (rnd() - 0.5) * 1.1, 1, mothPhoto(v, i < nd));
   });
 }
 

@@ -33,20 +33,20 @@ Die Klassenstufen sind geschätzt und werden in Phase 3 geprüft.
 
 | Nr. | ID | Titel | Klasse | Kern der Simulation |
 |---|---|---|---|---|
-| 1 | `zelle-mikroskop` | Zellen unter dem Mikroskop | 5–11 | Scharf stellen und vergrößern; Tier-, Pflanzen- und Bakterienzelle vergleichen; Organellen und Aufgaben |
-| 2 | `osmose` | Osmose: Wasser wandert durch die Membran | 9–12 | Konzentrationen einstellen; Zwiebelzelle (Plasmolyse) und rotes Blutkörperchen vergleichen |
-| 3 | `enzyme` | Enzyme | 9–12 | Schlüssel-Schloss-Modell; Temperatur, pH-Wert und Substratmenge; Hemmung als Vertiefung |
-| 4 | `fotosynthese-faktoren` | Fotosynthese: Licht, CO₂ und Temperatur | 7–12 | Messreihen, begrenzender Faktor, Lichtkompensationspunkt |
+| 1 ✓ | `zelle-mikroskop` | Zellen unter dem Mikroskop | 5–11 | Scharf stellen und vergrößern; Tier-, Pflanzen- und Bakterienzelle vergleichen; Organellen und Aufgaben |
+| 2 ✓ | `osmose` | Osmose: Wasser wandert durch die Membran | 9–12 | Konzentrationen einstellen; Zwiebelzelle (Plasmolyse) und rotes Blutkörperchen vergleichen |
+| 3 ✓ | `enzyme` | Enzyme | 9–12 | Schlüssel-Schloss-Modell; Temperatur, pH-Wert und Substratmenge; Hemmung als Vertiefung |
+| 4 ✓ | `fotosynthese-faktoren` | Fotosynthese: Licht, CO₂ und Temperatur | 7–12 | Messreihen, begrenzender Faktor, Lichtkompensationspunkt |
 | 5 | `herz-kreislauf` | Herz und Blutkreislauf | 5–10 | Herzzyklus mit Klappen und Druck, Körper- und Lungenkreislauf, Puls bei Belastung |
-| 6 | `mitose` | Mitose und Zellzyklus | 9–12 | Phasen Schritt für Schritt, Chromosomen zählen |
-| 7 | `meiose` | Meiose | 9–12 | Reduktions- und Äquationsteilung, Neukombination, Vergleich mit der Mitose |
-| 8 | `mendel` | Mendelsche Regeln | 9–12 | Kreuzungsschema, Zufall gegen erwartetes Verhältnis, dihybrid als Vertiefung |
-| 9 | `dna-replikation` | DNA: Aufbau und Verdopplung | 9–12 | Basenpaarung selbst legen, Replikation Schritt für Schritt |
-| 10 | `proteinbiosynthese` | Vom Gen zum Protein | 9–12 | Transkription, Translation mit Code-Sonne, Mutationen und ihre Folgen |
-| 11 | `aktionspotenzial` | Nervenzelle: Ruhe- und Aktionspotenzial | 11–13 | Ionenkanäle und Spannungskurve gekoppelt, Schwelle, Refraktärzeit |
-| 12 | `synapse` | Synapse | 9–13 | Übertragung Schritt für Schritt, Verrechnung, Wirkung von Giften |
-| 13 | `selektion` | Natürliche Selektion | 9–13 | Variation, Selektion und Zufall über Generationen, Häufigkeiten im Diagramm |
-| 14 | `raeuber-beute` | Räuber und Beute | 7–13 | Population im Lebensraum und Kurven gekoppelt, Lotka-Volterra-Regeln und Grenzen des Modells |
+| 6 ✓ | `mitose` | Mitose und Zellzyklus | 9–12 | Phasen Schritt für Schritt, Chromosomen zählen |
+| 7 ✓ | `meiose` | Meiose | 9–12 | Reduktions- und Äquationsteilung, Neukombination, Vergleich mit der Mitose |
+| 8 ✓ | `mendel` | Mendelsche Regeln | 9–12 | Kreuzungsschema, Zufall gegen erwartetes Verhältnis, dihybrid als Vertiefung |
+| 9 ✓ | `dna-replikation` | DNA: Aufbau und Verdopplung | 9–12 | Basenpaarung selbst legen, Replikation Schritt für Schritt |
+| 10 ✓ | `proteinbiosynthese` | Vom Gen zum Protein | 9–12 | Transkription, Translation mit Code-Sonne, Mutationen und ihre Folgen |
+| 11 ✓ | `aktionspotenzial` | Nervenzelle: Ruhe- und Aktionspotenzial | 11–13 | Ionenkanäle und Spannungskurve gekoppelt, Schwelle, Refraktärzeit |
+| 12 ✓ | `synapse` | Synapse | 9–13 | Übertragung Schritt für Schritt, Verrechnung, Wirkung von Giften |
+| 13 ✓ | `selektion` | Natürliche Selektion | 9–13 | Variation, Selektion und Zufall über Generationen, Häufigkeiten im Diagramm |
+| 14 ✓ | `raeuber-beute` | Räuber und Beute | 7–13 | Population im Lebensraum und Kurven gekoppelt, Lotka-Volterra-Regeln und Grenzen des Modells |
 
 **Warum diese Reihenfolge:** Zelle und Membran zuerst, weil Osmose, Nervenzelle und Synapse darauf aufbauen. Nr. 3 bis 5 bringen früh Themen für die Sekundarstufe I. Danach folgt die Genetik in der Reihenfolge des Verstehens: Chromosomen (6, 7), Vererbung (8), DNA (9), Protein (10). Neurobiologie, Evolution und Ökologie runden die Welle ab, damit jeder große Bereich vertreten ist. Je PR eine bis zwei Simulationen.
 

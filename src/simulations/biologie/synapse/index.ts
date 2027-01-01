@@ -25,6 +25,7 @@ const STILL = [0.75, 0.6, 0.78, 0.6, 0.68, 0.5, 0.35] as const;
 export default defineSimulation({
   id: 'synapse',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
+  images: { curare: 'curare-liane.webp', nikotin: 'tabakblatt.webp', atropin: 'tollkirsche.webp' },
   animated: true,
   animatedIf: (v) => MOVING.includes(v.mode as string),
   params: [

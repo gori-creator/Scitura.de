@@ -27,7 +27,7 @@ const T_END = 22;
 export default defineSimulation({
   id: 'enzyme',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
-  images: { bench: 'labortisch.webp', rack: 'staender.webp', potato: 'kartoffel.webp', bread: 'brot.webp', milk: 'milch.webp', malt: 'malz.webp', sugar: 'zuckerwuerfel.webp', eggRaw: 'eiklar.webp', eggSet: 'ei-gekocht.webp' },
+  images: { bench: 'labortisch.webp', rack: 'staender.webp', potato: 'kartoffel.webp', bread: 'brot.webp', milk: 'milch.webp', malt: 'malz.webp', sugar: 'zuckerwuerfel.webp', eggRaw: 'rohes-ei.webp', eggSet: 'spiegelei.webp', dropper: 'iodloesung.webp', plate: 'tuepfelplatte.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
   params: [

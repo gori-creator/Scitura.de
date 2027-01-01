@@ -46,11 +46,11 @@ Die Simulation zeichnet Erbsenpflanzen, Blüten, Samen, Kreuzungsschema, Zahlen 
 |---|---|---|---|---|---|---|
 | 1 | `erbsenbluete-lila.webp` | 512 × 384 | transparent | mendel | hoch | offen |
 | 2 | `erbsenbluete-weiss.webp` | 512 × 384 | transparent | mendel | hoch | offen |
-| 3 | `erbse-gelb-rund.webp` | 512 × 384 | transparent | mendel | hoch | offen |
-| 4 | `erbse-gruen-rund.webp` | 512 × 384 | transparent | mendel | mittel | offen |
-| 5 | `erbse-gelb-kantig.webp` | 512 × 384 | transparent | mendel | mittel | offen |
-| 6 | `erbse-gruen-kantig.webp` | 512 × 384 | transparent | mendel | mittel | offen |
-| 7 | `wunderblume-rot.webp` | 512 × 384 | transparent | mendel | mittel | offen |
+| 3 | `erbse-gelb-rund.webp` | 512 × 384 | transparent | mendel | hoch | eingebaut |
+| 4 | `erbse-gruen-rund.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
+| 5 | `erbse-gelb-kantig.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
+| 6 | `erbse-gruen-kantig.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
+| 7 | `wunderblume-rot.webp` | 512 × 384 | transparent | mendel | mittel | neu bestellen: zeigt Hibiskus |
 | 8 | `wunderblume-rosa.webp` | 512 × 384 | transparent | mendel | mittel | offen |
 | 9 | `wunderblume-weiss.webp` | 512 × 384 | transparent | mendel | mittel | offen |
 | 10 | `klostergarten.webp` | 1280 × 720 | voll | mendel | niedrig | offen |
@@ -77,14 +77,14 @@ Die Simulation zeichnet Mikroskop, Sehfelder, Zellen und Beschriftungen selbst; 
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `lichtmikroskop.webp` | 768 × 896 | transparent | zelle-mikroskop | hoch | offen |
+| 1 | `lichtmikroskop.webp` | 768 × 896 | transparent | zelle-mikroskop | hoch | geliefert, nicht eingebaut (Zeichnung besser) |
 | 2 | `sehfeld-zwiebelhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
 | 3 | `sehfeld-wasserpest.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
 | 4 | `sehfeld-mundschleimhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
 | 5 | `sehfeld-bakterien.webp` | 1024 × 1024 | deckend | zelle-mikroskop | niedrig | offen |
-| 6 | `kuechenzwiebel.webp` | 512 × 512 | transparent | zelle-mikroskop | mittel | offen |
+| 6 | `kuechenzwiebel.webp` | 512 × 512 | transparent | zelle-mikroskop | mittel | eingebaut |
 | 7 | `wattestaebchen.webp` | 512 × 512 | transparent | zelle-mikroskop | niedrig | offen |
-| 8 | `petrischale-kolonien.webp` | 512 × 384 | transparent | zelle-mikroskop | niedrig | offen |
+| 8 | `petrischale-kolonien.webp` | 512 × 384 | transparent | zelle-mikroskop | niedrig | eingebaut |
 
 ### Prompts
 
@@ -1028,7 +1028,7 @@ Diagramme, Fraktale und Küstenlinien rechnet die Simulation selbst; die Fotos z
 |---|---|---|---|---|---|---|
 | 1 | `schneeschuhhase.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | eingebaut |
 | 2 | `luchs.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | eingebaut |
-| 3 | `fuchs.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 3 | `fuchs.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | eingebaut |
 | 4 | `farn.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | eingebaut |
 | 5 | `felsenkueste.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | eingebaut |
 | 6 | `flussdelta.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | eingebaut |
@@ -1036,7 +1036,7 @@ Diagramme, Fraktale und Küstenlinien rechnet die Simulation selbst; die Fotos z
 | 8 | `winterbaum.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | Kopie von `rekursion/winterbaum.webp` (Runde 38 Nr. 11) |
 | 9 | `koralle.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | eingebaut |
 | 10 | `marienkaefer.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
-| 11 | `hecht.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 11 | `hecht.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | eingebaut |
 | 12 | `feldstation.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
 | 13 | `dynamische-systeme.png` (Titelbild) | 1600 × 900 | deckend | vorschau | mittel | offen |
 
@@ -6653,7 +6653,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 8 | `karpfen.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
 | 9 | `forelle.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
 | 10 | `goldfisch.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
-| 11 | `hecht.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | Kopie von `dynamische-systeme/hecht.webp` (Runde 160 Nr. 11) |
+| 11 | `hecht.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | übernommen aus `dynamische-systeme/hecht.webp` |
 | 12 | `lachs.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
 | 13 | `guppy.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
 | 14 | `birne.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | Kopie von `klassifikation/birne.webp` (Runde 123 Nr. 1) |

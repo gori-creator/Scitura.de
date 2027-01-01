@@ -8549,6 +8549,13 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `osmose` | `cucumber` | `src/assets/sims/osmose/gurke.webp` (aus `naehrstoffe/gurke.webp`) | 384 × 384 | Alltag: Gurkenscheiben mit Salz | gezeichnete Scheiben |
 | `osmose` | `bag` | `src/assets/sims/osmose/infusionsbeutel.webp` (aus `konzentration/infusionsbeutel.webp`) | 384 × 640 | Alltag: Infusion | gezeichneter Beutel |
 | `osmose` | `sea` | `src/assets/sims/osmose/meer.webp` (aus `treibhauseffekt/meer.webp`) | 480 × 320 | Alltag: Meerwasser (Hintergrund) | einfarbiger Hintergrund |
+| `osmose` | `cherry` | `src/assets/sims/osmose/kirsche.webp` | 512 × 512 | Alltag: Kirschen im Regen | gezeichnete Kirsche |
+| `osmose` | `cherrySplit` | `src/assets/sims/osmose/kirsche-geplatzt.webp` | 512 × 512 | Alltag: gerissene Kirsche | gezeichnete Kirsche mit Riss |
+| `osmose` | `saladFresh` | `src/assets/sims/osmose/salat-frisch.webp` | 512 × 512 | Alltag: knackiger Salat | gezeichneter Salat |
+| `osmose` | `saladLimp` | `src/assets/sims/osmose/salat-schlaff.webp` | 512 × 512 | Alltag: Salat mit Dressing, schlaff | gezeichneter Salat |
+| `osmose` | `onion` | `src/assets/sims/osmose/zwiebel-rot.webp` | 512 × 512 | Pflanzenzelle: Herkunft der Zellen | keine (entfällt) |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 192.
 
 ## Biologie: Enzyme (`enzyme`, 27.12.2026)
 
@@ -8563,8 +8570,12 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `enzyme` | `milk` | `src/assets/sims/enzyme/milch.webp` (aus `kohlenhydrate/milch.webp`) | 384 × 384 | Schlüssel und Schloss: Milchzucker | gezeichnetes Glas Milch |
 | `enzyme` | `malt` | `src/assets/sims/enzyme/malz.webp` (aus `kohlenhydrate/malz.webp`) | 384 × 384 | Schlüssel und Schloss: Malzzucker | gezeichnete Körner |
 | `enzyme` | `sugar` | `src/assets/sims/enzyme/zuckerwuerfel.webp` (aus `kohlenhydrate/zuckerwuerfel.webp`) | 400 × 400 | Schlüssel und Schloss: Haushaltszucker | gezeichneter Würfel |
-| `enzyme` | `eggRaw` | `src/assets/sims/enzyme/eiklar.webp` (aus `proteine/eiklar.webp`) | 384 × 384 | Temperatur: Eiklar roh | gezeichnetes rohes Ei |
-| `enzyme` | `eggSet` | `src/assets/sims/enzyme/ei-gekocht.webp` (aus `proteine/ei-gekocht.webp`) | 384 × 384 | Temperatur: Eiklar gestockt | gezeichnetes gestocktes Ei |
+| `enzyme` | `eggRaw` | `src/assets/sims/enzyme/rohes-ei.webp` | 384 × 384 | Temperatur: vor dem Erhitzen | gezeichnetes Ei |
+| `enzyme` | `eggSet` | `src/assets/sims/enzyme/spiegelei.webp` | 384 × 384 | Temperatur: gestockt | gezeichnetes Ei |
+| `enzyme` | `dropper` | `src/assets/sims/enzyme/iodloesung.webp` | 384 × 384 | Versuch Stärkeabbau: Iodlösung | gezeichnete Flasche |
+| `enzyme` | `plate` | `src/assets/sims/enzyme/tuepfelplatte.webp` | 512 × 384 | Versuch Stärkeabbau: Tüpfelplatte | gezeichnete Platte |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 202.
 
 ## Biologie: Fotosynthese: Licht, CO₂ und Temperatur (`fotosynthese-faktoren`, 27.12.2026)
 
@@ -8575,6 +8586,11 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `fotosynthese-faktoren` | `bench` | `src/assets/sims/fotosynthese-faktoren/labortisch.webp` (aus `zellatmung-fotosynthese/labortisch.webp`) | 1600 × 1000 | Versuch: Hintergrund | gezeichneter Labortisch |
 | `fotosynthese-faktoren` | `weed` | `src/assets/sims/fotosynthese-faktoren/wasserpest.webp` (aus `zellatmung-fotosynthese/wasserpest.webp`) | 384 × 640 | Versuch: Wasserpest im Becherglas | gezeichnete Sprosse |
 | `fotosynthese-faktoren` | `leaf` | `src/assets/sims/fotosynthese-faktoren/blatt.webp` (aus `binaerbaum/blatt.webp`) | 384 × 384 | Licht, CO₂, Temperatur, Was begrenzt?: Blatt | gezeichnetes Blatt |
+| `fotosynthese-faktoren` | `lamp` | `src/assets/sims/fotosynthese-faktoren/pflanzenlampe.webp` | 512 × 384 | Versuch Wasserpest: Lampe | gezeichnete Lampe |
+| `fotosynthese-faktoren` | `sunLeaf` | `src/assets/sims/fotosynthese-faktoren/sonnenblatt.webp` | 512 × 384 | Sonnenblatt | gezeichnetes Blatt |
+| `fotosynthese-faktoren` | `shadeLeaf` | `src/assets/sims/fotosynthese-faktoren/schattenblatt.webp` | 512 × 384 | Schattenblatt | gezeichnetes Blatt |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 203.
 
 ## Biologie: Herz und Blutkreislauf (`herz-kreislauf`, 27.12.2026)
 
@@ -8593,10 +8609,22 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `aktionspotenzial` | `scope` | `src/assets/sims/aktionspotenzial/oszilloskop.webp` (aus `schall/oszilloskop.webp`) | 768 × 512 | Schwelle: Ergebnis des Versuchs | nur Text |
+| `aktionspotenzial` | `electrode` | `src/assets/sims/aktionspotenzial/mikroelektrode.webp` | 512 × 256 | Messaufbau: Mikroelektrode | gezeichnete Pipette |
+| `aktionspotenzial` | `squid` | `src/assets/sims/aktionspotenzial/kalmar.webp` | 512 × 384 | Infokarte zum Modell | Umriss |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 205.
 
 ## Biologie: Synapse (`synapse`, 27.12.2026)
 
-Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Synapse, Teilchen, Muskel, Auge und Nervenzelle zeichnet die Simulation selbst.
+Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Synapse, Teilchen, Muskel, Auge und Nervenzelle zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `synapse` | `curare` | `src/assets/sims/synapse/curare-liane.webp` | 384 × 384 | Gifte: Curare | keine (entfällt) |
+| `synapse` | `nikotin` | `src/assets/sims/synapse/tabakblatt.webp` | 384 × 384 | Gifte: Nikotin | keine (entfällt) |
+| `synapse` | `atropin` | `src/assets/sims/synapse/tollkirsche.webp` | 384 × 384 | Gifte: Atropin | keine (entfällt) |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 206.
 
 ## Biologie: Räuber und Beute (`raeuber-beute`, 27.12.2026)
 
@@ -8606,6 +8634,10 @@ Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Syna
 |---|---|---|---|---|---|
 | `raeuber-beute` | `meadow` | `src/assets/sims/raeuber-beute/wiese.webp` (aus `dynamische-systeme/wiese.webp`) | 900 × 900 | Lebensraum und begrenzte Nahrung: Boden | grüne Fläche |
 | `raeuber-beute` | `wood` | `src/assets/sims/raeuber-beute/wald.webp` (aus `dynamische-systeme/wald.webp`) | 480 × 320 | Waldrand im Hintergrund | dunkelgrüner Streifen |
+| `raeuber-beute` | `hare` | `src/assets/sims/raeuber-beute/feldhase.webp` | 512 × 384 | Lebensraum, begrenzte Nahrung, Kurven: Hase | gezeichneter Hase |
+| `raeuber-beute` | `fox` | `src/assets/sims/raeuber-beute/fuchs.webp` | 512 × 384 | Lebensraum, begrenzte Nahrung, Kurven: Fuchs | gezeichneter Fuchs |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 208.
 
 ## Biologie: Natürliche Selektion (`selektion`, 27.12.2026)
 
@@ -8614,6 +8646,12 @@ Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Syna
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `selektion` | `dish` | `src/assets/sims/selektion/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Antibiotikum: Schale unter der Lupe | gezeichnete Schale |
+| `selektion` | `mothLight` | `src/assets/sims/selektion/birkenspanner-hell.webp` | 512 × 384 | Räuber spielen, Generationen: heller Falter | gezeichneter Falter |
+| `selektion` | `mothDark` | `src/assets/sims/selektion/birkenspanner-dunkel.webp` | 512 × 384 | Räuber spielen, Generationen: dunkler Falter | gezeichneter Falter |
+| `selektion` | `tit` | `src/assets/sims/selektion/kohlmeise.webp` | 384 × 384 | Räuber spielen: Vogel neben der Anleitung | keine (entfällt) |
+| `selektion` | `finch` | `src/assets/sims/selektion/grundfink.webp` | 512 × 384 | Selektionsformen: neben der Zeilenüberschrift (breite Ansicht) | keine (entfällt) |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 207.
 
 ## Biologie: Blutzucker und Hormone (`blutzucker`, 29.12.2026)
 
@@ -8623,17 +8661,23 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 - `src/assets/sims/blutzucker/brot.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `brot`; Zeitleiste; Ersatz: gezeichnetes Brot).
 - `src/assets/sims/blutzucker/saft.webp` – Kopie aus `src/assets/sims/naehrstoffe/apfelsaft.webp`, Prompt dort (Schlüssel `saft`; Störungen; Ersatz: gezeichnetes Glas).
 - `src/assets/sims/blutzucker/fahrrad.webp` – Kopie aus `src/assets/sims/entscheidungsbaum/`, Prompt dort (Schlüssel `fahrrad`; Zeitleiste und Spiel; Ersatz: gezeichnetes Fahrrad).
-- `src/assets/sims/blutzucker/messgeraet.webp` – noch nicht geliefert, Runde 212 Nr. 1 (Schlüssel `messgeraet`; Regelkreis; Ersatz: gezeichnetes Messgerät).
+- `src/assets/sims/blutzucker/messgeraet.webp` – 384 × 384, Runde 212 Nr. 1, Prompt in `docs/BILDER-WUNSCHLISTE.md` (Schlüssel `messgeraet`; Regelkreis, der Wert wird auf die Anzeige geschrieben; Ersatz: gezeichnetes Messgerät).
 - `src/assets/sims/blutzucker/zuckergetraenk.webp` – noch nicht geliefert, Runde 212 Nr. 2 (Schlüssel `getraenk`; Störungen; Ersatz: Glas Saft).
 - `src/assets/sims/blutzucker/fruehstueck.webp` – noch nicht geliefert, Runde 212 Nr. 3 (Schlüssel `fruehstueck`; Zeitleiste; Ersatz: Brot).
 
 ## Biologie: Atmung und Lunge (`atmung`, 29.12.2026)
 
-Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 211. Körper, Atemwege, Lunge, Glockenmodell, Waschflaschen, Bläschen und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 211. Körper, Atemwege, Lunge, Bläschen und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `atmung` | `bike` | `src/assets/sims/atmung/fahrrad.webp` (aus `leistung/fahrrad.webp`) | 768 × 512 | Belastung: Zeichen über dem Brustkorb (nur breite Ansicht) | ohne Bild nur der Brustkorb |
+| `atmung` | `bellJar` | `src/assets/sims/atmung/glockenmodell.webp` | 512 × 640 | Atembewegung: kleines Vergleichsfoto zum gezeichneten Glockenmodell (nur breite Ansicht) | keine (die Zeichnung bleibt) |
+| `atmung` | `spirometer` | `src/assets/sims/atmung/spirometer.webp` | 512 × 384 | Lungenvolumen: neben der Überschrift | keine (entfällt) |
+| `atmung` | `flaskClear` | `src/assets/sims/atmung/waschflasche-klar.webp` | 384 × 640 | Versuch mit Kalkwasser: Waschflasche | gezeichnete Waschflasche |
+| `atmung` | `flaskCloudy` | `src/assets/sims/atmung/waschflasche-trueb.webp` | 384 × 640 | Versuch mit Kalkwasser: wird über die klare Flasche eingeblendet | gezeichnete Waschflasche |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 209 (die vier Dateien standen dort unter `verdauung`).
 
 ## Biologie: Immunsystem und Impfung (`immunsystem`, 29.12.2026)
 
@@ -8642,6 +8686,10 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `immunsystem` | `pills` | `src/assets/sims/immunsystem/tabletten.webp` (aus `exponentielles-wachstum/tabletten.webp`) | 487 × 297, transparent | Üben: Aufgaben zu Antibiotika | gezeichnete Tabletten |
+| `immunsystem` | `macrophage` | `src/assets/sims/immunsystem/fresszelle-rem.webp` | 512 × 384 | Abwehr im Überblick: Fresszelle zum Vergleich | keine (entfällt) |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 210.
+
 ## Biologie: Verdauung (`verdauung`, 29.12.2026)
 
 Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 209. Körper, Organe, Enzyme, Moleküle, Zotte und Becherglas zeichnet die Simulation selbst, weil sich alles bewegt.
@@ -8649,12 +8697,16 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `verdauung` | `bread` | `src/assets/sims/verdauung/brot.webp` (aus `enzyme/brot.webp`) | 384 × 384 | Mahlzeit: Brot, Butterbrot | gezeichnete Brotscheibe |
-| `verdauung` | `egg` | `src/assets/sims/verdauung/ei-gekocht.webp` (aus `enzyme/ei-gekocht.webp`) | 384 × 384 | Mahlzeit: Ei | gezeichnetes halbes Ei |
+| `verdauung` | `egg` | `src/assets/sims/verdauung/ei-gekocht.webp` (aus `proteine/ei-gekocht.webp`) | 384 × 384 | Mahlzeit: Ei | gezeichnetes halbes Ei |
 | `verdauung` | `apple` | `src/assets/sims/verdauung/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 384 × 384 | Mahlzeit: Apfel | gezeichneter Apfel |
 | `verdauung` | `butter` | `src/assets/sims/verdauung/butter.webp` (aus `naehrstoffe/butter.webp`) | 384 × 384 | Mahlzeit: Butterbrot (mit der Brotscheibe) | gezeichnetes Butterbrot |
 
 | `verdauung` | `sandwich` | `src/assets/sims/verdauung/butterbrot.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Butterbrot | Brotscheibe mit Butterstück |
 | `verdauung` | `beans` | `src/assets/sims/verdauung/bohnen.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Bohnen | gezeichnete Schale mit Bohnen |
+| `verdauung` | `oilWater` | `src/assets/sims/verdauung/glas-oel-wasser.webp` | 384 × 512 | Fettverdauung: Versuche ohne Emulgator | gezeichnetes Glas |
+| `verdauung` | `emulsion` | `src/assets/sims/verdauung/glas-emulsion.webp` | 384 × 512 | Fettverdauung: Versuche mit Galle | gezeichnetes Glas |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 209.
 
 ## Biologie: Nahrungsnetz und Energiefluss (`nahrungsnetz`, 30.12.2026)
 
@@ -8709,9 +8761,9 @@ Ein Foto ist aus `raeuber-beute` übernommen (Kopie). Alle übrigen Bilder komme
 | `auge` | `book` | `src/assets/sims/auge/buch.webp` (aus `goldener-schnitt/buch.webp`) | 512 × 384 | Nah und fern: naher Gegenstand | gezeichnetes Buch |
 | `auge` | `tree` | `src/assets/sims/auge/baum.webp` (aus `strahlensaetze/baum.webp`) | 666 × 1000 | Nah und fern, Brille, Straßenszene: ferner Gegenstand | gezeichneter Baum |
 | `auge` | `land` | `src/assets/sims/auge/landstrasse.webp` (aus `newtonsche-gesetze/landstrasse.webp`) | 1600 × 900 | Netzhaut: Hintergrund der Straßenszene | Himmel und Wiese in Farbflächen |
-| `auge` | `street` | `src/assets/sims/auge/strasse-szene.webp` (noch nicht vorhanden, Runde 214) | 960 × 540 | Netzhaut: Szene bei Tag und Dämmerung | zusammengesetzte Szene mit Baum, rotem Auto und Schild |
-| `auge` | `glassesMinus` | `src/assets/sims/auge/brille-zerstreuung.webp` (noch nicht vorhanden, Runde 214) | 640 × 300 | Fehlsichtigkeit: Brille mit Zerstreuungslinsen | gezeichnete Brille |
-| `auge` | `glassesPlus` | `src/assets/sims/auge/brille-sammel.webp` (noch nicht vorhanden, Runde 214) | 640 × 300 | Fehlsichtigkeit: Brille mit Sammellinsen | gezeichnete Brille |
+| `auge` | `street` | `src/assets/sims/auge/strasse-szene.webp` (Runde 214, Prompt in `docs/BILDER-WUNSCHLISTE.md`) | 960 × 540 | Netzhaut: Szene bei Tag und Dämmerung | zusammengesetzte Szene mit Baum, rotem Auto und Schild |
+| `auge` | `glassesMinus` | `src/assets/sims/auge/brille-zerstreuung.webp` (Runde 214, Prompt in `docs/BILDER-WUNSCHLISTE.md`) | 640 × 300 | Fehlsichtigkeit: Brille mit Zerstreuungslinsen | gezeichnete Brille |
+| `auge` | `glassesPlus` | `src/assets/sims/auge/brille-sammel.webp` (Runde 214, Prompt in `docs/BILDER-WUNSCHLISTE.md`) | 640 × 300 | Fehlsichtigkeit: Brille mit Sammellinsen | gezeichnete Brille |
 ## Biologie: Muskeln und Gelenke (`bewegung`, 29.12.2026)
 
 Arm, Skelett, Gelenke, Muskeln und Filamente zeichnet die Simulation selbst. Fotos nur als Beiwerk (Runde 213, noch nicht vorhanden). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 213.
@@ -8800,3 +8852,58 @@ Teils aus vorhandenen Bildern übernommen (Prompts dort); neue Wünsche in `docs
 | `verwandtschaft` | `hai` | `src/assets/sims/verwandtschaft/hai.webp` (noch nicht vorhanden, Runde 221) | 800 × 400 | Delfin und Hai | gezeichneter Hai |
 | `verwandtschaft` | `maulwurf` | `src/assets/sims/verwandtschaft/maulwurf.webp` (noch nicht vorhanden, Runde 221) | 640 × 480 | Grabbeine | gezeichneter Maulwurf |
 | `verwandtschaft` | `grille` | `src/assets/sims/verwandtschaft/maulwurfsgrille.webp` (noch nicht vorhanden, Runde 221) | 640 × 480 | Grabbeine | gezeichnete Maulwurfsgrille |
+
+## Biologie: Mendelsche Regeln (`mendel`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 195.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `mendel` | `yellowRound` | `src/assets/sims/mendel/erbse-gelb-rund.webp` | 512 × 384 | Erbsen: gelb, rund | gezeichnete Erbse |
+| `mendel` | `yellowWrinkled` | `src/assets/sims/mendel/erbse-gelb-kantig.webp` | 512 × 384 | Erbsen: gelb, kantig | gezeichnete Erbse |
+| `mendel` | `greenRound` | `src/assets/sims/mendel/erbse-gruen-rund.webp` | 512 × 384 | Erbsen: grün, rund | gezeichnete Erbse |
+| `mendel` | `greenWrinkled` | `src/assets/sims/mendel/erbse-gruen-kantig.webp` | 512 × 384 | Erbsen: grün, kantig | gezeichnete Erbse |
+
+## Biologie: Mitose (`mitose`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 193.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `mitose` | `roots` | `src/assets/sims/mitose/zwiebel-wurzeln-glas.webp` | 512 × 640 | Wurzelspitze: Herkunft des Präparats (breite Ansicht) | keine (entfällt) |
+| `mitose` | `slide` | `src/assets/sims/mitose/zwiebelwurzel-praeparat.webp` | 768 × 576 | Wurzelspitze: „So etwa sieht ein Präparat aus“ (Ausschnitt, breite Ansicht) | gezeichnetes Zellfeld |
+
+## Biologie: Meiose (`meiose`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 194.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `meiose` | `lily` | `src/assets/sims/meiose/lilienbluete.webp` | 512 × 384 | Ablauf: klassisches Präparat (Staubbeutel) | keine (entfällt) |
+
+## Biologie: DNA-Replikation (`dna-replikation`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 196.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `dna-replikation` | `strawberry` | `src/assets/sims/dna-replikation/erdbeer-dna.webp` | 384 × 512 | Doppelhelix: echte DNA-Fäden | keine (entfällt) |
+| `dna-replikation` | `centrifuge` | `src/assets/sims/dna-replikation/zentrifuge.webp` | 512 × 384 | Meselson und Stahl: neben den Molekülen | keine (entfällt) |
+
+## Biologie: Proteinbiosynthese (`proteinbiosynthese`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 197.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `proteinbiosynthese` | `cellRound` | `src/assets/sims/proteinbiosynthese/erythrozyt-rund.webp` | 384 × 384 | Mutation: gesundes rotes Blutkörperchen | gezeichnete Zelle |
+| `proteinbiosynthese` | `cellSickle` | `src/assets/sims/proteinbiosynthese/erythrozyt-sichel.webp` | 384 × 384 | Mutation: Sichelzelle | gezeichnete Zelle |
+
+## Biologie: Zellen unter dem Mikroskop (`zelle-mikroskop`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 191.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `zelle-mikroskop` | `onion` | `src/assets/sims/zelle-mikroskop/kuechenzwiebel.webp` | 512 × 512 | Auswahl der Präparate: Zwiebel | gezeichnetes Zeichen |
+| `zelle-mikroskop` | `dish` | `src/assets/sims/zelle-mikroskop/petrischale-kolonien.webp` | 512 × 384 | Auswahl der Präparate: Bakterien | gezeichnetes Zeichen |

@@ -76,8 +76,27 @@ export function drawHelixView(v: BioView, r: Rect, s: HelixState): HelixLayout {
   label(v, s.hide ? T('Basenpaar-Abstand: ?', 'pair spacing: ?') : T(`Basenpaar-Abstand ${v.fmt.num(0.34, 2)} nm`, `pair spacing ${v.fmt.num(0.34, 2)} nm`), left.x + 2, left.y + left.h - 6, { size: 11.5, color: v.th.muted });
   if (s.windung < 0.05) label(v, T('entwunden: eine Leiter', 'untwisted: a ladder'), left.x + 2, left.y + 8, { size: 13, weight: 650 });
 
+  // unten rechts neben der Helix: echte DNA, falls Platz ist
+  const px = spec.cx + radius + 40;
+  const py = spec.cy + (BP_PER_TURN * rise) / 2 + 10;
+  drawStrawberry(v, { x: px, y: py, w: left.x + left.w - px, h: left.y + left.h - py - 2 });
+
   drawNucleotideCard(v, right, s, narrow);
   return { drag: left };
+}
+
+/** Foto: aus Erdbeeren gewonnene DNA (ohne Foto entfällt der Hinweis samt Bild) */
+function drawStrawberry(v: BioView, r: Rect): void {
+  const img = v.image('strawberry');
+  if (!img || img.width <= 0 || r.w < 104 || r.h < 74) return;
+  // Ausschnitt ohne durchsichtigen Rand: 353 × 377 von 384 × 512
+  const h = Math.min(100, r.h - 16);
+  const w = h * (353 / 377);
+  const k = img.width / 384;
+  const cx = r.x + r.w / 2;
+  const y = r.y + r.h - h - 16;
+  v.g.drawImage(img, 16 * k, 68 * k, 353 * k, 377 * k, cx - w / 2, y, w, h);
+  label(v, v.lang === 'de' ? 'DNA aus Erdbeeren' : 'DNA from strawberries', cx, y + h + 9, { size: 11, align: 'center', color: v.th.muted });
 }
 
 function bracket(v: BioView, x: number, y0: number, y1: number): void {

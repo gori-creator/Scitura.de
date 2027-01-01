@@ -25,6 +25,7 @@ const hasTime = (m: unknown) => isMode(m, 'ablauf', 'vergleich');
  */
 export default defineSimulation({
   id: 'meiose',
+  images: { lily: 'lilienbluete.webp' },
   animated: true,
   animatedIf: (v) => hasTime(v.mode),
   layout: { aspect: 1.65, aspectNarrow: 0.5, aspectPhone: 0.48 },
@@ -305,7 +306,7 @@ export default defineSimulation({
           fmt,
           tr,
           hit: (id, rect, label) => hits.push({ id, r: rect, label }),
-          image: () => null,
+          image: (key) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null,
           time,
           still: prefersReducedMotion(),
         };

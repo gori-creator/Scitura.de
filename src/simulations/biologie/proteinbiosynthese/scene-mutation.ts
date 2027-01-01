@@ -2,7 +2,7 @@
  * Ansicht „Mutation“: eine Base tauschen, einfügen oder entfernen, Original und
  * Folge untereinander, Beurteilung aus der Rechnung.
  */
-import { mixColor, roundRect, textOn, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, mixColor, roundRect, textOn, withAlpha, type Rect } from '../../../sim-core';
 import { AMINO_ACIDS, baseColor, bioColors, card, cardTitle, label, paragraph, templateOf, T, type AminoCode, type BioView, type RnaBase } from '../../../sim-core/bio';
 import { aaColor, chip, fitLabel, glossy } from './common';
 import { assess, HBB_MRNA, mutate, SICKLE_POS, type Assessment, type MutKind, type Mutation } from './model';
@@ -136,9 +136,16 @@ function sequence(v: BioView, r: Rect, mrna: string, s: MutationState, o: RowOpt
   return Math.ceil(list.length / cols) * ROW;
 }
 
-/** rotes Blutkörperchen: rund (Scheibe mit Delle) oder sichelförmig */
+/** rotes Blutkörperchen: rund (Scheibe mit Delle) oder sichelförmig; Foto, sonst gezeichnet */
 function bloodCell(v: BioView, x: number, y: number, rad: number, sickle: boolean): void {
   const g = v.g;
+  const img = v.image(sickle ? 'cellSickle' : 'cellRound');
+  if (img) {
+    // Zellen füllen das quadratische Foto bis auf einen schmalen Rand
+    const s = rad * (sickle ? 2.5 : 2.2);
+    drawImageFit(g, img, { x: x - s / 2, y: y - s / 2, w: s, h: s });
+    return;
+  }
   const red = mixColor(bioColors(v.th).mitochondrion, '#b00000', 0.45);
   g.save();
   g.beginPath();
