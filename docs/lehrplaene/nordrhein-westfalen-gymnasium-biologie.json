@@ -344,8 +344,9 @@
                 "de": "Merkmalsänderungen bei den Hominiden anhand von Fossilfunden.",
                 "en": "Changes in hominid traits based on fossil finds."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },
@@ -971,8 +972,9 @@
                 "de": "Im Leistungskurs zusätzlich: Ursprung, Fossilien, Verbreitung, Werkzeuge und Sprache.",
                 "en": "Advanced course also: origin, fossils, dispersal, tools and language."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

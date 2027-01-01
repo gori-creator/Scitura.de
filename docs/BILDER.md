@@ -8979,3 +8979,13 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 |---|---|---|---|---|---|
 | `zyklus` | `apfel` | `src/assets/sims/zyklus/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 384 × 384 | Größenvergleich am Lineal | roter Kreis |
 | `zyklus` | `kirsche` | `src/assets/sims/zyklus/kirsche.webp` (aus `osmose/kirsche.webp`) | wie Vorlage | Größenvergleich am Lineal | dunkelroter Kreis |
+
+## Biologie: Evolution des Menschen (`evolution-mensch`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 225. Schädel, Knochen und Karte zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `evolution-mensch` | `acker` | `src/assets/sims/evolution-mensch/aehre-emmer.webp` (aus `artbildung/aehre-emmer.webp`) | wie Vorlage | Kultur und Gene: Ackerbau | Punkt auf der Zeitleiste |
+| `evolution-mensch` | `druck` | `src/assets/sims/evolution-mensch/buch.webp` (aus `sprachmodell/buch.webp`) | wie Vorlage | Kultur und Gene: Buchdruck | Punkt auf der Zeitleiste |
+| `evolution-mensch` | `netz` | `src/assets/sims/evolution-mensch/laptop.webp` (aus `datenmengen/laptop.webp`) | wie Vorlage | Kultur und Gene: World Wide Web | Punkt auf der Zeitleiste |

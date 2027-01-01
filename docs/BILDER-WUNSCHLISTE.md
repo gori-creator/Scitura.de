@@ -11673,6 +11673,32 @@ Zweig `bilder/r224-<lauf>`, Steckbrief `docs/biologie/steckbriefe/zyklus.md`. Nu
 
 **Titelbild** `zyklus.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a tidy school desk with an open wall calendar, a red apple, a small potted plant with a new shoot and a simple paper model of a uterus with two ovaries in soft red and pink paper, warm daylight, no people, no text
 
+## Runde 225 · Biologie: Bilder für `evolution-mensch` · offen (01.01.2027)
+
+Zweig `bilder/r225-<lauf>`, Steckbrief `docs/biologie/steckbriefe/evolution-mensch.md`. Nur Gegenstände: Schädel, Knochen und Weltkarte zeichnet die Simulation selbst. Emmerähre, Buch und Laptop sind vorhanden.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `steinwerkzeug.webp` | 384 × 384 | transparent | Kultur und Gene: erste Steinwerkzeuge | Punkt auf der Zeitleiste |
+| 2 | `faustkeil.webp` | 384 × 384 | transparent | Kultur und Gene: Faustkeil | Punkt auf der Zeitleiste |
+| 3 | `lagerfeuer.webp` | 384 × 384 | transparent | Kultur und Gene: Feuer | Punkt auf der Zeitleiste |
+| 4 | `holzspeer.webp` | 384 × 384 | transparent | Kultur und Gene: Holzspeere | Punkt auf der Zeitleiste |
+| 5 | `hoehlenbild.webp` | 384 × 384 | transparent | Kultur und Gene: Höhlenbilder | Punkt auf der Zeitleiste |
+| 6 | `tontafel.webp` | 384 × 384 | transparent | Kultur und Gene: Schrift | Punkt auf der Zeitleiste |
+
+**Prompts**
+
+1. > A single simple Oldowan-type stone tool, a rounded grey river cobble with a few flakes struck off one side forming a rough sharp edge, square format
+2. > A single Acheulean hand axe of brown flint, teardrop-shaped, symmetrical, worked on both faces with clearly visible flake scars, pointed end up, square format
+3. > A small campfire of a few crossed logs with bright orange flames and glowing embers, square format
+4. > A single prehistoric wooden throwing spear made from a slender spruce trunk, sharpened at the tip, without any stone point, lying diagonally across the image, square format
+5. > A piece of pale cave wall with a prehistoric painting of a bison in red ochre and black charcoal, irregular broken edges, square format
+6. > A single small ancient clay tablet with rows of wedge-shaped cuneiform impressions, light brown, slightly worn edges, square format
+
+**Titelbild** `evolution-mensch.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a wide branching bush with five friendly stylised hominin skulls in side view at different branch tips, only one branch reaching the top edge, a teardrop-shaped stone hand axe in front, warm savannah colours, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

@@ -492,6 +492,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB3",
           title: L("LB 3: Stammesgeschichte des Menschen", "Area 3: human evolution"),
           summary: L("Erdgeschichte, Vergleich mit Menschenaffen, Vorfahren des Menschen sowie biologische und kulturelle Evolution.", "Earth history, comparison with apes, human ancestors and biological and cultural evolution."),
+          simulations: ["evolution-mensch"],
         },
         {
           code: "WB",
@@ -728,6 +729,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB4.3",
               title: L("Evolution des Menschen (Leistungskurs)", "Human evolution (advanced)"),
               summary: L("Nur im Leistungskurs: Fossilgeschichte, Ausbreitung, kulturelle Evolution und Gleichartigkeit heutiger Menschen.", "Advanced course only: fossil record, dispersal, cultural evolution and equality of modern humans."),
+              simulations: ["evolution-mensch"],
             },
           ],
         },

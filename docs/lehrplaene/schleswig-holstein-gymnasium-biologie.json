@@ -337,8 +337,9 @@
                 "de": "Vereinfachter Stammbaum und Vorfahren des Menschen.",
                 "en": "Simplified family tree and human ancestors."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },
@@ -943,8 +944,9 @@
                 "de": "Fossilgeschichte, Ausbreitung und kulturelle Evolution.",
                 "en": "Fossil record, dispersal and cultural evolution."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

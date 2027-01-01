@@ -481,7 +481,8 @@
               },
               "simulations": [
                 "selektion",
-                "verwandtschaft"
+                "verwandtschaft",
+                "evolution-mensch"
               ]
             },
             {
@@ -712,7 +713,8 @@
           "simulations": [
             "selektion",
             "artbildung",
-            "verwandtschaft"
+            "verwandtschaft",
+            "evolution-mensch"
           ]
         },
         {

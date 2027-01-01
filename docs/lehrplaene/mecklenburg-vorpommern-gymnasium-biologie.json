@@ -982,8 +982,9 @@
                 "de": "Entwicklung des Menschen, kulturelle Evolution und Widerlegung von Rassenkonzepten.",
                 "en": "Origin of humans, cultural evolution and refuting race concepts."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }
@@ -1485,8 +1486,9 @@
                 "de": "Stammbaum des Menschen, Vergleich mit Menschenaffen und kulturelle Evolution. Im Leistungskurs zusätzlich: Ursprung des modernen Menschen, Sprache und Sozialverhalten.",
                 "en": "Human family tree, comparison with apes and cultural evolution. Advanced course also: origin of modern humans, language and social behaviour."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

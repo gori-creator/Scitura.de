@@ -1086,8 +1086,9 @@
             "de": "Erdgeschichte, Vergleich mit Menschenaffen, Vorfahren des Menschen sowie biologische und kulturelle Evolution.",
             "en": "Earth history, comparison with apes, human ancestors and biological and cultural evolution."
           },
-          "simulations": [],
-          "luecke": "Evolution des Menschen"
+          "simulations": [
+            "evolution-mensch"
+          ]
         },
         {
           "code": "WB",
@@ -1624,8 +1625,9 @@
                 "de": "Nur im Leistungskurs: Fossilgeschichte, Ausbreitung, kulturelle Evolution und Gleichartigkeit heutiger Menschen.",
                 "en": "Advanced course only: fossil record, dispersal, cultural evolution and equality of modern humans."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },

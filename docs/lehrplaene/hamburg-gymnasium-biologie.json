@@ -382,8 +382,9 @@
                 "de": "Einordnung des Menschen in die Stammesgeschichte.",
                 "en": "The place of humans in phylogeny."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }
@@ -507,7 +508,8 @@
           },
           "simulations": [
             "verwandtschaft",
-            "selektion"
+            "selektion",
+            "evolution-mensch"
           ]
         }
       ],
@@ -764,8 +766,9 @@
                 "de": "Nur erhöhtes Niveau: Stammesgeschichte und Ausbreitung des Menschen, kulturelle Evolution, Sozialverhalten der Primaten.",
                 "en": "Advanced level only: human phylogeny and dispersal, cultural evolution, social behaviour of primates."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

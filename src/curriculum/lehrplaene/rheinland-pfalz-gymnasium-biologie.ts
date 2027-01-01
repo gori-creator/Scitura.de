@@ -164,6 +164,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF12",
           title: L("Themenfeld 12: Biologische Anthropologie", "Topic field 12: biological anthropology"),
           summary: L("Menschwerdung, Verhalten als Erbe der Evolution, kulturelle Evolution und Folgen menschlichen Handelns.", "Human origins, behaviour as an evolutionary legacy, cultural evolution and consequences of human action."),
+          simulations: ["evolution-mensch"],
         },
       ],
     },
@@ -274,7 +275,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT3.1",
               title: L("Abstammung und Verwandtschaft", "Descent and relationships"),
               summary: L("Stammbäume, molekulare Homologien, Morphologie. Im Leistungsfach zusätzlich: Paläontologie, Biogeografie und Evolution des Menschen.", "Phylogenetic trees, molecular homologies, morphology. Advanced course also: palaeontology, biogeography and human evolution."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "evolution-mensch"],
             },
             {
               code: "LT3.2",

@@ -357,8 +357,9 @@
             "de": "Menschwerdung, Verhalten als Erbe der Evolution, kulturelle Evolution und Folgen menschlichen Handelns.",
             "en": "Human origins, behaviour as an evolutionary legacy, cultural evolution and consequences of human action."
           },
-          "simulations": [],
-          "luecke": "Evolution des Menschen"
+          "simulations": [
+            "evolution-mensch"
+          ]
         }
       ],
       "note": {
@@ -596,7 +597,8 @@
                 "en": "Phylogenetic trees, molecular homologies, morphology. Advanced course also: palaeontology, biogeography and human evolution."
               },
               "simulations": [
-                "verwandtschaft"
+                "verwandtschaft",
+                "evolution-mensch"
               ]
             },
             {

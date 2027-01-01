@@ -929,8 +929,9 @@
                 "de": "Ursprung und Ausbreitung des Menschen, Fossilfunde, Stammbäume und kulturelle Evolution.",
                 "en": "Origin and dispersal of humans, fossil finds, phylogenetic trees and cultural evolution."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },

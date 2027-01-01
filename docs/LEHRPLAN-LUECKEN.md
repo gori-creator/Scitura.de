@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **299 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **276 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,9 +305,9 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (277)
+## Biologie (254)
 
-### Baden-Württemberg · Gymnasium (17)
+### Baden-Württemberg · Gymnasium (15)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -322,14 +322,12 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | 3.1.8.2 | Pflanzen › Pflanzenfamilien und Bäume bestimmen | Vertreter von Pflanzenfamilien am Blütenbau erkennen und heimische Laub- und Nadelbäume bestimmen. |
 | 5/6 | 3.1.9 | Ökologie | Organismen eines Lebensraums bestimmen und jahreszeitliche Veränderungen mit Umweltfaktoren erklären. |
 | 7/8 | 3.2.2.4.3 | Humanbiologie › Informationssysteme: Sucht | Wie Sucht durch Stoffe oder Verhalten entsteht. |
-| 9/10 | 3.3.1.3 | Evolution › Evolution des Menschen | Der Weg zum modernen Menschen anhand ausgewählter Fossilfunde. |
 | 9/10 | 3.3.2.6 | Genetik › Einsatz der Gentechnik | Anwendungen etwa in Landwirtschaft, Medikamentenherstellung und Tierzucht beurteilen. |
 | 11/12 | 3.4.3.3 | Nervensystem › Sinneszelle und Wahrnehmung | Reizaufnahme und Transduktion sowie Entstehung der Wahrnehmung im Gehirn. Im Leistungsfach zusätzlich: Second-Messenger-Prinzip an der Lichtsinneszelle. |
 | 11/12 | 3.4.4.2 | Molekularbiologische Verfahren und Gentechnik › Transgene Organismen und Bewertung | Genübertragung und Selektion, Chancen und Risiken in Medizin und Landwirtschaft. Im Basisfach auch moderne Therapieansätze. |
 | 11/12 | 3.4.5 | Reproduktionsbiologie | Geschlechtliche und ungeschlechtliche Fortpflanzung, Klonen, künstliche Befruchtung, Keimbahntherapie und Pränataldiagnostik bewerten. Im Leistungsfach zusätzlich: Präimplantationsdiagnostik und ein moderner Therapieansatz (etwa bei Krebs oder mit Stammzellen). |
-| 11/12 | 3.4.6.5 | Evolution und Ökologie › Evolution des Menschen (nur Leistungsfach) | Besonderheiten der menschlichen Evolution und Bedeutung der kulturellen Evolution. |
 
-### Bayern · Gymnasium (23)
+### Bayern · Gymnasium (22)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -351,13 +349,12 @@ Alle Lernbereiche haben eine Simulation.
 | 9 | B9 5.4 | Biodiversität bei Wirbellosen – Variabilität und Angepasstheit › Sinne, Nervensystem und Kommunikation | Strickleiternervensystem, Facettenauge, Signale, Tarnung und Staatenbildung. |
 | 9 | B9 6 | Ökosystem Boden | Bodeneigenschaften, Nahrungsnetz, Humusbildung, Kohlenstoffkreislauf und Bodenschutz. |
 | 10 | B10 3.1 | Stoff- und Energieumwandlung im Menschen › Biomoleküle als Energieträger und Baustoffe | Kohlenhydrate, Fette, Proteine, Vitamine und Mineralsalze und ausgewogene Ernährung. |
-| 10 | B10 4 | Vergangenheit und Zukunft des Menschen | Systematik der Lebewesen, Fossilfunde und Hypothesen zur Menschwerdung, Populationsentwicklung und kulturelle Evolution. |
 | 12 | B12 2.2 | Genetik und Gentechnik › Regulation der Genaktivität | Transkriptionsfaktoren, DNA-Methylierung und Stammzellen. Auf erhöhtem Niveau zusätzlich: RNA-Interferenz und Histonmodifikation. |
 | 12 | B12 4 | Verhaltensökologie – Evolution und Angepasstheit von Verhalten | Anpassungswert und Fitness, Kosten und Nutzen, Nahrungserwerb, Kooperation, Aggression und Fortpflanzung. Auf erhöhtem Niveau zusätzlich: Kommunikation und Sozialverhalten von Primaten. |
 | 13 | B13 2.3 | Neuronale Informationsverarbeitung › Lernen, Störungen, Stresshormone und Sinne (nur erhöhtes Niveau) | Neuronale Plastizität, Messverfahren, Erkrankungen, Stressachsen und Cortisol, Signalumwandlung im Auge und Sehphänomene. |
 | 13 | B13 4.3 | Ökologie und Biodiversität › Ökologie der Biosphäre | Zusammenarbeit von Disziplinen und Abwägen von Handlungsoptionen bei globalen Veränderungen. Auf erhöhtem Niveau zusätzlich: Wechselwirkungen von Biomen, Umweltchemikalien, Mikroplastik und invasive Arten. |
 
-### Berlin · Gymnasium (18)
+### Berlin · Gymnasium (16)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -373,14 +370,12 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | 3.6.2 | Bau und Funktion des Nervensystems › Nervenzelle und Nervensystem | Bau der Nervenzelle und Synapse, zentrales, peripheres und vegetatives System, Reflex und Reiz-Reaktions-Schema, Lernen und Stress. |
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
 | 9/10 | 3.7.4 | Genetik › Mutation und Modifikation | Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung. |
-| 9/10 | 3.8.3 | Evolution › Evolution des Menschen | Abstammung des Menschen, Vergleich von Schädeln. |
 | 11 | 3.2.1.6 | Stoffwechsel und Informationsverarbeitung auf zellulärer Ebene › Sinne, Hormone und Lernen (Leistungskurs) | Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, Hormonwirkung und Verschränkung mit dem Nervensystem, zelluläre Grundlagen des Lernens und Störungen. |
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 | 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 | 12 | 3.2.4.4 | Vielfalt und Entwicklung des Lebens › Verhalten und Evolution | Anpassungswert von Verhalten und Kosten-Nutzen-Betrachtung. Im Leistungskurs zusätzlich: Sozial- und Fortpflanzungsverhalten bei Primaten. |
-| 12 | 3.2.4.5 | Vielfalt und Entwicklung des Lebens › Evolution des Menschen (Leistungskurs) | Nur im Leistungskurs: Ursprung, Fossilgeschichte und Verbreitung des Menschen, kulturelle Evolution. |
 
-### Brandenburg · Gymnasium (18)
+### Brandenburg · Gymnasium (16)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -396,14 +391,12 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | 3.6.2 | Bau und Funktion des Nervensystems › Nervenzelle und Nervensystem | Bau der Nervenzelle und Synapse, zentrales, peripheres und vegetatives System, Reflex und Reiz-Reaktions-Schema, Lernen und Stress. |
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
 | 9/10 | 3.7.4 | Genetik › Mutation und Modifikation | Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung. |
-| 9/10 | 3.8.3 | Evolution › Evolution des Menschen | Abstammung des Menschen, Vergleich von Schädeln. |
 | 11 | 3.2.1.6 | Stoffwechsel und Informationsverarbeitung auf zellulärer Ebene › Sinne, Hormone und Lernen (Leistungskurs) | Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, Hormonwirkung und Verschränkung mit dem Nervensystem, zelluläre Grundlagen des Lernens und Störungen. |
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 | 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 | 12 | 3.2.4.4 | Vielfalt und Entwicklung des Lebens › Verhalten und Evolution | Anpassungswert von Verhalten und Kosten-Nutzen-Betrachtung. Im Leistungskurs zusätzlich: Sozial- und Fortpflanzungsverhalten bei Primaten. |
-| 12 | 3.2.4.5 | Vielfalt und Entwicklung des Lebens › Evolution des Menschen (Leistungskurs) | Nur im Leistungskurs: Ursprung, Fossilgeschichte und Verbreitung des Menschen, kulturelle Evolution. |
 
-### Bremen · Gymnasium (14)
+### Bremen · Gymnasium (12)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -416,13 +409,11 @@ Alle Lernbereiche haben eine Simulation.
 | 7–9 | 5.3 | Wahrnehmung und Verarbeitung › Sucht | Entstehung von Sucht, stoffgebundene und stoffungebundene Süchte, Beratung. |
 | 7–9 | 7.1 | Ernährung und Verdauung › Nährstoffe und gesunde Ernährung | Makromoleküle, Energiegehalt, Nachweise, Diäten, ernährungsbedingte Krankheiten und Nachhaltigkeit. |
 | 7–9 | 10 | Entwicklung des Lebens auf der Erde | Entstehung des Lebens, Erdzeitalter, Fossilbildung und Altersbestimmung. |
-| 7–9 | 12 | Stammesgeschichte des Menschen | Vorkommen und Ausbreitung der Hominiden, Entwicklung zum Homo sapiens, Neandertaler und kulturelle Evolution. |
 | 10 | EF.2 | Bau und Leistung von Zellen › Makromoleküle | Aufbau von Kohlenhydraten, Lipiden und Proteinen, Nachweise und Bedeutung für die Zelle. |
 | 11/12 | Q3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Stammbäume, Gentests, Beratung, vorgeburtliche Diagnostik und Gentherapie. |
 | 11/12 | Q4.3 | Evolutive Entstehung und Entwicklung der Vielfalt des Lebens › Verhalten, Fitness und Primaten | Anpassungswert von Verhalten und Kosten-Nutzen-Analyse. Im Leistungskurs zusätzlich: Sozialverhalten der Primaten. |
-| 11/12 | Q4.4 | Evolutive Entstehung und Entwicklung der Vielfalt des Lebens › Evolution des Menschen (Leistungskurs) | Nur im Leistungskurs: Fossilgeschichte, Ausbreitung des Homo sapiens und kulturelle Evolution. |
 
-### Hamburg · Gymnasium (10)
+### Hamburg · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -432,10 +423,8 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | SI.1 | Sinne und Beobachten › Hören und das Ohr | Funktionsmodelle des Ohrs im Themenfeld Schall, Licht und Sinne. |
 | 7–9 | 2.1.1 | Lebewesen und ihre Umwelt › Pflanzen und Tiere eines Ökosystems | Arten bestimmen; Bau, Fortpflanzung und Bedeutung der Insekten. Optional: weitere Wirbellose, Parasiten und Symbionten. |
 | 7–9 | 3.2.2 | Systeme mehrzelliger Organismen › Drogen und Suchtprävention | Wirkung von Drogen und Vorbeugung gegen Sucht. |
-| 7–9 | 3.2.4 | Systeme mehrzelliger Organismen › Verwandtschaft und Stammesgeschichte des Menschen | Einordnung des Menschen in die Stammesgeschichte. |
 | 11/12 | 2.3 | Informationsverarbeitung in Lebewesen › Sinne, Hormone und Plastizität (erhöhtes Niveau) | Nur erhöhtes Niveau: Sinneszellen, Rezeptorpotenzial, Hormonwirkung, Störungen, zelluläres Lernen und Untersuchungsverfahren. |
 | 11/12 | 4.1 | Vielfalt des Lebens › Genregulation, Mutationen und Humangenetik | Transkriptionsfaktoren und Methylierung, Genmutationen, Stammbäume, Gentests und Gentherapie. Auf erhöhtem Niveau zusätzlich: Histone, RNA-Interferenz, Krebs. |
-| 11/12 | 4.4 | Vielfalt des Lebens › Evolution des Menschen und Primaten (erhöhtes Niveau) | Nur erhöhtes Niveau: Stammesgeschichte und Ausbreitung des Menschen, kulturelle Evolution, Sozialverhalten der Primaten. |
 
 ### Hessen · Gymnasium (20)
 
@@ -462,7 +451,7 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Q3.3 | Adaptationen von Pflanzen und Tieren an ihre Umwelt (nicht verbindlich) | Thermoregulation und Wasserhaushalt der Pflanzen. Im Leistungskurs zusätzlich: Torpor und Winterschlaf. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
-### Mecklenburg-Vorpommern · Gymnasium (31)
+### Mecklenburg-Vorpommern · Gymnasium (29)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -487,7 +476,6 @@ Alle Lernbereiche haben eine Simulation.
 | 8 | 8.2.3 | Mechanismen der Immunabwehr › Allergie | Ablauf allergischer Reaktionen, Umgang im Alltag und Notfallmaßnahmen. |
 | 9 | 9.1.1 | Wechselbeziehungen zwischen Lebewesen und ihrer Umwelt › Vielfalt von Ökosystemen | Natürliche und vom Menschen geprägte Ökosysteme, Exkursion, Artenkenntnis und Datenerfassung. |
 | 10 | 10.2.2 | Vererbung › Mutation und Modifikation | Gen-, Chromosomen- und Genommutationen im Vergleich zur Modifikation. |
-| 10 | 10.4.2 | Stammesgeschichte und Verwandtschaft › Anthropogenese | Entwicklung des Menschen, kulturelle Evolution und Widerlegung von Rassenkonzepten. |
 | 11/12 | Z.2 | Zytologie › Biomembran | Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide. |
 | 11/12 | S.2 | Stoffwechselphysiologie › Fotosynthese | Chloroplast, lichtabhängige Reaktion und Calvin-Zyklus. Im Leistungskurs zusätzlich: Pigmente, Absorptionsspektren und C4-Pflanzen. |
 | 11/12 | N.1 | Neurophysiologie › Grundlagen der Neurophysiologie | Reiz, Sinneszelle und Bau der Nervenzelle. Im Leistungskurs zusätzlich: Reizarten, Myelin und Codierung. |
@@ -496,9 +484,8 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | G.6 | Genetik › Mutation, Modifikation und Humangenetik | Reaktionsnorm, Mutationsarten, Erbkrankheiten und pränatale Diagnostik. Im Leistungskurs zusätzlich: Chromosomen- und Genommutationen. |
 | 11/12 | G.8 | Genetik › CRISPR-Cas | Im Leistungskurs zusätzlich: Grundprinzip, Chancen und Risiken der Genschere. |
 | 11/12 | E.1 | Evolution › Entstehung von Leben | Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen. |
-| 11/12 | E.5 | Evolution › Anthropogenese | Stammbaum des Menschen, Vergleich mit Menschenaffen und kulturelle Evolution. Im Leistungskurs zusätzlich: Ursprung des modernen Menschen, Sprache und Sozialverhalten. |
 
-### Niedersachsen · Gymnasium (23)
+### Niedersachsen · Gymnasium (22)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -521,12 +508,11 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | QP2.3 | Vielfalt des Lebens › Mutationen und Gendiagnostik | Genmutationen, Stammbäume, Gentests, Beratung und Gentherapie. |
 | 12/13 | QP2.4 | Vielfalt des Lebens › Krebs | Fehlgesteuerter Zellzyklus, Krebsgene und personalisierte Medizin. |
 | 12/13 | QP2.7 | Vielfalt des Lebens › Verhalten und Fitness | Kosten und Nutzen von Verhalten, Sozial- und Paarungsverhalten bei Primaten. |
-| 12/13 | QP2.8 | Vielfalt des Lebens › Evolution des Menschen | Ursprung und Ausbreitung des Menschen, Fossilfunde, Stammbäume und kulturelle Evolution. |
 | 12/13 | QP3.2 | Lebewesen in ihrer Umwelt › Populationswachstum | Exponentielles und logistisches Wachstum, r- und K-Strategien. |
 | 12/13 | QP4.2 | Informationsverarbeitung in Lebewesen › Neuronale und hormonelle Information | Wirkung von Peptid- und Steroidhormonen und ihre Verknüpfung mit dem Nervensystem. |
 | 12/13 | QP4.3 | Informationsverarbeitung in Lebewesen › Lernen und Gehirn | Neuronale Plastizität als Umbau beim Lernen. |
 
-### Nordrhein-Westfalen · Gymnasium (14)
+### Nordrhein-Westfalen · Gymnasium (12)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -535,7 +521,6 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | IF1.4 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Bau der Samenpflanzen und Fotosynthese | Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung. |
 | 5/6 | IF1.6 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Artenkenntnis | Heimische Samenpflanzen mit einem Bestimmungsschlüssel bestimmen. |
 | 7–10 | IF4.1 | Inhaltsfeld 4: Ökologie und Naturschutz › Merkmale eines Ökosystems | Biotop und Biozönose erkunden, Arten bestimmen, Jahreslauf, Wirbellose und Pilze. |
-| 7–10 | IF5.3 | Inhaltsfeld 5: Evolution › Evolution des Menschen | Merkmalsänderungen bei den Hominiden anhand von Fossilfunden. |
 | 7–10 | IF7.4 | Inhaltsfeld 7: Mensch und Gesundheit › Drogen und Stress | Wirkungen von Suchtmitteln und Reaktionen des Körpers auf Stress. |
 | 11 | EF.4 | Inhaltsfeld Zellbiologie › Stoffgruppen | Kohlenhydrate, Lipide und Proteine. |
 | 12/13 | Q.1.3 | Inhaltsfeld Neurobiologie › Hormone, Lernen und Störungen | Im Leistungskurs zusätzlich: Hormonwirkung und Verschränkung mit Nerven, zelluläre Lernprozesse und Störungen des Nervensystems. |
@@ -543,16 +528,14 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | Q.4.3 | Inhaltsfeld Genetik und Evolution › Genetik menschlicher Erkrankungen | Stammbäume, Gentest, Beratung und Gentherapie. |
 | 12/13 | Q.4.4 | Inhaltsfeld Genetik und Evolution › Krebs | Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin. |
 | 12/13 | Q.4.8 | Inhaltsfeld Genetik und Evolution › Sozialverhalten der Primaten | Im Leistungskurs zusätzlich: Ursachen des Verhaltens und Fortpflanzungsverhalten. |
-| 12/13 | Q.4.9 | Inhaltsfeld Genetik und Evolution › Evolution und kulturelle Evolution des Menschen | Im Leistungskurs zusätzlich: Ursprung, Fossilien, Verbreitung, Werkzeuge und Sprache. |
 
-### Rheinland-Pfalz · Gymnasium (11)
+### Rheinland-Pfalz · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | TF1 | Themenfeld 1: Von den Sinnen zum Messen (biologischer Anteil) | Sinnesorgane und ihre Grenzen, Wahrnehmung im Gehirn und Gesunderhaltung der Sinne. |
 | 5/6 | TF4.2 | Themenfeld 4: Pflanzen – Tiere – Lebensräume › Nutz- und Haustiere, Züchtung und Schutz | Vom Wildtier zum Haustier, artgerechte Haltung und Verantwortung für die Natur. |
 | 7–10 | TF11 | Themenfeld 11: Biowissenschaften und Gesellschaft | Gentechnik, Gendiagnostik und Reproduktionsmedizin beurteilen. |
-| 7–10 | TF12 | Themenfeld 12: Biologische Anthropologie | Menschwerdung, Verhalten als Erbe der Evolution, kulturelle Evolution und Folgen menschlichen Handelns. |
 | 12/13 | LT1.W | Leitthema 1: Leben und Energie (Qualifikationsphase) › Wahlpflichtbausteine zu Leben und Energie | Zwei werden gewählt: Vielzeller, Mikroskopie, Chemie, Wasserhaushalt, Energiehaushalt, Atmung und Kreislauf, Ernährung, Sport, Mikroorganismen, Zellverfahren, Biotechnologie. |
 | 12/13 | LT2.W | Leitthema 2: Genetische Grundlagen des Lebens › Wahlpflichtbausteine zur Genetik | Zwei werden gewählt: Meilensteine, Züchtung, Gene und Umwelt, Entwicklung, Altern, Geschlecht, Fortpflanzung, Reproduktionsmedizin, Immunbiologie, Allergien, Diagnostik. |
 | 12/13 | LT3.3 | Leitthema 3: Entstehung und Entwicklung des Lebens › Verhalten als Ergebnis von Evolution – Verhaltensökologie | Anpassungswert, proximate und ultimate Erklärungen, Sozialverhalten von Primaten. Im Leistungsfach zusätzlich: Ursachen von Verhalten, kulturelle Evolution und Paarungsstrategien. |
@@ -561,7 +544,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LT5.3 | Leitthema 5: Informationsverarbeitung in Lebewesen › Leistungen des Gehirns – Wahrnehmung, Bewegung, Lernen | Sinnesorgan und Signalumwandlung, Muskulatur und Reflexe, Gehirn und Lernen. Im Leistungsfach zusätzlich: Sinneszelltypen, Lernen auf Zellebene, neurodegenerative Erkrankungen. |
 | 12/13 | LT5.W | Leitthema 5: Informationsverarbeitung in Lebewesen › Wahlpflichtbausteine zur Informationsverarbeitung | Zwei werden gewählt: Evolution, Stress, Emotionen, Schmerz, Sucht, Erkrankungen, Chronobiologie, Pflanzen und Einzeller, Sinnesleistungen, Sprache, Neuroethik, Psychoneuroimmunologie, Verhaltensforschung. |
 
-### Saarland · Gymnasium (35)
+### Saarland · Gymnasium (33)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -592,16 +575,14 @@ Alle Lernbereiche haben eine Simulation.
 | 9 | I.4 | Immunsystem – Unser Körper kann sich wehren › NW-Zweig: Allergien und Autoimmunerkrankungen | Fehlreaktionen des Immunsystems gegen harmlose Stoffe oder eigenes Gewebe. |
 | 10 | O.1 | Organspenden können Leben retten › Organ- und Gewebetransplantation | Voraussetzungen, Leben mit Spenderorgan und Entscheidung zum Spendeausweis. |
 | 10 | O.2 | Organspenden können Leben retten › Blutspende und Blutgruppen | Bedarf an Blutspenden und wer spenden kann. |
-| 10 | V.5 | Vererbung und Evolution › Evolution des Menschen | Stammesgeschichte des Menschen. |
 | 11 | Z.4 | Zytologie – Lebewesen bestehen aus Zellen › Stammzellen | Möglichkeiten und ethische Fragen der Stammzellforschung. |
 | 12 | G.4 | Genetik › Mutationen | Äußere Einflüsse und Arten der Genveränderung. Im Leistungskurs zusätzlich: unterschiedliche Folgen. |
 | 12 | S.4 | Stoffwechsel › Fotosynthese: Blatt und Reaktionen | Blatt und Chloroplast, Pigmente, Primär- und Sekundärreaktionen. Im Leistungskurs zusätzlich: räumlich getrennte CO₂-Fixierung. |
 | 13 | E.2 | Evolution › Koevolution und Verhalten | Wechselseitige Anpassung und Verhalten als Ergebnis der Evolution. |
-| 13 | E.4 | Evolution › Evolution des Menschen | Im Leistungskurs zusätzlich: Vergleich mit Menschenaffen und Stellung des Menschen. |
 | 13 | Inf.4 | Informationsverarbeitung in Lebewesen › Lernen und Erkrankungen | Im Leistungskurs zusätzlich: Wirkung des Lernens auf Synapsen und Krankheiten des Nervensystems. Fakultativ: Sucht, Emotionen und im Grundkurs auch Nervenkrankheiten. |
 | 13 | Inf.5 | Informationsverarbeitung in Lebewesen › Nerven- und Hormonsystem | Im Leistungskurs zusätzlich: vegetatives Nervensystem, Hormone und Stress. Im Grundkurs fakultativ: vegetatives Nervensystem. |
 
-### Sachsen-Anhalt · Gymnasium (19)
+### Sachsen-Anhalt · Gymnasium (18)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -623,15 +604,13 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | K4.2 | Von der Zelle zum Organismus II: Pflanze, Wasserhaushalt und Fotosynthese › Fotosynthese: Reaktionen | Chloroplast, Absorptions- und Wirkungsspektrum, Calvin-Zyklus, Blattfarbstoffe. Auf erhöhtem Niveau zusätzlich: Lichtsammelkomplex, Energiemodell, C4-Pflanzen. |
 | 11/12 | K5.3 | Vom Umweltfaktor zum Ökosystem – Variabilität und Angepasstheit › Populationsentwicklung (eA) | Nur eA: exponentielles und logistisches Wachstum, K- und r-Strategen, Wärmehaushalt der Tiere. |
 | 11/12 | K6.3 | Von der Entstehung des Lebens zur Biodiversität – Geschichte und Verwandtschaft › Fitness und Verhalten | Fitnesskonzept, Altruismus, Kosten-Nutzen, sexuelle Selektion und Koevolution. Auf erhöhtem Niveau zusätzlich: Klimaregeln. |
-| 11/12 | K6.4 | Von der Entstehung des Lebens zur Biodiversität – Geschichte und Verwandtschaft › Evolution des Menschen und Primatenverhalten (eA) | Nur eA: Fossilien, Ausbreitung, kulturelle Evolution und Sozialverhalten der Primaten. |
 
-### Schleswig-Holstein · Gymnasium (11)
+### Schleswig-Holstein · Gymnasium (9)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5–9 | A1.1 | Lebewesen bestehen aus Zellen › Kennzeichen des Lebendigen | Woran man Lebewesen erkennt. |
 | 5–9 | A2.8 | Der Mensch als Lebewesen › Ernährung und Suchtprävention | Gesunde Lebensweise, Ernährungsstörungen und Sucht. |
-| 5–9 | A3.4 | Vielfalt und Veränderung von Lebewesen › Stammesgeschichte des Menschen | Vereinfachter Stammbaum und Vorfahren des Menschen. |
 | 5–9 | A4.4 | Lebewesen in ihrer Umwelt › Klimawandel und Nachhaltigkeit | Folgen des Klimawandels und nachhaltiges Handeln. |
 | 10 | B1 | Evolutionstheorien und andere Erklärungsansätze | Naturwissenschaftliche Evolutionstheorie von anderen Deutungen abgrenzen; Fossilien als Belege. |
 | 10 | B2.3 | Vererbung: Meiose, Stammbäume und Gentechnik › Gentechnologie und Züchtung | Verfahren, Züchtung bei Tier und Pflanze sowie Bewertung. |
@@ -639,9 +618,8 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | IB1.3 | Inhaltsbereich 1: Leben und Energie › Lichtreaktionen und Calvin-Zyklus | Chloroplast, Pigmentspektren, Primär- und Sekundärreaktion, C4-Pflanzen, Chromatografie. |
 | 12/13 | IB2.3 | Inhaltsbereich 2: Informationsverarbeitung in Lebewesen › Sinneszellen, Hormone und Lernen | Rezeptorpotenzial, Hormonwirkung, neuronale Plastizität, Störungen und Messverfahren. |
 | 12/13 | IB4b.3 | Inhaltsbereich 4b: Entstehung und Entwicklung des Lebens › Verhalten und Primaten | Anpassungswert von Verhalten, Kosten und Nutzen, Sozialverhalten. |
-| 12/13 | IB4b.4 | Inhaltsbereich 4b: Entstehung und Entwicklung des Lebens › Evolution des Menschen | Fossilgeschichte, Ausbreitung und kulturelle Evolution. |
 
-### Thüringen · Gymnasium (13)
+### Thüringen · Gymnasium (12)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -655,7 +633,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.1.3.5 | Biologie des Menschen › Ausscheidung | Niere, Haut und Lunge als Ausscheidungsorgane. |
 | 10 | 2.3.1.1.5 | Genetik › Humangenetik | Erbkrankheiten, Stammbäume, Trisomie 21 und Pränataldiagnostik. |
 | 10 | 2.3.1.1.6 | Genetik › Gentechnik | Modellorganismen, Gentransfer (Insulin, Mais) und Bewertung. |
-| 10 | 2.3.1.2.3 | Evolution › Evolution des Menschen | Hominiden-Kladogramm, kulturelle Evolution und Widerlegung des Rassenbegriffs. |
 | 11/12 | 4.1.3.2 | Inhaltsbereich Lebewesen in ihrer Umwelt › Populationsökologie (eA) | Nur erhöhtes Niveau: Regulationsfaktoren, Wachstumsmodelle, r- und K-Strategie. |
 | 11/12 | 4.1.3.4 | Inhaltsbereich Lebewesen in ihrer Umwelt › Einfluss des Menschen und Exkursion | Ökosystemmanagement, Treibhauseffekt, Arterfassung. Im erhöhten Niveau zusätzlich: Stadtökologie, hormonartige Stoffe, ökologischer Fußabdruck. |
 

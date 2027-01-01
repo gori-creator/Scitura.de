@@ -654,8 +654,9 @@
             "de": "Vorkommen und Ausbreitung der Hominiden, Entwicklung zum Homo sapiens, Neandertaler und kulturelle Evolution.",
             "en": "Occurrence and spread of hominids, development towards Homo sapiens, Neanderthals and cultural evolution."
           },
-          "simulations": [],
-          "luecke": "Evolution des Menschen"
+          "simulations": [
+            "evolution-mensch"
+          ]
         }
       ],
       "note": {
@@ -1076,8 +1077,9 @@
                 "de": "Nur im Leistungskurs: Fossilgeschichte, Ausbreitung des Homo sapiens und kulturelle Evolution.",
                 "en": "Advanced course only: fossil record, spread of Homo sapiens and cultural evolution."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

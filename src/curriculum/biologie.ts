@@ -574,6 +574,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('arten', L('Arten und Verwandtschaft', 'Species and relationships'), [
+          // Nr. 31
+          {
+            id: 'evolution-mensch',
+            status: 'ready',
+            slug: L('evolution-des-menschen', 'human-evolution'),
+            title: L('Evolution des Menschen', 'Human evolution'),
+            summary: L(
+              'Reise durch sieben Millionen Jahre: Welche Arten lebten nebeneinander? Vergleiche Schädel, Becken und Füße, folge Homo sapiens um die Welt und vergleiche DNA. Mit Aufgaben.',
+              'Travel through seven million years: which species lived side by side? Compare skulls, pelvises and feet, follow Homo sapiens around the world and compare DNA. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Evolution des Menschen', 'Menschwerdung', 'Hominisation', 'Homininen', 'Australopithecus', 'Lucy', 'Homo erectus', 'Neandertaler', 'Homo sapiens', 'Schädel', 'Gehirnvolumen', 'aufrechter Gang', 'Fossilien', 'Schimpanse', 'Ausbreitung', 'Out of Africa', 'Beringia', 'DNA-Vergleich', 'kulturelle Evolution', 'Steinwerkzeug'],
+              ['human evolution', 'hominins', 'Australopithecus', 'Lucy', 'Homo erectus', 'Neanderthal', 'Homo sapiens', 'skull', 'brain volume', 'bipedalism', 'walking upright', 'fossils', 'chimpanzee', 'dispersal', 'out of Africa', 'Beringia', 'DNA comparison', 'cultural evolution', 'stone tools'],
+            ),
+          },
           // Nr. 26
           {
             id: 'artbildung',
