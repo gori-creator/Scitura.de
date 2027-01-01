@@ -29,7 +29,7 @@ export default defineSimulation({
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
   animated: true,
   animatedIf: (v) => v.mode === 'atmung' || v.mode === 'frosch',
-  images: Object.fromEntries(ANIMALS.map((k) => [k, `${k}.webp`])),
+  images: Object.fromEntries([...ANIMALS, 'igeljunge', 'feuersalamander', 'ringelnatter'].map((k) => [k, `${k}.webp`])),
   params: [
     {
       key: 'mode',

@@ -1,6 +1,6 @@
 /** Namen und Texte zu Klassen, Tieren und Merkmalen. */
 import { L, type BiText } from '../../../sim-core/bio';
-import type { Animal, Cls, Part, Stage } from './model';
+import type { Animal, AnyAnimal, Cls, Part, Stage } from './model';
 
 export const CLASS_NAMES: Record<Cls, BiText> = {
   f: L('Fische', 'Fish'),
@@ -9,7 +9,9 @@ export const CLASS_NAMES: Record<Cls, BiText> = {
   v: L('Vögel', 'Birds'),
   s: L('Säugetiere', 'Mammals'),
 };
-export const ANIMAL_NAMES: Record<Animal, BiText> = {
+export const ANIMAL_NAMES: Record<AnyAnimal, BiText> = {
+  feuersalamander: L('Feuersalamander', 'Fire salamander'),
+  ringelnatter: L('Ringelnatter', 'Grass snake'),
   forelle: L('Bachforelle', 'Brown trout'),
   grasfrosch: L('Grasfrosch', 'Common frog'),
   zauneidechse: L('Zauneidechse', 'Sand lizard'),

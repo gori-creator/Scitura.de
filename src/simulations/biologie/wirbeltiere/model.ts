@@ -6,7 +6,10 @@ export type Cls = (typeof CLASSES)[number];
 
 export const ANIMALS = ['forelle', 'grasfrosch', 'zauneidechse', 'amsel', 'hund', 'fledermaus', 'hai', 'pinguin', 'delfin', 'strauss', 'igel', 'schnabeltier'] as const;
 export type Animal = (typeof ANIMALS)[number];
-export const CLASS_OF: Record<Animal, Cls> = { forelle: 'f', hai: 'f', grasfrosch: 'a', zauneidechse: 'r', amsel: 'v', pinguin: 'v', strauss: 'v', hund: 's', fledermaus: 's', delfin: 's', igel: 's', schnabeltier: 's' };
+/** nur in den Übungsaufgaben */
+export const EXTRA = ['feuersalamander', 'ringelnatter'] as const;
+export type AnyAnimal = Animal | (typeof EXTRA)[number];
+export const CLASS_OF: Record<AnyAnimal, Cls> = { feuersalamander: 'a', ringelnatter: 'r', forelle: 'f', hai: 'f', grasfrosch: 'a', zauneidechse: 'r', amsel: 'v', pinguin: 'v', strauss: 'v', hund: 's', fledermaus: 's', delfin: 's', igel: 's', schnabeltier: 's' };
 
 const isClass = (s: string | undefined): s is Cls => !!s && (CLASSES as readonly string[]).includes(s);
 export const answer = (zu: string, i: number): Cls | null => (isClass(zu[i]) ? zu[i] : null);

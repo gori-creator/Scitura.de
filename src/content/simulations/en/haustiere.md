@@ -42,7 +42,6 @@ Breeding is useful to people but can harm animals. Very short legs or very high 
 ## Limits of the model
 
 - The dogs are photos of one dog whose legs are stretched or compressed. The percentages and the spread within a litter are **model values**. Real breeding usually takes longer, and features depend on many genes.
-- The wild animals are drawn as **silhouettes**.
 - It is not known exactly when animals became domestic. Striped bars show earlier, uncertain dates.
 - For milk only the values for 1950 and 2023 are measured. The line in between is simplified.
 - Wild hens do not lay the same number of eggs every year. 20 is a guide value.

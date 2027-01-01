@@ -9055,7 +9055,7 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung.  Neue Wün
 | `verhalten` | `amsel` | `src/assets/sims/verhalten/amsel.webp` (aus `artbildung/amsel.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `ball` | `src/assets/sims/verhalten/ball.webp` (aus `schiefer-wurf/ball.webp`) | 256 × 256 | Prägung | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `blaumeise` | `src/assets/sims/verhalten/blaumeise.webp` (aus `nahrungsnetz/blaumeise.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
-| `verhalten` | `ente-weibchen` | `src/assets/sims/verhalten/ente-weibchen.webp` (aus `oekologische-nische/stockente.webp`, umgefärbt: braunes Gefieder wie beim Weibchen) | 384 × 384 | Prägung, Angeboren oder erlernt? | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `ente-weibchen` | `src/assets/sims/verhalten/ente-weibchen.webp` (Prompt: Paket P53-I) | 384 × 384 | Prägung, Angeboren oder erlernt? | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `honigbiene` | `src/assets/sims/verhalten/honigbiene.webp` (aus `biodiversitaet/honigbiene.webp`) | 768 × 512 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `hund` | `src/assets/sims/verhalten/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Glocke und Futter, Angeboren oder erlernt? | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `katze` | `src/assets/sims/verhalten/katze.webp` (aus `entscheidungsbaum/katze.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
@@ -9064,6 +9064,9 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung.  Neue Wün
 | `verhalten` | `schnecke` | `src/assets/sims/verhalten/schnecke.webp` (aus `biodiversitaet/schnecke.webp`) | 384 × 384 | Kosten und Nutzen | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `spinne` | `src/assets/sims/verhalten/spinne.webp` (aus `biodiversitaet/spinne.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `walnuss` | `src/assets/sims/verhalten/walnuss.webp` (aus `hebelgesetz/walnuss.webp`, verkleinert) | 352 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `eichhoernchen` | `src/assets/sims/verhalten/eichhoernchen.webp` (Prompt: Paket P53-I) | 384 × 384 | siehe Code | Zeichnung oder Name als Text |
+| `verhalten` | `entenkueken` | `src/assets/sims/verhalten/entenkueken.webp` (Prompt: Paket P53-I) | 384 × 384 | siehe Code | Zeichnung oder Name als Text |
+| `verhalten` | `moewenkueken` | `src/assets/sims/verhalten/moewenkueken.webp` (Prompt: Paket P53-I) | 384 × 384 | siehe Code | Zeichnung oder Name als Text |
 
 ## Biologie: Die fünf Wirbeltierklassen (`wirbeltiere`, 01.01.2027)
 
@@ -9083,6 +9086,9 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Der Pingui
 | `wirbeltiere` | `schnabeltier` | `src/assets/sims/wirbeltiere/schnabeltier.webp` (aus `entscheidungsbaum/schnabeltier.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
 | `wirbeltiere` | `strauss` | `src/assets/sims/wirbeltiere/strauss.webp` (aus `entscheidungsbaum/strauss.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
 | `wirbeltiere` | `zauneidechse` | `src/assets/sims/wirbeltiere/zauneidechse.webp` (aus `bestimmen/zauneidechse.webp`) | 800 × 400 | alle Ansichten außer Frosch | Name als Text |
+| `wirbeltiere` | `feuersalamander` | `src/assets/sims/wirbeltiere/feuersalamander.webp` (Prompt: Paket P53-I) | 384 × 384 | siehe Code | Zeichnung oder Name als Text |
+| `wirbeltiere` | `igeljunge` | `src/assets/sims/wirbeltiere/igeljunge.webp` (Prompt: Paket P53-N) | 384 × 384 | siehe Code | Zeichnung oder Name als Text |
+| `wirbeltiere` | `ringelnatter` | `src/assets/sims/wirbeltiere/ringelnatter.webp` (Prompt: Paket P53-N) | 384 × 384 | siehe Code | Zeichnung oder Name als Text |
 
 ## Biologie: Angepasst an Kälte, Wüste und Wasser (`angepasstheit`, 01.01.2027)
 
@@ -9099,6 +9105,13 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die beiden
 | `angepasstheit` | `winterlandschaft` | `src/assets/sims/angepasstheit/winterlandschaft.webp` (aus `solarzelle/winterlandschaft.webp`) | 1000 × 563 | Durch den Winter, Winterschlaf, Groß oder klein? | Name als Text |
 | `angepasstheit` | `wueste` | `src/assets/sims/angepasstheit/wueste.webp` (aus `treibhauseffekt/wueste.webp`) | 1000 × 750 | Wasser sparen, Aufgaben | Name als Text |
 | `angepasstheit` | `zauneidechse` | `src/assets/sims/angepasstheit/zauneidechse.webp` (aus `wirbeltiere/zauneidechse.webp`) | 800 × 400 | Durch den Winter, Aufgaben | Name als Text |
+| `angepasstheit` | `dromedar` | `src/assets/sims/angepasstheit/dromedar.webp` (Prompt: Paket P53-I) | 640 × 640 | siehe Code | Zeichnung oder Name als Text |
+| `angepasstheit` | `eichhoernchen` | `src/assets/sims/angepasstheit/eichhoernchen.webp` (Prompt: Paket P53-I) | 384 × 384 | siehe Code | Zeichnung oder Name als Text |
+| `angepasstheit` | `galapagospinguin` | `src/assets/sims/angepasstheit/galapagospinguin.webp` (Prompt: Paket P53-J) | 250 × 353 | siehe Code | Zeichnung oder Name als Text |
+| `angepasstheit` | `humboldtpinguin` | `src/assets/sims/angepasstheit/humboldtpinguin.webp` (Prompt: Paket P53-J) | 240 × 353 | siehe Code | Zeichnung oder Name als Text |
+| `angepasstheit` | `igel-schlafend` | `src/assets/sims/angepasstheit/igel-schlafend.webp` (Prompt: Paket P53-N) | 384 × 384 | siehe Code | Zeichnung oder Name als Text |
+| `angepasstheit` | `koenigspinguin` | `src/assets/sims/angepasstheit/koenigspinguin.webp` (Prompt: Paket P53-J) | 205 × 353 | siehe Code | Zeichnung oder Name als Text |
+| `angepasstheit` | `magellanpinguin` | `src/assets/sims/angepasstheit/magellanpinguin.webp` (Prompt: Paket P53-J) | 237 × 353 | siehe Code | Zeichnung oder Name als Text |
 
 ## Biologie: Gehirn und Lernen (`gehirn-lernen`, 01.01.2027)
 
@@ -9112,9 +9125,10 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Bil
 | `gehirn-lernen` | `hand-haelt` | `src/assets/sims/gehirn-lernen/hand-haelt.webp` (aus `freier-fall/hand-haelt.webp`) | 640 × 384 | Reaktionstest | Name als Text |
 | `gehirn-lernen` | `hand-offen` | `src/assets/sims/gehirn-lernen/hand-offen.webp` (aus `freier-fall/hand-offen.webp`) | 640 × 384 | Reaktionstest | Name als Text |
 | `gehirn-lernen` | `landkarte` | `src/assets/sims/gehirn-lernen/landkarte.webp` (aus `graphen/landkarte.webp`) | 360 × 360 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
-| `gehirn-lernen` | `luftballon` | `src/assets/sims/gehirn-lernen/luftballon.webp` (aus `ladungen-coulomb/luftballon.webp`) | 240 × 300 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
 | `gehirn-lernen` | `trompete` | `src/assets/sims/gehirn-lernen/trompete.webp` (aus `rotationskoerper/trompete.webp`) | 360 × 125 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
 | `gehirn-lernen` | `vogelfeder` | `src/assets/sims/gehirn-lernen/vogelfeder.webp` (aus `kleine-schritte/vogelfeder.webp`) | 360 × 135 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+| `gehirn-lernen` | `reflexhammer` | `src/assets/sims/gehirn-lernen/reflexhammer.webp` (Prompt: Paket P53-K) | 640 × 256 | siehe Code | Zeichnung oder Name als Text |
+| `gehirn-lernen` | `schlafmaske` | `src/assets/sims/gehirn-lernen/schlafmaske.webp` (Prompt: Paket P53-J) | 384 × 384 | siehe Code | Zeichnung oder Name als Text |
 
 ## Biologie: Hormone und Stress (`stress-hormone`, 01.01.2027)
 
@@ -9130,14 +9144,14 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. `koerper` 
 
 ## Biologie: Vom Wolf zum Hund: Züchtung (`haustiere`, 01.01.2027)
 
-Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die sechs Wildtiere sind Schattenrisse aus den eigenen Fotos mit ergänzten Hörnern, Ohren und Schwänzen. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 232.
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 232.
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
-| `haustiere` | `auerochse` | `src/assets/sims/haustiere/auerochse.webp` (aus `Schattenriss, aus rind`) | 375 × 327 | Wildtier und Haustier | Name als Text |
-| `haustiere` | `bezoarziege` | `src/assets/sims/haustiere/bezoarziege.webp` (aus `Schattenriss, aus ziege`) | 408 × 485 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `auerochse` | `src/assets/sims/haustiere/auerochse.webp` (Prompt: Paket P53-K) | 512 × 448 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `bezoarziege` | `src/assets/sims/haustiere/bezoarziege.webp` (Prompt: Paket P53-K) | 448 × 512 | Wildtier und Haustier | Name als Text |
 | `haustiere` | `dackel` | `src/assets/sims/haustiere/dackel.webp` (aus `artbildung/dackel.webp`) | 512 × 384 | Übungsaufgabe Zuchtziele | Name als Text |
-| `haustiere` | `falbkatze` | `src/assets/sims/haustiere/falbkatze.webp` (aus `Schattenriss, aus katze`) | 366 × 251 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `falbkatze` | `src/assets/sims/haustiere/falbkatze.webp` (Prompt: Paket P53-K) | 512 × 384 | Wildtier und Haustier | Name als Text |
 | `haustiere` | `hund-dunkel` | `src/assets/sims/haustiere/hund-dunkel.webp` (aus `verhalten/hund.webp, umgefärbt`) | 384 × 384 | Hunde züchten, Aufgaben | Name als Text |
 | `haustiere` | `hund-hell` | `src/assets/sims/haustiere/hund-hell.webp` (aus `verhalten/hund.webp, umgefärbt`) | 384 × 384 | Hunde züchten, Aufgaben | Name als Text |
 | `haustiere` | `hund` | `src/assets/sims/haustiere/hund.webp` (aus `verhalten/hund.webp`) | 384 × 384 | Hunde züchten, Wildtier und Haustier, Seit wann, Aufgaben | Name als Text |
@@ -9145,9 +9159,9 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die sechs 
 | `haustiere` | `pferd` | `src/assets/sims/haustiere/pferd.webp` (aus `artbildung/pferd.webp`) | 512 × 384 | Wildtier und Haustier | Name als Text |
 | `haustiere` | `rind` | `src/assets/sims/haustiere/rind.webp` (aus `treibhauseffekt/kuh.webp`) | 384 × 384 | Wildtier und Haustier, Seit wann, Milch | Name als Text |
 | `haustiere` | `schwein` | `src/assets/sims/haustiere/schwein.webp` (aus `fette/schwein.webp`) | 384 × 384 | Wildtier und Haustier | Name als Text |
-| `haustiere` | `wildpferd` | `src/assets/sims/haustiere/wildpferd.webp` (aus `Schattenriss, aus pferd`) | 405 × 365 | Wildtier und Haustier | Name als Text |
-| `haustiere` | `wildschwein` | `src/assets/sims/haustiere/wildschwein.webp` (aus `Schattenriss, aus schwein`) | 381 × 241 | Wildtier und Haustier | Name als Text |
-| `haustiere` | `wolf` | `src/assets/sims/haustiere/wolf.webp` (aus `Schattenriss, aus hund`) | 367 × 287 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `wildpferd` | `src/assets/sims/haustiere/wildpferd.webp` (Prompt: Paket P53-L) | 512 × 448 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `wildschwein` | `src/assets/sims/haustiere/wildschwein.webp` (Prompt: Paket P53-K) | 512 × 384 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `wolf` | `src/assets/sims/haustiere/wolf.webp` (Prompt: Paket P53-K) | 512 × 384 | Wildtier und Haustier | Name als Text |
 | `haustiere` | `ziege` | `src/assets/sims/haustiere/ziege.webp` (aus `ziegenproblem/ziege.webp`) | 500 × 500 | Wildtier und Haustier | Name als Text |
 
 ## Biologie: Was lebt? Kennzeichen des Lebendigen (`kennzeichen-lebendiges`, 01.01.2027)

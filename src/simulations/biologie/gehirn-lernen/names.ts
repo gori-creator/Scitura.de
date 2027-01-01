@@ -27,7 +27,7 @@ export const ACT: Record<Act, BiText> = {
   planen: L('Einen Weg planen', 'Plan a route'),
   atmen: L('Im Schlaf atmen', 'Breathe while asleep'),
 };
-export const ACT_PIC: Record<Act, string> = { lesen: 'buch', musik: 'trompete', schuss: 'fussball', fuehlen: 'vogelfeder', rad: 'fahrrad', planen: 'landkarte', atmen: 'luftballon' };
+export const ACT_PIC: Record<Act, string> = { lesen: 'buch', musik: 'trompete', schuss: 'fussball', fuehlen: 'vogelfeder', rad: 'fahrrad', planen: 'landkarte', atmen: 'schlafmaske' };
 export const WAY: Record<Way, BiText> = { reflex: L('Kniesehnenreflex', 'Knee-jerk reflex'), bewusst: L('Bewusste Reaktion', 'Conscious reaction') };
 export const STEP: Record<Way, Partial<Record<StepKey, BiText>>> = {
   reflex: {

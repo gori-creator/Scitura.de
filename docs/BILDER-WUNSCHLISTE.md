@@ -652,7 +652,7 @@ Zahlenstrahl, Plättchen, Tabellen und Diagramme zeichnet die Simulation selbst;
 | 6 | `tauchmaske.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | eingebaut |
 | 7 | `hoehenmesser.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | eingebaut |
 | 8 | `sanduhr.webp` | 512 × 384 | transparent | vorzeichenregeln | – | entfällt |
-| 9 | `glasaufzug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 9 | `glasaufzug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | eingebaut |
 | 10 | `kontoauszug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | übernommen aus `synchronisation/kontoauszug.webp` |
 
 Nr. 10 ist dasselbe Motiv wie das schon bestellte `kontoauszug.webp` (`synchronisation`, `binaer-rechnen`): ist eines davon geliefert, hierher kopieren statt neu erzeugen.
@@ -2077,7 +2077,7 @@ Pendel, Spuren, Karten, Diagramme und Zahlen zeichnet die Simulation selbst; die
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `doppelpendel.webp` | 512 × 384 | transparent | doppelpendel | hoch | offen |
+| 1 | `doppelpendel.webp` | 512 × 384 | transparent | doppelpendel | hoch | eingebaut |
 | 2 | `metronom.webp` | 384 × 512 | transparent | doppelpendel | hoch | eingebaut |
 | 3 | `standuhr.webp` | 384 × 512 | transparent | doppelpendel | mittel | eingebaut |
 | 4 | `billardtisch.webp` | 512 × 384 | transparent | doppelpendel | hoch | eingebaut |
@@ -5394,7 +5394,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 |---|---|---|---|---|---|---|
 | 1 | `kilometerzaehler.webp` | 512 × 384 | transparent | binaer-rechnen | hoch | eingebaut |
 | 2 | `kontoauszug.webp` | 512 × 384 | transparent | binaer-rechnen | hoch | übernommen aus `synchronisation/kontoauszug.webp` |
-| 3 | `punktezaehler.webp` | 512 × 384 | transparent | binaer-rechnen | mittel | offen |
+| 3 | `punktezaehler.webp` | 512 × 384 | transparent | binaer-rechnen | mittel | eingebaut |
 
 ### Wo und warum
 
