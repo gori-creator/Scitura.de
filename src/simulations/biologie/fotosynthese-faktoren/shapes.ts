@@ -74,8 +74,23 @@ export function drawSky(v: PanelView, r: Rect, light: number, sunX: number, sunY
 /** Blatt (Foto oder gezeichnet), Mitte (x, y), Breite w; Stiel links unten */
 export function drawLeaf(v: PanelView, x: number, y: number, w: number, kind: LeafId, light = 1): void {
   const g = v.g;
+  const own = v.image(kind === 'sonne' ? 'sunLeaf' : 'shadeLeaf');
   const img = v.image('leaf');
   g.save();
+  if (own && own.width > 0) {
+    // Fotos 512 × 384, Blatt senkrecht (Stiel unten): schräg gelegt; Sonnenblatt kleiner als Schattenblatt
+    const [sx, sw] = kind === 'sonne' ? [148, 216] : [140, 233];
+    const k = own.width / 512;
+    const s = (w * (kind === 'sonne' ? 0.86 : 0.96)) / 353;
+    g.translate(x, y);
+    g.rotate(1.05);
+    g.shadowColor = 'rgba(0,0,0,0.25)';
+    g.shadowBlur = 10;
+    g.shadowOffsetY = 4;
+    g.drawImage(own, sx * k, 16 * k, sw * k, 353 * k, (-sw * s) / 2, (-353 * s) / 2, sw * s, 353 * s);
+    g.restore();
+    return;
+  }
   if (img) {
     const s = w * (384 / 367);
     g.shadowColor = 'rgba(0,0,0,0.25)';

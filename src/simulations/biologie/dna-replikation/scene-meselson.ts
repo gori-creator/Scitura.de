@@ -1,6 +1,6 @@
 /** Ansicht „Meselson und Stahl“: Banden im Dichtegradienten, Vorhersagen dreier Modelle. */
 import { mixColor, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, label, paragraph, type BioView } from '../../../sim-core/bio';
+import { card, cardTitle, label, measure, paragraph, type BioView } from '../../../sim-core/bio';
 import { dnaColors, rod, type DnaColors } from './common';
 import { bands, molecules, type CopyModel, type Duplex } from './model';
 
@@ -129,7 +129,9 @@ export function drawMeselsonView(v: BioView, r: Rect, s: MeselsonState): void {
     label(v, narrow ? `G${i}` : T(`Gen. ${i}`, `gen. ${i}`), x, ty + th + 14, { size: narrow ? 12 : 12.5, weight: i === s.g ? 800 : 500, align: 'center' });
     if (i === s.g && !narrow) {
       const txt = s.hide ? '?' : bands('semi', i).map((b) => percent(v, b.share)).join(' + ');
-      label(v, txt, x, ty + th + 34, { size: 12.5, align: 'center', weight: 700 });
+      // bei der letzten Röhre nach innen rücken, sonst ragt der Text über den Kartenrand
+      const tx = Math.min(x, obs.x + obs.w - 10 - measure(v, txt, 12.5, 700) / 2);
+      label(v, txt, tx, ty + th + 34, { size: 12.5, align: 'center', weight: 700 });
     }
     v.hit(`gen${i}`, { x: x - step / 2, y: ty - 8, w: step, h: th + 30 }, T(`Generation ${i}`, `generation ${i}`));
   }
@@ -160,12 +162,23 @@ export function drawMeselsonView(v: BioView, r: Rect, s: MeselsonState): void {
   const legendH = 24;
   const textH = narrow ? 0 : 22;
   const areaH = mol.y + mol.h - y0 - legendH - textH - 4;
+  // rechts daneben die Zentrifuge, wenn die Karte breit genug ist
+  const pic = !narrow && areaH >= 56 ? v.image('centrifuge') : null;
+  let pw = 0;
+  if (pic && pic.width > 0) {
+    // Ausschnitt ohne durchsichtigen Rand: 274 × 353 von 512 × 384
+    const ph = Math.min(120, areaH + 8);
+    pw = ph * (274 / 353) + 12;
+    const k = pic.width / 512;
+    v.g.drawImage(pic, 119 * k, 16 * k, 274 * k, 353 * k, mol.x + mol.w - pw - 6, y0 + (areaH - ph) / 2, pw - 12, ph);
+  }
+  const molW = mol.w - pw;
   if (s.hide) {
-    paragraph(v, T('Wie sehen die Moleküle aus? Vergleiche die Banden und entscheide, welches Modell zur Messung passt.', 'What do the molecules look like? Compare the bands and decide which model fits the measurement.'), mol.x + 14, y0 + 6, mol.w - 28, { size: 14, maxH: areaH });
+    paragraph(v, T('Wie sehen die Moleküle aus? Vergleiche die Banden und entscheide, welches Modell zur Messung passt.', 'What do the molecules look like? Compare the bands and decide which model fits the measurement.'), mol.x + 14, y0 + 6, molW - 28, { size: 14, maxH: areaH });
   } else {
     const cols = list.length <= 2 ? list.length : narrow ? 4 : list.length <= 8 ? list.length : 8;
     const rows = Math.ceil(list.length / cols);
-    const cw = (mol.w - 24) / cols;
+    const cw = (molW - 24) / cols;
     const ch = areaH / rows;
     const len = Math.min(180, cw - 12);
     const amp = Math.max(2.5, Math.min(18, ch * 0.32));

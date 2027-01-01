@@ -1,5 +1,5 @@
 /** Ansicht „Lungenvolumen“: Spirometerkurve mit Atemzugvolumen, Reserven, Vital- und Restvolumen. */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
 import { reserves, spiroAt, spiroDuration, TOTAL, VITAL, VOL } from './model';
 
@@ -131,6 +131,9 @@ export function drawVolume(v: PanelView, r: Rect, s: SpiroState): void {
   card(v, main, v.th.series[1]);
   clipTo(v, main, () => {
     const y = cardTitle(v, main, v.tr('vTitle'), v.th.series[1]!);
+    // Foto eines Spirometers rechts neben der Überschrift
+    const device = v.image('spirometer');
+    if (device && main.w >= 300) drawImageFit(v.g, device, { x: main.x + main.w - 78, y: main.y + 4, w: 70, h: 52 });
     label(v, v.tr('axL'), main.x + inner, y + 4, { size: 12, color: v.th.muted });
     const bracket = f.narrow ? 0 : 62;
     const plot: Rect = { x: main.x + 34, y: y + 18, w: main.w - 34 - 14 - bracket, h: main.y + main.h - 40 - y - 18 };

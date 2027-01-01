@@ -135,6 +135,11 @@ export default defineSimulation({
     cucumber: 'gurke.webp',
     bag: 'infusionsbeutel.webp',
     sea: 'meer.webp',
+    cherry: 'kirsche.webp',
+    cherrySplit: 'kirsche-geplatzt.webp',
+    saladFresh: 'salat-frisch.webp',
+    saladLimp: 'salat-schlaff.webp',
+    onion: 'zwiebel-rot.webp',
   },
 
   mount(ctx) {

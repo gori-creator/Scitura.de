@@ -129,6 +129,22 @@ export interface DrugState {
   g: DrugId;
 }
 
+/** Pflanze, aus der der Stoff stammt (Schlüssel = Stoff); ohne Foto oder Platz entfällt sie */
+function sourcePhoto(v: PanelView, id: DrugId, r: Rect): void {
+  if (id !== 'curare' && id !== 'nikotin' && id !== 'atropin') return;
+  const img = v.image(id);
+  // Pflanze links, Name rechts daneben
+  const h = Math.min(r.h, r.w * 0.6, 130);
+  if (!img || img.width <= 0 || h < 48) return;
+  const names = { curare: ['Curare-Liane', 'curare vine'], nikotin: ['Tabakblatt', 'tobacco leaf'], atropin: ['Tollkirsche', 'deadly nightshade'] } as const;
+  const name = names[id][v.lang === 'de' ? 0 : 1];
+  const w = (h * img.width) / img.height;
+  const x = r.x + (r.w - w - 8 - measure(v, name, 12.5)) / 2;
+  const y = r.y + (r.h - h) / 2;
+  v.g.drawImage(img, x, y, w, h);
+  label(v, name, x + w + 8, y + h / 2, { size: 12.5, color: v.th.muted });
+}
+
 export function drawDrugs(v: PanelView, r: Rect, s: DrugState): void {
   const { pic, info, narrow, inner } = split(r, 0.45);
   const d = DRUG[s.g];
@@ -168,6 +184,7 @@ export function drawDrugs(v: PanelView, r: Rect, s: DrugState): void {
     }
     y += paragraph(v, v.tr(`gw_${s.g}`), x, y, w, { size: 13.5, maxH: bottom - y - oh - 20 }) + 6;
     const oy = Math.max(y, bottom - oh - 20);
+    sourcePhoto(v, s.g, { x, y, w, h: oy - y - 4 });
     label(v, v.tr(`go_${s.g}`), x, oy + 8, { size: fit(v, v.tr(`go_${s.g}`), 13.5, w, 700), weight: 700, color: s.g === 'ohne' ? undefined : c });
     const box: Rect = { x, y: oy + 18, w, h: oh };
     if (d.organ === 'auge') drawEye(v, box, 1);

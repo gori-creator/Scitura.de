@@ -1,5 +1,5 @@
 /** Ansichten „Formen der Selektion“ (Schnabelhöhe) und „Zufall“ (Gendrift auf sechs Inseln). */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, chart, chip, clipTo, curve, frame, label, legend, lineIcon, paragraph, type PanelView } from '../../../sim-core/bio';
 import { mixColor } from '../../../sim-core/chem';
 import { darkColor, drawFinch, lightColor } from './draw';
@@ -77,7 +77,11 @@ export function drawForms(v: PanelView, r: Rect, s: FormState): void {
   card(v, row, c);
   const st = stats(distribution(s.f, s.st, v.hide ? 0 : s.gen));
   clipTo(v, row, () => {
-    const yt = cardTitle(v, row, `${v.tr('gen', { n: v.hide ? 0 : Math.floor(s.gen) })}: ${v.tr('beakMean', { n: v.fmt.num(st.mean, 1) })}`, c, v.tr('gen', { n: v.hide ? 0 : Math.floor(s.gen) }));
+    const title = `${v.tr('gen', { n: v.hide ? 0 : Math.floor(s.gen) })}: ${v.tr('beakMean', { n: v.fmt.num(st.mean, 1) })}`;
+    const yt = cardTitle(v, row, title, c, v.tr('gen', { n: v.hide ? 0 : Math.floor(s.gen) }));
+    // Foto eines Grundfinken rechts neben der Überschrift, wenn dort Platz ist
+    const finch = v.image('finch');
+    if (finch && !narrow && row.w >= 520) drawImageFit(v.g, finch, { x: row.x + row.w - 100, y: row.y + 4, w: 88, h: 66 });
     const cw = row.w / 3;
     ([['small', 0.05], ['mid', 0.45], ['big', 0.95]] as const).forEach(([k, beak], i) => {
       const share = st[k];

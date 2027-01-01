@@ -5,6 +5,36 @@ import type { PanelView } from '../../../sim-core/bio';
 export const preyColor = (v: PanelView): string => v.th.series[0]!;
 export const foxColor = (v: PanelView): string => v.th.series[1]!;
 
+export type Photo = CanvasImageSource & { width: number; height: number };
+
+/**
+ * Tierfotos (512 × 384, Blick nach links) einmal auf den Ausschnitt mit dem Tier
+ * verkleinern, damit viele kleine Tiere flüssig bleiben.
+ */
+const CROP = { hare: [97, 16, 319, 353], fox: [22, 16, 469, 353] } as const;
+const sprites = new WeakMap<object, HTMLCanvasElement>();
+
+/** Foto eines Tieres zeichnen: Füße auf y = 0,58, `w` = Breite in halben Körperlängen */
+function photoAnimal(g: CanvasRenderingContext2D, img: Photo, kind: keyof typeof CROP, w: number): boolean {
+  const [sx, sy, sw, sh] = CROP[kind];
+  let c = sprites.get(img);
+  if (!c) {
+    c = document.createElement('canvas');
+    c.width = 192;
+    c.height = Math.round((192 * sh) / sw);
+    const cg = c.getContext('2d');
+    if (!cg) return false;
+    const k = img.width / 512;
+    cg.imageSmoothingQuality = 'high';
+    cg.drawImage(img, sx * k, sy * k, sw * k, sh * k, 0, 0, c.width, c.height);
+    sprites.set(img, c);
+  }
+  const h = (w * sh) / sw;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(c, -w / 2, 0.58 - h, w, h);
+  return true;
+}
+
 function begin(g: CanvasRenderingContext2D, x: number, y: number, s: number, dir: number, alpha: number): void {
   g.save();
   g.translate(x, y);
@@ -24,10 +54,15 @@ function shadow(g: CanvasRenderingContext2D, w: number): void {
 }
 
 /** Hase von der Seite, Blick nach links; s = halbe Länge. `hop` 0…1 streckt ihn im Sprung. */
-export function drawHare(g: CanvasRenderingContext2D, x: number, y: number, s: number, dir: 1 | -1 = 1, hop = 0, winter = false, alpha = 1): void {
+export function drawHare(g: CanvasRenderingContext2D, x: number, y: number, s: number, dir: 1 | -1 = 1, hop = 0, winter = false, alpha = 1, photo: Photo | null = null): void {
   begin(g, x, y, s, dir, alpha);
   shadow(g, 0.72);
   g.translate(0, -hop * 0.28);
+  // Foto nur für den Feldhasen; der weiße Winterhase bleibt gezeichnet
+  if (photo && !winter && photoAnimal(g, photo, 'hare', 1.34)) {
+    g.restore();
+    return;
+  }
   const fur = winter ? '#f3f1ec' : '#a27b52';
   const dark = winter ? '#cfcbc3' : '#7d5b3a';
   const pale = winter ? '#ffffff' : '#ecdcc2';
@@ -83,9 +118,17 @@ export function drawHare(g: CanvasRenderingContext2D, x: number, y: number, s: n
 }
 
 /** Fuchs von der Seite, Blick nach links; `step` ist die Phase der Schritte */
-export function drawFox(g: CanvasRenderingContext2D, x: number, y: number, s: number, dir: 1 | -1 = 1, step = 0, alpha = 1): void {
+export function drawFox(g: CanvasRenderingContext2D, x: number, y: number, s: number, dir: 1 | -1 = 1, step = 0, alpha = 1, photo: Photo | null = null): void {
   begin(g, x, y, s, dir, alpha);
   shadow(g, 0.7);
+  if (photo) {
+    // leichtes Wippen beim Laufen
+    g.translate(0, -Math.abs(Math.sin(step)) * 0.05);
+    if (photoAnimal(g, photo, 'fox', 2.05)) {
+      g.restore();
+      return;
+    }
+  }
   const fur = '#c9622b';
   const deep = '#9f4519';
   const sock = '#2f211b';

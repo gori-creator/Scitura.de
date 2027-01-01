@@ -93,7 +93,16 @@ function specimenIcon(v: BioView, id: SpecimenId, box: Rect): void {
   const cy = box.y + box.h / 2;
   const R = Math.min(box.w, box.h) / 2;
   g.save();
-  if (id === 'wasserpest') {
+  const onion = id === 'zwiebel' ? v.image('onion') : null;
+  const dish = id === 'bakterien' ? v.image('dish') : null;
+  if (onion) {
+    drawImageFit(g, onion, box);
+  } else if (dish) {
+    // Ausschnitt mit der Schale aus dem Foto 512 × 384
+    const u = dish.width / 512;
+    const h = (box.w * 353) / 377;
+    g.drawImage(dish, 68 * u, 16 * u, 377 * u, 353 * u, box.x, box.y + (box.h - h) / 2, box.w, h);
+  } else if (id === 'wasserpest') {
     const img = v.image('wasserpest');
     if (img) drawImageFit(g, img, box);
     else {

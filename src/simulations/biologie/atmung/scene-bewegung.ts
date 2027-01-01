@@ -1,5 +1,5 @@
 /** Ansicht „Atembewegung“: Brustkorb im Schnitt, Glockenmodell, Druck- und Volumenkurve. */
-import { drawArrowHead, type Rect } from '../../../sim-core';
+import { drawImageFit, drawArrowHead, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, curve, fit, frame, label, paragraph, veil, wrap, type Axes, type PanelView } from '../../../sim-core/bio';
 import { breathAt, MUSCLES, toggle, type ArtId } from './model';
 import { at, badge, CHEST, colors, dome, drawChest, drawJar, fitBox, JAR, jarSpots, wallPoint, type ChestState, type Place } from './shapes';
@@ -132,6 +132,9 @@ function chestCard(v: PanelView, r: Rect, s: MoveState): void {
 function jarCard(v: PanelView, r: Rect, s: MoveState): void {
   card(v, r, v.th.series[3]);
   const top = cardTitle(v, r, v.tr('gTitle'), v.th.series[3]!);
+  // das echte Modell klein zum Vergleich; die bewegte Zeichnung bleibt
+  const real = v.image('bellJar');
+  if (real && r.w >= 240) drawImageFit(v.g, real, { x: r.x + r.w - 54, y: r.y + 5, w: 48, h: 60 });
   const st = chestState(s.art, s.x);
   const d = st.zf ? st.fill : 0;
   // hohe Karte: Liste unter der Glocke; flache Karte: Liste daneben

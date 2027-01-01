@@ -26,7 +26,7 @@ const RACE = 7;
 export default defineSimulation({
   id: 'aktionspotenzial',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
-  images: { scope: 'oszilloskop.webp' },
+  images: { scope: 'oszilloskop.webp', squid: 'kalmar.webp', electrode: 'mikroelektrode.webp' },
   animated: true,
   animatedIf: (v) => MOVING.includes(v.mode as string),
   params: [

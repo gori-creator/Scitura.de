@@ -50,7 +50,7 @@ Die Simulation zeichnet Erbsenpflanzen, Blüten, Samen, Kreuzungsschema, Zahlen 
 | 4 | `erbse-gruen-rund.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
 | 5 | `erbse-gelb-kantig.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
 | 6 | `erbse-gruen-kantig.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
-| 7 | `wunderblume-rot.webp` | 512 × 384 | transparent | mendel | mittel | eingebaut |
+| 7 | `wunderblume-rot.webp` | 512 × 384 | transparent | mendel | mittel | neu bestellen: zeigt Hibiskus |
 | 8 | `wunderblume-rosa.webp` | 512 × 384 | transparent | mendel | mittel | offen |
 | 9 | `wunderblume-weiss.webp` | 512 × 384 | transparent | mendel | mittel | offen |
 | 10 | `klostergarten.webp` | 1280 × 720 | voll | mendel | niedrig | offen |
@@ -77,7 +77,7 @@ Die Simulation zeichnet Mikroskop, Sehfelder, Zellen und Beschriftungen selbst; 
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `lichtmikroskop.webp` | 768 × 896 | transparent | zelle-mikroskop | hoch | eingebaut |
+| 1 | `lichtmikroskop.webp` | 768 × 896 | transparent | zelle-mikroskop | hoch | geliefert, nicht eingebaut (Zeichnung besser) |
 | 2 | `sehfeld-zwiebelhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
 | 3 | `sehfeld-wasserpest.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
 | 4 | `sehfeld-mundschleimhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |

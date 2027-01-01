@@ -28,6 +28,40 @@ function space(x: number, front: number, myelin: boolean): number {
   return at(single(30), t).V;
 }
 
+/** Kalmar als Beispiel für ein sehr dickes Axon ohne Myelin; Foto oder Umriss */
+function squidNote(v: PanelView, r: Rect): void {
+  const g = v.g;
+  const img = v.image('squid');
+  // Ausschnitt des Tieres im Foto: 471 × 161 von 512 × 384
+  const w = Math.min(r.h * (471 / 161), r.w * 0.4);
+  const h = w * (161 / 471);
+  const x = r.x + r.w - w;
+  const y = r.y + (r.h - h) / 2;
+  g.save();
+  if (img && img.width > 0) {
+    const k = img.width / 512;
+    g.drawImage(img, 21 * k, 112 * k, 471 * k, 161 * k, x, y, w, h);
+  } else {
+    const cy = y + h / 2;
+    g.strokeStyle = v.th.muted;
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.ellipse(x + w * 0.6, cy, w * 0.27, h * 0.24, 0, 0, Math.PI * 2);
+    g.moveTo(x + w * 0.78, cy - h * 0.2);
+    g.lineTo(x + w, cy);
+    g.lineTo(x + w * 0.78, cy + h * 0.2);
+    for (const d of [-0.36, -0.12, 0.12, 0.36]) {
+      g.moveTo(x + w * 0.33, cy + d * h * 0.4);
+      g.quadraticCurveTo(x + w * 0.18, cy + d * h * 0.5, x, cy + d * h);
+    }
+    g.stroke();
+  }
+  g.restore();
+  const text = v.lang === 'de' ? 'Riesenaxon des Kalmars: ohne Myelin, aber etwa 0,5 mm dick und deshalb schnell.' : 'Squid giant axon: no myelin, but about 0.5 mm thick and therefore fast.';
+  const tw = r.w - w - 8;
+  paragraph(v, text, r.x, r.y + 2, tw, { size: 11.5, color: v.th.muted, maxH: r.h, lineHeight: 14 });
+}
+
 export function drawConduction(v: PanelView, r: Rect, s: ConductionState): void {
   const f = frame(r);
   const { pad, gap, inner } = f;
@@ -193,6 +227,12 @@ export function drawConduction(v: PanelView, r: Rect, s: ConductionState): void 
   card(v, text, c);
   clipTo(v, text, () => {
     const y = cardTitle(v, text, v.tr(s.myelin ? 'saltTitle' : 'contTitle'), c, v.tr(s.myelin ? 'saltShort' : 'contShort'));
-    paragraph(v, v.tr(v.hide ? 'leitAsk' : s.myelin ? 'saltText' : 'contText'), text.x + inner, y, text.w - 2 * inner, { size: 13.5, maxH: text.y + text.h - y - 6 });
+    const used = paragraph(v, v.tr(v.hide ? 'leitAsk' : s.myelin ? 'saltText' : 'contText'), text.x + inner, y, text.w - 2 * inner, { size: 13.5, maxH: text.y + text.h - y - 6 });
+    // bleibt darunter Platz: der Kalmar als Beispiel
+    const free = text.y + text.h - y - used - 12;
+    if (free >= 40 && !v.hide) {
+      const h = Math.min(60, free);
+      squidNote(v, { x: text.x + inner, y: text.y + text.h - h - 6, w: text.w - 2 * inner, h });
+    }
   });
 }

@@ -180,7 +180,14 @@ function compare(v: PanelView, r: Rect, s: FatState, inner: number): void {
     const ix = q.x + 22;
     const iy = q.y + (q.h - 14) / 2;
     const col = oil(v);
-    if (bile) for (let k = 0; k < 9; k++) drawSphere(g, ix - 9 + (k % 3) * 9, iy - 9 + Math.floor(k / 3) * 9, 3.4, col, { dark: v.th.dark });
+    // Foto des Glases: ohne Galle schwimmt das Öl oben, mit Galle ist es fein verteilt
+    const photo = v.image(bile ? 'emulsion' : 'oilWater');
+    if (photo) {
+      const ph = Math.min(44, q.h - 20);
+      const pw = (ph * 353) / 465;
+      const u = photo.width / 384;
+      g.drawImage(photo, 16 * u, 24 * u, 353 * u, 465 * u, ix - pw / 2, iy - ph / 2, pw, ph);
+    } else if (bile) for (let k = 0; k < 9; k++) drawSphere(g, ix - 9 + (k % 3) * 9, iy - 9 + Math.floor(k / 3) * 9, 3.4, col, { dark: v.th.dark });
     else drawSphere(g, ix, iy, Math.min(13, q.h / 2 - 12), col, { dark: v.th.dark });
     if (lipase) lipaseDot(v, ix + 13, iy + 11, -2.4, 5);
     label(v, v.tr(key), q.x + 42, iy, { size: fit(v, v.tr(key), 13, q.w - 46, 650), weight: 650 });

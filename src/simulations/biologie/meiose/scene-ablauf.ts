@@ -63,6 +63,27 @@ function timeline(v: BioView, r: Rect, s: FlowState): void {
   g.fill();
 }
 
+/** Lilienblüte mit Staubbeuteln; ohne Foto oder Platz entfällt sie */
+function lilyPhoto(v: BioView, r: Rect): void {
+  const img = v.image('lily');
+  // Bild links, Erklärung rechts daneben
+  const h = img && img.width > 0 ? Math.min(r.h, ((r.w - 128) * img.height) / img.width, 110) : 0;
+  if (!img || h < 52) return;
+  const g = v.g;
+  const w = (h * img.width) / img.height;
+  g.save();
+  roundRect(g, r.x, r.y, w, h, 10);
+  g.clip();
+  g.drawImage(img, r.x, r.y, w, h);
+  if (v.th.dark) {
+    g.fillStyle = withAlpha(v.th.bg, 0.22);
+    g.fillRect(r.x, r.y, w, h);
+  }
+  g.restore();
+  const text = T(v, 'Auch in den Staubbeuteln der Lilie läuft Meiose ab: Daraus entstehen Pollenkörner.', 'Meiosis also takes place in the anthers of a lily: it leads to pollen grains.');
+  paragraph(v, text, r.x + w + 10, r.y + 2, r.w - w - 10, { size: 12, color: v.th.muted, maxH: Math.max(h, 64), lineHeight: 15 });
+}
+
 function infoCard(v: BioView, r: Rect, s: FlowState): void {
   const id = phaseAt(s.t);
   const accent = v.th.series[4]!;
@@ -90,4 +111,6 @@ function infoCard(v: BioView, r: Rect, s: FlowState): void {
     y += step;
   }
   if (y + 36 <= bottom) legend(v, x, y + 14, w, [originColor(v, 'p'), originColor(v, 'm')], [T(v, 'vom Vater', 'from the father'), T(v, 'von der Mutter', 'from the mother')]);
+  // am Anfang, wenn Platz ist: ein klassisches Präparat für die Meiose
+  if (!s.hidden && id === SEGMENTS[0]!.id) lilyPhoto(v, { x, y: y + 28, w, h: bottom - y - 28 });
 }

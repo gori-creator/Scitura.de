@@ -3,7 +3,7 @@
  * Saccharoselösung. Die Zellwand ist durchlässig (in den Zwischenraum passt die
  * Außenlösung), der Protoplast mit Vakuole löst sich bei Plasmolyse ab.
  */
-import { mixColor, roundRect, softShadow, withAlpha, type Rect } from '../../../sim-core';
+import { mixColor, roundRect, softShadow, withAlpha, type Rect, drawImageFit } from '../../../sim-core';
 import { bioColors, card, cardTitle, drawChannel, drawOrganelle, drawStraightMembrane, label, paragraph, T, zoomCircle, type BioView } from '../../../sim-core/bio';
 import { drawSphere } from '../../../sim-core/chem';
 import { arrow, dots, liquid, row, tag, textCard, textCardHeight } from './common';
@@ -335,7 +335,7 @@ export function drawPlantView(v: BioView, r: Rect, s: PlantSceneState): void {
   const th = v.th;
   const narrow = r.w < 620;
   const sideW = narrow ? r.w - 20 : Math.min(310, r.w * 0.34);
-  const field: Rect = narrow ? { x: r.x + 10, y: r.y + 10, w: r.w - 20, h: Math.min(r.h * 0.36, r.w * 0.82) } : { x: r.x + 10, y: r.y + 10, w: r.w - sideW - 30, h: r.h - 20 };
+  const field: Rect = narrow ? { x: r.x + 10, y: r.y + 10, w: r.w - 20, h: Math.min(r.h * (s.deep ? 0.31 : 0.36), r.w * 0.82) } : { x: r.x + 10, y: r.y + 10, w: r.w - sideW - 30, h: r.h - 20 };
   microscope(v, field, s);
   const x = narrow ? r.x + 10 : field.x + field.w + 10;
   let y = narrow ? field.y + field.h + 10 : r.y + 10;
@@ -343,21 +343,31 @@ export function drawPlantView(v: BioView, r: Rect, s: PlantSceneState): void {
   // Zustand
   const state = plantState(s.c);
   const name = state === 'turgid' ? T(v, 'turgeszent (prall)', 'turgid') : state === 'limit' ? T(v, 'Grenzplasmolyse', 'incipient plasmolysis') : T(v, 'Plasmolyse', 'plasmolysis');
-  const stateH = s.deep ? 142 : 76;
+  // vertieft stehen die Werte bei wenig Höhe enger, damit Diagramm und Text Platz haben
+  const step = s.deep && bottom - y < 520 ? 19 : 22;
+  const stateH = s.deep ? 76 + 3 * step : 76;
   const head: Rect = { x, y, w: sideW, h: stateH };
   card(v, head, th.series[1]);
   let cy = cardTitle(v, head, s.hide ? T(v, 'Zustand: ?', 'State: ?') : name, th.series[1]);
-  cy = row(v, head, cy, T(v, 'außen', 'outside'), `${v.fmt.num(s.c, 2)} mol/L`);
+  // Herkunft der Zellen: rote Zwiebel mit abgezogenem Häutchen, rechts neben dem Zustand
+  const onion = v.image('onion');
+  if (onion) {
+    drawImageFit(v.g, onion, { x: head.x + head.w - 72, y: head.y + 5, w: 64, h: 52 });
+    // vertieft folgen weitere Zeilen über die ganze Breite: dann ohne Unterschrift
+    if (!s.deep) label(v, T(v, 'rote Zwiebel', 'red onion'), head.x + head.w - 40, head.y + 64, { size: 11, align: 'center', color: v.th.muted });
+  }
+  const beside = onion ? { ...head, w: head.w - 72 } : head;
+  cy = row(v, beside, cy, T(v, 'außen', 'outside'), `${v.fmt.num(s.c, 2)} mol/L`);
   if (s.deep) {
+    cy += step - 22;
     cy = row(v, head, cy, T(v, 'π außen (20 °C)', 'π outside (20 °C)'), `${v.fmt.num(osmoticPressure(s.c), 1)} bar`);
+    cy += step - 22;
     cy = row(v, head, cy, T(v, 'Turgordruck', 'turgor pressure'), s.hide ? '?' : `${v.fmt.num(turgor(s.c), 1)} bar`);
-    row(v, head, cy, T(v, 'Protoplast', 'protoplast'), s.hide ? '?' : `${v.fmt.num(protoplastVolume(s.c) * 100, 0)} %`);
+    row(v, head, cy + step - 22, T(v, 'Protoplast', 'protoplast'), s.hide ? '?' : `${v.fmt.num(protoplastVolume(s.c) * 100, 0)} %`);
   }
   y += stateH + 10;
   const rest = bottom - y;
-  const chartH = narrow ? Math.min(200, rest > 260 ? rest * 0.56 : rest) : Math.min(200, rest * 0.37);
-  chart(v, { x, y, w: sideW, h: chartH }, s);
-  y += chartH + 10;
+  const chartTop = y;
   const body = s.hide
     ? [T(v, 'Ändere die Außenlösung und beschreibe, was mit Wand und Protoplast passiert.', 'Change the outside solution and describe what happens to the wall and the protoplast.')]
     : state === 'plasmolysed'
@@ -365,12 +375,18 @@ export function drawPlantView(v: BioView, r: Rect, s: PlantSceneState): void {
       : state === 'limit'
         ? [T(v, 'Kein Turgor mehr, der Protoplast liegt gerade noch an. Innen und außen sind etwa gleich konzentriert.', 'No turgor left, the protoplast only just touches the wall. Inside and outside are about equally concentrated.')]
         : [T(v, 'Wasser drängt netto in die Vakuole. Die Zellwand hält dagegen: Turgordruck.', 'Water presses into the vacuole on balance. The wall holds against it: turgor pressure.'), T(v, 'Die Zelle platzt nicht.', 'The cell does not burst.')];
+  // Diagramm: mindestens so hoch, dass die Kurve zu sehen ist; schmal bekommt der Text den Vorrang
+  const need = textCardHeight(v, sideW, body);
+  const least = Math.min(rest, 128);
+  const chartH = Math.max(least, Math.min(200, narrow ? rest - need - 10 : rest * 0.37));
+  chart(v, { x, y: chartTop, w: sideW, h: chartH }, s);
+  y += chartH + 10;
   // Breit: unter dem Text eine Lupe auf den Rand der Zelle, wenn Platz ist
   const room = bottom - y;
-  const need = textCardHeight(v, sideW, body);
   const zoom = !narrow && room - need >= 112;
   const textH = zoom ? need : room;
-  if (textH > 62) textCard(v, { x, y, w: sideW, h: textH }, T(v, 'Was passiert?', 'What happens?'), body, th.series[5]!);
+  // schmal als ein Absatz, damit kein Satz wegfällt
+  if (textH > 62) textCard(v, { x, y, w: sideW, h: textH }, T(v, 'Was passiert?', 'What happens?'), narrow ? [body.join(' ')] : body, th.series[5]!);
   if (zoom) {
     const box: Rect = { x, y: y + textH + 8, w: sideW, h: room - textH - 8 };
     card(v, box, th.series[2]);

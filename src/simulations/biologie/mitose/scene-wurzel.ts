@@ -3,7 +3,7 @@
  * Zellen antippen und der Phase zuordnen; aus dem Anteil der Zellen in Mitose
  * die Dauer der Mitose berechnen.
  */
-import { mixColor, roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, mixColor, roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
 import { bioColors, card, cardTitle, label, loc, paragraph, T, type BioView } from '../../../sim-core/bio';
 import { chip } from './common';
 import { FIELD, mitosisCells, mitosisDuration, mitosisShare, rootField, ROOT_CYCLE_HOURS, ROOT_PHASES, type RootPhase } from './model';
@@ -123,13 +123,47 @@ export function drawRootCell(v: BioView, r: Rect, phase: RootPhase, seed: number
   g.restore();
 }
 
+const STRIP = 76;
+
+/** Herkunft des Präparats (Zwiebel mit Wurzeln) und ein Mikroskopbild zum Vergleich */
+function compare(v: BioView, r: Rect, roots: CanvasImageSource & { width: number; height: number }, slide: CanvasImageSource & { width: number; height: number }): void {
+  const g = v.g;
+  const half = r.w / 2;
+  const jw = (r.h * roots.width) / roots.height;
+  drawImageFit(g, roots, { x: r.x, y: r.y, w: jw, h: r.h });
+  paragraph(v, T(v, 'Herkunft: Wurzeln einer Zwiebel', 'Source: roots of an onion'), r.x + jw + 6, r.y + r.h / 2 - 16, half - jw - 12, { size: 12, color: v.th.muted, maxH: 48 });
+  const sw = Math.min((r.h * slide.width) / slide.height, half * 0.6);
+  const sh = (sw * slide.height) / slide.width;
+  const box: Rect = { x: r.x + half, y: r.y + (r.h - sh) / 2, w: sw, h: sh };
+  g.save();
+  roundRect(g, box.x, box.y, box.w, box.h, 8);
+  g.clip();
+  // Ausschnitt mit Meta- und Anaphase, damit man die Chromosomen auch klein erkennt
+  const u = slide.width / 768;
+  g.drawImage(slide, 210 * u, 110 * u, 360 * u, 270 * u, box.x, box.y, box.w, box.h);
+  if (v.th.dark) {
+    g.fillStyle = withAlpha(v.th.bg, 0.3);
+    g.fillRect(box.x, box.y, box.w, box.h);
+  }
+  g.restore();
+  paragraph(v, T(v, 'So etwa sieht ein Präparat aus', 'A slide looks roughly like this'), box.x + sw + 6, r.y + r.h / 2 - 16, r.x + r.w - box.x - sw - 8, { size: 12, color: v.th.muted, maxH: 48 });
+}
+
 function field(v: BioView, r: Rect, s: RootState): void {
   card(v, r, v.th.series[4]!);
   const top = cardTitle(v, r, T(v, 'Zwiebelwurzel, gefärbt', 'Onion root, stained'), v.th.series[4]!);
   if (r.w > 420) label(v, T(v, 'Modellbild', 'model picture'), r.x + r.w - 14, r.y + 22, { size: 12, align: 'right', color: v.th.muted });
   const x0 = r.x + 10;
   const w = r.w - 20;
-  const h = r.y + r.h - top - 10;
+  let h = r.y + r.h - top - 10;
+  // Vergleichsbilder unter dem Präparat, nur wenn die Zellen dafür nicht zu klein werden
+  const roots = v.image('roots');
+  const slide = v.image('slide');
+  const stripH = roots && slide && (h - STRIP - 8) / FIELD.rows >= 40 ? STRIP : 0;
+  if (stripH) {
+    h -= stripH + 8;
+    compare(v, { x: x0, y: r.y + r.h - 10 - stripH, w, h: stripH }, roots!, slide!);
+  }
   const cw = Math.min(w / FIELD.cols, (h / FIELD.rows) * 1.45);
   const ch = Math.min(h / FIELD.rows, cw * 1.25);
   const left = x0 + (w - cw * FIELD.cols) / 2;

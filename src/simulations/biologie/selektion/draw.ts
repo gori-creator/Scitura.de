@@ -6,8 +6,42 @@ import { mixColor } from '../../../sim-core/chem';
 export const lightColor = (v: PanelView): string => v.th.series[3]!;
 export const darkColor = (v: PanelView): string => v.th.series[4]!;
 
-/** Falter von oben mit ausgebreiteten Flügeln; r = halbe Spannweite */
-export function drawMoth(g: CanvasRenderingContext2D, x: number, y: number, r: number, dark: boolean, rot = 0, alpha = 1): void {
+export type Photo = CanvasImageSource & { width: number; height: number };
+
+/** verkleinerte Kopie je Falterfoto (Ausschnitt mit dem Tier aus 512 × 384) */
+const sprites = new WeakMap<object, HTMLCanvasElement>();
+
+function mothSprite(img: Photo): HTMLCanvasElement | null {
+  let c = sprites.get(img);
+  if (!c) {
+    c = document.createElement('canvas');
+    c.width = 236;
+    c.height = 128;
+    const cg = c.getContext('2d');
+    if (!cg) return null;
+    const k = img.width / 512;
+    cg.imageSmoothingQuality = 'high';
+    cg.drawImage(img, 21 * k, 65 * k, 471 * k, 255 * k, 0, 0, c.width, c.height);
+    sprites.set(img, c);
+  }
+  return c;
+}
+
+/** Falter von oben mit ausgebreiteten Flügeln; r = halbe Spannweite. Foto, sonst gezeichnet. */
+export function drawMoth(g: CanvasRenderingContext2D, x: number, y: number, r: number, dark: boolean, rot = 0, alpha = 1, photo: Photo | null = null): void {
+  const sprite = photo && mothSprite(photo);
+  if (sprite) {
+    const w = 2.05 * r;
+    const h = (w * 128) / 236;
+    g.save();
+    g.translate(x, y);
+    g.rotate(rot);
+    g.globalAlpha = alpha;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(sprite, -w / 2, -h / 2, w, h);
+    g.restore();
+    return;
+  }
   const wing = dark ? '#35302d' : '#e6e1d3';
   const edge = dark ? '#1b1817' : '#a39c89';
   const speck = dark ? '#57504a' : '#3f3a34';
