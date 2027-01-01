@@ -5660,8 +5660,8 @@ Steckbrief: `docs/informatik/steckbriefe/laufzeit.md`. Ablage `src/assets/sims/l
 | `server` | `src/assets/sims/laufzeit/serverschrank.webp` | 384 × 384 | In einer Sekunde (1 Billion Schritte); Üben | gezeichneter Schrank mit Einschüben und Lämpchen |
 | `schranke` | `src/assets/sims/laufzeit/hoehenbegrenzung.webp` | 384 × 384 | O-Notation (Schranke); Üben | gezeichneter Balken über einem Wagen |
 | `puzzle` | `src/assets/sims/laufzeit/puzzle.webp` | 384 × 384 | Finden und prüfen; Üben | drei gezeichnete Puzzleteile |
-| `hase` | `src/assets/sims/laufzeit/hase.webp` (Kopie aus `quicksort/hase.webp`, dort bestellt: Runde 43) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
-| `schnecke` | `src/assets/sims/laufzeit/schnecke.webp` (Kopie aus `quicksort/schnecke.webp`, dort bestellt: Runde 43) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
+| `hase` | `src/assets/sims/laufzeit/hase.webp` (Kopie aus `quicksort/hase.webp`) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
+| `schnecke` | `src/assets/sims/laufzeit/schnecke.webp` (Kopie aus `quicksort/schnecke.webp`) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
 ### Grenzen der Berechenbarkeit (halteproblem)
 
 Steckbrief: `docs/informatik/steckbriefe/halteproblem.md`. Ablage `src/assets/sims/halteproblem/`. 15 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 9 noch nicht geliefert (Runde 108 Nr. 1–9); Titelbild Runde 108 Nr. 10, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 108.
@@ -5724,16 +5724,16 @@ Steckbrief: `docs/informatik/steckbriefe/binaer-rechnen.md`. Ablage `src/assets/
 | `kilometer` | `src/assets/sims/binaer-rechnen/kilometerzaehler.webp` | 512 × 384 | Überlauf (ohne Vorzeichen); Üben (Wert im Speicher) | gezeichnetes Zählwerk mit sechs Walzen |
 | `uhr` | `src/assets/sims/binaer-rechnen/wanduhr.webp` (aus `kreiszahl-pi/wanduhr.webp`) | 480 × 480 | Überlauf ohne Vorzeichen bei 4 Bit | gezeichnete Uhr |
 | `zaehlwerk` | `src/assets/sims/binaer-rechnen/zaehlwerk.webp` (aus `laufzeit/handzaehler.webp`) | 384 × 384 | Addieren (4 Bit); Üben (Überträge) | gezeichnetes Zählwerk |
-| `rechner` | `src/assets/sims/binaer-rechnen/taschenrechner.webp` | 512 × 384 | Multiplizieren; Üben (Multiplikation) | gezeichneter Taschenrechner |
+| `rechner` | `src/assets/sims/binaer-rechnen/taschenrechner.webp` (Kopie aus `addierer/taschenrechner.webp`) | 512 × 384 | Multiplizieren; Üben (Multiplikation) | gezeichneter Taschenrechner |
 | `thermo` | `src/assets/sims/binaer-rechnen/thermometer.webp` (aus `zahlengerade/thermometer.webp`) | 200 × 1410 | Überlauf mit Vorzeichen; Bitmuster lesen; Üben (Lesen) | gezeichnetes Thermometer |
 | `konto` | `src/assets/sims/binaer-rechnen/kontoauszug.webp` | 512 × 384 | Subtrahieren; Üben (Subtraktion) | gezeichnetes Blatt mit Zeilen |
 | `aufzug` | `src/assets/sims/binaer-rechnen/aufzugtasten.webp` (aus `endliche-automaten/aufzugtasten.webp`) | 512 × 384 | Gegenzahl; Üben (Umkehren) | gezeichnete Aufzugtasten |
 | `abakus` | `src/assets/sims/binaer-rechnen/abakus.webp` (aus `binaerzahlen/abakus.webp`) | 512 × 384 | Üben (Spalte) | gezeichneter Rechenrahmen |
 | `sparschwein` | `src/assets/sims/binaer-rechnen/sparschwein.webp` (aus `zahlengerade/sparschwein.webp`) | 1326 × 979 | Rechts schieben | gezeichnetes Sparschwein |
 | `speicher` | `src/assets/sims/binaer-rechnen/speicherriegel.webp` (aus `binaerzahlen/speicherriegel.webp`) | 768 × 256 | Addieren (8 Bit); Üben (Lesen der Bits) | gezeichneter Speicherriegel |
-| `heft` | `src/assets/sims/binaer-rechnen/rechenheft.webp` | 512 × 384 | Selbst rechnen; Üben (Addieren) | gezeichnete Heftseite |
-| `prozessor` | `src/assets/sims/binaer-rechnen/prozessor.webp` | 512 × 384 | Üben (Carry und Overflow) | gezeichneter Prozessor |
-| `papier` | `src/assets/sims/binaer-rechnen/papier-gefaltet.webp` | 512 × 384 | Links schieben; Üben (Shift) | gezeichnetes gefaltetes Blatt |
+| `heft` | `src/assets/sims/binaer-rechnen/rechenheft.webp` (Kopie aus `addierer/rechenheft.webp`) | 512 × 384 | Selbst rechnen; Üben (Addieren) | gezeichnete Heftseite |
+| `prozessor` | `src/assets/sims/binaer-rechnen/prozessor.webp` (Kopie aus `addierer/prozessor.webp`) | 512 × 384 | Üben (Carry und Overflow) | gezeichneter Prozessor |
+| `papier` | `src/assets/sims/binaer-rechnen/papier-gefaltet.webp` (Kopie aus `laufzeit/papier-gefaltet.webp`) | 512 × 384 | Links schieben; Üben (Shift) | gezeichnetes gefaltetes Blatt |
 | `punkte` | `src/assets/sims/binaer-rechnen/punktezaehler.webp` | 512 × 384 | Üben (arithmetischer Shift) | gezeichneter Punktezähler |
 ### Nichtdeterministische Automaten (nea-dea)
 
@@ -5778,10 +5778,10 @@ Steckbrief: `docs/informatik/steckbriefe/listen.md`. Ablage `src/assets/sims/lis
 | `kettenglieder` | `src/assets/sims/listen/kettenglieder.webp` | 384 × 384 | Zeiger umhängen (Knoten löschen); Üben | vier gezeichnete Kettenglieder |
 | `schnitzeljagd` | `src/assets/sims/listen/schnitzeljagd.webp` | 384 × 384 | Im Speicher (verkettete Liste); Üben | gezeichneter Zettel mit Pfeil und eine Spur |
 | `playlist` | `src/assets/sims/listen/playlist.webp` | 384 × 384 | Vergleich (Wert mit Index lesen); Üben | gezeichnetes Handy mit fünf Listenzeilen |
-| `schliessfaecher` | `src/assets/sims/listen/schliessfaecher.webp` (Kopie aus `von-neumann-rechner`, sobald geliefert) | 384 × 384 | Feld durchlaufen (Lesen); Üben | acht gezeichnete Schließfächer |
+| `schliessfaecher` | `src/assets/sims/listen/schliessfaecher.webp` (Kopie aus `von-neumann-rechner/schliessfaecher.webp`) | 384 × 384 | Feld durchlaufen (Lesen); Üben | acht gezeichnete Schließfächer |
 | `briefkaesten` | `src/assets/sims/listen/briefkaesten.webp` (aus `internet-weg/briefkaesten.webp`) | 384 × 384 | Feld durchlaufen (Lesen, Schreiben); Üben | sechs gezeichnete Briefkästen |
-| `wegweiser` | `src/assets/sims/listen/wegweiser.webp` (Kopie aus `routing`, sobald geliefert) | 384 × 384 | Vergleich (Stelle erst suchen); Üben | gezeichneter Wegweiser |
-| `domino` | `src/assets/sims/listen/dominosteine.webp` (Kopie aus `rekursion`, sobald geliefert) | 384 × 384 | Vergleich (vorn einfügen); Üben | sechs gezeichnete Dominosteine |
+| `wegweiser` | `src/assets/sims/listen/wegweiser.webp` (Kopie aus `nea-dea/wegweiser.webp`) | 384 × 384 | Vergleich (Stelle erst suchen); Üben | gezeichneter Wegweiser |
+| `domino` | `src/assets/sims/listen/dominosteine.webp` (Kopie aus `rekursion/dominosteine.webp`) | 384 × 384 | Vergleich (vorn einfügen); Üben | sechs gezeichnete Dominosteine |
 
 ### Stapel und Schlange (stapel-schlange)
 
@@ -5803,9 +5803,9 @@ Steckbrief: `docs/informatik/steckbriefe/stapel-schlange.md`. Ablage `src/assets
 | `zauberwuerfel` | `src/assets/sims/stapel-schlange/zauberwuerfel.webp` | 384 × 384 | Üben (Schritte zurücknehmen) | gezeichneter Würfel mit bunten Feldern |
 | `drucker` | `src/assets/sims/stapel-schlange/drucker.webp` | 384 × 384 | Drucker; Üben | gezeichneter Drucker mit Papier |
 | `karussell` | `src/assets/sims/stapel-schlange/karussell.webp` | 384 × 384 | Umsetzung (Feld als Ring); Üben | gezeichneter Kreis mit sechs farbigen Plätzen |
-| `gueterzug` | `src/assets/sims/stapel-schlange/gueterzug.webp` (Kopie aus `listen`, sobald geliefert) | 384 × 384 | Umsetzung (Schlange in der Liste); Üben | drei gezeichnete Wagen auf Schienen |
-| `kettenglieder` | `src/assets/sims/stapel-schlange/kettenglieder.webp` (Kopie aus `listen`, sobald geliefert) | 384 × 384 | Umsetzung (Stapel in der Liste); Üben | vier gezeichnete Kettenglieder |
-| `umzugskisten` | `src/assets/sims/stapel-schlange/umzugskisten.webp` (Kopie aus `selection-sort`, sobald geliefert) | 384 × 384 | Üben | gezeichnete gestapelte Kisten |
+| `gueterzug` | `src/assets/sims/stapel-schlange/gueterzug.webp` (Kopie aus `listen/gueterzug.webp`) | 384 × 384 | Umsetzung (Schlange in der Liste); Üben | drei gezeichnete Wagen auf Schienen |
+| `kettenglieder` | `src/assets/sims/stapel-schlange/kettenglieder.webp` (Kopie aus `listen/kettenglieder.webp`) | 384 × 384 | Umsetzung (Stapel in der Liste); Üben | vier gezeichnete Kettenglieder |
+| `umzugskisten` | `src/assets/sims/stapel-schlange/umzugskisten.webp` (Kopie aus `selection-sort/umzugskisten.webp`) | 384 × 384 | Üben | gezeichnete gestapelte Kisten |
 
 ### Binäre Suchbäume (binaerbaum)
 
@@ -5827,10 +5827,10 @@ Steckbrief: `docs/informatik/steckbriefe/binaerbaum.md`. Ablage `src/assets/sims
 | `inhaltsverzeichnis` | `src/assets/sims/binaerbaum/inhaltsverzeichnis.webp` | 384 × 384 | Durchlaufen (Preorder); Üben | gezeichnetes offenes Heft mit eingerückten Zeilen |
 | `taschenrechner` | `src/assets/sims/binaerbaum/taschenrechner.webp` | 384 × 384 | Durchlaufen (Rechnung als Baum); Üben | gezeichneter Taschenrechner |
 | `mobile` | `src/assets/sims/binaerbaum/mobile.webp` | 384 × 384 | Höhe; Üben | gezeichnetes Mobile mit vier Kugeln |
-| `weggabelung` | `src/assets/sims/binaerbaum/weggabelung.webp` (Kopie aus `entscheidungsbaum`, sobald geliefert) | 384 × 384 | Suchen; Üben | gezeichnete Gabelung |
-| `umzugskisten` | `src/assets/sims/binaerbaum/umzugskisten.webp` (Kopie aus `selection-sort`, sobald geliefert) | 384 × 384 | Üben (Postorder) | gezeichnete Kartons |
-| `kettenglieder` | `src/assets/sims/binaerbaum/kettenglieder.webp` (Kopie aus `listen`, sobald geliefert) | 384 × 384 | Höhe (Kette); Üben | gezeichnete Kettenglieder |
-| `pokal` | `src/assets/sims/binaerbaum/pokal.webp` (Kopie aus `sortieren`, sobald geliefert) | 384 × 384 | Üben | gezeichneter Pokal |
+| `weggabelung` | `src/assets/sims/binaerbaum/weggabelung.webp` (Kopie aus `entscheidungsbaum/weggabelung.webp`) | 384 × 384 | Suchen; Üben | gezeichnete Gabelung |
+| `umzugskisten` | `src/assets/sims/binaerbaum/umzugskisten.webp` (Kopie aus `selection-sort/umzugskisten.webp`) | 384 × 384 | Üben (Postorder) | gezeichnete Kartons |
+| `kettenglieder` | `src/assets/sims/binaerbaum/kettenglieder.webp` (Kopie aus `listen/kettenglieder.webp`) | 384 × 384 | Höhe (Kette); Üben | gezeichnete Kettenglieder |
+| `pokal` | `src/assets/sims/binaerbaum/pokal.webp` (Kopie aus `sortieren/pokal.webp`) | 384 × 384 | Üben | gezeichneter Pokal |
 
 ### Graphen (graphen)
 
@@ -5867,7 +5867,7 @@ Steckbrief: `docs/informatik/steckbriefe/dijkstra.md`. Ablage `src/assets/sims/d
 | `strassensperre` | `src/assets/sims/dijkstra/strassensperre.webp` (aus `routing/strassensperre.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `stoppuhr` | `src/assets/sims/dijkstra/stoppuhr.webp` (aus `laufzeit/stoppuhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `muenzen` | `src/assets/sims/dijkstra/muenzen.webp` (aus `quicksort/muenzen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
-| `landkarte` | `src/assets/sims/dijkstra/landkarte.webp` (folgt als Kopie aus `graphen/landkarte.webp`, Runde 49) | 384 × 384 | Üben | gezeichnete Faltkarte mit Weg |
+| `landkarte` | `src/assets/sims/dijkstra/landkarte.webp` (Kopie aus `graphen/landkarte.webp`) | 384 × 384 | Üben | gezeichnete Faltkarte mit Weg |
 | `netzwerkkabel` | `src/assets/sims/dijkstra/netzwerkkabel.webp` (aus `asymmetrische-verschluesselung/netzwerkkabel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `navigationsgeraet` | `src/assets/sims/dijkstra/navigationsgeraet.webp` | 384 × 384 | Navigation (Kilometer); Üben | gezeichnetes Navi mit Route |
 | `tacho` | `src/assets/sims/dijkstra/tacho.webp` | 384 × 384 | Navigation (Minuten); Üben | gezeichnetes Rundinstrument mit Zeiger |
@@ -5892,8 +5892,8 @@ Steckbrief: `docs/informatik/steckbriefe/handlungsreisender.md`. Ablage `src/ass
 | `stoppuhr` | `src/assets/sims/handlungsreisender/stoppuhr.webp` (aus `laufzeit/stoppuhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `sanduhr` | `src/assets/sims/handlungsreisender/sanduhr.webp` (aus `insertion-sort/sanduhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `muenzen` | `src/assets/sims/handlungsreisender/muenzen.webp` (aus `quicksort/muenzen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
-| `landkarte` | `src/assets/sims/handlungsreisender/landkarte.webp` (folgt als Kopie aus `graphen/landkarte.webp`, Runde 49) | 384 × 384 | Üben | gezeichnete Faltkarte mit Weg |
-| `lieferwagen` | `src/assets/sims/handlungsreisender/lieferwagen.webp` (folgt als Kopie aus `dijkstra/lieferwagen.webp`, Runde 50) | 384 × 384 | Üben | gezeichneter Lieferwagen |
+| `landkarte` | `src/assets/sims/handlungsreisender/landkarte.webp` (Kopie aus `graphen/landkarte.webp`) | 384 × 384 | Üben | gezeichnete Faltkarte mit Weg |
+| `lieferwagen` | `src/assets/sims/handlungsreisender/lieferwagen.webp` (Kopie aus `dijkstra/lieferwagen.webp`) | 384 × 384 | Üben | gezeichneter Lieferwagen |
 | `laptop` | `src/assets/sims/handlungsreisender/laptop.webp` (aus `laufzeit/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `rucksack` | `src/assets/sims/handlungsreisender/rucksack.webp` | 384 × 384 | Rucksack; Üben | gezeichneter Wanderrucksack |
 | `kanister` | `src/assets/sims/handlungsreisender/kanister.webp` | 384 × 384 | Rucksack (Gegenstand) | gezeichneter Kanister |
@@ -7028,13 +7028,13 @@ Steckbrief: `docs/informatik/steckbriefe/scheduling.md`. Ablage `src/assets/sims
 | `wanduhr` | `src/assets/sims/scheduling/wanduhr.webp` (aus `kreiszahl-pi/wanduhr.webp`) | wie dort | Irrtum 4 | gezeichnet: Wanduhr |
 | `toaster` | `src/assets/sims/scheduling/toaster.webp` (aus `chemische-reaktion/toaster.webp`) | wie dort | scheinbar gleichzeitig | gezeichnet: Toaster |
 | `kasse` | `src/assets/sims/scheduling/supermarktkasse.webp` | 512 × 384 | Zeitstrahl, Strategien, mehrere Kerne, Irrtum 2, Üben | Kassentisch mit Band und Waren |
-| `einkaufswagen` | `src/assets/sims/scheduling/einkaufswagen.webp` | 512 × 384 | Strategien, Verhungern, Irrtum 2, Üben | gezeichneter voller Einkaufswagen |
+| `einkaufswagen` | `src/assets/sims/scheduling/einkaufswagen.webp` (Kopie aus `tabellenkalkulation/einkaufswagen.webp`) | 512 × 384 | Strategien, Verhungern, Irrtum 2, Üben | gezeichneter voller Einkaufswagen |
 | `herd` | `src/assets/sims/scheduling/herd-toepfe.webp` | 512 × 384 | Zeitscheibe, scheinbar gleichzeitig, Irrtum 1, Üben | Herd mit drei Töpfen |
 | `nummer` | `src/assets/sims/scheduling/wartenummer.webp` | 512 × 384 | Zeitstrahl, Kennzahlen, Irrtum 4, Üben | gezeichneter Nummernspender |
-| `drucker` | `src/assets/sims/scheduling/drucker.webp` | 512 × 384 | mehrere Kerne, Irrtum 6, Üben | Drucker mit Blatt |
+| `drucker` | `src/assets/sims/scheduling/drucker.webp` (Kopie aus `computer-aufbau/drucker.webp`) | 512 × 384 | mehrere Kerne, Irrtum 6, Üben | Drucker mit Blatt |
 | `eieruhr` | `src/assets/sims/scheduling/eieruhr.webp` | 512 × 384 | Zeitscheibe, Irrtum 3, Üben | gezeichnete Küchenuhr |
-| `wartezimmer` | `src/assets/sims/scheduling/wartezimmer.webp` | 512 × 384 | Verhungern, Irrtum 4 und 5, Üben | drei Stühle |
-| `prozessor` | `src/assets/sims/scheduling/prozessor.webp` | 512 × 384 | Zeitstrahl, mehrere Kerne, Irrtum 1 | Chip mit Anschlüssen |
+| `wartezimmer` | `src/assets/sims/scheduling/wartezimmer.webp` (Kopie aus `verteilungen/wartezimmer.webp`) | 512 × 384 | Verhungern, Irrtum 4 und 5, Üben | drei Stühle |
+| `prozessor` | `src/assets/sims/scheduling/prozessor.webp` (Kopie aus `computer-aufbau/prozessor.webp`) | 512 × 384 | Zeitstrahl, mehrere Kerne, Irrtum 1 | Chip mit Anschlüssen |
 | `tabletts` | `src/assets/sims/scheduling/tablettstapel.webp` | 512 × 384 | Irrtum 6 | Stapel Tabletts |
 ### Spielbäume: NIM und Tic-Tac-Toe (spielbaum)
 
@@ -8669,8 +8669,8 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 - `src/assets/sims/blutzucker/saft.webp` – Kopie aus `src/assets/sims/naehrstoffe/apfelsaft.webp`, Prompt dort (Schlüssel `saft`; Störungen; Ersatz: gezeichnetes Glas).
 - `src/assets/sims/blutzucker/fahrrad.webp` – Kopie aus `src/assets/sims/entscheidungsbaum/`, Prompt dort (Schlüssel `fahrrad`; Zeitleiste und Spiel; Ersatz: gezeichnetes Fahrrad).
 - `src/assets/sims/blutzucker/messgeraet.webp` – 384 × 384, Runde 212 Nr. 1, Prompt in `docs/BILDER-WUNSCHLISTE.md` (Schlüssel `messgeraet`; Regelkreis, der Wert wird auf die Anzeige geschrieben; Ersatz: gezeichnetes Messgerät).
-- `src/assets/sims/blutzucker/zuckergetraenk.webp` – noch nicht geliefert, Runde 212 Nr. 2 (Schlüssel `getraenk`; Störungen; Ersatz: Glas Saft).
-- `src/assets/sims/blutzucker/fruehstueck.webp` – noch nicht geliefert, Runde 212 Nr. 3 (Schlüssel `fruehstueck`; Zeitleiste; Ersatz: Brot).
+- `src/assets/sims/blutzucker/zuckergetraenk.webp` (Kopie aus `verdauung/zuckergetraenk.webp`) – eingebaut (Schlüssel `getraenk`; Störungen; Ersatz: Glas Saft).
+- `src/assets/sims/blutzucker/fruehstueck.webp` (Kopie aus `verdauung/fruehstueck.webp`) – eingebaut (Schlüssel `fruehstueck`; Zeitleiste; Ersatz: Brot).
 
 ## Biologie: Atmung und Lunge (`atmung`, 29.12.2026)
 
@@ -8828,7 +8828,7 @@ Keine vorhandenen Bilder übernommen: Der Hund aus `entscheidungsbaum` ist weder
 | `oekologische-nische` | `haubentaucher` | `src/assets/sims/oekologische-nische/haubentaucher.webp` (Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Haubentaucher |
 | `oekologische-nische` | `schwan` | `src/assets/sims/oekologische-nische/hoeckerschwan.webp` (Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Höckerschwan |
 | `oekologische-nische` | `stockente` | `src/assets/sims/oekologische-nische/stockente.webp` (Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichnete Stockente |
-| `oekologische-nische` | `graureiher` | `src/assets/sims/oekologische-nische/graureiher.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Graureiher |
+| `oekologische-nische` | `graureiher` | `src/assets/sims/oekologische-nische/graureiher.webp` (Kopie aus `nahrungsnetz/graureiher.webp`) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Graureiher |
 | `oekologische-nische` | `w_buche` | `src/assets/sims/oekologische-nische/buchenwald.webp` (Runde 217) | 1024 × 768 | Bäume im Wald: Rotbuche | gezeichneter Buchenwald |
 | `oekologische-nische` | `w_eiche` | `src/assets/sims/oekologische-nische/eichenwald.webp` (Runde 217) | 1024 × 768 | Bäume im Wald: Stieleiche | gezeichneter Eichenwald |
 | `oekologische-nische` | `w_kiefer` | `src/assets/sims/oekologische-nische/kiefernwald.webp` (Runde 217) | 1024 × 768 | Bäume im Wald: Waldkiefer | gezeichneter Kiefernwald |
@@ -8855,9 +8855,9 @@ Teils aus vorhandenen Bildern übernommen (Prompts dort); neue Wünsche in `docs
 | `verwandtschaft` | `delfin` | `src/assets/sims/verwandtschaft/delfin.webp` (aus `sensoren/delfin.webp`) | 384 × 384 | Delfin und Hai | gezeichneter Delfin |
 | `verwandtschaft` | `fledermaus` | `src/assets/sims/verwandtschaft/fledermaus.webp` (aus `entscheidungsbaum/fledermaus.webp`) | 384 × 384 | Vergleich mit Fledermaus | gezeichnete Fledermaus |
 | `verwandtschaft` | `schmetterling` | `src/assets/sims/verwandtschaft/schmetterling.webp` (aus `spiegelung/schmetterling.webp`) | 735 × 478 | Vogel und Falter | gezeichneter Schmetterling |
-| `verwandtschaft` | `forelle` | `src/assets/sims/verwandtschaft/bachforelle.webp` (noch nicht vorhanden, Mitnutzung Runde 217) | 800 × 400 | Stammbaum: Forelle | gezeichnete Forelle |
-| `verwandtschaft` | `eidechse` | `src/assets/sims/verwandtschaft/zauneidechse.webp` (noch nicht vorhanden, Mitnutzung Runde 217) | 800 × 400 | Stammbaum: Eidechse | gezeichnete Eidechse |
-| `verwandtschaft` | `amsel` | `src/assets/sims/verwandtschaft/amsel.webp` (noch nicht vorhanden, Mitnutzung Runde 220) | 384 × 384 | Stammbaum: Amsel | gezeichnete Amsel |
+| `verwandtschaft` | `forelle` | `src/assets/sims/verwandtschaft/bachforelle.webp` (Kopie aus `oekologische-nische/bachforelle.webp`) | 800 × 400 | Stammbaum: Forelle | gezeichnete Forelle |
+| `verwandtschaft` | `eidechse` | `src/assets/sims/verwandtschaft/zauneidechse.webp` (Kopie aus `oekologische-nische/zauneidechse.webp`) | 800 × 400 | Stammbaum: Eidechse | gezeichnete Eidechse |
+| `verwandtschaft` | `amsel` | `src/assets/sims/verwandtschaft/amsel.webp` (Kopie aus `artbildung/amsel.webp`) | 384 × 384 | Stammbaum: Amsel | gezeichnete Amsel |
 | `verwandtschaft` | `frosch` | `src/assets/sims/verwandtschaft/grasfrosch.webp` (noch nicht vorhanden, Runde 221) | 384 × 384 | Stammbaum: Frosch | gezeichneter Grasfrosch |
 | `verwandtschaft` | `hai` | `src/assets/sims/verwandtschaft/hai.webp` (noch nicht vorhanden, Runde 221) | 800 × 400 | Delfin und Hai | gezeichneter Hai |
 | `verwandtschaft` | `maulwurf` | `src/assets/sims/verwandtschaft/maulwurf.webp` (noch nicht vorhanden, Runde 221) | 640 × 480 | Grabbeine | gezeichneter Maulwurf |
