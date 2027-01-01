@@ -1,6 +1,6 @@
 # Insekten (insekten) – Biologie Nr. 40, Entwurf
 
-Klassenstufen: 5–9 · Verweise: `bestimmen` (Schlüssel), `bluetenpflanzen` (Bestäubung), `atmung` und `blutkreislauf` (Mensch), `biodiversitaet` (Insektenschutz), `wirbeltiere` (Vergleich).
+Klassenstufen: 5–9 · Verweise: `bestimmen` (Schlüssel), `bluetenpflanzen` (Bestäubung), `atmung` und `herz-kreislauf` (Mensch), `biodiversitaet` (Insektenschutz), `wirbeltiere` (Vergleich).
 
 ## Lernziele
 
