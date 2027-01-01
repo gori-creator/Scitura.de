@@ -11727,6 +11727,120 @@ Zweig `bilder/r227-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verhalten.md`.
 
 **Titelbild** `verhalten.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a row of five yellow ducklings walking behind a rolling black and white football across a green meadow, a brown female duck watching in the background, cheerful morning light, no people, no text
 
+## Runde 228 · Biologie: Bilder für `wirbeltiere` · offen (01.01.2027)
+
+Zweig `bilder/r228-<lauf>`, Steckbrief `docs/biologie/steckbriefe/wirbeltiere.md`. Haut, Atmungsorgane und Kaulquappe zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `feuersalamander.webp` | 384 × 384 | transparent | Wer gehört wohin? (statt Hund) | Hund (vorhanden) |
+| 2 | `ringelnatter.webp` | 384 × 384 | transparent | Wer gehört wohin? (statt Strauß) | Strauß (vorhanden) |
+| 3 | `igeljunge.webp` | 384 × 384 | transparent | Eier und Junge | verkleinertes Igelfoto |
+
+**Prompts**
+
+1. > A single fire salamander, glossy black skin with bright yellow spots, seen from the side facing right, all four legs visible, square format
+2. > A single grass snake, grey body with two yellow crescent marks behind the head, loosely curled, head facing right, square format
+3. > A single very young hedgehog, a few weeks old, short pale and dark spines, small round body, standing in exact side view facing left, square format
+
+**Titelbild** `wirbeltiere.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a pond at the edge of a meadow, a trout under water, a brown frog on a stone, a green lizard on a sunny rock, a blackbird on a branch and a hedgehog in the grass, clear morning light, no people, no text
+
+## Runde 229 · Biologie: Bilder für `angepasstheit` · offen (01.01.2027)
+
+Zweig `bilder/r229-<lauf>`, Steckbrief `docs/biologie/steckbriefe/angepasstheit.md`. Laubhaufen, Steinhaufen, Kobel, Haut mit Fell oder Fett und die Würfel zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `eichhoernchen.webp` | 384 × 384 | transparent | Durch den Winter | Walnuss (vorhanden) |
+| 2 | `dromedar.webp` | 640 × 640 | transparent | Wasser sparen | gezeichnetes Dromedar |
+| 3 | `igel-schlafend.webp` | 384 × 384 | transparent | Winterschlaf | stehender Igel (vorhanden) |
+| 4 | `galapagospinguin.webp`, `humboldtpinguin.webp`, `magellanpinguin.webp`, `koenigspinguin.webp` | je 384 × 384 | transparent | Pinguine | verkleinerter Kaiserpinguin |
+
+**Prompts**
+
+1. > A single red squirrel with a bushy tail and winter ear tufts, sitting upright in side view facing right, holding nothing, square format
+2. > A single dromedary camel with one hump, no saddle and no bridle, standing in exact side view facing right, all four legs visible, square format
+3. > A single hedgehog curled up in a tight ball, sleeping, spines pointing outwards, seen from the side, square format
+4. > A single adult {Galápagos penguin / Humboldt penguin / Magellanic penguin / king penguin}, standing upright in side view facing right, feet visible, square format
+
+**Titelbild** `angepasstheit.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: split landscape without a hard line, on the left a snowy forest edge with a hedgehog asleep in a pile of leaves and a red squirrel on a branch, on the right sand dunes in warm light with a dromedary, no people, no text
+
+## Runde 230 · Biologie: Bilder für `gehirn-lernen` · offen (01.01.2027)
+
+Zweig `bilder/r230-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gehirn-lernen.md`. Gehirn mit Bereichen, Bein, Rückenmark und Synapse zeichnet die Simulation selbst, weil Bereiche und Signale einzeln leuchten.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `schlafmaske.webp` | 384 × 384 | transparent | Kachel „Im Schlaf atmen“ | Luftballon (vorhanden) |
+| 2 | `kopfhoerer.webp` | 384 × 384 | transparent | Kachel „Musik hören“ | Trompete (vorhanden) |
+| 3 | `reflexhammer.webp` | 640 × 256 | transparent | Kniesehnenreflex | gezeichneter Hammer |
+
+**Prompts**
+
+1. > A small white pillow with a dark blue sleeping mask lying on it, seen from the front, slightly from above, square format
+2. > A pair of simple black over-ear headphones, standing upright, three-quarter view, square format
+3. > A medical reflex hammer with a triangular orange-red rubber head on the left and a straight steel handle to the right, lying horizontally in exact side view
+
+**Titelbild** `gehirn-lernen.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a realistic anatomical model of a human brain in side view on a wooden desk, next to an open book, blank flash cards and a wooden ruler, warm daylight, no people, no text
+
+## Runde 231 · Biologie: Bilder für `stress-hormone` · offen (01.01.2027)
+
+Zweig `bilder/r231-<lauf>`, Steckbrief `docs/biologie/steckbriefe/stress-hormone.md`. Nur das Titelbild fehlt. Drüsen, Organe, Zellen und Blutgefäß zeichnet die Simulation selbst, weil sie sich mit den Reglern ändern.
+
+**Titelbild** `stress-hormone.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a microphone on a small lectern in a bright classroom, next to it a realistic anatomical model of two kidneys with adrenal glands and a stopwatch, warm daylight, no people, no text
+
+## Runde 232 · Biologie: Bilder für `haustiere` · offen (01.01.2027)
+
+Zweig `bilder/r232-<lauf>`, Steckbrief `docs/biologie/steckbriefe/haustiere.md`. Die Fotos 1 bis 6 ersetzen die gezeichneten Schattenrisse gleichen Namens in `src/assets/sims/haustiere/`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „standing, exact side view, head to the right, the whole animal visible, feet at the lower edge, filling about 95 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no people, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `wolf.webp` | 512 × 384 | transparent | Wildtier und Haustier | Schattenriss (vorhanden) |
+| 2 | `auerochse.webp` | 512 × 448 | transparent | ebenda | Schattenriss (vorhanden) |
+| 3 | `wildschwein.webp` | 512 × 384 | transparent | ebenda | Schattenriss (vorhanden) |
+| 4 | `bezoarziege.webp` | 448 × 512 | transparent | ebenda | Schattenriss (vorhanden) |
+| 5 | `falbkatze.webp` | 512 × 384 | transparent | ebenda | Schattenriss (vorhanden) |
+| 6 | `wildpferd.webp` | 512 × 448 | transparent | ebenda | Schattenriss (vorhanden) |
+
+**Prompts**
+
+1. > A grey wolf with erect ears, long muzzle, closed mouth and a hanging bushy tail
+2. > A reconstruction of an aurochs bull: very dark brown, pale stripe along the back, tall muscular shoulders, long forward-curving light horns with dark tips, small udderless belly
+3. > A wild boar with dark bristly coat, high shoulders, long straight snout, small tusks and a straight tail with a tuft
+4. > A male bezoar ibex (wild goat, Capra aegagrus) with long scimitar-shaped horns curving backwards, dark beard and brown-grey coat with dark shoulder stripe
+5. > An African wildcat (Felis lybica), sandy grey coat with faint stripes, long legs, hanging tail with dark rings and black tip
+6. > A Przewalski's horse, sandy dun coat, short upright dark mane, pale muzzle, dark lower legs
+
+**Titelbild** `haustiere.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a grey wolf and a brown domestic dog standing side by side on a meadow in profile, warm morning light, no people, no text
+
+## Runde 233 · Biologie: Bilder für `kennzeichen-lebendiges` · offen (01.01.2027)
+
+Zweig `bilder/r233-<lauf>`, Steckbrief `docs/biologie/steckbriefe/kennzeichen-lebendiges.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „exact side view, whole object visible, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no people, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `bohnen-trocken.webp` | 512 × 320 | transparent | Atemversuch | gezeichnete Bohnen (vorhanden) |
+| 2 | `bohnen-keimend.webp` | 512 × 320 | transparent | Atemversuch | gezeichnete Bohnen (vorhanden) |
+| 3 | `kieselsteine.webp` | 512 × 320 | transparent | Atemversuch | gezeichnete Steine (vorhanden) |
+
+**Prompts**
+
+1. > A small heap of dry pale brown common beans (Phaseolus vulgaris), flat at the bottom
+2. > A small heap of swollen pale brown common beans, each with a short white root tip emerging, flat at the bottom
+3. > A small heap of smooth grey and beige river pebbles, flat at the bottom
+
+**Titelbild** `kennzeichen-lebendiges.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a young bean seedling in a glass next to a burning candle and a clear crystal on a wooden table, soft daylight, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

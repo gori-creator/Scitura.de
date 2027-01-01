@@ -24,26 +24,31 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
           code: "5.1",
           title: L("Lebendes und Nichtlebendes", "Living and non-living things"),
           summary: L("Lebewesen von Unbelebtem unterscheiden, Merkmale des Lebens und Überblick über Wirbeltiere in ihren Lebensräumen (ca. 5 Std.).", "Telling living from non-living things, features of life and an overview of vertebrates in their habitats (approx. 5 lessons)."),
+          simulations: ["wirbeltiere", "kennzeichen-lebendiges"],
         },
         {
           code: "5.2",
           title: L("Wirbeltierklasse Fische", "Vertebrate class: fish"),
           summary: L("Körperbau, Anpassungen an das Wasserleben, Kiemenatmung, Ernährung, Fortpflanzung und Schutz der Gewässer (ca. 8 Std.).", "Body structure, adaptations to life in water, gill breathing, feeding, reproduction and protecting waters (approx. 8 lessons)."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "5.3",
           title: L("Wirbeltierklasse Lurche", "Vertebrate class: amphibians"),
           summary: L("Schwanz- und Froschlurche, Atmung, Wechselwärme, Metamorphose und Schutz (ca. 7 Std.).", "Newts and frogs, breathing, being cold-blooded, metamorphosis and conservation (approx. 7 lessons)."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "5.4",
           title: L("Wirbeltierklasse Kriechtiere", "Vertebrate class: reptiles"),
           summary: L("Anpassungen an das Landleben, Lunge, innere Befruchtung, Eiablage, Überwinterung und Naturschutz (ca. 7 Std.).", "Adaptations to life on land, lungs, internal fertilisation, egg laying, overwintering and conservation (approx. 7 lessons)."),
+          simulations: ["wirbeltiere", "angepasstheit"],
         },
         {
           code: "5.5",
           title: L("Wirbeltierklasse Vögel", "Vertebrate class: birds"),
           summary: L("Körperbau und Fliegen, Gefieder, Vogellunge, Gleichwärme, Ei, Brutpflege, Vogelzug und Haltung (ca. 11 Std.).", "Body structure and flight, plumage, bird lung, being warm-blooded, egg, brood care, migration and husbandry (approx. 11 lessons)."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "5.6",
@@ -54,6 +59,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "5.6.1",
               title: L("Säugetiere und Haustiere", "Mammals and pets"),
               summary: L("Gemeinsame Merkmale und Vielfalt der Säugetiere, Gebisstypen, artgerechte Haustierhaltung.", "Shared features and diversity of mammals, types of teeth, keeping pets appropriately."),
+              simulations: ["wirbeltiere", "haustiere"],
             },
             {
               code: "5.6.2",
@@ -184,6 +190,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "7.1.1",
               title: L("Kennzeichen des Lebendigen", "Characteristics of life"),
               summary: L("Belebtes und Unbelebtes, Zusammenhang von Zelle, Gewebe, Organ und Organsystem.", "Living and non-living, links between cell, tissue, organ and organ system."),
+              simulations: ["kennzeichen-lebendiges"],
             },
             {
               code: "7.1.2",
@@ -297,7 +304,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.3.1",
               title: L("Nervenzellen und Erregungsübertragung", "Nerve cells and signal transmission"),
               summary: L("Reiz-Reaktions-Schema, Reflexe, Bau der Nervenzelle und chemische Synapse.", "Stimulus and response, reflexes, structure of the nerve cell and the chemical synapse."),
-              simulations: ["synapse"],
+              simulations: ["synapse", "gehirn-lernen"],
             },
             {
               code: "8.3.2",
@@ -556,6 +563,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "N.4",
               title: L("Zentrales Nervensystem und Hormone", "Central nervous system and hormones"),
               summary: L("Im Leistungskurs zusätzlich: neurodegenerative Erkrankungen, Hormondrüsen, Hormonwirkung und Verschränkung mit dem Nervensystem.", "Advanced course also: neurodegenerative diseases, endocrine glands, hormone action and links with the nervous system."),
+              simulations: ["stress-hormone"],
             },
           ],
         },

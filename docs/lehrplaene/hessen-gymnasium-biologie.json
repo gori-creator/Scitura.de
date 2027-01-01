@@ -40,8 +40,9 @@
                 "de": "Was Biologie untersucht und woran man Lebewesen erkennt.",
                 "en": "What biology studies and how living things are recognised."
               },
-              "simulations": [],
-              "luecke": "Kennzeichen des Lebendigen"
+              "simulations": [
+                "kennzeichen-lebendiges"
+              ]
             },
             {
               "code": "5.1.2",
@@ -55,7 +56,8 @@
               },
               "simulations": [
                 "biodiversitaet",
-                "bestimmen"
+                "bestimmen",
+                "wirbeltiere"
               ]
             }
           ]
@@ -71,7 +73,8 @@
             "en": "Body form, behaviour, descent of the dog, skeleton and organs, teeth and digestion, and reproduction compared."
           },
           "simulations": [
-            "verhalten"
+            "verhalten",
+            "haustiere"
           ]
         },
         {
@@ -179,8 +182,9 @@
             "de": "Eine Gruppe vertieft (Leichtbau und Feder oder Stromlinie, Kiemen, Schwimmblase), Wanderung, Orientierung und Fortpflanzung.",
             "en": "One group in depth (lightweight construction and feathers, or streamlining, gills and swim bladder), migration, orientation and reproduction."
           },
-          "simulations": [],
-          "luecke": "Angepasstheit an den Lebensraum"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "6.3",
@@ -192,8 +196,9 @@
             "de": "Wechselwarme Tiere, Temperaturregulation, Wärmesinn und ausgestorbene Saurier.",
             "en": "Ectothermic animals, temperature regulation, heat sense and extinct dinosaurs."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "6.4",
@@ -205,8 +210,9 @@
             "de": "Haut- und Lungenatmung, Metamorphose, Brutpflege und Gefährdung.",
             "en": "Skin and lung breathing, metamorphosis, parental care and threats."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "6.5",
@@ -218,8 +224,9 @@
             "de": "Artgerechte Haltung von Heim- und Nutztieren und Verantwortung.",
             "en": "Species-appropriate keeping of pets and farm animals, and responsibility."
           },
-          "simulations": [],
-          "luecke": "Haustiere und Abstammung"
+          "simulations": [
+            "haustiere"
+          ]
         }
       ],
       "note": {
@@ -373,8 +380,9 @@
                 "de": "Aufgaben des Großhirns und Wirkung von Narkose, Medikamenten, Giften und Drogen.",
                 "en": "Functions of the cerebrum and effects of anaesthesia, medicines, toxins and drugs."
               },
-              "simulations": [],
-              "luecke": "Drogen und Nervengifte"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             }
           ]
         },
@@ -514,7 +522,8 @@
               },
               "simulations": [
                 "blutzucker",
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stress-hormone"
               ]
             }
           ]
@@ -784,8 +793,10 @@
                 "de": "Rezeptorpotenzial und Sinneszellen, Hormonwirkung, Lernen, neurologische Erkrankungen und bildgebende Verfahren.",
                 "en": "Receptor potential and sensory cells, hormone action, learning, neurological diseases and imaging methods."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen",
+                "stress-hormone"
+              ]
             }
           ]
         },
@@ -799,8 +810,9 @@
             "de": "Aufbau und Signalumwandlung eines Sinnesorgans. Im Leistungskurs zusätzlich: Aufbau und Funktion des Gehirns.",
             "en": "Structure and signal transduction of a sense organ. Advanced course also: structure and function of the brain."
           },
-          "simulations": [],
-          "luecke": "Signaltransduktion Sinnesorgane"
+          "simulations": [
+            "gehirn-lernen"
+          ]
         }
       ],
       "note": {
@@ -879,8 +891,9 @@
             "de": "Thermoregulation und Wasserhaushalt der Pflanzen. Im Leistungskurs zusätzlich: Torpor und Winterschlaf.",
             "en": "Thermoregulation and plant water balance. Advanced course also: torpor and hibernation."
           },
-          "simulations": [],
-          "luecke": "Angepasstheit an den Lebensraum"
+          "simulations": [
+            "angepasstheit"
+          ]
         },
         {
           "code": "Q4.1",

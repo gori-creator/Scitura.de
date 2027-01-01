@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **245 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **173 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,18 +305,13 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (223)
+## Biologie (151)
 
-### Baden-Württemberg · Gymnasium (12)
+### Baden-Württemberg · Gymnasium (7)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | 3.1.3 | Wasser – ein lebenswichtiger Stoff: Fische | Bedeutung des Wassers für Lebewesen und die Merkmale der Fische als Angepasstheit an Atmen, Schwimmen und Schweben. |
-| 5/6 | 3.1.4.2 | Energie effizient nutzen (biologischer Anteil) › Überwinterung und energiesparende Fortbewegung | Wie Tiere durch das Jahr kommen (Winterschlaf, Kältestarre, Vogelzug) und wie Körperform und Skelett beim Schwimmen und Fliegen Energie sparen. |
-| 5/6 | 3.1.5.1 | Wirbeltiere › Kennzeichen der Lebewesen | Lebewesen an gemeinsamen Merkmalen erkennen und von Unbelebtem abgrenzen. |
-| 5/6 | 3.1.5.2 | Wirbeltiere › Haus- und Nutztiere | Körperbau und Lebensweise von Säugetieren in menschlicher Obhut vergleichen und Haltungsbedingungen bewerten. |
 | 5/6 | 3.1.5.3 | Wirbeltiere › Heimische Säugetiere und Einfluss des Menschen | Körperbau heimischer Säugetiere als Angepasstheit erklären und veränderte Lebensweisen, etwa bei Kulturfolgern, bewerten. |
-| 5/6 | 3.1.5.4 | Wirbeltiere › Wirbeltierklassen, Fortpflanzung und Amphibienschutz | Die fünf Wirbeltiergruppen nach Merkmalen ordnen, Fortpflanzung und Jungentypen vergleichen, Gefährdung und Schutz der Amphibien. |
 | 5/6 | 3.1.7.2 | Wirbellose › Insekten | Körperbau im Vergleich zu Wirbeltieren, vollständige und unvollständige Verwandlung, Angepasstheiten und die Beziehung zu Blütenpflanzen. |
 | 7/8 | 3.2.2.4.3 | Humanbiologie › Informationssysteme: Sucht | Wie Sucht durch Stoffe oder Verhalten entsteht. |
 | 9/10 | 3.3.2.6 | Genetik › Einsatz der Gentechnik | Anwendungen etwa in Landwirtschaft, Medikamentenherstellung und Tierzucht beurteilen. |
@@ -324,18 +319,15 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | 3.4.4.2 | Molekularbiologische Verfahren und Gentechnik › Transgene Organismen und Bewertung | Genübertragung und Selektion, Chancen und Risiken in Medizin und Landwirtschaft. Im Basisfach auch moderne Therapieansätze. |
 | 11/12 | 3.4.5 | Reproduktionsbiologie | Geschlechtliche und ungeschlechtliche Fortpflanzung, Klonen, künstliche Befruchtung, Keimbahntherapie und Pränataldiagnostik bewerten. Im Leistungsfach zusätzlich: Präimplantationsdiagnostik und ein moderner Therapieansatz (etwa bei Krebs oder mit Stammzellen). |
 
-### Bayern · Gymnasium (19)
+### Bayern · Gymnasium (15)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5 | NT5 2.3.1 | Der Mensch als Lebewesen › Informationsaufnahme, -verarbeitung und Reaktion | Sinnesorgane im Überblick, Reiz-Reaktions-Kette, Schutz der Sinne und Einfluss von Suchtmitteln auf die Reaktion. |
 | 6 | NT6 1.2.3 | Samenpflanzen als Lebewesen › Reizbarkeit der Pflanzen | Reaktionen auf Licht wie die Krümmung zum Licht und Vergleich mit der Reiz-Reaktions-Kette. |
 | 6 | NT6 1.3.1 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Aktive Bewegung | Fortbewegung im Wasser, an Land und in der Luft und Übertragung auf Technik. |
-| 6 | NT6 1.3.2 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Stoffaufnahme und Energiehaushalt | Nahrungserwerb, Atmung in Wasser und Luft, Körpertemperatur und Überwinterung. |
 | 6 | NT6 1.3.3 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Fortpflanzung und Individualentwicklung | Befruchtung, Eier, Metamorphose, Jungentypen, Brutpflege und Signale bei der Balz. |
 | 6 | NT6 1.3.4 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Informationsaufnahme | Besondere Sinnesleistungen wie Ultraschallortung oder Seitenlinienorgan. |
-| 6 | NT6 1.4.1 | Verwandtschaft der Wirbeltiere und Evolution › Wirbeltierklassen und einfache Evolution | Merkmale der Klassen und Vorteile durch veränderte Merkmale. |
-| 6 | NT6 1.4.2 | Verwandtschaft der Wirbeltiere und Evolution › Züchtung, Nutz- und Heimtiere | Züchtung mit natürlicher Evolution vergleichen und Haltung bewerten. |
 | 8 | B8 2.3 | Informationsaufnahme, -verarbeitung und Reaktion beim Menschen › Hören und Lärmschutz | Grundlagen des Hörens und Vermeidung von Hörschäden. |
 | 8 | B8 5 | Suchtgefahren und Gesundheit | Genuss und Sucht unterscheiden, Suchtformen und Ursachen, Lebenskompetenzen. |
 | 9 | B9 5.1 | Biodiversität bei Wirbellosen – Variabilität und Angepasstheit › Aktive Bewegung | Außenskelett aus Chitin, Muskeln und Fortbewegung der Insekten. |
@@ -345,107 +337,76 @@ Alle Lernbereiche haben eine Simulation.
 | 9 | B9 6 | Ökosystem Boden | Bodeneigenschaften, Nahrungsnetz, Humusbildung, Kohlenstoffkreislauf und Bodenschutz. |
 | 10 | B10 3.1 | Stoff- und Energieumwandlung im Menschen › Biomoleküle als Energieträger und Baustoffe | Kohlenhydrate, Fette, Proteine, Vitamine und Mineralsalze und ausgewogene Ernährung. |
 | 12 | B12 2.2 | Genetik und Gentechnik › Regulation der Genaktivität | Transkriptionsfaktoren, DNA-Methylierung und Stammzellen. Auf erhöhtem Niveau zusätzlich: RNA-Interferenz und Histonmodifikation. |
-| 13 | B13 2.3 | Neuronale Informationsverarbeitung › Lernen, Störungen, Stresshormone und Sinne (nur erhöhtes Niveau) | Neuronale Plastizität, Messverfahren, Erkrankungen, Stressachsen und Cortisol, Signalumwandlung im Auge und Sehphänomene. |
 | 13 | B13 4.3 | Ökologie und Biodiversität › Ökologie der Biosphäre | Zusammenarbeit von Disziplinen und Abwägen von Handlungsoptionen bei globalen Veränderungen. Auf erhöhtem Niveau zusätzlich: Wechselwirkungen von Biomen, Umweltchemikalien, Mikroplastik und invasive Arten. |
 
-### Berlin · Gymnasium (14)
+### Berlin · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 3.1 | Von den Sinnen zum Messen | Sinnesorgane nehmen Reize auf, aus denen eine Wahrnehmung entsteht; Sinne sind auf bestimmte Reize spezialisiert und haben Grenzen. |
 | 5/6 | 3.2 | Stoffe im Alltag | Stoffe mit den Sinnen nach Aussehen, Geruch und Geschmack wahrnehmen; Kompostierung als Stoffumwandlung durch Lebewesen. |
 | 5/6 | 3.3.2 | Die Sonne als Energiequelle › Wärmeisolation und Sonnenschutz | Wie sich Lebewesen vor Wärmeverlust schützen und wie die Haut auf Sonnenstrahlung reagiert. |
-| 5/6 | 3.5.2 | Pflanzen, Tiere, Lebensräume › Angepasstheit an Jahreszeiten und Lebensraum | Winterschlaf, Winterruhe und Winterstarre, Tierwanderungen, Frühblüher sowie Wachstumsbedingungen von Pflanzen. |
 | 5/6 | 3.6.1 | Bewegung zu Wasser, zu Lande und in der Luft › Fortbewegung von Tieren | Gehen, Laufen, Fliegen und Schwimmen; Vogelkörper, Flügel, Federn und Schwimmblase als Angepasstheiten. |
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
-| 7/8 | 3.1.2 | Die Zelle – kleinste Funktionseinheit des Lebendigen › Kennzeichen des Lebendigen und Organisationsebenen | Woran man Lebendiges erkennt und wie Zellen Gewebe, Organe und Organismen bilden; Einzeller und spezialisierte Zellen. |
 | 9/10 | 3.5.1 | Gesundheit – Krankheit › Bakterien, Viren und Infektionskrankheiten | Merkmale von Bakterien, Bau und Vermehrung von Viren, Antibiotika und Beispiele für Infektionen. |
-| 9/10 | 3.6.2 | Bau und Funktion des Nervensystems › Nervenzelle und Nervensystem | Bau der Nervenzelle und Synapse, zentrales, peripheres und vegetatives System, Reflex und Reiz-Reaktions-Schema, Lernen und Stress. |
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
 | 9/10 | 3.7.4 | Genetik › Mutation und Modifikation | Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung. |
-| 11 | 3.2.1.6 | Stoffwechsel und Informationsverarbeitung auf zellulärer Ebene › Sinne, Hormone und Lernen (Leistungskurs) | Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, Hormonwirkung und Verschränkung mit dem Nervensystem, zelluläre Grundlagen des Lernens und Störungen. |
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 | 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 
-### Brandenburg · Gymnasium (14)
+### Brandenburg · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 3.1 | Von den Sinnen zum Messen | Sinnesorgane nehmen Reize auf, aus denen eine Wahrnehmung entsteht; Sinne sind auf bestimmte Reize spezialisiert und haben Grenzen. |
 | 5/6 | 3.2 | Stoffe im Alltag | Stoffe mit den Sinnen nach Aussehen, Geruch und Geschmack wahrnehmen; Kompostierung als Stoffumwandlung durch Lebewesen. |
 | 5/6 | 3.3.2 | Die Sonne als Energiequelle › Wärmeisolation und Sonnenschutz | Wie sich Lebewesen vor Wärmeverlust schützen und wie die Haut auf Sonnenstrahlung reagiert. |
-| 5/6 | 3.5.2 | Pflanzen, Tiere, Lebensräume › Angepasstheit an Jahreszeiten und Lebensraum | Winterschlaf, Winterruhe und Winterstarre, Tierwanderungen, Frühblüher sowie Wachstumsbedingungen von Pflanzen. |
 | 5/6 | 3.6.1 | Bewegung zu Wasser, zu Lande und in der Luft › Fortbewegung von Tieren | Gehen, Laufen, Fliegen und Schwimmen; Vogelkörper, Flügel, Federn und Schwimmblase als Angepasstheiten. |
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
-| 7/8 | 3.1.2 | Die Zelle – kleinste Funktionseinheit des Lebendigen › Kennzeichen des Lebendigen und Organisationsebenen | Woran man Lebendiges erkennt und wie Zellen Gewebe, Organe und Organismen bilden; Einzeller und spezialisierte Zellen. |
 | 9/10 | 3.5.1 | Gesundheit – Krankheit › Bakterien, Viren und Infektionskrankheiten | Merkmale von Bakterien, Bau und Vermehrung von Viren, Antibiotika und Beispiele für Infektionen. |
-| 9/10 | 3.6.2 | Bau und Funktion des Nervensystems › Nervenzelle und Nervensystem | Bau der Nervenzelle und Synapse, zentrales, peripheres und vegetatives System, Reflex und Reiz-Reaktions-Schema, Lernen und Stress. |
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
 | 9/10 | 3.7.4 | Genetik › Mutation und Modifikation | Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung. |
-| 11 | 3.2.1.6 | Stoffwechsel und Informationsverarbeitung auf zellulärer Ebene › Sinne, Hormone und Lernen (Leistungskurs) | Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, Hormonwirkung und Verschränkung mit dem Nervensystem, zelluläre Grundlagen des Lernens und Störungen. |
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 | 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 
-### Bremen · Gymnasium (10)
+### Bremen · Gymnasium (7)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | 1.2 | Pflanzen und Tiere in ihrem Lebensraum kennen lernen › Angepasstheit und Überwinterung | Körperbau, Lebensraum und Lebensweise im Zusammenhang; Winterschlaf, Winterruhe, Winterstarre, Wanderungen und Versuche zur Wärmeisolation. |
 | 5/6 | 2.1.2 | Gesund bleiben › Ohr | Bau des Ohrs und Aufgaben seiner Teile. |
-| 7–9 | 1.1 | Lebewesen bestehen aus Zellen › Kennzeichen des Lebendigen | Kennzeichen und Organisationsebenen des Lebendigen; Tiere, Pflanzen und Pilze vergleichen. |
 | 7–9 | 3.2 | Der Einfluss des Menschen auf Lebensräume › Klimawandel | Kohlenstoffkreislauf und Treibhauseffekt, Folgen für Arten und eigene Handlungsmöglichkeiten. |
-| 7–9 | 5.2 | Wahrnehmung und Verarbeitung › Das Nervensystem | Zentrales und peripheres Nervensystem, Reiz-Reaktions-Schema, Nervenzelle. |
 | 7–9 | 5.3 | Wahrnehmung und Verarbeitung › Sucht | Entstehung von Sucht, stoffgebundene und stoffungebundene Süchte, Beratung. |
 | 7–9 | 7.1 | Ernährung und Verdauung › Nährstoffe und gesunde Ernährung | Makromoleküle, Energiegehalt, Nachweise, Diäten, ernährungsbedingte Krankheiten und Nachhaltigkeit. |
 | 7–9 | 10 | Entwicklung des Lebens auf der Erde | Entstehung des Lebens, Erdzeitalter, Fossilbildung und Altersbestimmung. |
 | 10 | EF.2 | Bau und Leistung von Zellen › Makromoleküle | Aufbau von Kohlenhydraten, Lipiden und Proteinen, Nachweise und Bedeutung für die Zelle. |
 | 11/12 | Q3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Stammbäume, Gentests, Beratung, vorgeburtliche Diagnostik und Gentherapie. |
 
-### Hamburg · Gymnasium (7)
+### Hamburg · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | PTL.1 | Pflanzen – Tiere – Lebensräume › Kennzeichen des Lebendigen | Woran man Lebewesen erkennt, an Beispielen. |
-| 5/6 | PTL.3 | Pflanzen – Tiere – Lebensräume › Die fünf Klassen der Wirbeltiere | Wirbeltierklassen und ihre Anpassungen an den Lebensraum. Optional: Gefährdung von Arten und Lebensräumen. |
-| 5/6 | PTL.4 | Pflanzen – Tiere – Lebensräume › Züchtung – Auslese durch den Menschen | Wie gezielte Auslese Arten verändert, etwa beim Hund. Optional: natürliche Auslese. |
 | 5/6 | SI.1 | Sinne und Beobachten › Hören und das Ohr | Funktionsmodelle des Ohrs im Themenfeld Schall, Licht und Sinne. |
 | 7–9 | 3.2.2 | Systeme mehrzelliger Organismen › Drogen und Suchtprävention | Wirkung von Drogen und Vorbeugung gegen Sucht. |
-| 11/12 | 2.3 | Informationsverarbeitung in Lebewesen › Sinne, Hormone und Plastizität (erhöhtes Niveau) | Nur erhöhtes Niveau: Sinneszellen, Rezeptorpotenzial, Hormonwirkung, Störungen, zelluläres Lernen und Untersuchungsverfahren. |
 | 11/12 | 4.1 | Vielfalt des Lebens › Genregulation, Mutationen und Humangenetik | Transkriptionsfaktoren und Methylierung, Genmutationen, Stammbäume, Gentests und Gentherapie. Auf erhöhtem Niveau zusätzlich: Histone, RNA-Interferenz, Krebs. |
 
-### Hessen · Gymnasium (18)
+### Hessen · Gymnasium (9)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5 | 5.1.1 | Grundlagen der Naturwissenschaft Biologie (6 Std.) › Kennzeichen der Lebewesen | Was Biologie untersucht und woran man Lebewesen erkennt. |
-| 6 | 6.2 | Angepasstheit: Vögel oder Fische (22 Std.) | Eine Gruppe vertieft (Leichtbau und Feder oder Stromlinie, Kiemen, Schwimmblase), Wanderung, Orientierung und Fortpflanzung. |
-| 6 | 6.3 | Angepasstheit: Reptilien (8 Std.) | Wechselwarme Tiere, Temperaturregulation, Wärmesinn und ausgestorbene Saurier. |
-| 6 | 6.4 | Angepasstheit: Amphibien (8 Std.) | Haut- und Lungenatmung, Metamorphose, Brutpflege und Gefährdung. |
-| 6 | 6.5 | Haltung und Pflege von Tieren (4 Std.) | Artgerechte Haltung von Heim- und Nutztieren und Verantwortung. |
 | 7 | 7.3.1 | Ökosystem: Wald oder Gewässer (24 Std.) › Lebensraum und Arten erkunden | Aufbau von Wald oder Gewässer, typische Arten, Exkursion und Überblick über die Reiche. |
 | 9 | 9.1.2 | Aufnahme und Verarbeitung von Informationen: Auge oder Ohr (14 Std.) › Ohr | Schallleitung, Haarzellen, Gleichgewichtssinn und Schutz. |
-| 9 | 9.1.3 | Aufnahme und Verarbeitung von Informationen: Auge oder Ohr (14 Std.) › Nervensystem, Störungen und Drogen | Aufgaben des Großhirns und Wirkung von Narkose, Medikamenten, Giften und Drogen. |
 | 9 | 9.4.3 | Vererbung (14 Std.) › Methoden der Gentechnik | Gentest, Gentherapie und Klonen und ethische Fragen. |
 | 11 | E.4 | Entwicklungsbiologie A – Tierentwicklung (nicht verbindlich) | Zellteilung, Differenzierung und Gestaltbildung an Beispielen und Modellorganismen. |
 | 11 | E.5 | Entwicklungsbiologie B – Pflanzenentwicklung (nicht verbindlich) | Wachstum und Differenzierung bei Pflanzen, Meristeme und Signale zwischen Zellen. |
 | 12 | Q1.4 | Anwendungsgebiete der Gentechnik und ihre Herausforderungen (nicht verbindlich) | Präimplantationsdiagnostik und Ethik. Im Leistungskurs zusätzlich: CRISPR/Cas, Chancen und Risiken und Medikamentenherstellung. |
 | 12 | Q1.5 | Modelle zur Steuerung der Genaktivität (nicht verbindlich) | Krebs als unkontrollierte Zellteilung. Im Leistungskurs zusätzlich: Telomere, Alterung, Genaktivität in der Entwicklung und Homöobox-Gene. |
 | 12 | Q2.2 | Spannungsfeld Evolutionstheorie (nicht verbindlich) | Ethische Fragen und Verhältnis von Wissenschaft und Religion. Im Leistungskurs zusätzlich: Missbrauch der Evolutionstheorie. |
-| 12 | Q2.3.3 | Neurobiologie › Hormone, Lernen und Störungen (Leistungskurs) | Rezeptorpotenzial und Sinneszellen, Hormonwirkung, Lernen, neurologische Erkrankungen und bildgebende Verfahren. |
-| 12 | Q2.4 | Sinnesorgane und Gehirn (nicht verbindlich) | Aufbau und Signalumwandlung eines Sinnesorgans. Im Leistungskurs zusätzlich: Aufbau und Funktion des Gehirns. |
-| 13 | Q3.3 | Adaptationen von Pflanzen und Tieren an ihre Umwelt (nicht verbindlich) | Thermoregulation und Wasserhaushalt der Pflanzen. Im Leistungskurs zusätzlich: Torpor und Winterschlaf. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
-### Mecklenburg-Vorpommern · Gymnasium (27)
+### Mecklenburg-Vorpommern · Gymnasium (19)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5 | 5.1 | Lebendes und Nichtlebendes | Lebewesen von Unbelebtem unterscheiden, Merkmale des Lebens und Überblick über Wirbeltiere in ihren Lebensräumen (ca. 5 Std.). |
-| 5 | 5.2 | Wirbeltierklasse Fische | Körperbau, Anpassungen an das Wasserleben, Kiemenatmung, Ernährung, Fortpflanzung und Schutz der Gewässer (ca. 8 Std.). |
-| 5 | 5.3 | Wirbeltierklasse Lurche | Schwanz- und Froschlurche, Atmung, Wechselwärme, Metamorphose und Schutz (ca. 7 Std.). |
-| 5 | 5.4 | Wirbeltierklasse Kriechtiere | Anpassungen an das Landleben, Lunge, innere Befruchtung, Eiablage, Überwinterung und Naturschutz (ca. 7 Std.). |
-| 5 | 5.5 | Wirbeltierklasse Vögel | Körperbau und Fliegen, Gefieder, Vogellunge, Gleichwärme, Ei, Brutpflege, Vogelzug und Haltung (ca. 11 Std.). |
-| 5 | 5.6.1 | Wirbeltierklasse Säugetiere und der Mensch › Säugetiere und Haustiere | Gemeinsame Merkmale und Vielfalt der Säugetiere, Gebisstypen, artgerechte Haustierhaltung. |
 | 6 | 6.1.1 | Samenpflanzen › Bau der Sprosspflanze | Wurzel, Sprossachse, Laubblatt und Blüte mit ihren Aufgaben. |
 | 6 | 6.2.1 | Lebensgemeinschaft Wald › Aufbau und Schutz des Waldes | Waldarten, Stockwerke und ihre Bewohner, Monokultur und Waldumbau. |
 | 6 | 6.3.2 | Zellen und Mikroskopie › Einzeller | Tierische und pflanzliche Einzeller, autotrophe und heterotrophe Lebensweise. |
@@ -453,7 +414,6 @@ Alle Lernbereiche haben eine Simulation.
 | 6 | 6.4.2 | Wirbellose › Ringelwürmer | Bau, Lebensweise und ökologische Bedeutung des Regenwurms mit Versuchen. |
 | 6 | 6.4.3 | Wirbellose › Gliederfüßer und Insekten | Krebs-, Spinnentiere und Insekten, Honigbiene, Metamorphose und Insektenschutz. |
 | 6 | 6.4.4 | Wirbellose › Plattwürmer | Parasitische Würmer wie der Schweinefinnenbandwurm und Hygienemaßnahmen. |
-| 7 | 7.1.1 | Lebewesen bestehen aus Zellen › Kennzeichen des Lebendigen | Belebtes und Unbelebtes, Zusammenhang von Zelle, Gewebe, Organ und Organsystem. |
 | 7 | 7.3.1 | Herz-Kreislauf-System › Blut | Aufgaben der Blutbestandteile und AB0-Blutgruppen. |
 | 7 | 7.4 | Grundlagenwissen der Ersten Hilfe | Prüfen, Rufen, Drücken, Wiederbelebung am Modell, stabile Seitenlage und Verbände (ca. 4 Std.). |
 | 8 | 8.2.2 | Mechanismen der Immunabwehr › Bakterien und Viren | Bau und Lebensweise von Bakterien, Antibiotika und Resistenzen, Bau und Vermehrung von Viren. |
@@ -462,13 +422,12 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | Z.2 | Zytologie › Biomembran | Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide. |
 | 11/12 | S.2 | Stoffwechselphysiologie › Fotosynthese | Chloroplast, lichtabhängige Reaktion und Calvin-Zyklus. Im Leistungskurs zusätzlich: Pigmente, Absorptionsspektren und C4-Pflanzen. |
 | 11/12 | N.1 | Neurophysiologie › Grundlagen der Neurophysiologie | Reiz, Sinneszelle und Bau der Nervenzelle. Im Leistungskurs zusätzlich: Reizarten, Myelin und Codierung. |
-| 11/12 | N.4 | Neurophysiologie › Zentrales Nervensystem und Hormone | Im Leistungskurs zusätzlich: neurodegenerative Erkrankungen, Hormondrüsen, Hormonwirkung und Verschränkung mit dem Nervensystem. |
 | 11/12 | G.4 | Genetik › Krebs | Im Leistungskurs zusätzlich: Entstehung von Krebs, Onkogene und Therapieansätze. |
 | 11/12 | G.6 | Genetik › Mutation, Modifikation und Humangenetik | Reaktionsnorm, Mutationsarten, Erbkrankheiten und pränatale Diagnostik. Im Leistungskurs zusätzlich: Chromosomen- und Genommutationen. |
 | 11/12 | G.8 | Genetik › CRISPR-Cas | Im Leistungskurs zusätzlich: Grundprinzip, Chancen und Risiken der Genschere. |
 | 11/12 | E.1 | Evolution › Entstehung von Leben | Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen. |
 
-### Niedersachsen · Gymnasium (19)
+### Niedersachsen · Gymnasium (13)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -476,76 +435,55 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | FW2 | Kompartimentierung | Arbeitsteilung im Körper am Beispiel ausgewählter Organe. |
 | 5/6 | FW3 | Steuerung und Regelung | Tiere als gleichwarm oder wechselwarm einordnen. |
 | 5/6 | FW4.1 | Stoff- und Energieumwandlung › Bedürfnisse der Pflanzen | Licht, Mineralstoffe und Wasser als wichtige Faktoren für Pflanzen. |
-| 5/6 | FW4.2 | Stoff- und Energieumwandlung › Nahrung, Körpertemperatur und Bewegung | Energiereiche Nahrung als Voraussetzung für Bewegung und Körperwärme; Körpertemperatur und Beweglichkeit von Tieren. |
 | 5/6 | FW5.1 | Information und Kommunikation › Verständigung bei Tieren | Artgenossen verständigen sich mit arttypischen Signalen. |
 | 5/6 | FW5.2 | Information und Kommunikation › Wahrnehmungswelten | Unterschiedliche Sinnesleistungen bei Mensch und Tieren. |
-| 5/6 | FW7.1 | Variabilität und Angepasstheit › Variation und Züchtung | Individuen einer Art unterscheiden sich; Züchtung durch Auswahl geeigneter Varianten. |
 | 5/6 | FW7.3 | Variabilität und Angepasstheit › Anpassung durch Beanspruchung | Organe wie Muskeln verändern sich durch Beanspruchung oder Nichtbenutzung. |
-| 5/6 | FW8.1 | Geschichte und Verwandtschaft › Verwandtschaft bei Familie und Haustieren | Ähnlichkeiten in der Familie und zwischen Haustieren und Wildformen durch gemeinsame Vorfahren. |
-| 5/6 | FW8.2 | Geschichte und Verwandtschaft › Wirbeltiergruppen | Merkmale von Säugetieren, Vögeln, Reptilien, Amphibien und Fischen. |
 | 9/10 | FW6.4 | Reproduktion › Gene, Merkmale und Umwelt | Gene als Chromosomenabschnitte mit Bauanleitungen; Gene und Umwelt prägen den Phänotyp. |
 | 12/13 | QP1.1 | Leben und Energie › Energie für Lebensprozesse | Kopplung über ATP/ADP und Wärmeabgabe als Energieentwertung. |
 | 12/13 | QP2.2 | Vielfalt des Lebens › Steuerung der Genexpression | Hormone als Transkriptionsfaktoren, Methylierung, Histonveränderung und RNA-Interferenz. |
 | 12/13 | QP2.3 | Vielfalt des Lebens › Mutationen und Gendiagnostik | Genmutationen, Stammbäume, Gentests, Beratung und Gentherapie. |
 | 12/13 | QP2.4 | Vielfalt des Lebens › Krebs | Fehlgesteuerter Zellzyklus, Krebsgene und personalisierte Medizin. |
 | 12/13 | QP3.2 | Lebewesen in ihrer Umwelt › Populationswachstum | Exponentielles und logistisches Wachstum, r- und K-Strategien. |
-| 12/13 | QP4.2 | Informationsverarbeitung in Lebewesen › Neuronale und hormonelle Information | Wirkung von Peptid- und Steroidhormonen und ihre Verknüpfung mit dem Nervensystem. |
-| 12/13 | QP4.3 | Informationsverarbeitung in Lebewesen › Lernen und Gehirn | Neuronale Plastizität als Umbau beim Lernen. |
 
-### Nordrhein-Westfalen · Gymnasium (9)
+### Nordrhein-Westfalen · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | IF1.2 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Vielfalt der Wirbeltiere | Wirbeltierklassen vergleichen; Angepasstheiten von Säugetieren und Vögeln, auch am Knochenbau. |
-| 5/6 | IF1.3 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Züchtung und Nutztierhaltung | Wild- und Nutztiere vergleichen, Haltungsformen und Tierschutz bewerten. |
 | 5/6 | IF1.4 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Bau der Samenpflanzen und Fotosynthese | Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung. |
-| 7–10 | IF7.4 | Inhaltsfeld 7: Mensch und Gesundheit › Drogen und Stress | Wirkungen von Suchtmitteln und Reaktionen des Körpers auf Stress. |
 | 11 | EF.4 | Inhaltsfeld Zellbiologie › Stoffgruppen | Kohlenhydrate, Lipide und Proteine. |
-| 12/13 | Q.1.3 | Inhaltsfeld Neurobiologie › Hormone, Lernen und Störungen | Im Leistungskurs zusätzlich: Hormonwirkung und Verschränkung mit Nerven, zelluläre Lernprozesse und Störungen des Nervensystems. |
 | 12/13 | Q.2.3 | Inhaltsfeld Stoffwechselphysiologie › Primär- und Sekundärreaktionen | Zusammenhang der Reaktionen und Calvin-Zyklus. Im Leistungskurs zusätzlich: Modell der Lichtreaktionen und C4-Pflanzen. |
 | 12/13 | Q.4.3 | Inhaltsfeld Genetik und Evolution › Genetik menschlicher Erkrankungen | Stammbäume, Gentest, Beratung und Gentherapie. |
 | 12/13 | Q.4.4 | Inhaltsfeld Genetik und Evolution › Krebs | Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin. |
 
-### Rheinland-Pfalz · Gymnasium (9)
+### Rheinland-Pfalz · Gymnasium (6)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | TF1 | Themenfeld 1: Von den Sinnen zum Messen (biologischer Anteil) | Sinnesorgane und ihre Grenzen, Wahrnehmung im Gehirn und Gesunderhaltung der Sinne. |
-| 5/6 | TF4.2 | Themenfeld 4: Pflanzen – Tiere – Lebensräume › Nutz- und Haustiere, Züchtung und Schutz | Vom Wildtier zum Haustier, artgerechte Haltung und Verantwortung für die Natur. |
 | 7–10 | TF11 | Themenfeld 11: Biowissenschaften und Gesellschaft | Gentechnik, Gendiagnostik und Reproduktionsmedizin beurteilen. |
 | 12/13 | LT1.W | Leitthema 1: Leben und Energie (Qualifikationsphase) › Wahlpflichtbausteine zu Leben und Energie | Zwei werden gewählt: Vielzeller, Mikroskopie, Chemie, Wasserhaushalt, Energiehaushalt, Atmung und Kreislauf, Ernährung, Sport, Mikroorganismen, Zellverfahren, Biotechnologie. |
 | 12/13 | LT2.W | Leitthema 2: Genetische Grundlagen des Lebens › Wahlpflichtbausteine zur Genetik | Zwei werden gewählt: Meilensteine, Züchtung, Gene und Umwelt, Entwicklung, Altern, Geschlecht, Fortpflanzung, Reproduktionsmedizin, Immunbiologie, Allergien, Diagnostik. |
 | 12/13 | LT3.W | Leitthema 3: Entstehung und Entwicklung des Lebens › Wahlpflichtbausteine zur Evolution | Zwei werden gewählt: Entstehung des Lebens, Erdgeschichte, Landgang, Fossilien, Evo-Devo, Phylogenetik, Experimente, angewandte Evolution, Theoriegeschichte, Tarnen und Warnen. |
 | 12/13 | LT4.W | Leitthema 4: Lebewesen in ihrer Umwelt › Wahlpflichtbausteine zur Ökologie | Zwei werden gewählt, etwa extreme Standorte, Landwirtschaft, Neobiota, Rohstoffe, Ökosysteme, Kommunikation, Bionik, Mikrobiom, Waldschäden, Tierhaltung, Stadtökologie. |
-| 12/13 | LT5.3 | Leitthema 5: Informationsverarbeitung in Lebewesen › Leistungen des Gehirns – Wahrnehmung, Bewegung, Lernen | Sinnesorgan und Signalumwandlung, Muskulatur und Reflexe, Gehirn und Lernen. Im Leistungsfach zusätzlich: Sinneszelltypen, Lernen auf Zellebene, neurodegenerative Erkrankungen. |
-| 12/13 | LT5.W | Leitthema 5: Informationsverarbeitung in Lebewesen › Wahlpflichtbausteine zur Informationsverarbeitung | Zwei werden gewählt: Evolution, Stress, Emotionen, Schmerz, Sucht, Erkrankungen, Chronobiologie, Pflanzen und Einzeller, Sinnesleistungen, Sprache, Neuroethik, Psychoneuroimmunologie, Verhaltensforschung. |
 
-### Saarland · Gymnasium (32)
+### Saarland · Gymnasium (22)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5 | NW5.1.1 | NaWi 5: Lebewesen bestehen aus Zellen › Kennzeichen der Lebewesen | Belebtes und Unbelebtes anhand von Merkmalen unterscheiden. |
 | 5 | NW5.2.2 | NaWi 5: Der Mensch als System: Bewegung und Ernährung › Nährstoffe und gesunde Ernährung | Energie und Baustoffe, Nährstoffnachweise und Krankheiten vorbeugen. |
-| 5 | NW5.3.1 | NaWi 5: Säugetiere in ihrem Lebensraum › Haustiere | Kennzeichen der Säugetiere, Recherche zu einem Haustier und artgerechte Haltung. |
-| 5 | NW5.3.2 | NaWi 5: Säugetiere in ihrem Lebensraum › Jäger und Nutztiere | Hund und Katze als Jäger, Rind und Pferd, Züchtung und Folgen der Nutztierhaltung. |
 | 5 | NW5.3.3 | NaWi 5: Säugetiere in ihrem Lebensraum › Lebensräume der Säugetiere | Fledermaus und Blauwal, Überleben in der Kälte, Artenschutz. |
 | 6 | NW6.3 | NaWi 6: Wiederbelebung | Herzstillstand erkennen und Wiederbelebung durch Ersthelfer üben (5 %). |
-| 6 | NW6.5.1 | NaWi 6: Wirbeltiere in ihrem Lebensraum › Vögel | Bau des Vogelkörpers für den Flug, Entwicklung und Schutz. |
-| 6 | NW6.5.2 | NaWi 6: Wirbeltiere in ihrem Lebensraum › Reptilien und Amphibien | Leben an Land und im Wasser, Individual- und Stammesentwicklung, Bedrohung. |
-| 6 | NW6.5.3 | NaWi 6: Wirbeltiere in ihrem Lebensraum › Fische | Angepasstheiten an das Wasser, Entwicklung und Artenschutz. |
 | 7 | W | Wiederbelebung – Wiederholung aus Klassenstufe 6 | Maßnahmen der Wiederbelebung wiederholen und üben (5 %). |
 | 7 | B.1 | Samenpflanzen: Bau und Fortpflanzung › Bau der Samenpflanzen | Grundorgane und ihre Aufgaben. |
 | 7 | B.4 | Samenpflanzen: Bau und Fortpflanzung › Wasseraufnahme und Stofftransport | Aufnahme durch die Wurzel und Leitung in der Sprossachse. |
 | 7 | I.1 | Insekten › Körperbau der Insekten | Gemeinsame Merkmale der artenreichsten Tiergruppe. |
 | 8 | F.1 | Fitness und Gesundheit › Fitnesstraining aus biologischer Sicht | Ausdauer- und Krafttraining, Sauerstoffversorgung der Muskeln, Muskelsucht und Doping. |
 | 8 | F.2 | Fitness und Gesundheit › Ernährung und Fitness | Zusammenhang von Sport, Ernährung und Gesundheit. |
-| 8 | F.4 | Fitness und Gesundheit › Stress und Entspannung (fakultativ) | Hormonelle Stressreaktion und Entspannungstechniken. |
 | 8 | M.1 | Das Meer beginnt hier › Bedeutung der Meere | Verbindung des Menschen zum Meer und das größte zusammenhängende Ökosystem. |
 | 8 | M.2 | Das Meer beginnt hier › Marine Ökosysteme | Vielfalt und Vernetzung mariner Lebensräume an Beispielen. |
 | 8 | M.3 | Das Meer beginnt hier › Meere in Gefahr | Belastungen der Meere und Schutzmöglichkeiten. |
 | 9 | N.1 | Nervensystem – Unser Körper verarbeitet Informationen › Sinnesorgane und Ohr | Umwandlung von Reizen und Hören mit den Haarzellen. |
 | 9 | N.4 | Nervensystem – Unser Körper verarbeitet Informationen › NW-Zweig: Drogen und Sucht | Legale und illegale Drogen und Formen der Sucht. |
-| 9 | N.5 | Nervensystem – Unser Körper verarbeitet Informationen › NW-Zweig: Lernen und Gehirn | Veränderung des Gehirns beim Lernen und Lernstress. |
 | 9 | I.1 | Immunsystem – Unser Körper kann sich wehren › Bakterien und Viren | Krankheitserreger und Wirkung von Antibiotika. |
 | 9 | I.3 | Immunsystem – Unser Körper kann sich wehren › NW-Zweig: Seuchen und HIV | Verlauf und Ausbreitung von Infektionen; wie HIV das Immunsystem schwächt. |
 | 9 | I.4 | Immunsystem – Unser Körper kann sich wehren › NW-Zweig: Allergien und Autoimmunerkrankungen | Fehlreaktionen des Immunsystems gegen harmlose Stoffe oder eigenes Gewebe. |
@@ -554,22 +492,16 @@ Alle Lernbereiche haben eine Simulation.
 | 11 | Z.4 | Zytologie – Lebewesen bestehen aus Zellen › Stammzellen | Möglichkeiten und ethische Fragen der Stammzellforschung. |
 | 12 | G.4 | Genetik › Mutationen | Äußere Einflüsse und Arten der Genveränderung. Im Leistungskurs zusätzlich: unterschiedliche Folgen. |
 | 12 | S.4 | Stoffwechsel › Fotosynthese: Blatt und Reaktionen | Blatt und Chloroplast, Pigmente, Primär- und Sekundärreaktionen. Im Leistungskurs zusätzlich: räumlich getrennte CO₂-Fixierung. |
-| 13 | Inf.4 | Informationsverarbeitung in Lebewesen › Lernen und Erkrankungen | Im Leistungskurs zusätzlich: Wirkung des Lernens auf Synapsen und Krankheiten des Nervensystems. Fakultativ: Sucht, Emotionen und im Grundkurs auch Nervenkrankheiten. |
-| 13 | Inf.5 | Informationsverarbeitung in Lebewesen › Nerven- und Hormonsystem | Im Leistungskurs zusätzlich: vegetatives Nervensystem, Hormone und Stress. Im Grundkurs fakultativ: vegetatives Nervensystem. |
 
-### Sachsen-Anhalt · Gymnasium (15)
+### Sachsen-Anhalt · Gymnasium (11)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | K1.1 | Biologie als Lehre von den lebenden Systemen erläutern › Merkmale des Lebendigen | Stoffwechsel, Bewegung, Reizbarkeit, Wachstum und Fortpflanzung. |
-| 5/6 | K1.2 | Biologie als Lehre von den lebenden Systemen erläutern › Haus- und Nutztiere | Bedeutung von Nutztieren und art- und verhaltensgerechte Haltung. |
 | 5/6 | K2.1 | Angepasstheit der Wirbeltiere an Lebensweise und Lebensraum erläutern › Merkmale, Fortpflanzung und Verwandtschaft | Körperbau, Bedeckung, Atmung, Körpertemperatur, Entwicklung und stammesgeschichtliche Verwandtschaft. |
-| 5/6 | K2.2 | Angepasstheit der Wirbeltiere an Lebensweise und Lebensraum erläutern › Angepasstheiten an Lebensraum und Ernährung | Säugetiere, Vögel, Fische, Lurche und Kriechtiere mit Modellversuchen und Sezieren. |
 | 5/6 | K4.2 | Samenpflanzen und ihre Entwicklung beschreiben › Speicherstoffe von Kulturpflanzen | Stärke und Fett nachweisen und Versuche protokollieren. |
 | 7/8 | K1.2 | Zelluläre Strukturen und Prozesse beobachten und darstellen › Zellteilung und Differenzierung | Bedeutung der Zellteilung für Wachstum und Fortpflanzung, autotrophe und heterotrophe Zellen, Differenzierung. |
 | 7/8 | K2 | Mikroorganismen und ihre Bedeutung für den Menschen darstellen | Bakterien und Hefen, Biotechnologie, Gärung und Infektionsschutz. |
 | 7/8 | K3.2 | Angepasstheit von wirbellosen Tieren an Lebensweise und Lebensraum erläutern › Insekten | Fortbewegung, Ernährung, Metamorphose, Honigbiene, Massenvermehrung. |
-| 9 | K1.1 | Wechselwirkungen zwischen Mensch und Umwelt darstellen › Reize, Reflexe, Nervensysteme und Gehirn | Reiz und Reaktion, Nervensystemtypen, Gehirnbereiche und Wirkung von Suchtstoffen. |
 | 10 | K1.5 | Vererbungsvorgänge darstellen und deren Gesetzmäßigkeiten anwenden › Mutation, Erbkrankheiten und Beratung | Mutagene, Genom- und Punktmutationen, Modifikation, Krebs, humangenetische Beratung. |
 | 10 | K1.6 | Vererbungsvorgänge darstellen und deren Gesetzmäßigkeiten anwenden › Gentechnik: Chancen und Risiken | Prinzip gentechnisch veränderter Organismen und ihre Bewertung. |
 | 11/12 | K1.1 | Von der Zelle zum Organismus I (eA) und Zellbiologie › Tierische Zelle und Biomembran | Elektronenmikroskopisches Zellbild, Flüssig-Mosaik-Modell, Membranfluss und Transport. |
@@ -577,25 +509,21 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | K4.2 | Von der Zelle zum Organismus II: Pflanze, Wasserhaushalt und Fotosynthese › Fotosynthese: Reaktionen | Chloroplast, Absorptions- und Wirkungsspektrum, Calvin-Zyklus, Blattfarbstoffe. Auf erhöhtem Niveau zusätzlich: Lichtsammelkomplex, Energiemodell, C4-Pflanzen. |
 | 11/12 | K5.3 | Vom Umweltfaktor zum Ökosystem – Variabilität und Angepasstheit › Populationsentwicklung (eA) | Nur eA: exponentielles und logistisches Wachstum, K- und r-Strategen, Wärmehaushalt der Tiere. |
 
-### Schleswig-Holstein · Gymnasium (8)
+### Schleswig-Holstein · Gymnasium (6)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5–9 | A1.1 | Lebewesen bestehen aus Zellen › Kennzeichen des Lebendigen | Woran man Lebewesen erkennt. |
 | 5–9 | A2.8 | Der Mensch als Lebewesen › Ernährung und Suchtprävention | Gesunde Lebensweise, Ernährungsstörungen und Sucht. |
 | 5–9 | A4.4 | Lebewesen in ihrer Umwelt › Klimawandel und Nachhaltigkeit | Folgen des Klimawandels und nachhaltiges Handeln. |
 | 10 | B1 | Evolutionstheorien und andere Erklärungsansätze | Naturwissenschaftliche Evolutionstheorie von anderen Deutungen abgrenzen; Fossilien als Belege. |
 | 10 | B2.3 | Vererbung: Meiose, Stammbäume und Gentechnik › Gentechnologie und Züchtung | Verfahren, Züchtung bei Tier und Pflanze sowie Bewertung. |
 | 11 | E1 | Biochemische Grundlagen der Zellbiologie | Kohlenhydrate, Lipide, Proteine und Nukleinsäuren. |
 | 12/13 | IB1.3 | Inhaltsbereich 1: Leben und Energie › Lichtreaktionen und Calvin-Zyklus | Chloroplast, Pigmentspektren, Primär- und Sekundärreaktion, C4-Pflanzen, Chromatografie. |
-| 12/13 | IB2.3 | Inhaltsbereich 2: Informationsverarbeitung in Lebewesen › Sinneszellen, Hormone und Lernen | Rezeptorpotenzial, Hormonwirkung, neuronale Plastizität, Störungen und Messverfahren. |
 
-### Thüringen · Gymnasium (10)
+### Thüringen · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | MNT3.1 | MNT 5/6: Wirbeltiere › Wirbeltierklassen und Körperbau | Klassen zuordnen, Skelette vergleichen, Atmung, Körperbedeckung, Temperatur und Fortpflanzung gegenüberstellen. |
-| 5/6 | MNT3.2 | MNT 5/6: Wirbeltiere › Angepasstheit an Lebensraum und Lebensweise | Säugetiere, Fische, Lurche, Kriechtiere und Vögel am Beispiel, mit Modellversuchen. |
 | 5/6 | MNT5 | MNT 5/6: Bionik – vom Entdecken zum Erfinden | Natürliche Vorbilder wie Klettfrucht oder Lotusblatt auf technische Lösungen übertragen. |
 | 7/8 | 2.1.1.1.1 | Wirbellose in ihren Lebensräumen › Wirbellose als vielfältige Tiergruppe | Weichtiere, Ringelwürmer und Gliederfüßer, Bedeutung in der Natur und Schutz. |
 | 7/8 | 2.1.1.1.2 | Wirbellose in ihren Lebensräumen › Insekten | Bau, Atmung, Nervensystem, Ernährung, Metamorphose, Ordnungen und Insektenstaaten. |

@@ -97,8 +97,9 @@
                 "de": "Vom Wildtier zum Haustier, artgerechte Haltung und Verantwortung für die Natur.",
                 "en": "From wild animal to pet, species-appropriate keeping and responsibility for nature."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             }
           ]
         },
@@ -114,7 +115,8 @@
           },
           "simulations": [
             "bluetenpflanzen",
-            "fotosynthese-faktoren"
+            "fotosynthese-faktoren",
+            "angepasstheit"
           ]
         },
         {
@@ -196,7 +198,8 @@
           },
           "simulations": [
             "biodiversitaet",
-            "bestimmen"
+            "bestimmen",
+            "kennzeichen-lebendiges"
           ]
         },
         {
@@ -287,7 +290,8 @@
           },
           "simulations": [
             "auge",
-            "synapse"
+            "synapse",
+            "gehirn-lernen"
           ]
         },
         {
@@ -792,7 +796,8 @@
                 "en": "Excitatory and neuromuscular synapse, effects of substances. Advanced course also: summation, hormone action, second messengers."
               },
               "simulations": [
-                "synapse"
+                "synapse",
+                "stress-hormone"
               ]
             },
             {
@@ -805,8 +810,9 @@
                 "de": "Sinnesorgan und Signalumwandlung, Muskulatur und Reflexe, Gehirn und Lernen. Im Leistungsfach zusätzlich: Sinneszelltypen, Lernen auf Zellebene, neurodegenerative Erkrankungen.",
                 "en": "Sense organ and transduction, muscles and reflexes, brain and learning. Advanced course also: types of sensory cells, cellular learning, neurodegenerative diseases."
               },
-              "simulations": [],
-              "luecke": "Gehirn und Lernen"
+              "simulations": [
+                "gehirn-lernen"
+              ]
             },
             {
               "code": "LT5.W",
@@ -818,8 +824,9 @@
                 "de": "Zwei werden gewählt: Evolution, Stress, Emotionen, Schmerz, Sucht, Erkrankungen, Chronobiologie, Pflanzen und Einzeller, Sinnesleistungen, Sprache, Neuroethik, Psychoneuroimmunologie, Verhaltensforschung.",
                 "en": "Two are chosen: evolution, stress, emotions, pain, addiction, diseases, chronobiology, plants and protists, special senses, language, neuroethics, psychoneuroimmunology, behavioural research."
               },
-              "simulations": [],
-              "luecke": "Wahlbausteine Neurobiologie"
+              "simulations": [
+                "stress-hormone"
+              ]
             },
             {
               "code": "LT5.M",

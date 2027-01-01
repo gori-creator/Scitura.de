@@ -25,7 +25,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
           code: "MNT1",
           title: L("MNT 5/6: Die Vielfalt der Lebewesen", "MNT 5/6: the diversity of living things"),
           summary: L("Lebewesen Gruppen zuordnen und von Unbelebtem abgrenzen.", "Sorting living things into groups and telling them apart from non-living ones."),
-          simulations: ["bestimmen"],
+          simulations: ["bestimmen", "kennzeichen-lebendiges"],
         },
         {
           code: "MNT2",
@@ -61,11 +61,13 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT3.1",
               title: L("Wirbeltierklassen und Körperbau", "Vertebrate classes and body plan"),
               summary: L("Klassen zuordnen, Skelette vergleichen, Atmung, Körperbedeckung, Temperatur und Fortpflanzung gegenüberstellen.", "Assigning classes, comparing skeletons, breathing, covering, temperature and reproduction."),
+              simulations: ["wirbeltiere"],
             },
             {
               code: "MNT3.2",
               title: L("Angepasstheit an Lebensraum und Lebensweise", "Adaptation to habitat and way of life"),
               summary: L("Säugetiere, Fische, Lurche, Kriechtiere und Vögel am Beispiel, mit Modellversuchen.", "Mammals, fish, amphibians, reptiles and birds by example, with model experiments."),
+              simulations: ["wirbeltiere", "angepasstheit"],
             },
             {
               code: "MNT3.3",
@@ -151,7 +153,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.3.2",
               title: L("Nervensystem und Sinne", "Nervous system and senses"),
               summary: L("Auge oder Ohr, Reiz-Reaktions-Kette, Nervenzelle, Lernen und Gesunderhaltung.", "Eye or ear, stimulus–response chain, neuron, learning and staying healthy."),
-              simulations: ["auge"],
+              simulations: ["auge", "gehirn-lernen"],
             },
             {
               code: "2.1.1.3.3",
@@ -374,13 +376,13 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.2.3",
               title: L("Muskelkontraktion, Nervensystem und Lernen (eA)", "Muscle contraction, nervous system and learning (advanced)"),
               summary: L("Nur erhöhtes Niveau: Gleitfilamenttheorie, Aufbau des Nervensystems, Lernprozesse und Störungen.", "Advanced only: sliding filament theory, structure of the nervous system, learning and disorders."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "gehirn-lernen"],
             },
             {
               code: "4.1.2.4",
               title: L("Hormone, Stress und Reizbarkeit bei Pflanzen (eA)", "Hormones, stress and plant responses (advanced)"),
               summary: L("Nur erhöhtes Niveau: Hormonwirkung, Blutzucker, Stressreaktion, Tropismen und Abwehrstoffe.", "Advanced only: hormone action, blood sugar, stress response, tropisms and plant defences."),
-              simulations: ["blutzucker"],
+              simulations: ["blutzucker", "stress-hormone"],
             },
           ],
         },
