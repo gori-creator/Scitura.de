@@ -43,8 +43,8 @@ const TEXTS = {
   nTascheP: ['Taschenklappen', 'Semilunar valves'],
   open: ['offen', 'open'],
   shut: ['zu', 'shut'],
-  sound1: ['1. Herzton: Segelklappen schließen', '1st heart sound: AV valves shut'],
-  sound2: ['2. Herzton: Taschenklappen schließen', '2nd heart sound: semilunar valves shut'],
+  sound1: ['1. Herzton: Segelklappen zu', '1st heart sound: AV valves shut'],
+  sound2: ['2. Herzton: Taschenklappen zu', '2nd heart sound: semilunar valves shut'],
   soundNone: ['Herzton: gerade keiner', 'Heart sound: none right now'],
   colorNote: ['Rot und Blau sind Modellfarben. Sauerstoffarmes Blut ist in Wirklichkeit dunkelrot.', 'Red and blue are model colours. In reality, oxygen-poor blood is dark red.'],
 

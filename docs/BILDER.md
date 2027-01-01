@@ -8601,6 +8601,9 @@ Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Ru
 | `herz-kreislauf` | `body` | `src/assets/sims/herz-kreislauf/koerper.webp` (aus `druck/koerper-kreislauf.webp`) | 512 × 1024 | Zwei Kreisläufe, Belastung: Körper mit Blutgefäßen | Belastung: gezeichneter Körperumriss; Zwei Kreisläufe: Karte ohne Bild |
 | `herz-kreislauf` | `cuff` | `src/assets/sims/herz-kreislauf/blutdruckmessgeraet.webp` (aus `druck/blutdruckmessgeraet.webp`) | 512 × 384 | Blutgefäße: Arterie | nur Text |
 | `herz-kreislauf` | `cells` | `src/assets/sims/herz-kreislauf/blutkoerperchen.webp` (aus `potenzgesetze/blutkoerperchen.webp`) | 512 × 512 | Blutgefäße: Kapillare | nur Text; Blutkörperchen sind im Längsschnitt gezeichnet |
+| `herz-kreislauf` | `stethoscope` | `src/assets/sims/herz-kreislauf/stethoskop.webp` | 384 × 384 | Herzschlag: neben den Herztönen (nur breite Ansicht) | keine (entfällt) |
+
+Stethoskop (eingebaut 01.01.2027): Prompt in `docs/BILDER-WUNSCHLISTE.md`, Runde 204.
 
 ## Biologie: Nervenzelle: Ruhe- und Aktionspotenzial (`aktionspotenzial`, 27.12.2026)
 
@@ -8650,8 +8653,12 @@ Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Ru
 | `selektion` | `mothDark` | `src/assets/sims/selektion/birkenspanner-dunkel.webp` | 512 × 384 | Räuber spielen, Generationen: dunkler Falter | gezeichneter Falter |
 | `selektion` | `tit` | `src/assets/sims/selektion/kohlmeise.webp` | 384 × 384 | Räuber spielen: Vogel neben der Anleitung | keine (entfällt) |
 | `selektion` | `finch` | `src/assets/sims/selektion/grundfink.webp` | 512 × 384 | Selektionsformen: neben der Zeilenüberschrift (breite Ansicht) | keine (entfällt) |
+| `selektion` | `barkLight` | `src/assets/sims/selektion/birkenrinde-hell.webp` | 1024 × 768 | Räuber spielen, Generationen, Üben: heller Stamm | gezeichnete Rinde |
+| `selektion` | `barkDark` | `src/assets/sims/selektion/birkenrinde-dunkel.webp` | 1024 × 768 | dunkler Stamm (leicht aufgehellt, damit dunkle Falter auffindbar bleiben) | gezeichnete Rinde |
 
 Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 207.
+
+Rinde (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 207.
 
 ## Biologie: Blutzucker und Hormone (`blutzucker`, 29.12.2026)
 
@@ -8687,8 +8694,11 @@ Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Ru
 |---|---|---|---|---|---|
 | `immunsystem` | `pills` | `src/assets/sims/immunsystem/tabletten.webp` (aus `exponentielles-wachstum/tabletten.webp`) | 487 × 297, transparent | Üben: Aufgaben zu Antibiotika | gezeichnete Tabletten |
 | `immunsystem` | `macrophage` | `src/assets/sims/immunsystem/fresszelle-rem.webp` | 512 × 384 | Abwehr im Überblick: Fresszelle zum Vergleich | keine (entfällt) |
+| `immunsystem` | `vaccineTray` | `src/assets/sims/immunsystem/impfbesteck.webp` | 512 × 384 | Impfung: Ecke der Diagrammkarte (nur breite Ansicht) | keine (das gezeichnete Fläschchen mit dem Inhalt bleibt) |
 
 Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 210.
+
+Impfbesteck (eingebaut 01.01.2027): Prompt in `docs/BILDER-WUNSCHLISTE.md`, Runde 210.
 
 ## Biologie: Verdauung (`verdauung`, 29.12.2026)
 
@@ -8811,18 +8821,18 @@ Keine vorhandenen Bilder übernommen: Der Hund aus `entscheidungsbaum` ist weder
 | Simulation | Schlüssel | Datei | Größe | Stelle | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `oekologische-nische` | `maus` | `src/assets/sims/oekologische-nische/maus.webp` (aus `zellatmung-fotosynthese/maus.webp`) | 512 × 384 | Körpertemperatur | gezeichnete Hausmaus |
-| `oekologische-nische` | `forelle` | `src/assets/sims/oekologische-nische/bachforelle.webp` (noch nicht vorhanden, Runde 217) | 800 × 400 | Toleranzkurve: Becken, Auswahl | gezeichnete Bachforelle |
-| `oekologische-nische` | `karpfen` | `src/assets/sims/oekologische-nische/karpfen.webp` (noch nicht vorhanden, Runde 217) | 800 × 400 | Toleranzkurve: Becken, Auswahl | gezeichneter Karpfen |
-| `oekologische-nische` | `eidechse` | `src/assets/sims/oekologische-nische/zauneidechse.webp` (noch nicht vorhanden, Runde 217) | 800 × 400 | Körpertemperatur | gezeichnete Zauneidechse |
-| `oekologische-nische` | `reiherente` | `src/assets/sims/oekologische-nische/reiherente.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichnete Reiherente |
-| `oekologische-nische` | `haubentaucher` | `src/assets/sims/oekologische-nische/haubentaucher.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Haubentaucher |
-| `oekologische-nische` | `schwan` | `src/assets/sims/oekologische-nische/hoeckerschwan.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Höckerschwan |
-| `oekologische-nische` | `stockente` | `src/assets/sims/oekologische-nische/stockente.webp` (noch nicht vorhanden, Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichnete Stockente |
+| `oekologische-nische` | `forelle` | `src/assets/sims/oekologische-nische/bachforelle.webp` (Runde 217) | 800 × 400 | Toleranzkurve: Becken, Auswahl | gezeichnete Bachforelle |
+| `oekologische-nische` | `karpfen` | `src/assets/sims/oekologische-nische/karpfen.webp` (Runde 217) | 800 × 400 | Toleranzkurve: Becken, Auswahl | gezeichneter Karpfen |
+| `oekologische-nische` | `eidechse` | `src/assets/sims/oekologische-nische/zauneidechse.webp` (Runde 217) | 800 × 400 | Körpertemperatur | gezeichnete Zauneidechse |
+| `oekologische-nische` | `reiherente` | `src/assets/sims/oekologische-nische/reiherente.webp` (Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichnete Reiherente |
+| `oekologische-nische` | `haubentaucher` | `src/assets/sims/oekologische-nische/haubentaucher.webp` (Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Haubentaucher |
+| `oekologische-nische` | `schwan` | `src/assets/sims/oekologische-nische/hoeckerschwan.webp` (Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Höckerschwan |
+| `oekologische-nische` | `stockente` | `src/assets/sims/oekologische-nische/stockente.webp` (Runde 217) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichnete Stockente |
 | `oekologische-nische` | `graureiher` | `src/assets/sims/oekologische-nische/graureiher.webp` (noch nicht vorhanden, Runde 216) | 384 × 384 | Nischen am See: Auswahl, Infokarte | gezeichneter Graureiher |
-| `oekologische-nische` | `w_buche` | `src/assets/sims/oekologische-nische/buchenwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Rotbuche | gezeichneter Buchenwald |
-| `oekologische-nische` | `w_eiche` | `src/assets/sims/oekologische-nische/eichenwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Stieleiche | gezeichneter Eichenwald |
-| `oekologische-nische` | `w_kiefer` | `src/assets/sims/oekologische-nische/kiefernwald.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Waldkiefer | gezeichneter Kiefernwald |
-| `oekologische-nische` | `w_erle` | `src/assets/sims/oekologische-nische/erlenbruch.webp` (noch nicht vorhanden, Runde 217) | 1024 × 768 | Bäume im Wald: Schwarzerle | gezeichneter Erlenbruch |
+| `oekologische-nische` | `w_buche` | `src/assets/sims/oekologische-nische/buchenwald.webp` (Runde 217) | 1024 × 768 | Bäume im Wald: Rotbuche | gezeichneter Buchenwald |
+| `oekologische-nische` | `w_eiche` | `src/assets/sims/oekologische-nische/eichenwald.webp` (Runde 217) | 1024 × 768 | Bäume im Wald: Stieleiche | gezeichneter Eichenwald |
+| `oekologische-nische` | `w_kiefer` | `src/assets/sims/oekologische-nische/kiefernwald.webp` (Runde 217) | 1024 × 768 | Bäume im Wald: Waldkiefer | gezeichneter Kiefernwald |
+| `oekologische-nische` | `w_erle` | `src/assets/sims/oekologische-nische/erlenbruch.webp` (Runde 217) | 1024 × 768 | Bäume im Wald: Schwarzerle | gezeichneter Erlenbruch |
 ## Biologie: PCR und Gelelektrophorese (`gentechnik`, 30.12.2026)
 
 Zweig `biologie/gentechnik`, Bilderrunde 218. DNA, Basen, Banden, Kabel, Gelkammer, Pfeile und Zahlen zeichnet die Simulation selbst. Zu jedem Bild gibt es eine gezeichnete Ersatzgrafik. Die vorhandene Tropfpipette aus `nachweise` passt nicht als Mikropipette und wurde nicht übernommen.
@@ -8863,6 +8873,13 @@ Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 195.
 | `mendel` | `yellowWrinkled` | `src/assets/sims/mendel/erbse-gelb-kantig.webp` | 512 × 384 | Erbsen: gelb, kantig | gezeichnete Erbse |
 | `mendel` | `greenRound` | `src/assets/sims/mendel/erbse-gruen-rund.webp` | 512 × 384 | Erbsen: grün, rund | gezeichnete Erbse |
 | `mendel` | `greenWrinkled` | `src/assets/sims/mendel/erbse-gruen-kantig.webp` | 512 × 384 | Erbsen: grün, kantig | gezeichnete Erbse |
+| `mendel` | `peaPurple` | `src/assets/sims/mendel/erbsenbluete-lila.webp` | 512 × 384 | Erbsenblüte lila (Pflanzen, Schema, Nachkommen) | gezeichnete Blüte |
+| `mendel` | `peaWhite` | `src/assets/sims/mendel/erbsenbluete-weiss.webp` | 512 × 384 | Erbsenblüte weiß | gezeichnete Blüte |
+| `mendel` | `wonderRed` | `src/assets/sims/mendel/wunderblume-rot.webp` (umgefärbt aus `wunderblume-rosa.webp`, Prompt dort) | 512 × 384 | Intermediär: Wunderblume rot | gezeichnete Wunderblume |
+| `mendel` | `wonderPink` | `src/assets/sims/mendel/wunderblume-rosa.webp` (umgefärbt; Prompt `wunderblume-rosa`) | 512 × 384 | Intermediär: Wunderblume rosa | gezeichnete Wunderblume |
+| `mendel` | `wonderWhite` | `src/assets/sims/mendel/wunderblume-weiss.webp` | 512 × 384 | Intermediär: Wunderblume weiß | gezeichnete Wunderblume |
+
+Blütenfotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 195. Rot und Rosa sind umgefärbt, Prompt bei `wunderblume-rosa`.
 
 ## Biologie: Mitose (`mitose`, 01.01.2027)
 
