@@ -217,7 +217,7 @@ export function drawAge(v: PanelView, r: Rect, age: number, set: (a: number) => 
       g.fillStyle = v.th.text;
       g.fill();
       const t = `1 : ${v.fmt.num(n, 0)}`;
-      label(v, t, a.X(x0) + (x0 >= 45 ? -6 : 0), a.Y(1000 / n) - 14, { size: 12, align: x0 >= 45 ? 'right' : x0 <= 20 ? 'left' : 'center', halo: true });
+      label(v, t, a.X(x0) + (x0 >= 45 ? -6 : x0 <= 20 ? 6 : 0), a.Y(1000 / n) - 14, { size: 12, align: x0 >= 45 ? 'right' : x0 <= 20 ? 'left' : 'center', halo: true });
     }
   }
   handle(v, a, age, v.hide ? null : per1000(age), v.th.series[3]!);
