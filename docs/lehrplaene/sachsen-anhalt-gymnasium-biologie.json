@@ -287,8 +287,9 @@
                 "de": "Fortbewegung, Ernährung, Metamorphose, Honigbiene, Massenvermehrung.",
                 "en": "Movement, feeding, metamorphosis, honeybee, mass outbreaks."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             }
           ]
         },

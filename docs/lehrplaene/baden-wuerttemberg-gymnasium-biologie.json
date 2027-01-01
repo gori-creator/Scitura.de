@@ -221,8 +221,9 @@
                 "de": "Körperbau im Vergleich zu Wirbeltieren, vollständige und unvollständige Verwandlung, Angepasstheiten und die Beziehung zu Blütenpflanzen.",
                 "en": "Body structure compared with vertebrates, complete and incomplete metamorphosis, adaptations and the relationship with flowering plants."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             }
           ]
         },

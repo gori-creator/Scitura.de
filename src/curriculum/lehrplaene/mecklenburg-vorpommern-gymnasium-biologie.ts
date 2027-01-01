@@ -166,6 +166,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.4.3",
               title: L("Gliederfüßer und Insekten", "Arthropods and insects"),
               summary: L("Krebs-, Spinnentiere und Insekten, Honigbiene, Metamorphose und Insektenschutz.", "Crustaceans, arachnids and insects, the honeybee, metamorphosis and insect protection."),
+              simulations: ["insekten"],
             },
             {
               code: "6.4.4",

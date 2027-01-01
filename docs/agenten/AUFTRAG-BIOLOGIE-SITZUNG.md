@@ -110,7 +110,7 @@ Schon versorgt und kein eigener Bau: Verhütung und Schwangerschaft (`zyklus`), 
 
 | Nr. | ID | Titel | Klasse | Länder | Kern der Simulation | Vorhandene Fotos |
 |---|---|---|---|---|---|---|
-| 40 | `insekten` | Insekten | 5–9 | 8 | Körperbau an der Biene, vollständige und unvollständige Verwandlung, Mundwerkzeuge, Atmung durch Tracheen, Bienenstaat | honigbiene, heuschrecke, schmetterling, raupe, marienkaefer, kaefer-eier, kaefer-larve |
+| 40 ✓ | `insekten` | Insekten | 5–9 | 8 | Körperbau an der Biene, vollständige und unvollständige Verwandlung, Mundwerkzeuge, Atmung durch Tracheen, Bienenstaat | honigbiene, heuschrecke, schmetterling, raupe, marienkaefer, kaefer-eier, kaefer-larve |
 | 41 | `humangenetik` | Stammbäume beim Menschen | 9–13 | 7 | Stammbaum lesen, Erbgang durch Ausschluss finden, Wahrscheinlichkeit für Kinder, Chromosomenbild; sachlich und ohne Wertung | blutroehrchen |
 | 42 | `mutation` | Mutationen und ihre Folgen | 9–13 | 6 | Gen-, Chromosomen- und Genommutation, Reparatur, Mutation und Modifikation unterscheiden (Basentausch im Gen steht in `proteinbiosynthese`) | erythrozyt-rund, erythrozyt-sichel, sonnencreme |
 | 43 | `fotosynthese-reaktionen` | Die Reaktionen der Fotosynthese | 9–13 | 6 | Chloroplast, Lichtreaktionen und Calvin-Zyklus mit Bilanz, Blattfarbstoffe und Spektrum, C4-Pflanzen als Vertiefung | blatt |

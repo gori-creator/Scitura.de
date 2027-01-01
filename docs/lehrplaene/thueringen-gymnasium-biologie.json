@@ -263,8 +263,9 @@
                 "de": "Bau, Atmung, Nervensystem, Ernährung, Metamorphose, Ordnungen und Insektenstaaten.",
                 "en": "Structure, breathing, nervous system, feeding, metamorphosis, orders and insect societies."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             }
           ]
         },

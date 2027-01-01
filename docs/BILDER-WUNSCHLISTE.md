@@ -11841,6 +11841,24 @@ Zweig `bilder/r233-<lauf>`, Steckbrief `docs/biologie/steckbriefe/kennzeichen-le
 
 **Titelbild** `kennzeichen-lebendiges.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a young bean seedling in a glass next to a burning candle and a clear crystal on a wooden table, soft daylight, no people, no text
 
+## Runde 234 · Biologie: Bilder für `insekten` · offen (01.01.2027)
+
+Zweig `bilder/r234-<lauf>`, Steckbrief `docs/biologie/steckbriefe/insekten.md`. Mundwerkzeuge, Brust und innere Organe zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/insekten/<datei>`, Titelbild `incoming/vorschau/insekten.webp` (1280 × 720, deckend, Stil nach `docs/VORSCHAUBILDER.md`). **An die Prompts 1 und 2 anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `drohn.webp` | 768 × 512 | transparent | Königin, Arbeiterin, Drohn | gezeichnete Biene von oben |
+| 2 | `schwebfliege.webp` | 384 × 384 | transparent | Aufgabe zu Wespe und Schwebfliege | Wespe (vorhanden) |
+| 3 | `insekten.webp` | 1280 × 720 | deckend | Titelbild | gezeichnetes Vorschaubild |
+
+**Prompts**
+
+1. > A single male honeybee drone in exact side view facing right, stout body with blunt abdomen, very large eyes meeting on top of the head, four clear wings, six legs, no pollen
+2. > A single hoverfly in exact side view facing right, slender black and yellow banded body, only two clear wings, large eyes, very short antennae, six legs, square format
+3. > A honeybee landing on a yellow sunflower, a peacock butterfly on a flower to the right, blurred green meadow behind, bright morning light, wide format, photorealistic, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

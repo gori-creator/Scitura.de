@@ -300,8 +300,9 @@
                 "de": "Insektenordnungen, Metamorphose, Angepasstheiten und Arbeitsteilung bei der Honigbiene.",
                 "en": "Insect orders, metamorphosis, adaptations and division of labour in honeybees."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             }
           ]
         },
