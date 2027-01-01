@@ -24,7 +24,7 @@ const PHASE_SPEED = 0.36;
 export default defineSimulation({
   id: 'selektion',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
-  images: { dish: 'petrischale.webp', mothLight: 'birkenspanner-hell.webp', mothDark: 'birkenspanner-dunkel.webp', tit: 'kohlmeise.webp', finch: 'grundfink.webp' },
+  images: { dish: 'petrischale.webp', mothLight: 'birkenspanner-hell.webp', mothDark: 'birkenspanner-dunkel.webp', tit: 'kohlmeise.webp', finch: 'grundfink.webp', barkLight: 'birkenrinde-hell.webp', barkDark: 'birkenrinde-dunkel.webp' },
   animated: true,
   animatedIf: (v) => MOVING.includes(v.mode as string),
   params: [
