@@ -1,0 +1,1060 @@
+{
+  "id": "niedersachsen-gymnasium-biologie",
+  "subject": "biologie",
+  "slug": {
+    "de": "niedersachsen-gymnasium",
+    "en": "lower-saxony-gymnasium"
+  },
+  "state": {
+    "de": "Niedersachsen",
+    "en": "Lower Saxony"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Kerncurriculum",
+  "grades": [
+    {
+      "grade": 5,
+      "toGrade": 6,
+      "sourceUrl": "https://www.cuvo.nibis.de/",
+      "units": [
+        {
+          "code": "FW1",
+          "title": {
+            "de": "Struktur und Funktion",
+            "en": "Structure and function"
+          },
+          "summary": {
+            "de": "Einfache sichtbare Strukturen von Organen mit ihrer Funktion verbinden, Oberflächenvergrößerung etwa an Wurzelhaaren.",
+            "en": "Linking simple visible structures of organs to their function, surface enlargement for example in root hairs."
+          },
+          "simulations": [],
+          "luecke": "Organe und Oberflächen"
+        },
+        {
+          "code": "FW2",
+          "title": {
+            "de": "Kompartimentierung",
+            "en": "Compartmentalisation"
+          },
+          "summary": {
+            "de": "Arbeitsteilung im Körper am Beispiel ausgewählter Organe.",
+            "en": "Division of labour in the body, using selected organs."
+          },
+          "simulations": [],
+          "luecke": "Organfunktionen"
+        },
+        {
+          "code": "FW3",
+          "title": {
+            "de": "Steuerung und Regelung",
+            "en": "Control and regulation"
+          },
+          "summary": {
+            "de": "Tiere als gleichwarm oder wechselwarm einordnen.",
+            "en": "Classifying animals as warm-blooded or cold-blooded."
+          },
+          "simulations": [],
+          "luecke": "Angepasstheit an den Lebensraum"
+        },
+        {
+          "code": "FW4",
+          "title": {
+            "de": "Stoff- und Energieumwandlung",
+            "en": "Conversion of matter and energy"
+          },
+          "summary": {
+            "de": "Was Pflanzen und Tiere zum Leben brauchen.",
+            "en": "What plants and animals need to live."
+          },
+          "parts": [
+            {
+              "code": "FW4.1",
+              "title": {
+                "de": "Bedürfnisse der Pflanzen",
+                "en": "What plants need"
+              },
+              "summary": {
+                "de": "Licht, Mineralstoffe und Wasser als wichtige Faktoren für Pflanzen.",
+                "en": "Light, minerals and water as important factors for plants."
+              },
+              "simulations": [],
+              "luecke": "Pflanzenwachstum"
+            },
+            {
+              "code": "FW4.2",
+              "title": {
+                "de": "Nahrung, Körpertemperatur und Bewegung",
+                "en": "Food, body temperature and movement"
+              },
+              "summary": {
+                "de": "Energiereiche Nahrung als Voraussetzung für Bewegung und Körperwärme; Körpertemperatur und Beweglichkeit von Tieren.",
+                "en": "Energy-rich food as the basis for movement and body heat; body temperature and how fast animals move."
+              },
+              "simulations": [],
+              "luecke": "Ernährung und Nährstoffe"
+            }
+          ]
+        },
+        {
+          "code": "FW5",
+          "title": {
+            "de": "Information und Kommunikation",
+            "en": "Information and communication"
+          },
+          "summary": {
+            "de": "Verständigung und Sinne.",
+            "en": "Communication and senses."
+          },
+          "parts": [
+            {
+              "code": "FW5.1",
+              "title": {
+                "de": "Verständigung bei Tieren",
+                "en": "Communication among animals"
+              },
+              "summary": {
+                "de": "Artgenossen verständigen sich mit arttypischen Signalen.",
+                "en": "Animals of one species communicate with typical signals."
+              },
+              "simulations": [],
+              "luecke": "Verhalten"
+            },
+            {
+              "code": "FW5.2",
+              "title": {
+                "de": "Wahrnehmungswelten",
+                "en": "Worlds of perception"
+              },
+              "summary": {
+                "de": "Unterschiedliche Sinnesleistungen bei Mensch und Tieren.",
+                "en": "Different sensory abilities of humans and animals."
+              },
+              "simulations": [],
+              "luecke": "Haut und Sinne"
+            }
+          ]
+        },
+        {
+          "code": "FW6",
+          "title": {
+            "de": "Reproduktion",
+            "en": "Reproduction"
+          },
+          "summary": {
+            "de": "Entwicklung und Fortpflanzung.",
+            "en": "Development and reproduction."
+          },
+          "parts": [
+            {
+              "code": "FW6.1",
+              "title": {
+                "de": "Entwicklung von Blütenpflanzen",
+                "en": "Development of flowering plants"
+              },
+              "summary": {
+                "de": "Lebenslauf einer Blütenpflanze von Keimung bis Blüte und Frucht.",
+                "en": "The life cycle of a flowering plant from germination to flower and fruit."
+              },
+              "simulations": [
+                "bluetenpflanzen"
+              ]
+            },
+            {
+              "code": "FW6.2",
+              "title": {
+                "de": "Entwicklung und Fortpflanzung des Menschen",
+                "en": "Human development and reproduction"
+              },
+              "summary": {
+                "de": "Befruchtung, Entwicklung im Mutterleib und Pubertät.",
+                "en": "Fertilisation, development in the womb and puberty."
+              },
+              "simulations": [],
+              "luecke": "Pubertät und Fortpflanzung"
+            }
+          ]
+        },
+        {
+          "code": "FW7",
+          "title": {
+            "de": "Variabilität und Angepasstheit",
+            "en": "Variation and adaptedness"
+          },
+          "summary": {
+            "de": "Unterschiede innerhalb von Arten und Passung zur Umwelt.",
+            "en": "Differences within species and fit to the environment."
+          },
+          "parts": [
+            {
+              "code": "FW7.1",
+              "title": {
+                "de": "Variation und Züchtung",
+                "en": "Variation and breeding"
+              },
+              "summary": {
+                "de": "Individuen einer Art unterscheiden sich; Züchtung durch Auswahl geeigneter Varianten.",
+                "en": "Individuals of a species differ; breeding by selecting suitable variants."
+              },
+              "simulations": [],
+              "luecke": "Haustiere und Abstammung"
+            },
+            {
+              "code": "FW7.2",
+              "title": {
+                "de": "Artenkenntnis und Jahreszeiten",
+                "en": "Knowing species and the seasons"
+              },
+              "summary": {
+                "de": "Arten einer ausgewählten Gruppe kennen; Angepasstheit von Lebewesen an die Jahreszeiten und an ihre Lebensweise.",
+                "en": "Knowing species of a selected group; adaptedness of living things to the seasons and their way of life."
+              },
+              "simulations": [],
+              "luecke": "Angepasstheit an den Lebensraum"
+            },
+            {
+              "code": "FW7.3",
+              "title": {
+                "de": "Anpassung durch Beanspruchung",
+                "en": "Adaptation through use"
+              },
+              "summary": {
+                "de": "Organe wie Muskeln verändern sich durch Beanspruchung oder Nichtbenutzung.",
+                "en": "Organs such as muscles change through use or lack of use."
+              },
+              "simulations": [],
+              "luecke": "Skelett und Haltung"
+            }
+          ]
+        },
+        {
+          "code": "FW8",
+          "title": {
+            "de": "Geschichte und Verwandtschaft",
+            "en": "History and relationships"
+          },
+          "summary": {
+            "de": "Ähnlichkeit als Zeichen von Verwandtschaft.",
+            "en": "Similarity as a sign of relationship."
+          },
+          "parts": [
+            {
+              "code": "FW8.1",
+              "title": {
+                "de": "Verwandtschaft bei Familie und Haustieren",
+                "en": "Relationships in families and pets"
+              },
+              "summary": {
+                "de": "Ähnlichkeiten in der Familie und zwischen Haustieren und Wildformen durch gemeinsame Vorfahren.",
+                "en": "Similarities within families and between domestic animals and wild forms due to common ancestors."
+              },
+              "simulations": [],
+              "luecke": "Haustiere und Abstammung"
+            },
+            {
+              "code": "FW8.2",
+              "title": {
+                "de": "Wirbeltiergruppen",
+                "en": "Groups of vertebrates"
+              },
+              "summary": {
+                "de": "Merkmale von Säugetieren, Vögeln, Reptilien, Amphibien und Fischen.",
+                "en": "Features of mammals, birds, reptiles, amphibians and fish."
+              },
+              "simulations": [],
+              "luecke": "Wirbeltierklassen"
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Biologischer Teil des Kerncurriculums Naturwissenschaften (Jahrgänge 5–10). Gegliedert nach den Basiskonzepten FW 1–8, Unterbereiche eigene Gliederung. Die Zuordnung der Kompetenzen zu den Doppeljahrgängen ist aus den nebeneinanderstehenden Spalten des Textes erschlossen (Entwurf, bitte am Lehrplan prüfen).",
+        "en": "Biology part of the core curriculum for the sciences (grades 5–10). Organised by the basic concepts FW 1–8, sub-units are our own breakdown. The assignment of competences to the two-year blocks is inferred from the side-by-side columns in the text (draft, please check against the curriculum)."
+      }
+    },
+    {
+      "grade": 7,
+      "toGrade": 8,
+      "sourceUrl": "https://www.cuvo.nibis.de/",
+      "units": [
+        {
+          "code": "FW1",
+          "title": {
+            "de": "Struktur und Funktion",
+            "en": "Structure and function"
+          },
+          "summary": {
+            "de": "Bau von Geweben und Organen und ihre Funktion; Schlüssel-Schloss-Prinzip bei Verdauungsenzymen.",
+            "en": "Structure and function of tissues and organs; lock-and-key principle in digestive enzymes."
+          },
+          "simulations": [
+            "verdauung"
+          ]
+        },
+        {
+          "code": "FW2",
+          "title": {
+            "de": "Kompartimentierung",
+            "en": "Compartmentalisation"
+          },
+          "summary": {
+            "de": "Zellen und Organsysteme.",
+            "en": "Cells and organ systems."
+          },
+          "parts": [
+            {
+              "code": "FW2.1",
+              "title": {
+                "de": "Zellen als Grundeinheiten",
+                "en": "Cells as basic units"
+              },
+              "summary": {
+                "de": "Zellbestandteile, Vergleich von Tier- und Pflanzenzelle im Lichtmikroskop.",
+                "en": "Cell components, comparing animal and plant cells under the light microscope."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "FW2.2",
+              "title": {
+                "de": "Zusammenspiel der Organsysteme",
+                "en": "Interplay of organ systems"
+              },
+              "summary": {
+                "de": "Atmung, Verdauung und Kreislauf arbeiten im Körper zusammen.",
+                "en": "Breathing, digestion and circulation work together in the body."
+              },
+              "simulations": [
+                "atmung",
+                "herz-kreislauf",
+                "verdauung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "FW3",
+          "title": {
+            "de": "Steuerung und Regelung",
+            "en": "Control and regulation"
+          },
+          "summary": {
+            "de": "Körpereigene Regelmechanismen, etwa die Pupillenreaktion.",
+            "en": "Control mechanisms of the body, for example the pupil reflex."
+          },
+          "simulations": [
+            "auge"
+          ]
+        },
+        {
+          "code": "FW4",
+          "title": {
+            "de": "Stoff- und Energieumwandlung",
+            "en": "Conversion of matter and energy"
+          },
+          "summary": {
+            "de": "Aufbau und Abbau energiereicher Stoffe und Stoffkreisläufe.",
+            "en": "Building up and breaking down energy-rich substances and material cycles."
+          },
+          "parts": [
+            {
+              "code": "FW4.1",
+              "title": {
+                "de": "Fotosynthese",
+                "en": "Photosynthesis"
+              },
+              "summary": {
+                "de": "Pflanzen stellen mit Licht eigene energiereiche Nährstoffe her (Wortgleichung).",
+                "en": "Plants use light to make their own energy-rich nutrients (word equation)."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "FW4.2",
+              "title": {
+                "de": "Verdauung und Zellatmung",
+                "en": "Digestion and cellular respiration"
+              },
+              "summary": {
+                "de": "Nährstoffe werden aufnehmbar gemacht; die Zellatmung stellt Energie bereit.",
+                "en": "Nutrients are broken down for absorption; cellular respiration releases energy."
+              },
+              "simulations": [
+                "verdauung"
+              ]
+            },
+            {
+              "code": "FW4.3",
+              "title": {
+                "de": "Nahrungsbeziehungen und Stoffkreislauf",
+                "en": "Feeding relationships and material cycle"
+              },
+              "summary": {
+                "de": "Produzenten, Konsumenten, Destruenten und Nahrungsnetze; menschliche Einflüsse auf die Artenvielfalt.",
+                "en": "Producers, consumers, decomposers and food webs; human impact on biodiversity."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "FW5",
+          "title": {
+            "de": "Information und Kommunikation",
+            "en": "Information and communication"
+          },
+          "summary": {
+            "de": "Vom Reiz zur Erregung und Weiterleitung zum Gehirn; Aufgaben von Sinnesorganen.",
+            "en": "From stimulus to excitation and transmission to the brain; the role of sense organs."
+          },
+          "simulations": [
+            "auge"
+          ]
+        },
+        {
+          "code": "FW7",
+          "title": {
+            "de": "Variabilität und Angepasstheit",
+            "en": "Variation and adaptedness"
+          },
+          "summary": {
+            "de": "Verschiedene Arten können nebeneinander leben, weil sie unterschiedliche Ansprüche an den Lebensraum haben.",
+            "en": "Different species can coexist because they make different demands on the habitat."
+          },
+          "simulations": [
+            "oekologische-nische"
+          ]
+        },
+        {
+          "code": "FW8",
+          "title": {
+            "de": "Geschichte und Verwandtschaft",
+            "en": "History and relationships"
+          },
+          "summary": {
+            "de": "Arten nach Ähnlichkeiten im Körperbau in ein gestuftes System einordnen.",
+            "en": "Arranging species in a hierarchical system according to similarities in body structure."
+          },
+          "simulations": [],
+          "luecke": "Bestimmen und Ordnen"
+        }
+      ],
+      "note": {
+        "de": "Zusätzliche Kompetenzen bis Ende Jahrgang 8. Die Zuordnung der Kompetenzen zu den Doppeljahrgängen ist aus den nebeneinanderstehenden Spalten des Textes erschlossen (Entwurf, bitte am Lehrplan prüfen).",
+        "en": "Additional competences by the end of grade 8. The assignment of competences to the two-year blocks is inferred from the side-by-side columns in the text (draft, please check against the curriculum)."
+      }
+    },
+    {
+      "grade": 9,
+      "toGrade": 10,
+      "sourceUrl": "https://www.cuvo.nibis.de/",
+      "units": [
+        {
+          "code": "FW1",
+          "title": {
+            "de": "Struktur und Funktion",
+            "en": "Structure and function"
+          },
+          "summary": {
+            "de": "Schlüssel-Schloss-Prinzip auf neue Fälle anwenden, etwa Antigen und Antikörper bei Infektionen.",
+            "en": "Applying the lock-and-key principle to new cases such as antigen and antibody in infections."
+          },
+          "simulations": [
+            "immunsystem"
+          ]
+        },
+        {
+          "code": "FW2",
+          "title": {
+            "de": "Kompartimentierung",
+            "en": "Compartmentalisation"
+          },
+          "summary": {
+            "de": "Unterschiede zwischen Zellen ohne und mit Zellkern (Prokaryoten und Eukaryoten).",
+            "en": "Differences between cells without and with a nucleus (prokaryotes and eukaryotes)."
+          },
+          "simulations": [
+            "zelle-mikroskop"
+          ]
+        },
+        {
+          "code": "FW4",
+          "title": {
+            "de": "Stoff- und Energieumwandlung",
+            "en": "Conversion of matter and energy"
+          },
+          "summary": {
+            "de": "Enzyme als Biokatalysatoren für bestimmte Stoffwechselvorgänge.",
+            "en": "Enzymes as biocatalysts for specific metabolic processes."
+          },
+          "simulations": [
+            "enzyme"
+          ]
+        },
+        {
+          "code": "FW5",
+          "title": {
+            "de": "Information und Kommunikation",
+            "en": "Information and communication"
+          },
+          "summary": {
+            "de": "Hormone als Botenstoffe am Beispiel der Sexualhormone.",
+            "en": "Hormones as messengers, using sex hormones as the example."
+          },
+          "simulations": [],
+          "luecke": "Pubertät und Fortpflanzung"
+        },
+        {
+          "code": "FW6",
+          "title": {
+            "de": "Reproduktion",
+            "en": "Reproduction"
+          },
+          "summary": {
+            "de": "Zellteilung, Vererbung und Merkmale.",
+            "en": "Cell division, inheritance and traits."
+          },
+          "parts": [
+            {
+              "code": "FW6.1",
+              "title": {
+                "de": "Mitose und Klonen",
+                "en": "Mitosis and cloning"
+              },
+              "summary": {
+                "de": "Erbgleichheit der Körperzellen durch Mitose; Kerntransfer als Grundidee des Klonens.",
+                "en": "Body cells are genetically identical because of mitosis; nuclear transfer as the basic idea of cloning."
+              },
+              "simulations": [
+                "mitose"
+              ]
+            },
+            {
+              "code": "FW6.2",
+              "title": {
+                "de": "Meiose und Rekombination",
+                "en": "Meiosis and recombination"
+              },
+              "summary": {
+                "de": "Geschlechtliche und ungeschlechtliche Fortpflanzung, Neukombination bei der Meiose.",
+                "en": "Sexual and asexual reproduction, recombination in meiosis."
+              },
+              "simulations": [
+                "meiose"
+              ]
+            },
+            {
+              "code": "FW6.3",
+              "title": {
+                "de": "Familienstammbäume",
+                "en": "Family pedigrees"
+              },
+              "summary": {
+                "de": "Folgen von doppeltem Chromosomensatz und Rekombination an Stammbäumen erklären.",
+                "en": "Explaining the effects of diploidy and recombination using pedigrees."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "FW6.4",
+              "title": {
+                "de": "Gene, Merkmale und Umwelt",
+                "en": "Genes, traits and environment"
+              },
+              "summary": {
+                "de": "Gene als Chromosomenabschnitte mit Bauanleitungen; Gene und Umwelt prägen den Phänotyp.",
+                "en": "Genes as chromosome sections carrying building instructions; genes and environment shape the phenotype."
+              },
+              "simulations": [],
+              "luecke": "Humangenetik und Stammbaum"
+            }
+          ]
+        },
+        {
+          "code": "FW7",
+          "title": {
+            "de": "Variabilität und Angepasstheit",
+            "en": "Variation and adaptedness"
+          },
+          "summary": {
+            "de": "Variation, Selektion und Artbegriff.",
+            "en": "Variation, selection and the species concept."
+          },
+          "parts": [
+            {
+              "code": "FW7.1",
+              "title": {
+                "de": "Mutation, Rekombination und Selektion",
+                "en": "Mutation, recombination and selection"
+              },
+              "summary": {
+                "de": "Angepasstheit als Ergebnis der Evolution; erbliche und nicht erbliche Veränderungen unterscheiden.",
+                "en": "Adaptedness as a result of evolution; telling heritable from non-heritable changes."
+              },
+              "simulations": [
+                "selektion"
+              ]
+            },
+            {
+              "code": "FW7.2",
+              "title": {
+                "de": "Artbegriff",
+                "en": "Species concept"
+              },
+              "summary": {
+                "de": "Arten als Fortpflanzungsgemeinschaften unterscheiden.",
+                "en": "Distinguishing species as reproductive communities."
+              },
+              "simulations": [
+                "artbildung"
+              ]
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Zusätzliche Kompetenzen bis Ende Jahrgang 10. Der Anhang zeigt eine unverbindliche Themenfolge, in der etwa Infektionskrankheiten schon früher liegen. Die Zuordnung der Kompetenzen zu den Doppeljahrgängen ist aus den nebeneinanderstehenden Spalten des Textes erschlossen (Entwurf, bitte am Lehrplan prüfen).",
+        "en": "Additional competences by the end of grade 10. The appendix shows a non-binding sequence in which, for example, infectious diseases come earlier. The assignment of competences to the two-year blocks is inferred from the side-by-side columns in the text (draft, please check against the curriculum)."
+      }
+    },
+    {
+      "grade": 11,
+      "sourceUrl": "https://www.cuvo.nibis.de/",
+      "units": [
+        {
+          "code": "EP1",
+          "title": {
+            "de": "Biologie der Zelle",
+            "en": "Cell biology"
+          },
+          "summary": {
+            "de": "Membranen und Enzyme.",
+            "en": "Membranes and enzymes."
+          },
+          "parts": [
+            {
+              "code": "EP1.1",
+              "title": {
+                "de": "Biomembranen und Stofftransport",
+                "en": "Biomembranes and transport"
+              },
+              "summary": {
+                "de": "Pflanzliche Zelle und Gewebe mikroskopieren, Diffusion, Osmose, Plasmolyse, Bau der Membran, aktiver und passiver Transport.",
+                "en": "Microscopy of plant cells and tissues, diffusion, osmosis, plasmolysis, membrane structure, active and passive transport."
+              },
+              "simulations": [
+                "osmose",
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "EP1.2",
+              "title": {
+                "de": "Enzyme",
+                "en": "Enzymes"
+              },
+              "summary": {
+                "de": "Proteinstruktur, Spezifität und Hemmung, Einfluss von Temperatur, pH-Wert und Substratmenge.",
+                "en": "Protein structure, specificity and inhibition, influence of temperature, pH and substrate concentration."
+              },
+              "simulations": [
+                "enzyme"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "EP2",
+          "title": {
+            "de": "Zelluläre und molekulare Vorgänge der Immunabwehr",
+            "en": "Cellular and molecular processes of immune defence"
+          },
+          "summary": {
+            "de": "Abwehr von Viren und Immunität.",
+            "en": "Defence against viruses and immunity."
+          },
+          "parts": [
+            {
+              "code": "EP2.1",
+              "title": {
+                "de": "Immunreaktion",
+                "en": "Immune response"
+              },
+              "summary": {
+                "de": "Phagozytose, Antigenpräsentation, Antikörperbildung und zytotoxische T-Zellen bei einer Virusinfektion.",
+                "en": "Phagocytosis, antigen presentation, antibody production and cytotoxic T cells in a viral infection."
+              },
+              "simulations": [
+                "immunsystem"
+              ]
+            },
+            {
+              "code": "EP2.2",
+              "title": {
+                "de": "Immunität und Impfung",
+                "en": "Immunity and vaccination"
+              },
+              "summary": {
+                "de": "Gedächtniszellen, Erst- und Zweitantwort; Impfkritik und Impfpflicht bewerten.",
+                "en": "Memory cells, primary and secondary response; assessing vaccine criticism and compulsory vaccination."
+              },
+              "simulations": [
+                "immunsystem"
+              ]
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Einführungsphase (Jahrgang 11). Codes nach den Inhaltsbereichen EP 1 und EP 2.",
+        "en": "Introductory phase (grade 11). Codes follow the content areas EP 1 and EP 2."
+      }
+    },
+    {
+      "grade": 12,
+      "toGrade": 13,
+      "sourceUrl": "https://www.cuvo.nibis.de/",
+      "units": [
+        {
+          "code": "QP1",
+          "title": {
+            "de": "Leben und Energie",
+            "en": "Life and energy"
+          },
+          "summary": {
+            "de": "Energiestoffwechsel.",
+            "en": "Energy metabolism."
+          },
+          "parts": [
+            {
+              "code": "QP1.1",
+              "title": {
+                "de": "Energie für Lebensprozesse",
+                "en": "Energy for life processes"
+              },
+              "summary": {
+                "de": "Kopplung über ATP/ADP und Wärmeabgabe als Energieentwertung.",
+                "en": "Coupling via ATP/ADP and heat release as energy dissipation."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            },
+            {
+              "code": "QP1.2",
+              "title": {
+                "de": "Oxidation von Nährstoffen",
+                "en": "Oxidation of nutrients"
+              },
+              "summary": {
+                "de": "Redoxreaktionen, Teilschritte und Bilanz der Zellatmung, Mitochondrium und chemiosmotische ATP-Bildung.",
+                "en": "Redox reactions, stages and balance of respiration, mitochondrion and chemiosmotic ATP synthesis."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            },
+            {
+              "code": "QP1.3",
+              "title": {
+                "de": "Gärung",
+                "en": "Fermentation"
+              },
+              "summary": {
+                "de": "Milchsäure- und alkoholische Gärung unter Sauerstoffmangel.",
+                "en": "Lactic acid and alcoholic fermentation without oxygen."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            },
+            {
+              "code": "QP1.4",
+              "title": {
+                "de": "Fotosynthese",
+                "en": "Photosynthesis"
+              },
+              "summary": {
+                "de": "Pigmente, Chromatografie, Licht- und Calvin-Reaktionen, Einfluss von Licht, Temperatur und CO₂.",
+                "en": "Pigments, chromatography, light reactions and Calvin cycle, influence of light, temperature and CO₂."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "QP1.5",
+              "title": {
+                "de": "Angepasstheiten von Laubblättern",
+                "en": "Adaptations of foliage leaves"
+              },
+              "summary": {
+                "de": "Blattquerschnitt, Sonnen- und Schattenblatt, Trockenheitsanpassungen, C3- und C4-Pflanzen.",
+                "en": "Leaf cross-section, sun and shade leaves, adaptations to drought, C3 and C4 plants."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "QP2",
+          "title": {
+            "de": "Vielfalt des Lebens",
+            "en": "Diversity of life"
+          },
+          "summary": {
+            "de": "Genetik, Evolution und Verhalten.",
+            "en": "Genetics, evolution and behaviour."
+          },
+          "parts": [
+            {
+              "code": "QP2.1",
+              "title": {
+                "de": "DNA und Proteinbiosynthese",
+                "en": "DNA and protein synthesis"
+              },
+              "summary": {
+                "de": "Bau und Verdopplung der DNA, Transkription, Translation und Spleißen.",
+                "en": "Structure and replication of DNA, transcription, translation and splicing."
+              },
+              "simulations": [
+                "dna-replikation",
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "QP2.2",
+              "title": {
+                "de": "Steuerung der Genexpression",
+                "en": "Control of gene expression"
+              },
+              "summary": {
+                "de": "Hormone als Transkriptionsfaktoren, Methylierung, Histonveränderung und RNA-Interferenz.",
+                "en": "Hormones as transcription factors, methylation, histone modification and RNA interference."
+              },
+              "simulations": [],
+              "luecke": "Epigenetik"
+            },
+            {
+              "code": "QP2.3",
+              "title": {
+                "de": "Mutationen und Gendiagnostik",
+                "en": "Mutations and genetic diagnosis"
+              },
+              "summary": {
+                "de": "Genmutationen, Stammbäume, Gentests, Beratung und Gentherapie.",
+                "en": "Gene mutations, pedigrees, genetic tests, counselling and gene therapy."
+              },
+              "simulations": [],
+              "luecke": "Humangenetik und Stammbaum"
+            },
+            {
+              "code": "QP2.4",
+              "title": {
+                "de": "Krebs",
+                "en": "Cancer"
+              },
+              "summary": {
+                "de": "Fehlgesteuerter Zellzyklus, Krebsgene und personalisierte Medizin.",
+                "en": "A faulty cell cycle, cancer genes and personalised medicine."
+              },
+              "simulations": [],
+              "luecke": "Krebs"
+            },
+            {
+              "code": "QP2.5",
+              "title": {
+                "de": "Verwandtschaft und Stammbäume",
+                "en": "Relationships and phylogenetic trees"
+              },
+              "summary": {
+                "de": "PCR und Gelelektrophorese, molekulare Homologien, Stammbäume aus ursprünglichen und abgeleiteten Merkmalen.",
+                "en": "PCR and gel electrophoresis, molecular homologies, trees based on ancestral and derived characters."
+              },
+              "simulations": [
+                "gentechnik",
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "QP2.6",
+              "title": {
+                "de": "Evolution von Populationen",
+                "en": "Evolution of populations"
+              },
+              "summary": {
+                "de": "Mutation, Rekombination, Selektion, Isolation, Drift, Fitness, Artbildung, Artbegriff und Koevolution.",
+                "en": "Mutation, recombination, selection, isolation, drift, fitness, speciation, species concept and coevolution."
+              },
+              "simulations": [
+                "selektion",
+                "artbildung"
+              ]
+            },
+            {
+              "code": "QP2.7",
+              "title": {
+                "de": "Verhalten und Fitness",
+                "en": "Behaviour and fitness"
+              },
+              "summary": {
+                "de": "Kosten und Nutzen von Verhalten, Sozial- und Paarungsverhalten bei Primaten.",
+                "en": "Costs and benefits of behaviour, social and mating behaviour of primates."
+              },
+              "simulations": [],
+              "luecke": "Verhalten"
+            },
+            {
+              "code": "QP2.8",
+              "title": {
+                "de": "Evolution des Menschen",
+                "en": "Human evolution"
+              },
+              "summary": {
+                "de": "Ursprung und Ausbreitung des Menschen, Fossilfunde, Stammbäume und kulturelle Evolution.",
+                "en": "Origin and dispersal of humans, fossil finds, phylogenetic trees and cultural evolution."
+              },
+              "simulations": [],
+              "luecke": "Evolution des Menschen"
+            }
+          ]
+        },
+        {
+          "code": "QP3",
+          "title": {
+            "de": "Lebewesen in ihrer Umwelt",
+            "en": "Organisms in their environment"
+          },
+          "summary": {
+            "de": "Ökologie.",
+            "en": "Ecology."
+          },
+          "parts": [
+            {
+              "code": "QP3.1",
+              "title": {
+                "de": "Ökosysteme und Biodiversität",
+                "en": "Ecosystems and biodiversity"
+              },
+              "summary": {
+                "de": "Biotop und Biozönose, Toleranz und ökologische Potenz, Beziehungen zwischen Arten, Nische, Freilandarbeit.",
+                "en": "Biotope and biocoenosis, tolerance and ecological potency, relationships between species, niche, fieldwork."
+              },
+              "simulations": [
+                "oekologische-nische",
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "QP3.2",
+              "title": {
+                "de": "Populationswachstum",
+                "en": "Population growth"
+              },
+              "summary": {
+                "de": "Exponentielles und logistisches Wachstum, r- und K-Strategien.",
+                "en": "Exponential and logistic growth, r and K strategies."
+              },
+              "simulations": [],
+              "luecke": "Populationsentwicklung"
+            },
+            {
+              "code": "QP3.3",
+              "title": {
+                "de": "Stoff- und Energieflüsse",
+                "en": "Flows of matter and energy"
+              },
+              "summary": {
+                "de": "Nahrungsnetze, Biomasse und Energie, Kohlenstoff- und Stickstoffkreislauf, Treibhauseffekt.",
+                "en": "Food webs, biomass and energy, carbon and nitrogen cycles, greenhouse effect."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "QP3.4",
+              "title": {
+                "de": "Nutzung und Nachhaltigkeit",
+                "en": "Use and sustainability"
+              },
+              "summary": {
+                "de": "Nachhaltige Nutzung von Ressourcen, Erhaltung und Renaturierung.",
+                "en": "Sustainable use of resources, conservation and restoration."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            }
+          ]
+        },
+        {
+          "code": "QP4",
+          "title": {
+            "de": "Informationsverarbeitung in Lebewesen",
+            "en": "Information processing in organisms"
+          },
+          "summary": {
+            "de": "Nerven, Hormone und Lernen.",
+            "en": "Nerves, hormones and learning."
+          },
+          "parts": [
+            {
+              "code": "QP4.1",
+              "title": {
+                "de": "Nervenzellen, Synapsen und Sinne",
+                "en": "Nerve cells, synapses and senses"
+              },
+              "summary": {
+                "de": "Ruhe- und Aktionspotenzial, Erregungsleitung, erregende und hemmende Synapsen, Verrechnung, Rezeptorpotenzial.",
+                "en": "Resting and action potential, conduction, excitatory and inhibitory synapses, integration, receptor potential."
+              },
+              "simulations": [
+                "aktionspotenzial",
+                "synapse"
+              ]
+            },
+            {
+              "code": "QP4.2",
+              "title": {
+                "de": "Neuronale und hormonelle Information",
+                "en": "Neural and hormonal information"
+              },
+              "summary": {
+                "de": "Wirkung von Peptid- und Steroidhormonen und ihre Verknüpfung mit dem Nervensystem.",
+                "en": "Action of peptide and steroid hormones and their link with the nervous system."
+              },
+              "simulations": [],
+              "luecke": "Hormone und Stress"
+            },
+            {
+              "code": "QP4.3",
+              "title": {
+                "de": "Lernen und Gehirn",
+                "en": "Learning and the brain"
+              },
+              "summary": {
+                "de": "Neuronale Plastizität als Umbau beim Lernen.",
+                "en": "Neuronal plasticity as remodelling during learning."
+              },
+              "simulations": [],
+              "luecke": "Gehirn und Lernen"
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Qualifikationsphase mit den Inhaltsbereichen QP 1–4; Nummern wie im Kerncurriculum. Kompetenzen nur für das erhöhte Anforderungsniveau sind im KC fett gedruckt; das ist im Text nicht erkennbar, darum nicht gekennzeichnet (Entwurf, bitte am Lehrplan prüfen).",
+        "en": "Qualification phase with the content areas QP 1–4; numbering as in the core curriculum. Competences for the advanced level only are printed in bold there; this cannot be seen in the text, so they are not marked (draft, please check against the curriculum)."
+      }
+    }
+  ]
+}

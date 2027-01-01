@@ -4,7 +4,7 @@ import type { Subject } from './types';
 /**
  * Biologie: im Aufbau, nur per Link erreichbar (hidden), mit noindex.
  * Auftrag und Aufteilung: docs/agenten/AUFTRAG-BIOLOGIE-SITZUNG.md (Welle 1: Nr. 1–14, Welle 2: Nr. 15–27).
- * Entwurf (26.12.2026): Die Lehrpläne sind noch nicht ausgewertet, Klassenstufen sind geschätzt.
+ * Klassenstufen nach den Länder-Lehrplänen (01.01.2027, Entwurf): docs/lehrplaene/BIOLOGIE-UEBERSICHT.md.
  * Wer eine Simulation fertig baut, ersetzt nur ihren `planned(...)`-Eintrag durch den
  * vollständigen Eintrag (status 'ready', slug, summary, keywords); Bereiche und Themen
  * bleiben, damit parallel nichts kollidiert.
@@ -61,7 +61,7 @@ export const biologie: Subject = {
               ['Osmose', 'Diffusion', 'Membran', 'Plasmolyse', 'Turgor', 'Hämolyse', 'isotonisch', 'osmotischer Druck', 'Kartoffel'],
               ['osmosis', 'diffusion', 'membrane', 'plasmolysis', 'turgor', 'haemolysis', 'isotonic', 'osmotic pressure', 'potato'],
             ),
-            grades: [9, 12],
+            grades: [8, 12],
           },
         ]),
       ],
@@ -84,7 +84,7 @@ export const biologie: Subject = {
               'Zähle Gasbläschen an der Wasserpest, vergleiche Sonnen- und Schattenblatt und finde heraus, ob Licht, CO₂ oder Temperatur die Fotosynthese bremst. Mit Gewächshaus und Aufgaben.',
               'Count gas bubbles from waterweed, compare sun and shade leaves and find out whether light, CO₂ or temperature limits photosynthesis. With a greenhouse and tasks.',
             ),
-            grades: [7, 12],
+            grades: [6, 13],
             keywords: L(
               ['Fotosynthese', 'Photosynthese', 'Licht', 'Kohlenstoffdioxid', 'CO₂', 'Temperatur', 'Wasserpest', 'begrenzender Faktor', 'Lichtkompensationspunkt', 'Lichtsättigung', 'Brutto', 'Netto', 'Zellatmung', 'Sonnenblatt', 'Schattenblatt', 'Gewächshaus', 'Temperaturoptimum', 'Lichtfarbe'],
               ['photosynthesis', 'light', 'carbon dioxide', 'CO₂', 'temperature', 'waterweed', 'limiting factor', 'light compensation point', 'light saturation', 'gross', 'net', 'respiration', 'sun leaf', 'shade leaf', 'greenhouse', 'temperature optimum', 'colour of light'],
@@ -102,7 +102,7 @@ export const biologie: Subject = {
               'Zieh das Substrat ins aktive Zentrum und miss, wie Temperatur, pH-Wert, Substratmenge und Hemmstoffe die Geschwindigkeit ändern. Mit Versuch zum Stärkeabbau und Aufgaben.',
               'Drag the substrate into the active site and measure how temperature, pH, amount of substrate and inhibitors change the rate. With an experiment on breaking down starch and tasks.',
             ),
-            grades: [9, 12],
+            grades: [8, 13],
             keywords: L(
               ['Enzyme', 'Schlüssel-Schloss-Modell', 'aktives Zentrum', 'Substratspezifität', 'Wirkungsspezifität', 'induzierte Passform', 'Denaturierung', 'RGT-Regel', 'Temperaturoptimum', 'pH-Optimum', 'Pepsin', 'Trypsin', 'Amylase', 'Lactase', 'Sättigung', 'Michaelis-Menten', 'Hemmung', 'kompetitiv', 'Iod-Stärke-Probe'],
               ['enzymes', 'lock and key', 'active site', 'substrate specificity', 'reaction specificity', 'induced fit', 'denaturation', 'Q10 rule', 'temperature optimum', 'pH optimum', 'pepsin', 'trypsin', 'amylase', 'lactase', 'saturation', 'Michaelis-Menten', 'inhibition', 'competitive', 'iodine-starch test'],
@@ -147,7 +147,7 @@ export const biologie: Subject = {
               'Begleite einen Bissen durch den Körper, zerlege Nährstoffe mit Enzymen, teste Galle und Lipase und finde heraus, warum der Dünndarm innen so riesig ist. Mit Aufgaben.',
               'Follow a bite through the body, break down nutrients with enzymes, test bile and lipase and find out why the small intestine is so huge inside. With tasks.',
             ),
-            grades: [5, 10],
+            grades: [5, 11],
             keywords: L(
               ['Verdauung', 'Verdauungsorgane', 'Magen', 'Dünndarm', 'Dickdarm', 'Speiseröhre', 'Peristaltik', 'Leber', 'Gallenblase', 'Galle', 'Bauchspeicheldrüse', 'Enzyme', 'Amylase', 'Pepsin', 'Lipase', 'Nährstoffe', 'Zotten', 'Mikrovilli', 'Lymphe', 'Ernährung'],
               ['digestion', 'digestive organs', 'stomach', 'small intestine', 'large intestine', 'gullet', 'peristalsis', 'liver', 'gall bladder', 'bile', 'pancreas', 'enzymes', 'amylase', 'pepsin', 'lipase', 'nutrients', 'villi', 'microvilli', 'lymph', 'nutrition'],
@@ -183,7 +183,7 @@ export const biologie: Subject = {
               'Beuge und strecke einen Arm mit Bizeps und Trizeps, teste vier Gelenkarten, schau in ein Knie, erkunde das Skelett und vergrößere einen Muskel. Mit Hebel und Aufgaben.',
               'Bend and stretch an arm with biceps and triceps, try four kinds of joints, look inside a knee, explore the skeleton and zoom into a muscle. With the lever and tasks.',
             ),
-            grades: [5, 8],
+            grades: [5, 11],
             keywords: L(
               ['Muskeln', 'Gelenke', 'Skelett', 'Knochen', 'Bizeps', 'Trizeps', 'Gegenspieler', 'Beuger', 'Strecker', 'Sehnen', 'Bänder', 'Kugelgelenk', 'Scharniergelenk', 'Sattelgelenk', 'Drehgelenk', 'Kniegelenk', 'Knorpel', 'Hebel', 'Sarkomer', 'Bewegungsapparat'],
               ['muscles', 'joints', 'skeleton', 'bones', 'biceps', 'triceps', 'antagonists', 'flexor', 'extensor', 'tendons', 'ligaments', 'ball-and-socket joint', 'hinge joint', 'saddle joint', 'pivot joint', 'knee joint', 'cartilage', 'lever', 'sarcomere', 'musculoskeletal system'],
@@ -219,7 +219,7 @@ export const biologie: Subject = {
               'Verfolge, wie der Körper einen Erreger abwehrt. Mit Antigen und Antikörper, Gedächtniszellen, aktiver und passiver Impfung, Schutz in der Gruppe und Aufgaben.',
               'Follow how the body fights off a pathogen. With antigens and antibodies, memory cells, active and passive immunisation, protection in a group and tasks.',
             ),
-            grades: [8, 12],
+            grades: [7, 12],
             keywords: L(
               ['Immunsystem', 'Impfung', 'Antigen', 'Antikörper', 'Schlüssel-Schloss-Prinzip', 'Fresszelle', 'T-Helferzelle', 'T-Killerzelle', 'B-Zelle', 'Plasmazelle', 'Gedächtniszelle', 'Lymphozyten', 'angeborene Abwehr', 'erworbene Abwehr', 'Klonselektion', 'Erstreaktion', 'Zweitreaktion', 'aktive Immunisierung', 'passive Immunisierung', 'Herdenschutz', 'Antibiotika'],
               ['immune system', 'vaccination', 'antigen', 'antibody', 'lock and key', 'phagocyte', 'T helper cell', 'T killer cell', 'B cell', 'plasma cell', 'memory cell', 'lymphocyte', 'innate immunity', 'adaptive immunity', 'clonal selection', 'primary response', 'secondary response', 'active immunisation', 'passive immunisation', 'herd immunity', 'antibiotics'],
@@ -393,7 +393,7 @@ export const biologie: Subject = {
               'Verfolge ein Signal in sieben Schritten von der Nervenzelle zum Muskel. Mit Karten zum Ordnen, EPSP und IPSP, Verrechnung, Giften und Medikamenten und Aufgaben.',
               'Follow a signal in seven steps from the nerve cell to the muscle. With cards to put in order, EPSP and IPSP, summation, poisons and medicines and tasks.',
             ),
-            grades: [9, 13],
+            grades: [8, 13],
             keywords: L(
               ['Synapse', 'Nervenzelle', 'Endknöpfchen', 'synaptischer Spalt', 'Botenstoff', 'Neurotransmitter', 'Acetylcholin', 'Vesikel', 'Rezeptor', 'motorische Endplatte', 'EPSP', 'IPSP', 'Summation', 'Verrechnung', 'Axonhügel', 'Curare', 'Botulinumtoxin', 'Atropin', 'Nikotin', 'Acetylcholin-Esterase'],
               ['synapse', 'nerve cell', 'terminal button', 'synaptic cleft', 'transmitter', 'neurotransmitter', 'acetylcholine', 'vesicle', 'receptor', 'neuromuscular junction', 'EPSP', 'IPSP', 'summation', 'axon hillock', 'curare', 'botulinum toxin', 'atropine', 'nicotine', 'acetylcholinesterase'],
@@ -436,7 +436,7 @@ export const biologie: Subject = {
               'Schneide eine Kirschblüte auf, lass Biene und Wind bestäuben, verfolge den Pollenschlauch, prüfe im Versuch, was Samen zum Keimen brauchen, und vergleiche, wie sie reisen. Mit Aufgaben.',
               'Cut open a cherry flower, let bee and wind pollinate, follow the pollen tube, run germination experiments and see how seeds travel. With tasks.',
             ),
-            grades: [5, 8],
+            grades: [5, 9],
             keywords: L(
               ['Blütenpflanzen', 'Blüte', 'Kirschblüte', 'Bestäubung', 'Befruchtung', 'Pollen', 'Pollenschlauch', 'Staubblatt', 'Fruchtblatt', 'Narbe', 'Griffel', 'Fruchtknoten', 'Samenanlage', 'Frucht', 'Samen', 'Keimung', 'Keimungsversuch', 'Bohne', 'Kresse', 'Honigbiene', 'Hasel', 'Windbestäubung', 'Samenverbreitung', 'Blütendiagramm'],
               ['flowering plants', 'flower', 'cherry blossom', 'pollination', 'fertilisation', 'pollen', 'pollen tube', 'stamen', 'carpel', 'stigma', 'style', 'ovary', 'ovule', 'fruit', 'seed', 'germination', 'germination experiment', 'bean', 'cress', 'honeybee', 'hazel', 'wind pollination', 'seed dispersal', 'floral diagram'],
@@ -454,7 +454,7 @@ export const biologie: Subject = {
               'Lege Nahrungsketten, knüpfe das Nahrungsnetz von Wald, See und Wiese, nimm eine Art weg und verfolge die Energie durch die Stufen. Mit Pyramiden, Stoffkreislauf und Aufgaben.',
               'Build food chains, weave the food web of forest, lake and meadow, take a species away and follow the energy through the levels. With pyramids, matter cycle and tasks.',
             ),
-            grades: [5, 12],
+            grades: [5, 13],
             keywords: L(
               ['Nahrungsnetz', 'Nahrungskette', 'Produzent', 'Konsument', 'Destruent', 'Ernährungsstufe', 'Trophieebene', 'Energiefluss', 'Stoffkreislauf', 'Energiepyramide', 'Biomassepyramide', 'Zahlenpyramide', 'Ökosystem', 'Wald', 'See', 'Wiese', 'Räuber', 'Beute', 'Ökologie'],
               ['food web', 'food chain', 'producer', 'consumer', 'decomposer', 'trophic level', 'energy flow', 'matter cycle', 'pyramid of energy', 'pyramid of biomass', 'pyramid of numbers', 'ecosystem', 'forest', 'lake', 'meadow', 'predator', 'prey', 'ecology'],
@@ -514,7 +514,7 @@ export const biologie: Subject = {
               'Jage als Vogel helle und dunkle Falter und verfolge ihre Anteile über viele Generationen. Mit Antibiotikum, Formen der Selektion, Gendrift und Aufgaben.',
               'Hunt light and dark moths as a bird and follow their shares over many generations. With an antibiotic, forms of selection, genetic drift and tasks.',
             ),
-            grades: [9, 13],
+            grades: [7, 13],
             keywords: L(
               ['Selektion', 'Evolution', 'natürliche Auslese', 'Birkenspanner', 'Industriemelanismus', 'Tarnung', 'Allelhäufigkeit', 'Hardy-Weinberg', 'Antibiotikaresistenz', 'Bakterien', 'Gendrift', 'Darwinfinken', 'Mutation', 'Population', 'Darwin', 'Fitness'],
               ['selection', 'evolution', 'natural selection', 'peppered moth', 'industrial melanism', 'camouflage', 'allele frequency', 'Hardy-Weinberg', 'antibiotic resistance', 'bacteria', 'genetic drift', "Darwin's finches", 'mutation', 'population', 'Darwin', 'fitness'],
@@ -532,7 +532,7 @@ export const biologie: Subject = {
               'Prüfe, was eine Art ist, trenne Käfer durch eine Schlucht, ordne Schranken zu und verfolge Finken, Weizen und Krähen. Mit Aufgaben.',
               'Test what a species is, separate beetles with a gorge, match barriers and follow finches, wheat and crows. With tasks.',
             ),
-            grades: [10, 13],
+            grades: [9, 13],
             keywords: L(
               ['Artbildung', 'Art', 'Artbegriff', 'Evolution', 'allopatrisch', 'sympatrisch', 'Isolation', 'Isolationsmechanismen', 'Gendrift', 'Gründereffekt', 'Darwinfinken', 'adaptive Radiation', 'Polyploidie', 'Weizen', 'Maultier', 'Hybride', 'Rabenkrähe', 'Nebelkrähe', 'Genfluss'],
               ['speciation', 'species', 'species concept', 'evolution', 'allopatric', 'sympatric', 'isolation', 'reproductive barriers', 'genetic drift', 'founder effect', "Darwin's finches", 'adaptive radiation', 'polyploidy', 'wheat', 'mule', 'hybrid', 'carrion crow', 'hooded crow', 'gene flow'],
@@ -548,7 +548,7 @@ export const biologie: Subject = {
               'Lies Stammbäume, zähle Unterschiede in der DNA, baue daraus selbst einen Baum, unterscheide homologe und analoge Merkmale und nutze die molekulare Uhr. Mit Aufgaben.',
               'Read phylogenetic trees, count differences in DNA, build a tree from them, tell homologous from analogous traits and use the molecular clock. With tasks.',
             ),
-            grades: [10, 13],
+            grades: [9, 13],
             keywords: L(
               ['Stammbaum', 'Phylogenie', 'Verwandtschaft', 'letzter gemeinsamer Vorfahr', 'Schwestergruppe', 'DNA-Vergleich', 'UPGMA', 'Homologie', 'Analogie', 'Konvergenz', 'Homologiekriterien', 'monophyletisch', 'abgeleitete Merkmale', 'molekulare Uhr', 'Wirbeltiere', 'Vordergliedmaßen', 'Evolution'],
               ['phylogenetic tree', 'phylogeny', 'relationship', 'last common ancestor', 'sister group', 'DNA comparison', 'UPGMA', 'homology', 'analogy', 'convergence', 'criteria of homology', 'monophyletic', 'derived traits', 'molecular clock', 'vertebrates', 'forelimbs', 'evolution'],

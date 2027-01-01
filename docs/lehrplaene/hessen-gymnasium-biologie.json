@@ -1,0 +1,905 @@
+{
+  "id": "hessen-gymnasium-biologie",
+  "subject": "biologie",
+  "slug": {
+    "de": "hessen-gymnasium",
+    "en": "hessen-gymnasium"
+  },
+  "state": {
+    "de": "Hessen",
+    "en": "Hesse"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Lehrplan und Kerncurriculum",
+  "grades": [
+    {
+      "grade": 5,
+      "sourceUrl": "https://kultus.hessen.de",
+      "units": [
+        {
+          "code": "5.1",
+          "title": {
+            "de": "Grundlagen der Naturwissenschaft Biologie (6 Std.)",
+            "en": "Foundations of biology (6 h)"
+          },
+          "summary": {
+            "de": "Kennzeichen der Lebewesen, Artenvielfalt und Artenschutz, Sammeln und Ordnen, Reiche und Wirbeltierklassen.",
+            "en": "Characteristics of life, species diversity and protection, collecting and classifying, kingdoms and vertebrate classes."
+          },
+          "parts": [
+            {
+              "code": "5.1.1",
+              "title": {
+                "de": "Kennzeichen der Lebewesen",
+                "en": "Characteristics of living things"
+              },
+              "summary": {
+                "de": "Was Biologie untersucht und woran man Lebewesen erkennt.",
+                "en": "What biology studies and how living things are recognised."
+              },
+              "simulations": [],
+              "luecke": "Kennzeichen des Lebendigen"
+            },
+            {
+              "code": "5.1.2",
+              "title": {
+                "de": "Vielfalt ordnen und Artenschutz",
+                "en": "Classifying diversity and protecting species"
+              },
+              "summary": {
+                "de": "Artbegriff, Aussterben, Ordnen in Reiche und Wirbeltierklassen, Fossilien.",
+                "en": "Species concept, extinction, sorting into kingdoms and vertebrate classes, fossils."
+              },
+              "simulations": [],
+              "luecke": "Bestimmen und Ordnen"
+            }
+          ]
+        },
+        {
+          "code": "5.2",
+          "title": {
+            "de": "Das Lebensbild eines Säugetiers (12 Std.)",
+            "en": "Portrait of a mammal (12 h)"
+          },
+          "summary": {
+            "de": "Gestalt, Verhalten, Abstammung des Hundes, Skelett und Organe, Gebiss und Verdauung sowie Fortpflanzung im Vergleich.",
+            "en": "Body form, behaviour, descent of the dog, skeleton and organs, teeth and digestion, and reproduction compared."
+          },
+          "simulations": [],
+          "luecke": "Haustiere und Abstammung"
+        },
+        {
+          "code": "5.3",
+          "title": {
+            "de": "Mensch (20 Std.)",
+            "en": "The human (20 h)"
+          },
+          "summary": {
+            "de": "Bewegung, Ernährung, Blut und Atmung.",
+            "en": "Movement, nutrition, blood and breathing."
+          },
+          "parts": [
+            {
+              "code": "5.3.1",
+              "title": {
+                "de": "Körperhaltung und Bewegung",
+                "en": "Posture and movement"
+              },
+              "summary": {
+                "de": "Bewegungsapparat aus Skelett, Gelenken, Muskeln, Sehnen und Bändern und Haltungsschäden.",
+                "en": "Musculoskeletal system of skeleton, joints, muscles, tendons and ligaments, and posture problems."
+              },
+              "simulations": [
+                "bewegung"
+              ]
+            },
+            {
+              "code": "5.3.2",
+              "title": {
+                "de": "Ernährung und Verdauung",
+                "en": "Nutrition and digestion"
+              },
+              "summary": {
+                "de": "Nährstoffe und einfache Nachweise, ausgewogene Ernährung, Verdauungsweg und Aufnahme ins Blut.",
+                "en": "Nutrients and simple tests, balanced diet, the digestive tract and absorption into the blood."
+              },
+              "simulations": [
+                "verdauung"
+              ]
+            },
+            {
+              "code": "5.3.3",
+              "title": {
+                "de": "Blutkreislauf und Atmung",
+                "en": "Circulation and breathing"
+              },
+              "summary": {
+                "de": "Atemluft und Atemweg, Herz, Lungen- und Körperkreislauf, Puls und Schäden durch Rauchen.",
+                "en": "Breathed air and airways, the heart, pulmonary and systemic circulation, pulse and harm from smoking."
+              },
+              "simulations": [
+                "atmung",
+                "herz-kreislauf"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "5.4",
+          "title": {
+            "de": "Der Lebenszyklus einer Blütenpflanze (16 Std.)",
+            "en": "Life cycle of a flowering plant (16 h)"
+          },
+          "summary": {
+            "de": "Keimung, Organe, Fotosynthese als Wortgleichung, Blüte, Bestäubung, Früchte und Bestimmen.",
+            "en": "Germination, organs, photosynthesis as a word equation, flowers, pollination, fruits and identification."
+          },
+          "simulations": [
+            "bluetenpflanzen"
+          ]
+        }
+      ],
+      "note": {
+        "de": "Maßgeblich ist das Kerncurriculum Sek. I; weil es kaum Jahrgänge nennt, folgen Verteilung, Themen und Stunden dem G9-Lehrplan. Codes = Themennummern dieses Lehrplans. Die Unterbereiche sind eigene Gliederung. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "The lower secondary core curriculum is authoritative; because it hardly assigns year groups, the distribution, topics and hours follow the G9 syllabus. Codes are its topic numbers. Subdivisions are our own. Draft, please check against the curriculum."
+      }
+    },
+    {
+      "grade": 6,
+      "sourceUrl": "https://kultus.hessen.de",
+      "units": [
+        {
+          "code": "6.1",
+          "title": {
+            "de": "Sexualität des Menschen (12 Std.)",
+            "en": "Human sexuality (12 h)"
+          },
+          "summary": {
+            "de": "Geschlechtsmerkmale, Pubertät, Zeugung, Entwicklung vor der Geburt, Geburt, Familienplanung und Schutz vor Missbrauch.",
+            "en": "Sex characteristics, puberty, conception, prenatal development, birth, family planning and protection from abuse."
+          },
+          "simulations": [],
+          "luecke": "Pubertät und Fortpflanzung"
+        },
+        {
+          "code": "6.2",
+          "title": {
+            "de": "Angepasstheit: Vögel oder Fische (22 Std.)",
+            "en": "Adaptation: birds or fish (22 h)"
+          },
+          "summary": {
+            "de": "Eine Gruppe vertieft (Leichtbau und Feder oder Stromlinie, Kiemen, Schwimmblase), Wanderung, Orientierung und Fortpflanzung.",
+            "en": "One group in depth (lightweight construction and feathers, or streamlining, gills and swim bladder), migration, orientation and reproduction."
+          },
+          "simulations": [],
+          "luecke": "Angepasstheit an den Lebensraum"
+        },
+        {
+          "code": "6.3",
+          "title": {
+            "de": "Angepasstheit: Reptilien (8 Std.)",
+            "en": "Adaptation: reptiles (8 h)"
+          },
+          "summary": {
+            "de": "Wechselwarme Tiere, Temperaturregulation, Wärmesinn und ausgestorbene Saurier.",
+            "en": "Ectothermic animals, temperature regulation, heat sense and extinct dinosaurs."
+          },
+          "simulations": [],
+          "luecke": "Wirbeltierklassen"
+        },
+        {
+          "code": "6.4",
+          "title": {
+            "de": "Angepasstheit: Amphibien (8 Std.)",
+            "en": "Adaptation: amphibians (8 h)"
+          },
+          "summary": {
+            "de": "Haut- und Lungenatmung, Metamorphose, Brutpflege und Gefährdung.",
+            "en": "Skin and lung breathing, metamorphosis, parental care and threats."
+          },
+          "simulations": [],
+          "luecke": "Wirbeltierklassen"
+        },
+        {
+          "code": "6.5",
+          "title": {
+            "de": "Haltung und Pflege von Tieren (4 Std.)",
+            "en": "Keeping and caring for animals (4 h)"
+          },
+          "summary": {
+            "de": "Artgerechte Haltung von Heim- und Nutztieren und Verantwortung.",
+            "en": "Species-appropriate keeping of pets and farm animals, and responsibility."
+          },
+          "simulations": [],
+          "luecke": "Haustiere und Abstammung"
+        }
+      ],
+      "note": {
+        "de": "Maßgeblich ist das Kerncurriculum Sek. I; weil es kaum Jahrgänge nennt, folgen Verteilung, Themen und Stunden dem G9-Lehrplan. Codes = Themennummern dieses Lehrplans. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "The lower secondary core curriculum is authoritative; because it hardly assigns year groups, the distribution, topics and hours follow the G9 syllabus. Codes are its topic numbers. Draft, please check against the curriculum."
+      }
+    },
+    {
+      "grade": 7,
+      "sourceUrl": "https://kultus.hessen.de",
+      "units": [
+        {
+          "code": "7.1",
+          "title": {
+            "de": "Zellen und Gewebe – Einführung in die Mikroskopie (16 Std.)",
+            "en": "Cells and tissues: introduction to microscopy (16 h)"
+          },
+          "summary": {
+            "de": "Mikroskopieren, Pflanzen- und Tierzellen vergleichen, Einzeller und Bakterien.",
+            "en": "Using the microscope, comparing plant and animal cells, single-celled organisms and bacteria."
+          },
+          "simulations": [
+            "zelle-mikroskop"
+          ]
+        },
+        {
+          "code": "7.2",
+          "title": {
+            "de": "Fotosynthese und Zellatmung (14 Std.)",
+            "en": "Photosynthesis and respiration (14 h)"
+          },
+          "summary": {
+            "de": "Versuche zum Lichtbedarf und Einflüssen auf die Fotosynthese, Nachweise, Wortgleichung und Atmung der Pflanzen.",
+            "en": "Experiments on light and other factors, chemical tests, the word equation and respiration in plants."
+          },
+          "simulations": [
+            "fotosynthese-faktoren"
+          ]
+        },
+        {
+          "code": "7.3",
+          "title": {
+            "de": "Ökosystem: Wald oder Gewässer (24 Std.)",
+            "en": "Ecosystem: forest or water body (24 h)"
+          },
+          "summary": {
+            "de": "Ein Lebensraum wird untersucht.",
+            "en": "One habitat is investigated."
+          },
+          "parts": [
+            {
+              "code": "7.3.1",
+              "title": {
+                "de": "Lebensraum und Arten erkunden",
+                "en": "Exploring habitat and species"
+              },
+              "summary": {
+                "de": "Aufbau von Wald oder Gewässer, typische Arten, Exkursion und Überblick über die Reiche.",
+                "en": "Structure of forest or water body, typical species, field trip and overview of the kingdoms."
+              },
+              "simulations": [],
+              "luecke": "Bestimmen und Ordnen"
+            },
+            {
+              "code": "7.3.2",
+              "title": {
+                "de": "Beziehungen, Nahrungsnetze und Stoffkreisläufe",
+                "en": "Relationships, food webs and matter cycles"
+              },
+              "summary": {
+                "de": "Räuber und Beute, Parasitismus, Symbiose, Nahrungsketten, Kreisläufe und abiotische Faktoren.",
+                "en": "Predators and prey, parasitism, symbiosis, food chains, cycles and abiotic factors."
+              },
+              "simulations": [
+                "nahrungsnetz",
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "7.3.3",
+              "title": {
+                "de": "Bedeutung und Naturschutz",
+                "en": "Importance and conservation"
+              },
+              "summary": {
+                "de": "Nutzen des Ökosystems, Schädigungen und Biotop- und Artenschutz.",
+                "en": "Value of the ecosystem, damage and protection of habitats and species."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Maßgeblich ist das Kerncurriculum Sek. I; weil es kaum Jahrgänge nennt, folgen Verteilung, Themen und Stunden dem G9-Lehrplan. Codes = Themennummern dieses Lehrplans. Im G9-Lehrplan folgt Biologie auf Jahrgang 7 erst wieder in Jahrgang 9. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "The lower secondary core curriculum is authoritative; because it hardly assigns year groups, the distribution, topics and hours follow the G9 syllabus. Codes are its topic numbers. In this syllabus biology resumes in year 9 after year 7. Draft, please check against the curriculum."
+      }
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://kultus.hessen.de",
+      "units": [
+        {
+          "code": "9.1",
+          "title": {
+            "de": "Aufnahme und Verarbeitung von Informationen: Auge oder Ohr (14 Std.)",
+            "en": "Receiving and processing information: eye or ear (14 h)"
+          },
+          "summary": {
+            "de": "Ein Sinnesorgan und das Nervensystem.",
+            "en": "One sense organ and the nervous system."
+          },
+          "parts": [
+            {
+              "code": "9.1.1",
+              "title": {
+                "de": "Auge",
+                "en": "Eye"
+              },
+              "summary": {
+                "de": "Bau, Abbildung, Akkommodation, Fehlsichtigkeit, Netzhaut und Schutz.",
+                "en": "Structure, image formation, accommodation, vision defects, retina and protection."
+              },
+              "simulations": [
+                "auge"
+              ]
+            },
+            {
+              "code": "9.1.2",
+              "title": {
+                "de": "Ohr",
+                "en": "Ear"
+              },
+              "summary": {
+                "de": "Schallleitung, Haarzellen, Gleichgewichtssinn und Schutz.",
+                "en": "Sound conduction, hair cells, sense of balance and protection."
+              },
+              "simulations": [],
+              "luecke": "Ohr und Hören"
+            },
+            {
+              "code": "9.1.3",
+              "title": {
+                "de": "Nervensystem, Störungen und Drogen",
+                "en": "Nervous system, disorders and drugs"
+              },
+              "summary": {
+                "de": "Aufgaben des Großhirns und Wirkung von Narkose, Medikamenten, Giften und Drogen.",
+                "en": "Functions of the cerebrum and effects of anaesthesia, medicines, toxins and drugs."
+              },
+              "simulations": [],
+              "luecke": "Drogen und Nervengifte"
+            }
+          ]
+        },
+        {
+          "code": "9.2",
+          "title": {
+            "de": "Blut und Immunsystem (14 Std.)",
+            "en": "Blood and immune system (14 h)"
+          },
+          "summary": {
+            "de": "Blutbestandteile, Gerinnung, Blutgruppen, Immunabwehr, Impfung sowie HIV und AIDS.",
+            "en": "Blood components, clotting, blood groups, immune defence, vaccination, HIV and AIDS."
+          },
+          "simulations": [
+            "immunsystem"
+          ]
+        },
+        {
+          "code": "9.3",
+          "title": {
+            "de": "Sexualität und Hormone (12 Std.)",
+            "en": "Sexuality and hormones (12 h)"
+          },
+          "summary": {
+            "de": "Hormonelle Steuerung von Pubertät und Zyklus, Familienplanung, Verhütung, Schwangerschaft und sexuelle Lebensformen.",
+            "en": "Hormonal control of puberty and the cycle, family planning, contraception, pregnancy and sexual orientations."
+          },
+          "simulations": [],
+          "luecke": "Verhütung"
+        },
+        {
+          "code": "9.4",
+          "title": {
+            "de": "Vererbung (14 Std.)",
+            "en": "Inheritance (14 h)"
+          },
+          "summary": {
+            "de": "Keimzellen, Erbgänge, genetisch bedingte Erkrankungen und Gentechnik.",
+            "en": "Gametes, inheritance, genetic disorders and genetic engineering."
+          },
+          "parts": [
+            {
+              "code": "9.4.1",
+              "title": {
+                "de": "Mitose, Meiose und Chromosomen",
+                "en": "Mitosis, meiosis and chromosomes"
+              },
+              "summary": {
+                "de": "Zellteilungen, Keimzellbildung, Karyogramm und Abweichungen der Chromosomenzahl.",
+                "en": "Cell divisions, gamete formation, karyogram and changes in chromosome number."
+              },
+              "simulations": [
+                "mitose",
+                "meiose"
+              ]
+            },
+            {
+              "code": "9.4.2",
+              "title": {
+                "de": "Erbgänge und Stammbäume",
+                "en": "Inheritance patterns and pedigrees"
+              },
+              "summary": {
+                "de": "Dominant und rezessiv, Kreuzungen und Stammbäume, Erbkrankheiten.",
+                "en": "Dominant and recessive, crosses and pedigrees, hereditary diseases."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "9.4.3",
+              "title": {
+                "de": "Methoden der Gentechnik",
+                "en": "Methods of genetic engineering"
+              },
+              "summary": {
+                "de": "Gentest, Gentherapie und Klonen und ethische Fragen.",
+                "en": "Genetic testing, gene therapy, cloning and ethical questions."
+              },
+              "simulations": [],
+              "luecke": "Gentechnik Anwendungen"
+            }
+          ]
+        },
+        {
+          "code": "KC",
+          "title": {
+            "de": "Kerncurriculum: weitere Inhalte bis Ende 9/10",
+            "en": "Core curriculum: further content by the end of years 9/10"
+          },
+          "summary": {
+            "de": "Inhalte des Kerncurriculums, die im G9-Lehrplan nicht oder nur am Rand stehen.",
+            "en": "Core curriculum content that the G9 syllabus covers only marginally or not at all."
+          },
+          "parts": [
+            {
+              "code": "KC.1",
+              "title": {
+                "de": "Evolution und Abstammung",
+                "en": "Evolution and descent"
+              },
+              "summary": {
+                "de": "Variabilität, Mutation, Rekombination und Selektion, Veränderung von Arten, Stammbäume und Abstammung des Menschen.",
+                "en": "Variation, mutation, recombination and selection, change of species, phylogenetic trees and human descent."
+              },
+              "simulations": [
+                "selektion",
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "KC.2",
+              "title": {
+                "de": "Verhalten",
+                "en": "Behaviour"
+              },
+              "summary": {
+                "de": "Verhalten bei Tieren und Menschen, auch innerhalb und zwischen Arten.",
+                "en": "Behaviour of animals and humans, within and between species."
+              },
+              "simulations": [],
+              "luecke": "Verhalten"
+            },
+            {
+              "code": "KC.3",
+              "title": {
+                "de": "Regulation, Hormone und Stoffkreisläufe",
+                "en": "Regulation, hormones and matter cycles"
+              },
+              "summary": {
+                "de": "Regelkreise, Hormone als Botenstoffe, globale Kreisläufe wie der Kohlenstoffkreislauf und Bakterien und Viren.",
+                "en": "Control loops, hormones as messengers, global cycles such as the carbon cycle, bacteria and viruses."
+              },
+              "simulations": [
+                "blutzucker",
+                "nahrungsnetz"
+              ]
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Maßgeblich ist das Kerncurriculum Sek. I; weil es kaum Jahrgänge nennt, folgen Verteilung, Themen und Stunden dem G9-Lehrplan. Codes = Themennummern dieses Lehrplans. Die Zeilen „KC“ sind eigene Codes für Inhalte des Kerncurriculums bis Ende 9/10; ihre Zuordnung zu Jahrgang 9 ist eine Annahme. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "The lower secondary core curriculum is authoritative; because it hardly assigns year groups, the distribution, topics and hours follow the G9 syllabus. Codes are its topic numbers. Rows “KC” use our own codes for core curriculum content due by years 9/10; placing them in year 9 is an assumption. Draft, please check against the curriculum."
+      }
+    },
+    {
+      "grade": 11,
+      "sourceUrl": "https://kultus.hessen.de",
+      "units": [
+        {
+          "code": "E.1",
+          "title": {
+            "de": "Struktur und Funktion von Zellen",
+            "en": "Structure and function of cells"
+          },
+          "summary": {
+            "de": "Organisationsstufen, Zelltypen, Organellen, Endosymbiose, Biomembran und Stofftransport.",
+            "en": "Levels of organisation, cell types, organelles, endosymbiosis, biomembranes and transport."
+          },
+          "parts": [
+            {
+              "code": "E.1.1",
+              "title": {
+                "de": "Zelltypen und Organellen",
+                "en": "Cell types and organelles"
+              },
+              "summary": {
+                "de": "Kennzeichen des Lebens, pro- und eukaryotische Zellen unter dem Mikroskop, Organellen und Einzeller bis Vielzeller.",
+                "en": "Characteristics of life, prokaryotic and eukaryotic cells under the microscope, organelles, unicellular to multicellular."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "E.1.2",
+              "title": {
+                "de": "Biomembran, Osmose und Transport",
+                "en": "Biomembrane, osmosis and transport"
+              },
+              "summary": {
+                "de": "Lipide und Kohlenhydrate, Membranmodelle, Diffusion, Osmose, Plasmolyse, aktiver und passiver Transport, Endo- und Exozytose.",
+                "en": "Lipids and carbohydrates, membrane models, diffusion, osmosis, plasmolysis, active and passive transport, endo- and exocytosis."
+              },
+              "simulations": [
+                "osmose"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "E.2",
+          "title": {
+            "de": "Struktur und Funktion von Proteinen und Enzymen",
+            "en": "Structure and function of proteins and enzymes"
+          },
+          "summary": {
+            "de": "Proteinaufbau, Enzymwirkung, Einflussfaktoren, Hemmung und Enzyme im Alltag.",
+            "en": "Protein structure, enzyme action, influencing factors, inhibition and enzymes in daily life."
+          },
+          "simulations": [
+            "enzyme"
+          ]
+        },
+        {
+          "code": "E.3",
+          "title": {
+            "de": "Humanbiologische Aspekte der Zellbiologie",
+            "en": "Human aspects of cell biology"
+          },
+          "summary": {
+            "de": "Zellzyklus, Mitose und Meiose, Trisomie 21, Geschlechtsfestlegung, frühe Entwicklung und embryonale Schädigungen.",
+            "en": "Cell cycle, mitosis and meiosis, trisomy 21, sex determination, early development and embryonic damage."
+          },
+          "simulations": [
+            "mitose",
+            "meiose"
+          ]
+        },
+        {
+          "code": "E.4",
+          "title": {
+            "de": "Entwicklungsbiologie A – Tierentwicklung (nicht verbindlich)",
+            "en": "Developmental biology A: animals (optional)"
+          },
+          "summary": {
+            "de": "Zellteilung, Differenzierung und Gestaltbildung an Beispielen und Modellorganismen.",
+            "en": "Cell division, differentiation and morphogenesis with examples and model organisms."
+          },
+          "simulations": [],
+          "luecke": "Entwicklungsbiologie"
+        },
+        {
+          "code": "E.5",
+          "title": {
+            "de": "Entwicklungsbiologie B – Pflanzenentwicklung (nicht verbindlich)",
+            "en": "Developmental biology B: plants (optional)"
+          },
+          "summary": {
+            "de": "Wachstum und Differenzierung bei Pflanzen, Meristeme und Signale zwischen Zellen.",
+            "en": "Growth and differentiation in plants, meristems and signalling between cells."
+          },
+          "simulations": [],
+          "luecke": "Entwicklungsbiologie"
+        }
+      ],
+      "note": {
+        "de": "Kerncurriculum gymnasiale Oberstufe. Grund- und Leistungskurs sind zusammengefasst; Codes = Themenfelder. E.1–E.3 sind verbindlich. Die Zuordnung der Einführungsphase zu Jahrgang 11 ist eine Annahme (G9-Zählung). Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Upper school core curriculum. Basic and advanced courses are combined; codes are topic fields. E.1–E.3 are compulsory. Assigning the introductory phase to year 11 is an assumption (G9 count). Draft, please check against the curriculum."
+      }
+    },
+    {
+      "grade": 12,
+      "sourceUrl": "https://kultus.hessen.de",
+      "units": [
+        {
+          "code": "Q1.1",
+          "title": {
+            "de": "Speicherung und Realisierung genetischer Information",
+            "en": "Storage and expression of genetic information"
+          },
+          "summary": {
+            "de": "DNA, Replikation, Proteinbiosynthese, Code-Sonne, Genmutationen und Rekombination.",
+            "en": "DNA, replication, protein synthesis, the codon wheel, gene mutations and recombination."
+          },
+          "simulations": [
+            "dna-replikation",
+            "proteinbiosynthese"
+          ]
+        },
+        {
+          "code": "Q1.2",
+          "title": {
+            "de": "Gene und Gentechnik",
+            "en": "Genes and genetic engineering"
+          },
+          "summary": {
+            "de": "Transkriptionsfaktoren, DNA-Methylierung, PCR und Gelelektrophorese. Im Leistungskurs zusätzlich: Histonmodifikation, Bakterien, Plasmide, Klonierung, GVO und RNA-Interferenz.",
+            "en": "Transcription factors, DNA methylation, PCR and gel electrophoresis. Advanced course also: histone modification, bacteria, plasmids, cloning, GMOs and RNA interference."
+          },
+          "simulations": [
+            "gentechnik"
+          ]
+        },
+        {
+          "code": "Q1.3",
+          "title": {
+            "de": "Humangenetik",
+            "en": "Human genetics"
+          },
+          "summary": {
+            "de": "Stammbäume, Gentest und Beratung, Gentherapie. Im Leistungskurs zusätzlich: Krebsgene und personalisierte Medizin.",
+            "en": "Pedigrees, genetic testing and counselling, gene therapy. Advanced course also: cancer genes and personalised medicine."
+          },
+          "simulations": [
+            "mendel"
+          ]
+        },
+        {
+          "code": "Q1.4",
+          "title": {
+            "de": "Anwendungsgebiete der Gentechnik und ihre Herausforderungen (nicht verbindlich)",
+            "en": "Applications of genetic engineering and their challenges (optional)"
+          },
+          "summary": {
+            "de": "Präimplantationsdiagnostik und Ethik. Im Leistungskurs zusätzlich: CRISPR/Cas, Chancen und Risiken und Medikamentenherstellung.",
+            "en": "Preimplantation diagnosis and ethics. Advanced course also: CRISPR/Cas, benefits and risks, drug production."
+          },
+          "simulations": [],
+          "luecke": "CRISPR"
+        },
+        {
+          "code": "Q1.5",
+          "title": {
+            "de": "Modelle zur Steuerung der Genaktivität (nicht verbindlich)",
+            "en": "Models of gene activity control (optional)"
+          },
+          "summary": {
+            "de": "Krebs als unkontrollierte Zellteilung. Im Leistungskurs zusätzlich: Telomere, Alterung, Genaktivität in der Entwicklung und Homöobox-Gene.",
+            "en": "Cancer as uncontrolled cell division. Advanced course also: telomeres, ageing, gene activity during development, homeobox genes."
+          },
+          "simulations": [],
+          "luecke": "Krebs"
+        },
+        {
+          "code": "Q2.1",
+          "title": {
+            "de": "Entstehung und Entwicklung des Lebens",
+            "en": "Origin and development of life"
+          },
+          "summary": {
+            "de": "Evolutionsbelege und -faktoren, synthetische Theorie, Stammbäume, Ursachen und Anpassungswert von Verhalten. Im Leistungskurs zusätzlich: Evolution des Menschen und Primatenverhalten.",
+            "en": "Evidence and factors of evolution, synthetic theory, trees, causes and adaptive value of behaviour. Advanced course also: human evolution and primate behaviour."
+          },
+          "simulations": [
+            "selektion",
+            "artbildung",
+            "verwandtschaft"
+          ]
+        },
+        {
+          "code": "Q2.2",
+          "title": {
+            "de": "Spannungsfeld Evolutionstheorie (nicht verbindlich)",
+            "en": "Debates around evolutionary theory (optional)"
+          },
+          "summary": {
+            "de": "Ethische Fragen und Verhältnis von Wissenschaft und Religion. Im Leistungskurs zusätzlich: Missbrauch der Evolutionstheorie.",
+            "en": "Ethical questions and the relation of science and religion. Advanced course also: misuse of evolutionary theory."
+          },
+          "simulations": [],
+          "luecke": "Evolution und Gesellschaft"
+        },
+        {
+          "code": "Q2.3",
+          "title": {
+            "de": "Neurobiologie",
+            "en": "Neurobiology"
+          },
+          "summary": {
+            "de": "Nervenzellen und Synapsen.",
+            "en": "Neurons and synapses."
+          },
+          "parts": [
+            {
+              "code": "Q2.3.1",
+              "title": {
+                "de": "Nervenzelle und Potenziale",
+                "en": "Neuron and potentials"
+              },
+              "summary": {
+                "de": "Ruhe- und Aktionspotenzial, Erregungsleitung und Messverfahren.",
+                "en": "Resting and action potential, conduction and measurement."
+              },
+              "simulations": [
+                "aktionspotenzial"
+              ]
+            },
+            {
+              "code": "Q2.3.2",
+              "title": {
+                "de": "Synapsen und Stoffwirkungen",
+                "en": "Synapses and drug effects"
+              },
+              "summary": {
+                "de": "Acetylcholin-Synapse, neuromuskuläre Synapse und Gifte. Im Leistungskurs zusätzlich: EPSP, IPSP und Summation.",
+                "en": "Acetylcholine synapse, neuromuscular synapse and toxins. Advanced course also: EPSP, IPSP and summation."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "Q2.3.3",
+              "title": {
+                "de": "Hormone, Lernen und Störungen (Leistungskurs)",
+                "en": "Hormones, learning and disorders (advanced course)"
+              },
+              "summary": {
+                "de": "Rezeptorpotenzial und Sinneszellen, Hormonwirkung, Lernen, neurologische Erkrankungen und bildgebende Verfahren.",
+                "en": "Receptor potential and sensory cells, hormone action, learning, neurological diseases and imaging methods."
+              },
+              "simulations": [],
+              "luecke": "Gehirn und Lernen"
+            }
+          ]
+        },
+        {
+          "code": "Q2.4",
+          "title": {
+            "de": "Sinnesorgane und Gehirn (nicht verbindlich)",
+            "en": "Sense organs and brain (optional)"
+          },
+          "summary": {
+            "de": "Aufbau und Signalumwandlung eines Sinnesorgans. Im Leistungskurs zusätzlich: Aufbau und Funktion des Gehirns.",
+            "en": "Structure and signal transduction of a sense organ. Advanced course also: structure and function of the brain."
+          },
+          "simulations": [],
+          "luecke": "Signaltransduktion Sinnesorgane"
+        }
+      ],
+      "note": {
+        "de": "Kerncurriculum gymnasiale Oberstufe. Grund- und Leistungskurs sind zusammengefasst; Codes = Themenfelder. Q1: verbindlich Q1.1–Q1.3; Q2: verbindlich Q2.1 und Q2.3; Schwerpunkte legt ein Erlass fest. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Upper school core curriculum. Basic and advanced courses are combined; codes are topic fields. Q1: Q1.1–Q1.3 compulsory; Q2: Q2.1 and Q2.3 compulsory; priorities are set by decree. Draft, please check against the curriculum."
+      }
+    },
+    {
+      "grade": 13,
+      "sourceUrl": "https://kultus.hessen.de",
+      "units": [
+        {
+          "code": "Q3.1",
+          "title": {
+            "de": "Strukturen und Zusammenhänge in Ökosystemen",
+            "en": "Structures and relationships in ecosystems"
+          },
+          "summary": {
+            "de": "Biotop, Biozönose, abiotische und biotische Faktoren, Nische, Kohlenstoffkreislauf, Energiefluss und Artenerfassung. Im Leistungskurs zusätzlich: Stickstoffkreislauf, Populationswachstum, r- und K-Strategien.",
+            "en": "Biotope, community, abiotic and biotic factors, niche, carbon cycle, energy flow and species surveys. Advanced course also: nitrogen cycle, population growth, r and K strategies."
+          },
+          "simulations": [
+            "oekologische-nische",
+            "nahrungsnetz",
+            "raeuber-beute"
+          ]
+        },
+        {
+          "code": "Q3.2",
+          "title": {
+            "de": "Fotosynthese und Grundlagen der Zellatmung",
+            "en": "Photosynthesis and basics of respiration"
+          },
+          "summary": {
+            "de": "Aufbauender und abbauender Stoffwechsel.",
+            "en": "Anabolic and catabolic metabolism."
+          },
+          "parts": [
+            {
+              "code": "Q3.2.1",
+              "title": {
+                "de": "Fotosynthese",
+                "en": "Photosynthesis"
+              },
+              "summary": {
+                "de": "Blatt und Chloroplast, Absorptionsspektren, Chromatografie, Außenfaktoren, Licht- und Dunkelreaktionen. Im Leistungskurs zusätzlich: Lichtsammelkomplex, Z-Schema, C4-Pflanzen und Tracer-Methode.",
+                "en": "Leaf and chloroplast, absorption spectra, chromatography, external factors, light-dependent and Calvin cycle reactions. Advanced course also: light-harvesting complex, Z scheme, C4 plants, tracer method."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "Q3.2.2",
+              "title": {
+                "de": "Zellatmung und Regulation",
+                "en": "Respiration and regulation"
+              },
+              "summary": {
+                "de": "Mitochondrium, Glykolyse bis Atmungskette, Bilanz, chemiosmotische ATP-Bildung und Regulation. Im Leistungskurs zusätzlich: Atmungskette im Energiemodell und Gärungen.",
+                "en": "Mitochondrion, glycolysis to respiratory chain, balance, chemiosmotic ATP formation and regulation. Advanced course also: energy model of the respiratory chain and fermentation."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            }
+          ]
+        },
+        {
+          "code": "Q3.3",
+          "title": {
+            "de": "Adaptationen von Pflanzen und Tieren an ihre Umwelt (nicht verbindlich)",
+            "en": "Adaptations of plants and animals to their environment (optional)"
+          },
+          "summary": {
+            "de": "Thermoregulation und Wasserhaushalt der Pflanzen. Im Leistungskurs zusätzlich: Torpor und Winterschlaf.",
+            "en": "Thermoregulation and plant water balance. Advanced course also: torpor and hibernation."
+          },
+          "simulations": [],
+          "luecke": "Angepasstheit an den Lebensraum"
+        },
+        {
+          "code": "Q4.1",
+          "title": {
+            "de": "Einfluss des Menschen auf Ökosysteme, Nachhaltigkeit, Biodiversität",
+            "en": "Human impact on ecosystems, sustainability, biodiversity"
+          },
+          "summary": {
+            "de": "Folgen des Treibhauseffekts, Ökosystemmanagement, Biodiversität und Naturschutz. Im Leistungskurs zusätzlich: ökologischer Fußabdruck und hormonartig wirkende Substanzen.",
+            "en": "Effects of the greenhouse effect, ecosystem management, biodiversity and conservation. Advanced course also: ecological footprint and endocrine disruptors."
+          },
+          "simulations": [],
+          "luecke": "Biodiversität und Naturschutz"
+        },
+        {
+          "code": "Q4.2",
+          "title": {
+            "de": "Dynamik von Lebensgemeinschaften (nicht verbindlich)",
+            "en": "Dynamics of communities (optional)"
+          },
+          "summary": {
+            "de": "Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession.",
+            "en": "Succession. Advanced course also: species diversity during succession."
+          },
+          "simulations": [],
+          "luecke": "Sukzession"
+        }
+      ],
+      "note": {
+        "de": "Kerncurriculum gymnasiale Oberstufe. Grund- und Leistungskurs sind zusammengefasst; Codes = Themenfelder. Q3: verbindlich Q3.1 und Q3.2; Q4: verbindlich Q4.1. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Upper school core curriculum. Basic and advanced courses are combined; codes are topic fields. Q3: Q3.1 and Q3.2 compulsory; Q4: Q4.1 compulsory. Draft, please check against the curriculum."
+      }
+    }
+  ]
+}
