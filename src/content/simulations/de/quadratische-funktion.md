@@ -40,6 +40,25 @@ $$
 
 Wo schneidet die Parabel $f(x) = ax^2 + bx + c$ die Gerade $y = mx + n$? Gleichsetzen ergibt die quadratische Gleichung $ax^2 + (b - m)x + (c - n) = 0$. Ihre Diskriminante entscheidet: positiv – zwei Schnittpunkte (**Sekante**), null – ein Berührpunkt (**Tangente**), negativ – kein gemeinsamer Punkt (**Passante**). Beispiel: $x^2 = x + 2$ führt auf $x^2 - x - 2 = 0$ mit $x_1 = -1$, $x_2 = 2$.
 
+### Warum nach rechts?
+
+Ein Quadrat ist am kleinsten, wenn die Klammer null ist. Bei $(x - 3)^2$ passiert das für $x = 3$. In der Wertetabelle wandert die Null deshalb um drei Spalten nach rechts, und mit ihr der Scheitel. $a$ vergrößert oder verkleinert danach jeden Wert, $e$ wird am Ende addiert.
+
+### Mitte und Abstand
+
+Alle Lösungsverfahren rechnen dasselbe aus: die **Mitte** zwischen den Nullstellen und den **Abstand** von dort. Bei der $pq$-Formel sieht man beides direkt:
+
+$$
+x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}
+$$
+
+Die Mitte ist $-\frac{p}{2}$, der Abstand ist die Wurzel. Steht unter der Wurzel eine negative Zahl, gibt es keine Nullstelle.
+
+### Parabeln im Alltag
+
+- **Brückenbogen:** Der Bogen bleibt gleich, aber die Gleichung hängt vom Ursprung ab. Liegt er in der Mitte am Boden, ist die Scheitelpunktform bequem: $y = -a x^2 + h$. Liegt er am linken Fuß, passen die Linearfaktoren: $y = -a\,x\,(x - w)$.
+- **Bremsweg:** Er wächst mit dem Quadrat des Tempos. Doppeltes Tempo heißt vierfacher Bremsweg. Der Weg während der Reaktionszeit wächst nur proportional. Die Simulation rechnet mit 1 s Reaktionszeit und einer gleichmäßigen Bremsung (trocken $8$, nass $5$, Schnee $2\ \mathrm{m/s^2}$). Das sind runde Beispielwerte; echte Bremswege hängen von Reifen, Straße und Auto ab.
+
 ## Ausprobieren
 
 1. Verändere nur $a$ – auch ins Negative. Vergleiche mit der gestrichelten Normalparabel. [a = 2](?a=2) [a = −0,5](?a=-0.5)
@@ -50,6 +69,11 @@ Wo schneidet die Parabel $f(x) = ax^2 + bx + c$ die Gerade $y = mx + n$? Gleichs
 6. **Parabel und Gerade:** Zieh die beiden Punkte der Geraden. Stelle eine Tangente ein: Wann gibt es genau einen gemeinsamen Punkt? [Sekante](?mode=line&a=1&d=0&e=0&m=1&n=2) · [Tangente](?mode=line&a=1&d=0&e=0&m=2&n=-1)
 7. **Wurfparabel:** Tippe auf „Werfen“ und verändere dann den höchsten Punkt $(d \mid e)$ und $a$. Wie weit fliegt der Ball? [Ballwurf](?mode=throw&a=-0.1&d=6&e=5)
 8. **Spiel:** Lies Scheitel und Streckfaktor der orangen Parabel ab und stelle sie nach. [Parabel treffen](?mode=match&q=1&a=1&d=0&e=0)
+9. **Verschieben:** Geh die vier Schritte durch und such in jeder Zeile der Tabelle die Null. In welche Richtung wandert sie? [Warum nach rechts?](?mode=shift&a=1&d=3&e=0&vs=2) · [Alle drei Veränderungen](?mode=shift&a=0.5&d=-2&e=-3&vs=4)
+10. **Nullstellen berechnen:** Löse dieselbe Gleichung mit allen drei Verfahren. Wo tauchen Mitte und Abstand auf? [pq-Formel](?mode=zeros&zs=4) · [Quadratisch ergänzen](?mode=zeros&gl=2&ve=complete&zs=3) · [Keine Lösung](?mode=zeros&gl=4&zs=4)
+11. **Brückenbogen:** Wechsle den Ursprung. Was ändert sich am Bogen, was an der Gleichung? [Mitte](?mode=arch) · [Linker Fuß](?mode=arch&or=foot&bw=100&bh=25&bx=70)
+12. **Bremsweg:** Schätze zuerst, tippe dann auf „Bremsen“. Oben fährt das Auto mit halbem Tempo. [100 km/h](?mode=brake) · [Schnee](?mode=brake&bv=50&gr=snow)
+13. **Üben:** Aufgaben auf zwei Niveaus, mit Lösungsweg. [Grundniveau](?mode=train&an=1) · [Erhöhtes Niveau](?mode=train&nv=2&an=1)
 
 ## Aufgaben
 
@@ -118,11 +142,47 @@ $x^2 = x + 2 \iff x^2 - x - 2 = 0 \iff (x + 1)(x - 2) = 0$: $S_1(-1 \mid 1)$, $S
 
 </details>
 
+### Aufgabe 6: Nullstellen mit der pq-Formel
+
+Löse $x^2 - 2x - 3 = 0$ auf Papier. Notiere Mitte und Abstand. [Aufgabe laden](?mode=zeros&gl=1&zs=1&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$p = -2$, $q = -3$: $x = 1 \pm \sqrt{1 + 3} = 1 \pm 2$. Die Mitte ist 1, der Abstand 2, also $x_1 = -1$ und $x_2 = 3$. [Rechnung zeigen](?mode=zeros&gl=1&zs=4)
+
+</details>
+
+### Aufgabe 7: Eine Stütze für die Brücke
+
+Ein Bogen ist 60 m breit und 20 m hoch. Die Fahrbahn liegt 3 m über dem höchsten Punkt. Wie lang ist die Stütze 12 m vom linken Fuß entfernt? [Aufgabe laden](?mode=arch&bw=60&bh=20&bx=12&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Ursprung in der Mitte: $a = 20 : 30^2 = \frac{1}{45}$, die Stelle ist $x = -18$. Bogenhöhe: $y = -\frac{18^2}{45} + 20 = 12{,}8$ m. Die Fahrbahn liegt in 23 m Höhe, die Stütze ist also $10{,}2$ m lang. [In der Simulation zeigen](?mode=arch&bw=60&bh=20&bx=12)
+
+</details>
+
+### Aufgabe 8: Doppeltes Tempo
+
+Ein Auto braucht aus 50 km/h auf trockener Straße rund 12 m Bremsweg. Wie lang ist er aus 100 km/h? Und der Reaktionsweg? [Aufgabe laden](?mode=brake&bv=100&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Viermal so lang: rund 48 m. Der Reaktionsweg verdoppelt sich nur, von rund 14 m auf rund 28 m. [In der Simulation zeigen](?mode=brake&bv=100)
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Einführung der Scheitelpunktform (Klasse 9), Zusammenhang der Darstellungsformen, Vorbereitung der Lösungsformel.
 - **Wurfparabel als Einstieg:** Erst den Ball werfen lassen, dann fragen: Welche Bedeutung haben $d$, $e$ und das Vorzeichen von $a$? Höchster Punkt und Landestelle stehen im Bild, wenn **Nullstellen** eingeschaltet ist.
 - **Spiel „Parabel treffen“:** Die Parabeln sind nummeriert, gleiche Nummer heißt gleiche Parabel. Gut zum Üben, den Streckfaktor über „1 nach rechts, $a$ nach oben“ abzulesen.
+- **Verfahren vergleichen:** Drei Gruppen lösen dieselbe Gleichung mit verschiedenen Verfahren. An der Tafel markieren alle Mitte und Abstand.
+- **Modellieren mit dem Brückenbogen:** Gruppen wählen verschiedene Ursprünge und vergleichen ihre Gleichungen. Gleiche Bogenhöhe heißt: Beide Modelle stimmen.
+- **Bremsweg schätzen:** Erst schätzen lassen, wie viel länger der Bremsweg bei doppeltem Tempo ist, dann „Bremsen“.
 - **Häufige Stolpersteine:**
   - Das Vorzeichen von $d$ wird falsch gedeutet: $(x + 2)^2$ verschiebt nach **links**.
   - „Gestreckt“ wird mit „breiter“ verwechselt. Der gestrichelte Vergleich mit der Normalparabel hilft.
