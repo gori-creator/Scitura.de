@@ -64,7 +64,7 @@ Steckbrief: `docs/steckbriefe/druck.md`. Ablage `src/assets/sims/druck/`. 14 Fot
 
 ## Optische Täuschungen (`optische-taeuschungen`, Runde 166, 25.12.2026)
 
-Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`. Ablage `src/assets/sims/optische-taeuschungen/`. 13 Fotos sind aus anderen Simulationen übernommen, 5 noch nicht geliefert (Runde 166); Titelbild bis dahin `thumb.svg`. Alle Figuren, Linien, Maße und Teile sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/optische-taeuschungen/tiles.ts`.
+Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`. Ablage `src/assets/sims/optische-taeuschungen/`. 13 Fotos sind aus anderen Simulationen übernommen, 5 noch nicht geliefert (Runde 166); Titelbild `src/assets/vorschau/optische-taeuschungen.webp`. Alle Figuren, Linien, Maße und Teile sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/optische-taeuschungen/tiles.ts`.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik und Herkunft |
 |---|---|---|---|---|
@@ -89,7 +89,7 @@ Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`. Ablage `src/assets/sims
 
 ## Der goldene Schnitt (`goldener-schnitt`, Runde 163, 24.12.2026)
 
-Steckbrief: `docs/steckbriefe/goldener-schnitt.md`. Ablage `src/assets/sims/goldener-schnitt/`. 17 Fotos sind aus anderen Simulationen übernommen, 13 noch nicht geliefert (Runde 163); Titelbild bis dahin `thumb.svg`. Strecken, Zirkelbögen, Rechtecke, Fünfecke, Punktmuster und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/goldener-schnitt/tiles.ts`.
+Steckbrief: `docs/steckbriefe/goldener-schnitt.md`. Ablage `src/assets/sims/goldener-schnitt/`. 17 Fotos sind aus anderen Simulationen übernommen, 13 noch nicht geliefert (Runde 163); Titelbild `src/assets/vorschau/goldener-schnitt.webp`. Strecken, Zirkelbögen, Rechtecke, Fünfecke, Punktmuster und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/goldener-schnitt/tiles.ts`.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
 | --- | --- | --- | --- | --- |

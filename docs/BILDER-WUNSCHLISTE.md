@@ -824,7 +824,7 @@ Geraden, Vielecke, Punkte, Zahlen und Tabellen zeichnet die Simulation selbst; d
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/lineare-optimierung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`. Motiv: > A shaded five-cornered region in a coordinate system with a dashed straight line touching one corner, next to it a small wooden table and a wooden chair
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/lineare-optimierung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/lineare-optimierung.webp`). Motiv: > A shaded five-cornered region in a coordinate system with a dashed straight line touching one corner, next to it a small wooden table and a wooden chair
 
 ## Runde 165 · Mathematik: Bilder für `funktionen-zwei-variablen` · offen (24.12.2026)
 
@@ -1721,7 +1721,7 @@ Koordinatensysteme, Kreise, Geraden und Zahlen zeichnet die Simulation selbst; d
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/kreisgleichung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`. Motiv: > A large circle on a coordinate grid with one straight line touching it at exactly one point, the radius to that point of contact with a small right-angle mark, and a drawing compass standing beside the circle
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/kreisgleichung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/kreisgleichung.webp`). Motiv: > A large circle on a coordinate grid with one straight line touching it at exactly one point, the radius to that point of contact with a small right-angle mark, and a drawing compass standing beside the circle
 
 ## Runde 149 · Physik: Bilder für `laser` · offen (24.12.2026)
 
