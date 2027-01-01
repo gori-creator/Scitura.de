@@ -255,8 +255,8 @@ export function drawBest(v: PanelView, r: Rect, s: BestState): void {
   // Foto eines Haselzweigs oben rechts, dort fliegt nur Pollen
   if (s.kind === 'wind' && !v.hide) {
     const w = Math.min(132, scene.w * 0.27);
-    const h = Math.min(w * 1.05, scene.h * 0.34);
-    photoCard(v, 'hazel', { x: scene.x + scene.w - w - 8, y: scene.y + (narrow ? 38 : 8), w, h }, v.tr('phHazel'), [0.04, 0.2, 0.96, 0.8]);
+    const h = Math.min(w * 1.05, scene.h * (narrow ? 0.29 : 0.34));
+    photoCard(v, 'hazel', { x: scene.x + scene.w - w - 8, y: scene.y + (narrow ? 36 : 8), w, h }, v.tr('phHazel'), [0.04, 0.2, 0.96, 0.8]);
   }
   const head = v.tr(`bHead_${s.kind}`);
   g.font = `700 14px ${v.th.font}`;
