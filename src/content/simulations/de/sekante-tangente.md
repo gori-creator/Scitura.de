@@ -24,13 +24,31 @@ $$
 
 Das Kürzen durch $h$ ist erlaubt, solange $h \neq 0$ ist. Also ist $f'(x_0) = 2x_0$, z. B. $f'(1) = 2$. Die Tangente in $P(1 \mid 1)$ hat die Gleichung $y = 2(x - 1) + 1 = 2x - 1$.
 
+Als **Fläche** sieht man das ohne Formeln: $x^2$ ist die Fläche eines Quadrats. Wächst die Seite um $h$, kommen zwei Streifen $x_0 \cdot h$ und eine kleine Ecke $h^2$ dazu. Alle drei Teile sind $h$ breit. Aneinandergelegt ergeben sie einen Streifen der Länge $2x_0 + h$ – das ist der Differenzenquotient. Geht $h$ gegen $0$, verschwindet die Ecke, und $2x_0$ bleibt übrig. [Das Quadrat wächst](?mode=area&st=2)
+
+### Gleichung der Tangente und der Normalen
+
+Die Tangente in $P(x_0 \mid f(x_0))$ hat die Steigung $m = f'(x_0)$:
+
+$$
+t(x) = f'(x_0) \cdot (x - x_0) + f(x_0).
+$$
+
+Die **Normale** steht in $P$ senkrecht auf der Tangente. Ihre Steigung ist $m_n = -\frac{1}{m}$, denn für senkrechte Geraden gilt $m \cdot m_n = -1$. Ist die Tangente waagrecht ($m = 0$), dann ist die Normale die senkrechte Gerade $x = x_0$. Für den **Steigungswinkel** gilt $\tan \alpha = m$.
+
 ### Wenn es keinen Grenzwert gibt: der Knick bei $|x|$
 
 Bei $f(x) = |x|$ und $x_0 = 0$ ist $m_s = \frac{|h|}{h}$. Für jedes $h > 0$ ergibt das $1$, für jedes $h < 0$ ergibt das $-1$. Von rechts und von links kommt also nicht dasselbe heraus. Der Grenzwert existiert nicht, $f$ ist an der Stelle $0$ **nicht differenzierbar**. Am Graphen sieht man einen **Knick**, und es gibt dort keine Tangente.
 
+Nicht jede Funktion mit zwei Termen hat einen Knick. Setzt man die Parabel $x^2$ ab $x = 1$ mit der Geraden $2x - 1$ fort, passen beide glatt aneinander: Von links und von rechts kommt $2$ heraus. Bei $f(x) = \sqrt[3]{x}$ wächst der Differenzenquotient an der Stelle $0$ dagegen über jede Grenze. Die Tangente steht dort senkrecht, und eine senkrechte Gerade hat keine Steigung. Auch an einer **Sprungstelle** gibt es keine Ableitung.
+
 ### Durchschnitts- und Momentangeschwindigkeit
 
 Ein Spielzeugauto rollt eine Rampe hinunter und wird gleichmäßig schneller: Nach $t$ Sekunden hat es den Weg $s(t) = 0{,}1t^2 + 0{,}2t$ (in m) zurückgelegt. Die **Sekantensteigung** $\frac{s(t_0 + h) - s(t_0)}{h}$ ist die **Durchschnittsgeschwindigkeit** zwischen $t_0$ und $t_0 + h$, die **Tangentensteigung** $s'(t_0) = 0{,}2t_0 + 0{,}2$ ist die **Momentangeschwindigkeit** – das, was ein Tacho anzeigen würde.
+
+### Steigung einer Straße
+
+Eine Steigung von $12\,\%$ heißt: Auf $100\,\text{m}$ waagrecht geht es $12\,\text{m}$ hoch, also $m = 0{,}12$ und $\alpha = \tan^{-1}(0{,}12) \approx 6{,}8°$. Zwischen zwei Punkten ist das ein **Mittelwert** (Sekante). Wie steil es an einer Stelle wirklich ist, sagt die **Tangente**. Die Bergstrecke in der Simulation ist erfunden, aber maßstäblich gezeichnet; nur das Fahrrad ist zu groß.
 
 ### Lokal sieht jeder glatte Graph wie eine Gerade aus
 
@@ -47,6 +65,12 @@ Vergrößert man den Graph um den Punkt $P$ immer stärker, wird er immer gerade
 7. **Lupe:** Drücke mehrmals „Hineinzoomen“. Ab welcher Vergrößerung kannst du Graph und Tangente nicht mehr unterscheiden? Probiere auch den Knick. [Lupe an der Parabel](?mode=zoom&fn=x2&x0=1&zl=1) · [Lupe am Knick](?mode=zoom&fn=abs&x0=0&zl=3)
 8. **Geschwindigkeit:** Zieh $Q$ an $P$ heran. Was zeigen die beiden Zeiger im Tacho? [Spielzeugauto](?mode=speed&x0=2&h=2&tangent=1)
 9. **Spiel:** Dreh die orange Gerade, bis sie den Graphen in $P$ nur berührt, und lass prüfen. [Tangente anlegen](?mode=fit&q=1&mu=0)
+
+10. **h-Methode als Fläche:** Geh die vier Schritte durch. Welcher Teil verschwindet, wenn $h$ gegen $0$ geht? [Schritt 3](?mode=area&st=3&ah=0.5)
+11. **Von links und rechts:** Welche der sechs Graphen haben an der markierten Stelle eine Ableitung? [Zwei Terme mit Knick](?mode=sides&sf=bend&sh=0.8) · [Zwei Terme, glatt](?mode=sides&sf=smooth&sh=1) · [Senkrechte Tangente](?mode=sides&sf=root3&sh=0.5)
+12. **Tangente und Normale:** Zieh $P$ an den Scheitel der Parabel. Was passiert mit der Normalen? [Tangente an x²](?mode=line)
+13. **Steigung am Berg:** Lass das Fahrrad fahren. Wo ist es am steilsten, wo fast eben? [Bergauf](?mode=hill) · [Steilste Abfahrt](?mode=hill&bx=150&bd=50)
+14. **Üben:** Löse zehn Aufgaben im [Grundniveau](?mode=train&an=1) oder im [erhöhten Niveau](?mode=train&nv=2&an=1).
 
 ## Aufgaben
 
@@ -134,6 +158,39 @@ $h = 0{,}1$: $\frac{0{,}1 - 0}{0{,}1} = 1$. $\;h = -0{,}1$: $\frac{0{,}1 - 0}{-0
 
 </details>
 
+### Aufgabe 8: Gleichung von Tangente und Normale
+
+Bestimme für $f(x) = x^2$ die Gleichungen der Tangente und der Normalen an der Stelle $x_0 = 1$. Wie groß ist der Steigungswinkel der Tangente? [Aufgabe laden](?mode=line&lf=x2&lx=1&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$f(1) = 1$ und $f'(1) = 2$. Tangente: $y = 2(x - 1) + 1 = 2x - 1$. Normale: $m_n = -\frac{1}{2}$, also $y = -0{,}5(x - 1) + 1 = -0{,}5x + 1{,}5$. Winkel: $\alpha = \tan^{-1}(2) \approx 63{,}4°$. [In der Simulation zeigen](?mode=line&lf=x2&lx=1)
+
+</details>
+
+### Aufgabe 9: Knick oder glatt?
+
+Es sei $f(x) = x^2$ für $x \le 1$ und $f(x) = 2 - x$ für $x > 1$. Untersuche den Differenzenquotienten an der Stelle $1$ von links und von rechts. Ist $f$ dort differenzierbar? [Aufgabe laden](?mode=sides&sf=bend&sh=1&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Links ($h < 0$): $\frac{(1 + h)^2 - 1}{h} = 2 + h \to 2$. Rechts ($h > 0$): $\frac{2 - (1 + h) - 1}{h} = \frac{-h}{h} = -1$. Die Grenzwerte sind verschieden, der Graph hat einen Knick: $f$ ist bei $1$ nicht differenzierbar. [In der Simulation zeigen](?mode=sides&sf=bend&sh=1)
+
+</details>
+
+### Aufgabe 10: Eine andere Funktion mit der h-Methode
+
+Leite $f(x) = 3x^2 + x$ mit der h-Methode an einer Stelle $x_0$ ab und berechne $f'(2)$.
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$\frac{3(x_0 + h)^2 + (x_0 + h) - 3x_0^2 - x_0}{h} = \frac{6x_0 h + 3h^2 + h}{h} = 6x_0 + 3h + 1 \to 6x_0 + 1$. Also $f'(2) = 13$.
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Oberstufe, Einführung der Differentialrechnung (Sekanten- und Tangentensteigung, mittlere und lokale Änderungsrate, Ableitungsfunktion, Tangentengleichung). Die Animation **h → 0** verkleinert $h$ logarithmisch, sodass die Annäherung gleichmäßig sichtbar bleibt.
@@ -142,7 +199,10 @@ $h = 0{,}1$: $\frac{0{,}1 - 0}{0{,}1} = 1$. $\;h = -0{,}1$: $\frac{0{,}1 - 0}{-0
 - **Beidseitiger Grenzwert:** Vergleichen Sie $h > 0$ und $h < 0$ zuerst bei $x^2$ (gleicher Grenzwert) und dann bei $|x|$ (verschiedene Werte). So wird greifbar, warum Differenzierbarkeit mehr verlangt als „der Graph hat keinen Sprung“.
 - **Lupe:** Die Ansicht „Lupe“ macht die Idee der lokalen Linearität sichtbar: Differenzierbar heißt, im Kleinen wie eine Gerade auszusehen. Der Knick bei $|x|$ ist das Gegenbeispiel.
 - **Spiel „Tangente anlegen“:** Die Aufgaben sind nummeriert. Bewertet wird die Abweichung des Steigungswinkels, so sind steile und flache Stellen gleich fair. Ein gutes Warm-up, bevor die Ableitung berechnet wird.
+- **h-Methode als Fläche:** Die Ansicht geht in vier Schritten vor und passt gut vor die Rechnung an der Tafel. Der Schritt „durch $h$ teilen“ wird als Länge des Streifens sichtbar.
+- **Aufgaben:** „Üben“ hat neun Aufgabenarten im Grundniveau und zehn im erhöhten Niveau. Die Nummer steht im Link, so bekommen alle dieselbe Aufgabe.
 - **Häufige Stolpersteine:**
+  - Steigung in Prozent und Winkel werden verwechselt: $100\,\%$ sind $45°$, nicht $90°$.
   - „Die Tangente berührt den Graphen nur in einem Punkt“ – bei der kubischen Funktion schneidet die Tangente den Graphen oft noch an einer anderen Stelle.
   - Sekante und Tangente werden verwechselt. In der Simulation ist die Sekante durchgezogen und die Tangente gestrichelt, die Legende zeigt beide Linienarten.
   - Beim Kürzen durch $h$ wird vergessen, dass das nur für $h \neq 0$ gilt.
