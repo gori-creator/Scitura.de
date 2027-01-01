@@ -1,6 +1,6 @@
 /** „Körper aus Quadern“: zerlegen und addieren oder ergänzen und abziehen. */
 import type { Rect } from '../../../sim-core';
-import type { Card, Row } from './cards';
+import type { Card, Row } from '../../../sim-core/math';
 import { bodyVolume, makeBody, pieceVolume, type Body, type BodyKind, type Piece } from './model';
 import { badge, cubes, dimMargins, dims, DX, DY, fitSolid, panel, project, solid, type Proj, type View } from './ui';
 

@@ -1,6 +1,6 @@
 /** Verändern: zwei Zylinder im gleichen Maßstab und die Faktoren für Volumen, Mantel und Oberfläche. */
 import type { Rect } from '../../../sim-core';
-import type { Card } from './cards';
+import type { Card } from '../../../sim-core/math';
 import { scaled } from './model';
 import { cylinder, dim, ellipse, fit, glue, label, line, type View } from './ui';
 

@@ -1,6 +1,6 @@
 /** „Im Alltag“: Aquarium und Schwimmbecken füllen, Paket packen, Sandkasten füllen. */
 import { mixColor, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import type { Card, Row } from './cards';
+import type { Card, Row } from '../../../sim-core/math';
 import { CARTONS, fillTime, litres, packing, POOL, SANDBOX, SMALL, TANKS } from './model';
 import { dimMargins, dims, DX, DY, facePts, fitSolid, label, path, project, solid, tone, type Proj, type View } from './ui';
 

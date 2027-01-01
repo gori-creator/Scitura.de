@@ -1,7 +1,6 @@
 /** „Pascal’sches Dreieck“: Zeile für Zeile bauen, jede Zahl mit ihren Wegen. */
 import { textOn, withAlpha, type Rect } from '../../../sim-core';
-import type { Card, Row } from './cards';
-import { holdFormulas as keep } from './notation';
+import { holdFormulas as keep, type Card, type Row } from '../../../sim-core/math';
 import { binomialCoefficient, nthPath, pathText } from './model';
 import { box, disc, label, sup, times, woodBoard, type View } from './ui';
 

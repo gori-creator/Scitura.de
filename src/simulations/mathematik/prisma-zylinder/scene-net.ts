@@ -1,6 +1,6 @@
 /** Netz: Die Flächen eines Prismas bzw. Zylinders klappen in 3D auf und zu. */
 import { foldNet, type NetFace3D, type Vec3, type View3D } from '../../../sim-core';
-import type { Card } from './cards';
+import type { Card } from '../../../sim-core/math';
 import { netFaces, type NetId, type Pt } from './model';
 import { glue, tone, type View } from './ui';
 

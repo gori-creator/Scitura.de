@@ -1,5 +1,5 @@
 import { defineSimulation, drawArrowHead, drawCard, ease, mixColor, Plot, prefersReducedMotion, roundRect, Surface, TapTarget, withAlpha, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import { basinMap, classify, FNS, isCycle, iterate, matchingDecimals, nearestRootIndex, quadConstant, sequence, type Fn, type FnKey, type Outcome, type Step } from './model';
 
 const L = (de: string, en: string) => ({ de, en });

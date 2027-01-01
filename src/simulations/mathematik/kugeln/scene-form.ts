@@ -1,8 +1,8 @@
 /** „Gleichung umformen“: Blick von oben und von vorn auf die Kugel, daneben die Rechnung. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { cards, dot, line, paper, split, tag, type Row, type View } from './ui';
+import { cards, dot, line, paper, split, tag, type Row, type View } from '../../../sim-core/math-view';
 import { FORM_STEPS, FORMS, formSteps } from './views';
-import { num } from './text';
+import { num } from '../../../sim-core/math';
 
 /** Kugel als schattierte Scheibe mit Rand. */
 export function ballDisc(v: View, x: number, y: number, r: number, color: string, alpha = 1): void {

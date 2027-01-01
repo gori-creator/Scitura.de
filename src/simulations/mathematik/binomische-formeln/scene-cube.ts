@@ -1,7 +1,7 @@
 /** (a + b)³: Ein Holzwürfel zerfällt in acht Quader. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { num } from './text';
-import { cards, split, tag, type Card, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { cards, split, tag, type Card, type View } from '../../../sim-core/math-view';
 import { blocks } from './views';
 
 type P3 = [number, number, number];

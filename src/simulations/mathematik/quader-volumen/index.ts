@@ -4,7 +4,7 @@
  * Alltag und Üben.
  */
 import { defineSimulation, drawImageFit, ease, mixColor, Surface, TapTarget, TaskSheet, Tween, type Rect } from '../../../sim-core';
-import { drawCards, splitLayout, type Card } from './cards';
+import { drawCards, splitLayout, type Card } from '../../../sim-core/math';
 import { bodyVolume, cuboidsWith, grown, litres, makeBody, packing, CARTONS, SMALL, type BodyKind } from './model';
 import { drawFactor, factorCards } from './scene-factor';
 import { createFillScene } from './scene-fill';

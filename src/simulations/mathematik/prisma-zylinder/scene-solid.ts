@@ -3,7 +3,7 @@
  * mit der Rechnung und das Alltagsfoto.
  */
 import { drawImageFit, ease, mesh3d, mixColor, text, Tween, vec3, withAlpha, type Mesh3D, type Rect, type SimContext, type Surface, type Vec3, type View3D } from '../../../sim-core';
-import type { Card, Row } from './cards';
+import type { Card, Row } from '../../../sim-core/math';
 import { circleBase, rollCircle, rollPolygon, slices, solid, type BaseShape, type Pt } from './model';
 
 /** Abschnitte des Reglers „Abrollen“: bis 80 % rollt der Körper, danach klappen Grund- und Deckfläche herunter. */

@@ -1,7 +1,7 @@
 /** Bogenbrücke: Der Bogen ist eine Parabel, die Stützen tragen die Fahrbahn. */
 import { drawImageDimmed, roundRect, type Rect } from '../../../sim-core';
-import { num, sumText } from './text';
-import { cards, dot, head, line, split, tag, type View } from './ui';
+import { num, sumText } from '../../../sim-core/math';
+import { cards, dot, head, line, split, tag, type View } from '../../../sim-core/math-view';
 import { archA, archY, DECK } from './views';
 
 export interface ArchScene {

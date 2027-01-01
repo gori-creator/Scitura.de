@@ -1,5 +1,5 @@
 import { defineSimulation, ease, mixColor, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, seededRandom, Surface, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import {
   argMax,
   decimals,

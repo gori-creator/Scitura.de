@@ -1,6 +1,6 @@
 /** Terrasse im Garten: Ein Quadrat aus Platten wird an zwei Seiten größer. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { cards, line, split, tag, type View } from './ui';
+import { cards, line, split, tag, type View } from '../../../sim-core/math-view';
 import { patio } from './views';
 
 export interface PatioImages {

@@ -1,5 +1,5 @@
 /** Zeichenhilfen der neuen Ansichten (Farben nur aus dem Farbschema). */
-import { drawArrowHead, drawCard, roundRect, subText, textOn, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
+import { drawArrowHead, drawCard, roundRect, subText, textOn, withAlpha, type Formatter, type Rect, type SimContext } from './index';
 
 export type Theme = SimContext<unknown>['theme'];
 
@@ -272,7 +272,7 @@ export function paper(v: View, r: Rect, xr: readonly [number, number], yr: reado
     g.restore();
   };
   const tx = o.tick ?? niceTick(x1 - x0, r.w / 42);
-  const ty = o.equal ? tx : niceTick(y1 - y0, r.h / 30);
+  const ty = o.equal ? tx : o.tick ?? niceTick(y1 - y0, r.h / 30);
   const ax = Math.max(r.x, Math.min(r.x + r.w, X(0)));
   const ay = Math.max(r.y, Math.min(r.y + r.h, Y(0)));
   clip(() => {

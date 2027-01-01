@@ -1,7 +1,6 @@
 import { defineSimulation, prefersReducedMotion, seededRandom, Surface, TapTarget, TaskSheet, type KeyTarget, type Rect } from '../../../sim-core';
-import { drawCards, splitLayout, type Card } from './cards';
+import { drawCards, holdFormulas, splitLayout, type Card } from '../../../sim-core/math';
 import { binomialCoefficient, experimentRun, deviationCurve, parsePath, pathIndex, pathText, nthPath, randomPath, rangeBins, rangeProbability, rights, countsOfRun, maxDeviation, binomialPmf, SCENARIOS, type RangeType, type ScenarioId } from './model';
-import { holdFormulas } from './notation';
 import { createBoard } from './scene-board';
 import { drawLife, lifeCards, LIFE, type LifeState } from './scene-life';
 import { drawFigure } from './scene-quiz';

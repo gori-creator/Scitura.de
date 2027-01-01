@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, ease, mixColor, Plot, prefersReducedMotion, roundRect, Surface, textOn, withAlpha, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import { branchXRange, caseAt, caseIndex, FAMS, inDom, K_MAX, K_MIN, nearestK, sweepK, sweepLength, bounceK, type Branch, type FamKey, type Family } from './model';
 
 const L = (de: string, en: string) => ({ de, en });

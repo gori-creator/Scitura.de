@@ -1,5 +1,5 @@
 /** Terme in üblicher Schreibweise. */
-import { formatNumber } from '../../../sim-core';
+import { formatNumber } from '../index';
 
 export type Lang = 'de' | 'en';
 export const num = (x: number, l: Lang, d = 3): string => formatNumber(x, l, { decimals: d });
