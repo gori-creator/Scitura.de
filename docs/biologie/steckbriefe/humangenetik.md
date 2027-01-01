@@ -55,4 +55,4 @@ Prüfwerte: Geschwister mit Merkmal, Test negativ → 1/6; mit Partnerin 1/25 �
 
 ## Bilder
 
-Gelieferte Fotos: Speichelprobe (P54), Walderdbeere (P55), Blutröhrchen (vorhanden). Runde 235: Titelbild. Stammbäume, Chromosomen und Farbtafel zeichnet die Simulation.
+Drei Fotos sind eingebaut: Speichelprobe (P54), Walderdbeere (P55), Blutröhrchen (vorhanden). Runde 235: Titelbild. Stammbäume, Chromosomen und Farbtafel zeichnet die Simulation.
