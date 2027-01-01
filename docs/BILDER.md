@@ -488,6 +488,11 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Umfang und Flächeninhalt | `ant` | `src/assets/sims/umfang-flaeche/ameise.webp` | 256 × 221 | transparent |
 | Gesetz der großen Zahlen | `die` | `src/assets/sims/gesetz-grosse-zahlen/wuerfel.webp` | 338 × 312 | transparent |
 | Extremwertaufgaben | `grass` | `src/assets/sims/extremwert-parabel/wiese.webp` | 900 × 900 | deckend |
+| Lineare Funktion | `chair` | `src/assets/sims/lineare-funktion/rollstuhl.webp` (verkleinert aus `sin-cos-tan-dreieck/rollstuhl.webp`, Prompt siehe dort) | 360 × 306 | transparent |
+| Lineare Funktion | `bike` | `src/assets/sims/lineare-funktion/fahrrad.webp` (verkleinert aus `aenderungsrate/fahrrad.webp`, Prompt siehe dort) | 520 × 286 | transparent |
+| Lineare Funktion | `car` | `src/assets/sims/lineare-funktion/e-auto.webp` (verkleinert aus `batterien-akkus/e-auto.webp`, Prompt siehe dort) | 560 × 237 | transparent |
+| Lineare Funktion | `tea` | `src/assets/sims/lineare-funktion/teebecher.webp` (verkleinert aus `chemische-reaktion/teebecher.webp`, Prompt siehe dort) | 260 × 281 | transparent |
+| Lineare Funktion | `ball` | `src/assets/sims/lineare-funktion/stahlkugel.webp` (verkleinert aus `doppelpendel/stahlkugel.webp`, Prompt siehe dort) | 160 × 160 | transparent |
 | Extremwertaufgaben | `wall` | `src/assets/sims/extremwert-parabel/mauer.webp` | 677 × 118 | deckend |
 | Extremwertaufgaben | `wood` | `src/assets/sims/extremwert-parabel/holzdreieck.webp` (ersetzt, schon in BILDER.md) | 1173 × 1186 | transparent |
 | Extremwertaufgaben | `metal` | `src/assets/sims/extremwert-parabel/blech.webp` (ersetzt, schon in BILDER.md) | 1536 × 512 | deckend |

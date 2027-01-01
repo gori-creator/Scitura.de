@@ -21,6 +21,18 @@ The **zero** (x-intercept) is where the line crosses the x-axis. Set $f(x) = 0$:
 
 A **vertical** line is not the graph of a function, because one $x$-value belongs to infinitely many $y$-values. That is why you cannot set one up in the simulation.
 
+### Slope in per cent
+
+Road signs give the slope in per cent: $6\%$ means that over a horizontal distance of $100$ metres the road goes up $6$ metres, so $m = \frac{6}{100} = 0.06$. A slope of $100\%$ is not vertical but an angle of $45°$.
+
+### Linear or not?
+
+If $x$ always moves on by the same step and $y$ **always changes by the same amount**, the relationship is linear. If it also starts at $(0, 0)$, it is proportional. When tea cools down, the steps get smaller and smaller: not linear.
+
+### Calculating an intersection
+
+At the intersection both lines have the same $x$-value and the same $y$-value. So set the terms equal, solve for $x$ and substitute $x$ into one of the equations.
+
 ## Explore
 
 1. Change only $c$. What happens to the line – and what stays the same? [Load example](?m=0.5&b=-3)
@@ -31,6 +43,11 @@ A **vertical** line is not the graph of a function, because one $x$-value belong
 6. **Table of values:** when $x$ goes up by 1, $y$ always changes by $m$. Try a decreasing line. [Table](?mode=table&m=1.5&b=-2)
 7. **Everyday situations:** taxi, candle, water tank and two phone plans. Where are $m$ and $c$? From when on is plan B cheaper? [Taxi](?mode=context&cx=taxi&cs=6) · [Candle](?mode=context&cx=candle&cs=4) · [Phone plans](?mode=context&cx=tariff&cs=100)
 8. **Practice “hit the line”:** read off the equation of a dashed line or draw a line for a given equation. [Read](?mode=quiz&qt=read&qn=1&m=1&b=0) · [Draw](?mode=quiz&qt=draw&qn=1&m=1&b=0)
+9. **Slope in per cent:** let the wheelchair go up, then set $15\%$ and $100\%$. [Ramp](?mode=ramp) · [100%](?mode=ramp&gp=100&ob=car)
+10. **Linear or not?** Decide for each set of measurements before you show the differences. [Taxi](?mode=data) · [Tea](?mode=data&ds=tea) · [Falling ball](?mode=data&ds=ball)
+11. **Solving step by step:** work it out on paper first, then compare step by step. [Zero](?mode=solve&sv=1) · [Intersection](?mode=solve&sv=4) · [A special case](?mode=solve&sv=7)
+12. **Catching up:** what happens if the car is exactly as fast as the bicycle? [Chase](?mode=chase) · [Same speed](?mode=chase&v1=5&v2=5)
+13. **Practice: exercises** on two levels with a sketch and a worked solution. [Basic level](?mode=train&an=1) · [Advanced level](?mode=train&nv=2&an=1)
 
 ## Exercises
 
@@ -99,10 +116,44 @@ A phone tariff costs a basic fee of €5 per month plus €2 per gigabyte used.
 
 </details>
 
+### Exercise 6: Planning a ramp
+
+There is a step $30$ cm high in front of an entrance. A ramp for wheelchairs should have a slope of $6\%$ at most. How long must it be at least, measured horizontally? [Show the ramp](?mode=ramp&gp=6&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$m = 0.06 = \frac{0.3}{x}$, so $x = 0.3 \div 0.06 = 5$. The ramp must be at least $5$ metres long.
+
+</details>
+
+### Exercise 7: Are the measurements linear?
+
+A candle is $20$ cm high at the start, $17$ cm after $2$ hours, $14$ cm after $4$ hours and $11$ cm after $6$ hours. Is this linear? Give the equation. [Load exercise](?mode=data&ds=candle&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+Yes, every $2$ hours it is $3$ cm less: $m = -3 \div 2 = -1.5$. The starting value is $20$, so $f(x) = -1.5x + 20$. [Show in the simulation](?mode=data&ds=candle&dd=1)
+
+</details>
+
+### Exercise 8: Catching up
+
+A bicycle rides at $4$ metres per second and has a head start of $90$ metres. A car follows at $13$ metres per second. When and where does it catch up? [Load exercise](?mode=chase&v1=4&v2=13&vd=90&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$13x = 4x + 90 \Rightarrow 9x = 90 \Rightarrow x = 10$. After $10$ seconds both are $13 \cdot 10 = 130$ metres from the car's starting line. [Show in the simulation](?mode=chase&v1=4&v2=13&vd=90)
+
+</details>
+
 ## Ideas for the classroom
 
 - **Use:** introduction in grade 7/8 or revision before quadratic functions. On the projector, let the class predict what will happen before moving a slider.
 - **Notation:** The simulation writes $f(x) = mx + c$ (the German version writes $f(x) = mx + t$). If your textbook uses $b$ for the y-intercept, point this out briefly.
+- **Linear or not?:** let the class vote before the differences appear. The cooling tea looks almost linear at first.
 - **Common stumbling blocks:**
   - Slope and y-intercept are confused.
   - For a negative slope, the slope triangle is drawn "upwards".
