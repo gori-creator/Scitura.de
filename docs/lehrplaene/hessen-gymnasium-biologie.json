@@ -53,8 +53,9 @@
                 "de": "Artbegriff, Aussterben, Ordnen in Reiche und Wirbeltierklassen, Fossilien.",
                 "en": "Species concept, extinction, sorting into kingdoms and vertebrate classes, fossils."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -304,8 +305,9 @@
                 "de": "Nutzen des Ökosystems, Schädigungen und Biotop- und Artenschutz.",
                 "en": "Value of the ecosystem, damage and protection of habitats and species."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         }
@@ -881,8 +883,9 @@
             "de": "Folgen des Treibhauseffekts, Ökosystemmanagement, Biodiversität und Naturschutz. Im Leistungskurs zusätzlich: ökologischer Fußabdruck und hormonartig wirkende Substanzen.",
             "en": "Effects of the greenhouse effect, ecosystem management, biodiversity and conservation. Advanced course also: ecological footprint and endocrine disruptors."
           },
-          "simulations": [],
-          "luecke": "Biodiversität und Naturschutz"
+          "simulations": [
+            "biodiversitaet"
+          ]
         },
         {
           "code": "Q4.2",

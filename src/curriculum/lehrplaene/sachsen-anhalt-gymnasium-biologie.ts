@@ -129,6 +129,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K3.1",
               title: L("Gruppen der Wirbellosen und Naturschutz", "Invertebrate groups and conservation"),
               summary: L("Ringelwürmer, Spinnen, Krebse, Weichtiere, Biodiversität und Neozoen.", "Annelids, spiders, crustaceans, molluscs, biodiversity and introduced species."),
+              simulations: ["biodiversitaet"],
             },
             {
               code: "K3.2",
@@ -250,6 +251,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K2.4",
               title: L("Bedeutung und Schutz", "Importance and protection"),
               summary: L("Bedeutung des Waldes, Biodiversität, Neobiota und Nachhaltigkeit.", "Importance of forests, biodiversity, introduced species and sustainability."),
+              simulations: ["biodiversitaet"],
             },
           ],
         },

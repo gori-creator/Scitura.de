@@ -267,8 +267,9 @@
                 "de": "Ringelwürmer, Spinnen, Krebse, Weichtiere, Biodiversität und Neozoen.",
                 "en": "Annelids, spiders, crustaceans, molluscs, biodiversity and introduced species."
               },
-              "simulations": [],
-              "luecke": "Wirbellose Tiere"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "K3.2",
@@ -536,8 +537,9 @@
                 "de": "Bedeutung des Waldes, Biodiversität, Neobiota und Nachhaltigkeit.",
                 "en": "Importance of forests, biodiversity, introduced species and sustainability."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         }

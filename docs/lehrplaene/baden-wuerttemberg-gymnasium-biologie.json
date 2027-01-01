@@ -659,8 +659,9 @@
                 "de": "Neobiota, Artenschutz und nachhaltiges Handeln lokal und global.",
                 "en": "Invasive species, species conservation and sustainable action locally and globally."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         }
@@ -997,8 +998,9 @@
                 "de": "Vielfalt von Genen, Arten und Ökosystemen und die Verantwortung für ihren Erhalt.",
                 "en": "Diversity of genes, species and ecosystems and responsibility for conserving it."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "3.4.6.5",

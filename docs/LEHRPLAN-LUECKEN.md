@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **375 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **341 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,9 +305,9 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (353)
+## Biologie (319)
 
-### Baden-Württemberg · Gymnasium (21)
+### Baden-Württemberg · Gymnasium (19)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -326,14 +326,12 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 3.2.2.4.3 | Humanbiologie › Informationssysteme: Sucht | Wie Sucht durch Stoffe oder Verhalten entsteht. |
 | 9/10 | 3.3.1.3 | Evolution › Evolution des Menschen | Der Weg zum modernen Menschen anhand ausgewählter Fossilfunde. |
 | 9/10 | 3.3.2.6 | Genetik › Einsatz der Gentechnik | Anwendungen etwa in Landwirtschaft, Medikamentenherstellung und Tierzucht beurteilen. |
-| 9/10 | 3.3.3.4 | Ökologie › Nachhaltigkeit und Biodiversität | Neobiota, Artenschutz und nachhaltiges Handeln lokal und global. |
 | 11/12 | 3.4.3.3 | Nervensystem › Sinneszelle und Wahrnehmung | Reizaufnahme und Transduktion sowie Entstehung der Wahrnehmung im Gehirn. Im Leistungsfach zusätzlich: Second-Messenger-Prinzip an der Lichtsinneszelle. |
 | 11/12 | 3.4.4.2 | Molekularbiologische Verfahren und Gentechnik › Transgene Organismen und Bewertung | Genübertragung und Selektion, Chancen und Risiken in Medizin und Landwirtschaft. Im Basisfach auch moderne Therapieansätze. |
 | 11/12 | 3.4.5 | Reproduktionsbiologie | Geschlechtliche und ungeschlechtliche Fortpflanzung, Klonen, künstliche Befruchtung, Keimbahntherapie und Pränataldiagnostik bewerten. Im Leistungsfach zusätzlich: Präimplantationsdiagnostik und ein moderner Therapieansatz (etwa bei Krebs oder mit Stammzellen). |
-| 11/12 | 3.4.6.4 | Evolution und Ökologie › Biodiversität und Nachhaltigkeit | Vielfalt von Genen, Arten und Ökosystemen und die Verantwortung für ihren Erhalt. |
 | 11/12 | 3.4.6.5 | Evolution und Ökologie › Evolution des Menschen (nur Leistungsfach) | Besonderheiten der menschlichen Evolution und Bedeutung der kulturellen Evolution. |
 
-### Bayern · Gymnasium (27)
+### Bayern · Gymnasium (25)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -351,7 +349,6 @@ Alle Lernbereiche haben eine Simulation.
 | 8 | B8 3 | Fortpflanzung und Individualentwicklung des Menschen | Sexualität, Pubertät, Zyklus mit Hormonen, Schwangerschaft, Empfängnisregelung und Schutz vor sexuell übertragbaren Krankheiten. |
 | 8 | B8 4 | Verhalten – genetisch bedingt und erlernt | Auslösende Reize und innere Faktoren, angeborenes Verhalten, Prägung und Konditionierung. |
 | 8 | B8 5 | Suchtgefahren und Gesundheit | Genuss und Sucht unterscheiden, Suchtformen und Ursachen, Lebenskompetenzen. |
-| 8 | B8 6 | Ökosysteme unter dem Einfluss des Menschen | Sukzession, Eingriffe in ein ortsnahes Ökosystem, Nachhaltigkeit und ökologischer Fußabdruck. |
 | 9 | B9 5.1 | Biodiversität bei Wirbellosen – Variabilität und Angepasstheit › Aktive Bewegung | Außenskelett aus Chitin, Muskeln und Fortbewegung der Insekten. |
 | 9 | B9 5.2 | Biodiversität bei Wirbellosen – Variabilität und Angepasstheit › Stoffwechsel | Tracheen, offener Kreislauf, Mundwerkzeuge und Bedeutung für den Menschen. |
 | 9 | B9 5.3 | Biodiversität bei Wirbellosen – Variabilität und Angepasstheit › Fortpflanzung und Entwicklung | Fortpflanzungsformen, Häutung und Verwandlung. |
@@ -362,10 +359,9 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | B12 2.2 | Genetik und Gentechnik › Regulation der Genaktivität | Transkriptionsfaktoren, DNA-Methylierung und Stammzellen. Auf erhöhtem Niveau zusätzlich: RNA-Interferenz und Histonmodifikation. |
 | 12 | B12 4 | Verhaltensökologie – Evolution und Angepasstheit von Verhalten | Anpassungswert und Fitness, Kosten und Nutzen, Nahrungserwerb, Kooperation, Aggression und Fortpflanzung. Auf erhöhtem Niveau zusätzlich: Kommunikation und Sozialverhalten von Primaten. |
 | 13 | B13 2.3 | Neuronale Informationsverarbeitung › Lernen, Störungen, Stresshormone und Sinne (nur erhöhtes Niveau) | Neuronale Plastizität, Messverfahren, Erkrankungen, Stressachsen und Cortisol, Signalumwandlung im Auge und Sehphänomene. |
-| 13 | B13 4.2 | Ökologie und Biodiversität › Anthropogene Einflüsse und Wert der Biodiversität | Folgen des Treibhauseffekts, Ökosystemleistungen, Nutzen-Kosten-Abwägungen und Bewertung der Natur. |
 | 13 | B13 4.3 | Ökologie und Biodiversität › Ökologie der Biosphäre | Zusammenarbeit von Disziplinen und Abwägen von Handlungsoptionen bei globalen Veränderungen. Auf erhöhtem Niveau zusätzlich: Wechselwirkungen von Biomen, Umweltchemikalien, Mikroplastik und invasive Arten. |
 
-### Berlin · Gymnasium (25)
+### Berlin · Gymnasium (23)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -379,7 +375,6 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | 3.8.1 | Sexualerziehung › Wachstum, Pubertät und Identität | Veränderungen des Körpers in der Pubertät, Körpergefühl, Geschlechtsidentität, sexuelle Orientierungen, Rollenbilder, Medien und Respekt. |
 | 5/6 | 3.8.2 | Sexualerziehung › Verhütung und Schutz | Zeugung, Schwangerschaft und Empfängnisverhütung, Schutz vor sexuell übertragbaren Krankheiten, Beratungsstellen. |
 | 7/8 | 3.1.2 | Die Zelle – kleinste Funktionseinheit des Lebendigen › Kennzeichen des Lebendigen und Organisationsebenen | Woran man Lebendiges erkennt und wie Zellen Gewebe, Organe und Organismen bilden; Einzeller und spezialisierte Zellen. |
-| 7/8 | 3.2.4 | Lebensräume und ihre Bewohner – vielfältige Wechselwirkungen › Eingriffe des Menschen und Nachhaltigkeit | Jahreszeitliche und langfristige Veränderungen, Bedeutung der Ökosysteme für den Menschen, Umweltschutz. |
 | 7/8 | 3.4.1 | Sexualität, Fortpflanzung und Entwicklung › Geschlechtsorgane, Pubertät und Hormone | Bau und Funktion der Geschlechtsorgane, Hormonwirkung und Zyklus, Liebe, Partnerschaft und Selbstbestimmung. |
 | 7/8 | 3.4.2 | Sexualität, Fortpflanzung und Entwicklung › Verhütung | Methoden der Verhütung mit Vor- und Nachteilen, Schutz vor übertragbaren Krankheiten. |
 | 7/8 | 3.4.3 | Sexualität, Fortpflanzung und Entwicklung › Schwangerschaft und Geburt | Befruchtung, Entwicklung von Embryo und Fetus, Geburt und vorgeburtliche Untersuchungen. |
@@ -389,13 +384,12 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | 3.7.4 | Genetik › Mutation und Modifikation | Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung. |
 | 9/10 | 3.8.3 | Evolution › Evolution des Menschen | Abstammung des Menschen, Vergleich von Schädeln. |
 | 11 | 3.2.1.6 | Stoffwechsel und Informationsverarbeitung auf zellulärer Ebene › Sinne, Hormone und Lernen (Leistungskurs) | Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, Hormonwirkung und Verschränkung mit dem Nervensystem, zelluläre Grundlagen des Lernens und Störungen. |
-| 11 | 3.2.2.5 | Lebewesen in ihrer Umwelt › Mensch, Nachhaltigkeit und Biodiversität | Folgen des Treibhauseffekts, Ökosystemmanagement, Renaturierung und Artenvielfalt. Im Leistungskurs zusätzlich: hormonartig wirkende Stoffe, ökologischer Fußabdruck. |
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 | 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 | 12 | 3.2.4.4 | Vielfalt und Entwicklung des Lebens › Verhalten und Evolution | Anpassungswert von Verhalten und Kosten-Nutzen-Betrachtung. Im Leistungskurs zusätzlich: Sozial- und Fortpflanzungsverhalten bei Primaten. |
 | 12 | 3.2.4.5 | Vielfalt und Entwicklung des Lebens › Evolution des Menschen (Leistungskurs) | Nur im Leistungskurs: Ursprung, Fossilgeschichte und Verbreitung des Menschen, kulturelle Evolution. |
 
-### Brandenburg · Gymnasium (25)
+### Brandenburg · Gymnasium (23)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -409,7 +403,6 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | 3.8.1 | Sexualerziehung › Wachstum, Pubertät und Identität | Veränderungen des Körpers in der Pubertät, Körpergefühl, Geschlechtsidentität, sexuelle Orientierungen, Rollenbilder, Medien und Respekt. |
 | 5/6 | 3.8.2 | Sexualerziehung › Verhütung und Schutz | Zeugung, Schwangerschaft und Empfängnisverhütung, Schutz vor sexuell übertragbaren Krankheiten, Beratungsstellen. |
 | 7/8 | 3.1.2 | Die Zelle – kleinste Funktionseinheit des Lebendigen › Kennzeichen des Lebendigen und Organisationsebenen | Woran man Lebendiges erkennt und wie Zellen Gewebe, Organe und Organismen bilden; Einzeller und spezialisierte Zellen. |
-| 7/8 | 3.2.4 | Lebensräume und ihre Bewohner – vielfältige Wechselwirkungen › Eingriffe des Menschen und Nachhaltigkeit | Jahreszeitliche und langfristige Veränderungen, Bedeutung der Ökosysteme für den Menschen, Umweltschutz. |
 | 7/8 | 3.4.1 | Sexualität, Fortpflanzung und Entwicklung › Geschlechtsorgane, Pubertät und Hormone | Bau und Funktion der Geschlechtsorgane, Hormonwirkung und Zyklus, Liebe, Partnerschaft und Selbstbestimmung. |
 | 7/8 | 3.4.2 | Sexualität, Fortpflanzung und Entwicklung › Verhütung | Methoden der Verhütung mit Vor- und Nachteilen, Schutz vor übertragbaren Krankheiten. |
 | 7/8 | 3.4.3 | Sexualität, Fortpflanzung und Entwicklung › Schwangerschaft und Geburt | Befruchtung, Entwicklung von Embryo und Fetus, Geburt und vorgeburtliche Untersuchungen. |
@@ -419,13 +412,12 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | 3.7.4 | Genetik › Mutation und Modifikation | Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung. |
 | 9/10 | 3.8.3 | Evolution › Evolution des Menschen | Abstammung des Menschen, Vergleich von Schädeln. |
 | 11 | 3.2.1.6 | Stoffwechsel und Informationsverarbeitung auf zellulärer Ebene › Sinne, Hormone und Lernen (Leistungskurs) | Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, Hormonwirkung und Verschränkung mit dem Nervensystem, zelluläre Grundlagen des Lernens und Störungen. |
-| 11 | 3.2.2.5 | Lebewesen in ihrer Umwelt › Mensch, Nachhaltigkeit und Biodiversität | Folgen des Treibhauseffekts, Ökosystemmanagement, Renaturierung und Artenvielfalt. Im Leistungskurs zusätzlich: hormonartig wirkende Stoffe, ökologischer Fußabdruck. |
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 | 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 | 12 | 3.2.4.4 | Vielfalt und Entwicklung des Lebens › Verhalten und Evolution | Anpassungswert von Verhalten und Kosten-Nutzen-Betrachtung. Im Leistungskurs zusätzlich: Sozial- und Fortpflanzungsverhalten bei Primaten. |
 | 12 | 3.2.4.5 | Vielfalt und Entwicklung des Lebens › Evolution des Menschen (Leistungskurs) | Nur im Leistungskurs: Ursprung, Fossilgeschichte und Verbreitung des Menschen, kulturelle Evolution. |
 
-### Bremen · Gymnasium (23)
+### Bremen · Gymnasium (20)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -436,8 +428,6 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | 7.2 | Erwachsen werden › Schwangerschaft und Geburt | Verlauf der Schwangerschaft bis zur Geburt. |
 | 5/6 | 7.3 | Erwachsen werden › Verhütung | Verhütungsmittel als Schutz vor ungewollter Schwangerschaft und Infektionen. |
 | 7–9 | 1.1 | Lebewesen bestehen aus Zellen › Kennzeichen des Lebendigen | Kennzeichen und Organisationsebenen des Lebendigen; Tiere, Pflanzen und Pilze vergleichen. |
-| 7–9 | 2.1 | Von der Kenntnis der Arten zum Verständnis von Ökosystemen › Artenkenntnis und Biodiversität | Wirbellose, Wirbeltiere und Blütenpflanzen vergleichen; Aufbau eines Bestimmungsschlüssels. |
-| 7–9 | 3.1 | Der Einfluss des Menschen auf Lebensräume › Naturschutz | Folgen menschlicher Eingriffe, Schutzgebiete und Ausbau erneuerbarer Energien bewerten. |
 | 7–9 | 3.2 | Der Einfluss des Menschen auf Lebensräume › Klimawandel | Kohlenstoffkreislauf und Treibhauseffekt, Folgen für Arten und eigene Handlungsmöglichkeiten. |
 | 7–9 | 5.2 | Wahrnehmung und Verarbeitung › Das Nervensystem | Zentrales und peripheres Nervensystem, Reiz-Reaktions-Schema, Nervenzelle. |
 | 7–9 | 5.3 | Wahrnehmung und Verarbeitung › Sucht | Entstehung von Sucht, stoffgebundene und stoffungebundene Süchte, Beratung. |
@@ -448,12 +438,11 @@ Alle Lernbereiche haben eine Simulation.
 | 7–9 | 10 | Entwicklung des Lebens auf der Erde | Entstehung des Lebens, Erdzeitalter, Fossilbildung und Altersbestimmung. |
 | 7–9 | 12 | Stammesgeschichte des Menschen | Vorkommen und Ausbreitung der Hominiden, Entwicklung zum Homo sapiens, Neandertaler und kulturelle Evolution. |
 | 10 | EF.2 | Bau und Leistung von Zellen › Makromoleküle | Aufbau von Kohlenhydraten, Lipiden und Proteinen, Nachweise und Bedeutung für die Zelle. |
-| 11/12 | Q2.5 | Stoffwechsel II und Lebewesen in ihrer Umwelt › Eingriffe des Menschen und Nachhaltigkeit | Treibhauseffekt, Ökosystemmanagement und Biodiversität. Im Leistungskurs zusätzlich: hormonartig wirkende Stoffe, ökologischer Fußabdruck. |
 | 11/12 | Q3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Stammbäume, Gentests, Beratung, vorgeburtliche Diagnostik und Gentherapie. |
 | 11/12 | Q4.3 | Evolutive Entstehung und Entwicklung der Vielfalt des Lebens › Verhalten, Fitness und Primaten | Anpassungswert von Verhalten und Kosten-Nutzen-Analyse. Im Leistungskurs zusätzlich: Sozialverhalten der Primaten. |
 | 11/12 | Q4.4 | Evolutive Entstehung und Entwicklung der Vielfalt des Lebens › Evolution des Menschen (Leistungskurs) | Nur im Leistungskurs: Fossilgeschichte, Ausbreitung des Homo sapiens und kulturelle Evolution. |
 
-### Hamburg · Gymnasium (12)
+### Hamburg · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -462,20 +451,17 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | PTL.4 | Pflanzen – Tiere – Lebensräume › Züchtung – Auslese durch den Menschen | Wie gezielte Auslese Arten verändert, etwa beim Hund. Optional: natürliche Auslese. |
 | 5/6 | SI.1 | Sinne und Beobachten › Hören und das Ohr | Funktionsmodelle des Ohrs im Themenfeld Schall, Licht und Sinne. |
 | 7–9 | 2.1.1 | Lebewesen und ihre Umwelt › Pflanzen und Tiere eines Ökosystems | Arten bestimmen; Bau, Fortpflanzung und Bedeutung der Insekten. Optional: weitere Wirbellose, Parasiten und Symbionten. |
-| 7–9 | 2.1.3 | Lebewesen und ihre Umwelt › Ökosysteme im Wandel (optional) | Ernährung, Umwelt und Klima, ökologischer Fußabdruck, Folgen des Klimawandels und Schutz der Artenvielfalt. |
 | 7–9 | 3.2.2 | Systeme mehrzelliger Organismen › Drogen und Suchtprävention | Wirkung von Drogen und Vorbeugung gegen Sucht. |
 | 7–9 | 3.2.4 | Systeme mehrzelliger Organismen › Verwandtschaft und Stammesgeschichte des Menschen | Einordnung des Menschen in die Stammesgeschichte. |
 | 11/12 | 2.3 | Informationsverarbeitung in Lebewesen › Sinne, Hormone und Plastizität (erhöhtes Niveau) | Nur erhöhtes Niveau: Sinneszellen, Rezeptorpotenzial, Hormonwirkung, Störungen, zelluläres Lernen und Untersuchungsverfahren. |
-| 11/12 | 3.4 | Lebewesen in ihrer Umwelt › Mensch, Nachhaltigkeit und Biodiversität | Treibhauseffekt, Ökosystemmanagement und Renaturierung. Auf erhöhtem Niveau zusätzlich: ökologischer Fußabdruck, hormonartige Stoffe. |
 | 11/12 | 4.1 | Vielfalt des Lebens › Genregulation, Mutationen und Humangenetik | Transkriptionsfaktoren und Methylierung, Genmutationen, Stammbäume, Gentests und Gentherapie. Auf erhöhtem Niveau zusätzlich: Histone, RNA-Interferenz, Krebs. |
 | 11/12 | 4.4 | Vielfalt des Lebens › Evolution des Menschen und Primaten (erhöhtes Niveau) | Nur erhöhtes Niveau: Stammesgeschichte und Ausbreitung des Menschen, kulturelle Evolution, Sozialverhalten der Primaten. |
 
-### Hessen · Gymnasium (25)
+### Hessen · Gymnasium (22)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5 | 5.1.1 | Grundlagen der Naturwissenschaft Biologie (6 Std.) › Kennzeichen der Lebewesen | Was Biologie untersucht und woran man Lebewesen erkennt. |
-| 5 | 5.1.2 | Grundlagen der Naturwissenschaft Biologie (6 Std.) › Vielfalt ordnen und Artenschutz | Artbegriff, Aussterben, Ordnen in Reiche und Wirbeltierklassen, Fossilien. |
 | 5 | 5.2 | Das Lebensbild eines Säugetiers (12 Std.) | Gestalt, Verhalten, Abstammung des Hundes, Skelett und Organe, Gebiss und Verdauung sowie Fortpflanzung im Vergleich. |
 | 6 | 6.1 | Sexualität des Menschen (12 Std.) | Geschlechtsmerkmale, Pubertät, Zeugung, Entwicklung vor der Geburt, Geburt, Familienplanung und Schutz vor Missbrauch. |
 | 6 | 6.2 | Angepasstheit: Vögel oder Fische (22 Std.) | Eine Gruppe vertieft (Leichtbau und Feder oder Stromlinie, Kiemen, Schwimmblase), Wanderung, Orientierung und Fortpflanzung. |
@@ -483,7 +469,6 @@ Alle Lernbereiche haben eine Simulation.
 | 6 | 6.4 | Angepasstheit: Amphibien (8 Std.) | Haut- und Lungenatmung, Metamorphose, Brutpflege und Gefährdung. |
 | 6 | 6.5 | Haltung und Pflege von Tieren (4 Std.) | Artgerechte Haltung von Heim- und Nutztieren und Verantwortung. |
 | 7 | 7.3.1 | Ökosystem: Wald oder Gewässer (24 Std.) › Lebensraum und Arten erkunden | Aufbau von Wald oder Gewässer, typische Arten, Exkursion und Überblick über die Reiche. |
-| 7 | 7.3.3 | Ökosystem: Wald oder Gewässer (24 Std.) › Bedeutung und Naturschutz | Nutzen des Ökosystems, Schädigungen und Biotop- und Artenschutz. |
 | 9 | 9.1.2 | Aufnahme und Verarbeitung von Informationen: Auge oder Ohr (14 Std.) › Ohr | Schallleitung, Haarzellen, Gleichgewichtssinn und Schutz. |
 | 9 | 9.1.3 | Aufnahme und Verarbeitung von Informationen: Auge oder Ohr (14 Std.) › Nervensystem, Störungen und Drogen | Aufgaben des Großhirns und Wirkung von Narkose, Medikamenten, Giften und Drogen. |
 | 9 | 9.3 | Sexualität und Hormone (12 Std.) | Hormonelle Steuerung von Pubertät und Zyklus, Familienplanung, Verhütung, Schwangerschaft und sexuelle Lebensformen. |
@@ -497,10 +482,9 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Q2.3.3 | Neurobiologie › Hormone, Lernen und Störungen (Leistungskurs) | Rezeptorpotenzial und Sinneszellen, Hormonwirkung, Lernen, neurologische Erkrankungen und bildgebende Verfahren. |
 | 12 | Q2.4 | Sinnesorgane und Gehirn (nicht verbindlich) | Aufbau und Signalumwandlung eines Sinnesorgans. Im Leistungskurs zusätzlich: Aufbau und Funktion des Gehirns. |
 | 13 | Q3.3 | Adaptationen von Pflanzen und Tieren an ihre Umwelt (nicht verbindlich) | Thermoregulation und Wasserhaushalt der Pflanzen. Im Leistungskurs zusätzlich: Torpor und Winterschlaf. |
-| 13 | Q4.1 | Einfluss des Menschen auf Ökosysteme, Nachhaltigkeit, Biodiversität | Folgen des Treibhauseffekts, Ökosystemmanagement, Biodiversität und Naturschutz. Im Leistungskurs zusätzlich: ökologischer Fußabdruck und hormonartig wirkende Substanzen. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
-### Mecklenburg-Vorpommern · Gymnasium (38)
+### Mecklenburg-Vorpommern · Gymnasium (35)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -528,22 +512,19 @@ Alle Lernbereiche haben eine Simulation.
 | 8 | 8.2.2 | Mechanismen der Immunabwehr › Bakterien und Viren | Bau und Lebensweise von Bakterien, Antibiotika und Resistenzen, Bau und Vermehrung von Viren. |
 | 8 | 8.2.3 | Mechanismen der Immunabwehr › Allergie | Ablauf allergischer Reaktionen, Umgang im Alltag und Notfallmaßnahmen. |
 | 9 | 9.1.1 | Wechselbeziehungen zwischen Lebewesen und ihrer Umwelt › Vielfalt von Ökosystemen | Natürliche und vom Menschen geprägte Ökosysteme, Exkursion, Artenkenntnis und Datenerfassung. |
-| 9 | 9.2.3 | Dynamik von Ökosystemen › Schutz von Ökosystemen | Biodiversität, Naturschutz, Nachhaltigkeit und Folgen des Klimawandels. |
 | 10 | 10.2.2 | Vererbung › Mutation und Modifikation | Gen-, Chromosomen- und Genommutationen im Vergleich zur Modifikation. |
-| 10 | 10.3.3 | Vielfalt und Veränderungen von Lebewesen › Biodiversität | Artenvielfalt, Verlust der Biodiversität und Klimafolgen. |
 | 10 | 10.4.2 | Stammesgeschichte und Verwandtschaft › Anthropogenese | Entwicklung des Menschen, kulturelle Evolution und Widerlegung von Rassenkonzepten. |
 | 11/12 | Z.2 | Zytologie › Biomembran | Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide. |
 | 11/12 | S.2 | Stoffwechselphysiologie › Fotosynthese | Chloroplast, lichtabhängige Reaktion und Calvin-Zyklus. Im Leistungskurs zusätzlich: Pigmente, Absorptionsspektren und C4-Pflanzen. |
 | 11/12 | N.1 | Neurophysiologie › Grundlagen der Neurophysiologie | Reiz, Sinneszelle und Bau der Nervenzelle. Im Leistungskurs zusätzlich: Reizarten, Myelin und Codierung. |
 | 11/12 | N.4 | Neurophysiologie › Zentrales Nervensystem und Hormone | Im Leistungskurs zusätzlich: neurodegenerative Erkrankungen, Hormondrüsen, Hormonwirkung und Verschränkung mit dem Nervensystem. |
-| 11/12 | O.5 | Ökologie › Gefährdungen von Ökosystemen | Schadstoffe, Schädlingsbekämpfung, Treibhauseffekt und Naturschutz. Im Leistungskurs zusätzlich: Eutrophierung, saurer Regen und Nachhaltigkeit. |
 | 11/12 | G.4 | Genetik › Krebs | Im Leistungskurs zusätzlich: Entstehung von Krebs, Onkogene und Therapieansätze. |
 | 11/12 | G.6 | Genetik › Mutation, Modifikation und Humangenetik | Reaktionsnorm, Mutationsarten, Erbkrankheiten und pränatale Diagnostik. Im Leistungskurs zusätzlich: Chromosomen- und Genommutationen. |
 | 11/12 | G.8 | Genetik › CRISPR-Cas | Im Leistungskurs zusätzlich: Grundprinzip, Chancen und Risiken der Genschere. |
 | 11/12 | E.1 | Evolution › Entstehung von Leben | Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen. |
 | 11/12 | E.5 | Evolution › Anthropogenese | Stammbaum des Menschen, Vergleich mit Menschenaffen und kulturelle Evolution. Im Leistungskurs zusätzlich: Ursprung des modernen Menschen, Sprache und Sozialverhalten. |
 
-### Niedersachsen · Gymnasium (26)
+### Niedersachsen · Gymnasium (25)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -570,11 +551,10 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | QP2.7 | Vielfalt des Lebens › Verhalten und Fitness | Kosten und Nutzen von Verhalten, Sozial- und Paarungsverhalten bei Primaten. |
 | 12/13 | QP2.8 | Vielfalt des Lebens › Evolution des Menschen | Ursprung und Ausbreitung des Menschen, Fossilfunde, Stammbäume und kulturelle Evolution. |
 | 12/13 | QP3.2 | Lebewesen in ihrer Umwelt › Populationswachstum | Exponentielles und logistisches Wachstum, r- und K-Strategien. |
-| 12/13 | QP3.4 | Lebewesen in ihrer Umwelt › Nutzung und Nachhaltigkeit | Nachhaltige Nutzung von Ressourcen, Erhaltung und Renaturierung. |
 | 12/13 | QP4.2 | Informationsverarbeitung in Lebewesen › Neuronale und hormonelle Information | Wirkung von Peptid- und Steroidhormonen und ihre Verknüpfung mit dem Nervensystem. |
 | 12/13 | QP4.3 | Informationsverarbeitung in Lebewesen › Lernen und Gehirn | Neuronale Plastizität als Umbau beim Lernen. |
 
-### Nordrhein-Westfalen · Gymnasium (19)
+### Nordrhein-Westfalen · Gymnasium (17)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -584,7 +564,6 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | IF1.6 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Artenkenntnis | Heimische Samenpflanzen mit einem Bestimmungsschlüssel bestimmen. |
 | 5/6 | IF3 | Inhaltsfeld 3: Sexualerziehung | Pubertät, Geschlechtsorgane, Hygiene, Zyklus, Verhütung, Befruchtung, Schwangerschaft und Geburt. |
 | 7–10 | IF4.1 | Inhaltsfeld 4: Ökologie und Naturschutz › Merkmale eines Ökosystems | Biotop und Biozönose erkunden, Arten bestimmen, Jahreslauf, Wirbellose und Pilze. |
-| 7–10 | IF4.5 | Inhaltsfeld 4: Ökologie und Naturschutz › Naturschutz und Nachhaltigkeit | Sukzession, Eingriffe des Menschen, Biotop- und Artenschutz. |
 | 7–10 | IF5.3 | Inhaltsfeld 5: Evolution › Evolution des Menschen | Merkmalsänderungen bei den Hominiden anhand von Fossilfunden. |
 | 7–10 | IF7.4 | Inhaltsfeld 7: Mensch und Gesundheit › Drogen und Stress | Wirkungen von Suchtmitteln und Reaktionen des Körpers auf Stress. |
 | 7–10 | IF8.1 | Inhaltsfeld 8: Sexualerziehung › Zyklus und Schwangerschaft | Hormonelle Steuerung des Zyklus und Embryonalentwicklung. |
@@ -592,20 +571,18 @@ Alle Lernbereiche haben eine Simulation.
 | 11 | EF.4 | Inhaltsfeld Zellbiologie › Stoffgruppen | Kohlenhydrate, Lipide und Proteine. |
 | 12/13 | Q.1.3 | Inhaltsfeld Neurobiologie › Hormone, Lernen und Störungen | Im Leistungskurs zusätzlich: Hormonwirkung und Verschränkung mit Nerven, zelluläre Lernprozesse und Störungen des Nervensystems. |
 | 12/13 | Q.2.3 | Inhaltsfeld Stoffwechselphysiologie › Primär- und Sekundärreaktionen | Zusammenhang der Reaktionen und Calvin-Zyklus. Im Leistungskurs zusätzlich: Modell der Lichtreaktionen und C4-Pflanzen. |
-| 12/13 | Q.3.4 | Inhaltsfeld Ökologie › Mensch, Nachhaltigkeit und Biodiversität | Treibhauseffekt, Ökosystemmanagement, Renaturierung und Erhalt der Vielfalt. |
 | 12/13 | Q.4.3 | Inhaltsfeld Genetik und Evolution › Genetik menschlicher Erkrankungen | Stammbäume, Gentest, Beratung und Gentherapie. |
 | 12/13 | Q.4.4 | Inhaltsfeld Genetik und Evolution › Krebs | Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin. |
 | 12/13 | Q.4.8 | Inhaltsfeld Genetik und Evolution › Sozialverhalten der Primaten | Im Leistungskurs zusätzlich: Ursachen des Verhaltens und Fortpflanzungsverhalten. |
 | 12/13 | Q.4.9 | Inhaltsfeld Genetik und Evolution › Evolution und kulturelle Evolution des Menschen | Im Leistungskurs zusätzlich: Ursprung, Fossilien, Verbreitung, Werkzeuge und Sprache. |
 
-### Rheinland-Pfalz · Gymnasium (15)
+### Rheinland-Pfalz · Gymnasium (13)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | TF1 | Themenfeld 1: Von den Sinnen zum Messen (biologischer Anteil) | Sinnesorgane und ihre Grenzen, Wahrnehmung im Gehirn und Gesunderhaltung der Sinne. |
 | 5/6 | TF4.2 | Themenfeld 4: Pflanzen – Tiere – Lebensräume › Nutz- und Haustiere, Züchtung und Schutz | Vom Wildtier zum Haustier, artgerechte Haltung und Verantwortung für die Natur. |
 | 5/6 | TF8.3 | Themenfeld 8: Körper und Gesundheit › Pubertät, Sexualität und Entwicklung | Geschlechtsmerkmale, Zyklus, Keimzellen, Befruchtung, Schwangerschaft, Verhütung und Schutz vor Missbrauch. |
-| 7–10 | TF1 | Themenfeld 1: Vielfalt | Kennzeichen des Lebendigen, Systematik und Artenkenntnis, Biodiversität. |
 | 7–10 | TF6 | Themenfeld 6: Erwachsen werden | Hormone, Zyklus, Befruchtung, Sexualität, Verhütung und Verantwortung. |
 | 7–10 | TF11 | Themenfeld 11: Biowissenschaften und Gesellschaft | Gentechnik, Gendiagnostik und Reproduktionsmedizin beurteilen. |
 | 7–10 | TF12 | Themenfeld 12: Biologische Anthropologie | Menschwerdung, Verhalten als Erbe der Evolution, kulturelle Evolution und Folgen menschlichen Handelns. |
@@ -613,12 +590,11 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LT2.W | Leitthema 2: Genetische Grundlagen des Lebens › Wahlpflichtbausteine zur Genetik | Zwei werden gewählt: Meilensteine, Züchtung, Gene und Umwelt, Entwicklung, Altern, Geschlecht, Fortpflanzung, Reproduktionsmedizin, Immunbiologie, Allergien, Diagnostik. |
 | 12/13 | LT3.3 | Leitthema 3: Entstehung und Entwicklung des Lebens › Verhalten als Ergebnis von Evolution – Verhaltensökologie | Anpassungswert, proximate und ultimate Erklärungen, Sozialverhalten von Primaten. Im Leistungsfach zusätzlich: Ursachen von Verhalten, kulturelle Evolution und Paarungsstrategien. |
 | 12/13 | LT3.W | Leitthema 3: Entstehung und Entwicklung des Lebens › Wahlpflichtbausteine zur Evolution | Zwei werden gewählt: Entstehung des Lebens, Erdgeschichte, Landgang, Fossilien, Evo-Devo, Phylogenetik, Experimente, angewandte Evolution, Theoriegeschichte, Tarnen und Warnen. |
-| 12/13 | LT4.3 | Leitthema 4: Lebewesen in ihrer Umwelt › Angewandte Aspekte der Ökologie (BNE) | Treibhauseffekt, Landnutzung, Bevölkerungswachstum, ökologischer Fußabdruck und Ökosystemmanagement. Im Leistungsfach zusätzlich: Umweltgifte und Naturschutz. |
 | 12/13 | LT4.W | Leitthema 4: Lebewesen in ihrer Umwelt › Wahlpflichtbausteine zur Ökologie | Zwei werden gewählt, etwa extreme Standorte, Landwirtschaft, Neobiota, Rohstoffe, Ökosysteme, Kommunikation, Bionik, Mikrobiom, Waldschäden, Tierhaltung, Stadtökologie. |
 | 12/13 | LT5.3 | Leitthema 5: Informationsverarbeitung in Lebewesen › Leistungen des Gehirns – Wahrnehmung, Bewegung, Lernen | Sinnesorgan und Signalumwandlung, Muskulatur und Reflexe, Gehirn und Lernen. Im Leistungsfach zusätzlich: Sinneszelltypen, Lernen auf Zellebene, neurodegenerative Erkrankungen. |
 | 12/13 | LT5.W | Leitthema 5: Informationsverarbeitung in Lebewesen › Wahlpflichtbausteine zur Informationsverarbeitung | Zwei werden gewählt: Evolution, Stress, Emotionen, Schmerz, Sucht, Erkrankungen, Chronobiologie, Pflanzen und Einzeller, Sinnesleistungen, Sprache, Neuroethik, Psychoneuroimmunologie, Verhaltensforschung. |
 
-### Saarland · Gymnasium (42)
+### Saarland · Gymnasium (39)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -636,8 +612,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7 | B.1 | Samenpflanzen: Bau und Fortpflanzung › Bau der Samenpflanzen | Grundorgane und ihre Aufgaben. |
 | 7 | B.4 | Samenpflanzen: Bau und Fortpflanzung › Wasseraufnahme und Stofftransport | Aufnahme durch die Wurzel und Leitung in der Sprossachse. |
 | 7 | I.1 | Insekten › Körperbau der Insekten | Gemeinsame Merkmale der artenreichsten Tiergruppe. |
-| 7 | I.2 | Insekten › Bienen und Artenschutz | Leben im Bienenstaat, Bedrohung und Schutz von Insekten. |
-| 7 | Ö.2 | Ökosystem Wald › Stockwerke und Gefährdung | Lebewesen im Mischwald, Stockwerke und Bedrohung des Waldes. |
 | 8 | F.1 | Fitness und Gesundheit › Fitnesstraining aus biologischer Sicht | Ausdauer- und Krafttraining, Sauerstoffversorgung der Muskeln, Muskelsucht und Doping. |
 | 8 | F.2 | Fitness und Gesundheit › Ernährung und Fitness | Zusammenhang von Sport, Ernährung und Gesundheit. |
 | 8 | F.4 | Fitness und Gesundheit › Stress und Entspannung (fakultativ) | Hormonelle Stressreaktion und Entspannungstechniken. |
@@ -659,13 +633,12 @@ Alle Lernbereiche haben eine Simulation.
 | 11 | Z.4 | Zytologie – Lebewesen bestehen aus Zellen › Stammzellen | Möglichkeiten und ethische Fragen der Stammzellforschung. |
 | 12 | G.4 | Genetik › Mutationen | Äußere Einflüsse und Arten der Genveränderung. Im Leistungskurs zusätzlich: unterschiedliche Folgen. |
 | 12 | S.4 | Stoffwechsel › Fotosynthese: Blatt und Reaktionen | Blatt und Chloroplast, Pigmente, Primär- und Sekundärreaktionen. Im Leistungskurs zusätzlich: räumlich getrennte CO₂-Fixierung. |
-| 13 | Ö.4 | Ökologie › Veränderung und Management von Ökosystemen | Einflüsse des Menschen, Erhaltung und Biodiversität. Im Leistungskurs zusätzlich: eigene Handlungsmöglichkeiten. |
 | 13 | E.2 | Evolution › Koevolution und Verhalten | Wechselseitige Anpassung und Verhalten als Ergebnis der Evolution. |
 | 13 | E.4 | Evolution › Evolution des Menschen | Im Leistungskurs zusätzlich: Vergleich mit Menschenaffen und Stellung des Menschen. |
 | 13 | Inf.4 | Informationsverarbeitung in Lebewesen › Lernen und Erkrankungen | Im Leistungskurs zusätzlich: Wirkung des Lernens auf Synapsen und Krankheiten des Nervensystems. Fakultativ: Sucht, Emotionen und im Grundkurs auch Nervenkrankheiten. |
 | 13 | Inf.5 | Informationsverarbeitung in Lebewesen › Nerven- und Hormonsystem | Im Leistungskurs zusätzlich: vegetatives Nervensystem, Hormone und Stress. Im Grundkurs fakultativ: vegetatives Nervensystem. |
 
-### Sachsen-Anhalt · Gymnasium (23)
+### Sachsen-Anhalt · Gymnasium (21)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -678,11 +651,9 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | K4.3 | Samenpflanzen und ihre Entwicklung beschreiben › Pflanzen bestimmen und einordnen | Samenpflanzen nach Merkmalen bestimmen. |
 | 7/8 | K1.2 | Zelluläre Strukturen und Prozesse beobachten und darstellen › Zellteilung und Differenzierung | Bedeutung der Zellteilung für Wachstum und Fortpflanzung, autotrophe und heterotrophe Zellen, Differenzierung. |
 | 7/8 | K2 | Mikroorganismen und ihre Bedeutung für den Menschen darstellen | Bakterien und Hefen, Biotechnologie, Gärung und Infektionsschutz. |
-| 7/8 | K3.1 | Angepasstheit von wirbellosen Tieren an Lebensweise und Lebensraum erläutern › Gruppen der Wirbellosen und Naturschutz | Ringelwürmer, Spinnen, Krebse, Weichtiere, Biodiversität und Neozoen. |
 | 7/8 | K3.2 | Angepasstheit von wirbellosen Tieren an Lebensweise und Lebensraum erläutern › Insekten | Fortbewegung, Ernährung, Metamorphose, Honigbiene, Massenvermehrung. |
 | 7/8 | K4.5 | System und Systemebenen am Beispiel des Menschen erklären › Schwangerschaft, Geburt und Verhütung | Schutz des Ungeborenen, Entwicklung und Verhütungsmöglichkeiten; Hormone als Botenstoffe. |
 | 9 | K1.1 | Wechselwirkungen zwischen Mensch und Umwelt darstellen › Reize, Reflexe, Nervensysteme und Gehirn | Reiz und Reaktion, Nervensystemtypen, Gehirnbereiche und Wirkung von Suchtstoffen. |
-| 9 | K2.4 | Wechselwirkungen zwischen Organismen untereinander und mit ihrer Umwelt im Ökosystem › Bedeutung und Schutz | Bedeutung des Waldes, Biodiversität, Neobiota und Nachhaltigkeit. |
 | 10 | K1.5 | Vererbungsvorgänge darstellen und deren Gesetzmäßigkeiten anwenden › Mutation, Erbkrankheiten und Beratung | Mutagene, Genom- und Punktmutationen, Modifikation, Krebs, humangenetische Beratung. |
 | 10 | K1.6 | Vererbungsvorgänge darstellen und deren Gesetzmäßigkeiten anwenden › Gentechnik: Chancen und Risiken | Prinzip gentechnisch veränderter Organismen und ihre Bewertung. |
 | 11/12 | K1.1 | Von der Zelle zum Organismus I (eA) und Zellbiologie › Tierische Zelle und Biomembran | Elektronenmikroskopisches Zellbild, Flüssig-Mosaik-Modell, Membranfluss und Transport. |
@@ -693,7 +664,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | K6.3 | Von der Entstehung des Lebens zur Biodiversität – Geschichte und Verwandtschaft › Fitness und Verhalten | Fitnesskonzept, Altruismus, Kosten-Nutzen, sexuelle Selektion und Koevolution. Auf erhöhtem Niveau zusätzlich: Klimaregeln. |
 | 11/12 | K6.4 | Von der Entstehung des Lebens zur Biodiversität – Geschichte und Verwandtschaft › Evolution des Menschen und Primatenverhalten (eA) | Nur eA: Fossilien, Ausbreitung, kulturelle Evolution und Sozialverhalten der Primaten. |
 
-### Schleswig-Holstein · Gymnasium (15)
+### Schleswig-Holstein · Gymnasium (12)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -701,19 +672,16 @@ Alle Lernbereiche haben eine Simulation.
 | 5–9 | A2.8 | Der Mensch als Lebewesen › Ernährung und Suchtprävention | Gesunde Lebensweise, Ernährungsstörungen und Sucht. |
 | 5–9 | A2.9 | Der Mensch als Lebewesen › Sexualbildung, Pubertät und Fortpflanzung | Geschlechtsorgane, Zyklus, Schwangerschaft, Verhütung, Vielfalt und übertragbare Krankheiten. |
 | 5–9 | A3.4 | Vielfalt und Veränderung von Lebewesen › Stammesgeschichte des Menschen | Vereinfachter Stammbaum und Vorfahren des Menschen. |
-| 5–9 | A4.3 | Lebewesen in ihrer Umwelt › Artenkenntnis, Biodiversität und Naturschutz | Heimische Arten kennen und Vielfalt schützen. |
 | 5–9 | A4.4 | Lebewesen in ihrer Umwelt › Klimawandel und Nachhaltigkeit | Folgen des Klimawandels und nachhaltiges Handeln. |
 | 10 | B1 | Evolutionstheorien und andere Erklärungsansätze | Naturwissenschaftliche Evolutionstheorie von anderen Deutungen abgrenzen; Fossilien als Belege. |
 | 10 | B2.3 | Vererbung: Meiose, Stammbäume und Gentechnik › Gentechnologie und Züchtung | Verfahren, Züchtung bei Tier und Pflanze sowie Bewertung. |
-| 10 | B3 | Biodiversität, Nachhaltigkeit und Klimawandel | Nachhaltigkeitsziele, Naturschutz und Klimafolgen vertiefen. |
 | 11 | E1 | Biochemische Grundlagen der Zellbiologie | Kohlenhydrate, Lipide, Proteine und Nukleinsäuren. |
 | 12/13 | IB1.3 | Inhaltsbereich 1: Leben und Energie › Lichtreaktionen und Calvin-Zyklus | Chloroplast, Pigmentspektren, Primär- und Sekundärreaktion, C4-Pflanzen, Chromatografie. |
 | 12/13 | IB2.3 | Inhaltsbereich 2: Informationsverarbeitung in Lebewesen › Sinneszellen, Hormone und Lernen | Rezeptorpotenzial, Hormonwirkung, neuronale Plastizität, Störungen und Messverfahren. |
-| 12/13 | IB3.4 | Inhaltsbereich 3: Lebewesen in ihrer Umwelt › Einfluss des Menschen und Nachhaltigkeit | Treibhauseffekt, Ökosystemmanagement, hormonartige Stoffe, Fußabdruck und Arterfassung. |
 | 12/13 | IB4b.3 | Inhaltsbereich 4b: Entstehung und Entwicklung des Lebens › Verhalten und Primaten | Anpassungswert von Verhalten, Kosten und Nutzen, Sozialverhalten. |
 | 12/13 | IB4b.4 | Inhaltsbereich 4b: Entstehung und Entwicklung des Lebens › Evolution des Menschen | Fossilgeschichte, Ausbreitung und kulturelle Evolution. |
 
-### Thüringen · Gymnasium (17)
+### Thüringen · Gymnasium (15)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -721,14 +689,12 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | MNT2.3 | MNT 5/6: Samenpflanzen › Pflanzenfamilien und Bedeutung | Pflanzen nach Merkmalen in Familien ordnen; Bedeutung für Natur und Mensch. |
 | 5/6 | MNT3.1 | MNT 5/6: Wirbeltiere › Wirbeltierklassen und Körperbau | Klassen zuordnen, Skelette vergleichen, Atmung, Körperbedeckung, Temperatur und Fortpflanzung gegenüberstellen. |
 | 5/6 | MNT3.2 | MNT 5/6: Wirbeltiere › Angepasstheit an Lebensraum und Lebensweise | Säugetiere, Fische, Lurche, Kriechtiere und Vögel am Beispiel, mit Modellversuchen. |
-| 5/6 | MNT3.3 | MNT 5/6: Wirbeltiere › Schutz von Wirbeltieren | Folgen von Eingriffen in Lebensräume und Schutzmaßnahmen. |
 | 5/6 | MNT4.3 | MNT 5/6: Der Mensch – Gesunderhaltung › Sexualität und Fortpflanzung | Geschlechtsorgane, Pubertät, Schwangerschaft, Geburt und Verhütung. |
 | 5/6 | MNT5 | MNT 5/6: Bionik – vom Entdecken zum Erfinden | Natürliche Vorbilder wie Klettfrucht oder Lotusblatt auf technische Lösungen übertragen. |
 | 7/8 | 2.1.1.1.1 | Wirbellose in ihren Lebensräumen › Wirbellose als vielfältige Tiergruppe | Weichtiere, Ringelwürmer und Gliederfüßer, Bedeutung in der Natur und Schutz. |
 | 7/8 | 2.1.1.1.2 | Wirbellose in ihren Lebensräumen › Insekten | Bau, Atmung, Nervensystem, Ernährung, Metamorphose, Ordnungen und Insektenstaaten. |
 | 7/8 | 2.1.1.3.1 | Biologie des Menschen › Fortpflanzung, Entwicklung und Sexualität | Hormone, Pubertät, Zyklus, vorgeburtliche Entwicklung, Vielfalt, Verhütung und übertragbare Krankheiten. |
 | 7/8 | 2.1.1.3.5 | Biologie des Menschen › Ausscheidung | Niere, Haut und Lunge als Ausscheidungsorgane. |
-| 9 | 2.2.1.2.3 | Ökologie › Einfluss des Menschen und Exkursion | Monokultur, Renaturierung, Nachhaltigkeit; ökologische Exkursion. |
 | 10 | 2.3.1.1.5 | Genetik › Humangenetik | Erbkrankheiten, Stammbäume, Trisomie 21 und Pränataldiagnostik. |
 | 10 | 2.3.1.1.6 | Genetik › Gentechnik | Modellorganismen, Gentransfer (Insulin, Mais) und Bewertung. |
 | 10 | 2.3.1.2.3 | Evolution › Evolution des Menschen | Hominiden-Kladogramm, kulturelle Evolution und Widerlegung des Rassenbegriffs. |

@@ -303,6 +303,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.3.3.4",
               title: L("Nachhaltigkeit und Biodiversität", "Sustainability and biodiversity"),
               summary: L("Neobiota, Artenschutz und nachhaltiges Handeln lokal und global.", "Invasive species, species conservation and sustainable action locally and globally."),
+              simulations: ["biodiversitaet"],
             },
           ],
         },
@@ -456,6 +457,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.4.6.4",
               title: L("Biodiversität und Nachhaltigkeit", "Biodiversity and sustainability"),
               summary: L("Vielfalt von Genen, Arten und Ökosystemen und die Verantwortung für ihren Erhalt.", "Diversity of genes, species and ecosystems and responsibility for conserving it."),
+              simulations: ["biodiversitaet"],
             },
             {
               code: "3.4.6.5",

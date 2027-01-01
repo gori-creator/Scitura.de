@@ -478,6 +478,22 @@ export const biologie: Subject = {
               ['food web', 'food chain', 'producer', 'consumer', 'decomposer', 'trophic level', 'energy flow', 'matter cycle', 'pyramid of energy', 'pyramid of biomass', 'pyramid of numbers', 'ecosystem', 'forest', 'lake', 'meadow', 'predator', 'prey', 'ecology'],
             ),
           },
+          // Nr. 29
+          {
+            id: 'biodiversitaet',
+            status: 'ready',
+            slug: L('artenvielfalt-naturschutz', 'biodiversity-conservation'),
+            title: L('Artenvielfalt und Naturschutz', 'Biodiversity and conservation'),
+            summary: L(
+              'Zähle Arten auf Probeflächen, vergleiche die Vielfalt, verbinde Teiche durch Tunnel, prüfe eingeführte Arten und plane Naturschutz mit wenigen Punkten. Mit Aufgaben auf zwei Niveaus.',
+              'Count species on sample plots, compare diversity, link ponds by tunnels, examine introduced species and plan conservation with a few points. With tasks on two levels.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Artenvielfalt', 'Biodiversität', 'biologische Vielfalt', 'Naturschutz', 'Artenschutz', 'Biotopverbund', 'Shannon-Index', 'Evenness', 'Probefläche', 'Arten-Areal-Beziehung', 'Aussterben', 'Neobiota', 'Neophyten', 'Neozoen', 'invasive Arten', 'Waschbär', 'Springkraut', 'Blühstreifen', 'Hecke', 'Nachhaltigkeit', 'Ökosystemmanagement'],
+              ['biodiversity', 'species richness', 'conservation', 'species protection', 'habitat corridor', 'Shannon index', 'evenness', 'sample plot', 'quadrat', 'species-area relationship', 'extinction', 'alien species', 'neophytes', 'neozoa', 'invasive species', 'raccoon', 'Himalayan balsam', 'flower strip', 'hedge', 'sustainability', 'ecosystem management'],
+            ),
+          },
           // Nr. 23
           {
             id: 'oekologische-nische',

@@ -1,8 +1,8 @@
 /** Gezeichnete Bausteine: Kohlenstoffketten, Münzen für ATP und Überträger, Mitochondrium, Pfeile. */
 import { mixColor, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { bioColors, label, type PanelView } from '../../../sim-core/bio';
+import { bioColors, ink, label, photo, plate, type PanelView } from '../../../sim-core/bio';
 
-export const ink = (v: PanelView): string => (v.th.dark ? '#10161f' : '#ffffff');
+export { ink, photo, plate };
 
 /** Farben der Überträger und Stoffe, überall gleich */
 export const C = (v: PanelView) => ({
@@ -167,30 +167,4 @@ export function mitochondrion(v: PanelView, r: Rect, folds = 5): void {
   g.lineWidth = 3;
   g.lineJoin = 'round';
   g.stroke();
-}
-
-/** Farbige Tafel mit mittigem Text */
-export function plate(v: PanelView, r: Rect, text: string, color: string, size = 13, strong = false): void {
-  const g = v.g;
-  roundRect(g, r.x, r.y, r.w, r.h, 9);
-  // deckender Grund, damit die Schrift auch auf einem Foto lesbar ist
-  g.fillStyle = withAlpha(ink(v), 0.88);
-  g.fill();
-  g.fillStyle = withAlpha(color, strong ? (v.th.dark ? 0.42 : 0.26) : v.th.dark ? 0.24 : 0.13);
-  g.fill();
-  g.strokeStyle = withAlpha(color, 0.75);
-  g.lineWidth = strong ? 2 : 1.2;
-  g.stroke();
-  label(v, text, r.x + r.w / 2, r.y + r.h / 2 + 0.5, { size, weight: 650, align: 'center' });
-}
-
-/** Foto einpassen (ganz sichtbar, unten mittig); false, wenn es (noch) fehlt */
-export function photo(v: PanelView, key: string, r: Rect): boolean {
-  const img = v.image(key);
-  if (!img) return false;
-  const k = Math.min(r.w / img.width, r.h / img.height);
-  const w = img.width * k;
-  const h = img.height * k;
-  v.g.drawImage(img, r.x + (r.w - w) / 2, r.y + r.h - h, w, h);
-  return true;
 }

@@ -98,6 +98,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF1",
           title: L("Themenfeld 1: Vielfalt", "Topic field 1: diversity"),
           summary: L("Kennzeichen des Lebendigen, Systematik und Artenkenntnis, Biodiversität.", "Characteristics of life, classification and species knowledge, biodiversity."),
+          simulations: ["biodiversitaet"],
         },
         {
           code: "TF2",
@@ -121,7 +122,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF5",
           title: L("Themenfeld 5: Ökosysteme im Wandel", "Topic field 5: changing ecosystems"),
           summary: L("Umweltfaktoren, Trophiestufen, Stoffkreisläufe, Nachhaltigkeit und Eingriffe des Menschen.", "Environmental factors, trophic levels, matter cycles, sustainability and human impact."),
-          simulations: ["nahrungsnetz", "oekologische-nische"],
+          simulations: ["nahrungsnetz", "oekologische-nische", "biodiversitaet"],
         },
         {
           code: "TF6",
@@ -318,6 +319,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT4.3",
               title: L("Angewandte Aspekte der Ökologie (BNE)", "Applied ecology (sustainability)"),
               summary: L("Treibhauseffekt, Landnutzung, Bevölkerungswachstum, ökologischer Fußabdruck und Ökosystemmanagement. Im Leistungsfach zusätzlich: Umweltgifte und Naturschutz.", "Greenhouse effect, land use, population growth, ecological footprint and ecosystem management. Advanced course also: environmental toxins and conservation."),
+              simulations: ["biodiversitaet"],
             },
             {
               code: "LT4.4",

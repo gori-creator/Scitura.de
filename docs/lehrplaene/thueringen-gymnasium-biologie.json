@@ -138,8 +138,9 @@
                 "de": "Folgen von Eingriffen in Lebensräume und Schutzmaßnahmen.",
                 "en": "Effects of damage to habitats and protective measures."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -514,8 +515,9 @@
                 "de": "Monokultur, Renaturierung, Nachhaltigkeit; ökologische Exkursion.",
                 "en": "Monoculture, restoration, sustainability; ecology field trip."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         }

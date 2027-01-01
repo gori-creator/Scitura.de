@@ -401,7 +401,8 @@
                 "en": "Producers, consumers, decomposers and food webs; human impact on biodiversity."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "biodiversitaet"
               ]
             }
           ]
@@ -954,7 +955,8 @@
               },
               "simulations": [
                 "oekologische-nische",
-                "raeuber-beute"
+                "raeuber-beute",
+                "biodiversitaet"
               ]
             },
             {
@@ -994,8 +996,9 @@
                 "de": "Nachhaltige Nutzung von Ressourcen, Erhaltung und Renaturierung.",
                 "en": "Sustainable use of resources, conservation and restoration."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },

@@ -227,6 +227,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B8 6",
           title: L("Ökosysteme unter dem Einfluss des Menschen", "Ecosystems under human influence"),
           summary: L("Sukzession, Eingriffe in ein ortsnahes Ökosystem, Nachhaltigkeit und ökologischer Fußabdruck.", "Succession, human intervention in a local ecosystem, sustainability and ecological footprint."),
+          simulations: ["biodiversitaet"],
         },
       ],
     },
@@ -520,6 +521,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B13 4.2",
               title: L("Anthropogene Einflüsse und Wert der Biodiversität", "Human impact and the value of biodiversity"),
               summary: L("Folgen des Treibhauseffekts, Ökosystemleistungen, Nutzen-Kosten-Abwägungen und Bewertung der Natur.", "Effects of the greenhouse effect, ecosystem services, cost-benefit analyses and valuing nature."),
+              simulations: ["biodiversitaet"],
             },
             {
               code: "B13 4.3",
