@@ -411,7 +411,11 @@ export function drawPlan(v: PanelView, r: Rect, m: ReadonlySet<Measure>): void {
     // wer davon etwas hat
     const who = Object.keys(NEEDS).filter((sp) => NEEDS[sp]!.includes(k));
     const im = Math.min(q.h * (two ? 0.42 : 0.7), 30);
-    if (!v.hide) who.forEach((sp, j) => creature(v, sp, two ? q.x + 24 + j * (im + 6) : q.x + q.w - 70 - j * (im + 5), two ? q.y + q.h * 0.72 : q.y + q.h / 2, im, here.includes(sp) ? 1 : 0.5));
+    // einzeilig: zwischen Name und Punkten, bei vielen Arten enger
+    g.font = `650 14px ${v.th.font}`;
+    const last = q.w - 20 - COST[k] * 14 - im / 2;
+    const step = Math.min(im + 5, (last - 18 - g.measureText(name).width - im / 2) / Math.max(1, who.length - 1));
+    if (!v.hide) who.forEach((sp, j) => creature(v, sp, two ? q.x + 24 + j * (im + 6) : q.x + last - j * step, two ? q.y + q.h * 0.72 : q.y + q.h / 2, im, here.includes(sp) ? 1 : 0.5));
     g.restore();
     if (can) v.hit(`m-${k}`, q, `${name}, ${T(v, `${COST[k]} Punkte`, `${COST[k]} points`)}`);
   });
