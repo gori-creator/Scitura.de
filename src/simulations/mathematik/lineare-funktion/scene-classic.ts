@@ -948,6 +948,12 @@ export function createClassic(ctx: SimContext<ClassicParams>, surface: Surface) 
     }
 
     return {
+      /** Zoom-Knöpfe gehören nur zu den Ansichten mit eigenem Koordinatensystem. */
+      showControls(): void {
+        plot.setControlsVisible(active() && p.mode !== 'context');
+        plotC.setControlsVisible(p.mode === 'context');
+      },
+
       update(changed: ReadonlySet<string>, source: string): void {
         if (changed.has('qn') || source === 'init' || source === 'replace') {
           target = targetLine(p.qn);
