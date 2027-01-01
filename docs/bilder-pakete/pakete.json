@@ -9653,14 +9653,7 @@
        "name": "auge",
        "sim": "auge",
        "prompt": "a schematic horizontal section of a human eye with the curved cornea, brown iris, golden lens, orange retina and a few golden light rays meeting at the back of the eye, a small book to the left as the object, friendly flat colours, no person, no face",
-       "targets": [
-        {
-         "file": "incoming/vorschau/auge.webp",
-         "final": "src/assets/vorschau/auge.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P23-D",
@@ -9924,14 +9917,7 @@
        "name": "meiose",
        "sim": "meiose",
        "prompt": "one large translucent cell dividing into four smaller cells, each containing small blue and magenta chromosomes with swapped segments",
-       "targets": [
-        {
-         "file": "incoming/vorschau/meiose.webp",
-         "final": "src/assets/vorschau/meiose.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P24-G",
@@ -9948,14 +9934,7 @@
        "name": "mendel",
        "sim": "mendel",
        "prompt": "a pea plant with a few pods between two flowers, one purple and one white, and a small square crossing grid with yellow and green peas in its cells",
-       "targets": [
-        {
-         "file": "incoming/vorschau/mendel.webp",
-         "final": "src/assets/vorschau/mendel.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P24-H",
@@ -9979,14 +9958,7 @@
        "name": "mitose",
        "sim": "mitose",
        "prompt": "a row of four round cells showing chromosomes lining up in the middle, being pulled apart and ending as two separate daughter cells",
-       "targets": [
-        {
-         "file": "incoming/vorschau/mitose.webp",
-         "final": "src/assets/vorschau/mitose.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P25-A",
@@ -10075,14 +10047,7 @@
        "name": "proteinbiosynthese",
        "sim": "proteinbiosynthese",
        "prompt": "a large two-part ribosome sliding along a thin purple strand, small adapter molecules docking, a chain of colourful beads rising out of it",
-       "targets": [
-        {
-         "file": "incoming/vorschau/proteinbiosynthese.webp",
-         "final": "src/assets/vorschau/proteinbiosynthese.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P25-E",
@@ -10202,14 +10167,7 @@
        "name": "verwandtschaft",
        "sim": "verwandtschaft",
        "prompt": "a schematic branching phylogenetic tree with rounded branches in friendly flat colours, a fish, a frog, a lizard, a blackbird and a mouse sitting at the branch tips which all end on the same vertical line, no people",
-       "targets": [
-        {
-         "file": "incoming/vorschau/verwandtschaft.webp",
-         "final": "src/assets/vorschau/verwandtschaft.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P26-B",
@@ -11149,14 +11107,7 @@
        "name": "lineare-regression",
        "sim": "lineare-regression",
        "prompt": "a glass ice cream dish and a thermometer next to a pin board with coloured pins and a straight string stretched through them",
-       "targets": [
-        {
-         "file": "incoming/vorschau/lineare-regression.webp",
-         "final": "src/assets/vorschau/lineare-regression.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P31-E",
@@ -12048,14 +11999,7 @@
        "name": "vigenere",
        "sim": "vigenere",
        "prompt": "a square grid of letter tiles with one row and one column highlighted, next to a key",
-       "targets": [
-        {
-         "file": "incoming/vorschau/vigenere.webp",
-         "final": "src/assets/vorschau/vigenere.webp",
-         "w": 1280,
-         "h": 720
-        }
-       ]
+       "targets": []
       }
      ],
      "id": "P36-A",
@@ -21058,6 +21002,205 @@
      "id": "P50-E",
      "size": "1536 × 1024",
      "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #FF00FF colour without shadows, gradients, floor or grid lines, and #FF00FF appears nowhere in the objects. Cell 1 (top left): A partly unfolded paper town map with coloured roads, green parks and a blue river, seen at a slight angle from above, no labels, no writing. Cell 2 (top centre): A vintage mechanical typewriter in dark green seen from the front at a slight angle, blank keys without letters. Cell 3 (top right): A short industrial conveyor belt with grey rollers carrying one orange box and one green box one behind the other, seen from the side, centred and filling about 85 % of the image width, landscape format 4 : 3. Cell 4 (bottom left): A cream-coloured recipe card with four green dots and blank lines standing in a small wooden card holder, a wooden spoon beside it, seen from the front, centred and filling about 85 % of the image height, landscape format 4 : 3. Cell 5 (bottom centre): Two short parallel conveyor belts with grey rollers, the rear one carrying three orange boxes, the front one carrying three green boxes, seen from the side at a slightly raised angle, centred and filling about 85 % of the image width, landscape format 4 : 3. Cell 6 (bottom right): A classic desk globe with blue oceans and green and beige continents on a wooden stand, no labels, no borders, no writing, front view. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    }
+   ]
+  },
+  {
+   "id": "P51",
+   "teil": 1,
+   "title": "Nachlieferung: Titelbilder",
+   "sheets": [
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "auge",
+       "sim": "auge",
+       "prompt": "a schematic horizontal section of a human eye with the curved cornea, brown iris, golden lens and orange retina; to the left a small upright arrow-shaped candle as the object; exactly two light paths: from the flame two golden rays spread out, pass the top and bottom of the lens and meet again in one single point low on the retina; from the foot of the candle two blue rays spread out, pass the lens and meet in one single point high on the retina, so the small image on the retina is upside down; friendly flat colours, no person, no face",
+       "targets": [
+        {
+         "file": "incoming/vorschau/auge.webp",
+         "final": "src/assets/vorschau/auge.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-A",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** a schematic horizontal section of a human eye with the curved cornea, brown iris, golden lens and orange retina; to the left a small upright arrow-shaped candle as the object; exactly two light paths: from the flame two golden rays spread out, pass the top and bottom of the lens and meet again in one single point low on the retina; from the foot of the candle two blue rays spread out, pass the lens and meet in one single point high on the retina, so the small image on the retina is upside down; friendly flat colours, no person, no face, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "meiose",
+       "sim": "meiose",
+       "prompt": "one large translucent cell on the left containing two pairs of X-shaped chromosomes (one long blue and one long magenta, one short blue and one short magenta), an arrow, and on the right four smaller cells; each of the four small cells contains exactly two single rod-shaped chromosomes, one long and one short, never X-shaped; some of the rods are blue with a magenta tip or magenta with a blue tip",
+       "targets": [
+        {
+         "file": "incoming/vorschau/meiose.webp",
+         "final": "src/assets/vorschau/meiose.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-B",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** one large translucent cell on the left containing two pairs of X-shaped chromosomes (one long blue and one long magenta, one short blue and one short magenta), an arrow, and on the right four smaller cells; each of the four small cells contains exactly two single rod-shaped chromosomes, one long and one short, never X-shaped; some of the rods are blue with a magenta tip or magenta with a blue tip, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "mendel",
+       "sim": "mendel",
+       "prompt": "two separate pea plants side by side, the left plant with only purple flowers, the right plant with only white flowers, a few green pods on each, and in front a two by two crossing grid with three yellow peas and one green pea in its cells",
+       "targets": [
+        {
+         "file": "incoming/vorschau/mendel.webp",
+         "final": "src/assets/vorschau/mendel.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-C",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** two separate pea plants side by side, the left plant with only purple flowers, the right plant with only white flowers, a few green pods on each, and in front a two by two crossing grid with three yellow peas and one green pea in its cells, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "mitose",
+       "sim": "mitose",
+       "prompt": "a row of four stages of cell division: first a round cell with exactly four X-shaped chromosomes, two blue and two magenta, lined up in the middle; second a stretched cell in which four rod-shaped chromosomes move to the left end and four to the right end; third a cell pinched in the middle; fourth two separate round daughter cells, each with exactly four single rod-shaped chromosomes, two blue and two magenta",
+       "targets": [
+        {
+         "file": "incoming/vorschau/mitose.webp",
+         "final": "src/assets/vorschau/mitose.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-D",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** a row of four stages of cell division: first a round cell with exactly four X-shaped chromosomes, two blue and two magenta, lined up in the middle; second a stretched cell in which four rod-shaped chromosomes move to the left end and four to the right end; third a cell pinched in the middle; fourth two separate round daughter cells, each with exactly four single rod-shaped chromosomes, two blue and two magenta, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "proteinbiosynthese",
+       "sim": "proteinbiosynthese",
+       "prompt": "a large two-part pale blue ribosome sitting on a thin purple strand, inside it two adapter molecules side by side, the right one carries one single coloured bead, the left one carries the growing chain of colourful beads that rises out of the ribosome; further left one empty adapter molecule without any bead drifts away; further right one adapter molecule with a single bead approaches",
+       "targets": [
+        {
+         "file": "incoming/vorschau/proteinbiosynthese.webp",
+         "final": "src/assets/vorschau/proteinbiosynthese.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-E",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** a large two-part pale blue ribosome sitting on a thin purple strand, inside it two adapter molecules side by side, the right one carries one single coloured bead, the left one carries the growing chain of colourful beads that rises out of the ribosome; further left one empty adapter molecule without any bead drifts away; further right one adapter molecule with a single bead approaches, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "verwandtschaft",
+       "sim": "verwandtschaft",
+       "prompt": "a schematic branching family tree of vertebrates lying on its side with the root at the left, rounded branches in friendly flat colours; the first branch splits off a fish, the next branch splits off a frog, the next branch splits off a mouse, and the last fork ends in a lizard and a blackbird; the five animals stand one below the other at the right in exactly this order from top to bottom: fish, frog, mouse, lizard, blackbird, and all five branches end on the same vertical line, no people",
+       "targets": [
+        {
+         "file": "incoming/vorschau/verwandtschaft.webp",
+         "final": "src/assets/vorschau/verwandtschaft.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-F",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** a schematic branching family tree of vertebrates lying on its side with the root at the left, rounded branches in friendly flat colours; the first branch splits off a fish, the next branch splits off a frog, the next branch splits off a mouse, and the last fork ends in a lizard and a blackbird; the five animals stand one below the other at the right in exactly this order from top to bottom: fish, frog, mouse, lizard, blackbird, and all five branches end on the same vertical line, no people, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "lineare-regression",
+       "sim": "lineare-regression",
+       "prompt": "a glass ice cream dish and a thermometer next to a pin board; on the board about nine coloured pins scattered loosely around one straight string that rises from the lower left to the upper right, some pins a little above and some a little below the string, thin short threads run vertically from a few pins to the string",
+       "targets": [
+        {
+         "file": "incoming/vorschau/lineare-regression.webp",
+         "final": "src/assets/vorschau/lineare-regression.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-G",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** a glass ice cream dish and a thermometer next to a pin board; on the board about nine coloured pins scattered loosely around one straight string that rises from the lower left to the upper right, some pins a little above and some a little below the string, thin short threads run vertically from a few pins to the string, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
+    },
+    {
+     "kind": "einzeln",
+     "key": "green",
+     "cols": 1,
+     "rows": 1,
+     "cells": [
+      {
+       "name": "vigenere",
+       "sim": "vigenere",
+       "prompt": "a brass key lying next to three flat round cipher wheels of different colours on one axle, each wheel turned by a different amount, every wheel has small blank tiles around its rim, one blank sealed envelope in front, no letters, no digits, no writing",
+       "targets": [
+        {
+         "file": "incoming/vorschau/vigenere.webp",
+         "final": "src/assets/vorschau/vigenere.webp",
+         "w": 1280,
+         "h": 720
+        }
+       ]
+      }
+     ],
+     "id": "P51-H",
+     "size": "1536 × 1024",
+     "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, <MOTIV>, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism\n\nWer ein Motiv selbst ändern will, ersetzt nur den Teil `<MOTIV>` und lässt den Rest gleich.\n\n## Mathematik\n\n### Stellenwertsystem und Runden\n- **Datei:** `stellenwerte.png` · **Motiv:** a brass key lying next to three flat round cipher wheels of different colours on one axle, each wheel turned by a different amount, every wheel has small blank tiles around its rim, one blank sealed envelope in front, no letters, no digits, no writing, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
     }
    ]
   }

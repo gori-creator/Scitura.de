@@ -74,23 +74,23 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
   const mid = 8 + lw / 2;
   // Neue Karte über der Hand
   const cw = wide ? 58 : 48;
-  const ch = wide ? 66 : 54;
+  const ch = wide ? 50 : 54;
   if (!p.done) {
     text(v, v.tr('hNew'), mid - cw / 2 - 12, 40 + ch / 2, { size: 13.5, weight: 700, align: 'right', base: 'middle', color: warmColor(v) });
     drawCard1(v, { x: mid - cw / 2, y: 40, w: cw, h: ch }, cardLabel(input, p.next), { color: warmColor(v), strong: true, dashed: true });
   }
-  let y = 40 + ch + 30;
+  let y = 40 + ch + (wide ? 24 : 30);
   heading(v, v.tr('hHand'), 8, y - 6);
-  const hh = wide ? 72 : 60;
+  const hh = 60;
   drawHand(v, { x: 8, y: y + 6, w: lw, h: hh }, s);
-  y += hh + 54;
+  y += hh + (wide ? 44 : 54);
   // Was noch kommt
   const rest = input.slice(p.next + 1);
   if (rest.length) {
     heading(v, v.tr('hRest'), 8, y + 10);
     cardRects({ x: 8, y: y + 18, w: lw, h: 32 }, rest.length, 40, 5, true).forEach((c, k) => drawCard1(v, c, cardLabel(input, p.next + 1 + k)));
   }
-  y += 62;
+  y += wide ? 56 : 62;
   const box = [
     { label: v.tr('stCmp'), value: String(p.cmp), color: badColor(v) },
     { label: v.tr('stShift'), value: String(p.shifts), color: warmColor(v) },
@@ -101,9 +101,9 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
     const w = r.w - x - 8;
     drawTile(v, { x, y: 40, w, h: 176 }, 'faecher', v.tr('tFan'));
     drawTile(v, { x, y: 228, w, h: bottom - 228 }, 'karteikasten', v.tr('tIndex'));
-    heading(v, v.tr('hRule'), 8, y + 12);
-    paragraph(v, v.tr('hRuleText'), 8, y + 18, lw * 0.46 - 12, { size: 13.5, maxLines: 5 });
-    stats(v, { x: 8 + lw * 0.46, y, w: lw * 0.54, h: Math.min(62, bottom - y) }, box);
+    stats(v, { x: 8, y, w: lw, h: 48 }, box);
+    heading(v, v.tr('hRule'), 8, y + 64);
+    paragraph(v, v.tr('hRuleText'), 8, y + 70, lw, { size: 13, maxLines: Math.floor((bottom - y - 70) / 18) });
     return;
   }
   stats(v, { x: 8, y, w: r.w - 16, h: 50 }, box);

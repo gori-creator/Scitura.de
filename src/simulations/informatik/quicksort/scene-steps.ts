@@ -203,7 +203,10 @@ export function drawSteps(v: View, r: Rect, s: StepsState): void {
   const x = 8 + lw + 14;
   const w = r.w - x - 8;
   heading(v, v.tr('treeHead'), x, 45);
-  drawTree(v, { x, y: 50, w, h: 176 }, s, st);
-  drawZoom(v, { x, y: 236, w, h: 122 }, s, st);
-  stats(v, { x, y: 366, w, h: bottom - 366 }, items);
+  // Baum und Ausschnitt teilen sich den Platz über den Kennzahlen
+  const treeH = Math.min(176, Math.round((bottom - 120) * 0.58));
+  const zoomY = 56 + treeH;
+  drawTree(v, { x, y: 50, w, h: treeH }, s, st);
+  drawZoom(v, { x, y: zoomY, w, h: Math.min(122, bottom - 58 - zoomY) }, s, st);
+  stats(v, { x, y: bottom - 52, w, h: 52 }, items);
 }

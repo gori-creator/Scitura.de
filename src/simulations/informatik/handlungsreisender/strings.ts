@@ -150,7 +150,7 @@ export const STRINGS = {
     aOf: 'in total',
     aBestNow: 'shortest so far',
     aList: 'All round trips in km',
-    aHist: 'How many round trips have which length',
+    aHist: 'Round trips by length',
     aGrowth: 'How the work grows with n cities',
     aTime: 'time',
     aRate: 'at 1 million round trips per second',

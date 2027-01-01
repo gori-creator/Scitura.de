@@ -130,6 +130,7 @@ export function drawNear(v: View, r: Rect, s: NearView): void {
     { label: v.tr('left'), value: String(s.cities.length - path.length) },
   ]);
   list({ x, y: 94, w, h: 72 });
-  codeBox(v, { x: x - 11, y: 172, w: w + 11, maxH: 176 }, codeIn(NEAREST, v.lang).replace(/ {4}/g, '  '), 0, '', false);
-  paragraph(v, v.tr('bRule'), x, 356, w, { size: 13, maxLines: Math.max(1, Math.floor((bottom - 356) / 18)) });
+  const h = codeBox(v, { x: x - 11, y: 172, w: w + 11, maxH: Math.min(176, bottom - 172 - 62) }, codeIn(NEAREST, v.lang).replace(/ {4}/g, '  ').replace(/^( *)if (.* == -1) or (.*):$/m, '$1if ($2\n$1    or $3):'), 0, '', false);
+  const ty = 180 + h;
+  paragraph(v, v.tr('bRule'), x, ty, w, { size: 12.5, maxLines: Math.max(1, Math.floor((bottom - ty) / 17)) });
 }

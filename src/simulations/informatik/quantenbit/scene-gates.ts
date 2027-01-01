@@ -1,6 +1,6 @@
 /** Ansicht „Gatter“: Schaltung aus bis zu vier Gattern, Pfeil nach jedem Schritt und Münzvergleich. */
 import type { Rect } from '../../../sim-core';
-import { amp, banner, box, card, chips, line, mainColor, paragraph, pct, table, title, type Chip, type Message, type Tv, type View } from './common';
+import { amp, banner, box, card, chips, line, mainColor, paragraph, pct, table, title, wrap, type Chip, type Message, type Tv, type View } from './common';
 import { coinProbability, fromAngle, GATES, MAX_GATES, probabilities, runCircuit, type Gate, type Qubit } from './model';
 import { circle, circleSize, wire } from './parts';
 import { photos } from './tiles';
@@ -95,7 +95,11 @@ export function drawGates(v: View, r: Rect, s: GateState): void {
   if (tableFits) table(v, 8, y, tw, [v.tr('gStep'), 'a', 'b', 'P(0)', 'P(1)'], rows, { mark: s.at, rowH });
   if (!v.compact) {
     const cx = 16 + tw;
-    const rr: Rect = { x: cx, y, w: r.w - 8 - cx, h: Math.max(tableH, 130) };
+    const cw2 = r.w - 8 - cx;
+    // Höhe des Vergleichstextes vorab messen, damit er in der Karte bleibt
+    const lines = (str: string, size: number, weight = 400) => wrap(v, str, cw2 - 20, size, weight).length * 18;
+    const need = 22 + lines(v.tr('gReverse'), 12.5) + (s.hidden ? 0 : lines(v.tr('gCoin'), 13, 700) + lines(coinLine(v, s), 13) + 10);
+    const rr: Rect = { x: cx, y, w: cw2, h: Math.max(tableH, 130, Math.min(need, bottom - y)) };
     card(v, rr, mainColor(v));
     let cy = rr.y + 8;
     if (!s.hidden) {
@@ -103,7 +107,7 @@ export function drawGates(v: View, r: Rect, s: GateState): void {
       cy += paragraph(v, coinLine(v, s), rr.x + 10, cy, rr.w - 20, { size: 13 }) + 6;
     }
     paragraph(v, v.tr('gReverse'), rr.x + 10, cy, rr.w - 20, { size: 12.5, color: v.th.muted });
-    y += Math.max(tableH, 130) + 8;
+    y += rr.h + 8;
   } else {
     if (tableFits) y += tableH + 8;
     if (bottom - y > 50) {

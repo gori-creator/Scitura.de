@@ -116,7 +116,12 @@ export function drawSearch(v: View, r: Rect, s: SearchView): void {
     s.values.map((a) => ({ label: String(a), color: over && !s.hidden && a === s.x ? okColor(v) : undefined })),
   );
   y += 54;
-  if (bottom - y < 60) return;
+  if (bottom - y < 34) return;
+  // Wenig Platz: nur der Satz, über die ganze Breite
+  if (bottom - y < 90) {
+    paragraph(v, v.tr('sStory'), x, y, w, { size: 12.5, maxLines: Math.floor((bottom - y) / 17) });
+    return;
+  }
   drawTile(v, { x, y, w: 110, h: bottom - y }, 'weggabelung');
   paragraph(v, v.tr('sStory'), x + 118, y, w - 118, { size: 12.5, maxLines: Math.floor((bottom - y) / 17) });
 }
