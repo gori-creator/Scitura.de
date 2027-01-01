@@ -10,7 +10,7 @@ Stand je Simulation nach Wellen (`docs/INFORMATIK-PLAN.md`). Maßstab: `QUALITAE
 - **F** Fachliches: Lernmaterial gelesen, Zahlen nachgerechnet
 - – noch offen
 
-**Durchsicht mit allen Fotos (01.01.2027):** alle 533 Ansichten der 89 Simulationen im Startzustand bei 1100 und 390 px angesehen (hell, Deutsch). Ergebnis: keine Überdeckung, nichts abgeschnitten, Fotos passen zum Motiv. Dunkel, Englisch und Bedienung sind mit den neuen Fotos nicht noch einmal geprüft. Vor dem Veröffentlichen lesen lassen: Nr. 79 „Quantenbits“ (Physik) und Nr. 67 „Datenspuren“ (Recht).
+**Durchsicht mit allen Fotos (01.01.2027):** alle 533 Ansichten der 89 Simulationen im Startzustand bei 1100 und 390 px angesehen (hell, Deutsch). Ergebnis: keine Überdeckung, nichts abgeschnitten, Fotos passen zum Motiv. Dazu je Simulation eine zufällige Ansicht dunkel und eine auf Englisch bei 1100 px, ebenfalls ohne Befund. Die Bedienung ist mit den neuen Fotos nicht noch einmal geprüft. Vor dem Veröffentlichen lesen lassen: Nr. 79 „Quantenbits“ (Physik) und Nr. 67 „Datenspuren“ (Recht).
 
 ## Welle 1 – Kern: verbreitet und als Simulation besonders stark
 
