@@ -374,6 +374,22 @@ export const biologie: Subject = {
               ['Mendel', 'heredity', 'Punnett square', 'genotype', 'phenotype', 'dominant', 'recessive', 'test cross', 'pedigree', 'blood groups', 'pea'],
             ),
           },
+          // Nr. 41
+          {
+            id: 'humangenetik',
+            status: 'ready',
+            slug: L('stammbaeume-beim-menschen', 'human-pedigrees'),
+            title: L('Stammbäume beim Menschen', 'Human pedigrees'),
+            summary: L(
+              'Lies Stammbäume, finde den Erbgang durch Ausschluss, vergleiche Söhne und Töchter, sieh mit Rot-Grün-Sehschwäche, werte Karyogramme aus und berechne Wahrscheinlichkeiten in der Beratung. Mit Aufgaben.',
+              'Read pedigrees, find the mode of inheritance by ruling out the others, compare sons and daughters, see with red-green blindness, evaluate karyograms and work out probabilities in counselling. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Stammbaum', 'Stammbaumanalyse', 'Humangenetik', 'Erbgang', 'autosomal', 'X-chromosomal', 'dominant', 'rezessiv', 'Überträger', 'Karyogramm', 'Trisomie 21', 'Rot-Grün-Sehschwäche', 'Bluterkrankheit', 'Mukoviszidose', 'Hardy-Weinberg', 'genetische Beratung', 'Gentest'],
+              ['pedigree', 'pedigree analysis', 'human genetics', 'mode of inheritance', 'autosomal', 'X-linked', 'dominant', 'recessive', 'carrier', 'karyogram', 'trisomy 21', 'red-green colour blindness', 'haemophilia', 'cystic fibrosis', 'Hardy–Weinberg', 'genetic counselling', 'genetic test'],
+            ),
+          },
         ]),
         topic('molekulargenetik', L('Molekulargenetik', 'Molecular genetics'), [
           // Nr. 9

@@ -464,7 +464,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.6",
               title: L("Humangenetik", "Human genetics"),
               summary: L("Stammbäume, Blutgruppen, Geschlecht, Erbkrankheiten und ethische Fragen der Beratung.", "Pedigrees, blood groups, sex determination, genetic disorders and ethics of counselling."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "LB1.7",
@@ -672,7 +672,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.2",
               title: L("Arbeitstechniken der Humangenetik", "Techniques in human genetics"),
               summary: L("Stammbaumanalyse, Hybridisierung, PCR, Sequenzierung, Gelelektrophorese und Diagnostik. Im Leistungskurs zusätzlich: Karyogramm.", "Pedigree analysis, hybridisation, PCR, sequencing, gel electrophoresis and diagnosis. Advanced course also: karyogram."),
-              simulations: ["mendel", "gentechnik"],
+              simulations: ["mendel", "gentechnik", "humangenetik"],
             },
             {
               code: "LB1.3",

@@ -732,8 +732,9 @@
                 "de": "Transkriptionsfaktoren und Methylierung, Genmutationen, Stammbäume, Gentests und Gentherapie. Auf erhöhtem Niveau zusätzlich: Histone, RNA-Interferenz, Krebs.",
                 "en": "Transcription factors and methylation, gene mutations, pedigrees, genetic tests and gene therapy. Advanced level additionally: histones, RNA interference, cancer."
               },
-              "simulations": [],
-              "luecke": "Epigenetik"
+              "simulations": [
+                "humangenetik"
+              ]
             },
             {
               "code": "4.2",

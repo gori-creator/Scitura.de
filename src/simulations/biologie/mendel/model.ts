@@ -5,7 +5,7 @@
  * (Aa, nie aA). Zufall nur mit `seededRandom`.
  */
 import { seededRandom } from '../../../sim-core';
-import type { BiText } from '../../../sim-core/bio';
+import type { BiText, PedigreePerson } from '../../../sim-core/bio';
 
 export type Trait = 'bluete' | 'farbe' | 'form';
 export type Geno = 'AA' | 'Aa' | 'aa';
@@ -201,16 +201,7 @@ export function diCross(p1: string, p2: string, linked: boolean): DiCross {
 /* Stammbaum                                                           */
 /* ------------------------------------------------------------------ */
 
-export interface Person {
-  id: number;
-  sex: 'm' | 'f';
-  affected: boolean;
-  /** Generation ab 0 */
-  gen: number;
-  /** Lage waagrecht, 0 … 1 */
-  x: number;
-  parents?: [number, number];
-}
+export type Person = PedigreePerson;
 
 export type Inheritance = 'dom' | 'rez';
 export type Answer = Inheritance | 'beide';

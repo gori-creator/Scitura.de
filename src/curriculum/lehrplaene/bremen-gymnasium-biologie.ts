@@ -464,6 +464,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q3.4",
               title: L("Genetik menschlicher Erkrankungen", "Genetics of human diseases"),
               summary: L("Stammbäume, Gentests, Beratung, vorgeburtliche Diagnostik und Gentherapie.", "Pedigrees, genetic tests, counselling, prenatal diagnosis and gene therapy."),
+              simulations: ["humangenetik"],
             },
             {
               code: "Q3.5",

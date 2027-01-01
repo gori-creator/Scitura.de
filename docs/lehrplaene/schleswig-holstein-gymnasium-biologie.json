@@ -475,7 +475,8 @@
                 "en": "Working out patterns of inheritance in humans."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {
@@ -868,7 +869,8 @@
                 "en": "Pedigrees, genetic testing and counselling, gene therapy, oncogenes and tumour suppressors."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {

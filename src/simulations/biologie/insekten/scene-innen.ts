@@ -1,10 +1,9 @@
 /** Ansichten: Innenbau, Sauerstoff auf dem Weg, Facettenauge, Arbeit der Biene, drei Bienenformen. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { T, card, cardTitle, chart, cover, curve, fit, frame, handle, label, loc, paragraph, photo, split, veil, type PanelView } from '../../../sim-core/bio';
+import { T, card, cardTitle, chart, chipRow, cover, curve, fit, frame, handle, label, loc, paragraph, photo, split, veil, type PanelView } from '../../../sim-core/bio';
 import { beeTop, clip, dot, line, pointer, section } from './draw';
 import { AGE_MAX, CASTES, D_AIR, D_WATER, diffusionTime, EYE, EYES, GROW, growDays, job, JOBS, pixels, SYSTEMS, viewAngle, WAY_MAX, type Eye, type System } from './model';
 import { ANIMAL_NAMES, CASTE_NAMES, CASTE_TEXT, JOB_NAMES, JOB_TEXT, SYSTEM_NAMES, SYSTEM_TEXT } from './names';
-import { chipRow } from './scene-aussen';
 
 /* ---------- Innenbau ---------- */
 export function drawInside(v: PanelView, r: Rect, s: System): void {

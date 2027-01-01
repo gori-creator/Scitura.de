@@ -428,7 +428,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B12 2.6",
               title: L("Genetik menschlicher Erkrankungen und DNA-Analytik", "Human genetic disorders and DNA analysis"),
               summary: L("Erbgänge und Stammbaumanalyse, Familienberatung, Gelelektrophorese, Fingerabdruck und Sequenzierung. Auf erhöhtem Niveau zusätzlich: Präimplantationsdiagnostik und personalisierte Medizin.", "Inheritance patterns and pedigrees, genetic counselling, gel electrophoresis, DNA profiling and sequencing. Advanced level also: preimplantation diagnosis and personalised medicine."),
-              simulations: ["mendel", "gentechnik"],
+              simulations: ["mendel", "gentechnik", "humangenetik"],
             },
           ],
         },

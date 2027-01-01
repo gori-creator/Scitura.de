@@ -1,25 +1,9 @@
 /** Ansichten: Körperbau, Ordnungen, Verwandlung, Mundwerkzeuge, Rüssellänge. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { T, card, cardTitle, chart, chip, curve, fit, frame, handle, label, loc, paragraph, photo, split, veil, type BiText, type PanelView } from '../../../sim-core/bio';
+import { T, card, cardTitle, chart, chipRow, curve, fit, frame, handle, label, loc, paragraph, photo, split, veil, type PanelView } from '../../../sim-core/bio';
 import { beeTop, dot, line, mouth, pointer, thorax } from './draw';
 import { ANIMALS, answer, BEATS, bodyLength, DAYS, DEPTH_MAX, EATERS, FLYERS, moults, MOULTS, ORDER_OF, ORDERS, PARTS, reaches, SITS, stage, STAGES, stroke, TONGUES, type Animal, type Eater, type Flyer, type Order, type Part, type Species, type StageKey } from './model';
 import { ANIMAL_NAMES, CLUES, MOUTH, ORDER_NAMES, PART_NAMES, PART_TEXT, SPECIES_NAMES, STAGE_NAMES, STAGE_TEXT } from './names';
-
-/** Knöpfe in Reihen; gibt die Höhe zurück (`draw: false` misst nur) */
-export function chipRow(v: PanelView, x: number, y: number, w: number, items: readonly { id: string; name: BiText; on: boolean; color: string }[], cols: number, draw = true): number {
-  const rows = Math.ceil(items.length / cols);
-  if (draw)
-    items.forEach((it, i) => {
-      const row = Math.floor(i / cols);
-      const n = row === rows - 1 ? items.length - row * cols : cols;
-      const bw = (w - (n - 1) * 7) / n;
-      const q: Rect = { x: x + (i % cols) * (bw + 7), y: y + row * 40, w: bw, h: 33 };
-      const name = loc(v, it.name);
-      chip(v, q, name, it.on, it.color, 14);
-      v.hit(it.id, q, name);
-    });
-  return rows * 40 - 7;
-}
 
 /* ---------- Körperbau ---------- */
 /** Zeigepunkte im Foto der Honigbiene (Anteile) und Platz des Schilds */

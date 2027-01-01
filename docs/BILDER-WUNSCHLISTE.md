@@ -11859,6 +11859,20 @@ Zweig `bilder/r234-<lauf>`, Steckbrief `docs/biologie/steckbriefe/insekten.md`. 
 2. > A single hoverfly in exact side view facing right, slender black and yellow banded body, only two clear wings, large eyes, very short antennae, six legs, square format
 3. > A honeybee landing on a yellow sunflower, a peacock butterfly on a flower to the right, blurred green meadow behind, bright morning light, wide format, photorealistic, no text
 
+## Runde 235 · Biologie: Titelbild für `humangenetik` · offen (01.01.2027)
+
+Zweig `bilder/r235-<lauf>`, Steckbrief `docs/biologie/steckbriefe/humangenetik.md`. Stammbäume, Chromosomen und Farbtafeln zeichnet die Simulation selbst, Fotos sind vorhanden.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/vorschau/humangenetik.webp`, Stil nach `docs/VORSCHAUBILDER.md`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `humangenetik.webp` | 1280 × 720 | deckend | Titelbild | gezeichnetes Vorschaubild |
+
+**Prompts**
+
+1. > A family pedigree chart made of flat wooden squares and circles lying on a light table, connected by thin dark lines, three generations, a few pieces painted violet, next to them a rack with three blood sample tubes, soft daylight from the upper left, wide format, photorealistic, no people, no hands, no text, no numbers, no logos
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

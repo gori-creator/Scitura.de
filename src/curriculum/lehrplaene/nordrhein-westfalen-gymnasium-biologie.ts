@@ -279,7 +279,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "EF.3",
               title: L("Familienstammbäume", "Family pedigrees"),
               summary: L("Vererbungsregeln auf Grundlage der Meiose bei der Stammbaumanalyse anwenden.", "Applying rules of inheritance based on meiosis to pedigree analysis."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "EF.4",
@@ -415,6 +415,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.4.3",
               title: L("Genetik menschlicher Erkrankungen", "Genetics of human diseases"),
               summary: L("Stammbäume, Gentest, Beratung und Gentherapie.", "Pedigrees, genetic testing, counselling and gene therapy."),
+              simulations: ["humangenetik"],
             },
             {
               code: "Q.4.4",

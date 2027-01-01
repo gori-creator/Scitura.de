@@ -9207,3 +9207,13 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Vierzehn F
 | `insekten` | `tagpfauenauge-raupe` | `src/assets/sims/insekten/tagpfauenauge-raupe.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
 | `insekten` | `tagpfauenauge` | `src/assets/sims/insekten/tagpfauenauge.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Mundwerkzeuge, Nektar, Fliegen | Name als Text |
 | `insekten` | `wespe` | `src/assets/sims/insekten/wespe.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+
+## Biologie: Stammbäume beim Menschen (`humangenetik`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Zwei Fotos aus den Lieferungen P54 (`incoming/humangenetik/`) und P55 (`incoming/mutation/`), Prompts dazu in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 235.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `humangenetik` | `blutroehrchen` | `src/assets/sims/humangenetik/blutroehrchen.webp` (aus `uneigentliche-integrale/blutroehrchen.webp`) | 512 × 384 | Genetische Beratung | Beschriftung bzw. gezeichnete Beere |
+| `humangenetik` | `speichelprobe` | `src/assets/sims/humangenetik/speichelprobe.webp` (aus `bilder/p54`) | 384 × 384 | Genetische Beratung | Beschriftung bzw. gezeichnete Beere |
+| `humangenetik` | `walderdbeere` | `src/assets/sims/humangenetik/walderdbeere.webp` (aus `bilder/p55`) | 384 × 384 | Rot-Grün-Sehschwäche | Beschriftung bzw. gezeichnete Beere |

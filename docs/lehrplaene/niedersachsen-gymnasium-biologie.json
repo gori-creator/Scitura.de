@@ -573,7 +573,8 @@
                 "en": "Explaining the effects of diploidy and recombination using pedigrees."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {
@@ -867,8 +868,9 @@
                 "de": "Genmutationen, Stammbäume, Gentests, Beratung und Gentherapie.",
                 "en": "Gene mutations, pedigrees, genetic tests, counselling and gene therapy."
               },
-              "simulations": [],
-              "luecke": "Humangenetik und Stammbaum"
+              "simulations": [
+                "humangenetik"
+              ]
             },
             {
               "code": "QP2.4",

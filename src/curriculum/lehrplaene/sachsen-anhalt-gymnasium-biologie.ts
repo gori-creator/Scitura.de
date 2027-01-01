@@ -303,6 +303,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K1.5",
               title: L("Mutation, Erbkrankheiten und Beratung", "Mutation, genetic disorders and counselling"),
               summary: L("Mutagene, Genom- und Punktmutationen, Modifikation, Krebs, humangenetische Beratung.", "Mutagens, genome and point mutations, modification, cancer, genetic counselling."),
+              simulations: ["humangenetik"],
             },
             {
               code: "K1.6",
@@ -425,7 +426,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K3.4",
               title: L("Erbgänge und Stammbäume", "Inheritance patterns and pedigrees"),
               summary: L("Mendelsche Regeln, Codominanz, Familienstammbäume.", "Mendel’s laws, codominance, family pedigrees."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "K3.5",

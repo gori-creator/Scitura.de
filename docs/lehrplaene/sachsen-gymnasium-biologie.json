@@ -1011,7 +1011,8 @@
                 "en": "Pedigrees, blood groups, sex determination, genetic disorders and ethics of counselling."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {
@@ -1476,7 +1477,8 @@
               },
               "simulations": [
                 "mendel",
-                "gentechnik"
+                "gentechnik",
+                "humangenetik"
               ]
             },
             {

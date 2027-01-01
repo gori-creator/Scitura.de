@@ -451,7 +451,8 @@
                 "en": "Dominant and recessive, crosses and pedigrees, hereditary diseases."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {
@@ -684,7 +685,8 @@
             "en": "Pedigrees, genetic testing and counselling, gene therapy. Advanced course also: cancer genes and personalised medicine."
           },
           "simulations": [
-            "mendel"
+            "mendel",
+            "humangenetik"
           ]
         },
         {

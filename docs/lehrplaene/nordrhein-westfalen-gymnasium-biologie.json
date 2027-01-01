@@ -599,7 +599,8 @@
                 "en": "Applying rules of inheritance based on meiosis to pedigree analysis."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {
@@ -900,8 +901,9 @@
                 "de": "Stammbäume, Gentest, Beratung und Gentherapie.",
                 "en": "Pedigrees, genetic testing, counselling and gene therapy."
               },
-              "simulations": [],
-              "luecke": "Humangenetik und Stammbaum"
+              "simulations": [
+                "humangenetik"
+              ]
             },
             {
               "code": "Q.4.4",

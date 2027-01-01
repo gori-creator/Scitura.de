@@ -550,7 +550,8 @@
               },
               "simulations": [
                 "meiose",
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {
@@ -577,7 +578,9 @@
                 "en": "DNA isolation, DNA model, PCR, gel electrophoresis, restriction enzymes as a model and pedigree analysis. Advanced course also: DNA sequencing and producing modified organisms."
               },
               "method": true,
-              "simulations": []
+              "simulations": [
+                "humangenetik"
+              ]
             }
           ]
         },

@@ -946,7 +946,8 @@
                 "en": "Predictions with Mendel’s laws, pedigree analysis and blood group inheritance."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {
@@ -1109,7 +1110,8 @@
                 "en": "Deducing inheritance from pedigrees and consequences of genetic diseases."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {

@@ -751,7 +751,8 @@
                 "en": "Pedigrees and karyograms, blood groups, sex determination, genetic counselling."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {
@@ -1090,8 +1091,9 @@
                 "de": "Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin.",
                 "en": "Family pedigrees, genetic tests and counselling, gene therapy, personalised medicine."
               },
-              "simulations": [],
-              "luecke": "Humangenetik und Stammbaum"
+              "simulations": [
+                "humangenetik"
+              ]
             },
             {
               "code": "3.2.3.5",

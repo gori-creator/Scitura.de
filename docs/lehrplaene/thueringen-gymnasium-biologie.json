@@ -619,8 +619,9 @@
                 "de": "Erbkrankheiten, Stammbäume, Trisomie 21 und Pränataldiagnostik.",
                 "en": "Genetic disorders, pedigrees, trisomy 21 and prenatal diagnosis."
               },
-              "simulations": [],
-              "luecke": "Humangenetik und Stammbaum"
+              "simulations": [
+                "humangenetik"
+              ]
             },
             {
               "code": "2.3.1.1.6",

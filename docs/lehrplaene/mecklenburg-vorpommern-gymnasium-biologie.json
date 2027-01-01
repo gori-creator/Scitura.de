@@ -901,7 +901,8 @@
                 "en": "Pedigrees, genetic counselling and the abuse of genetics under National Socialism."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             }
           ]
@@ -1393,8 +1394,9 @@
                 "de": "Reaktionsnorm, Mutationsarten, Erbkrankheiten und pränatale Diagnostik. Im Leistungskurs zusätzlich: Chromosomen- und Genommutationen.",
                 "en": "Norm of reaction, mutation types, inherited diseases and prenatal diagnosis. Advanced course also: chromosome and genome mutations."
               },
-              "simulations": [],
-              "luecke": "Humangenetik und Stammbaum"
+              "simulations": [
+                "humangenetik"
+              ]
             },
             {
               "code": "G.7",

@@ -1002,8 +1002,9 @@
                 "de": "Stammbäume, Gentests, Beratung, vorgeburtliche Diagnostik und Gentherapie.",
                 "en": "Pedigrees, genetic tests, counselling, prenatal diagnosis and gene therapy."
               },
-              "simulations": [],
-              "luecke": "Humangenetik und Stammbaum"
+              "simulations": [
+                "humangenetik"
+              ]
             },
             {
               "code": "Q3.5",

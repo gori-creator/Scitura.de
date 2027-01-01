@@ -642,8 +642,9 @@
                 "de": "Mutagene, Genom- und Punktmutationen, Modifikation, Krebs, humangenetische Beratung.",
                 "en": "Mutagens, genome and point mutations, modification, cancer, genetic counselling."
               },
-              "simulations": [],
-              "luecke": "Mutation"
+              "simulations": [
+                "humangenetik"
+              ]
             },
             {
               "code": "K1.6",
@@ -918,7 +919,8 @@
                 "en": "Mendel’s laws, codominance, family pedigrees."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {

@@ -932,7 +932,8 @@
               },
               "simulations": [
                 "mendel",
-                "gentechnik"
+                "gentechnik",
+                "humangenetik"
               ]
             }
           ]

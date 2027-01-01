@@ -578,7 +578,8 @@
                 "en": "Dominant-recessive, autosomal and sex-linked inheritance, pedigree analysis, genetic counselling."
               },
               "simulations": [
-                "mendel"
+                "mendel",
+                "humangenetik"
               ]
             },
             {

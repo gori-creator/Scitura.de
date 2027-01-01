@@ -10,6 +10,7 @@
  * - `organelles`: Zellorganellen als Schnittbilder
  * - `genetic-code`: Basenpaarung, Transkription, Translation, genetischer Code
  * - `genetic-draw`: Chromosomen (auch mit Crossing-over) und Nukleotide
+ * - `pedigree`: Familienstammbaum (Zeichen, Linien, Anordnung)
  * - `parts`: Fotos und Schilder, Karten nebeneinander, Balken mit Wert
  * - `tasks`, `stage`: Übungsaufgaben und fertige Bühne (Tippen, Ziehen, Übungsansicht)
  *
@@ -24,6 +25,7 @@ export * from './signals';
 export * from './organelles';
 export * from './genetic-code';
 export * from './genetic-draw';
+export * from './pedigree';
 export * from './parts';
 export * from './tasks';
 export * from './stage';
