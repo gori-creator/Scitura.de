@@ -430,8 +430,9 @@
                 "de": "Leben im Bienenstaat, Bedrohung und Schutz von Insekten.",
                 "en": "Life in a bee colony, threats to insects and their protection."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -470,8 +471,9 @@
                 "de": "Lebewesen im Mischwald, Stockwerke und Bedrohung des Waldes.",
                 "en": "Organisms in mixed forest, its layers and threats to it."
               },
-              "simulations": [],
-              "luecke": "Ökosystem Wald"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         }
@@ -1359,8 +1361,9 @@
                 "de": "Einflüsse des Menschen, Erhaltung und Biodiversität. Im Leistungskurs zusätzlich: eigene Handlungsmöglichkeiten.",
                 "en": "Human influence, conservation and biodiversity. Advanced course also: personal options for action."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -1386,7 +1389,8 @@
                 "en": "Biodiversity, adaptation, selection and building blocks of the theory."
               },
               "simulations": [
-                "selektion"
+                "selektion",
+                "biodiversitaet"
               ]
             },
             {

@@ -1365,8 +1365,9 @@
                 "de": "Naturschutz, Klimawandel, Ökosystemmanagement, Schädlingsbekämpfung. Im Leistungskurs zusätzlich: Monokultur, ökologischer Fußabdruck, hormonartige Umweltstoffe.",
                 "en": "Conservation, climate change, ecosystem management, pest control. Advanced course also: monoculture, ecological footprint, endocrine disruptors."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "LB3.6",

@@ -125,6 +125,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.1",
               title: L("Artenkenntnis und Biodiversität", "Species knowledge and biodiversity"),
               summary: L("Wirbellose, Wirbeltiere und Blütenpflanzen vergleichen; Aufbau eines Bestimmungsschlüssels.", "Comparing invertebrates, vertebrates and flowering plants; how an identification key is built."),
+              simulations: ["biodiversitaet"],
             },
             {
               code: "2.2",
@@ -136,7 +137,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.3",
               title: L("Wechselbeziehungen und Energiefluss", "Interactions and energy flow"),
               summary: L("Biotop, Biozönose und abiotische Faktoren, Trophieebenen, Nahrungsnetze, Biomassepyramide und Biodiversität.", "Biotope, biocoenosis and abiotic factors, trophic levels, food webs, biomass pyramid and biodiversity."),
-              simulations: ["nahrungsnetz", "oekologische-nische"],
+              simulations: ["nahrungsnetz", "oekologische-nische", "biodiversitaet"],
             },
           ],
         },
@@ -149,6 +150,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "3.1",
               title: L("Naturschutz", "Nature conservation"),
               summary: L("Folgen menschlicher Eingriffe, Schutzgebiete und Ausbau erneuerbarer Energien bewerten.", "Assessing the effects of human intervention, protected areas and the expansion of renewable energy."),
+              simulations: ["biodiversitaet"],
             },
             {
               code: "3.2",
@@ -420,6 +422,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q2.5",
               title: L("Eingriffe des Menschen und Nachhaltigkeit", "Human impact and sustainability"),
               summary: L("Treibhauseffekt, Ökosystemmanagement und Biodiversität. Im Leistungskurs zusätzlich: hormonartig wirkende Stoffe, ökologischer Fußabdruck.", "Greenhouse effect, ecosystem management and biodiversity. Advanced course additionally: hormone-like substances, ecological footprint."),
+              simulations: ["biodiversitaet"],
             },
           ],
         },

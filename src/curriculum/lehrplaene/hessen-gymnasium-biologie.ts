@@ -34,6 +34,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "5.1.2",
               title: L("Vielfalt ordnen und Artenschutz", "Classifying diversity and protecting species"),
               summary: L("Artbegriff, Aussterben, Ordnen in Reiche und Wirbeltierklassen, Fossilien.", "Species concept, extinction, sorting into kingdoms and vertebrate classes, fossils."),
+              simulations: ["biodiversitaet"],
             },
           ],
         },
@@ -144,6 +145,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "7.3.3",
               title: L("Bedeutung und Naturschutz", "Importance and conservation"),
               summary: L("Nutzen des Ökosystems, Schädigungen und Biotop- und Artenschutz.", "Value of the ecosystem, damage and protection of habitats and species."),
+              simulations: ["biodiversitaet"],
             },
           ],
         },
@@ -400,6 +402,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q4.1",
           title: L("Einfluss des Menschen auf Ökosysteme, Nachhaltigkeit, Biodiversität", "Human impact on ecosystems, sustainability, biodiversity"),
           summary: L("Folgen des Treibhauseffekts, Ökosystemmanagement, Biodiversität und Naturschutz. Im Leistungskurs zusätzlich: ökologischer Fußabdruck und hormonartig wirkende Substanzen.", "Effects of the greenhouse effect, ecosystem management, biodiversity and conservation. Advanced course also: ecological footprint and endocrine disruptors."),
+          simulations: ["biodiversitaet"],
         },
         {
           code: "Q4.2",

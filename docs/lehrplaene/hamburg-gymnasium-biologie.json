@@ -283,8 +283,9 @@
                 "de": "Ernährung, Umwelt und Klima, ökologischer Fußabdruck, Folgen des Klimawandels und Schutz der Artenvielfalt.",
                 "en": "Diet, environment and climate, ecological footprint, effects of climate change and protecting biodiversity."
               },
-              "simulations": [],
-              "luecke": "Klimawandel und Lebewesen"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -692,8 +693,9 @@
                 "de": "Treibhauseffekt, Ökosystemmanagement und Renaturierung. Auf erhöhtem Niveau zusätzlich: ökologischer Fußabdruck, hormonartige Stoffe.",
                 "en": "Greenhouse effect, ecosystem management and restoration. Advanced level additionally: ecological footprint, hormone-like substances."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },

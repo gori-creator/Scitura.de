@@ -490,8 +490,9 @@
             "de": "Sukzession, Eingriffe in ein ortsnahes Ökosystem, Nachhaltigkeit und ökologischer Fußabdruck.",
             "en": "Succession, human intervention in a local ecosystem, sustainability and ecological footprint."
           },
-          "simulations": [],
-          "luecke": "Biodiversität und Naturschutz"
+          "simulations": [
+            "biodiversitaet"
+          ]
         }
       ],
       "note": {
@@ -1145,8 +1146,9 @@
                 "de": "Folgen des Treibhauseffekts, Ökosystemleistungen, Nutzen-Kosten-Abwägungen und Bewertung der Natur.",
                 "en": "Effects of the greenhouse effect, ecosystem services, cost-benefit analyses and valuing nature."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "B13 4.3",

@@ -192,8 +192,9 @@
             "de": "Kennzeichen des Lebendigen, Systematik und Artenkenntnis, Biodiversität.",
             "en": "Characteristics of life, classification and species knowledge, biodiversity."
           },
-          "simulations": [],
-          "luecke": "Bestimmen und Ordnen"
+          "simulations": [
+            "biodiversitaet"
+          ]
         },
         {
           "code": "TF2",
@@ -253,7 +254,8 @@
           },
           "simulations": [
             "nahrungsnetz",
-            "oekologische-nische"
+            "oekologische-nische",
+            "biodiversitaet"
           ]
         },
         {
@@ -701,8 +703,9 @@
                 "de": "Treibhauseffekt, Landnutzung, Bevölkerungswachstum, ökologischer Fußabdruck und Ökosystemmanagement. Im Leistungsfach zusätzlich: Umweltgifte und Naturschutz.",
                 "en": "Greenhouse effect, land use, population growth, ecological footprint and ecosystem management. Advanced course also: environmental toxins and conservation."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "LT4.4",

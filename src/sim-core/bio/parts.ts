@@ -1,0 +1,75 @@
+/** Kleine Bauteile vieler Biologie-Ansichten: Fotos einpassen, Schilder auf Fotos, Karten nebeneinander, Balken mit Wert. */
+import { roundRect, withAlpha } from '../draw';
+import type { Rect } from '../surface';
+import { fit, type Frame, type PanelView } from './panel';
+import { label } from './view';
+
+/** deckender Kartengrund, auch unter Schrift auf Fotos */
+export const ink = (v: PanelView): string => (v.th.dark ? '#10161f' : '#ffffff');
+
+/** Foto einpassen (ganz sichtbar, unten mittig); false, wenn es (noch) fehlt */
+export function photo(v: PanelView, key: string, r: Rect): boolean {
+  const img = v.image(key);
+  if (!img) return false;
+  const k = Math.min(r.w / img.width, r.h / img.height);
+  const w = img.width * k;
+  const h = img.height * k;
+  v.g.drawImage(img, r.x + (r.w - w) / 2, r.y + r.h - h, w, h);
+  return true;
+}
+
+/** Foto füllt die Fläche, Überstand abgeschnitten, Ecken rund; false, wenn es (noch) fehlt */
+export function cover(v: PanelView, key: string, r: Rect, radius = 10): boolean {
+  const img = v.image(key);
+  if (!img) return false;
+  const g = v.g;
+  const k = Math.max(r.w / img.width, r.h / img.height);
+  g.save();
+  roundRect(g, r.x, r.y, r.w, r.h, radius);
+  g.clip();
+  g.drawImage(img, r.x + (r.w - img.width * k) / 2, r.y + (r.h - img.height * k) / 2, img.width * k, img.height * k);
+  g.restore();
+  return true;
+}
+
+/** Schild mit deckendem Grund */
+export function plate(v: PanelView, r: Rect, text: string, color: string, size = 13, strong = false): void {
+  const g = v.g;
+  roundRect(g, r.x, r.y, r.w, r.h, 9);
+  g.fillStyle = withAlpha(ink(v), 0.88);
+  g.fill();
+  g.fillStyle = withAlpha(color, strong ? (v.th.dark ? 0.42 : 0.26) : v.th.dark ? 0.24 : 0.13);
+  g.fill();
+  g.strokeStyle = withAlpha(color, 0.75);
+  g.lineWidth = strong ? 2 : 1.2;
+  g.stroke();
+  label(v, text, r.x + r.w / 2, r.y + r.h / 2 + 0.5, { size: fit(v, text, size, r.w - 10, 650), weight: 650, align: 'center' });
+}
+
+/** Zwei Karten: nebeneinander (`wide`: Anteil der linken) oder auf dem Handy untereinander (`tall`: Anteil der oberen) */
+export function split(r: Rect, f: Frame, wide: number, tall: number): [Rect, Rect] {
+  const W = r.w - 2 * f.pad;
+  const H = r.h - 2 * f.pad;
+  const x = r.x + f.pad;
+  const y = r.y + f.pad;
+  if (f.narrow) {
+    const h = Math.round((H - f.gap) * tall);
+    return [{ x, y, w: W, h }, { x, y: y + h + f.gap, w: W, h: H - h - f.gap }];
+  }
+  const w = Math.round((W - f.gap) * wide);
+  return [{ x, y, w, h: H }, { x: x + w + f.gap, y, w: W - w - f.gap, h: H }];
+}
+
+/** Name und Wert über einem Balken, Höhe 30; `share` von 0 bis 1, `null` verdeckt den Wert */
+export function meter(v: PanelView, x: number, y: number, w: number, name: string, value: string, share: number | null, color: string): void {
+  const g = v.g;
+  label(v, name, x, y + 7, { size: fit(v, name, 13, w - 62) });
+  label(v, share === null ? '?' : value, x + w, y + 7, { size: 13.5, weight: 700, align: 'right' });
+  roundRect(g, x, y + 17, w, 9, 4.5);
+  g.fillStyle = withAlpha(v.th.text, 0.1);
+  g.fill();
+  if (share === null || share <= 0) return;
+  roundRect(g, x, y + 17, Math.max(5, w * Math.min(1, share)), 9, 4.5);
+  g.fillStyle = color;
+  g.fill();
+}

@@ -11653,6 +11653,26 @@ Zweig `bilder/r222-<lauf>`, Steckbrief `docs/biologie/steckbriefe/zellatmung.md`
 
 **Titelbild** `zellatmung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a cut-open mitochondrion with folded inner membrane in warm pink tones, a small chain of grey carbon balls entering on the left, golden glowing round tokens leaving on the right, no people, no text
 
+## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
+
+Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `waschbaer.webp` | 384 × 384 | transparent | Eingeführte Arten | gezeichneter Kopf |
+| 2 | `springkraut.webp` | 384 × 512 | transparent | Eingeführte Arten | gezeichnete Pflanze |
+| 3 | `kamille.webp` | 384 × 384 | transparent | Eingeführte Arten | gezeichnete Pflanze |
+
+**Prompts**
+
+1. > A single raccoon (Procyon lotor) sitting, seen from the front at a slight angle, black face mask, ringed tail visible at the side, whole body visible, square format
+2. > A single flowering Himalayan balsam plant (Impatiens glandulifera), upper half of the plant, reddish stem, whorled toothed leaves, several pink helmet-shaped flowers, portrait format 3 : 4
+3. > A single pineappleweed plant (Matricaria discoidea), low and branched, finely divided feathery leaves, several greenish-yellow cone-shaped flower heads without any white petals, square format
+
+**Titelbild** `biodiversitaet.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a colourful flower meadow seen slightly from above with a square white counting frame lying in it, inside the frame a butterfly, a grasshopper, clover and a small frog, a hedge and an old oak in the background, no people, no text
+
 ## Runde 221 · Biologie: Bilder für `verwandtschaft` · offen (30.12.2026)
 
 Zweig `bilder/r221-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verwandtschaft.md`. Stammbäume, DNA, Tabellen, Knochen, Pferdezehen, Zahn, Hautschuppe, Krokodil und die Kopfsilhouette des Menschen zeichnet die Simulation selbst. Maus, Delfin, Fledermaus und Schmetterling sind vorhanden. Bachforelle und Zauneidechse kommen aus Runde 217, die Amsel aus Runde 220; nach der Lieferung werden sie nach `src/assets/sims/verwandtschaft/` kopiert (nicht neu bestellen).

@@ -287,8 +287,9 @@
                 "de": "Sukzession, Eingriffe des Menschen, Biotop- und Artenschutz.",
                 "en": "Succession, human impact, protecting habitats and species."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -830,8 +831,9 @@
                 "de": "Treibhauseffekt, Ökosystemmanagement, Renaturierung und Erhalt der Vielfalt.",
                 "en": "Greenhouse effect, ecosystem management, restoration and preserving diversity."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },

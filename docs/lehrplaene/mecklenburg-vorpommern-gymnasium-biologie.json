@@ -766,8 +766,9 @@
                 "de": "Biodiversität, Naturschutz, Nachhaltigkeit und Folgen des Klimawandels.",
                 "en": "Biodiversity, nature conservation, sustainability and effects of climate change."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         }
@@ -936,8 +937,9 @@
                 "de": "Artenvielfalt, Verlust der Biodiversität und Klimafolgen.",
                 "en": "Species richness, loss of biodiversity and climate impacts."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -1232,7 +1234,8 @@
                 "en": "Competition, ecological niche, parasitism, symbiosis and invasive species. Advanced course also: defence chemicals, camouflage and mimicry."
               },
               "simulations": [
-                "oekologische-nische"
+                "oekologische-nische",
+                "biodiversitaet"
               ]
             },
             {
@@ -1273,8 +1276,9 @@
                 "de": "Schadstoffe, Schädlingsbekämpfung, Treibhauseffekt und Naturschutz. Im Leistungskurs zusätzlich: Eutrophierung, saurer Regen und Nachhaltigkeit.",
                 "en": "Pollutants, pest control, greenhouse effect and conservation. Advanced course also: eutrophication, acid rain and sustainability."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
