@@ -160,7 +160,7 @@ export function drawBalance(v: PanelView, r: Rect, count: Count): void {
     label(v, v.hide ? '? ATP' : `${n} ATP`, x + w, y + 9, { size: 14, weight: 750, align: 'right' });
     y += 22;
     const slots = v.hide ? 0 : n;
-    for (let i = 0; i < slots; i++) coin(v, x + cr + (i % per) * cr * 2.15, y + cr + Math.floor(i / per) * cr * 2.15, cr, 'ATP', c.atp);
+    for (let i = 0; i < slots; i++) coin(v, x + cr + (i % per) * cr * 2.15, y + cr + Math.floor(i / per) * cr * 2.15, cr, cr < 12 ? '' : 'ATP', c.atp); // kleine Kreise ohne Schrift, die Zahl steht darüber
     if (v.hide) label(v, '?', x + 10, y + 14, { size: 24, weight: 750, color: v.th.series[4] });
     y += p === 'atmung' ? rowsBig * cr * 2.15 + 8 : Math.max(cr * 2.15, 20) + 8;
   }

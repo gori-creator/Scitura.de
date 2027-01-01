@@ -192,7 +192,7 @@ export function drawMix(v: PanelView, r: Rect, s: number, d: number): void {
     : s === 1
       ? T(v, 'Nur eine Art: Der Index ist null.', 'Only one species: the index is zero.')
       : d >= 60
-        ? T(v, `${s} Arten, aber fast alle Tiere gehören zu einer. Der Index sinkt, obwohl keine Art fehlt.`, `${s} species, but almost all animals belong to one. The index falls although no species is missing.`)
+        ? T(v, `${s} Arten, aber die meisten Tiere gehören zu einer. Der Index sinkt, obwohl keine Art fehlt.`, `${s} species, but most animals belong to one. The index falls although no species is missing.`)
         : d >= 20
           ? T(v, 'Eine Art überwiegt. Das senkt die Gleichmäßigkeit und damit den Index.', 'One species dominates. That lowers the evenness and so the index.')
           : T(v, 'Alle Arten sind etwa gleich häufig. Bei dieser Artenzahl ist der Index am größten.', 'All species are about equally common. For this number of species the index is at its maximum.');
