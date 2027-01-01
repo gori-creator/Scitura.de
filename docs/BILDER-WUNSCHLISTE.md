@@ -4738,7 +4738,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `tastatur.webp` | 384 × 384 | transparent | zeichencodierung | hoch | offen |
+| 1 | `tastatur.webp` | 384 × 384 | transparent | zeichencodierung | hoch | übernommen aus `computer-aufbau/tastatur.webp` |
 | 2 | `schreibmaschine.webp` | 384 × 384 | transparent | zeichencodierung | mittel | Kopie von `vigenere/schreibmaschine.webp` (Runde 115 Nr. 3) |
 | 3 | `globus.webp` | 384 × 384 | transparent | zeichencodierung | hoch | offen |
 | 4 | `lochstreifen.webp` | 384 × 384 | transparent | zeichencodierung | hoch | übernommen aus `huffman/lochstreifen.webp` |
