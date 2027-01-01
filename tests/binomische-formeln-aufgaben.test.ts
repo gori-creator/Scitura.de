@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ADVANCED_TYPES, BASIC_TYPES, checkTask, makeTask, parseAnswer } from '../src/simulations/mathematik/binomische-formeln/tasks';
-import { sumText } from '../src/simulations/mathematik/binomische-formeln/text';
+import { sumText } from '../src/sim-core/math';
 import { blocks, cross, kindOf, patio, polyOf, puzzle } from '../src/simulations/mathematik/binomische-formeln/views';
 
 describe('Binomische Formeln: neue Ansichten', () => {

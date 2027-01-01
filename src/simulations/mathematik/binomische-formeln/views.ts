@@ -1,6 +1,5 @@
 /** Rechenlogik der neuen Ansichten: Malkreuz, Terrasse, Würfel und Puzzle. */
-import type { Lang } from './text';
-import { sumText } from './text';
+import { sumText, type Lang } from '../../../sim-core/math';
 
 /** Malkreuz zu (c₁x + d₁)(c₂x + d₂) = A x² + (m₁ + m₂) x + C. */
 export interface Cross {

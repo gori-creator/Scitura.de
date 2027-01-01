@@ -1,6 +1,6 @@
 /** Die fünf ursprünglichen Ansichten: Gerade, zwei Punkte, Wertetabelle, Alltag, Gerade treffen. */
 import { drawCard, offscreenCanvas, Plot, roundRect, scaledSprite, term, withAlpha, type Rect, type SimContext, type Surface } from '../../../sim-core';
-import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
+import { drawCards, keep, splitLayout, type Card, type Row } from '../../../sim-core/math';
 import { clean, CONTEXTS, contextReach, contextValue, hits, isRounded, lineRelation, lineThrough, slopeAngleDeg, tableRows, targetLine, zeroOf, type ContextId } from './model';
 
 export const CLASSIC: readonly string[] = ['explore', 'points', 'table', 'context', 'quiz'];

@@ -1,10 +1,10 @@
 /**
- * Karten neben dem Koordinatensystem: Aufteilung der Bühne (Graph links, Karten
- * rechts; am Handy Graph oben, Karten darunter) und Karten mit Überschrift
+ * Karten neben Zeichnung oder Koordinatensystem: Aufteilung der Bühne (Bild links,
+ * Karten rechts; am Handy Bild oben, Karten darunter) und Karten mit Überschrift
  * (farbiger Punkt), Textzeilen und eigener Zeichnung. Die Kartenhöhe richtet sich
  * nach dem Inhalt.
  */
-import { drawCard, subText, type Rect } from '../../../sim-core';
+import { drawCard, roundRect, subText, type Rect } from '../index';
 
 export interface Row {
   text: string;
@@ -17,6 +17,8 @@ export interface Row {
   big?: boolean;
   /** Zusätzlicher Abstand davor. */
   gap?: number;
+  /** Farbmarke vor der Zeile (Bezug zum Bild). */
+  dot?: string;
 }
 
 export interface Card {
@@ -27,6 +29,8 @@ export interface Card {
   figure?: { height: (width: number) => number; paint: (r: Rect) => void };
   /** Darf wegfallen, wenn der Platz nicht reicht. */
   optional?: boolean;
+  /** Karte füllt die ganze Höhe der Spalte (gleich hohe Karten in einer Reihe). */
+  fill?: boolean;
 }
 
 interface CardTheme {
@@ -57,6 +61,7 @@ interface Line {
   size: number;
   row: Row;
   gap: number;
+  first: boolean;
 }
 
 const bare = (s: string) => s.replace(/_\{?/g, '').replace(/\}/g, '');
@@ -70,24 +75,29 @@ function layoutRows(g: CanvasRenderingContext2D, theme: CardTheme, rows: Row[], 
     let label = row.label ?? '';
     g.font = `600 ${sz}px ${theme.font}`;
     let indent = label ? g.measureText(`${label} `).width : 0;
+    const mark = row.dot ? 15 : 0;
     g.font = font;
     let cur = '';
     let first = true;
     const push = () => {
-      out.push({ label: first ? label : '', text: cur, x: first ? 0 : Math.min(indent, 14), h, size: sz, row, gap: first ? (row.gap ?? 0) : 0 });
+      // Eine zusammengeschützte Rechnung, die nicht passt, wird kleiner statt umzubrechen
+      const room = width - mark - (first ? indent : Math.min(indent, 14));
+      const wide = g.measureText(bare(cur)).width;
+      const fit = wide > room && wide > 0 ? Math.max(10, (sz * room) / wide) : sz;
+      out.push({ label: first ? label : '', text: cur, x: mark + (first ? 0 : Math.min(indent, 14)), h, size: fit, row, gap: first ? (row.gap ?? 0) : 0, first });
       first = false;
       cur = '';
     };
     for (const word of row.text.split(' ')) {
       const next = cur ? `${cur} ${word}` : word;
-      const room = width - (first ? indent : Math.min(indent, 14));
+      const room = width - mark - (first ? indent : Math.min(indent, 14));
       if (g.measureText(bare(next)).width <= room) cur = next;
       else if (cur) {
         push();
         cur = word;
       } else if (first && label) {
         // Schon das erste Wort passt nicht neben die Bezeichnung: eigene Zeile
-        out.push({ label, text: '', x: 0, h, size: sz, row, gap: row.gap ?? 0 });
+        out.push({ label, text: '', x: mark, h, size: sz, row, gap: row.gap ?? 0, first: true });
         first = false;
         label = '';
         indent = 14;
@@ -129,7 +139,7 @@ export function drawCards(g: CanvasRenderingContext2D, theme: CardTheme, col: Re
   }
   let y = col.y;
   for (const b of boxes) {
-    const r = { x: col.x, y, w: col.w, h: b.h };
+    const r = { x: col.x, y, w: col.w, h: b.card.fill ? col.h : b.h };
     drawCard(g, r, theme, b.card.color);
     const ty = y + PAD + 7;
     g.fillStyle = b.card.color;
@@ -148,6 +158,11 @@ export function drawCards(g: CanvasRenderingContext2D, theme: CardTheme, col: Re
       ly += l.gap;
       const cy = ly + l.h / 2;
       let x = r.x + PAD + l.x;
+      if (l.row.dot && l.first) {
+        g.fillStyle = l.row.dot;
+        roundRect(g, r.x + PAD, cy - 4.5, 9, 9, 2);
+        g.fill();
+      }
       if (l.label) {
         g.font = `600 ${l.size}px ${theme.font}`;
         g.textAlign = 'left';

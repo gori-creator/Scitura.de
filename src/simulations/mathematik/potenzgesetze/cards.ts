@@ -5,7 +5,7 @@
  * entbehrliche Karten weg.
  */
 import { drawCard, type Rect } from '../../../sim-core';
-import { measureRich, rich } from './rich';
+import { measureRich, rich } from '../../../sim-core/math';
 
 export interface Row {
   text: string;

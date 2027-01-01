@@ -17,7 +17,7 @@ import {
 } from './model';
 import { drawChart, drawTextCard, drawTiles, type Line, type Series, type Tile } from './cards';
 import { drawTankScene } from './tank';
-import { rich, measureRich } from './rich';
+import { measureRich, rich } from '../../../sim-core/math';
 
 const VIEW: Record<FunctionId, { x: [number, number]; y: [number, number] }> = {
   x2: { x: [-0.6, 3.2], y: [-0.8, 9.5] },

@@ -3,7 +3,7 @@ import { type Rect } from '../../../sim-core';
 import { latitudeSide, satellite, space, type Pics } from './scene-earth';
 import { ballDisc } from './scene-form';
 import type { Sketch } from './tasks';
-import { dot, line, tag, type View } from './ui';
+import { dot, line, tag, type View } from '../../../sim-core/math-view';
 
 export function drawSketch(v: View, box: Rect, s: Sketch, pics: Pics): void {
   if (box.w < 60 || box.h < 40) return;

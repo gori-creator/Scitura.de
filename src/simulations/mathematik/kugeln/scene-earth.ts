@@ -1,8 +1,8 @@
 /** „Breitenkreise“ und „Blick vom Satelliten“: die Erde als Kugel. */
 import { drawImageDimmed, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { ballDisc } from './scene-form';
-import { num } from './text';
-import { arc, cards, dot, line, split, tag, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { arc, cards, dot, line, split, tag, type View } from '../../../sim-core/math-view';
 import { EARTH, horizon, latitude, ORBITS, type Orbit } from './views';
 
 export interface Pics {

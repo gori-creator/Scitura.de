@@ -1,5 +1,5 @@
 import { defineSimulation, drawArrowHead, ease, mixColor, Plot, prefersReducedMotion, roundRect, Surface, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import { avoidOne, B_MAX, B_MIN, bracket, changeOfBase, flipAcrossDiagonal, log, pow, powerLaw, productLaw, quotientLaw } from './model';
 
 const L = (de: string, en: string) => ({ de, en });

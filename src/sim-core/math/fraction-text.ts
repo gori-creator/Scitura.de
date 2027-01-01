@@ -175,10 +175,10 @@ export function drawRich(
 
 /**
  * Vorlage mit Platzhaltern in Bausteine verwandeln:
- * `fill('{a} ist kleiner als {b}.', { a: fr(3, 4), b: fr(5, 6) })`.
+ * `fillFractions('{a} ist kleiner als {b}.', { a: fr(3, 4), b: fr(5, 6) })`.
  * Ein Wert kann Text, ein Baustein oder eine Liste von Bausteinen sein.
  */
-export function fill(template: string, vars: Record<string, string | number | Token | Token[]>, base: Partial<TextToken> = {}): Token[] {
+export function fillFractions(template: string, vars: Record<string, string | number | Token | Token[]>, base: Partial<TextToken> = {}): Token[] {
   const out: Token[] = [];
   const re = /\{(\w+)\}/g;
   let last = 0;

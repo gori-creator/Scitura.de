@@ -1,6 +1,6 @@
 /** Rechenlogik der neuen Ansichten: Steigung in Prozent, Messreihen, Rechnen in Schritten, Einholen. */
 import { clean } from './model';
-import { num, sumText, type Lang } from './text';
+import { num, sumText, type Lang } from '../../../sim-core/math';
 
 export type RampObject = 'chair' | 'bike' | 'car';
 

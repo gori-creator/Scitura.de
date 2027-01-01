@@ -2,8 +2,8 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { satellite } from './scene-earth';
 import { ballDisc } from './scene-form';
-import { num } from './text';
-import { cards, dot, label, line, split, tag, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { cards, dot, label, line, split, tag, type View } from '../../../sim-core/math-view';
 import { pair, type Pair } from './views';
 
 /** Querschnitt durch beide Mittelpunkte. */

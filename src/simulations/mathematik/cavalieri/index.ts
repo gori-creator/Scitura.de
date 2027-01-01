@@ -1,5 +1,5 @@
 import { convexHull2D, defineSimulation, ease, lightIntensity, mixColor, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, Tween, vec3, View3D, type Rect, type Vec2, type Vec3 } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import {
   areaAt,
   axisRange,

@@ -3,7 +3,7 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { road, vehicle, type RideImages } from './scene-meet';
 import { euro, fruitRow, type FruitImages } from './scene-shop';
 import type { Sketch } from './tasks';
-import { dot, head, line, paper, roundBox, tag, type View } from './ui';
+import { dot, head, line, paper, roundBox, tag, type View } from '../../../sim-core/math-view';
 
 export function drawSketch(v: View, box: Rect, s: Sketch, images: FruitImages & RideImages): void {
   if (box.w < 60 || box.h < 40) return;

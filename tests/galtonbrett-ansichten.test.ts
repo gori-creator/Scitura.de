@@ -4,7 +4,7 @@ import {
   countsOfRun, experimentRun, maxDeviation, nthPath, parsePath, pathIndex, pathProbability, pathsThroughEdge, pathText, rangeBins, rangeProbability, rights, sigmaBins,
 } from '../src/simulations/mathematik/galtonbrett/model';
 import { ADVANCED_TYPES, BASIC_TYPES, CLAIMS, checkTask, makeTask, parseAnswer, typeOf } from '../src/simulations/mathematik/galtonbrett/tasks';
-import { holdFormulas } from '../src/simulations/mathematik/galtonbrett/notation';
+import { holdFormulas } from '../src/sim-core/math';
 import { percent, powers } from '../src/simulations/mathematik/galtonbrett/ui';
 import { Formatter } from '../src/sim-core';
 

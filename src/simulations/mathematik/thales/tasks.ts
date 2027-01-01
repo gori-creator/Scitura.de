@@ -3,7 +3,7 @@
  * und Art hängen fest zusammen; jede Lösung wird aus den Zahlen der Aufgabe berechnet.
  */
 import { joinThousands, seededRandom } from '../../../sim-core';
-import { num as n, type Lang } from './text';
+import { num as n, type Lang } from '../../../sim-core/math';
 import { deg, pointText, type Fig } from './views';
 
 export interface Txt {

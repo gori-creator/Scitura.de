@@ -1,5 +1,5 @@
 import { defineSimulation, ease, lightIntensity, mesh3d, meshTopology, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, text, Tween, vec3, View3D, withAlpha, type Mesh3D, type Rect, type Vec3 } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import {
   bowlVessel,
   capacityAt,

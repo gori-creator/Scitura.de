@@ -1,6 +1,6 @@
 /** „Einheiten“: Würfel im Würfel mit Vergleichsgegenständen im selben Maßstab. */
 import { mixColor, roundRect, type Rect } from '../../../sim-core';
-import type { Card, Row } from './cards';
+import type { Card, Row } from '../../../sim-core/math';
 import { cubeCell } from './model';
 import { cubes, DX, DY, facePts, label, path, project, solid, tone, type Proj, type View } from './ui';
 

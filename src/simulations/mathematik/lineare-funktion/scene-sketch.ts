@@ -1,8 +1,8 @@
 /** Skizzen der Übungsaufgaben: genau zu den Zahlen der Aufgabe. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import type { Sketch } from './tasks';
-import { num } from './text';
-import { dot, label, line, paper, tag, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { dot, label, line, paper, tag, type View } from '../../../sim-core/math-view';
 
 /** Kleine Wertetabelle quer; `null` ist das Gesuchte. */
 function table(v: View, r: Rect, x: readonly number[], y: readonly (number | null)[], head?: string): void {
