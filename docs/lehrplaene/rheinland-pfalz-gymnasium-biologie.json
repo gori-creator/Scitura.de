@@ -296,7 +296,8 @@
           },
           "simulations": [
             "bewegung",
-            "blutzucker"
+            "blutzucker",
+            "zellatmung"
           ]
         },
         {
@@ -453,8 +454,9 @@
                 "de": "ATP-System, Glykolyse bis Atmungskette, Regulation, Bilanz und Gärungen. Im Leistungsfach zusätzlich: gekoppelte Reaktionen und Energiemodell der Atmungskette.",
                 "en": "ATP system, glycolysis to respiratory chain, regulation, balance and fermentation. Advanced course also: coupled reactions and energy model of the respiratory chain."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "LT1.W",

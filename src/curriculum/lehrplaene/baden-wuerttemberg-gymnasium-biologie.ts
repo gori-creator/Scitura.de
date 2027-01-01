@@ -151,7 +151,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1.2",
               title: L("Fotosynthese und Zellatmung", "Photosynthesis and cellular respiration"),
               summary: L("Versuche zur Fotosynthese; beide Prozesse als Wortgleichungen und ihre Bedeutung.", "Photosynthesis experiments; both processes as word equations and their importance."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "zellatmung"],
             },
           ],
         },
@@ -337,6 +337,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           code: "3.5.1.3",
           title: L("Stoffwechselprozesse (nur Leistungsfach)", "Metabolic processes (advanced course only)"),
           summary: L("Fotosynthese und Zellatmung mit Summenformeln, Teilschritte in den Reaktionsräumen und ATP als Energieüberträger.", "Photosynthesis and respiration with molecular equations, partial steps in their compartments and ATP as energy carrier."),
+          simulations: ["zellatmung"],
         },
         {
           code: "3.4.2",

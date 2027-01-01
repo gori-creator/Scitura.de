@@ -91,6 +91,24 @@ export const biologie: Subject = {
             ),
           },
         ]),
+        topic('zellatmung', L('Zellatmung und Gärung', 'Cellular respiration and fermentation'), [
+          // Nr. 28
+          {
+            id: 'zellatmung',
+            status: 'ready',
+            slug: L('zellatmung-und-gaerung', 'cellular-respiration-and-fermentation'),
+            title: L('Zellatmung und Gärung', 'Cellular respiration and fermentation'),
+            summary: L(
+              'Verfolge ein Zuckermolekül durch das Mitochondrium, zähle das ATP und drehe der Atmungskette den Sauerstoff ab. Mit Hefeversuch, Muskeln beim Sport und Aufgaben auf zwei Niveaus.',
+              'Follow a sugar molecule through the mitochondrion, count the ATP and cut off the oxygen supply of the respiratory chain. With a yeast experiment, muscles during sport and tasks on two levels.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Zellatmung', 'Gärung', 'Dissimilation', 'Mitochondrium', 'Glykolyse', 'Pyruvat', 'oxidative Decarboxylierung', 'Citratzyklus', 'Atmungskette', 'ATP', 'NADH', 'FADH₂', 'ATP-Synthase', 'Protonengradient', 'Entkoppler', 'Milchsäuregärung', 'alkoholische Gärung', 'Hefe', 'Lactat', 'Ethanol', 'Sport', 'anaerob', 'aerob'],
+              ['cellular respiration', 'fermentation', 'catabolism', 'mitochondrion', 'glycolysis', 'pyruvate', 'oxidative decarboxylation', 'citric acid cycle', 'Krebs cycle', 'respiratory chain', 'electron transport chain', 'ATP', 'NADH', 'FADH₂', 'ATP synthase', 'proton gradient', 'uncoupler', 'lactic acid fermentation', 'alcoholic fermentation', 'yeast', 'lactate', 'ethanol', 'sport', 'anaerobic', 'aerobic'],
+            ),
+          },
+        ]),
         topic('enzyme', L('Enzyme', 'Enzymes'), [
           // Nr. 3
           {

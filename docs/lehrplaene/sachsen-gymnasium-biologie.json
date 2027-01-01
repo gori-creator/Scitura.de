@@ -787,8 +787,9 @@
                 "de": "Mitochondrien, Gleichung und Nachweise der Zellatmung; Assimilation und Dissimilation vergleichen.",
                 "en": "Mitochondria, equation and evidence of respiration; comparing assimilation and dissimilation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },
@@ -1252,8 +1253,9 @@
                 "de": "Mitochondrium, Glykolyse, Citratzyklus, Atmungskette und Energiebilanz.",
                 "en": "Mitochondrion, glycolysis, citric acid cycle, respiratory chain and energy balance."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "LB2.4",
@@ -1265,8 +1267,9 @@
                 "de": "Nur im Leistungskurs: Stickstoffbakterien, Milchsäure- und alkoholische Gärung im Vergleich zur Atmung.",
                 "en": "Advanced course only: nitrifying bacteria, lactic and alcoholic fermentation compared with respiration."
               },
-              "simulations": [],
-              "luecke": "Gärung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "LB2.5",

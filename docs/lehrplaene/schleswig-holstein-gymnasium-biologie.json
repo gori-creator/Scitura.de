@@ -100,8 +100,9 @@
                 "de": "Abbau energiereicher Stoffe zur Energiegewinnung.",
                 "en": "Breaking down energy-rich substances to release energy."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "A1.6",
@@ -677,8 +678,9 @@
                 "de": "Mitochondrium, Teilschritte mit Bilanzen, alkoholische und Milchsäuregärung.",
                 "en": "Mitochondrion, stages with balances, alcoholic and lactic fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },

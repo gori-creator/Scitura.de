@@ -338,7 +338,8 @@
                 "en": "Respiratory organs, gas exchange, equation of respiration and protecting the lungs."
               },
               "simulations": [
-                "atmung"
+                "atmung",
+                "zellatmung"
               ]
             },
             {
@@ -443,8 +444,9 @@
                 "de": "Mitochondrien, ATP, Einflussfaktoren und Lagerung von Ernte.",
                 "en": "Mitochondria, ATP, influences and storing harvests."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "2.2.1.1.4",
@@ -456,8 +458,9 @@
                 "de": "Hut-, Schimmel- und Hefepilze, Gärung; Assimilation und Dissimilation ordnen.",
                 "en": "Mushrooms, moulds and yeasts, fermentation; classifying assimilation and dissimilation."
               },
-              "simulations": [],
-              "luecke": "Pilze"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },
@@ -739,7 +742,8 @@
                 "en": "Redox reactions, ATP, photosynthesis, respiration and influences. Advanced also: Z-scheme, C4 plants, chemosynthesis, fermentation."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             }
           ]

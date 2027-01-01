@@ -265,7 +265,8 @@
                 "en": "Foliage leaf, transport, photosynthesis and respiration as word equations; experiments on environmental factors."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             },
             {
@@ -734,7 +735,8 @@
                 "en": "Fine structure of chloroplast and mitochondrion, abiotic influences, material and energy balances."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             },
             {
@@ -788,8 +790,9 @@
                 "de": "Chemiosmose, Elektronentransportkette, Teilschritte und Bilanz der Zellatmung. Im Leistungskurs zusätzlich: Modell der Atmungskette, Gärungen.",
                 "en": "Chemiosmosis, electron transport chain, stages and balance of respiration. Advanced course additionally: model of the respiratory chain, fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "Q1.2",

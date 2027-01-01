@@ -390,7 +390,8 @@
                 "en": "Leaves as the site of photosynthesis, making nutrients with light, respiration in plants."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             }
           ]
@@ -1236,8 +1237,9 @@
                 "de": "Zellatmung und ATP. Im Leistungskurs zusätzlich: Nährstoffspaltung und Gärung.",
                 "en": "Cellular respiration and ATP. Advanced course also: digestion of nutrients and fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "S.3",
@@ -1276,8 +1278,9 @@
                 "de": "Kopplung von Auf- und Abbau im Kohlenstoffkreislauf.",
                 "en": "Coupling of build-up and breakdown in the carbon cycle."
               },
-              "simulations": [],
-              "luecke": "Stoffkreisläufe"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         }

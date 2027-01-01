@@ -524,8 +524,9 @@
                 "de": "Das Prinzip, mit dem Zellen chemisch gebundene Energie nutzbar machen.",
                 "en": "The principle by which cells make chemically bound energy usable."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },
@@ -867,8 +868,9 @@
                 "de": "Feinbau des Mitochondriums, Stoff- und Energiebilanz von Glykolyse bis Atmungskette, ATP. Im Leistungskurs zusätzlich: Modell der Atmungskette, Gärungen.",
                 "en": "Fine structure of the mitochondrion, material and energy balance from glycolysis to the respiratory chain, ATP. Advanced course additionally: model of the respiratory chain, fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "3.2.1.4",

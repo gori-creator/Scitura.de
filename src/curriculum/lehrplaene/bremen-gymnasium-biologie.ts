@@ -130,7 +130,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.2",
               title: L("Auf- und abbauender Stoffwechsel", "Anabolism and catabolism"),
               summary: L("Laubblatt, Stofftransport, Fotosynthese und Zellatmung als Wortgleichungen; Umweltfaktoren im Versuch.", "Foliage leaf, transport, photosynthesis and respiration as word equations; experiments on environmental factors."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "zellatmung"],
             },
             {
               code: "2.3",
@@ -338,7 +338,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "EF.5",
               title: L("Fotosynthese und Zellatmung", "Photosynthesis and respiration"),
               summary: L("Feinbau von Chloroplast und Mitochondrium, abiotische Einflüsse, Stoff- und Energiebilanzen.", "Fine structure of chloroplast and mitochondrion, abiotic influences, material and energy balances."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "zellatmung"],
             },
             {
               code: "EF.6",
@@ -365,6 +365,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q1.1",
               title: L("Redoxreaktionen, ATP-Bildung und Zellatmung", "Redox reactions, ATP synthesis and respiration"),
               summary: L("Chemiosmose, Elektronentransportkette, Teilschritte und Bilanz der Zellatmung. Im Leistungskurs zusätzlich: Modell der Atmungskette, Gärungen.", "Chemiosmosis, electron transport chain, stages and balance of respiration. Advanced course additionally: model of the respiratory chain, fermentation."),
+              simulations: ["zellatmung"],
             },
             {
               code: "Q1.2",

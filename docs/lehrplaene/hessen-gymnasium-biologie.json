@@ -251,7 +251,8 @@
             "en": "Experiments on light and other factors, chemical tests, the word equation and respiration in plants."
           },
           "simulations": [
-            "fotosynthese-faktoren"
+            "fotosynthese-faktoren",
+            "zellatmung"
           ]
         },
         {
@@ -851,8 +852,9 @@
                 "de": "Mitochondrium, Glykolyse bis Atmungskette, Bilanz, chemiosmotische ATP-Bildung und Regulation. Im Leistungskurs zusätzlich: Atmungskette im Energiemodell und Gärungen.",
                 "en": "Mitochondrion, glycolysis to respiratory chain, balance, chemiosmotic ATP formation and regulation. Advanced course also: energy model of the respiratory chain and fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },

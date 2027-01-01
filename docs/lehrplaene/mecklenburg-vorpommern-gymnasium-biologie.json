@@ -485,8 +485,9 @@
                 "de": "Energiebereitstellung in den Mitochondrien im Überblick, ATP.",
                 "en": "Overview of energy release in mitochondria, ATP."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },
@@ -751,8 +752,9 @@
                 "de": "Zusammenspiel von Licht- und Dunkelreaktion, Zellatmung im Überblick, Blattgewebe mikroskopieren.",
                 "en": "How light-dependent and light-independent reactions link, overview of respiration, microscopy of leaf tissue."
               },
-              "simulations": [],
-              "luecke": "Fotosynthese Reaktionen"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "9.2.3",
@@ -1120,8 +1122,9 @@
                 "de": "Mitochondrium, Teilschritte und Bilanz der Zellatmung, alkoholische Gärung. Im Leistungskurs zusätzlich: Abläufe im Detail und Milchsäuregärung.",
                 "en": "Mitochondrion, stages and balance of respiration, alcoholic fermentation. Advanced course also: detailed steps and lactic acid fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },

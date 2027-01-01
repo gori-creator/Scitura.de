@@ -228,7 +228,8 @@
                 "en": "Photosynthesis and respiration in simplified word equations, photosynthesis experiments. Optional: fermentation."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             }
           ]
@@ -568,8 +569,9 @@
                 "de": "Mitochondrium, Stoff- und Energiebilanz der Zellatmung. Auf erhöhtem Niveau zusätzlich: Modell der Atmungskette, Gärungen.",
                 "en": "Mitochondrion, material and energy balance of respiration. Advanced level additionally: model of the respiratory chain, fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },
