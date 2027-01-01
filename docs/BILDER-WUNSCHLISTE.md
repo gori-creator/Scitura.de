@@ -77,7 +77,7 @@ Die Simulation zeichnet Mikroskop, Sehfelder, Zellen und Beschriftungen selbst; 
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `lichtmikroskop.webp` | 768 × 896 | transparent | zelle-mikroskop | hoch | offen |
+| 1 | `lichtmikroskop.webp` | 768 × 896 | transparent | zelle-mikroskop | hoch | eingebaut |
 | 2 | `sehfeld-zwiebelhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
 | 3 | `sehfeld-wasserpest.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
 | 4 | `sehfeld-mundschleimhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
