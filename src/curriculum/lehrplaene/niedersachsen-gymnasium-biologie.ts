@@ -181,7 +181,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW4.2",
               title: L("Verdauung und Zellatmung", "Digestion and cellular respiration"),
               summary: L("Nährstoffe werden aufnehmbar gemacht; die Zellatmung stellt Energie bereit.", "Nutrients are broken down for absorption; cellular respiration releases energy."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "zellatmung"],
             },
             {
               code: "FW4.3",
@@ -355,11 +355,13 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP1.2",
               title: L("Oxidation von Nährstoffen", "Oxidation of nutrients"),
               summary: L("Redoxreaktionen, Teilschritte und Bilanz der Zellatmung, Mitochondrium und chemiosmotische ATP-Bildung.", "Redox reactions, stages and balance of respiration, mitochondrion and chemiosmotic ATP synthesis."),
+              simulations: ["zellatmung"],
             },
             {
               code: "QP1.3",
               title: L("Gärung", "Fermentation"),
               summary: L("Milchsäure- und alkoholische Gärung unter Sauerstoffmangel.", "Lactic acid and alcoholic fermentation without oxygen."),
+              simulations: ["zellatmung"],
             },
             {
               code: "QP1.4",

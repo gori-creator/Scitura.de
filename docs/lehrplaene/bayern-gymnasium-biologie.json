@@ -526,8 +526,9 @@
             "de": "Bakterien und Pilze, Vermehrung, Gärungen und Zellatmung, Lebensmittelherstellung und Konservierung.",
             "en": "Bacteria and fungi, reproduction, fermentation and respiration, food production and preservation."
           },
-          "simulations": [],
-          "luecke": "Mikroorganismen und Gärung"
+          "simulations": [
+            "zellatmung"
+          ]
         },
         {
           "code": "B9 3",
@@ -779,8 +780,9 @@
                 "de": "ATP, Zellatmung und Milchsäuregärung im Vergleich und Sportphysiologie.",
                 "en": "ATP, comparison of respiration and lactic acid fermentation, sports physiology."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },
@@ -1100,8 +1102,9 @@
                 "de": "Gärungen, Glykolyse bis Atmungskette, Vergleich mit der Fotosynthese und Energiebilanz. Auf erhöhtem Niveau zusätzlich: Fettsäureabbau und flexible Stoffwechselwege.",
                 "en": "Fermentation, glycolysis to the respiratory chain, comparison with photosynthesis and energy balance. Advanced level also: fatty acid oxidation and flexible pathways."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },

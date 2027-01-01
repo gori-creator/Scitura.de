@@ -386,7 +386,8 @@
                 "en": "Nutrients are broken down for absorption; cellular respiration releases energy."
               },
               "simulations": [
-                "verdauung"
+                "verdauung",
+                "zellatmung"
               ]
             },
             {
@@ -759,8 +760,9 @@
                 "de": "Redoxreaktionen, Teilschritte und Bilanz der Zellatmung, Mitochondrium und chemiosmotische ATP-Bildung.",
                 "en": "Redox reactions, stages and balance of respiration, mitochondrion and chemiosmotic ATP synthesis."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "QP1.3",
@@ -772,8 +774,9 @@
                 "de": "Milchsäure- und alkoholische Gärung unter Sauerstoffmangel.",
                 "en": "Lactic acid and alcoholic fermentation without oxygen."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "QP1.4",

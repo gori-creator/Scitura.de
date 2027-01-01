@@ -152,7 +152,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K4.2",
               title: L("Atmung und Zellatmung", "Breathing and cellular respiration"),
               summary: L("Atmungssystem, Atemfrequenz und Energiebereitstellung durch Zellatmung.", "Respiratory system, breathing rate and energy release by cellular respiration."),
-              simulations: ["atmung"],
+              simulations: ["atmung", "zellatmung"],
             },
             {
               code: "K4.3",
@@ -354,6 +354,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K1.3",
               title: L("Zellatmung und Gärung", "Cellular respiration and fermentation"),
               summary: L("Mitochondrium, Teilschritte, ATP und Redoxreaktionen. Auf erhöhtem Niveau zusätzlich: Milchsäuregärung, Modell der Atmungskette, Tracer-Methode.", "Mitochondrion, stages, ATP and redox reactions. Advanced level also: lactic fermentation, respiratory chain model, tracer method."),
+              simulations: ["zellatmung"],
             },
             {
               code: "K1.4",

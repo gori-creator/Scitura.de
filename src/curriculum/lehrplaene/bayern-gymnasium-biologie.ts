@@ -245,6 +245,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B9 2",
           title: L("Mikroorganismen in der Biotechnologie", "Microorganisms in biotechnology"),
           summary: L("Bakterien und Pilze, Vermehrung, Gärungen und Zellatmung, Lebensmittelherstellung und Konservierung.", "Bacteria and fungi, reproduction, fermentation and respiration, food production and preservation."),
+          simulations: ["zellatmung"],
         },
         {
           code: "B9 3",
@@ -354,6 +355,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B10 3.4",
               title: L("Energiebereitstellung durch Stoffwechsel", "Energy supply by metabolism"),
               summary: L("ATP, Zellatmung und Milchsäuregärung im Vergleich und Sportphysiologie.", "ATP, comparison of respiration and lactic acid fermentation, sports physiology."),
+              simulations: ["zellatmung"],
             },
           ],
         },
@@ -499,6 +501,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B13 3.3",
               title: L("Abbau energiereicher Stoffe (Gärung und Zellatmung)", "Breaking down energy-rich substances (fermentation and respiration)"),
               summary: L("Gärungen, Glykolyse bis Atmungskette, Vergleich mit der Fotosynthese und Energiebilanz. Auf erhöhtem Niveau zusätzlich: Fettsäureabbau und flexible Stoffwechselwege.", "Fermentation, glycolysis to the respiratory chain, comparison with photosynthesis and energy balance. Advanced level also: fatty acid oxidation and flexible pathways."),
+              simulations: ["zellatmung"],
             },
           ],
         },

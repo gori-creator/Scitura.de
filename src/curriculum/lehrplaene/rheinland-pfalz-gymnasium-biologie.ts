@@ -138,7 +138,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF8",
           title: L("Themenfeld 8: Sport und Ernährung – Energiebilanz des Körpers", "Topic field 8: sport and nutrition: the body’s energy balance"),
           summary: L("Energiebilanz, ATP, Zellatmung, Bau und Arbeit des Muskels und Training.", "Energy balance, ATP, respiration, muscle structure and work, and training."),
-          simulations: ["bewegung", "blutzucker"],
+          simulations: ["bewegung", "blutzucker", "zellatmung"],
         },
         {
           code: "TF9",
@@ -211,6 +211,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT1.4",
               title: L("Zellatmung und Gärung – abbauende Stoffwechselprozesse", "Respiration and fermentation"),
               summary: L("ATP-System, Glykolyse bis Atmungskette, Regulation, Bilanz und Gärungen. Im Leistungsfach zusätzlich: gekoppelte Reaktionen und Energiemodell der Atmungskette.", "ATP system, glycolysis to respiratory chain, regulation, balance and fermentation. Advanced course also: coupled reactions and energy model of the respiratory chain."),
+              simulations: ["zellatmung"],
             },
             {
               code: "LT1.W",

@@ -259,7 +259,8 @@
                 "en": "Principle of both processes, historical experiments, leaf specimens."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             },
             {
@@ -626,7 +627,8 @@
                 "en": "ATP–ADP system, anabolism and catabolism, enzyme kinetics and regulation."
               },
               "simulations": [
-                "enzyme"
+                "enzyme",
+                "zellatmung"
               ]
             }
           ]
@@ -718,7 +720,8 @@
                 "en": "Enzyme regulation, transport between compartments, chemiosmotic ATP synthesis and redox reactions. Advanced course also: tracer methods."
               },
               "simulations": [
-                "enzyme"
+                "enzyme",
+                "zellatmung"
               ]
             },
             {
@@ -758,8 +761,9 @@
                 "de": "Mitochondrium, Glykolyse, Citratzyklus und Atmungskette. Im Leistungskurs zusätzlich: Vorgänge ohne Sauerstoff.",
                 "en": "Mitochondrion, glycolysis, citric acid cycle and respiratory chain. Advanced course also: anaerobic processes."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },

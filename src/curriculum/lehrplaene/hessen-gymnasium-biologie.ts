@@ -122,7 +122,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "7.2",
           title: L("Fotosynthese und Zellatmung (14 Std.)", "Photosynthesis and respiration (14 h)"),
           summary: L("Versuche zum Lichtbedarf und Einflüssen auf die Fotosynthese, Nachweise, Wortgleichung und Atmung der Pflanzen.", "Experiments on light and other factors, chemical tests, the word equation and respiration in plants."),
-          simulations: ["fotosynthese-faktoren"],
+          simulations: ["fotosynthese-faktoren", "zellatmung"],
         },
         {
           code: "7.3",
@@ -387,6 +387,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "Q3.2.2",
               title: L("Zellatmung und Regulation", "Respiration and regulation"),
               summary: L("Mitochondrium, Glykolyse bis Atmungskette, Bilanz, chemiosmotische ATP-Bildung und Regulation. Im Leistungskurs zusätzlich: Atmungskette im Energiemodell und Gärungen.", "Mitochondrion, glycolysis to respiratory chain, balance, chemiosmotic ATP formation and regulation. Advanced course also: energy model of the respiratory chain and fermentation."),
+              simulations: ["zellatmung"],
             },
           ],
         },

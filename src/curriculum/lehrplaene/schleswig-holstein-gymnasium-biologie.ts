@@ -53,6 +53,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A1.5",
               title: L("Zellatmung", "Cellular respiration"),
               summary: L("Abbau energiereicher Stoffe zur Energiegewinnung.", "Breaking down energy-rich substances to release energy."),
+              simulations: ["zellatmung"],
             },
             {
               code: "A1.6",
@@ -310,6 +311,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB1.4",
               title: L("Zellatmung und Gärung", "Cellular respiration and fermentation"),
               summary: L("Mitochondrium, Teilschritte mit Bilanzen, alkoholische und Milchsäuregärung.", "Mitochondrion, stages with balances, alcoholic and lactic fermentation."),
+              simulations: ["zellatmung"],
             },
           ],
         },

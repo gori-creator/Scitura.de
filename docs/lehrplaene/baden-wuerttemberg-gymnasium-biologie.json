@@ -317,7 +317,8 @@
                 "en": "Photosynthesis experiments; both processes as word equations and their importance."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             }
           ]
@@ -725,8 +726,9 @@
             "de": "Fotosynthese und Zellatmung mit Summenformeln, Teilschritte in den Reaktionsräumen und ATP als Energieüberträger.",
             "en": "Photosynthesis and respiration with molecular equations, partial steps in their compartments and ATP as energy carrier."
           },
-          "simulations": [],
-          "luecke": "Zellatmung"
+          "simulations": [
+            "zellatmung"
+          ]
         },
         {
           "code": "3.4.2",

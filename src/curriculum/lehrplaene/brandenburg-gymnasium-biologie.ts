@@ -244,6 +244,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.3.5",
               title: L("Zellatmung", "Cellular respiration"),
               summary: L("Das Prinzip, mit dem Zellen chemisch gebundene Energie nutzbar machen.", "The principle by which cells make chemically bound energy usable."),
+              simulations: ["zellatmung"],
             },
           ],
         },
@@ -400,6 +401,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1.3",
               title: L("Abbauender Stoffwechsel", "Catabolism"),
               summary: L("Feinbau des Mitochondriums, Stoff- und Energiebilanz von Glykolyse bis Atmungskette, ATP. Im Leistungskurs zusätzlich: Modell der Atmungskette, Gärungen.", "Fine structure of the mitochondrion, material and energy balance from glycolysis to the respiratory chain, ATP. Advanced course additionally: model of the respiratory chain, fermentation."),
+              simulations: ["zellatmung"],
             },
             {
               code: "3.2.1.4",

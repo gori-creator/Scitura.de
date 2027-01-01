@@ -321,7 +321,8 @@
                 "en": "Respiratory system, breathing rate and energy release by cellular respiration."
               },
               "simulations": [
-                "atmung"
+                "atmung",
+                "zellatmung"
               ]
             },
             {
@@ -760,8 +761,9 @@
                 "de": "Mitochondrium, Teilschritte, ATP und Redoxreaktionen. Auf erhöhtem Niveau zusätzlich: Milchsäuregärung, Modell der Atmungskette, Tracer-Methode.",
                 "en": "Mitochondrion, stages, ATP and redox reactions. Advanced level also: lactic fermentation, respiratory chain model, tracer method."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "K1.4",

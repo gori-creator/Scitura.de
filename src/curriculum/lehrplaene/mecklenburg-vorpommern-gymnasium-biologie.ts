@@ -223,6 +223,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "7.3.4",
               title: L("Zellatmung", "Cellular respiration"),
               summary: L("Energiebereitstellung in den Mitochondrien im Überblick, ATP.", "Overview of energy release in mitochondria, ATP."),
+              simulations: ["zellatmung"],
             },
           ],
         },
@@ -346,6 +347,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "9.2.2",
               title: L("Fotosynthese und Zellatmung", "Photosynthesis and respiration"),
               summary: L("Zusammenspiel von Licht- und Dunkelreaktion, Zellatmung im Überblick, Blattgewebe mikroskopieren.", "How light-dependent and light-independent reactions link, overview of respiration, microscopy of leaf tissue."),
+              simulations: ["zellatmung"],
             },
             {
               code: "9.2.3",
@@ -515,6 +517,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "S.5",
               title: L("Dissimilation: Zellatmung und Gärung", "Catabolism: respiration and fermentation"),
               summary: L("Mitochondrium, Teilschritte und Bilanz der Zellatmung, alkoholische Gärung. Im Leistungskurs zusätzlich: Abläufe im Detail und Milchsäuregärung.", "Mitochondrion, stages and balance of respiration, alcoholic fermentation. Advanced course also: detailed steps and lactic acid fermentation."),
+              simulations: ["zellatmung"],
             },
           ],
         },

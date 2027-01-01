@@ -8907,3 +8907,15 @@ Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 191.
 |---|---|---|---|---|---|
 | `zelle-mikroskop` | `onion` | `src/assets/sims/zelle-mikroskop/kuechenzwiebel.webp` | 512 × 512 | Auswahl der Präparate: Zwiebel | gezeichnetes Zeichen |
 | `zelle-mikroskop` | `dish` | `src/assets/sims/zelle-mikroskop/petrischale-kolonien.webp` | 512 × 384 | Auswahl der Präparate: Bakterien | gezeichnetes Zeichen |
+
+## Biologie: Zellatmung und Gärung (`zellatmung`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 222.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `zellatmung` | `rider` | `src/assets/sims/zellatmung/radfahrer.webp` (aus `leistung/radfahrer.webp`) | 512 × 384 | Muskeln beim Sport | gezeichnete Landschaft ohne Rad |
+| `zellatmung` | `bread` | `src/assets/sims/zellatmung/brot.webp` (aus `enzyme/brot.webp`) | 384 × 384 | alkoholische Gärung | Text ohne Bild |
+| `zellatmung` | `milk` | `src/assets/sims/zellatmung/milch.webp` (aus `enzyme/milch.webp`) | 384 × 384 | Milchsäuregärung | Text ohne Bild |
+| `zellatmung` | `bench` | `src/assets/sims/zellatmung/labortisch.webp` (aus `enzyme/labortisch.webp`) | 1600 × 1000 | Hintergrund Hefeversuch | gezeichneter Verlauf |
+| `zellatmung` | `therm` | `src/assets/sims/zellatmung/thermometer.webp` (aus `kalorimetrie/thermometer.webp`) | 200 × 1410 | Thermometer im Wasserbad | gezeichnetes Thermometer |
