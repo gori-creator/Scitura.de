@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, ease, mixColor, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import {
   AFFINE_ID,
   anchors,

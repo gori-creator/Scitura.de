@@ -1,6 +1,6 @@
 import { defineSimulation, ease, Surface, TaskSheet, Tween } from '../../../sim-core';
 import { FUNCTIONS, SIDES, sameLimit, normalLine, slopeAngle, tangentLine, TRAIL, trail, trailSlope, type SideId } from './model';
-import { holdFormulas } from './notation';
+import { holdFormulas } from '../../../sim-core/math';
 import { AREA_STEPS, drawArea } from './scene-area';
 import { createClassic } from './scene-classic';
 import { drawHillRide } from './scene-hill';
@@ -9,7 +9,7 @@ import { drawSides, quotient } from './scene-sides';
 import { drawSketch } from './scene-sketch';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
-import { rel, type Grip, type View } from './ui';
+import { rel, type Grip, type View } from '../../../sim-core/math-view';
 
 const L = (de: string, en: string) => ({ de, en });
 

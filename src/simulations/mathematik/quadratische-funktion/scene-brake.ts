@@ -1,7 +1,7 @@
 /** Bremsweg: halbes und ganzes Tempo nebeneinander, darunter die Parabel. */
 import { drawImageDimmed, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { num } from './text';
-import { cards, dot, label, line, paper, split, tag, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { cards, dot, label, line, paper, split, tag, type View } from '../../../sim-core/math-view';
 import { carPosition, ruleOfThumb, stopping, type Ground } from './views';
 
 /** Auto mit der Stoßstange bei x. */

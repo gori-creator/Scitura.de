@@ -1,6 +1,6 @@
 /** Die vier ursprünglichen Ansichten der quadratischen Funktion. */
 import { drawPerson, ease, Plot, roundRect, scaledSprite, seededRandom, softShadow, term, Tween, withAlpha, type SimContext, type Surface, type UpdateSource } from '../../../sim-core';
-import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
+import { drawCards, keep, splitLayout, type Card, type Row } from '../../../sim-core/math';
 import {
   clampVertexForGeneral,
   lineIntersections,

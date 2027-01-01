@@ -4,7 +4,7 @@
  * erscheinen als „?“ bzw. ohne Kurven.
  */
 import { drawCard, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { rich, richFit, measureRich } from './rich';
+import { measureRich, rich, richFit } from '../../../sim-core/math';
 
 export interface CardTheme {
   dark: boolean;

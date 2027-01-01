@@ -4,7 +4,7 @@
  * Füllmengen, Verändern von r und h und Üben.
  */
 import { defineSimulation, ease, prefersReducedMotion, Surface, TapTarget, TaskSheet, Tween, vec3, View3D, type Rect, type Vec3 } from '../../../sim-core';
-import { drawCards, splitLayout, type Card } from './cards';
+import { drawCards, splitLayout, type Card } from '../../../sim-core/math';
 import { bestRadius, canHeight, canSurface, circleBase, fillHeight, ground, netBase, polygonBase, regularPolygon, scaled, solid, tankVolume, triangleBase, tube, type BaseShape, type GroundId, type MaterialId, type NetId, type Pt, type TankId } from './model';
 import { canCards, drawCan, radiusAt, type CanChart } from './scene-can';
 import { drawFactor, factorCards } from './scene-factor';

@@ -1,5 +1,5 @@
 import { defineSimulation, ease, Surface, TaskSheet, Tween } from '../../../sim-core';
-import { holdFormulas } from './notation';
+import { holdFormulas, num, sumText, type Lang } from '../../../sim-core/math';
 import { archTerm, drawArch } from './scene-arch';
 import { drawBrake } from './scene-brake';
 import { CLASSIC, createClassic } from './scene-classic';
@@ -8,8 +8,7 @@ import { drawSketch } from './scene-sketch';
 import { drawZeros } from './scene-zeros';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, vertexText, type Task, type Verdict } from './tasks';
-import { num, sumText, type Lang } from './text';
-import type { View } from './ui';
+import type { View } from '../../../sim-core/math-view';
 import { archY, EQUATIONS, stopping, ZERO_STEPS, zeroSteps, type Ground, type Method } from './views';
 
 const L = (de: string, en: string) => ({ de, en });

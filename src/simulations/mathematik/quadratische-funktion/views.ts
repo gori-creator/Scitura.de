@@ -1,5 +1,5 @@
 /** Rechenlogik der neuen Ansichten: Verschieben, Nullstellen berechnen, Brücke, Bremsweg. */
-import { num, sumText, type Lang } from './text';
+import { num, sumText, type Lang } from '../../../sim-core/math';
 
 /** Gleichungen ax² + bx + c = 0 der Ansicht „Nullstellen berechnen“. */
 export const EQUATIONS: readonly (readonly [number, number, number])[] = [

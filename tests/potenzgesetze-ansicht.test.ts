@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseRich } from '../src/simulations/mathematik/potenzgesetze/rich';
+import { parseRich } from '../src/sim-core/math';
 import { traps } from '../src/simulations/mathematik/potenzgesetze/traps';
 
 const base = { a: 2, b: 3, sym: false, A: '2', B: '3', S: String };

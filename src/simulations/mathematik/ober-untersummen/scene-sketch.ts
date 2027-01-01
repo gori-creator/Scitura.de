@@ -1,7 +1,7 @@
 /** Skizzen der Übungsaufgaben: genau zu den Zahlen der Aufgabe. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { heights, type Sketch } from './tasks';
-import { dot, line, paper, tag, type View } from './ui';
+import { dot, line, paper, tag, type View } from '../../../sim-core/math-view';
 
 export function drawSketch(v: View, box: Rect, s: Sketch): void {
   if (box.w < 60 || box.h < 40) return;

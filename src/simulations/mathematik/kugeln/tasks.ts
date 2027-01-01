@@ -4,7 +4,7 @@
  */
 import { joinThousands, seededRandom } from '../../../sim-core';
 import { dot, pointPosition, sphereLhs, sphereLine, type V3 } from './model';
-import { num as n, sumText, type Lang } from './text';
+import { num as n, sumText, type Lang } from '../../../sim-core/math';
 import { centreText, generalText, pair } from './views';
 
 export interface Txt {

@@ -1,5 +1,5 @@
 /** Rechenlogik der neuen Ansichten: Differenzstapel, Grenzwert, Weg aus dem Tacho, See. */
-import { num, type Lang } from './text';
+import { num, type Lang } from '../../../sim-core/math';
 
 /* ───── Differenzstapel ───── */
 

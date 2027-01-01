@@ -1,5 +1,5 @@
 import { defineSimulation, ease, lightIntensity, mixColor, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, vec3, View3D, withAlpha, type Rect, type Vec2, type Vec3 } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import {
   criticalPoints,
   crossSection,
