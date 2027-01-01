@@ -139,13 +139,16 @@ export function drawMutant(v: PanelView, r: Rect, s: { fall: Mutation; lac: bool
     chip(v, q, v.tr(`mf_${mu}`), mu === s.fall, v.th.series[mu === 'keine' ? 2 : 1]!, 14);
     v.hit(`fall_${mu}`, q, v.tr(`mf_${mu}`));
   });
-  let y = pad + Math.ceil(6 / cols) * (ch + 6);
-  const w = Math.min(280, full);
-  drawSwitch(v, { x: pad + (full - w) / 2, y, w, h: 44 }, 'lac', s.lac);
-  y += 44 + gap;
+  const y = pad + Math.ceil(6 / cols) * (ch + 6);
+  // Breite, aber niedrige Bühne: Schalter und Ergebnis rechts neben der Zelle, sonst bleibt ihr kaum Höhe
+  const beside = !narrow && r.h < 440;
+  const w = beside ? 214 : Math.min(280, full);
+  const sw: Rect = beside ? { x: r.w - pad - w, y: y + 2, w, h: 44 } : { x: pad + (full - w) / 2, y, w, h: 44 };
+  drawSwitch(v, sw, 'lac', s.lac);
+  const below = sw.y + 44 + gap;
   const ih = narrow ? Math.round(Math.min(204, r.h * 0.29)) : 128;
-  const info: Rect = { x: pad, y: r.h - pad - ih, w: full, h: ih };
-  const sc: Rect = { x: pad, y, w: full, h: info.y - gap - y };
+  const info: Rect = beside ? { x: sw.x, y: below, w, h: r.h - pad - below } : { x: pad, y: r.h - pad - ih, w: full, h: ih };
+  const sc: Rect = beside ? { x: pad, y: sw.y, w: full - w - gap, h: r.h - pad - sw.y } : { x: pad, y: below, w: full, h: info.y - gap - below };
   const st = lacState({ lac: s.lac, glu: false, mut: s.fall });
   const scene = lacScene(s.lac, false, m, s.fall);
   const open = !v.hide && s.tip !== 'offen';
@@ -162,16 +165,19 @@ export function drawMutant(v: PanelView, r: Rect, s: { fall: Mutation; lac: bool
   label(v, cond, ix, yy + 7, { size: fit(v, cond, 12.5, iw), color: v.th.muted });
   yy += 18;
   const q = v.tr('mutAsk');
-  label(v, q, ix, yy + 9, { size: fit(v, q, 15, iw, 700), weight: 700 });
-  yy += 22;
-  const bw = Math.min(230, (iw - 8) / 2);
+  if (beside) yy += paragraph(v, q, ix, yy, iw, { size: 14, weight: 700, maxH: 40 }) + 6;
+  else {
+    label(v, q, ix, yy + 9, { size: fit(v, q, 15, iw, 700), weight: 700 });
+    yy += 22;
+  }
+  const bw = beside ? iw : Math.min(230, (iw - 8) / 2);
   (['ja', 'nein'] as const).forEach((t, i) => {
-    const b: Rect = { x: ix + i * (bw + 8), y: yy, w: bw, h: 34 };
+    const b: Rect = beside ? { x: ix, y: yy + i * 38, w: bw, h: 34 } : { x: ix + i * (bw + 8), y: yy, w: bw, h: 34 };
     const text = v.tr(t === 'ja' ? 'yes' : 'no');
     chip(v, b, text, s.tip === t, v.th.series[0]!, 14);
     v.hit(`tipp_${t}`, b, text);
   });
-  yy += 40;
+  yy += beside ? 80 : 40;
   if (!open) {
     paragraph(v, v.tr(`md_${s.fall}`), ix, yy, iw, { size: 13.5, maxH: info.y + info.h - yy - 4 });
     return;
