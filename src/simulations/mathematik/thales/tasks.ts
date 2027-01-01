@@ -225,7 +225,7 @@ const builders: Record<TaskType, (r: Rnd) => Built> = {
   inscribed: (r) => {
     const m = pick(r, [60, 70, 84, 90, 100, 110, 120, 130]);
     return {
-      question: T(`A, B und C liegen auf einem Kreis um M. Der Winkel AMB ist ${m}°. Wie groß ist der Winkel bei C?`, `A, B and C lie on a circle around M. The angle AMB is ${m}°. How big is the angle at C?`),
+      question: T(`A, B und C liegen auf einem Kreis um M, C auf dem größeren Bogen. Der Winkel AMB ist ${m}°. Wie groß ist der Winkel bei C?`, `A, B and C lie on a circle around M, C on the larger arc. The angle AMB is ${m}°. How big is the angle at C?`),
       answer: m / 2,
       tolerance: 0.001,
       unit: DEGREE,
