@@ -25,7 +25,7 @@ const ROUND = 36;
 export default defineSimulation({
   id: 'herz-kreislauf',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
-  images: { body: 'koerper.webp', cuff: 'blutdruckmessgeraet.webp', cells: 'blutkoerperchen.webp' },
+  images: { body: 'koerper.webp', cuff: 'blutdruckmessgeraet.webp', cells: 'blutkoerperchen.webp', stethoscope: 'stethoskop.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
   params: [
