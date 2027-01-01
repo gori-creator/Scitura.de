@@ -251,8 +251,9 @@
                 "de": "Wirbellose, Wirbeltiere und Blütenpflanzen vergleichen; Aufbau eines Bestimmungsschlüssels.",
                 "en": "Comparing invertebrates, vertebrates and flowering plants; how an identification key is built."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "2.2",
@@ -265,7 +266,8 @@
                 "en": "Foliage leaf, transport, photosynthesis and respiration as word equations; experiments on environmental factors."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             },
             {
@@ -280,7 +282,8 @@
               },
               "simulations": [
                 "nahrungsnetz",
-                "oekologische-nische"
+                "oekologische-nische",
+                "biodiversitaet"
               ]
             }
           ]
@@ -306,8 +309,9 @@
                 "de": "Folgen menschlicher Eingriffe, Schutzgebiete und Ausbau erneuerbarer Energien bewerten.",
                 "en": "Assessing the effects of human intervention, protected areas and the expansion of renewable energy."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "3.2",
@@ -734,7 +738,8 @@
                 "en": "Fine structure of chloroplast and mitochondrion, abiotic influences, material and energy balances."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             },
             {
@@ -788,8 +793,9 @@
                 "de": "Chemiosmose, Elektronentransportkette, Teilschritte und Bilanz der Zellatmung. Im Leistungskurs zusätzlich: Modell der Atmungskette, Gärungen.",
                 "en": "Chemiosmosis, electron transport chain, stages and balance of respiration. Advanced course additionally: model of the respiratory chain, fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "Q1.2",
@@ -913,8 +919,9 @@
                 "de": "Treibhauseffekt, Ökosystemmanagement und Biodiversität. Im Leistungskurs zusätzlich: hormonartig wirkende Stoffe, ökologischer Fußabdruck.",
                 "en": "Greenhouse effect, ecosystem management and biodiversity. Advanced course additionally: hormone-like substances, ecological footprint."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },

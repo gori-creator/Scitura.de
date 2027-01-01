@@ -228,7 +228,8 @@
                 "en": "Photosynthesis and respiration in simplified word equations, photosynthesis experiments. Optional: fermentation."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             }
           ]
@@ -282,8 +283,9 @@
                 "de": "Ernährung, Umwelt und Klima, ökologischer Fußabdruck, Folgen des Klimawandels und Schutz der Artenvielfalt.",
                 "en": "Diet, environment and climate, ecological footprint, effects of climate change and protecting biodiversity."
               },
-              "simulations": [],
-              "luecke": "Klimawandel und Lebewesen"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },
@@ -568,8 +570,9 @@
                 "de": "Mitochondrium, Stoff- und Energiebilanz der Zellatmung. Auf erhöhtem Niveau zusätzlich: Modell der Atmungskette, Gärungen.",
                 "en": "Mitochondrion, material and energy balance of respiration. Advanced level additionally: model of the respiratory chain, fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },
@@ -690,8 +693,9 @@
                 "de": "Treibhauseffekt, Ökosystemmanagement und Renaturierung. Auf erhöhtem Niveau zusätzlich: ökologischer Fußabdruck, hormonartige Stoffe.",
                 "en": "Greenhouse effect, ecosystem management and restoration. Advanced level additionally: ecological footprint, hormone-like substances."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },

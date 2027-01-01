@@ -91,6 +91,24 @@ export const biologie: Subject = {
             ),
           },
         ]),
+        topic('zellatmung', L('Zellatmung und Gärung', 'Cellular respiration and fermentation'), [
+          // Nr. 28
+          {
+            id: 'zellatmung',
+            status: 'ready',
+            slug: L('zellatmung-und-gaerung', 'cellular-respiration-and-fermentation'),
+            title: L('Zellatmung und Gärung', 'Cellular respiration and fermentation'),
+            summary: L(
+              'Verfolge ein Zuckermolekül durch das Mitochondrium, zähle das ATP und drehe der Atmungskette den Sauerstoff ab. Mit Hefeversuch, Muskeln beim Sport und Aufgaben auf zwei Niveaus.',
+              'Follow a sugar molecule through the mitochondrion, count the ATP and cut off the oxygen supply of the respiratory chain. With a yeast experiment, muscles during sport and tasks on two levels.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Zellatmung', 'Gärung', 'Dissimilation', 'Mitochondrium', 'Glykolyse', 'Pyruvat', 'oxidative Decarboxylierung', 'Citratzyklus', 'Atmungskette', 'ATP', 'NADH', 'FADH₂', 'ATP-Synthase', 'Protonengradient', 'Entkoppler', 'Milchsäuregärung', 'alkoholische Gärung', 'Hefe', 'Lactat', 'Ethanol', 'Sport', 'anaerob', 'aerob'],
+              ['cellular respiration', 'fermentation', 'catabolism', 'mitochondrion', 'glycolysis', 'pyruvate', 'oxidative decarboxylation', 'citric acid cycle', 'Krebs cycle', 'respiratory chain', 'electron transport chain', 'ATP', 'NADH', 'FADH₂', 'ATP synthase', 'proton gradient', 'uncoupler', 'lactic acid fermentation', 'alcoholic fermentation', 'yeast', 'lactate', 'ethanol', 'sport', 'anaerobic', 'aerobic'],
+            ),
+          },
+        ]),
         topic('enzyme', L('Enzyme', 'Enzymes'), [
           // Nr. 3
           {
@@ -458,6 +476,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Nahrungsnetz', 'Nahrungskette', 'Produzent', 'Konsument', 'Destruent', 'Ernährungsstufe', 'Trophieebene', 'Energiefluss', 'Stoffkreislauf', 'Energiepyramide', 'Biomassepyramide', 'Zahlenpyramide', 'Ökosystem', 'Wald', 'See', 'Wiese', 'Räuber', 'Beute', 'Ökologie'],
               ['food web', 'food chain', 'producer', 'consumer', 'decomposer', 'trophic level', 'energy flow', 'matter cycle', 'pyramid of energy', 'pyramid of biomass', 'pyramid of numbers', 'ecosystem', 'forest', 'lake', 'meadow', 'predator', 'prey', 'ecology'],
+            ),
+          },
+          // Nr. 29
+          {
+            id: 'biodiversitaet',
+            status: 'ready',
+            slug: L('artenvielfalt-naturschutz', 'biodiversity-conservation'),
+            title: L('Artenvielfalt und Naturschutz', 'Biodiversity and conservation'),
+            summary: L(
+              'Zähle Arten auf Probeflächen, vergleiche die Vielfalt, verbinde Teiche durch Tunnel, prüfe eingeführte Arten und plane Naturschutz mit wenigen Punkten. Mit Aufgaben auf zwei Niveaus.',
+              'Count species on sample plots, compare diversity, link ponds by tunnels, examine introduced species and plan conservation with a few points. With tasks on two levels.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Artenvielfalt', 'Biodiversität', 'biologische Vielfalt', 'Naturschutz', 'Artenschutz', 'Biotopverbund', 'Shannon-Index', 'Evenness', 'Probefläche', 'Arten-Areal-Beziehung', 'Aussterben', 'Neobiota', 'Neophyten', 'Neozoen', 'invasive Arten', 'Waschbär', 'Springkraut', 'Blühstreifen', 'Hecke', 'Nachhaltigkeit', 'Ökosystemmanagement'],
+              ['biodiversity', 'species richness', 'conservation', 'species protection', 'habitat corridor', 'Shannon index', 'evenness', 'sample plot', 'quadrat', 'species-area relationship', 'extinction', 'alien species', 'neophytes', 'neozoa', 'invasive species', 'raccoon', 'Himalayan balsam', 'flower strip', 'hedge', 'sustainability', 'ecosystem management'],
             ),
           },
           // Nr. 23

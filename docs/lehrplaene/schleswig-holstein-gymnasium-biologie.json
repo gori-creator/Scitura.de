@@ -100,8 +100,9 @@
                 "de": "Abbau energiereicher Stoffe zur Energiegewinnung.",
                 "en": "Breaking down energy-rich substances to release energy."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "A1.6",
@@ -390,8 +391,9 @@
                 "de": "Heimische Arten kennen und Vielfalt schützen.",
                 "en": "Knowing native species and protecting diversity."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "A4.4",
@@ -495,8 +497,9 @@
             "de": "Nachhaltigkeitsziele, Naturschutz und Klimafolgen vertiefen.",
             "en": "Sustainability goals, conservation and climate impacts in depth."
           },
-          "simulations": [],
-          "luecke": "Biodiversität und Naturschutz"
+          "simulations": [
+            "biodiversitaet"
+          ]
         },
         {
           "code": "B4",
@@ -677,8 +680,9 @@
                 "de": "Mitochondrium, Teilschritte mit Bilanzen, alkoholische und Milchsäuregärung.",
                 "en": "Mitochondrion, stages with balances, alcoholic and lactic fermentation."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             }
           ]
         },
@@ -799,8 +803,9 @@
                 "de": "Treibhauseffekt, Ökosystemmanagement, hormonartige Stoffe, Fußabdruck und Arterfassung.",
                 "en": "Greenhouse effect, ecosystem management, endocrine disruptors, footprint and species surveys."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         },

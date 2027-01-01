@@ -10,6 +10,8 @@
  * - `organelles`: Zellorganellen als Schnittbilder
  * - `genetic-code`: Basenpaarung, Transkription, Translation, genetischer Code
  * - `genetic-draw`: Chromosomen (auch mit Crossing-over) und Nukleotide
+ * - `parts`: Fotos und Schilder, Karten nebeneinander, Balken mit Wert
+ * - `tasks`, `stage`: Übungsaufgaben und fertige Bühne (Tippen, Ziehen, Übungsansicht)
  *
  * Weitere Bausteine entstehen mit der ersten Simulation, die sie braucht. Kugeln und
  * Teilchen (`drawSphere`, `ParticleBox`) kommen aus `sim-core/chem`.
@@ -22,3 +24,6 @@ export * from './signals';
 export * from './organelles';
 export * from './genetic-code';
 export * from './genetic-draw';
+export * from './parts';
+export * from './tasks';
+export * from './stage';

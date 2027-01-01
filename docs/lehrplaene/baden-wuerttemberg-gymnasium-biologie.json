@@ -317,7 +317,8 @@
                 "en": "Photosynthesis experiments; both processes as word equations and their importance."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "zellatmung"
               ]
             }
           ]
@@ -658,8 +659,9 @@
                 "de": "Neobiota, Artenschutz und nachhaltiges Handeln lokal und global.",
                 "en": "Invasive species, species conservation and sustainable action locally and globally."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             }
           ]
         }
@@ -725,8 +727,9 @@
             "de": "Fotosynthese und Zellatmung mit Summenformeln, Teilschritte in den Reaktionsräumen und ATP als Energieüberträger.",
             "en": "Photosynthesis and respiration with molecular equations, partial steps in their compartments and ATP as energy carrier."
           },
-          "simulations": [],
-          "luecke": "Zellatmung"
+          "simulations": [
+            "zellatmung"
+          ]
         },
         {
           "code": "3.4.2",
@@ -995,8 +998,9 @@
                 "de": "Vielfalt von Genen, Arten und Ökosystemen und die Verantwortung für ihren Erhalt.",
                 "en": "Diversity of genes, species and ecosystems and responsibility for conserving it."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "3.4.6.5",

@@ -151,7 +151,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1.2",
               title: L("Fotosynthese und Zellatmung", "Photosynthesis and cellular respiration"),
               summary: L("Versuche zur Fotosynthese; beide Prozesse als Wortgleichungen und ihre Bedeutung.", "Photosynthesis experiments; both processes as word equations and their importance."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "zellatmung"],
             },
           ],
         },
@@ -303,6 +303,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.3.3.4",
               title: L("Nachhaltigkeit und Biodiversität", "Sustainability and biodiversity"),
               summary: L("Neobiota, Artenschutz und nachhaltiges Handeln lokal und global.", "Invasive species, species conservation and sustainable action locally and globally."),
+              simulations: ["biodiversitaet"],
             },
           ],
         },
@@ -337,6 +338,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           code: "3.5.1.3",
           title: L("Stoffwechselprozesse (nur Leistungsfach)", "Metabolic processes (advanced course only)"),
           summary: L("Fotosynthese und Zellatmung mit Summenformeln, Teilschritte in den Reaktionsräumen und ATP als Energieüberträger.", "Photosynthesis and respiration with molecular equations, partial steps in their compartments and ATP as energy carrier."),
+          simulations: ["zellatmung"],
         },
         {
           code: "3.4.2",
@@ -455,6 +457,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.4.6.4",
               title: L("Biodiversität und Nachhaltigkeit", "Biodiversity and sustainability"),
               summary: L("Vielfalt von Genen, Arten und Ökosystemen und die Verantwortung für ihren Erhalt.", "Diversity of genes, species and ecosystems and responsibility for conserving it."),
+              simulations: ["biodiversitaet"],
             },
             {
               code: "3.4.6.5",

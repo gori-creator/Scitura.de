@@ -8928,3 +8928,48 @@ Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 191.
 ## Titelbilder Biologie und Informatik (Pakete P23 bis P36)
 
 96 Titelbilder unter `src/assets/vorschau/<id>.webp` (1280 × 720, deckend), Ersatz bleibt jeweils `thumb.svg`. Der vollständige Prompt steht je Bild in `docs/bilder-pakete/P23.md` bis `P36.md`. Wegen fachlicher Fehler nicht eingebaut und in `P51.md` neu bestellt: `auge`, `meiose`, `mendel`, `mitose`, `proteinbiosynthese`, `verwandtschaft`, `lineare-regression`, `vigenere`.
+## Biologie: Zellatmung und Gärung (`zellatmung`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 222.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `zellatmung` | `rider` | `src/assets/sims/zellatmung/radfahrer.webp` (aus `leistung/radfahrer.webp`) | 512 × 384 | Muskeln beim Sport | gezeichnete Landschaft ohne Rad |
+| `zellatmung` | `bread` | `src/assets/sims/zellatmung/brot.webp` (aus `enzyme/brot.webp`) | 384 × 384 | alkoholische Gärung | Text ohne Bild |
+| `zellatmung` | `milk` | `src/assets/sims/zellatmung/milch.webp` (aus `enzyme/milch.webp`) | 384 × 384 | Milchsäuregärung | Text ohne Bild |
+| `zellatmung` | `bench` | `src/assets/sims/zellatmung/labortisch.webp` (aus `enzyme/labortisch.webp`) | 1600 × 1000 | Hintergrund Hefeversuch | gezeichneter Verlauf |
+| `zellatmung` | `therm` | `src/assets/sims/zellatmung/thermometer.webp` (aus `kalorimetrie/thermometer.webp`) | 200 × 1410 | Thermometer im Wasserbad | gezeichnetes Thermometer |
+
+## Biologie: Artenvielfalt und Naturschutz (`biodiversitaet`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 223.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `biodiversitaet` | `amsel` | `src/assets/sims/biodiversitaet/amsel.webp` (aus `artbildung/amsel.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `blaumeise` | `src/assets/sims/biodiversitaet/blaumeise.webp` (aus `nahrungsnetz/blaumeise.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `boden` | `src/assets/sims/biodiversitaet/boden.webp` (aus `raeuber-beute/wiese.webp`) | 900 × 900 | Boden der Wiese beim Zählen und Vergleichen | grüne Fläche |
+| `biodiversitaet` | `eiche` | `src/assets/sims/biodiversitaet/eiche.webp` (aus `nahrungsnetz/eiche.webp`) | 384 × 384 | alte Bäume beim Planen | gezeichneter Baum |
+| `biodiversitaet` | `feldhase` | `src/assets/sims/biodiversitaet/feldhase.webp` (aus `raeuber-beute/feldhase.webp`) | 512 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `feldmaus` | `src/assets/sims/biodiversitaet/feldmaus.webp` (aus `nahrungsnetz/feldmaus.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `fledermaus` | `src/assets/sims/biodiversitaet/fledermaus.webp` (aus `verwandtschaft/fledermaus.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `fuchs` | `src/assets/sims/biodiversitaet/fuchs.webp` (aus `nahrungsnetz/fuchs.webp`) | 384 × 384 | Tier im Wald | gezeichneter Umriss |
+| `biodiversitaet` | `graeser` | `src/assets/sims/biodiversitaet/graeser.webp` (aus `nahrungsnetz/graeser.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichnetes Blatt |
+| `biodiversitaet` | `grasfrosch` | `src/assets/sims/biodiversitaet/grasfrosch.webp` (aus `verwandtschaft/grasfrosch.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `heuschrecke` | `src/assets/sims/biodiversitaet/heuschrecke.webp` (aus `nahrungsnetz/heuschrecke.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `honigbiene` | `src/assets/sims/biodiversitaet/honigbiene.webp` (aus `bluetenpflanzen/honigbiene.webp`) | 768 × 512 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `kartoffel` | `src/assets/sims/biodiversitaet/kartoffel.webp` (aus `enzyme/kartoffel.webp`) | 384 × 384 | eingeführte Art | gezeichnete Knolle |
+| `biodiversitaet` | `klee` | `src/assets/sims/biodiversitaet/klee.webp` (aus `nahrungsnetz/klee.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichnetes Blatt |
+| `biodiversitaet` | `loewenzahn` | `src/assets/sims/biodiversitaet/loewenzahn.webp` (aus `bluetenpflanzen/loewenzahn.webp`) | 512 × 512 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichnetes Blatt |
+| `biodiversitaet` | `pilze` | `src/assets/sims/biodiversitaet/pilze.webp` (aus `nahrungsnetz/pilze.webp`) | 384 × 384 | Art im Wald | gezeichnetes Blatt |
+| `biodiversitaet` | `reh` | `src/assets/sims/biodiversitaet/reh.webp` (aus `nahrungsnetz/reh.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `schilf` | `src/assets/sims/biodiversitaet/schilf.webp` (aus `nahrungsnetz/schilf.webp`) | 384 × 384 | Ufer des Tümpels beim Planen | nichts |
+| `biodiversitaet` | `schmetterling` | `src/assets/sims/biodiversitaet/schmetterling.webp` (aus `verwandtschaft/schmetterling.webp`) | 735 × 478 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `schnecke` | `src/assets/sims/biodiversitaet/schnecke.webp` (aus `nahrungsnetz/schnecke.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `sonnenblume` | `src/assets/sims/biodiversitaet/sonnenblume.webp` (aus `farben/sonnenblume.webp`) | 384 × 768 | eingeführte Art | gezeichnete Blume |
+| `biodiversitaet` | `spinne` | `src/assets/sims/biodiversitaet/spinne.webp` (aus `nahrungsnetz/spinne.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `storch` | `src/assets/sims/biodiversitaet/storch.webp` (aus `nahrungsnetz/storch.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `wald` | `src/assets/sims/biodiversitaet/wald.webp` (aus `nahrungsnetz/wald.webp`) | 480 × 320 | Waldrest in der Ansicht Fläche | grüne Fläche |
+| `biodiversitaet` | `waldkauz` | `src/assets/sims/biodiversitaet/waldkauz.webp` (aus `nahrungsnetz/waldkauz.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `weizenaehren` | `src/assets/sims/biodiversitaet/weizenaehren.webp` (aus `lineare-optimierung/weizenaehren.webp`) | 256 × 512 | Weizenfeld beim Zählen | gezeichnetes Blatt |
+| `biodiversitaet` | `zauneidechse` | `src/assets/sims/biodiversitaet/zauneidechse.webp` (aus `oekologische-nische/zauneidechse.webp`) | 800 × 400 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |

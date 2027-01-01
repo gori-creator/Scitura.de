@@ -192,8 +192,9 @@
             "de": "Kennzeichen des Lebendigen, Systematik und Artenkenntnis, Biodiversität.",
             "en": "Characteristics of life, classification and species knowledge, biodiversity."
           },
-          "simulations": [],
-          "luecke": "Bestimmen und Ordnen"
+          "simulations": [
+            "biodiversitaet"
+          ]
         },
         {
           "code": "TF2",
@@ -253,7 +254,8 @@
           },
           "simulations": [
             "nahrungsnetz",
-            "oekologische-nische"
+            "oekologische-nische",
+            "biodiversitaet"
           ]
         },
         {
@@ -296,7 +298,8 @@
           },
           "simulations": [
             "bewegung",
-            "blutzucker"
+            "blutzucker",
+            "zellatmung"
           ]
         },
         {
@@ -453,8 +456,9 @@
                 "de": "ATP-System, Glykolyse bis Atmungskette, Regulation, Bilanz und Gärungen. Im Leistungsfach zusätzlich: gekoppelte Reaktionen und Energiemodell der Atmungskette.",
                 "en": "ATP system, glycolysis to respiratory chain, regulation, balance and fermentation. Advanced course also: coupled reactions and energy model of the respiratory chain."
               },
-              "simulations": [],
-              "luecke": "Zellatmung"
+              "simulations": [
+                "zellatmung"
+              ]
             },
             {
               "code": "LT1.W",
@@ -699,8 +703,9 @@
                 "de": "Treibhauseffekt, Landnutzung, Bevölkerungswachstum, ökologischer Fußabdruck und Ökosystemmanagement. Im Leistungsfach zusätzlich: Umweltgifte und Naturschutz.",
                 "en": "Greenhouse effect, land use, population growth, ecological footprint and ecosystem management. Advanced course also: environmental toxins and conservation."
               },
-              "simulations": [],
-              "luecke": "Biodiversität und Naturschutz"
+              "simulations": [
+                "biodiversitaet"
+              ]
             },
             {
               "code": "LT4.4",
