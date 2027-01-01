@@ -40,6 +40,25 @@ $$
 
 Where does the parabola $f(x) = ax^2 + bx + c$ meet the line $y = mx + n$? Setting them equal gives the quadratic equation $ax^2 + (b - m)x + (c - n) = 0$. Its discriminant decides: positive – two points of intersection (**secant**), zero – one point of contact (**tangent**), negative – no common point (the line **misses** the parabola). Example: $x^2 = x + 2$ leads to $x^2 - x - 2 = 0$ with $x_1 = -1$, $x_2 = 2$.
 
+### Why to the right?
+
+A square is smallest when the bracket is zero. For $(x - 3)^2$ this happens at $x = 3$. In the table of values the zero therefore moves three columns to the right, and the vertex moves with it. Then $a$ enlarges or shrinks every value, and $e$ is added at the end.
+
+### Middle and distance
+
+All methods work out the same two things: the **middle** between the zeros and the **distance** from there. The $pq$ formula shows both directly:
+
+$$
+x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}
+$$
+
+The middle is $-\frac{p}{2}$, the distance is the square root. If the number under the root is negative, there is no zero.
+
+### Parabolas in everyday life
+
+- **Bridge arch:** the arch stays the same, but the equation depends on the origin. With the origin on the ground in the middle, the vertex form is convenient: $y = -a x^2 + h$. With the origin at the left foot, the factored form fits: $y = -a\,x\,(x - w)$.
+- **Braking distance:** it grows with the square of the speed. Twice the speed means four times the braking distance. The distance during the reaction time only grows in proportion. The simulation uses 1 s reaction time and steady braking (dry $8$, wet $5$, snow $2\ \mathrm{m/s^2}$). These are round example values; real braking distances depend on tyres, road and car.
+
 ## Explore
 
 1. Change only $a$ – also to negative values. Compare with the dashed standard parabola. [a = 2](?a=2) [a = −0.5](?a=-0.5)
@@ -50,6 +69,11 @@ Where does the parabola $f(x) = ax^2 + bx + c$ meet the line $y = mx + n$? Setti
 6. **Parabola and line:** drag the two points of the line. Set up a tangent: when is there exactly one common point? [Secant](?mode=line&a=1&d=0&e=0&m=1&n=2) · [Tangent](?mode=line&a=1&d=0&e=0&m=2&n=-1)
 7. **Throwing a ball:** tap “Throw” and then change the highest point $(d, e)$ and $a$. How far does the ball fly? [Throw](?mode=throw&a=-0.1&d=6&e=5)
 8. **Game:** read off the vertex and the stretch factor of the orange parabola and copy it. [Match the parabola](?mode=match&q=1&a=1&d=0&e=0)
+9. **Shifting:** go through the four steps and look for the zero in each row of the table. Which way does it move? [Why to the right?](?mode=shift&a=1&d=3&e=0&vs=2) · [All three changes](?mode=shift&a=0.5&d=-2&e=-3&vs=4)
+10. **Calculating zeros:** solve the same equation with all three methods. Where do the middle and the distance appear? [pq formula](?mode=zeros&zs=4) · [Completing the square](?mode=zeros&gl=2&ve=complete&zs=3) · [No solution](?mode=zeros&gl=4&zs=4)
+11. **Bridge arch:** change the origin. What changes about the arch, what about the equation? [Middle](?mode=arch) · [Left foot](?mode=arch&or=foot&bw=100&bh=25&bx=70)
+12. **Braking distance:** estimate first, then tap “Brake”. The upper car drives at half the speed. [100 km/h](?mode=brake) · [Snow](?mode=brake&bv=50&gr=snow)
+13. **Practice:** exercises at two levels, with worked solutions. [Basic level](?mode=train&an=1) · [Advanced level](?mode=train&nv=2&an=1)
 
 ## Exercises
 
@@ -118,11 +142,47 @@ $x^2 = x + 2 \iff x^2 - x - 2 = 0 \iff (x + 1)(x - 2) = 0$: $S_1(-1, 1)$, $S_2(2
 
 </details>
 
+### Exercise 6: Zeros with the pq formula
+
+Solve $x^2 - 2x - 3 = 0$ on paper. Write down the middle and the distance. [Load exercise](?mode=zeros&gl=1&zs=1&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$p = -2$, $q = -3$: $x = 1 \pm \sqrt{1 + 3} = 1 \pm 2$. The middle is 1 and the distance is 2, so $x_1 = -1$ and $x_2 = 3$. [Show the working](?mode=zeros&gl=1&zs=4)
+
+</details>
+
+### Exercise 7: A support for the bridge
+
+An arch is 60 m wide and 20 m high. The roadway is 3 m above the highest point. How long is the support 12 m from the left foot? [Load exercise](?mode=arch&bw=60&bh=20&bx=12&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+Origin in the middle: $a = 20 \div 30^2 = \frac{1}{45}$, the place is $x = -18$. Height of the arch: $y = -\frac{18^2}{45} + 20 = 12.8$ m. The roadway is at a height of 23 m, so the support is $10.2$ m long. [Show in the simulation](?mode=arch&bw=60&bh=20&bx=12)
+
+</details>
+
+### Exercise 8: Twice the speed
+
+From 50 km/h a car needs a braking distance of about 12 m on a dry road. How long is it from 100 km/h? And the reaction distance? [Load exercise](?mode=brake&bv=100&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+Four times as long: about 48 m. The reaction distance only doubles, from about 14 m to about 28 m. [Show in the simulation](?mode=brake&bv=100)
+
+</details>
+
 ## Ideas for the classroom
 
 - **Use:** introducing the vertex form (grade 9), linking the different forms, preparing the quadratic formula.
 - **Throwing a ball as a starter:** first let the ball be thrown, then ask: what do $d$, $e$ and the sign of $a$ mean? The highest point and the landing point appear in the picture when **Zeros** is switched on.
 - **Game “Match the parabola”:** the parabolas are numbered; the same number means the same parabola. Good practice for reading the stretch factor via “1 to the right, $a$ up”.
+- **Comparing methods:** three groups solve the same equation with different methods. On the board, everyone marks the middle and the distance.
+- **Modelling with the bridge arch:** groups choose different origins and compare their equations. The same height of the arch means both models are right.
+- **Estimating the braking distance:** let students estimate how much longer it is at twice the speed, then tap “Brake”.
 - **Common stumbling blocks:**
   - The sign of $d$ is misread: $(x + 2)^2$ shifts to the **left**.
   - "Stretched" is confused with "wider". The dashed comparison with the standard parabola helps.

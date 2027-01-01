@@ -493,6 +493,8 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Extremwertaufgaben | `metal` | `src/assets/sims/extremwert-parabel/blech.webp` (ersetzt, schon in BILDER.md) | 1536 × 512 | deckend |
 | Parabel durch drei Punkte | `ball` | `src/assets/sims/parabel-drei-punkte/ball.webp` | 255 × 256 | transparent |
 | Parabel durch drei Punkte | `river` | `src/assets/sims/parabel-drei-punkte/fluss.webp` | 2400 × 1187 | deckend |
+| Quadratische Funktion | `bus` | `src/assets/sims/quadratische-funktion/bus.webp` (verkleinert aus `brennstoffzelle/wasserstoff-bus.webp`, Prompt siehe dort) | 560 × 170 | transparent |
+| Quadratische Funktion | `car` | `src/assets/sims/quadratische-funktion/auto.webp` (aus `sekante-tangente/auto.webp`, Prompt siehe dort) | 734 × 359 | transparent |
 | LGS grafisch lösen | `phone` | `src/assets/sims/lgs-grafisch/handy.webp` | 265 × 565 | transparent |
 | Einfacher Stromkreis | `clamp` | `src/assets/sims/einfacher-stromkreis/krokodilklemme.webp` | 1600 × 310 | transparent |
 | Einfacher Stromkreis | `clip` | `src/assets/sims/einfacher-stromkreis/bueroklammer.webp` | 1600 × 354 | transparent |
