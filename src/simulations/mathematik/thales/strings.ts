@@ -14,7 +14,7 @@ export const STRINGS = {
     stepOf: 'Schritt {k} von {n}',
     pr1T: 'Behauptung', pr1: 'C liegt auf dem Kreis über [AB]. Dann ist der Winkel γ bei C ein rechter Winkel. Warum? Tippe auf „Weiter“.',
     pr2T: 'Drei gleich lange Strecken', pr2: 'Zeichne die Strecke von M nach C. MA, MB und MC sind alle Radien des Kreises – also gleich lang.',
-    pr3T: 'Zwei gleichschenklige Dreiecke', pr3: 'Die Strecke MC teilt ABC in zwei Dreiecke: AMC und MBC. Beide haben zwei gleich lange Seiten (je zwei Radien).',
+    pr3T: 'Gleichschenklige Dreiecke', pr3: 'Die Strecke MC teilt ABC in zwei Dreiecke: AMC und MBC. Beide haben zwei gleich lange Seiten (je zwei Radien).',
     pr4T: 'Basiswinkel', pr4: 'In einem gleichschenkligen Dreieck sind die Basiswinkel gleich groß. Darum taucht α auch bei C auf, und β ebenso. Also ist γ = α + β.',
     pr5T: 'Winkelsumme', pr5: 'Im Dreieck ABC gilt α + β + γ = 180°. Mit γ = α + β wird daraus γ + γ = 180°, also γ = 90°. Das gilt für jede Lage von C – zieh C und probiere es aus.',
     tg1T: 'Aufgabe', tg1: 'Gegeben sind ein Kreis k um O und ein Punkt P außerhalb. Gesucht sind die Geraden durch P, die k nur berühren (Tangenten).',
