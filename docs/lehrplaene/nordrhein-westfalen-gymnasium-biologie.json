@@ -73,8 +73,9 @@
                 "de": "Wild- und Nutztiere vergleichen, Haltungsformen und Tierschutz bewerten.",
                 "en": "Comparing wild and farm animals, judging husbandry systems and animal welfare."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "IF1.4",

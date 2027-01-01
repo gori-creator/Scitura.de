@@ -72,7 +72,8 @@
             "en": "Body form, behaviour, descent of the dog, skeleton and organs, teeth and digestion, and reproduction compared."
           },
           "simulations": [
-            "verhalten"
+            "verhalten",
+            "haustiere"
           ]
         },
         {
@@ -222,8 +223,9 @@
             "de": "Artgerechte Haltung von Heim- und Nutztieren und Verantwortung.",
             "en": "Species-appropriate keeping of pets and farm animals, and responsibility."
           },
-          "simulations": [],
-          "luecke": "Haustiere und Abstammung"
+          "simulations": [
+            "haustiere"
+          ]
         }
       ],
       "note": {

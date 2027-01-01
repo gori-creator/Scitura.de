@@ -116,7 +116,8 @@
                 "en": "Shared features and diversity of mammals, types of teeth, keeping pets appropriately."
               },
               "simulations": [
-                "wirbeltiere"
+                "wirbeltiere",
+                "haustiere"
               ]
             },
             {

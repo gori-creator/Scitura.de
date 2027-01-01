@@ -11795,6 +11795,32 @@ Zweig `bilder/r231-<lauf>`, Steckbrief `docs/biologie/steckbriefe/stress-hormone
 
 **Titelbild** `stress-hormone.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a microphone on a small lectern in a bright classroom, next to it a realistic anatomical model of two kidneys with adrenal glands and a stopwatch, warm daylight, no people, no text
 
+## Runde 232 · Biologie: Bilder für `haustiere` · offen (01.01.2027)
+
+Zweig `bilder/r232-<lauf>`, Steckbrief `docs/biologie/steckbriefe/haustiere.md`. Die Fotos 1 bis 6 ersetzen die gezeichneten Schattenrisse gleichen Namens in `src/assets/sims/haustiere/`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „standing, exact side view, head to the right, the whole animal visible, feet at the lower edge, filling about 95 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no people, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `wolf.webp` | 512 × 384 | transparent | Wildtier und Haustier | Schattenriss (vorhanden) |
+| 2 | `auerochse.webp` | 512 × 448 | transparent | ebenda | Schattenriss (vorhanden) |
+| 3 | `wildschwein.webp` | 512 × 384 | transparent | ebenda | Schattenriss (vorhanden) |
+| 4 | `bezoarziege.webp` | 448 × 512 | transparent | ebenda | Schattenriss (vorhanden) |
+| 5 | `falbkatze.webp` | 512 × 384 | transparent | ebenda | Schattenriss (vorhanden) |
+| 6 | `wildpferd.webp` | 512 × 448 | transparent | ebenda | Schattenriss (vorhanden) |
+
+**Prompts**
+
+1. > A grey wolf with erect ears, long muzzle, closed mouth and a hanging bushy tail
+2. > A reconstruction of an aurochs bull: very dark brown, pale stripe along the back, tall muscular shoulders, long forward-curving light horns with dark tips, small udderless belly
+3. > A wild boar with dark bristly coat, high shoulders, long straight snout, small tusks and a straight tail with a tuft
+4. > A male bezoar ibex (wild goat, Capra aegagrus) with long scimitar-shaped horns curving backwards, dark beard and brown-grey coat with dark shoulder stripe
+5. > An African wildcat (Felis lybica), sandy grey coat with faint stripes, long legs, hanging tail with dark rings and black tip
+6. > A Przewalski's horse, sandy dun coat, short upright dark mane, pale muzzle, dark lower legs
+
+**Titelbild** `haustiere.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a grey wolf and a brown domestic dog standing side by side on a meadow in profile, warm morning light, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

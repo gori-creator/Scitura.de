@@ -71,12 +71,13 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "NW5.3.1",
               title: L("Haustiere", "Pets"),
               summary: L("Kennzeichen der Säugetiere, Recherche zu einem Haustier und artgerechte Haltung.", "Features of mammals, research on a pet and appropriate husbandry."),
-              simulations: ["wirbeltiere"],
+              simulations: ["wirbeltiere", "haustiere"],
             },
             {
               code: "NW5.3.2",
               title: L("Jäger und Nutztiere", "Predators and farm animals"),
               summary: L("Hund und Katze als Jäger, Rind und Pferd, Züchtung und Folgen der Nutztierhaltung.", "Dogs and cats as hunters, cattle and horses, breeding and effects of livestock farming."),
+              simulations: ["haustiere"],
             },
             {
               code: "NW5.3.3",

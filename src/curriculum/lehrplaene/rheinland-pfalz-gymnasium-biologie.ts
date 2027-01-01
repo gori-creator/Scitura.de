@@ -53,6 +53,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "TF4.2",
               title: L("Nutz- und Haustiere, Züchtung und Schutz", "Domestic animals, breeding and protection"),
               summary: L("Vom Wildtier zum Haustier, artgerechte Haltung und Verantwortung für die Natur.", "From wild animal to pet, species-appropriate keeping and responsibility for nature."),
+              simulations: ["haustiere"],
             },
           ],
         },

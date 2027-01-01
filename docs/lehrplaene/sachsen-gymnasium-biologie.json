@@ -114,8 +114,9 @@
                 "de": "Typische Merkmale, heimische Wildtiere, Haustierrassen und ihre Abstammung, Schutz.",
                 "en": "Typical features, native wild animals, domestic breeds and their ancestry, protection."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "LB6.2",
@@ -199,7 +200,8 @@
             "en": "Options on overwintering strategies, extinct reptiles and species-appropriate keeping."
           },
           "simulations": [
-            "angepasstheit"
+            "angepasstheit",
+            "haustiere"
           ]
         }
       ]

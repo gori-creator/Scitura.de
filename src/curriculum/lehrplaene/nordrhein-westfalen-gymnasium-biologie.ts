@@ -42,6 +42,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF1.3",
               title: L("Züchtung und Nutztierhaltung", "Breeding and livestock farming"),
               summary: L("Wild- und Nutztiere vergleichen, Haltungsformen und Tierschutz bewerten.", "Comparing wild and farm animals, judging husbandry systems and animal welfare."),
+              simulations: ["haustiere"],
             },
             {
               code: "IF1.4",

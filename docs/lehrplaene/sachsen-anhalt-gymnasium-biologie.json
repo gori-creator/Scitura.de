@@ -58,8 +58,9 @@
                 "de": "Bedeutung von Nutztieren und art- und verhaltensgerechte Haltung.",
                 "en": "Importance of farm animals and species-appropriate keeping."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             }
           ]
         },

@@ -138,8 +138,9 @@
                 "de": "Körperbau und Lebensweise von Säugetieren in menschlicher Obhut vergleichen und Haltungsbedingungen bewerten.",
                 "en": "Comparing body structure and way of life of domestic mammals and judging how they are kept."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "3.1.5.3",

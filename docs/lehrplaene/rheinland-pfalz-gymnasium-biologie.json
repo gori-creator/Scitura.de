@@ -97,8 +97,9 @@
                 "de": "Vom Wildtier zum Haustier, artgerechte Haltung und Verantwortung für die Natur.",
                 "en": "From wild animal to pet, species-appropriate keeping and responsibility for nature."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             }
           ]
         },

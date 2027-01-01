@@ -59,7 +59,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "5.6.1",
               title: L("Säugetiere und Haustiere", "Mammals and pets"),
               summary: L("Gemeinsame Merkmale und Vielfalt der Säugetiere, Gebisstypen, artgerechte Haustierhaltung.", "Shared features and diversity of mammals, types of teeth, keeping pets appropriately."),
-              simulations: ["wirbeltiere"],
+              simulations: ["wirbeltiere", "haustiere"],
             },
             {
               code: "5.6.2",

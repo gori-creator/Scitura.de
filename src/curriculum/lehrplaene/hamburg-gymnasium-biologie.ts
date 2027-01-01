@@ -47,6 +47,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "PTL.4",
               title: L("Züchtung – Auslese durch den Menschen", "Breeding – selection by humans"),
               summary: L("Wie gezielte Auslese Arten verändert, etwa beim Hund. Optional: natürliche Auslese.", "How targeted selection changes species, for example dogs. Optional: natural selection."),
+              simulations: ["haustiere"],
             },
           ],
         },

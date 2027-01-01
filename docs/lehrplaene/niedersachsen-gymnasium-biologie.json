@@ -200,8 +200,9 @@
                 "de": "Individuen einer Art unterscheiden sich; Züchtung durch Auswahl geeigneter Varianten.",
                 "en": "Individuals of a species differ; breeding by selecting suitable variants."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "FW7.2",
@@ -254,8 +255,9 @@
                 "de": "Ähnlichkeiten in der Familie und zwischen Haustieren und Wildformen durch gemeinsame Vorfahren.",
                 "en": "Similarities within families and between domestic animals and wild forms due to common ancestors."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "FW8.2",

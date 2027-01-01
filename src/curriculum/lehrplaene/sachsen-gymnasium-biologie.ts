@@ -58,6 +58,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB6.1",
               title: L("Merkmale, Haustiere und Wildtiere", "Features, domestic and wild animals"),
               summary: L("Typische Merkmale, heimische Wildtiere, Haustierrassen und ihre Abstammung, Schutz.", "Typical features, native wild animals, domestic breeds and their ancestry, protection."),
+              simulations: ["haustiere"],
             },
             {
               code: "LB6.2",
@@ -94,7 +95,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "WB",
           title: L("Wahlbereiche: Überwinterung, Saurier, Tierhaltung", "Electives: overwintering, dinosaurs, animal care"),
           summary: L("Wahlthemen zu Überwinterungsstrategien, ausgestorbenen Kriechtieren und artgerechter Haltung.", "Options on overwintering strategies, extinct reptiles and species-appropriate keeping."),
-          simulations: ["angepasstheit"],
+          simulations: ["angepasstheit", "haustiere"],
         },
       ],
     },

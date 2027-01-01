@@ -160,6 +160,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT6 1.4.2",
               title: L("Züchtung, Nutz- und Heimtiere", "Breeding, farm animals and pets"),
               summary: L("Züchtung mit natürlicher Evolution vergleichen und Haltung bewerten.", "Comparing breeding with natural evolution and judging animal husbandry."),
+              simulations: ["haustiere"],
             },
           ],
         },

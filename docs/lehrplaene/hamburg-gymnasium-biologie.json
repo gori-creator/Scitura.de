@@ -83,8 +83,9 @@
                 "de": "Wie gezielte Auslese Arten verändert, etwa beim Hund. Optional: natürliche Auslese.",
                 "en": "How targeted selection changes species, for example dogs. Optional: natural selection."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             }
           ]
         },

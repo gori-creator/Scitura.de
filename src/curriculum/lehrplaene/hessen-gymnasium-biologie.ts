@@ -42,7 +42,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "5.2",
           title: L("Das Lebensbild eines Säugetiers (12 Std.)", "Portrait of a mammal (12 h)"),
           summary: L("Gestalt, Verhalten, Abstammung des Hundes, Skelett und Organe, Gebiss und Verdauung sowie Fortpflanzung im Vergleich.", "Body form, behaviour, descent of the dog, skeleton and organs, teeth and digestion, and reproduction compared."),
-          simulations: ["verhalten"],
+          simulations: ["verhalten", "haustiere"],
         },
         {
           code: "5.3",
@@ -110,6 +110,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "6.5",
           title: L("Haltung und Pflege von Tieren (4 Std.)", "Keeping and caring for animals (4 h)"),
           summary: L("Artgerechte Haltung von Heim- und Nutztieren und Verantwortung.", "Species-appropriate keeping of pets and farm animals, and responsibility."),
+          simulations: ["haustiere"],
         },
       ],
     },

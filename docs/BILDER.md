@@ -9101,3 +9101,25 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. `koerper` 
 | `stress-hormone` | `koerper` | `src/assets/sims/stress-hormone/koerper.webp` (aus `herz-kreislauf/koerper.webp`) | 432 × 630 | Zwei Wege, Organe, Bremse | Name als Text |
 | `stress-hormone` | `mikrofon` | `src/assets/sims/stress-hormone/mikrofon.webp` (aus `parameterkurven/mikrofon.webp`) | 384 × 384 | Auslöser, Übungsaufgaben | Name als Text |
 | `stress-hormone` | `schluessel` | `src/assets/sims/stress-hormone/schluessel.webp` (aus `synchronisation/schluessel.webp`) | 100 × 300 | Übungsaufgabe Empfänger | Name als Text |
+
+## Biologie: Vom Wolf zum Hund: Züchtung (`haustiere`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die sechs Wildtiere sind Schattenrisse aus den eigenen Fotos mit ergänzten Hörnern, Ohren und Schwänzen. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 232.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `haustiere` | `auerochse` | `src/assets/sims/haustiere/auerochse.webp` (aus `Schattenriss, aus rind`) | 375 × 327 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `bezoarziege` | `src/assets/sims/haustiere/bezoarziege.webp` (aus `Schattenriss, aus ziege`) | 408 × 485 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `dackel` | `src/assets/sims/haustiere/dackel.webp` (aus `artbildung/dackel.webp`) | 512 × 384 | Übungsaufgabe Zuchtziele | Name als Text |
+| `haustiere` | `falbkatze` | `src/assets/sims/haustiere/falbkatze.webp` (aus `Schattenriss, aus katze`) | 366 × 251 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `hund-dunkel` | `src/assets/sims/haustiere/hund-dunkel.webp` (aus `verhalten/hund.webp, umgefärbt`) | 384 × 384 | Hunde züchten, Aufgaben | Name als Text |
+| `haustiere` | `hund-hell` | `src/assets/sims/haustiere/hund-hell.webp` (aus `verhalten/hund.webp, umgefärbt`) | 384 × 384 | Hunde züchten, Aufgaben | Name als Text |
+| `haustiere` | `hund` | `src/assets/sims/haustiere/hund.webp` (aus `verhalten/hund.webp`) | 384 × 384 | Hunde züchten, Wildtier und Haustier, Seit wann, Aufgaben | Name als Text |
+| `haustiere` | `katze` | `src/assets/sims/haustiere/katze.webp` (aus `verhalten/katze.webp`) | 384 × 384 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `pferd` | `src/assets/sims/haustiere/pferd.webp` (aus `artbildung/pferd.webp`) | 512 × 384 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `rind` | `src/assets/sims/haustiere/rind.webp` (aus `treibhauseffekt/kuh.webp`) | 384 × 384 | Wildtier und Haustier, Seit wann, Milch | Name als Text |
+| `haustiere` | `schwein` | `src/assets/sims/haustiere/schwein.webp` (aus `fette/schwein.webp`) | 384 × 384 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `wildpferd` | `src/assets/sims/haustiere/wildpferd.webp` (aus `Schattenriss, aus pferd`) | 405 × 365 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `wildschwein` | `src/assets/sims/haustiere/wildschwein.webp` (aus `Schattenriss, aus schwein`) | 381 × 241 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `wolf` | `src/assets/sims/haustiere/wolf.webp` (aus `Schattenriss, aus hund`) | 367 × 287 | Wildtier und Haustier | Name als Text |
+| `haustiere` | `ziege` | `src/assets/sims/haustiere/ziege.webp` (aus `ziegenproblem/ziege.webp`) | 500 × 500 | Wildtier und Haustier | Name als Text |

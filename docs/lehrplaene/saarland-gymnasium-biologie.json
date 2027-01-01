@@ -139,7 +139,8 @@
                 "en": "Features of mammals, research on a pet and appropriate husbandry."
               },
               "simulations": [
-                "wirbeltiere"
+                "wirbeltiere",
+                "haustiere"
               ]
             },
             {
@@ -152,8 +153,9 @@
                 "de": "Hund und Katze als Jäger, Rind und Pferd, Züchtung und Folgen der Nutztierhaltung.",
                 "en": "Dogs and cats as hunters, cattle and horses, breeding and effects of livestock farming."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             },
             {
               "code": "NW5.3.3",

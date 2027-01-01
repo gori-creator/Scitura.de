@@ -73,6 +73,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.5.2",
               title: L("Haus- und Nutztiere", "Pets and farm animals"),
               summary: L("Körperbau und Lebensweise von Säugetieren in menschlicher Obhut vergleichen und Haltungsbedingungen bewerten.", "Comparing body structure and way of life of domestic mammals and judging how they are kept."),
+              simulations: ["haustiere"],
             },
             {
               code: "3.1.5.3",

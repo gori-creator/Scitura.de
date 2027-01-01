@@ -99,6 +99,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW7.1",
               title: L("Variation und Züchtung", "Variation and breeding"),
               summary: L("Individuen einer Art unterscheiden sich; Züchtung durch Auswahl geeigneter Varianten.", "Individuals of a species differ; breeding by selecting suitable variants."),
+              simulations: ["haustiere"],
             },
             {
               code: "FW7.2",
@@ -122,6 +123,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW8.1",
               title: L("Verwandtschaft bei Familie und Haustieren", "Relationships in families and pets"),
               summary: L("Ähnlichkeiten in der Familie und zwischen Haustieren und Wildformen durch gemeinsame Vorfahren.", "Similarities within families and between domestic animals and wild forms due to common ancestors."),
+              simulations: ["haustiere"],
             },
             {
               code: "FW8.2",

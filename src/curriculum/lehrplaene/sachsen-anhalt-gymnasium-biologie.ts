@@ -35,6 +35,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K1.2",
               title: L("Haus- und Nutztiere", "Pets and farm animals"),
               summary: L("Bedeutung von Nutztieren und art- und verhaltensgerechte Haltung.", "Importance of farm animals and species-appropriate keeping."),
+              simulations: ["haustiere"],
             },
           ],
         },

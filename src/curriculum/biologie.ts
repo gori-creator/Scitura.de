@@ -530,6 +530,22 @@ export const biologie: Subject = {
               ['vertebrates', 'classes of vertebrates', 'fish', 'amphibians', 'reptiles', 'birds', 'mammals', 'body covering', 'scales', 'feathers', 'fur', 'gills', 'lungs', 'skin breathing', 'warm-blooded', 'cold-blooded', 'spawn', 'tadpole', 'metamorphosis', 'common frog'],
             ),
           },
+          // Nr. 38
+          {
+            id: 'haustiere',
+            status: 'ready',
+            slug: L('vom-wolf-zum-hund', 'from-wolf-to-dog'),
+            title: L('Vom Wolf zum Hund: Züchtung', 'From wolf to dog: breeding'),
+            summary: L(
+              'Züchte Hunde über zwölf Generationen und beobachte, wie Auslese wirkt. Mit Wildtier und Haustier im Vergleich, Zeitleiste, Eiern und Milch, Haltung von Hennen und Aufgaben.',
+              'Breed dogs over twelve generations and watch how selection works. With wild and domestic animals compared, a timeline, eggs and milk, the keeping of hens and tasks.',
+            ),
+            grades: [5, 7],
+            keywords: L(
+              ['Haustiere', 'Nutztiere', 'Züchtung', 'Auslese', 'Zuchtwahl', 'Hund', 'Wolf', 'Rasse', 'Wildtier', 'Domestikation', 'Auerochse', 'Wildschwein', 'Falbkatze', 'Abstammung', 'Vererbung', 'Variation', 'Hennenhaltung', 'Tierschutz', 'artgerechte Haltung', 'Eier', 'Milch'],
+              ['domestic animals', 'farm animals', 'breeding', 'selection', 'artificial selection', 'dog', 'wolf', 'breed', 'wild animal', 'domestication', 'aurochs', 'wild boar', 'wildcat', 'ancestry', 'heredity', 'variation', 'hen keeping', 'animal welfare', 'appropriate housing', 'eggs', 'milk'],
+            ),
+          },
           // Nr. 35
           {
             id: 'angepasstheit',

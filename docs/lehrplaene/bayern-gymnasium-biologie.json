@@ -335,8 +335,9 @@
                 "de": "Züchtung mit natürlicher Evolution vergleichen und Haltung bewerten.",
                 "en": "Comparing breeding with natural evolution and judging animal husbandry."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "haustiere"
+              ]
             }
           ]
         },

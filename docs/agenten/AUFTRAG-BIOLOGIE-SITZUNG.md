@@ -93,7 +93,7 @@ Es baut Sitzung I. Auswahl: alle Themen ohne Simulation, die mindestens zehn Lä
 | 35 ✓ | `angepasstheit` | Leben im Winter, in der Wüste und im Wasser | 5–13 | 11 | Überwintern, Wärmehaushalt und Körpergröße, Wasser sparen; ohne Zweckdeutung |
 | 36 ✓ | `gehirn-lernen` | Gehirn und Lernen | 7–13 | 11 | Bereiche des Gehirns, Reflex und Reaktion, Gedächtnis, Lernkurve |
 | 37 ✓ | `stress-hormone` | Hormone und Stress | 7–13 | 11 | Schnelle und langsame Stressreaktion, Nerven und Hormone im Vergleich, Regelkreis |
-| 38 | `haustiere` | Vom Wolf zum Hund: Züchtung | 5–7 | 10 | Auslese durch den Menschen über Generationen, Haus- und Wildtier, Haltung |
+| 38 ✓ | `haustiere` | Vom Wolf zum Hund: Züchtung | 5–7 | 10 | Auslese durch den Menschen über Generationen, Haus- und Wildtier, Haltung |
 | 39 | `kennzeichen-lebendiges` | Was lebt? | 5–9 | 10 | Kennzeichen des Lebendigen an Lebewesen, Kerze, Roboter und Samen prüfen |
 
 Titel und Klassenstufen sind Entwürfe. Nächste Themen danach (sechs bis acht Länder): Insekten, Humangenetik und Stammbaum, Ernährung, Reaktionen der Fotosynthese, Epigenetik, Mutation. Verhütung, Sucht und Infektionskrankheiten erst nach Durchsicht durch eine Lehrkraft.
