@@ -647,10 +647,10 @@ Zahlenstrahl, Plättchen, Tabellen und Diagramme zeichnet die Simulation selbst;
 | 1 | `spielchips.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
 | 2 | `geldbeutel.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
 | 3 | `schuldzettel.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
-| 4 | `fensterthermometer.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 4 | `fensterthermometer.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | eingebaut |
 | 5 | `gefrierschrank.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
 | 6 | `tauchmaske.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
-| 7 | `hoehenmesser.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
+| 7 | `hoehenmesser.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | eingebaut |
 | 8 | `sanduhr.webp` | 512 × 384 | transparent | vorzeichenregeln | – | entfällt |
 | 9 | `glasaufzug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
 | 10 | `kontoauszug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | Kopie von `synchronisation/kontoauszug.webp` (Runde 129 Nr. 1) |
@@ -749,9 +749,9 @@ Alle Figuren der Täuschungen zeichnet die Simulation selbst; die Fotos zeigen p
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `tangram.webp` | 512 × 384 | transparent | optische-taeuschungen | hoch | offen |
-| 2 | `porzellanvase.webp` | 512 × 384 | transparent | optische-taeuschungen | hoch | offen |
-| 3 | `eisenbahnschienen.webp` | 512 × 384 | transparent | optische-taeuschungen | hoch | offen |
+| 1 | `tangram.webp` | 512 × 384 | transparent | optische-taeuschungen | hoch | eingebaut |
+| 2 | `porzellanvase.webp` | 512 × 384 | transparent | optische-taeuschungen | hoch | eingebaut |
+| 3 | `eisenbahnschienen.webp` | 512 × 384 | transparent | optische-taeuschungen | hoch | eingebaut |
 | 4 | `fliesen-versetzt.webp` | 512 × 384 | transparent | optische-taeuschungen | mittel | offen |
 | 5 | `zwei-tische.webp` | 512 × 384 | transparent | optische-taeuschungen | mittel | offen |
 | 6 | `optische-taeuschungen.webp` (Titelbild) | 1280 × 720 | deckend | vorschau | hoch | offen |
@@ -836,14 +836,14 @@ Flächen, Höhenlinien und Schaubilder rechnet die Simulation selbst; die Fotos 
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `reliefmodell.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | offen |
-| 2 | `bergpass.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | offen |
-| 3 | `reitsattel.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | offen |
-| 4 | `reisterrassen.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | offen |
-| 5 | `vulkankegel.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | offen |
+| 1 | `reliefmodell.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | eingebaut |
+| 2 | `bergpass.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | eingebaut |
+| 3 | `reitsattel.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | eingebaut |
+| 4 | `reisterrassen.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | eingebaut |
+| 5 | `vulkankegel.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | eingebaut |
 | 6 | `halfpipe.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | offen |
 | 7 | `sandduene.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | offen |
-| 8 | `sattelpavillon.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | offen |
+| 8 | `sattelpavillon.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | eingebaut |
 | 9 | `holzschale.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | offen |
 | 10 | `funktionen-zwei-variablen.png` (Titelbild) | 1600 × 900 | deckend | vorschau | mittel | offen |
 
@@ -870,19 +870,19 @@ Strecken, Konstruktionen, Rechtecke, Fünfecke, Punktmuster und Zahlen zeichnet 
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `nautilus.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
-| 2 | `schneckenhaus.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | offen |
-| 3 | `tempel-parthenon.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
-| 4 | `cheops-pyramide.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
-| 5 | `kiefernzapfen.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
-| 6 | `ananas.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
-| 7 | `gaensebluemchen.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | offen |
-| 8 | `sukkulente.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
+| 1 | `nautilus.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | eingebaut |
+| 2 | `schneckenhaus.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | eingebaut |
+| 3 | `tempel-parthenon.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | eingebaut |
+| 4 | `cheops-pyramide.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | eingebaut |
+| 5 | `kiefernzapfen.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | eingebaut |
+| 6 | `ananas.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | eingebaut |
+| 7 | `gaensebluemchen.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | eingebaut |
+| 8 | `sukkulente.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | eingebaut |
 | 9 | `din-a4-blatt.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | offen |
 | 10 | `bilderrahmen.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
-| 11 | `seestern.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
-| 12 | `apfel-querschnitt.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
-| 13 | `romanesco.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | offen |
+| 11 | `seestern.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | eingebaut |
+| 12 | `apfel-querschnitt.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | eingebaut |
+| 13 | `romanesco.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | eingebaut |
 | 14 | `goldener-schnitt.webp` (Titelbild) | 1280 × 720 | deckend | vorschau | hoch | offen |
 
 ### Wo und warum
@@ -930,17 +930,17 @@ Körper, Netze und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Geg
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `holzkoerper.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
-| 2 | `wuerfelsatz.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
-| 3 | `pyritwuerfel.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
-| 4 | `pyritdodekaeder.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
-| 5 | `fluorit-oktaeder.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
+| 1 | `holzkoerper.webp` | 512 × 384 | transparent | platonische-koerper | hoch | eingebaut |
+| 2 | `wuerfelsatz.webp` | 512 × 384 | transparent | platonische-koerper | hoch | eingebaut |
+| 3 | `pyritwuerfel.webp` | 512 × 384 | transparent | platonische-koerper | hoch | eingebaut |
+| 4 | `pyritdodekaeder.webp` | 512 × 384 | transparent | platonische-koerper | hoch | eingebaut |
+| 5 | `fluorit-oktaeder.webp` | 512 × 384 | transparent | platonische-koerper | hoch | eingebaut |
 | 6 | `teebeutel.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
-| 7 | `virusmodell.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
-| 8 | `kuppel.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
+| 7 | `virusmodell.webp` | 512 × 384 | transparent | platonische-koerper | mittel | eingebaut |
+| 8 | `kuppel.webp` | 512 × 384 | transparent | platonische-koerper | mittel | eingebaut |
 | 9 | `kalender-dodekaeder.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
 | 10 | `papiermodell.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
-| 11 | `methanmodell.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
+| 11 | `methanmodell.webp` | 512 × 384 | transparent | platonische-koerper | mittel | eingebaut |
 | 12 | `tetraederverpackung.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
 | 13 | Titelbild `platonische-koerper` | 1280 × 720 | voll | vorschau | hoch | offen |
 
@@ -1026,15 +1026,15 @@ Diagramme, Fraktale und Küstenlinien rechnet die Simulation selbst; die Fotos z
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `schneeschuhhase.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
-| 2 | `luchs.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 1 | `schneeschuhhase.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | eingebaut |
+| 2 | `luchs.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | eingebaut |
 | 3 | `fuchs.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
-| 4 | `farn.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
-| 5 | `felsenkueste.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
-| 6 | `flussdelta.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 4 | `farn.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | eingebaut |
+| 5 | `felsenkueste.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | eingebaut |
+| 6 | `flussdelta.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | eingebaut |
 | 7 | `blitz.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | Kopie von `minkowski/blitz.webp` (Runde 145 Nr. 2) |
 | 8 | `winterbaum.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | Kopie von `rekursion/winterbaum.webp` (Runde 38 Nr. 11) |
-| 9 | `koralle.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 9 | `koralle.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | eingebaut |
 | 10 | `marienkaefer.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
 | 11 | `hecht.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
 | 12 | `feldstation.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
@@ -1066,18 +1066,18 @@ Zahlzeichen, Ziffern und Bündel zeichnet die Simulation selbst; die Fotos zeige
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `tontafel.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
-| 2 | `papyrus.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 1 | `tontafel.webp` | 512 × 384 | transparent | zahlensysteme | hoch | eingebaut |
+| 2 | `papyrus.webp` | 512 × 384 | transparent | zahlensysteme | hoch | eingebaut |
 | 3 | `pyramiden.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
-| 4 | `triumphbogen.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
-| 5 | `meilenstein.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 4 | `triumphbogen.webp` | 512 × 384 | transparent | zahlensysteme | mittel | eingebaut |
+| 5 | `meilenstein.webp` | 512 × 384 | transparent | zahlensysteme | hoch | eingebaut |
 | 6 | `sonnenuhr.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
-| 7 | `kerbholz.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
-| 8 | `rechenbrett.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 7 | `kerbholz.webp` | 512 × 384 | transparent | zahlensysteme | mittel | eingebaut |
+| 8 | `rechenbrett.webp` | 512 × 384 | transparent | zahlensysteme | mittel | eingebaut |
 | 9 | `eierpalette.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
 | 10 | `flaschenkasten.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
-| 11 | `maya-pyramide.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
-| 12 | `steintafel.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 11 | `maya-pyramide.webp` | 512 × 384 | transparent | zahlensysteme | hoch | eingebaut |
+| 12 | `steintafel.webp` | 512 × 384 | transparent | zahlensysteme | hoch | eingebaut |
 | 13 | `zahlensysteme.webp` (Titelbild) | 1280 × 720 | deckend | vorschau | hoch | offen |
 
 ### Wo und warum
@@ -1346,18 +1346,18 @@ Kurven, Koordinatensysteme, Kreise und Zahlen zeichnet die Simulation selbst; di
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `nautilus.webp` | 512 × 384 | transparent | parameterkurven | hoch | Kopie von `goldener-schnitt/nautilus.webp` (Runde 163 Nr. 1) |
-| 2 | `springbrunnen.webp` | 512 × 384 | transparent | parameterkurven | hoch | offen |
-| 3 | `zeichenschablone.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
-| 4 | `planetengetriebe.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
+| 1 | `nautilus.webp` | 512 × 384 | transparent | parameterkurven | hoch | übernommen aus `goldener-schnitt/nautilus.webp` |
+| 2 | `springbrunnen.webp` | 512 × 384 | transparent | parameterkurven | hoch | eingebaut |
+| 3 | `zeichenschablone.webp` | 512 × 384 | transparent | parameterkurven | mittel | eingebaut |
+| 4 | `planetengetriebe.webp` | 512 × 384 | transparent | parameterkurven | mittel | eingebaut |
 | 5 | `zahnraeder.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
-| 6 | `speichenreflektor.webp` | 512 × 384 | transparent | parameterkurven | hoch | offen |
-| 7 | `radarschirm.webp` | 512 × 384 | transparent | parameterkurven | hoch | offen |
+| 6 | `speichenreflektor.webp` | 512 × 384 | transparent | parameterkurven | hoch | eingebaut |
+| 7 | `radarschirm.webp` | 512 × 384 | transparent | parameterkurven | hoch | eingebaut |
 | 8 | `mikrofon.webp` | 512 × 384 | transparent | parameterkurven | mittel | Kopie von `abtasten/mikrofon.webp` (Runde 63 Nr. 1) |
-| 9 | `tasse-lichtkurve.webp` | 512 × 384 | transparent | parameterkurven | hoch | offen |
+| 9 | `tasse-lichtkurve.webp` | 512 × 384 | transparent | parameterkurven | hoch | eingebaut |
 | 10 | `bluete-vier.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
 | 11 | `gartenschlauch.webp` | 512 × 384 | transparent | parameterkurven | hoch | Kopie von `stroemung/gartenschlauch.webp` (Runde 151 Nr. 1) |
-| 12 | `sandpendel.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
+| 12 | `sandpendel.webp` | 512 × 384 | transparent | parameterkurven | mittel | eingebaut |
 | 13 | `parameterkurven.webp` (Titelbild) | 1280 × 720 | deckend | vorschau | hoch | offen |
 
 ### Wo und warum
@@ -1494,15 +1494,15 @@ Figuren, Diagramme, Streifen, Zahlengeraden und Formeln zeichnet die Simulation 
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `streichhoelzer.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 1 | `streichhoelzer.webp` | 512 × 384 | transparent | folgen-reihen | hoch | eingebaut |
 | 2 | `tischreihe.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
 | 3 | `kinosessel.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
-| 4 | `kegel-aufstellung.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 4 | `kegel-aufstellung.webp` | 512 × 384 | transparent | folgen-reihen | hoch | eingebaut |
 | 5 | `schachbrett-reis.webp` | 512 × 384 | transparent | folgen-reihen | hoch | Kopie von `laufzeit/schachbrett-reis.webp` (Runde 45 Nr. 4) |
 | 6 | `kaninchen.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
-| 7 | `tannenzapfen.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
-| 8 | `romanesco.webp` | 512 × 384 | transparent | folgen-reihen | mittel | Kopie von `goldener-schnitt/romanesco.webp` (Runde 163 Nr. 13) |
-| 9 | `flummi.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 7 | `tannenzapfen.webp` | 512 × 384 | transparent | folgen-reihen | mittel | eingebaut |
+| 8 | `romanesco.webp` | 512 × 384 | transparent | folgen-reihen | mittel | übernommen aus `goldener-schnitt/romanesco.webp` |
+| 9 | `flummi.webp` | 512 × 384 | transparent | folgen-reihen | mittel | eingebaut |
 | 10 | `taschenrechner.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
 | 11 | `muenzglas.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
 | 12 | `bandmass.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
@@ -1557,8 +1557,8 @@ Diagramme, Urnenkugeln, Bäume und Zahlen zeichnet die Simulation selbst; die Fo
 | 4 | `keimschale.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
 | 5 | `bushaltestelle.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
 | 6 | `wartezimmer.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
-| 7 | `lostrommel.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
-| 8 | `messschieber.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+| 7 | `lostrommel.webp` | 512 × 384 | transparent | verteilungen | mittel | eingebaut |
+| 8 | `messschieber.webp` | 512 × 384 | transparent | verteilungen | mittel | eingebaut |
 | 9 | `abfuellanlage.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
 | 10 | `festplatte.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
 | 11 | `rauchmelder.webp` | 512 × 384 | transparent | verteilungen | mittel | Kopie von `klassifikation/rauchmelder.webp` (Runde 123 Nr. 5) |
@@ -1674,14 +1674,14 @@ Koordinatensysteme, Kreise, Geraden und Zahlen zeichnet die Simulation selbst; d
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `mobilfunkmast.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
-| 2 | `steinbogenbruecke.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
-| 3 | `tunnelportal.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
-| 4 | `riesenrad.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 1 | `mobilfunkmast.webp` | 512 × 384 | transparent | kreisgleichung | hoch | eingebaut |
+| 2 | `steinbogenbruecke.webp` | 512 × 384 | transparent | kreisgleichung | hoch | eingebaut |
+| 3 | `tunnelportal.webp` | 512 × 384 | transparent | kreisgleichung | hoch | eingebaut |
+| 4 | `riesenrad.webp` | 512 × 384 | transparent | kreisgleichung | mittel | eingebaut |
 | 5 | `dartscheibe.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
 | 6 | `gymnastikreifen.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
 | 7 | `rasensprenger.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
-| 8 | `seismograph.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 8 | `seismograph.webp` | 512 × 384 | transparent | kreisgleichung | mittel | eingebaut |
 | 9 | `wasserringe.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
 | 10 | `winkelschleifer.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
 | 11 | `wurfhammer.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
@@ -1886,16 +1886,16 @@ Graphen, Flächen, Säulen, Tabellen, Pfeile und das Horn selbst zeichnet die Si
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
 | 1 | `bahngleise.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
-| 2 | `buecherstapel.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 2 | `buecherstapel.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | eingebaut |
 | 3 | `schnecke.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
 | 4 | `sendemast.webp` | 384 × 512 | transparent | uneigentliche-integrale | hoch | offen |
 | 5 | `wippe.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
 | 6 | `kirchenglocke.webp` | 512 × 512 | transparent | uneigentliche-integrale | hoch | offen |
-| 7 | `waldhorn.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 7 | `waldhorn.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | eingebaut |
 | 8 | `farbpinsel.webp` | 384 × 512 | transparent | uneigentliche-integrale | hoch | offen |
 | 9 | `telefon.webp` | 512 × 384 | transparent | uneigentliche-integrale | mittel | Kopie von `netzwerk-adressen/telefon.webp` (Runde 112 Nr. 4) |
 | 10 | `mars.webp` | 512 × 512 | transparent | uneigentliche-integrale | mittel | offen |
-| 11 | `traegerrakete.webp` | 384 × 512 | transparent | uneigentliche-integrale | mittel | offen |
+| 11 | `traegerrakete.webp` | 384 × 512 | transparent | uneigentliche-integrale | mittel | eingebaut |
 | 12 | `blutroehrchen.webp` | 512 × 384 | transparent | uneigentliche-integrale | mittel | offen |
 
 ### Wo und warum
@@ -3026,7 +3026,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 8 | `schichtbild.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
 | 9 | `filament.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
 | 10 | `zahnrad.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
-| 11 | `messschieber.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | Kopie von `verteilungen/messschieber.webp` (Runde 152 Nr. 8) |
+| 11 | `messschieber.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | übernommen aus `verteilungen/messschieber.webp` |
 
 ### Wo und warum
 
@@ -5044,7 +5044,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 2 | `fahrkarten.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
 | 3 | `heizung.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
 | 4 | `rakete.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
-| 5 | `bauplan.webp` | 384 × 384 | transparent | struktogramm | hoch | Kopie von `bauzeichnungen/bauplan.webp` (Runde 161 Nr. 1) |
+| 5 | `bauplan.webp` | 384 × 384 | transparent | struktogramm | hoch | übernommen aus `bauzeichnungen/bauplan.webp` |
 | 6 | `kochbuch.webp` | 384 × 384 | transparent | struktogramm | mittel | Kopie von `sprachmodell/kochbuch.webp` (Runde 126 Nr. 2) |
 | 7 | `waschmaschine.webp` | 384 × 384 | transparent | struktogramm | mittel | übernommen aus `mikrocontroller/waschmaschine.webp` |
 | 8 | `weiche.webp` | 384 × 384 | transparent | struktogramm | mittel | offen |
@@ -6431,7 +6431,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 6 | `gehwegplatten.webp` | 384 × 384 | transparent | rekursion | mittel | offen |
 | 7 | `hanoi-holzspiel.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
 | 8 | `farnwedel.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
-| 9 | `romanesco.webp` | 384 × 384 | transparent | rekursion | hoch | Kopie von `goldener-schnitt/romanesco.webp` (Runde 163 Nr. 13) |
+| 9 | `romanesco.webp` | 384 × 384 | transparent | rekursion | hoch | übernommen aus `goldener-schnitt/romanesco.webp` |
 | 10 | `eiskristall.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
 | 11 | `winterbaum.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
 | 12 | `spieluhr.webp` | 384 × 384 | transparent | rekursion | mittel | offen |
@@ -10979,14 +10979,14 @@ Ausnahme für die Nummern der Möbel (Ansicht von oben): Die Simulation streckt 
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `bauplan.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
-| 2 | `satteldach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
-| 3 | `walmdach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
-| 4 | `pultdach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 1 | `bauplan.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | eingebaut |
+| 2 | `satteldach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | eingebaut |
+| 3 | `walmdach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | eingebaut |
+| 4 | `pultdach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | eingebaut |
 | 5 | `dachziegel.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
-| 6 | `dachstuhl.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
-| 7 | `wuerfelstapel.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
-| 8 | `modellhaus.webp` | 512 × 384 | transparent | bauzeichnungen | mittel | offen |
+| 6 | `dachstuhl.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | eingebaut |
+| 7 | `wuerfelstapel.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | eingebaut |
+| 8 | `modellhaus.webp` | 512 × 384 | transparent | bauzeichnungen | mittel | eingebaut |
 | 9 | `zollstock.webp` | 512 × 384 | transparent | bauzeichnungen | mittel | Kopie von `struktogramm/zollstock.webp` (Runde 52 Nr. 1) |
 | 10 | `bett-oben.webp` | 256 × 512 | transparent | bauzeichnungen | mittel | offen |
 | 11 | `sofa-oben.webp` | 512 × 232 | transparent | bauzeichnungen | mittel | offen |

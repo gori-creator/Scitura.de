@@ -128,7 +128,7 @@ function massShare(v: View, r: Rect, h: Hadron): number {
   g.restore();
   const pct = v.fmt.num(share * 100, share < 0.1 ? 1 : 0);
   line(v, say(v, `Quarkmassen ${v.fmt.num(h.quarkSum, 1)} MeV = ${pct} %`, `quark masses ${v.fmt.num(h.quarkSum, 1)} MeV = ${pct} %`), r.x, r.y + 58, r.w, { size: 12, color: v.th.series[0]!, weight: 700 });
-  line(v, v.compact ? say(v, 'Rest: Bewegungs- und Bindungsenergie', 'rest: motion and binding energy') : say(v, `Rest: Bewegungs- und Bindungsenergie (Gesamtmasse ${v.fmt.num(h.mass, 1)} MeV/c²)`, `rest: motion and binding energy (total ${v.fmt.num(h.mass, 1)} MeV/c²)`), r.x, r.y + 74, r.w, { size: 12, color: v.th.muted });
+  line(v, say(v, 'Rest: Bewegungs- und Bindungsenergie', 'rest: motion and binding energy'), r.x, r.y + 74, r.w, { size: 12, color: v.th.muted });
   return 80;
 }
 
