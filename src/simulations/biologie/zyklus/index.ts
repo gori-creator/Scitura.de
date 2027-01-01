@@ -44,7 +44,7 @@ function drawTaskFigure(v: PanelView, r: Rect, f: TaskFigure): void {
 export default defineSimulation({
   id: 'zyklus',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
-  images: { apfel: 'apfel.webp', kirsche: 'kirsche.webp' },
+  images: { kondom: 'kondom.webp', pille: 'pille.webp', spirale: 'spirale.webp', apfel: 'apfel.webp', kirsche: 'kirsche.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben' && v.mode !== 'pubertaet' && v.mode !== 'schutz',
   params: [

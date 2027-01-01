@@ -8935,8 +8935,8 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `zellatmung` | `rider` | `src/assets/sims/zellatmung/radfahrer.webp` (aus `leistung/radfahrer.webp`) | 512 × 384 | Muskeln beim Sport | gezeichnete Landschaft ohne Rad |
-| `zellatmung` | `bread` | `src/assets/sims/zellatmung/brot.webp` (aus `enzyme/brot.webp`) | 384 × 384 | alkoholische Gärung | Text ohne Bild |
-| `zellatmung` | `milk` | `src/assets/sims/zellatmung/milch.webp` (aus `enzyme/milch.webp`) | 384 × 384 | Milchsäuregärung | Text ohne Bild |
+| `zellatmung` | `bread` | `src/assets/sims/zellatmung/hefeteig.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 512 × 384 | alkoholische Gärung | Text ohne Bild |
+| `zellatmung` | `milk` | `src/assets/sims/zellatmung/joghurt.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Milchsäuregärung | Text ohne Bild |
 | `zellatmung` | `bench` | `src/assets/sims/zellatmung/labortisch.webp` (aus `enzyme/labortisch.webp`) | 1600 × 1000 | Hintergrund Hefeversuch | gezeichneter Verlauf |
 | `zellatmung` | `therm` | `src/assets/sims/zellatmung/thermometer.webp` (aus `kalorimetrie/thermometer.webp`) | 200 × 1410 | Thermometer im Wasserbad | gezeichnetes Thermometer |
 
@@ -8973,6 +8973,9 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 | `biodiversitaet` | `waldkauz` | `src/assets/sims/biodiversitaet/waldkauz.webp` (aus `nahrungsnetz/waldkauz.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
 | `biodiversitaet` | `weizenaehren` | `src/assets/sims/biodiversitaet/weizenaehren.webp` (aus `lineare-optimierung/weizenaehren.webp`) | 256 × 512 | Weizenfeld beim Zählen | gezeichnetes Blatt |
 | `biodiversitaet` | `zauneidechse` | `src/assets/sims/biodiversitaet/zauneidechse.webp` (aus `oekologische-nische/zauneidechse.webp`) | 800 × 400 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+| `biodiversitaet` | `kamille` | `src/assets/sims/biodiversitaet/kamille.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Neue Arten: Bild der Art | gezeichnete Pflanze oder Tier |
+| `biodiversitaet` | `springkraut` | `src/assets/sims/biodiversitaet/springkraut.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 512 | Neue Arten: Bild der Art; beim Freistellen entfärbte Blätter nachträglich wieder grün gefärbt | gezeichnete Pflanze oder Tier |
+| `biodiversitaet` | `waschbaer` | `src/assets/sims/biodiversitaet/waschbaer.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Neue Arten: Bild der Art | gezeichnete Pflanze oder Tier |
 
 ## Biologie: Pubertät, Zyklus und Schwangerschaft (`zyklus`, 01.01.2027)
 
@@ -8982,6 +8985,9 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 |---|---|---|---|---|---|
 | `zyklus` | `apfel` | `src/assets/sims/zyklus/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 384 × 384 | Größenvergleich am Lineal | roter Kreis |
 | `zyklus` | `kirsche` | `src/assets/sims/zyklus/kirsche.webp` (aus `osmose/kirsche.webp`) | wie Vorlage | Größenvergleich am Lineal | dunkelroter Kreis |
+| `zyklus` | `kondom` | `src/assets/sims/zyklus/kondom.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Verhütung vergleichen, am PC neben dem Text | Text ohne Bild |
+| `zyklus` | `pille` | `src/assets/sims/zyklus/pille.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Verhütung vergleichen, am PC neben dem Text | Text ohne Bild |
+| `zyklus` | `spirale` | `src/assets/sims/zyklus/spirale.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Verhütung vergleichen, am PC neben dem Text | Text ohne Bild |
 
 ## Biologie: Evolution des Menschen (`evolution-mensch`, 01.01.2027)
 
@@ -8989,6 +8995,12 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
+| `evolution-mensch` | `stein` | `src/assets/sims/evolution-mensch/steinwerkzeug.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Kultur und Gene: erste Steinwerkzeuge | Punkt auf der Zeitleiste |
+| `evolution-mensch` | `faustkeil` | `src/assets/sims/evolution-mensch/faustkeil.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Kultur und Gene: Faustkeil | Punkt auf der Zeitleiste |
+| `evolution-mensch` | `feuer` | `src/assets/sims/evolution-mensch/lagerfeuer.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Kultur und Gene: Feuer | Punkt auf der Zeitleiste |
+| `evolution-mensch` | `speer` | `src/assets/sims/evolution-mensch/holzspeer.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Kultur und Gene: Holzspeere | Punkt auf der Zeitleiste |
+| `evolution-mensch` | `kunst` | `src/assets/sims/evolution-mensch/hoehlenbild.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Kultur und Gene: Höhlenbilder | Punkt auf der Zeitleiste |
+| `evolution-mensch` | `schrift` | `src/assets/sims/evolution-mensch/tontafel.webp` (Prompt in `docs/bilder-pakete/P52.md`) | 384 × 384 | Kultur und Gene: Schrift | Punkt auf der Zeitleiste |
 | `evolution-mensch` | `acker` | `src/assets/sims/evolution-mensch/aehre-emmer.webp` (aus `artbildung/aehre-emmer.webp`) | wie Vorlage | Kultur und Gene: Ackerbau | Punkt auf der Zeitleiste |
 | `evolution-mensch` | `druck` | `src/assets/sims/evolution-mensch/buch.webp` (aus `sprachmodell/buch.webp`) | wie Vorlage | Kultur und Gene: Buchdruck | Punkt auf der Zeitleiste |
 | `evolution-mensch` | `netz` | `src/assets/sims/evolution-mensch/laptop.webp` (aus `datenmengen/laptop.webp`) | wie Vorlage | Kultur und Gene: World Wide Web | Punkt auf der Zeitleiste |

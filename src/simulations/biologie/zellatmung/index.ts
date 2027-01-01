@@ -34,7 +34,7 @@ function drawTaskFigure(v: PanelView, r: Rect, f: TaskFigure): void {
 export default defineSimulation({
   id: 'zellatmung',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
-  images: { rider: 'radfahrer.webp', bread: 'brot.webp', milk: 'milch.webp', bench: 'labortisch.webp', therm: 'thermometer.webp' },
+  images: { rider: 'radfahrer.webp', bread: 'hefeteig.webp', milk: 'joghurt.webp', bench: 'labortisch.webp', therm: 'thermometer.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben' && v.mode !== 'bilanz',
   params: [
