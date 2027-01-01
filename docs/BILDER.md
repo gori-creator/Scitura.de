@@ -488,11 +488,25 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Umfang und Flächeninhalt | `ant` | `src/assets/sims/umfang-flaeche/ameise.webp` | 256 × 221 | transparent |
 | Gesetz der großen Zahlen | `die` | `src/assets/sims/gesetz-grosse-zahlen/wuerfel.webp` | 338 × 312 | transparent |
 | Extremwertaufgaben | `grass` | `src/assets/sims/extremwert-parabel/wiese.webp` | 900 × 900 | deckend |
+| Rechtecksummen | `car` | `src/assets/sims/ober-untersummen/auto.webp` (aus `sekante-tangente/auto.webp`, Prompt siehe dort) | 734 × 359 | transparent |
+| Rechtecksummen | `grass` | `src/assets/sims/ober-untersummen/wiese.webp` (verkleinert aus `extremwert-parabel/wiese.webp`, Prompt siehe dort) | 560 × 560 | deckend |
+| Lineare Funktion | `chair` | `src/assets/sims/lineare-funktion/rollstuhl.webp` (verkleinert aus `sin-cos-tan-dreieck/rollstuhl.webp`, Prompt siehe dort) | 360 × 306 | transparent |
+| Lineare Funktion | `bike` | `src/assets/sims/lineare-funktion/fahrrad.webp` (verkleinert aus `aenderungsrate/fahrrad.webp`, Prompt siehe dort) | 520 × 286 | transparent |
+| Lineare Funktion | `car` | `src/assets/sims/lineare-funktion/e-auto.webp` (verkleinert aus `batterien-akkus/e-auto.webp`, Prompt siehe dort) | 560 × 237 | transparent |
+| Lineare Funktion | `tea` | `src/assets/sims/lineare-funktion/teebecher.webp` (verkleinert aus `chemische-reaktion/teebecher.webp`, Prompt siehe dort) | 260 × 281 | transparent |
+| Lineare Funktion | `ball` | `src/assets/sims/lineare-funktion/stahlkugel.webp` (verkleinert aus `doppelpendel/stahlkugel.webp`, Prompt siehe dort) | 160 × 160 | transparent |
 | Extremwertaufgaben | `wall` | `src/assets/sims/extremwert-parabel/mauer.webp` | 677 × 118 | deckend |
 | Extremwertaufgaben | `wood` | `src/assets/sims/extremwert-parabel/holzdreieck.webp` (ersetzt, schon in BILDER.md) | 1173 × 1186 | transparent |
 | Extremwertaufgaben | `metal` | `src/assets/sims/extremwert-parabel/blech.webp` (ersetzt, schon in BILDER.md) | 1536 × 512 | deckend |
+| Satz des Thales | `ball` | `src/assets/sims/thales/fussball.webp` (Kopie von `3d-modellierung/fussball.webp`, Prompt siehe dort) | 256 × 256 | transparent |
+| Satz des Thales | `ladder` | `src/assets/sims/thales/leiter.webp` (Kopie von `pythagoras/leiter.webp`, Prompt siehe dort) | 198 × 1600 | transparent |
+| Satz des Thales | `wood` | `src/assets/sims/thales/holz.webp` (Kopie von `binomische-formeln/holz.webp`, Prompt siehe dort) | 512 × 512 | deckend |
 | Parabel durch drei Punkte | `ball` | `src/assets/sims/parabel-drei-punkte/ball.webp` | 255 × 256 | transparent |
 | Parabel durch drei Punkte | `river` | `src/assets/sims/parabel-drei-punkte/fluss.webp` | 2400 × 1187 | deckend |
+| Kugeln, Geraden und Ebenen | `earth` | `src/assets/sims/kugeln/erde.webp` (verkleinert aus `zehnerpotenzen/erde.webp`, Prompt siehe dort) | 560 × 560 | transparent |
+| Kugeln, Geraden und Ebenen | `pole` | `src/assets/sims/kugeln/erde-pol.webp` (aus `kreisgleichung/erde.webp`, Prompt siehe dort) | 256 × 256 | transparent |
+| Kugeln, Geraden und Ebenen | `sat` | `src/assets/sims/kugeln/satellit.webp` (zugeschnitten aus `kreisgleichung/gps-satellit.webp`, Prompt siehe dort) | 614 × 198 | transparent |
+| Kugeln, Geraden und Ebenen | `iss` | `src/assets/sims/kugeln/raumstation.webp` (verkleinert aus `uneigentliche-integrale/raumstation.webp`, Prompt siehe dort) | 480 × 227 | transparent |
 | Binomische Formeln | `grass` | `src/assets/sims/binomische-formeln/wiese.webp` (verkleinert aus `extremwert-parabel/wiese.webp`, Prompt siehe dort) | 560 × 560 | deckend |
 | Binomische Formeln | `stone` | `src/assets/sims/binomische-formeln/stein.webp` (verkleinert aus `leistung/stufe-stein.webp`, Prompt siehe dort) | 256 × 256 | deckend |
 | Binomische Formeln | `wood` | `src/assets/sims/binomische-formeln/holz.webp` (aus `quader-volumen/holz.webp`, Prompt siehe dort) | 512 × 512 | deckend |

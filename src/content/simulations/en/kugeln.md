@@ -32,6 +32,21 @@ $$
 T:\ (\vec x - \vec b) \cdot (\vec b - \vec m) = 0
 $$
 
+### From the general form to the centre
+
+The equation of a sphere is often multiplied out, for example $x_1^2 + x_2^2 + x_3^2 - 2x_1 - 4x_2 - 6x_3 + 5 = 0$. Sort it by coordinates and **complete the square three times**. This gives $(x_1 - 1)^2 + (x_2 - 2)^2 + (x_3 - 3)^2 = 9$. If the right-hand side is negative, it is not a sphere. If it is zero, only one point is left.
+
+### The Earth as a sphere
+
+- **Circles of latitude:** the plane for the latitude $\varphi$ is at distance $d = R \times \sin\varphi$ from the centre of the Earth. The circle of latitude has the radius $\rho = \sqrt{R^2 - d^2} = R \times \cos\varphi$.
+- **View from a satellite:** all tangents from the satellite $S$ touch the Earth in a circle. The right-angled triangle gives $d = \frac{R^2}{|MS|}$. The visible share of the surface is $\frac{h}{2\,|MS|}$, so always less than half.
+
+The calculation uses a smooth sphere with $R = 6371$ km. In reality the Earth is slightly flattened at the poles. In practice there is only reception once the satellite is a few degrees above the horizon. The photo of the Earth is only an illustration.
+
+### Two spheres
+
+A navigation device knows its distances to satellites. Each distance defines a sphere. Two spheres whose centres are $a$ apart intersect in a circle if $|r_1 - r_2| < a < r_1 + r_2$. Subtracting the two equations removes the squares and leaves the **plane of the circle of intersection**. A third sphere usually leaves two points. Real devices need at least four satellites because their own clock is not exact either.
+
 ## Try it
 
 1. Drag the point $P$ through space and watch the point test in the panel. When does “$>$” turn into “$=$”? [Point on K](?p1=1&p2=2&p3=6)
@@ -41,6 +56,11 @@ $$
 5. In “Sphere and line”, move the line parallel to $x_3$ further and further outwards: secant, tangent, missing line. Watch the sign of $D$. [Tangent](?mode=line&a1=4&a2=2&a3=0&u1=0&u2=0&u3=1) · [Missing line](?mode=line&a1=5&a2=2&a3=0&u1=0&u2=0&u3=1)
 6. In “Tangent plane”, drag the point $B$ over the sphere. The right angle between $\overrightarrow{MB}$ and the plane is always kept. [Tangent plane](?mode=tangent)
 7. Start **Fly around**: only from all sides can you see that the circle of intersection really lies in the plane.
+8. **Rearranging the equation:** go through the four steps. Which two equations do not give a sphere? [Read off the centre](?mode=form&st=4) · [Not a sphere at all](?mode=form&gl=6&st=4)
+9. **Circles of latitude:** at which latitude is the circle half as long as the equator? Estimate first. [52.5°](?mode=earth) · [60°](?mode=earth&br=60)
+10. **View from a satellite:** how much of the Earth can you see from the space station? [GPS](?mode=sat) · [Space station](?mode=sat&so=iss)
+11. **Two spheres:** change the distance $a$ until the spheres only just touch. There are two ways. [Circle of intersection](?mode=pair) · [Touching](?mode=pair&ab=9)
+12. **Practice:** exercises at two levels, with worked solutions. [Basic level](?mode=train&an=1) · [Advanced level](?mode=train&nv=2&an=1)
 
 ## Exercises
 
@@ -111,11 +131,46 @@ $d = \frac{|2 - 2 + 6 - 12|}{\sqrt{4 + 1 + 4}} = \frac{6}{3} = 2 < 3$: circle of
 
 </details>
 
+### Exercise 7: Centre and radius
+
+Find the centre and radius of the sphere $x_1^2 + x_2^2 + x_3^2 - 6x_1 + 2x_2 - 4x_3 - 2 = 0$. [Load exercise](?mode=form&gl=3&st=1&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$(x_1 - 3)^2 + (x_2 + 1)^2 + (x_3 - 2)^2 = 2 + 9 + 1 + 4 = 16$, so $M(3, -1, 2)$ and $r = 4$. [Show the working](?mode=form&gl=3&st=4)
+
+</details>
+
+### Exercise 8: Half the equator
+
+What is the radius of the circle of latitude at $60°$? How long is it compared with the equator? [Load exercise](?mode=earth&br=60&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$\rho = 6371 \times \cos 60° \approx 3186$ km, exactly half of $R$. So the circumference is also half as long: about $20{,}015$ km. [Show in the simulation](?mode=earth&br=60)
+
+</details>
+
+### Exercise 9: Two distances
+
+Two satellites are at $M_1(0, 0, 0)$ and $M_2(6, 0, 0)$. A receiver is 5 and 4 units away from them. On which circle does it lie? [Load exercise](?mode=pair&ab=6&q1=5&q2=4&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+Subtract the equations $x_1^2 + x_2^2 + x_3^2 = 25$ and $(x_1 - 6)^2 + x_2^2 + x_3^2 = 16$: $12x_1 - 36 = 9$, so $x_1 = 3.75$. Radius: $\rho = \sqrt{25 - 3.75^2} \approx 3.31$. [Show in the simulation](?mode=pair&ab=6&q1=5&q2=4)
+
+</details>
+
 ## Ideas for the classroom
 
 - **Use:** upper secondary, analytic geometry: the sphere with its equation, its position relative to planes and lines, and the tangent plane – scope and weighting differ between curricula. Suitable as an introduction (the sphere as a set of points) and for practice.
 - **Link to what is known:** the equation of the sphere is the spatial distance $|\overrightarrow{MX}|$ – like the equation of a circle in the plane. The circle of intersection takes up the distance between a point and a plane and Pythagoras’ theorem.
 - **Animation as a discussion starter:** while the plane slides through, the class can guess beforehand how $\rho$ depends on $d$ (not a linear relationship but a quarter circle).
+- **The Earth as a model:** groups work out the length of the circle of latitude through their own town and check it with an atlas or a globe.
+- **Acting out positioning:** hold two strings at two points in the room. Where can their common end be? The circle becomes visible at once.
 - **Common pitfalls:**
   - Signs in the equation of the sphere are mixed up: $M(1, -2, 3)$ gives $(x_2 + 2)^2$.
   - The right-hand side is $r^2$, not $r$ – the point test compares with $r^2$.

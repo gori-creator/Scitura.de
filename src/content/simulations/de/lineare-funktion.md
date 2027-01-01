@@ -21,6 +21,18 @@ Die **Nullstelle** ist die Stelle, an der die Gerade die x-Achse schneidet. Man 
 
 Eine **senkrechte** Gerade ist kein Graph einer Funktion, denn zu einem $x$-Wert gehören dort unendlich viele $y$-Werte. Deshalb kann man sie in der Simulation nicht einstellen.
 
+### Steigung in Prozent
+
+Auf Verkehrsschildern steht die Steigung in Prozent: $6\,\%$ heißt, auf $100$ Meter waagerechter Strecke geht es $6$ Meter nach oben, also $m = \frac{6}{100} = 0{,}06$. Eine Steigung von $100\,\%$ ist nicht senkrecht, sondern ein Winkel von $45°$.
+
+### Linear oder nicht?
+
+Geht $x$ immer um den gleichen Schritt weiter und ändert sich $y$ dabei **immer um denselben Wert**, ist der Zusammenhang linear. Beginnt er außerdem bei $(0 \mid 0)$, ist er proportional. Kühlt Tee ab, werden die Schritte immer kleiner: nicht linear.
+
+### Schnittpunkt berechnen
+
+Am Schnittpunkt haben beide Geraden denselben $x$- und denselben $y$-Wert. Setze deshalb die Terme gleich, löse nach $x$ auf und setze $x$ in eine der Gleichungen ein.
+
 ## Ausprobieren
 
 1. Verändere nur $t$. Was passiert mit der Geraden – und was bleibt gleich? [Beispiel laden](?m=0.5&b=-3)
@@ -31,6 +43,11 @@ Eine **senkrechte** Gerade ist kein Graph einer Funktion, denn zu einem $x$-Wert
 6. **Wertetabelle:** Geht $x$ um 1 weiter, ändert sich $y$ immer um $m$. Probiere eine fallende Gerade. [Tabelle](?mode=table&m=1.5&b=-2)
 7. **Aus dem Alltag:** Taxi, Kerze, Wassertank und zwei Handytarife. Wo steckt $m$, wo $t$? Ab wann ist Tarif B günstiger? [Taxi](?mode=context&cx=taxi&cs=6) · [Kerze](?mode=context&cx=candle&cs=4) · [Handytarife](?mode=context&cx=tariff&cs=100)
 8. **Übung „Gerade treffen“:** Lies die Gleichung einer gestrichelten Geraden ab oder zeichne eine Gerade zu einer Gleichung. [Ablesen](?mode=quiz&qt=read&qn=1&m=1&b=0) · [Zeichnen](?mode=quiz&qt=draw&qn=1&m=1&b=0)
+9. **Steigung in Prozent:** Lass den Rollstuhl hochfahren und stell dann $15\,\%$ und $100\,\%$ ein. [Rampe](?mode=ramp) · [100 %](?mode=ramp&gp=100&ob=car)
+10. **Linear oder nicht?** Entscheide für jede Messreihe selbst, bevor du die Differenzen zeigst. [Taxi](?mode=data) · [Tee](?mode=data&ds=tea) · [Fallende Kugel](?mode=data&ds=ball)
+11. **Rechnen in Schritten:** Rechne zuerst auf Papier, dann vergleiche Schritt für Schritt. [Nullstelle](?mode=solve&sv=1) · [Schnittpunkt](?mode=solve&sv=4) · [Ein Sonderfall](?mode=solve&sv=7)
+12. **Einholen:** Was passiert, wenn das Auto genauso schnell ist wie das Fahrrad? [Verfolgung](?mode=chase) · [Gleiches Tempo](?mode=chase&v1=5&v2=5)
+13. **Üben: Aufgaben** auf zwei Niveaus mit Skizze und Lösungsweg. [Grundniveau](?mode=train&an=1) · [Erhöhtes Niveau](?mode=train&nv=2&an=1)
 
 ## Aufgaben
 
@@ -99,10 +116,44 @@ Ein Handytarif kostet 5 € Grundgebühr im Monat und 2 € pro verbrauchtem Gig
 
 </details>
 
+### Aufgabe 6: Rampe planen
+
+Vor einem Eingang liegt eine $30$ cm hohe Stufe. Eine Rampe für Rollstühle soll höchstens $6\,\%$ Steigung haben. Wie lang muss sie waagerecht gemessen mindestens sein? [Rampe zeigen](?mode=ramp&gp=6&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$m = 0{,}06 = \frac{0{,}3}{x}$, also $x = 0{,}3 : 0{,}06 = 5$. Die Rampe muss mindestens $5$ Meter lang sein.
+
+</details>
+
+### Aufgabe 7: Welche Messreihe ist linear?
+
+Eine Kerze ist zu Beginn $20$ cm hoch, nach $2$ Stunden $17$ cm, nach $4$ Stunden $14$ cm, nach $6$ Stunden $11$ cm. Ist das linear? Gib die Funktionsgleichung an. [Aufgabe laden](?mode=data&ds=candle&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Ja, alle $2$ Stunden sind es $3$ cm weniger: $m = -3 : 2 = -1{,}5$. Der Startwert ist $20$, also $f(x) = -1{,}5x + 20$. [In der Simulation zeigen](?mode=data&ds=candle&dd=1)
+
+</details>
+
+### Aufgabe 8: Einholen
+
+Ein Fahrrad fährt mit $4$ Metern pro Sekunde und hat $90$ Meter Vorsprung. Ein Auto folgt mit $13$ Metern pro Sekunde. Wann und wo holt es das Fahrrad ein? [Aufgabe laden](?mode=chase&v1=4&v2=13&vd=90&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$13x = 4x + 90 \Rightarrow 9x = 90 \Rightarrow x = 10$. Nach $10$ Sekunden haben beide $13 \cdot 10 = 130$ Meter ab der Startlinie des Autos erreicht. [In der Simulation zeigen](?mode=chase&v1=4&v2=13&vd=90)
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Einführung in Klasse 7/8 oder Wiederholung vor quadratischen Funktionen. Am Beamer bewährt: Die Klasse sagt vorher, was passiert, bevor ein Regler bewegt wird.
 - **Bezeichnung:** Die Simulation schreibt $f(x) = mx + t$. Verwendet Ihr Lehrwerk $b$ oder $n$ für den y-Achsenabschnitt, weisen Sie kurz darauf hin.
+- **Linear oder nicht?:** Lassen Sie die Klasse abstimmen, bevor die Differenzen erscheinen. Der abkühlende Tee sieht anfangs fast linear aus.
 - **Häufige Stolpersteine:**
   - Steigung und y-Achsenabschnitt werden verwechselt.
   - Bei negativer Steigung wird das Steigungsdreieck „nach oben“ gezeichnet.
