@@ -2066,14 +2066,14 @@ export const mathematik: Subject = {
             slug: L('kugeln-geraden-ebenen', 'spheres-lines-planes'),
             title: L('Kugeln, Geraden und Ebenen', 'Spheres, lines and planes'),
             summary: L(
-              'Eine Ebene schneidet die Kugel in einem Kreis, berührt sie in einem Punkt oder verfehlt sie ganz. Kugelgleichung und Tangentialebene inklusive.',
-              'A plane cuts the sphere in a circle, touches it at a point or misses it entirely. Including the equation of the sphere and the tangent plane.',
+              'Eine Ebene schneidet die Kugel in einem Kreis, berührt sie in einem Punkt oder verfehlt sie ganz. Kugelgleichung und Tangentialebene inklusive. Auch dabei: Breitenkreise der Erde, Sicht vom Satelliten, zwei Kugeln und Übungsaufgaben auf zwei Niveaus.',
+              'A plane cuts the sphere in a circle, touches it at a point or misses it entirely. Including the equation of the sphere and the tangent plane. Also included: circles of latitude, the view from a satellite, two spheres and exercises at two levels.',
             ),
             grades: [13, 13],
             kmk: ['M-L4', 'M-K4', 'M-K5'],
             keywords: L(
-              ['Kugel', 'Kugelgleichung', 'Mittelpunkt', 'Radius', 'Punktprobe', 'Schnittkreis', 'Kugel und Ebene', 'Kugel und Gerade', 'Sekante', 'Tangente', 'Passante', 'Diskriminante', 'Tangentialebene', 'Berührpunkt', 'Abstand Punkt Ebene', 'Großkreis'],
-              ['sphere', 'equation of a sphere', 'centre', 'radius', 'point test', 'circle of intersection', 'sphere and plane', 'sphere and line', 'secant', 'tangent', 'passing line', 'discriminant', 'tangent plane', 'point of contact', 'distance point plane', 'great circle'],
+              ['Kugel', 'Kugelgleichung', 'Mittelpunkt', 'Radius', 'Punktprobe', 'Schnittkreis', 'Kugel und Ebene', 'Kugel und Gerade', 'Sekante', 'Tangente', 'Passante', 'Diskriminante', 'Tangentialebene', 'Berührpunkt', 'Abstand Punkt Ebene', 'Großkreis', 'quadratische Ergänzung', 'Breitenkreis', 'Satellit', 'GPS', 'zwei Kugeln'],
+              ['sphere', 'equation of a sphere', 'centre', 'radius', 'point test', 'circle of intersection', 'sphere and plane', 'sphere and line', 'secant', 'tangent', 'passing line', 'discriminant', 'tangent plane', 'point of contact', 'distance point plane', 'great circle', 'completing the square', 'circle of latitude', 'satellite', 'GPS', 'two spheres'],
             ),
           },
         ]),
