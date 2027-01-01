@@ -62,6 +62,14 @@ Stand 01.01.2027. Nichts ist gestrichen: Erst kommen die wirklich hilfreichen Bi
 | [P35](P35.md) | Informatik: Titelbilder 9/10 | 8 | 8 |
 | [P36](P36.md) | Informatik: Titelbilder 10/10 | 5 | 5 |
 
+### Nachlieferung: zuerst machen (8 Bilder erzeugen, 8 Dateien)
+
+Titelbilder mit fachlichem Fehler. P52 mit einzelnen fehlenden Motiven und den neuen Biologie-Simulationen folgt.
+
+| Paket | Inhalt | erzeugen | Dateien |
+|---|---|---|---|
+| [P51](P51.md) | Nachlieferung: Titelbilder | 8 | 8 |
+
 ### Teil 3: eher Deko (14 Pakete, 102 Bilder erzeugen, 595 Dateien)
 
 | Paket | Inhalt | erzeugen | Dateien |

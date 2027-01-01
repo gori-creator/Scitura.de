@@ -3413,7 +3413,7 @@ Pfeile, Balken, Schaltungen und Zahlen zeichnet die Simulation selbst; die Fotos
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/quantenbit.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/quantenbit.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/quantenbit.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -3821,7 +3821,7 @@ Programmzeilen, Konto, Graphen, Parkplätze, Puffer und Zeitleisten zeichnet die
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/synchronisation.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/synchronisation.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/synchronisation.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -3913,7 +3913,7 @@ Wortkarten, Tabellen, Balken und das Glücksrad mit den echten Anteilen zeichnet
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/sprachmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/sprachmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/sprachmodell.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -4062,7 +4062,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/klassifikation.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/klassifikation.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/klassifikation.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -4107,7 +4107,7 @@ Nachrichten, Adressen, Kalender und Tabellen zeichnet die Simulation selbst; die
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/phishing.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/phishing.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). **Eingebaut** (`src/assets/vorschau/phishing.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -4261,7 +4261,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/rsa.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/rsa.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). **Eingebaut** (`src/assets/vorschau/rsa.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -4422,7 +4422,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/haeufigkeitsanalyse.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/haeufigkeitsanalyse.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). **Eingebaut** (`src/assets/vorschau/haeufigkeitsanalyse.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -4866,7 +4866,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schichtenmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schichtenmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). **Eingebaut** (`src/assets/vorschau/schichtenmodell.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -4913,7 +4913,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/aussagenlogik.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/aussagenlogik.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). **Eingebaut** (`src/assets/vorschau/aussagenlogik.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -5579,7 +5579,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/halteproblem.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/halteproblem.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). **Eingebaut** (`src/assets/vorschau/halteproblem.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -6114,7 +6114,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/grammatiken.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/grammatiken.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/grammatiken.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|

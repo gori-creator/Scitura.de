@@ -8925,6 +8925,9 @@ Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 191.
 | `zelle-mikroskop` | `onion` | `src/assets/sims/zelle-mikroskop/kuechenzwiebel.webp` | 512 × 512 | Auswahl der Präparate: Zwiebel | gezeichnetes Zeichen |
 | `zelle-mikroskop` | `dish` | `src/assets/sims/zelle-mikroskop/petrischale-kolonien.webp` | 512 × 384 | Auswahl der Präparate: Bakterien | gezeichnetes Zeichen |
 
+## Titelbilder Biologie und Informatik (Pakete P23 bis P36)
+
+96 Titelbilder unter `src/assets/vorschau/<id>.webp` (1280 × 720, deckend), Ersatz bleibt jeweils `thumb.svg`. Der vollständige Prompt steht je Bild in `docs/bilder-pakete/P23.md` bis `P36.md`. Wegen fachlicher Fehler nicht eingebaut und in `P51.md` neu bestellt: `auge`, `meiose`, `mendel`, `mitose`, `proteinbiosynthese`, `verwandtschaft`, `lineare-regression`, `vigenere`.
 ## Biologie: Zellatmung und Gärung (`zellatmung`, 01.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 222.
