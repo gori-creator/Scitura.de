@@ -493,6 +493,10 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Extremwertaufgaben | `metal` | `src/assets/sims/extremwert-parabel/blech.webp` (ersetzt, schon in BILDER.md) | 1536 × 512 | deckend |
 | Parabel durch drei Punkte | `ball` | `src/assets/sims/parabel-drei-punkte/ball.webp` | 255 × 256 | transparent |
 | Parabel durch drei Punkte | `river` | `src/assets/sims/parabel-drei-punkte/fluss.webp` | 2400 × 1187 | deckend |
+| Kugeln, Geraden und Ebenen | `earth` | `src/assets/sims/kugeln/erde.webp` (verkleinert aus `zehnerpotenzen/erde.webp`, Prompt siehe dort) | 560 × 560 | transparent |
+| Kugeln, Geraden und Ebenen | `pole` | `src/assets/sims/kugeln/erde-pol.webp` (aus `kreisgleichung/erde.webp`, Prompt siehe dort) | 256 × 256 | transparent |
+| Kugeln, Geraden und Ebenen | `sat` | `src/assets/sims/kugeln/satellit.webp` (zugeschnitten aus `kreisgleichung/gps-satellit.webp`, Prompt siehe dort) | 614 × 198 | transparent |
+| Kugeln, Geraden und Ebenen | `iss` | `src/assets/sims/kugeln/raumstation.webp` (verkleinert aus `uneigentliche-integrale/raumstation.webp`, Prompt siehe dort) | 480 × 227 | transparent |
 | LGS grafisch lösen | `phone` | `src/assets/sims/lgs-grafisch/handy.webp` | 265 × 565 | transparent |
 | Einfacher Stromkreis | `clamp` | `src/assets/sims/einfacher-stromkreis/krokodilklemme.webp` | 1600 × 310 | transparent |
 | Einfacher Stromkreis | `clip` | `src/assets/sims/einfacher-stromkreis/bueroklammer.webp` | 1600 × 354 | transparent |
