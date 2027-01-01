@@ -33,7 +33,7 @@ export function drawLimits(v: View, r: Rect, s: LimitsView): void {
   const open = !s.hidden && s.guess !== '';
   const table = dijkstra(graph, 0);
   const gw = wide ? 462 : r.w - 16;
-  const gh = wide ? 262 : 206;
+  const gh = wide ? Math.min(262, bottom - 150) : 206;
   const on = (way: readonly number[], a: number, b: number) => way.some((k, i) => i > 0 && k === b && way[i - 1] === a);
   drawGraph(v, { x: 8, y: 30, w: gw, h: gh }, graph, {
     foot: 14,
@@ -49,7 +49,7 @@ export function drawLimits(v: View, r: Rect, s: LimitsView): void {
   heading(v, v.tr('kQuestion'), 8, y + 10);
   const bw = (gw - 8) / 2;
   (['j', 'n'] as const).forEach((id, i) => {
-    const b: Rect = { x: 8 + i * (bw + 8), y: y + 18, w: bw, h: 50 };
+    const b: Rect = { x: 8 + i * (bw + 8), y: y + 18, w: bw, h: wide ? 44 : 50 };
     const label = v.tr(id === 'j' ? 'kYes' : 'kNo');
     const right = (id === 'j') === res.ok;
     chip(v, b, label, { active: open && s.guess === id, accent: right ? okColor(v) : badColor(v), mark: open && s.guess === id ? (right ? 'ok' : 'no') : null, size: 13.5 });
@@ -66,7 +66,7 @@ export function drawLimits(v: View, r: Rect, s: LimitsView): void {
       text(v, `${a}  =  ${d}`, x + 124, ly + i * 22, { size: 14, weight: 700, mono: true, base: 'middle', color: open && i === 0 && !res.ok ? badColor(v) : undefined });
     });
   };
-  lines(8, y + 88);
+  lines(8, y + (wide ? 80 : 88));
   if (!wide) {
     const ty = y + 124;
     drawTable(v, 8, ty, gw, table, { hidden: !open });

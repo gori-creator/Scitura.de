@@ -108,8 +108,9 @@ export function drawShift(v: View, r: Rect, s: ShiftView): void {
     const cy = y0 + 88;
     const ch = codeBox(v, { x, y: cy, w, maxH: 150 }, code, line);
     const ty = cy + ch + 10;
-    drawTile(v, { x, y: ty, w: 160, h: bottom - ty }, 'buecherregal');
-    paragraph(v, v.tr(`sStory_${t.op}`), x + 172, ty, w - 172, { size: 13, maxLines: 8 });
+    const story = v.tr(`sStory_${t.op}`);
+    const used = paragraph(v, story, x, ty, w, { size: 13, maxLines: Math.floor((bottom - ty) / 18) });
+    if (bottom - ty - used > 52) drawTile(v, { x, y: ty + used + 6, w, h: bottom - ty - used - 6 }, 'buecherregal');
     return;
   }
   ask(8, r.w - 16);

@@ -3,7 +3,7 @@
  * Was übrig bleibt, hängt von der Reihenfolge und vom Tempo der Gatter ab.
  */
 import type { Rect } from '../../../sim-core';
-import { card, heading, paragraph, QN, RN, SN, type View } from './common';
+import { card, heading, paragraph, QN, RN, SN, wrap, type View } from './common';
 import { drawDiagram, type DiagramRow } from './diagram';
 import { FORBIDDEN_STEPS, forbiddenOut, forbiddenRun, PRESS_AT, RELEASE_AT, type ForbiddenRun, type GateKind, type Release, type Speed } from './model';
 import { chipRow } from './parts';
@@ -149,8 +149,11 @@ export function drawForbiddenView(v: View, r: Rect, s: ForbiddenState): void {
   y = right.y + 12;
   heading(v, v.tr('diagramTime'), x, y + 11);
   y += 18;
-  diagram({ x, y, w, h: 300 });
-  y += 312;
+  // Das Diagramm gibt nach, damit Satz und Modellhinweis in die Karte passen
+  const need = wrap(v, sentence, w, 15, 700).length * 21 + wrap(v, v.tr('fbModel'), w, 12.5).length * 18 + 36;
+  const dh = Math.max(160, Math.min(300, right.y + right.h - y - need));
+  diagram({ x, y, w, h: dh });
+  y += dh + 12;
   y += paragraph(v, sentence, x, y, w, { size: 15, weight: 700, maxLines: 4, color }) + 10;
   y += paragraph(v, v.tr('fbModel'), x, y, w, { size: 12.5, color: v.th.muted, maxLines: 5 }) + 6;
 }

@@ -69,7 +69,7 @@ export function drawSearch(v: View, r: Rect, s: SearchView): void {
   titleRow(v, v.tr(kind === 'breite' ? 'sTitleBfs' : 'sTitleDfs'), r.w);
   const bottom = footer(v, r, searchMessage(v, s));
   const gw = wide ? 462 : r.w - 16;
-  const gh = wide ? 274 : 196;
+  const gh = wide ? Math.min(274, bottom - 142) : 196;
   const live = !over && !s.hidden;
   const { goal, way } = routes(s);
   const onWay = (a: number, b: number) => over && state.order.includes(goal) && way.some((x, i) => i > 0 && ((way[i - 1] === a && x === b) || (way[i - 1] === b && x === a)));

@@ -133,17 +133,20 @@ function drawExample(v: View, r: Rect, ds: DataSet, row: DataItem, hidden: boole
   card(v, r, mainColor(v));
   let y = r.y + 10;
   y += paragraph(v, row.name[v.lang], r.x + 14, y, r.w - 24, { size: 15, weight: 700 }) + 3;
+  // Passt Wort und Klasse nicht nebeneinander, rückt die Klasse darunter und die Zeilen werden enger
+  const name = ds.classes[row.label]!.one[v.lang];
+  const word = v.tr('dLabel');
+  const tagW = 17 + measure(v, name, 13, 700);
+  const below = measure(v, word, 13) + tagW + 40 > r.w;
   ds.features.forEach((f, i) => {
     text(v, f.short[v.lang], r.x + 14, y + 13, { size: 13, color: v.th.muted });
     text(v, valueText(ds, i, row.x[i]!, words(v), v.fmt), r.x + r.w - 12, y + 13, { size: 13, weight: 700, align: 'right' });
-    y += 20;
+    y += below ? 18 : 20;
   });
-  y += 8;
-  const word = v.tr('dLabel');
+  y += below ? 2 : 8;
   text(v, word, r.x + 14, y + 8, { size: 13, color: v.th.muted });
   if (hidden) text(v, '?', r.x + r.w - 16, y + 8, { size: 14, weight: 700, align: 'right' });
   else {
-    const name = ds.classes[row.label]!.one[v.lang];
-    classTag(v, ds, row.label, r.x + r.w - 12 - 17 - measure(v, name, 13, 700), y + 4, 13, 700);
+    classTag(v, ds, row.label, r.x + r.w - 12 - tagW, y + (below ? 22 : 4), 13, 700);
   }
 }

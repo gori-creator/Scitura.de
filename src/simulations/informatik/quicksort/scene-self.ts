@@ -86,7 +86,7 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
     text(v, v.tr('hCard'), mid - 36 - w, y + h / 2, { size: cap, weight: 700, align: 'right', base: 'middle', color: warmColor(v) });
     text(v, 'Pivot', mid + 36 + w, y + h / 2, { size: cap, weight: 700, base: 'middle', color: deepColor(v) });
     y += h + 12;
-    const zh = wide ? 96 : 84;
+    const zh = wide ? 72 : 84;
     const half = (lw - 10) / 2;
     const name = cardLabel(input, b);
     const zones: [Side, Rect, string, string, number[]][] = [
@@ -109,9 +109,9 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
     const w = r.w - x - 8;
     drawTile(v, { x, y: 36, w, h: 180 }, 'sieb', v.tr('tSieve'));
     drawTile(v, { x, y: 228, w, h: bottom - 228 }, p.part ? 'aepfel' : 'nadel', v.tr(p.part ? 'tApples' : 'tPin'));
-    heading(v, v.tr('hRule'), 8, y + 12);
-    paragraph(v, v.tr('hRuleText'), 8, y + 18, lw * 0.48, { size: 13, maxLines: 5 });
-    stats(v, { x: 8 + lw * 0.5, y, w: lw * 0.5, h: Math.min(62, bottom - y) }, box);
+    stats(v, { x: 8, y, w: lw, h: 46 }, box);
+    heading(v, v.tr('hRule'), 8, y + 60);
+    paragraph(v, v.tr('hRuleText'), 8, y + 66, lw, { size: 12.5, maxLines: Math.floor((bottom - y - 66) / 17) });
     return;
   }
   stats(v, { x: 8, y, w: lw, h: 50 }, box);

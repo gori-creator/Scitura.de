@@ -1,6 +1,6 @@
 /** Ansicht „Staffelwalze“: Walzen abgerollt, Zahnräder, Kurbel, Schlitten und Zählwerk. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { chip, heading, text, type View } from './common';
+import { chip, heading, measure, text, type View } from './common';
 import { digitAt, digitsOf, meets, RESULT_PLACES, SET_PLACES, type Drum } from './model';
 import { footer, mainColor, okColor, stepper, titleRow, warmColor, windows, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
@@ -50,7 +50,8 @@ function drawButtons(v: View, r: Rect): void {
   const w = (r.w - 6) / 2;
   (['turn', 'back', 'left', 'right'] as const).forEach((id, i) => {
     const q: Rect = { x: r.x + (i % 2) * (w + 6), y: r.y + Math.floor(i / 2) * (h + 6), w, h };
-    chip(v, q, v.tr(`d_${id}`), { active: id === 'turn', size: 13 });
+    const short = id === 'back' && measure(v, v.tr('d_back'), 13, 600) > w - 10;
+    chip(v, q, v.tr(short ? 'd_backShort' : `d_${id}`), { active: id === 'turn', size: 13 });
     v.hit(id, q, v.tr(`d_${id}`));
   });
 }

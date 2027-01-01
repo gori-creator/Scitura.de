@@ -39,7 +39,7 @@ function table(v: View, r: Rect, id: RouterId, target: HostId, cut: ReadonlySet<
   const t = hostTable(id, cut);
   const rh = 28;
   heading(v, v.tr('tTable', { r: id.toUpperCase() }), r.x, r.y + 13, wayColor(v));
-  const cols = [r.x + 6, r.x + r.w * 0.34, r.x + r.w * 0.72];
+  const cols = [r.x + 6, r.x + r.w * 0.22, r.x + r.w * 0.72];
   let y = r.y + 20;
   row(
     v,

@@ -45,8 +45,8 @@ export function drawWeight(v: View, r: Rect, s: WeightState): void {
     const x = 494;
     const w = r.w - x - 8;
     drawSum(v, { x, y: 34, w, h: 170 }, s);
-    heading(v, v.tr('wWhich'), x, 224);
-    drawNet(v, { x, y: 230, w, h: 84 }, s.slice.net.sizes, net, { edge: s.slice.at });
+    paragraph(v, v.tr('wWhich'), x, 210, w, { size: 12, weight: 600, color: v.th.muted, maxLines: 2 });
+    drawNet(v, { x, y: 242, w, h: 74 }, s.slice.net.sizes, net, { edge: s.slice.at });
     drawTile(v, { x, y: 322, w, h: bottom - 322 }, 'tal', v.tr('wTile'));
     return;
   }

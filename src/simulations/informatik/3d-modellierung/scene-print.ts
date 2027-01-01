@@ -63,7 +63,7 @@ export function drawPrint(v: View, r: Rect, s: PrintState, layer: Layer): Rect {
     const y = top + 260;
     valueRows(v, { x: 10, y, w: 210, h: 0 }, rows.slice(0, 3), 25);
     valueRows(v, { x: 244, y, w: 210, h: 0 }, rows.slice(3), 25);
-    drawTile(v, { x: r.w - 270, y: top + small + 34, w: 262, h: Math.max(20, end - top - small - 42) }, 'drucker');
+    drawTile(v, { x: 470, y: top + small + 34, w: r.w - 478, h: Math.max(20, end - top - small - 42) }, 'drucker');
     paragraph(v, v.tr('sNote'), 10, y + 82, 440, { size: 12, color: v.th.muted, maxLines: 2 });
     return box;
   }

@@ -1,6 +1,6 @@
 /** Ansicht „Verstecken“: Original und verändertes Bild, darunter ein Pixel mit seinen Bits vorher und nachher. */
 import type { Rect } from '../../../sim-core';
-import { chip, heading, text, type View } from './common';
+import { chip, heading, paragraph, text, type View } from './common';
 import { bits, difference, embed, extract, IMG_H, IMG_W, messageBits, picture, pixelsFor, type Diff, type ImageId, type Pixels } from './model';
 import { badColor, drawByte, drawMessage, drawPixels, fitImage, footer, markPixel, rgb, swatch, titleRow, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
@@ -120,9 +120,9 @@ function drawText(v: View, r: Rect, s: HideState): void {
   const c = list[at];
   if (c !== undefined) {
     const code = c === '∎' ? 0 : c.charCodeAt(0);
-    text(v, v.tr(code ? 'hChar' : 'hEnd', { c: c === ' ' ? '␣' : c, n: code }), r.x, y + 14, { size: 13, weight: 700 });
-    text(v, bits(code), r.x, y + 34, { size: 15, weight: 700, mono: true });
-    y += 44;
+    const used = paragraph(v, v.tr(code ? 'hChar' : 'hEnd', { c: c === ' ' ? '␣' : c, n: code }), r.x, y + 4, r.w, { size: 12.5, weight: 700, maxLines: 3 });
+    text(v, bits(code), r.x, y + used + 16, { size: 15, weight: 700, mono: true });
+    y += used + 26;
   }
   if (r.y + r.h - y > 90) drawTile(v, { x: r.x, y: y + 6, w: r.w, h: Math.min(170, r.y + r.h - y - 8) }, 'kamera');
 }
