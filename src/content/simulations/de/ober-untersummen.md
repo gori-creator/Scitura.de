@@ -25,6 +25,24 @@ $$
 
 Ist $r(t)$ negativ, fließt Wasser ab: Die Fläche unter der t-Achse zählt negativ, das Wasser im Becken nimmt ab. Am Vorzeichenwechsel von $r$ ist das Becken am vollsten. So rekonstruiert man aus einer Änderungsrate den **Bestand**.
 
+### Warum haben beide Summen denselben Grenzwert?
+
+Bei einer steigenden oder fallenden Funktion passen alle Unterschiede zwischen Ober- und Untersumme in **einen Stapel**. Er ist so breit wie ein Streifen und so hoch wie $|f(b) - f(a)|$:
+
+$$
+O_n - U_n = \Delta x \cdot |f(b) - f(a)|
+$$
+
+Mit wachsendem $n$ wird der Stapel beliebig schmal. Für $f(x) = x^2$ auf $[0; b]$ lässt sich der Grenzwert ausrechnen. Die Höhen am rechten Rand sind $\left(k \cdot \frac{b}{n}\right)^2$, und mit der Summenformel $1^2 + 2^2 + \dots + n^2 = \frac{n(n+1)(2n+1)}{6}$ folgt
+
+$$
+O_n = \frac{b^3}{6} \cdot \left(1 + \frac{1}{n}\right) \cdot \left(2 + \frac{1}{n}\right) \longrightarrow \frac{b^3}{3}
+$$
+
+### Wenn nur Messwerte da sind
+
+Oft kennt man keine Formel, sondern nur einzelne Werte: den Tacho alle zehn Sekunden oder die Breite eines Sees alle paar Meter. Auch dann liefern Rechtecke und Trapeze eine Näherung. Je dichter man misst, desto besser wird sie.
+
 ## Ausprobieren
 
 1. Drücke mehrmals **n verdoppeln** und beobachte, wie Unter- und Obersumme zusammenrücken.
@@ -33,6 +51,11 @@ Ist $r(t)$ negativ, fließt Wasser ab: Die Fläche unter der t-Achse zählt nega
 4. Vergleiche Mittelsumme und Trapezsumme. Welche ist bei gleichem $n$ genauer? [Trapezsumme](?fn=sqrt&a=0&b=9&kind=trapez&n=6)
 5. **Zufluss und Wassermenge:** Drück **Abspielen** und beobachte, wie das Becken mit der Fläche unter dem Graphen wächst. Was passiert, wenn der Graph unter die t-Achse geht? [Becken füllen](?mode=fill&prof=const&t=0&n=10) · [Zufluss und Abfluss](?mode=fill&prof=outflow&t=0&n=10)
 6. **Üben:** Rechne eine Rechtecksumme von Hand aus, trag das Ergebnis ein und lass es prüfen. Nach der richtigen Antwort erscheinen die Rechtecke mit ihren Höhen. [Üben](?mode=quiz&q=1)
+7. **Differenz stapeln:** Tippe auf **Stapeln** und verdopple danach $n$. Was bleibt gleich, was ändert sich? [Stapel](?mode=gap&sk=1) · [Fallende Funktion](?mode=gap&gf=fall&n=16&sk=1)
+8. **Grenzwert ausrechnen:** Geh Schritt für Schritt vor und vergrößere zwischendurch $n$. [Herleitung starten](?mode=proof)
+9. **Weg aus dem Tacho:** Fahr los und lies dann öfter ab. Wie gut lässt sich der Weg eingrenzen? [Fahrt in der Stadt](?mode=drive) · [Alle 2 s ablesen](?mode=drive&fd=brake&dt=2&fk=upper)
+10. **Fläche eines Sees:** Wie viele Messungen brauchst du, bis die Abweichung unter $1\,\%$ liegt? [See](?mode=lake)
+11. **Üben: Aufgaben** auf zwei Niveaus mit Skizze und Lösungsweg. [Grundniveau](?mode=train&an=1) · [Erhöhtes Niveau](?mode=train&nv=2&an=1)
 
 ## Aufgaben
 
@@ -101,6 +124,41 @@ $\Delta t = 2$; Höhen $0;\ 1{,}2;\ 2{,}4;\ 3{,}6;\ 4{,}8$. Schätzung: $2 \cdot
 
 </details>
 
+### Aufgabe 6: Grenzwert für $b = 3$
+
+Leite her, wie groß $\int_0^3 x^2\,\mathrm{d}x$ ist. Gib auch $O_{10}$ an. [Aufgabe laden](?mode=proof&pb=3&n=10&ps=3&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$$O_n = \frac{27}{6} \cdot \left(1 + \frac{1}{n}\right) \cdot \left(2 + \frac{1}{n}\right)$$
+
+Für $n = 10$: $O_{10} = 4{,}5 \cdot 1{,}1 \cdot 2{,}1 = 10{,}395$. Für $n \to \infty$: $4{,}5 \cdot 1 \cdot 2 = 9$. [In der Simulation zeigen](?mode=proof&pb=3&n=10&ps=5)
+
+</details>
+
+### Aufgabe 7: Bremsweg aus vier Ablesungen
+
+Ein Auto fährt von der Autobahn ab und wird dabei nie schneller. Der Tacho zeigt alle $20$ Sekunden $30;\ 26;\ 12;\ 0$ Meter pro Sekunde. Zwischen welchen Werten liegt der Weg? [Aufgabe laden](?mode=drive&fd=brake&dt=20&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Untersumme: $20 \cdot (26 + 12 + 0) = 760$ Meter. Obersumme: $20 \cdot (30 + 26 + 12) = 1360$ Meter. Der Weg liegt dazwischen, in der Simulation sind es rund $1060$ Meter. [In der Simulation zeigen](?mode=drive&fd=brake&dt=20)
+
+</details>
+
+### Aufgabe 8: Fläche eines Sees
+
+Ein See ist $80$ Meter lang. In der Mitte von vier gleich breiten Streifen misst man die Breiten $29;\ 31;\ 32;\ 31$ Meter. Schätze die Fläche. [Aufgabe laden](?mode=lake&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Jeder Streifen ist $80 : 4 = 20$ Meter breit: $A \approx 20 \cdot (29 + 31 + 32 + 31) = 20 \cdot 123 = 2460$ Quadratmeter. Mit mehr Streifen wird die Schätzung genauer. [In der Simulation zeigen](?mode=lake)
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Oberstufe (Flächeninhalt und bestimmtes Integral, oft auf erhöhtem Anforderungsniveau); auch für die Einführung des Integralbegriffs allgemein.
@@ -108,6 +166,8 @@ $\Delta t = 2$; Höhen $0;\ 1{,}2;\ 2{,}4;\ 3{,}6;\ 4{,}8$. Schätzung: $2 \cdot
 - **Hinweis zur Berechnung:** Minimum und Maximum je Streifen werden exakt bestimmt: Die Simulation vergleicht die Funktionswerte an den Streifenrändern und an den Stellen mit $f'(x) = 0$ im Streifen.
 - **Rekonstruktion:** Der Teil „Zufluss und Wassermenge“ verbindet Rechtecksummen mit dem Sachkontext „Änderungsrate → Bestand“. Gut als Einstieg, bevor der Hauptsatz behandelt wird.
 - **Üben:** Die Aufgaben sind nummeriert. Gleiche Nummer bedeutet gleiche Aufgabe – so kann die ganze Klasse dieselbe bearbeiten. Die ersten beiden fragen Links- und Rechtssumme, danach auch Unter-, Ober- und Mittelsumme.
+- **Differenz stapeln:** Der Stapel macht sichtbar, warum Ober- und Untersumme denselben Grenzwert haben. Gut vor der Rechnung mit der Summenformel.
+- **Messwerte:** „Weg aus dem Tacho“ und „Fläche eines Sees“ passen zu einer eigenen Messung, zum Beispiel mit einer Luftaufnahme des Schulteichs.
 - **Häufige Stolpersteine:**
   - Integral und Flächeninhalt werden gleichgesetzt, auch wenn der Graph unter die x-Achse geht.
   - Untersumme = Linkssumme gilt nur für steigende Funktionen.

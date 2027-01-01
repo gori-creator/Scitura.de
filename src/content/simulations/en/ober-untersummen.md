@@ -25,6 +25,24 @@ $$
 
 If $r(t)$ is negative, water flows out: the area below the t-axis counts as negative, and the water in the tank decreases. Where $r$ changes sign, the tank is at its fullest. This is how you reconstruct an **amount** from a rate of change.
 
+### Why do both sums have the same limit?
+
+For an increasing or decreasing function, all differences between upper and lower sum fit into **one stack**. It is as wide as one strip and as high as $|f(b) - f(a)|$:
+
+$$
+O_n - U_n = \Delta x \cdot |f(b) - f(a)|
+$$
+
+As $n$ grows, the stack becomes as narrow as you like. For $f(x) = x^2$ on $[0; b]$ the limit can be worked out. The heights at the right edge are $\left(k \cdot \frac{b}{n}\right)^2$, and with the formula $1^2 + 2^2 + \dots + n^2 = \frac{n(n+1)(2n+1)}{6}$ you get
+
+$$
+O_n = \frac{b^3}{6} \cdot \left(1 + \frac{1}{n}\right) \cdot \left(2 + \frac{1}{n}\right) \longrightarrow \frac{b^3}{3}
+$$
+
+### When there are only measurements
+
+Often there is no formula, only single values: the speedometer every ten seconds or the width of a lake every few metres. Rectangles and trapezoids still give an approximation. The more closely you measure, the better it gets.
+
 ## Try it
 
 1. Press **Double n** several times and watch the lower and upper sums move together.
@@ -33,6 +51,11 @@ If $r(t)$ is negative, water flows out: the area below the t-axis counts as nega
 4. Compare the midpoint sum and the trapezoidal sum. Which one is more accurate for the same $n$? [Trapezoidal sum](?fn=sqrt&a=0&b=9&kind=trapez&n=6)
 5. **Inflow and amount of water:** press **Play** and watch the tank grow with the area under the graph. What happens when the graph goes below the t-axis? [Filling a tank](?mode=fill&prof=const&t=0&n=10) · [Inflow and outflow](?mode=fill&prof=outflow&t=0&n=10)
 6. **Practice:** work out a rectangle sum by hand, enter your result and have it checked. After the correct answer the rectangles appear with their heights. [Practice](?mode=quiz&q=1)
+7. **Stacking the difference:** tap **Stack** and then double $n$. What stays the same, what changes? [Stack](?mode=gap&sk=1) · [Decreasing function](?mode=gap&gf=fall&n=16&sk=1)
+8. **Working out the limit:** go step by step and increase $n$ along the way. [Start the derivation](?mode=proof)
+9. **Distance from the speedometer:** drive off and then read more often. How well can you narrow down the distance? [Driving in town](?mode=drive) · [Reading every 2 s](?mode=drive&fd=brake&dt=2&fk=upper)
+10. **Area of a lake:** how many measurements do you need until the error is below $1\,\%$? [Lake](?mode=lake)
+11. **Practice: exercises** on two levels with a sketch and a worked solution. [Basic level](?mode=train&an=1) · [Advanced level](?mode=train&nv=2&an=1)
 
 ## Exercises
 
@@ -101,6 +124,41 @@ $\Delta t = 2$; heights $0,\ 1.2,\ 2.4,\ 3.6,\ 4.8$. Estimate: $2 \cdot 12 = 24$
 
 </details>
 
+### Exercise 6: The limit for $b = 3$
+
+Derive the value of $\int_0^3 x^2\,\mathrm{d}x$. Also give $O_{10}$. [Load exercise](?mode=proof&pb=3&n=10&ps=3&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$$O_n = \frac{27}{6} \cdot \left(1 + \frac{1}{n}\right) \cdot \left(2 + \frac{1}{n}\right)$$
+
+For $n = 10$: $O_{10} = 4.5 \cdot 1.1 \cdot 2.1 = 10.395$. For $n \to \infty$: $4.5 \cdot 1 \cdot 2 = 9$. [Show in the simulation](?mode=proof&pb=3&n=10&ps=5)
+
+</details>
+
+### Exercise 7: Distance from four readings
+
+A car leaves the motorway and never speeds up. Every $20$ seconds the speedometer shows $30,\ 26,\ 12,\ 0$ metres per second. Between which values is the distance? [Load exercise](?mode=drive&fd=brake&dt=20&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+Lower sum: $20 \cdot (26 + 12 + 0) = 760$ metres. Upper sum: $20 \cdot (30 + 26 + 12) = 1360$ metres. The distance is in between; in the simulation it is about $1060$ metres. [Show in the simulation](?mode=drive&fd=brake&dt=20)
+
+</details>
+
+### Exercise 8: Area of a lake
+
+A lake is $80$ metres long. In the middle of four strips of equal width, the widths $29,\ 31,\ 32,\ 31$ metres are measured. Estimate the area. [Load exercise](?mode=lake&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+Each strip is $80 : 4 = 20$ metres wide: $A \approx 20 \cdot (29 + 31 + 32 + 31) = 20 \cdot 123 = 2460$ square metres. With more strips the estimate gets better. [Show in the simulation](?mode=lake)
+
+</details>
+
 ## Ideas for the classroom
 
 - **Use:** upper secondary (area and definite integral, often at the higher level); also for introducing the idea of an integral in general.
@@ -108,6 +166,8 @@ $\Delta t = 2$; heights $0,\ 1.2,\ 2.4,\ 3.6,\ 4.8$. Estimate: $2 \cdot 12 = 24$
 - **About the calculation:** the minimum and maximum of each strip are found exactly: the simulation compares the function values at the edges of the strip and at the points with $f'(x) = 0$ inside it.
 - **Reconstruction:** the part “Inflow and amount of water” links rectangle sums with the context “rate of change → amount”. A good way in before the fundamental theorem.
 - **Practice:** the tasks are numbered. The same number means the same task – so the whole class can work on the same one. The first two ask for the left and right sum, after that also lower, upper and midpoint sums.
+- **Stacking the difference:** the stack shows why upper and lower sum have the same limit. Good before the calculation with the formula for the sum.
+- **Measurements:** “Distance from the speedometer” and “Area of a lake” go well with a measurement of your own, for example with an aerial photo of the school pond.
 - **Common stumbling blocks:**
   - Treating the integral and the area as the same, even when the graph goes below the x-axis.
   - “Lower sum = left sum” only holds for increasing functions.
