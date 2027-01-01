@@ -123,6 +123,8 @@ Schon versorgt und kein eigener Bau: Verhütung und Schwangerschaft (`zyklus`), 
 
 ### Welle 5
 
+In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
+
 | Nr. | ID | Titel | Klasse | Länder | Kern der Simulation | Vorhandene Fotos |
 |---|---|---|---|---|---|---|
 | 50 | `wirbellose` | Wirbellose Tiere | 5–8 | 4 | Tiergruppen erkennen, Regenwurm und Boden, Schnecke, Spinne und Krebs vergleichen (Insekten in `insekten`) | regenwurm, schnecke, spinne, kalmar, seestern, koralle |
