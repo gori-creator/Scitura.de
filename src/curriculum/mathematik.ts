@@ -579,14 +579,14 @@ export const mathematik: Subject = {
             slug: L('satz-des-thales', 'thales-theorem'),
             title: L('Satz des Thales', 'Thales’s theorem'),
             summary: L(
-              'Ziehe einen Punkt auf dem Halbkreis: Der Winkel dort ist immer ein rechter Winkel. Mit Beweis in Schritten, Tangenten, Konstruktion und dem Geodreieck-Trick für die Kreismitte.',
-              'Drag a point along the semicircle: the angle there is always a right angle. With a step-by-step proof, tangents, a construction and the set-square trick for finding a centre.',
+              'Ziehe einen Punkt auf dem Halbkreis: Der Winkel dort ist immer ein rechter Winkel. Mit Beweis in Schritten, Tangenten und dem Geodreieck-Trick für die Kreismitte. Entdecke den Satz am Fußballtor, an einer rutschenden Leiter und am Baumstamm. Übungsaufgaben gibt es auf zwei Niveaus.',
+              'Drag a point along the semicircle: the angle there is always a right angle. With a step-by-step proof, tangents and the set-square trick for finding a centre. Discover the theorem at a football goal, with a sliding ladder and in a tree trunk. There are practice tasks on two levels.',
             ),
             grades: [6, 7],
             kmk: ['M-L4', 'M-K1', 'M-K4'],
             keywords: L(
-              ['Thaleskreis', 'rechter Winkel', 'Halbkreis', 'Umkreis', 'gleichschenkliges Dreieck', 'Winkelsumme', 'Beweis'],
-              ['Thales circle', 'right angle', 'semicircle', 'circumcircle', 'isosceles triangle', 'angle sum', 'proof'],
+              ['Thaleskreis', 'rechter Winkel', 'Halbkreis', 'Umkreis', 'gleichschenkliges Dreieck', 'Winkelsumme', 'Beweis', 'Umkehrung', 'Umfangswinkel', 'Mittelpunktswinkel', 'Tangente'],
+              ['Thales circle', 'right angle', 'semicircle', 'circumcircle', 'isosceles triangle', 'angle sum', 'proof', 'converse', 'inscribed angle', 'central angle', 'tangent'],
             ),
             thumb: 'thales',
           },

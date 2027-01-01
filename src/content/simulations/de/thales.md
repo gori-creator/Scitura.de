@@ -21,6 +21,10 @@ $$
 \alpha + \beta + (\alpha + \beta) = 180^\circ \quad\Rightarrow\quad \alpha + \beta = 90^\circ \quad\Rightarrow\quad \gamma = 90^\circ.
 $$
 
+### Wenn $\overline{AB}$ kein Durchmesser ist
+
+Auch über einer kürzeren Sehne $\overline{AB}$ bleibt der Winkel bei $C$ gleich groß, solange $C$ auf demselben Kreisbogen wandert. Er ist immer **halb so groß** wie der Winkel $AMB$ am Mittelpunkt (Umfangswinkelsatz). Der Satz des Thales ist der Sonderfall mit $180^\circ$ am Mittelpunkt: $\gamma = 180^\circ : 2 = 90^\circ$.
+
 ## Ausprobieren
 
 1. Ziehe den Punkt $C$ über den Kreis oder drücke **Abspielen**. Was passiert mit dem Winkel bei $C$ – und was mit den Winkeln bei $A$ und $B$?
@@ -32,6 +36,11 @@ $$
 7. **Rechtwinkliges Dreieck konstruieren:** Gegeben sind die Hypotenuse $c$ und eine Kathete $a$. Was passiert, wenn $a$ länger als $c$ ist? [c = 6 cm, a = 4 cm](?mode=construct&st=1&hc=6&ha=4)
 8. **Kreismitte finden:** Eine runde Holzscheibe, ein Geodreieck – wo ist die Mitte? Thales rückwärts gedacht. [Ausprobieren](?mode=centre)
 9. **Übung:** Ist der Winkel bei $C$ spitz, recht oder stumpf? [Übung starten](?mode=quiz&qn=1)
+10. **Torwinkel:** Wo sieht man das Tor unter dem gleichen Winkel? Lass den Ball auf dem Bogen wandern. [Torwinkel](?mode=goal) · [Andere Plätze](?mode=goal&go=1) · [Genau 90°](?mode=goal&bx=1.5&by=2)
+11. **Rutschende Leiter:** Auf welcher Linie bewegt sich die Mitte der Leiter? Vermute zuerst. [Vermuten](?mode=ladder&_hide=1) · [Auflösen](?mode=ladder)
+12. **Balken aus einem Stamm:** Wie breit muss der Balken sein, damit möglichst wenig Holz übrig bleibt? [Balken sägen](?mode=beam)
+13. **Rechnen in Schritten:** Rechne zuerst selbst, dann vergleiche. [Dritter Winkel](?mode=solve&sv=1) · [Länge der Tangente](?mode=solve&sv=5) · [Winkel über einer Sehne](?mode=solve&sv=7)
+14. **Üben: Aufgaben** auf zwei Niveaus mit Skizze und Lösungsweg. [Grundniveau](?mode=train&an=1) · [Erhöhtes Niveau](?mode=train&nv=2&an=1)
 
 ## Aufgaben
 
@@ -89,6 +98,39 @@ Konstruktion: Mittelpunkt von $\overline{MP}$ bestimmen, Thaleskreis über $\ove
 
 </details>
 
+### Aufgabe 5: Leiter an der Wand
+
+Eine $4\,\text{m}$ lange Leiter lehnt an der Wand und rutscht langsam ab. Zeige, dass ihre Mitte $M$ immer $2\,\text{m}$ von der Ecke $E$ zwischen Wand und Boden entfernt ist. [Aufgabe laden](?mode=ladder&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Wand und Boden bilden in $E$ einen rechten Winkel. Nach der Umkehrung des Satzes des Thales liegt $E$ auf dem Kreis, der die Leiter als Durchmesser hat. Dieser Kreis hat den Mittelpunkt $M$ und den Radius $4 : 2 = 2\,\text{m}$. Also ist $\overline{ME} = 2\,\text{m}$, egal wie die Leiter steht. Die Mitte bewegt sich auf einem Viertelkreis um $E$. [In der Simulation zeigen](?mode=ladder&lf=2.5)
+
+</details>
+
+### Aufgabe 6: Balken sägen
+
+Aus einem runden Stamm mit $50\,\text{cm}$ Durchmesser wird ein $40\,\text{cm}$ breiter Balken gesägt. Seine vier Kanten liegen genau am Rand. Wie hoch ist er? [Aufgabe laden](?mode=beam&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Die Ecken des Querschnitts sind rechtwinklig, also ist die Diagonale ein Durchmesser: $40^2 + h^2 = 50^2$. Daraus folgt $h^2 = 2500 - 1600 = 900$ und $h = 30\,\text{cm}$. [In der Simulation zeigen](?mode=beam)
+
+</details>
+
+### Aufgabe 7: Gleicher Torwinkel
+
+Ein Ball liegt $7\,\text{m}$ vor der Torlinie und $3\,\text{m}$ neben der Tormitte. Das Tor ist $5\,\text{m}$ breit. Von welchen anderen Plätzen aus ist der Torwinkel genauso groß? [Aufgabe laden](?mode=goal&bx=3&by=7&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Von allen Plätzen auf dem Kreisbogen durch die beiden Pfosten und den Ball, soweit sie im Feld liegen. Dort ist der Winkel überall etwa $34{,}1^\circ$. [In der Simulation zeigen](?mode=goal&bx=3&by=7&go=1)
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Entdeckend etwa in Klasse 7/8 (Kongruenz und besondere Dreiecke, dort auch die Tangentenkonstruktion aus Aufgabe 4). Die Lernenden formulieren die Vermutung selbst, bevor Sie die Beweisidee einblenden.
@@ -97,5 +139,6 @@ Konstruktion: Mittelpunkt von $\overline{MP}$ bestimmen, Thaleskreis über $\ove
   - „Der rechte Winkel liegt bei $M$.“ – Der rechte Winkel liegt immer gegenüber dem Durchmesser, also bei $C$.
   - Satz und Umkehrung werden nicht unterschieden. Der Modus **C frei verschieben** macht die Umkehrung erfahrbar.
   - In der Lage unterhalb von $\overline{AB}$ wird der Winkel nicht wiedererkannt – auch dort gilt der Satz.
+- **Leiter zum Nachbauen:** Ein Lineal mit markierter Mitte rutscht an der Ecke eines Kartons herunter. Mehrere Lagen der Mitte auf Papier markieren, dann den Viertelkreis vergleichen.
 - **Aufgabenmodus:** Mit **Teilen → Ergebnisse verdecken** sind die Winkelgröße (auch im Bild) und die Beweisidee verdeckt; so lässt sich erst vermuten, dann kontrollieren. Im Unterricht blenden Sie die Winkelgröße im Bild mit **Winkelgröße im Bild anzeigen** aus und ein.
 - **Hinweis zum freien Verschieben:** $C$ springt in Schritten von $0{,}1$. „Auf dem Thaleskreis“ und $\gamma = 90^\circ$ erscheinen nur, wenn $C$ genau auf dem Kreis liegt, z. B. bei $C(0|3)$, $C(1{,}8|2{,}4)$ oder $C(2{,}4|1{,}8)$. Schon knapp daneben ist $\gamma$ etwas größer oder kleiner als $90^\circ$, z. B. $C(0{,}3|3)$: $\gamma \approx 89{,}7^\circ$.
