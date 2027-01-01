@@ -684,12 +684,16 @@ export function drawTadpole(v: PanelView, x: number, y: number, s: number, q: Ta
     g.quadraticCurveTo(m, y - fin * 1.25 + wag * b * 0.3, end, y + wag * b * 0.8);
     g.quadraticCurveTo(m, y + fin * 1.25 + wag * b * 0.3, x + b * 0.5, y + b * 0.55);
     g.fill();
-    g.strokeStyle = '#4f4225';
-    g.lineWidth = b * 0.42;
+    // Muskelstrang, läuft spitz aus
+    const tip = end - b * 0.25;
+    const yTip = y + wag * b * 0.7;
+    const yMid = y + wag * b * 0.25;
+    g.fillStyle = '#4f4225';
     g.beginPath();
-    g.moveTo(x + b * 0.7, y);
-    g.quadraticCurveTo(m, y + wag * b * 0.25, end - b * 0.25, y + wag * b * 0.65);
-    g.stroke();
+    g.moveTo(x + b * 0.5, y - b * 0.38);
+    g.quadraticCurveTo(m, yMid - b * 0.24, tip, yTip);
+    g.quadraticCurveTo(m, yMid + b * 0.24, x + b * 0.5, y + b * 0.38);
+    g.fill();
   }
   const leg = (px: number, k: number, back: boolean): void => {
     if (k <= 0) return;
