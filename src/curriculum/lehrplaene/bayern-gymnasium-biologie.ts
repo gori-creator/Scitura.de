@@ -64,6 +64,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT5 2.3.5",
               title: L("Fortpflanzung, Wachstum und Entwicklung", "Reproduction, growth and development"),
               summary: L("Geschlechtsorgane, Befruchtung, vereinfachter Zyklus, Pubertät, Hygiene und Schutz vor Missbrauch.", "Reproductive organs, fertilisation, a simplified cycle, puberty, hygiene and protection from abuse."),
+              simulations: ["zyklus"],
             },
           ],
         },
@@ -212,6 +213,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B8 3",
           title: L("Fortpflanzung und Individualentwicklung des Menschen", "Human reproduction and development"),
           summary: L("Sexualität, Pubertät, Zyklus mit Hormonen, Schwangerschaft, Empfängnisregelung und Schutz vor sexuell übertragbaren Krankheiten.", "Sexuality, puberty, the hormonal cycle, pregnancy, contraception and protection against sexually transmitted diseases."),
+          simulations: ["zyklus"],
         },
         {
           code: "B8 4",

@@ -148,8 +148,9 @@
                 "de": "Körperliche Veränderungen, Bau der Geschlechtsorgane, Körperpflege, geschlechtliche Vielfalt, Rollenbilder, Medien und Schutz vor Übergriffen.",
                 "en": "Bodily changes, structure of the reproductive organs, personal hygiene, gender diversity, role models, media and protection against abuse."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "7.2",
@@ -161,8 +162,9 @@
                 "de": "Verlauf der Schwangerschaft bis zur Geburt.",
                 "en": "The course of pregnancy up to birth."
               },
-              "simulations": [],
-              "luecke": "Schwangerschaft"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "7.3",
@@ -174,8 +176,9 @@
                 "de": "Verhütungsmittel als Schutz vor ungewollter Schwangerschaft und Infektionen.",
                 "en": "Contraceptives as protection against unwanted pregnancy and infections."
               },
-              "simulations": [],
-              "luecke": "Verhütung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         }
@@ -497,8 +500,9 @@
                 "de": "Pubertät, sexuelle Orientierung, geschlechtliche Identität und Geschlechtsorgane.",
                 "en": "Puberty, sexual orientation, gender identity and reproductive organs."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "8.2",
@@ -510,8 +514,9 @@
                 "de": "Hormone als Botenstoffe, Sexualhormone und Steuerung des Menstruationszyklus, Umwelteinflüsse.",
                 "en": "Hormones as messengers, sex hormones and control of the menstrual cycle, environmental influences."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "8.3",
@@ -523,8 +528,9 @@
                 "de": "Verhütungsmethoden, sexuell übertragbare Krankheiten, Schwangerschaft und Schwangerschaftsabbruch.",
                 "en": "Contraceptive methods, sexually transmitted diseases, pregnancy and abortion."
               },
-              "simulations": [],
-              "luecke": "Verhütung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },

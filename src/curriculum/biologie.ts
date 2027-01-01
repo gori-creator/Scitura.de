@@ -208,6 +208,24 @@ export const biologie: Subject = {
             ),
           },
         ]),
+        topic('fortpflanzung', L('Fortpflanzung und Entwicklung', 'Reproduction and development'), [
+          // Nr. 30
+          {
+            id: 'zyklus',
+            status: 'ready',
+            slug: L('pubertaet-zyklus-schwangerschaft', 'puberty-cycle-pregnancy'),
+            title: L('Pubertät, Zyklus und Schwangerschaft', 'Puberty, cycle and pregnancy'),
+            summary: L(
+              'Verfolge Hormone und Gebärmutter Tag für Tag, begleite die Eizelle bis zur Einnistung, sieh die Entwicklung vor der Geburt und vergleiche Verhütungsmethoden. Mit Aufgaben auf zwei Niveaus.',
+              'Follow hormones and uterus day by day, accompany the egg cell to implantation, see the development before birth and compare methods of contraception. With tasks on two levels.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Pubertät', 'Menstruation', 'Zyklus', 'Eisprung', 'Follikel', 'Gelbkörper', 'Östrogen', 'Progesteron', 'Testosteron', 'FSH', 'LH', 'HCG', 'Befruchtung', 'Einnistung', 'Embryo', 'Fetus', 'Schwangerschaft', 'Plazenta', 'Geburt', 'Verhütung', 'Pearl-Index', 'Sexualerziehung'],
+              ['puberty', 'menstruation', 'menstrual cycle', 'ovulation', 'follicle', 'corpus luteum', 'oestrogen', 'progesterone', 'testosterone', 'FSH', 'LH', 'hCG', 'fertilisation', 'implantation', 'embryo', 'fetus', 'pregnancy', 'placenta', 'birth', 'contraception', 'Pearl index', 'sex education'],
+            ),
+          },
+        ]),
         topic('sinne', L('Sinne', 'Senses'), [
           // Nr. 20
           {

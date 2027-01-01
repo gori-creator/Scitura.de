@@ -85,6 +85,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW6.2",
               title: L("Entwicklung und Fortpflanzung des Menschen", "Human development and reproduction"),
               summary: L("Befruchtung, Entwicklung im Mutterleib und Pubertät.", "Fertilisation, development in the womb and puberty."),
+              simulations: ["zyklus"],
             },
           ],
         },
@@ -238,6 +239,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
           code: "FW5",
           title: L("Information und Kommunikation", "Information and communication"),
           summary: L("Hormone als Botenstoffe am Beispiel der Sexualhormone.", "Hormones as messengers, using sex hormones as the example."),
+          simulations: ["zyklus"],
         },
         {
           code: "FW6",

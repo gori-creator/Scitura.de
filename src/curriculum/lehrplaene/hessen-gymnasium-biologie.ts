@@ -85,6 +85,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "6.1",
           title: L("Sexualität des Menschen (12 Std.)", "Human sexuality (12 h)"),
           summary: L("Geschlechtsmerkmale, Pubertät, Zeugung, Entwicklung vor der Geburt, Geburt, Familienplanung und Schutz vor Missbrauch.", "Sex characteristics, puberty, conception, prenatal development, birth, family planning and protection from abuse."),
+          simulations: ["zyklus"],
         },
         {
           code: "6.2",
@@ -189,6 +190,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "9.3",
           title: L("Sexualität und Hormone (12 Std.)", "Sexuality and hormones (12 h)"),
           summary: L("Hormonelle Steuerung von Pubertät und Zyklus, Familienplanung, Verhütung, Schwangerschaft und sexuelle Lebensformen.", "Hormonal control of puberty and the cycle, family planning, contraception, pregnancy and sexual orientations."),
+          simulations: ["zyklus"],
         },
         {
           code: "9.4",

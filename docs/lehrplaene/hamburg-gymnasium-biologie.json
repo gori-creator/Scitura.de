@@ -340,7 +340,8 @@
               },
               "simulations": [
                 "auge",
-                "blutzucker"
+                "blutzucker",
+                "zyklus"
               ]
             },
             {

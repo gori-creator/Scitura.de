@@ -83,6 +83,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "TF8.3",
               title: L("Pubertät, Sexualität und Entwicklung", "Puberty, sexuality and development"),
               summary: L("Geschlechtsmerkmale, Zyklus, Keimzellen, Befruchtung, Schwangerschaft, Verhütung und Schutz vor Missbrauch.", "Sex characteristics, cycle, gametes, fertilisation, pregnancy, contraception and protection from abuse."),
+              simulations: ["zyklus"],
             },
           ],
         },
@@ -128,6 +129,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF6",
           title: L("Themenfeld 6: Erwachsen werden", "Topic field 6: growing up"),
           summary: L("Hormone, Zyklus, Befruchtung, Sexualität, Verhütung und Verantwortung.", "Hormones, menstrual cycle, fertilisation, sexuality, contraception and responsibility."),
+          simulations: ["zyklus"],
         },
         {
           code: "TF7",

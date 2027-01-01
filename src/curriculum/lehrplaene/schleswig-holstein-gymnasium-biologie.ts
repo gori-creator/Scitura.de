@@ -125,6 +125,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A2.9",
               title: L("Sexualbildung, Pubertät und Fortpflanzung", "Sex education, puberty and reproduction"),
               summary: L("Geschlechtsorgane, Zyklus, Schwangerschaft, Verhütung, Vielfalt und übertragbare Krankheiten.", "Reproductive organs, cycle, pregnancy, contraception, diversity and transmitted diseases."),
+              simulations: ["zyklus"],
             },
           ],
         },

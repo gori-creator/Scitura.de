@@ -123,8 +123,9 @@
                 "de": "Geschlechtsorgane, Befruchtung, vereinfachter Zyklus, Pubertät, Hygiene und Schutz vor Missbrauch.",
                 "en": "Reproductive organs, fertilisation, a simplified cycle, puberty, hygiene and protection from abuse."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -451,8 +452,9 @@
             "de": "Sexualität, Pubertät, Zyklus mit Hormonen, Schwangerschaft, Empfängnisregelung und Schutz vor sexuell übertragbaren Krankheiten.",
             "en": "Sexuality, puberty, the hormonal cycle, pregnancy, contraception and protection against sexually transmitted diseases."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "B8 4",

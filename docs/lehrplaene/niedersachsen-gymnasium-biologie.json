@@ -172,8 +172,9 @@
                 "de": "Befruchtung, Entwicklung im Mutterleib und Pubertät.",
                 "en": "Fertilisation, development in the womb and puberty."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -511,8 +512,9 @@
             "de": "Hormone als Botenstoffe am Beispiel der Sexualhormone.",
             "en": "Hormones as messengers, using sex hormones as the example."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "FW6",

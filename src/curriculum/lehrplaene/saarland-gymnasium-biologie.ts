@@ -111,6 +111,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
           code: "NW6.4",
           title: L("NaWi 6: Erwachsen werden", "Integrated science 6: growing up"),
           summary: L("Körper, Pubertät, Zyklus, Schwangerschaft, Partnerschaft und Schutz vor Übergriffen (25 %).", "The body, puberty, menstrual cycle, pregnancy, relationships and protection against abuse (25 %)."),
+          simulations: ["zyklus"],
         },
         {
           code: "NW6.5",
@@ -341,16 +342,19 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "S.1",
               title: L("Pubertät und Hormone", "Puberty and hormones"),
               summary: L("Körperliche und seelische Veränderungen unter dem Einfluss von Hormonen.", "Physical and emotional changes driven by hormones."),
+              simulations: ["zyklus"],
             },
             {
               code: "S.2",
               title: L("Selbstbestimmung und Verhütung", "Consent and contraception"),
               summary: L("Keine Sexualität unter Zwang; Folgen von ungeschütztem Verkehr.", "No forced sexuality; consequences of unprotected sex."),
+              simulations: ["zyklus"],
             },
             {
               code: "S.3",
               title: L("NW-Zweig: Zyklus, Vielfalt und Krankheiten", "Science track: cycle, diversity and diseases"),
               summary: L("Hormonsteuerung des Zyklus, sexuelle Identitäten und sexuell übertragbare Krankheiten.", "Hormonal control of the cycle, sexual identities and sexually transmitted infections."),
+              simulations: ["zyklus"],
             },
           ],
         },
