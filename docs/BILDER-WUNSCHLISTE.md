@@ -3600,7 +3600,7 @@ Diagramme, Geraden, Höhenlinienkarten und Tabellen zeichnet die Simulation selb
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/lineare-regression.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/lineare-regression.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/lineare-regression.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
