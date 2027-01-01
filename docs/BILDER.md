@@ -499,6 +499,10 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Quadratische Funktion | `bus` | `src/assets/sims/quadratische-funktion/bus.webp` (verkleinert aus `brennstoffzelle/wasserstoff-bus.webp`, Prompt siehe dort) | 560 × 170 | transparent |
 | Quadratische Funktion | `car` | `src/assets/sims/quadratische-funktion/auto.webp` (aus `sekante-tangente/auto.webp`, Prompt siehe dort) | 734 × 359 | transparent |
 | LGS grafisch lösen | `phone` | `src/assets/sims/lgs-grafisch/handy.webp` | 265 × 565 | transparent |
+| LGS grafisch lösen | `apple` | `src/assets/sims/lgs-grafisch/apfel.webp` (aus `farben/apfel.webp`, Prompt siehe dort) | 384 × 384 | transparent |
+| LGS grafisch lösen | `banana` | `src/assets/sims/lgs-grafisch/banane.webp` (aus `farben/banane.webp`, Prompt siehe dort) | 384 × 384 | transparent |
+| LGS grafisch lösen | `bike` | `src/assets/sims/lgs-grafisch/fahrrad.webp` (verkleinert aus `aenderungsrate/fahrrad.webp`, Prompt siehe dort) | 420 × 230 | transparent |
+| LGS grafisch lösen | `car` | `src/assets/sims/lgs-grafisch/auto.webp` (aus `sekante-tangente/auto.webp`, Prompt siehe dort) | 734 × 359 | transparent |
 | Einfacher Stromkreis | `clamp` | `src/assets/sims/einfacher-stromkreis/krokodilklemme.webp` | 1600 × 310 | transparent |
 | Einfacher Stromkreis | `clip` | `src/assets/sims/einfacher-stromkreis/bueroklammer.webp` | 1600 × 354 | transparent |
 | Einfacher Stromkreis | `coin` | `src/assets/sims/einfacher-stromkreis/muenze.webp` | 1252 × 1251 | transparent |
