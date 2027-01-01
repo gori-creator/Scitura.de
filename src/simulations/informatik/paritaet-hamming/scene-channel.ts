@@ -1,7 +1,7 @@
 /** Ansicht „Kanal“: 100 Blöcke über eine gestörte Leitung, vier Verfahren im Vergleich. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { chances, LENGTH, METHODS, receive, send, tally, transmit, type Block, type Method, type Outcome } from './channel';
-import { heading, paragraph, text, type View } from './common';
+import { heading, measure, paragraph, text, type View } from './common';
 import { flip } from './parity';
 import { badColor, footer, okColor, titleRow, warmColor, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
@@ -38,13 +38,14 @@ export function drawChannel(v: View, r: Rect, s: ChannelView): void {
   titleRow(v, tr(wide ? 'kTitle' : 'kTitleS'), r.w, tr('kFlips', { n: s.flips, m: LENGTH[s.method] * BLOCKS }));
   const bottom = footer(v, r, channelMessage(v, s));
   const top = 36;
-  const cell = wide ? 30 : 21;
+  // Unter dem Feld brauchen Zählung und Beispiel noch Platz über der Meldung
+  const cell = wide ? Math.min(30, Math.floor((bottom - 36 - 90) / 10)) : 21;
   const side = 10 * cell;
   drawBlocks(v, 8, top, cell, s);
   const lx = 8 + side + (wide ? 24 : 12);
   if (wide) {
-    drawTally(v, 8, top + side + 20, 100, s);
-    drawExample(v, 8, top + side + 46, s);
+    drawTally(v, 8, top + side + 16, lx - 16, s);
+    drawExample(v, 8, top + side + 36, s);
     const w = r.w - lx - 8;
     let y = drawCompare(v, { x: lx, y: top, w, h: 0 }, s) + 8;
     y += paragraph(v, tr('kLegend'), lx, y, w, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 8;
@@ -70,10 +71,16 @@ function drawBlocks(v: View, x0: number, y0: number, cell: number, s: ChannelVie
     text(v, s.hidden ? '·' : SIGN[b.result], x + cell / 2, y + cell / 2 + 1, { size: cell > 25 ? 15 : 12, weight: 700, align: 'center', base: 'middle', color: b.result === 'right' || s.hidden ? col : v.th.text });
   });
 }
-function drawTally(v: View, x: number, y: number, step: number, s: ChannelView): void {
+function drawTally(v: View, x0: number, y: number, w: number, s: ChannelView): void {
+  // Spalten so breit wie ihr Text, der Rest als gleicher Abstand dazwischen
+  const names = OUTCOMES.map((o) => v.tr(`k_${o}`));
+  const widths = names.map((n) => measure(v, n, 11.5));
+  const gap = Math.min(24, Math.max(6, (w - widths.reduce((a, b) => a + b, 0)) / (OUTCOMES.length - 1)));
+  let x = x0;
   OUTCOMES.forEach((o, i) => {
-    text(v, s.hidden ? '?' : `${s.count[o]} ${SIGN[o]}`, x + i * step, y, { size: 17, weight: 700, color: s.hidden ? v.th.muted : colorOf(v, o) });
-    text(v, v.tr(`k_${o}`), x + i * step, y + 17, { size: 11.5, color: v.th.muted });
+    text(v, s.hidden ? '?' : `${s.count[o]} ${SIGN[o]}`, x, y, { size: 17, weight: 700, color: s.hidden ? v.th.muted : colorOf(v, o) });
+    text(v, names[i]!, x, y + 17, { size: 11.5, color: v.th.muted });
+    x += widths[i]! + gap;
   });
 }
 /** Ein gestörter Block mit seinem Weg: Daten, gesendet, empfangen, gelesen. */

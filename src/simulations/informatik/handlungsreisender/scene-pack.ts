@@ -137,7 +137,8 @@ export function drawPack(v: View, r: Rect, s: PackView): void {
   const rw = r.w - x - 8;
   stats(v, { x, y: 34, w: rw, h: 54 }, nums);
   drawTile(v, { x, y: 98, w: rw, h: 130 }, 'rucksack');
-  if (open) versus({ x, y: 240, w: rw, h: 140 });
-  else codeBox(v, { x, y: 240, w: rw, maxH: 140 }, codeIn(PACK, v.lang).replace(/ {4}/g, '  '), 0, '', false);
-  text(v, v.tr(open ? 'gSubsets' : 'gOrder', { r: v.tr(`r_${s.rule}`), k: 2 ** items.length }), x, 404, { size: 12, color: v.th.muted });
+  const ch = Math.min(140, bottom - 240 - 20);
+  if (open) versus({ x, y: 240, w: rw, h: ch });
+  else codeBox(v, { x, y: 240, w: rw, maxH: ch }, codeIn(PACK, v.lang).replace(/ {4}/g, '  '), 0, '', false);
+  text(v, v.tr(open ? 'gSubsets' : 'gOrder', { r: v.tr(`r_${s.rule}`), k: 2 ** items.length }), x, Math.min(404, bottom - 6), { size: 12, color: v.th.muted });
 }

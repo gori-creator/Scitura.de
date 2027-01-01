@@ -148,7 +148,7 @@ export function drawPackets(v: View, r: Rect, s: PacketState): void {
   const full = r.w - 2 * pad;
   let y = 32;
   y += strip(v, { x: pad, y, w: full, h: 0 }, parts, s.way) + 3;
-  const mapH = v.compact ? 214 : 326;
+  const mapH = v.compact ? 214 : Math.min(326, r.h - y - 66);
   const mapW = v.compact ? full : 500;
   // Wege der Pakete (nur solange sie sich unterscheiden, sonst einer)
   const ways = (s.way === 'ein' ? [1] : [1, 2, 3].filter((i) => i <= parts.length)).map((nr) => ({ path: wayOf(nr, s.way), color: colorOf(v, nr, s.way) }));

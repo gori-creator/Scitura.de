@@ -120,15 +120,16 @@ export function drawTree(v: View, r: Rect, s: TreeState): void {
   const w = r.w - x - 8;
   stats(v, { x, y, w, h: 50 }, items);
   const ty = y + 58;
-  if (s.program.id === 'fib') drawGrowth(v, { x, y: ty, w: w - 112, h: bottom - ty }, s);
-  else paragraph(v, s.program.idea[v.lang], x, ty, w - 112, { size: 13, maxLines: 4 });
-  drawTile(v, { x: r.w - 108, y: ty, w: 100, h: bottom - ty }, s.program.id === 'wege' ? 'gitter' : s.program.id === 'kette' ? 'matroschka' : s.memo ? 'notizen' : 'kaninchen');
+  if (s.program.id === 'fib') drawGrowth(v, { x, y: ty, w: w - 88, h: bottom - ty }, s);
+  else paragraph(v, s.program.idea[v.lang], x, ty, w - 88, { size: 13, maxLines: 4 });
+  drawTile(v, { x: r.w - 84, y: ty, w: 76, h: bottom - ty }, s.program.id === 'wege' ? 'gitter' : s.program.id === 'kette' ? 'matroschka' : s.memo ? 'notizen' : 'kaninchen');
 }
 
 /** Wie stark wächst die Zahl der Aufrufe von fib(n)? */
 function drawGrowth(v: View, r: Rect, s: TreeState): void {
   const cols = [10, 20, 30];
-  const x = (i: number) => r.x + 62 + ((r.w - 62) * (i + 1)) / cols.length;
+  // Die letzte Spalte braucht den meisten Platz (siebenstellige Zahlen)
+  const x = (i: number) => r.x + r.w * [0.5, 0.72, 1][i]!;
   text(v, 'fib(n)', r.x, r.y + 12, { size: 12, mono: true, color: v.th.muted });
   cols.forEach((n, i) => text(v, `n = ${n}`, x(i), r.y + 12, { size: 12, align: 'right', color: v.th.muted }));
   for (const [k, memo] of [false, true].entries()) {

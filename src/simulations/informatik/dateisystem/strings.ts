@@ -25,7 +25,7 @@ export const STRINGS = {
     tShort: 'absolut',
     tDepth: 'Schritte von der Wurzel',
     tInside: 'Direkt darin',
-    tAll: 'Insgesamt darunter',
+    tAll: 'Alles darunter',
     tEnding: 'Endung',
     tRule: 'Ganz oben steht die Wurzel /. Jeder andere Eintrag liegt in genau einem Ordner. So entsteht ein Baum.',
     tHidden: '{n}: Wie lautet der absolute Pfad? Überlege zuerst, dann decke auf.',

@@ -55,11 +55,11 @@ export function drawMatrixScene(v: View, r: Rect, s: MatrixView): void {
   const open = !s.hidden && missing(s) > 0;
   const gw = wide ? 330 : r.w - 16;
   const gy = 30;
-  const cw = wide ? 60 : (r.w - 16) / (n + 1);
+  const cw = wide ? Math.min(60, Math.floor((r.w - gw - 40) / (n + 1))) : (r.w - 16) / (n + 1);
   const chh = filling ? (wide ? 50 : 49) : wide ? 34 : 28;
   const head = 26;
   const mh = head + chh * n;
-  const gh = wide ? 270 : Math.min(230, bottom - gy - mh - 24 - (filling ? 0 : 114));
+  const gh = wide ? Math.min(270, bottom - 160) : Math.min(230, bottom - gy - mh - 24 - (filling ? 0 : 114));
   const shown: Graph = filling ? graph : { ...graph, edges: graph.edges.filter((e) => drawn(s, e.a, e.b)) };
   drawGraph(v, { x: 8, y: gy, w: gw, h: gh }, shown, {
     node: (k) => ({
@@ -107,9 +107,9 @@ export function drawMatrixScene(v: View, r: Rect, s: MatrixView): void {
     if (bottom - y > 120) drawTile(v, { x: 150, y: y + 58, w: r.w - 158, h: Math.min(110, bottom - y - 58) }, 'schachbrett');
     return;
   }
-  const y = 312;
+  const y = gy + gh + 8;
   heading(v, v.tr('mList'), 8, y + 8);
-  drawList(v, 8, y + 14, lines, 19);
+  drawList(v, 8, y + 14, lines, Math.min(19, Math.floor((bottom - y - 16) / n)));
   if (filling) {
     stats(v, { x: 170, y, w: 170, h: 54 }, nums);
     paragraph(v, v.tr('xRule'), 170, y + 62, 172, { size: 12.5, maxLines: 3 });

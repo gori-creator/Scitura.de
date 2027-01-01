@@ -107,7 +107,8 @@ export function drawTreeScene(v: View, r: Rect, s: TreeView): void {
   stats(v, { x, y: 34, w, h: 54 }, nums);
   heading(v, v.tr('tList'), x, 108);
   list(x, 114, 1, 90, 17.5);
-  drawTile(v, { x: x + 96, y: 100, w: w - 96, h: 130 }, 'kabeltrommel');
-  paragraph(v, v.tr('tLegend'), x + 96, 238, w - 96, { size: 12.5, maxLines: 6 });
-  paragraph(v, v.tr(kind === 'kruskal' ? 'tStoryKruskal' : 'tStoryPrim'), x, 350, w, { size: 13, maxLines: Math.floor((bottom - 350) / 18) });
+  // Rechts neben der Kantenliste: Bild, Zeichenerklärung, Erzählung
+  drawTile(v, { x: x + 96, y: 100, w: w - 96, h: 66 }, 'kabeltrommel');
+  const ly = 172 + paragraph(v, v.tr('tLegend'), x + 96, 172, w - 96, { size: 12, maxLines: 4 }) + 8;
+  paragraph(v, v.tr(kind === 'kruskal' ? 'tStoryKruskal' : 'tStoryPrim'), x + 96, ly, w - 96, { size: 12, maxLines: Math.max(1, Math.floor((bottom - ly) / 16)) });
 }

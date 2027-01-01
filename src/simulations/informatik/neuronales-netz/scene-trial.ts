@@ -1,6 +1,6 @@
 /** Ansicht „Versuche“: mehrere Netze im Vergleich, nur eine Einstellung ist verschieden. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { text, type View } from './common';
+import { measure, text, type View } from './common';
 import type { PointSet } from './data';
 import { hits, TRIAL_EPOCHS, TRIALS, trainTo, type Course, type Vary } from './model';
 import { banner, drawCurve, drawMap, mainColor, setLegend, titleRow, type Message, type Tv } from './parts';
@@ -92,7 +92,7 @@ function drawCell(v: View, r: Rect, s: TrialState, c: Course | null, i: number):
   drawMap(v, { x: r.x + 7, y, w: side, h: side }, s.set, { rows: s.set.train, net: s.hidden ? null : net, mini: true });
   const x = r.x + side + 15;
   const w = r.x + r.w - 8 - x;
-  text(v, v.tr('vErr'), x, y + 10, { size: 11, color: v.th.muted });
+  text(v, v.tr(measure(v, v.tr('vErr'), 11) > w ? 'vErrShort' : 'vErr'), x, y + 10, { size: 11, color: v.th.muted });
   if (net) drawCurve(v, { x, y: y + 14, w, h: Math.max(24, side - 50) }, { train: c!.train, epoch: TRIAL_EPOCHS, end: TRIAL_EPOCHS, hidden: s.hidden, mini: true });
   text(v, `${v.tr('vTrain')} ${score(s.set.train)}`, x, y + side - 19, { size: 11.5, weight: 600 });
   text(v, `Test ${score(s.set.test)}`, x, y + side - 3, { size: 11.5, weight: 600 });
