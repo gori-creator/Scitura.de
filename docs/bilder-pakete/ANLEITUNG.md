@@ -18,8 +18,8 @@ Für die Agenten-Sitzung, die Bilder erzeugt. Ziel: mit wenig Nutzung viele gute
 - Alle Motive da, richtige Reihenfolge der Felder (oben links nach rechts, dann unten), nichts abgeschnitten oder über dem Feldrand.
 - Keine Schrift, Zahlen, Logos oder Marken.
 - Motiv sachlich richtig (Tierart, Bauteil, Zahl der Teile, Blickrichtung).
-- Hintergrund einfarbig. Meldet das Skript „ACHTUNG“, zählt das als Fehler.
-- Ist nur **ein** Feld falsch: die übrigen Dateien behalten und nur dieses Motiv im PR nennen, statt den ganzen Bogen neu zu erzeugen.
+- Hintergrund einfarbig. Ragt ein Motiv nur etwas in das Nachbarfeld, ist das in Ordnung: Das Skript schneidet es trotzdem ganz aus. Bei „ACHTUNG“ legt es das betroffene Motiv nicht ab.
+- Sind nur ein oder zwei Felder falsch: die übrigen Dateien behalten und diese Motive im PR nennen, statt den ganzen Bogen neu zu erzeugen. Die Leitung sammelt sie in einem Nachlieferungs-Bogen.
 
 ## Nutzung sparen
 
