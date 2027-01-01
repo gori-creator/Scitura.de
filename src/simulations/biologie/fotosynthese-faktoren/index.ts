@@ -25,7 +25,7 @@ const EXAMPLES: readonly Measure[] = [80, 60].map((d) => ({ d, color: 'weiss' as
 export default defineSimulation({
   id: 'fotosynthese-faktoren',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
-  images: { bench: 'labortisch.webp', weed: 'wasserpest.webp', leaf: 'blatt.webp', sunLeaf: 'sonnenblatt.webp', shadeLeaf: 'schattenblatt.webp', lamp: 'pflanzenlampe.webp' },
+  images: { bench: 'labortisch.webp', weed: 'wasserpest.webp', leaf: 'blatt.webp', sunLeaf: 'sonnenblatt.webp', shadeLeaf: 'schattenblatt.webp', lamp: 'pflanzenlampe.webp', greenhouse: 'gewaechshaus.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
   params: [
@@ -363,7 +363,8 @@ export default defineSimulation({
             tries,
             solution: task.solution[lang],
             score,
-            figure: f ? (r) => drawTaskFigure(v, r, f) : null,
+            // ohne Foto bleibt die Gewächshaus-Aufgabe ohne Bild
+            figure: f && (f.type !== 'haus' || ctx.images.get('greenhouse')) ? (r) => drawTaskFigure(v, r, f) : null,
           });
           return;
         }

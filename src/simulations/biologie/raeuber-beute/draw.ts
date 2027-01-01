@@ -294,7 +294,16 @@ export function drawLynx(g: CanvasRenderingContext2D, x: number, y: number, s: n
 }
 
 /** dichter Busch als Versteck */
-export function drawBush(g: CanvasRenderingContext2D, x: number, y: number, s: number, seed: number): void {
+export function drawBush(g: CanvasRenderingContext2D, x: number, y: number, s: number, seed: number, photo: Photo | null = null): void {
+  if (photo) {
+    oval(g, x, y + s * 0.3, s * 0.95, s * 0.13, 0, 'rgba(0,0,0,0.25)');
+    // Ausschnitt mit der Hecke aus dem Foto 512 × 384
+    const u = photo.width / 512;
+    const w = s * 1.9;
+    const h = (w * 256) / 471;
+    g.drawImage(photo, 21 * u, 64 * u, 471 * u, 256 * u, x - w / 2, y + s * 0.36 - h, w, h);
+    return;
+  }
   const rnd = seededRandom(seed * 13 + 3);
   g.save();
   g.translate(x, y);

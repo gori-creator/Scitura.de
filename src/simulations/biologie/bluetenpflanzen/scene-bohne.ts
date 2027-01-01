@@ -2,7 +2,7 @@
 import { roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
 import { mixColor } from '../../../sim-core/chem';
-import { beanSeed, colors, drop, oval, pill, shade, stroke } from './art';
+import { beanSeed, colors, drop, oval, photoCard, pill, shade, stroke } from './art';
 import { beanShape, beanStage, MAX_DAY } from './model';
 
 export interface BohneState {
@@ -241,6 +241,11 @@ function soilScene(v: PanelView, r: Rect, s: BohneState): void {
   if (shape.leaves > 0.5) tag('lb_laub', node[0] + 30, node[1] - 36, 236, node[1] - 62);
   label(v, v.tr('lb_boden'), r.x + 10, gy + 16, { size: 13, weight: 700, color: '#fdf3e0' });
   g.restore();
+  // Foto der Samen oben rechts, solange der Keimling noch in der Erde steckt
+  if (!v.hide && s.day < 3) {
+    const w = Math.min(150, r.w * 0.38);
+    photoCard(v, 'beanSeeds', { x: r.x + r.w - w - 8, y: r.y + 8, w, h: Math.min(w * 0.9, gy - r.y - 16) }, v.tr('phBeans'), [0.04, 0.12, 0.96, 0.89]);
+  }
   // Zeitleiste
   const tx = r.x + 18;
   const tw = r.w - 36;

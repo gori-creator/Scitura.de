@@ -14639,7 +14639,7 @@
        "targets": [
         {
          "file": "incoming/verdauung/zuckergetraenk.webp",
-         "final": "src/assets/sims/verdauung/zuckergetraenk.webp",
+         "final": "src/assets/sims/blutzucker/zuckergetraenk.webp",
          "w": 384,
          "h": 512
         }
@@ -14665,7 +14665,7 @@
        "targets": [
         {
          "file": "incoming/verdauung/fruehstueck.webp",
-         "final": "src/assets/sims/verdauung/fruehstueck.webp",
+         "final": "src/assets/sims/blutzucker/fruehstueck.webp",
          "w": 384,
          "h": 384
         }

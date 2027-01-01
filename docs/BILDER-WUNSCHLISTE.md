@@ -16,10 +16,10 @@ Zweig `bilder/r215-<lauf>`, Steckbrief `docs/biologie/steckbriefe/bluetenpflanze
 | 2 | `loewenzahn.webp` | 512 × 512 | transparent | Samen reisen: Löwenzahn | gezeichnete Pusteblume |
 | 3 | `klette.webp` | 384 × 384 | transparent | Samen reisen: Klette | gezeichnete Klette |
 | 4 | `kokosnuss.webp` | 512 × 384 | transparent | Samen reisen: Kokosnuss | gezeichnete Kokosfrucht |
-| 5 | `kirschzweig.webp` | 768 × 512 | transparent | Von der Blüte zur Frucht (noch nicht eingebaut) | gezeichneter Zweig |
-| 6 | `kirschen-reif.webp` | 512 × 512 | transparent | Reife Frucht (noch nicht eingebaut) | gezeichnete Kirsche |
-| 7 | `haselkaetzchen.webp` | 512 × 640 | transparent | Bestäubung durch Wind (noch nicht eingebaut) | gezeichnete Kätzchen |
-| 8 | `bohnensamen.webp` | 384 × 384 | transparent | Keimung der Bohne (noch nicht eingebaut) | gezeichneter Samen |
+| 5 | `kirschzweig.webp` | 768 × 512 | transparent | Von der Blüte zur Frucht (eingebaut) | gezeichneter Zweig |
+| 6 | `kirschen-reif.webp` | 512 × 512 | transparent | Reife Frucht (eingebaut) | gezeichnete Kirsche |
+| 7 | `haselkaetzchen.webp` | 512 × 640 | transparent | Bestäubung durch Wind (eingebaut) | gezeichnete Kätzchen |
+| 8 | `bohnensamen.webp` | 384 × 384 | transparent | Keimung der Bohne (eingebaut) | gezeichneter Samen |
 
 **Prompts**
 

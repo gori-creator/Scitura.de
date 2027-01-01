@@ -31,7 +31,7 @@ const COND_KEYS = ['wasser', 'luft', 'warm', 'licht'] as const;
 export default defineSimulation({
   id: 'bluetenpflanzen',
   layout: { aspect: 1.55, aspectNarrow: 0.52 },
-  images: { bee: 'honigbiene.webp', cotton: 'watte.webp', dog: 'hund.webp', dandelion: 'loewenzahn.webp', bur: 'klette.webp', coconut: 'kokosnuss.webp' },
+  images: { bee: 'honigbiene.webp', cotton: 'watte.webp', dog: 'hund.webp', dandelion: 'loewenzahn.webp', bur: 'klette.webp', coconut: 'kokosnuss.webp', blossomTwig: 'kirschzweig.webp', cherries: 'kirschen-reif.webp', hazel: 'haselkaetzchen.webp', beanSeeds: 'bohnensamen.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben' && v.mode !== 'bau',
   params: [

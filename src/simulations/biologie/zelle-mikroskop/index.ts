@@ -154,6 +154,7 @@ export default defineSimulation({
     wasserpest: 'wasserpest.webp',
     onion: 'kuechenzwiebel.webp',
     dish: 'petrischale-kolonien.webp',
+    swab: 'wattestaebchen.webp',
   },
 
   mount(ctx) {

@@ -1,7 +1,7 @@
 /** Ansicht „Bestäubung“: Honigbiene von Blüte zu Blüte, oder Haselpollen im Wind; dazu der Vergleich. */
 import { roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
-import { colors, drawBee, drawBlossom, leafShape, oval, pill, shade, stroke } from './art';
+import { colors, drawBee, drawBlossom, leafShape, oval, photoCard, pill, shade, stroke } from './art';
 import { TRAITS, type PollinationKind } from './model';
 
 export interface BestState {
@@ -252,6 +252,12 @@ export function drawBest(v: PanelView, r: Rect, s: BestState): void {
   if (s.kind === 'insekt') insectScene(v, body, s.z);
   else windScene(v, body, s.z);
   g.restore();
+  // Foto eines Haselzweigs oben rechts, dort fliegt nur Pollen
+  if (s.kind === 'wind' && !v.hide) {
+    const w = Math.min(132, scene.w * 0.27);
+    const h = Math.min(w * 1.05, scene.h * 0.34);
+    photoCard(v, 'hazel', { x: scene.x + scene.w - w - 8, y: scene.y + (narrow ? 38 : 8), w, h }, v.tr('phHazel'), [0.04, 0.2, 0.96, 0.8]);
+  }
   const head = v.tr(`bHead_${s.kind}`);
   g.font = `700 14px ${v.th.font}`;
   const hw = Math.min(scene.w - 16, g.measureText(head).width + 22);

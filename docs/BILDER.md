@@ -8589,6 +8589,7 @@ Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Ru
 | `fotosynthese-faktoren` | `lamp` | `src/assets/sims/fotosynthese-faktoren/pflanzenlampe.webp` | 512 × 384 | Versuch Wasserpest: Lampe | gezeichnete Lampe |
 | `fotosynthese-faktoren` | `sunLeaf` | `src/assets/sims/fotosynthese-faktoren/sonnenblatt.webp` | 512 × 384 | Sonnenblatt | gezeichnetes Blatt |
 | `fotosynthese-faktoren` | `shadeLeaf` | `src/assets/sims/fotosynthese-faktoren/schattenblatt.webp` | 512 × 384 | Schattenblatt | gezeichnetes Blatt |
+| `fotosynthese-faktoren` | `greenhouse` | `src/assets/sims/fotosynthese-faktoren/gewaechshaus.webp` (Runde 203 Nr. 4) | 1024 × 512, deckend | Üben: Aufgabe „welche Maßnahme im Gewächshaus“ | keine (Aufgabe ohne Bild) |
 
 Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 203.
 
@@ -8602,6 +8603,8 @@ Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Ru
 | `herz-kreislauf` | `cuff` | `src/assets/sims/herz-kreislauf/blutdruckmessgeraet.webp` (aus `druck/blutdruckmessgeraet.webp`) | 512 × 384 | Blutgefäße: Arterie | nur Text |
 | `herz-kreislauf` | `cells` | `src/assets/sims/herz-kreislauf/blutkoerperchen.webp` (aus `potenzgesetze/blutkoerperchen.webp`) | 512 × 512 | Blutgefäße: Kapillare | nur Text; Blutkörperchen sind im Längsschnitt gezeichnet |
 | `herz-kreislauf` | `stethoscope` | `src/assets/sims/herz-kreislauf/stethoskop.webp` | 384 × 384 | Herzschlag: neben den Herztönen (nur breite Ansicht) | keine (entfällt) |
+| `herz-kreislauf` | `watch` | `src/assets/sims/herz-kreislauf/pulsuhr.webp` | 384 × 384 | Belastung: neben Puls und Herzminutenvolumen, nur breite Ansicht (Runde 204 Nr. 3) | keine (entfällt) |
+| `herz-kreislauf` | `ergometer` | `src/assets/sims/herz-kreislauf/fahrradergometer.webp` | 512 × 512 | Belastung: neben den Balken (Runde 204 Nr. 4) | keine (entfällt) |
 
 Stethoskop (eingebaut 01.01.2027): Prompt in `docs/BILDER-WUNSCHLISTE.md`, Runde 204.
 
@@ -8631,7 +8634,7 @@ Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Ru
 
 ## Biologie: Räuber und Beute (`raeuber-beute`, 27.12.2026)
 
-Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 208. Hase, Fuchs, Luchs, Hecken und Handelsbuch zeichnet die Simulation selbst.
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 208. Hase, Fuchs, Luchs, Hecken und Handelsbuch haben seit 01.01.2027 Fotos mit gezeichnetem Ersatz.
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
@@ -8639,6 +8642,8 @@ Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Ru
 | `raeuber-beute` | `wood` | `src/assets/sims/raeuber-beute/wald.webp` (aus `dynamische-systeme/wald.webp`) | 480 × 320 | Waldrand im Hintergrund | dunkelgrüner Streifen |
 | `raeuber-beute` | `hare` | `src/assets/sims/raeuber-beute/feldhase.webp` | 512 × 384 | Lebensraum, begrenzte Nahrung, Kurven: Hase | gezeichneter Hase |
 | `raeuber-beute` | `fox` | `src/assets/sims/raeuber-beute/fuchs.webp` | 512 × 384 | Lebensraum, begrenzte Nahrung, Kurven: Fuchs | gezeichneter Fuchs |
+| `raeuber-beute` | `hedge` | `src/assets/sims/raeuber-beute/verstecke-hecke.webp` | 512 × 384 | Lebensraum: Hecken (Runde 208 Nr. 3) | gezeichneter Busch |
+| `raeuber-beute` | `ledger` | `src/assets/sims/raeuber-beute/kontorbuch.webp` | 384 × 384 | Modell und Wirklichkeit: Datenquelle, nur breite Ansicht (Runde 208 Nr. 4) | gezeichnetes Buch |
 
 Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 208.
 
@@ -8662,15 +8667,15 @@ Rinde (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 207
 
 ## Biologie: Blutzucker und Hormone (`blutzucker`, 29.12.2026)
 
-Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe, Zellen und Teilchen sind immer gezeichnet. Die Bilder `messgeraet.webp`, `zuckergetraenk.webp` und `fruehstueck.webp` stehen als Runde 212 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert.
+Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe, Zellen und Teilchen sind immer gezeichnet. Die Bilder `messgeraet.webp`, `zuckergetraenk.webp` und `fruehstueck.webp` stehen als Runde 212 in `docs/BILDER-WUNSCHLISTE.md`; alle drei sind geliefert. `zuckergetraenk.webp` und `fruehstueck.webp` wurden unter `src/assets/sims/verdauung/` abgelegt und von dort hierher verschoben.
 
 - `src/assets/sims/blutzucker/zuckerwuerfel.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `zucker`; Regelkreis; Ersatz: gezeichneter Würfel).
 - `src/assets/sims/blutzucker/brot.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `brot`; Zeitleiste; Ersatz: gezeichnetes Brot).
 - `src/assets/sims/blutzucker/saft.webp` – Kopie aus `src/assets/sims/naehrstoffe/apfelsaft.webp`, Prompt dort (Schlüssel `saft`; Störungen; Ersatz: gezeichnetes Glas).
 - `src/assets/sims/blutzucker/fahrrad.webp` – Kopie aus `src/assets/sims/entscheidungsbaum/`, Prompt dort (Schlüssel `fahrrad`; Zeitleiste und Spiel; Ersatz: gezeichnetes Fahrrad).
 - `src/assets/sims/blutzucker/messgeraet.webp` – 384 × 384, Runde 212 Nr. 1, Prompt in `docs/BILDER-WUNSCHLISTE.md` (Schlüssel `messgeraet`; Regelkreis, der Wert wird auf die Anzeige geschrieben; Ersatz: gezeichnetes Messgerät).
-- `src/assets/sims/blutzucker/zuckergetraenk.webp` – noch nicht geliefert, Runde 212 Nr. 2 (Schlüssel `getraenk`; Störungen; Ersatz: Glas Saft).
-- `src/assets/sims/blutzucker/fruehstueck.webp` – noch nicht geliefert, Runde 212 Nr. 3 (Schlüssel `fruehstueck`; Zeitleiste; Ersatz: Brot).
+- `src/assets/sims/blutzucker/zuckergetraenk.webp` – 384 × 512, Runde 212 Nr. 2, geliefert im Ordner `verdauung`, von dort verschoben, Prompt in `docs/BILDER-WUNSCHLISTE.md` (Schlüssel `getraenk`; Störungen; Ersatz: Glas Saft).
+- `src/assets/sims/blutzucker/fruehstueck.webp` – 384 × 384, Runde 212 Nr. 3, geliefert im Ordner `verdauung`, von dort verschoben, Prompt in `docs/BILDER-WUNSCHLISTE.md` (Schlüssel `fruehstueck`; Zeitleiste; Ersatz: Brot).
 
 ## Biologie: Atmung und Lunge (`atmung`, 29.12.2026)
 
@@ -8695,6 +8700,7 @@ Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Ru
 | `immunsystem` | `pills` | `src/assets/sims/immunsystem/tabletten.webp` (aus `exponentielles-wachstum/tabletten.webp`) | 487 × 297, transparent | Üben: Aufgaben zu Antibiotika | gezeichnete Tabletten |
 | `immunsystem` | `macrophage` | `src/assets/sims/immunsystem/fresszelle-rem.webp` | 512 × 384 | Abwehr im Überblick: Fresszelle zum Vergleich | keine (entfällt) |
 | `immunsystem` | `vaccineTray` | `src/assets/sims/immunsystem/impfbesteck.webp` | 512 × 384 | Impfung: Ecke der Diagrammkarte (nur breite Ansicht) | keine (das gezeichnete Fläschchen mit dem Inhalt bleibt) |
+| `immunsystem` | `plaster` | `src/assets/sims/immunsystem/pflaster.webp` | 512 × 384 | Abwehr im Überblick, Schritt 0: kleine Wunde (Runde 210 Nr. 1) | gezeichnete Haut mit Lücke |
 
 Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 210.
 
@@ -8762,6 +8768,10 @@ Ein Foto ist aus `raeuber-beute` übernommen (Kopie). Alle übrigen Bilder komme
 | `bluetenpflanzen` | `dandelion` | `src/assets/sims/bluetenpflanzen/loewenzahn.webp` (noch nicht vorhanden, Runde 215) | 512 × 512 | Samen reisen: Löwenzahn | gezeichnete Pusteblume |
 | `bluetenpflanzen` | `bur` | `src/assets/sims/bluetenpflanzen/klette.webp` (noch nicht vorhanden, Runde 215) | 384 × 384 | Samen reisen: Klette | gezeichnete Klette |
 | `bluetenpflanzen` | `coconut` | `src/assets/sims/bluetenpflanzen/kokosnuss.webp` (noch nicht vorhanden, Runde 215) | 512 × 384 | Samen reisen: Kokosnuss | gezeichnete Kokosfrucht |
+| `bluetenpflanzen` | `blossomTwig` | `src/assets/sims/bluetenpflanzen/kirschzweig.webp` | 768 × 512 | Von der Blüte zur Frucht, erste Stufe (Runde 215 Nr. 5) | keine (gezeichneter Zweig bleibt) |
+| `bluetenpflanzen` | `cherries` | `src/assets/sims/bluetenpflanzen/kirschen-reif.webp` | 512 × 512 | Von der Blüte zur Frucht, reife Kirsche (Runde 215 Nr. 6) | keine (gezeichnete Kirsche bleibt) |
+| `bluetenpflanzen` | `hazel` | `src/assets/sims/bluetenpflanzen/haselkaetzchen.webp` | 512 × 640 | Bestäubung durch Wind (Runde 215 Nr. 7) | keine (gezeichnete Kätzchen bleiben) |
+| `bluetenpflanzen` | `beanSeeds` | `src/assets/sims/bluetenpflanzen/bohnensamen.webp` | 384 × 384 | Keimung der Bohne, Tag 0 bis 2 (Runde 215 Nr. 8) | keine (gezeichneter Samen bleibt) |
 ## Biologie: Auge und Sehen (`auge`, 29.12.2026)
 
 Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 214. Auge, Strahlen, Sehzellen, Linsen und die Zeichen zum blinden Fleck zeichnet die Simulation selbst, weil sich alles bewegt.
@@ -8878,6 +8888,7 @@ Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 195.
 | `mendel` | `wonderRed` | `src/assets/sims/mendel/wunderblume-rot.webp` (umgefärbt aus `wunderblume-rosa.webp`, Prompt dort) | 512 × 384 | Intermediär: Wunderblume rot | gezeichnete Wunderblume |
 | `mendel` | `wonderPink` | `src/assets/sims/mendel/wunderblume-rosa.webp` (umgefärbt; Prompt `wunderblume-rosa`) | 512 × 384 | Intermediär: Wunderblume rosa | gezeichnete Wunderblume |
 | `mendel` | `wonderWhite` | `src/assets/sims/mendel/wunderblume-weiss.webp` | 512 × 384 | Intermediär: Wunderblume weiß | gezeichnete Wunderblume |
+| `mendel` | `garden` | `src/assets/sims/mendel/klostergarten.webp` | 1280 × 720, deckend | Ein und zwei Merkmale: leere Karte „Nachkommen“ (Runde 195 Nr. 10) | nur Text |
 
 Blütenfotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 195. Rot und Rosa sind umgefärbt, Prompt bei `wunderblume-rosa`.
 
@@ -8924,6 +8935,7 @@ Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 191.
 |---|---|---|---|---|---|
 | `zelle-mikroskop` | `onion` | `src/assets/sims/zelle-mikroskop/kuechenzwiebel.webp` | 512 × 512 | Auswahl der Präparate: Zwiebel | gezeichnetes Zeichen |
 | `zelle-mikroskop` | `dish` | `src/assets/sims/zelle-mikroskop/petrischale-kolonien.webp` | 512 × 384 | Auswahl der Präparate: Bakterien | gezeichnetes Zeichen |
+| `zelle-mikroskop` | `swab` | `src/assets/sims/zelle-mikroskop/wattestaebchen.webp` | 512 × 512 | Auswahl der Präparate: Mundschleimhaut (Runde 191 Nr. 7) | gezeichnetes Wattestäbchen |
 
 ## Titelbilder Biologie und Informatik (Pakete P23 bis P36)
 
