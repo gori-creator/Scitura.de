@@ -49,7 +49,9 @@ export function drawTableScene(v: View, r: Rect, s: TableView): void {
   const live = !s.hidden && next !== undefined;
   const relax = live && next.act === 'relax' ? next : null;
   const gw = wide ? 462 : r.w - 16;
-  const gh = wide ? 300 : 240;
+  // Breit: Rechnung und Knöpfe müssen unter dem Graphen noch über die Meldung passen
+  const gh = wide ? Math.min(300, bottom - 82) : 240;
+  const btnH = wide ? 44 : 50;
   const current = t.order[t.order.length - 1];
   drawGraph(v, { x: 8, y: 30, w: gw, h: gh }, graph, {
     node: (k) => {
@@ -71,12 +73,12 @@ export function drawTableScene(v: View, r: Rect, s: TableView): void {
     },
   });
   // Rechnung und Knöpfe
-  const y = 30 + gh + 6;
+  const y = 30 + gh + 2;
   const line = relax ? v.tr('tCalc', sum(relax, t)) : live ? v.tr('tWhich') : '';
   if (line) text(v, line, 8, y + 14, { size: wide ? 15 : 13.5, weight: 700, color: relax ? warmColor(v) : undefined });
   const bw = (gw - 8) / 2;
   (['take', 'keep'] as const).forEach((id, i) => {
-    const b: Rect = { x: 8 + i * (bw + 8), y: y + 24, w: bw, h: 50 };
+    const b: Rect = { x: 8 + i * (bw + 8), y: y + 24, w: bw, h: btnH };
     const label = id === 'keep' ? v.tr('tKeep') : relax ? v.tr('tTake', { s: relax.alt }) : v.tr('tTake0');
     chip(v, b, label, { disabled: !relax, active: !!relax && s.wrong === id, accent: badColor(v), size: 13.5 });
     if (relax) v.hit(`r-${id}`, b, label);

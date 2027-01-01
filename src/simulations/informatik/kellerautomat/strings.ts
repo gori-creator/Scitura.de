@@ -47,7 +47,7 @@ const T = {
   equalCount: ['Gleich viele Klammern auf und zu, trotzdem falsch: Die Reihenfolge zählt.', 'As many opening as closing brackets, still wrong: the order matters.'],
   counts: ['gezählt: {s}', 'counted: {s}'],
   inState: ['In {q}: {r}', 'In {q}: {r}'],
-  legend: ['▶ nächste Regel · gestrichelt: eben angewandt · Doppelkreis: Endzustand', '▶ next rule · dashed: just applied · double circle: final state'],
+  legend: ['▶ nächste Regel · gestrichelt: angewandt · Doppelkreis: Endzustand', '▶ next rule · dashed: just applied · double circle: final state'],
 
   selfTitle: ['Du bist der Automat: Was passiert mit dem Keller?', 'You are the machine: what happens to the stack?'],
   selfAsk: ['Gelesen wird {a}, oben liegt {x}. Was tust du?', 'The symbol read is {a}, the top is {x}. What do you do?'],

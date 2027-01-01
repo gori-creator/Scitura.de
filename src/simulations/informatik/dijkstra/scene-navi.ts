@@ -60,7 +60,7 @@ export function drawNavi(v: View, r: Rect, s: NaviView): void {
   const live = !s.hidden && !there;
   const last = path[path.length - 1]!;
   const gw = wide ? 462 : r.w - 16;
-  const gh = wide ? 318 : 250;
+  const gh = wide ? Math.min(318, bottom - 108) : 250;
   const on = (way: readonly number[], a: number, b: number) => way.some((k, i) => i > 0 && ((k === a && way[i - 1] === b) || (k === b && way[i - 1] === a)));
   drawGraph(v, { x: 8, y: 30, w: gw, h: gh }, graph, {
     node: (k) => ({

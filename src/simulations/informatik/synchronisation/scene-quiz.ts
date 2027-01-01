@@ -110,7 +110,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
   if (wide && bottom - y > 110) {
     const h = Math.min(190, bottom - y - 8);
-    photos(v, x, bottom - h, full, bottom, MORE[task.kind]!.map((key) => ({ key })), h);
+    // Nur unter der Aufgabenspalte, rechts steht schon das große Foto
+    photos(v, x, bottom - h, w, bottom, MORE[task.kind]!.map((key) => ({ key })), h);
   }
   // Schmal: Die Fotos füllen den Platz darunter, bei viel Platz in zwei Reihen
   if (!wide && bottom - y > 90) {

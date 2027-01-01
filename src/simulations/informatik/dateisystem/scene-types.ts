@@ -126,11 +126,10 @@ function drawEndings(v: View, r: Rect, s: TypeView): number {
   if (s.hidden) return paragraph(v, v.tr('yRule'), r.x, r.y, r.w, { size: 13, color: v.th.muted, maxLines: 4 });
   heading(v, v.tr('yList'), r.x, r.y + 11);
   TYPES.forEach((type, k) => {
-    const x = r.x + (k % 2) * r.w * 0.54;
-    const y = r.y + 30 + Math.floor(k / 2) * 19;
-    text(v, `${v.tr(`type_${type}`)}: ${endingsOf(type).join(', ')}`, x, y, { size: 12 });
+    const y = r.y + 28 + k * 16;
+    text(v, `${v.tr(`type_${type}`)}: ${endingsOf(type).join(', ')}`, r.x, y, { size: 12 });
   });
-  return 74;
+  return 28 + (TYPES.length - 1) * 16 + 6;
 }
 /** Übersicht: ein Feld je Karte, antippen springt dorthin. */
 function drawCards(v: View, r: Rect, s: TypeView): void {

@@ -39,7 +39,8 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
   const bottom = footer(v, r, selfMessage(v, s));
   const lw = wide ? r.w - 230 : r.w - 16;
   const btnH = 52;
-  const ah = wide ? 236 : 210;
+  // Breit: die Balken nehmen nur, was Knöpfe, Kennzahlen und Regel übrig lassen
+  const ah = wide ? Math.max(140, Math.min(236, bottom - 232)) : 210;
   const st = arrayState(p);
   drawSortArray(v, { x: 8, y: 34, w: lw, h: ah }, st, { style: 'bars', showValue: true, anim: s.prev ? { prev: arrayState(s.prev), t: s.t } : undefined, max: Math.max(...p.f) });
   let y = 34 + ah + 8;
@@ -64,9 +65,9 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
     const w = r.w - x - 8;
     drawTile(v, { x, y: 40, w, h: 176 }, p.done ? 'glas' : 'blasen', v.tr(p.done ? 'tGlass' : 'tBubbles'));
     drawTile(v, { x, y: 228, w, h: bottom - 228 }, 'matroschkas', v.tr('tDolls'));
-    heading(v, v.tr('hRule'), 8, y + 12);
-    paragraph(v, v.tr('hRuleText'), 8, y + 18, lw * 0.44 - 12, { size: 13.5, maxLines: 4 });
-    stats(v, { x: 8 + lw * 0.44, y, w: lw * 0.56, h: Math.min(62, bottom - y) }, box);
+    stats(v, { x: 8, y, w: lw, h: 48 }, box);
+    heading(v, v.tr('hRule'), 8, y + 64);
+    paragraph(v, v.tr('hRuleText'), 8, y + 70, lw, { size: 13, maxLines: Math.floor((bottom - y - 70) / 18) });
     return;
   }
   stats(v, { x: 8, y, w: r.w - 16, h: 50 }, box);

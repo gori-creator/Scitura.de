@@ -96,11 +96,18 @@ const toSigned = (w: number): number => (w > 2047 ? w - 4096 : w);
 /** Drei Phasen als Leiste, die laufende hervorgehoben. */
 function phaseBar(v: View, x: number, y: number, w: number, phase: MachinePhase | null): void {
   const g = v.g;
-  const cw = w / 3;
+  const label = (p: MachinePhase, i: number) => (v.compact ? `${i + 1} ${v.tr(`ph_${p}`)}` : v.tr(`ph_${p}`));
+  // Breiten nach Textlänge, damit „Dekodieren“ und „Ausführen“ nicht zusammenstoßen
+  const need = PHASES.map((p, i) => measure(v, label(p, i), 12, 700) + 10);
+  const spare = (w - need.reduce((a, b) => a + b, 0) - 18) / 3;
+  let left = x;
   PHASES.forEach((p, i) => {
+    const cw = need[i]! + spare + 6;
+    const cx = left;
+    left += cw;
     const on = p === phase;
     g.save();
-    roundRect(g, x + i * cw, y, cw - 6, 26, 13);
+    roundRect(g, cx, y, cw - 6, 26, 13);
     g.fillStyle = on ? withAlpha(mainColor(v), v.th.dark ? 0.4 : 0.2) : withAlpha(v.th.text, v.th.dark ? 0.08 : 0.04);
     g.fill();
     if (on) {
@@ -109,7 +116,7 @@ function phaseBar(v: View, x: number, y: number, w: number, phase: MachinePhase 
       g.stroke();
     }
     g.restore();
-    text(v, v.compact ? `${i + 1} ${v.tr(`ph_${p}`)}` : v.tr(`ph_${p}`), x + i * cw + (cw - 6) / 2, y + 13.5, { size: 12, weight: on ? 700 : 500, align: 'center', base: 'middle', color: on ? v.th.text : v.th.muted });
+    text(v, label(p, i), cx + (cw - 6) / 2, y + 13.5, { size: 12, weight: on ? 700 : 500, align: 'center', base: 'middle', color: on ? v.th.text : v.th.muted });
   });
 }
 

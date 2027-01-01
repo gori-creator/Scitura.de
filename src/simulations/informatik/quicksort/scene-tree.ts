@@ -107,7 +107,7 @@ export function drawTree(v: View, r: Rect, s: TreeState): void {
     { label: v.tr('stDepth'), value: q(levels.length), color: deepColor(v) },
     { label: v.tr('stCmp'), value: q(s.calls.reduce((a, x) => a + x.cmp, 0)), color: badColor(v) },
   ];
-  const pw = wide ? 300 : r.w - 16;
+  const pw = wide ? 286 : r.w - 16;
   const lines = s.hidden ? ['?'] : callText(v, s);
   const ph = wide ? bottom - y : 98;
   panel(v, { x: 8, y, w: pw, h: ph });
@@ -123,7 +123,7 @@ export function drawTree(v: View, r: Rect, s: TreeState): void {
   }
   // Vergleiche je Ebene
   const lx = 8 + pw + 14;
-  const lw = 176;
+  const lw = 166;
   heading(v, v.tr('cLevels'), lx, y + 12);
   levels.forEach((l, d) => {
     const yy = y + 30 + d * Math.min(19, (bottom - y - 34) / Math.max(1, levels.length - 1));

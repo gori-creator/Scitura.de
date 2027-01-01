@@ -110,7 +110,8 @@ export function drawField(v: View, r: Rect, s: FieldView): void {
   const w = r.w - x - 8;
   stats(v, { x, y: 34, w, h: 54 }, nums);
   compare(x, 98, w);
-  drawTile(v, { x, y: 192, w, h: 104 }, 'gummistiefel');
-  const h = paragraph(v, v.tr(s.hidden ? 'thinkFirst' : `gStory_${s.method}`), x, 304, w, { size: 13, maxLines: 5 });
-  paragraph(v, v.tr('gLegend'), x, 310 + h, w, { size: 12, color: v.th.muted, maxLines: Math.max(1, Math.floor((bottom - 310 - h) / 17)) });
+  const tileH = Math.max(56, Math.min(104, bottom - 192 - 152));
+  drawTile(v, { x, y: 192, w, h: tileH }, 'gummistiefel');
+  const h = paragraph(v, v.tr(s.hidden ? 'thinkFirst' : `gStory_${s.method}`), x, 200 + tileH, w, { size: 13, maxLines: 5 });
+  paragraph(v, v.tr('gLegend'), x, 206 + tileH + h, w, { size: 12, color: v.th.muted, maxLines: Math.max(1, Math.floor((bottom - 206 - tileH - h) / 17)) });
 }
