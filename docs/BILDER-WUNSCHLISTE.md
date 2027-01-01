@@ -1353,7 +1353,7 @@ Kurven, Koordinatensysteme, Kreise und Zahlen zeichnet die Simulation selbst; di
 | 5 | `zahnraeder.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
 | 6 | `speichenreflektor.webp` | 512 × 384 | transparent | parameterkurven | hoch | eingebaut |
 | 7 | `radarschirm.webp` | 512 × 384 | transparent | parameterkurven | hoch | eingebaut |
-| 8 | `mikrofon.webp` | 512 × 384 | transparent | parameterkurven | mittel | Kopie von `abtasten/mikrofon.webp` (Runde 63 Nr. 1) |
+| 8 | `mikrofon.webp` | 512 × 384 | transparent | parameterkurven | mittel | übernommen aus `abtasten/mikrofon.webp` |
 | 9 | `tasse-lichtkurve.webp` | 512 × 384 | transparent | parameterkurven | hoch | eingebaut |
 | 10 | `bluete-vier.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
 | 11 | `gartenschlauch.webp` | 512 × 384 | transparent | parameterkurven | hoch | Kopie von `stroemung/gartenschlauch.webp` (Runde 151 Nr. 1) |
@@ -1561,7 +1561,7 @@ Diagramme, Urnenkugeln, Bäume und Zahlen zeichnet die Simulation selbst; die Fo
 | 8 | `messschieber.webp` | 512 × 384 | transparent | verteilungen | mittel | eingebaut |
 | 9 | `abfuellanlage.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
 | 10 | `festplatte.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
-| 11 | `rauchmelder.webp` | 512 × 384 | transparent | verteilungen | mittel | Kopie von `klassifikation/rauchmelder.webp` (Runde 123 Nr. 5) |
+| 11 | `rauchmelder.webp` | 512 × 384 | transparent | verteilungen | mittel | übernommen aus `klassifikation/rauchmelder.webp` |
 
 ### Wo und warum
 
@@ -2373,10 +2373,10 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `desktop.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
-| 2 | `tablet.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
-| 3 | `konsole.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
-| 4 | `sprachassistent.webp` | 384 × 384 | transparent | digitaler-fussabdruck | mittel | offen |
+| 1 | `desktop.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | eingebaut |
+| 2 | `tablet.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | eingebaut |
+| 3 | `konsole.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | eingebaut |
+| 4 | `sprachassistent.webp` | 384 × 384 | transparent | digitaler-fussabdruck | mittel | eingebaut |
 | 5 | `rechenzentrum.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
 | 6 | `glasfaser.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | Kopie von `minkowski/glasfaser.webp` (Runde 145 Nr. 11) |
 | 7 | `verteilerkasten.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
@@ -2385,7 +2385,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 10 | `platine.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
 | 11 | `elektroschrott.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
 | 12 | `reparatur.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
-| 13 | `messgeraet.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 13 | `messgeraet.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | eingebaut |
 
 ### Wo und warum
 
@@ -3016,15 +3016,15 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `drucker.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
-| 2 | `lochwuerfel.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 1 | `drucker.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | eingebaut |
+| 2 | `lochwuerfel.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | eingebaut |
 | 3 | `tasse.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
 | 4 | `anhaenger.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
 | 5 | `spielfigur.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
-| 6 | `stuetzen.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
-| 7 | `druckkopf.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
-| 8 | `schichtbild.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
-| 9 | `filament.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
+| 6 | `stuetzen.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | eingebaut |
+| 7 | `druckkopf.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | eingebaut |
+| 8 | `schichtbild.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | eingebaut |
+| 9 | `filament.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | eingebaut |
 | 10 | `zahnrad.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
 | 11 | `messschieber.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | übernommen aus `verteilungen/messschieber.webp` |
 
@@ -3434,18 +3434,18 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
 | 1 | `prozessor.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
-| 2 | `hauptplatine.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
-| 3 | `grafikkarte.webp` | 384 × 384 | transparent | computer-aufbau | mittel | offen |
-| 4 | `netzteil.webp` | 384 × 384 | transparent | computer-aufbau | mittel | offen |
-| 5 | `gehaeuseluefter.webp` | 384 × 384 | transparent | computer-aufbau | mittel | offen |
+| 2 | `hauptplatine.webp` | 384 × 384 | transparent | computer-aufbau | hoch | eingebaut |
+| 3 | `grafikkarte.webp` | 384 × 384 | transparent | computer-aufbau | mittel | eingebaut |
+| 4 | `netzteil.webp` | 384 × 384 | transparent | computer-aufbau | mittel | eingebaut |
+| 5 | `gehaeuseluefter.webp` | 384 × 384 | transparent | computer-aufbau | mittel | eingebaut |
 | 6 | `ssd.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
-| 7 | `tastatur.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
-| 8 | `mikrofon.webp` | 384 × 384 | transparent | computer-aufbau | hoch | Kopie von `abtasten/mikrofon.webp` (Runde 63 Nr. 1) |
+| 7 | `tastatur.webp` | 384 × 384 | transparent | computer-aufbau | hoch | eingebaut |
+| 8 | `mikrofon.webp` | 384 × 384 | transparent | computer-aufbau | hoch | übernommen aus `abtasten/mikrofon.webp` |
 | 9 | `drucker.webp` | 384 × 384 | transparent | computer-aufbau | hoch | Kopie von `netzwerk-adressen/drucker.webp` (Runde 112 Nr. 1) |
 | 10 | `headset.webp` | 384 × 384 | transparent | computer-aufbau | hoch | Kopie von `verteilungen/headset.webp` (Runde 152 Nr. 1) |
-| 11 | `temperaturfuehler.webp` | 384 × 384 | transparent | computer-aufbau | mittel | offen |
+| 11 | `temperaturfuehler.webp` | 384 × 384 | transparent | computer-aufbau | mittel | eingebaut |
 | 12 | `taschenrechner.webp` | 384 × 384 | transparent | computer-aufbau | hoch | Kopie von `folgen-reihen/taschenrechner.webp` (Runde 153 Nr. 10) |
-| 13 | `controller.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
+| 13 | `controller.webp` | 384 × 384 | transparent | computer-aufbau | hoch | eingebaut |
 | 14 | `schreibtisch.webp` | 384 × 384 | transparent | computer-aufbau | mittel | offen |
 
 ### Wo und warum
@@ -3692,8 +3692,8 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `mikrofon.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
-| 2 | `schallplatte.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
+| 1 | `mikrofon.webp` | 384 × 384 | transparent | abtasten | hoch | eingebaut |
+| 2 | `schallplatte.webp` | 384 × 384 | transparent | abtasten | hoch | eingebaut |
 | 3 | `treppe.webp` | 384 × 384 | transparent | abtasten | hoch | übernommen aus `html-css/treppe.webp` |
 | 4 | `digitalthermometer.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
 | 5 | `digitalwecker.webp` | 384 × 384 | transparent | abtasten | mittel | offen |
@@ -4028,13 +4028,13 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
 | 1 | `birne.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
-| 2 | `apfel-rot.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
+| 2 | `apfel-rot.webp` | 512 × 384 | transparent | klassifikation | hoch | eingebaut |
 | 3 | `apfel-gruen.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
-| 4 | `hund-klein.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
-| 5 | `rauchmelder.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
-| 6 | `schraube.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
-| 7 | `mutter.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
-| 8 | `sortierband.webp` | 512 × 384 | transparent | klassifikation | mittel | offen |
+| 4 | `hund-klein.webp` | 512 × 384 | transparent | klassifikation | hoch | eingebaut |
+| 5 | `rauchmelder.webp` | 512 × 384 | transparent | klassifikation | hoch | eingebaut |
+| 6 | `schraube.webp` | 512 × 384 | transparent | klassifikation | hoch | eingebaut |
+| 7 | `mutter.webp` | 512 × 384 | transparent | klassifikation | hoch | eingebaut |
+| 8 | `sortierband.webp` | 512 × 384 | transparent | klassifikation | mittel | eingebaut |
 
 ### Wo und warum
 
@@ -4081,7 +4081,7 @@ Nachrichten, Adressen, Kalender und Tabellen zeichnet die Simulation selbst; die
 | 1 | `angelhaken.webp` | 512 × 384 | transparent | phishing | hoch | offen |
 | 2 | `externe-festplatte.webp` | 512 × 384 | transparent | phishing | hoch | offen |
 | 3 | `tresor.webp` | 512 × 384 | transparent | phishing | mittel | Kopie von `rsa/tresor.webp` (Runde 118 Nr. 2) |
-| 4 | `rauchmelder.webp` | 512 × 384 | transparent | phishing | mittel | Kopie von `klassifikation/rauchmelder.webp` (Runde 123 Nr. 5) |
+| 4 | `rauchmelder.webp` | 512 × 384 | transparent | phishing | mittel | übernommen aus `klassifikation/rauchmelder.webp` |
 | 5 | `notfallkoffer.webp` | 512 × 384 | transparent | phishing | mittel | offen |
 | 6 | `pinnwand.webp` | 512 × 384 | transparent | phishing | mittel | offen |
 
@@ -4197,7 +4197,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 |---|---|---|---|---|---|---|
 | 1 | `mixer.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
 | 2 | `fleischwolf.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
-| 3 | `fingerabdruck.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 3 | `fingerabdruck.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | eingebaut |
 | 4 | `fuellfederhalter.webp` | 512 × 384 | transparent | hashwert-signatur | mittel | offen |
 | 5 | `urkunde.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
 | 6 | `salzstreuer.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
@@ -4536,7 +4536,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `faxgeraet.webp` | 384 × 384 | transparent | lauflaengencodierung | hoch | offen |
+| 1 | `faxgeraet.webp` | 384 × 384 | transparent | lauflaengencodierung | hoch | eingebaut |
 | 2 | `strickzeug.webp` | 384 × 384 | transparent | lauflaengencodierung | hoch | offen |
 | 3 | `zebra.webp` | 384 × 384 | transparent | lauflaengencodierung | hoch | offen |
 | 4 | `schachbrett.webp` | 384 × 384 | transparent | lauflaengencodierung | mittel | Kopie von `graphen/schachbrett.webp` (Runde 49 Nr. 5) |
@@ -4589,7 +4589,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 2 | `raumsonde.webp` | 384 × 384 | transparent | paritaet-hamming | hoch | übernommen aus `minkowski/raumsonde.webp` |
 | 3 | `usb-stick.webp` | 384 × 384 | transparent | paritaet-hamming | mittel | offen |
 | 4 | `festplatte.webp` | 384 × 384 | transparent | paritaet-hamming | hoch | Kopie von `verteilungen/festplatte.webp` (Runde 152 Nr. 10) |
-| 5 | `seekabel.webp` | 384 × 384 | transparent | paritaet-hamming | mittel | Kopie von `internet-weg/seekabel.webp` (Runde 31 Nr. 10) |
+| 5 | `seekabel.webp` | 384 × 384 | transparent | paritaet-hamming | mittel | übernommen aus `internet-weg/seekabel.webp` |
 | 6 | `funkmast.webp` | 384 × 384 | transparent | paritaet-hamming | mittel | offen |
 
 ### Wo und warum
@@ -5100,7 +5100,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 3 | `schlafsack.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
 | 4 | `gaskocher.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
 | 5 | `reisekoffer.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
-| 6 | `nadelkarte.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 6 | `nadelkarte.webp` | 384 × 384 | transparent | handlungsreisender | hoch | eingebaut |
 | 7 | `leiterplatte.webp` | 384 × 384 | transparent | handlungsreisender | mittel | offen |
 | 8 | `globus.webp` | 384 × 384 | transparent | handlungsreisender | mittel | Kopie von `zeichencodierung/globus.webp` (Runde 56 Nr. 3) |
 | 9 | `umzugskartons.webp` | 384 × 384 | transparent | handlungsreisender | mittel | Kopie von `kellerautomat/umzugskartons.webp` (Runde 107 Nr. 3) |
@@ -5156,7 +5156,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `navigationsgeraet.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 1 | `navigationsgeraet.webp` | 384 × 384 | transparent | dijkstra | hoch | eingebaut |
 | 2 | `tacho.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
 | 3 | `wegweiser.webp` | 384 × 384 | transparent | dijkstra | hoch | Kopie von `routing/wegweiser.webp` (Runde 32 Nr. 3) |
 | 4 | `brotkrumen.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
@@ -5165,7 +5165,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 7 | `autobahnkreuz.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
 | 8 | `stau.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
 | 9 | `lieferwagen.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
-| 10 | `ubahnplan.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
+| 10 | `ubahnplan.webp` | 384 × 384 | transparent | dijkstra | mittel | eingebaut |
 
 ### Wo und warum
 
@@ -5227,7 +5227,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 8 | `kabeltrommel.webp` | 384 × 384 | transparent | graphen | hoch | offen |
 | 9 | `schneepflug.webp` | 384 × 384 | transparent | graphen | hoch | offen |
 | 10 | `koffer.webp` | 384 × 384 | transparent | graphen | hoch | offen |
-| 11 | `steinbruecke.webp` | 384 × 384 | transparent | graphen | mittel | offen |
+| 11 | `steinbruecke.webp` | 384 × 384 | transparent | graphen | mittel | eingebaut |
 | 12 | `spinnennetz.webp` | 384 × 384 | transparent | graphen | mittel | offen |
 
 ### Wo und warum
@@ -5392,7 +5392,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `kilometerzaehler.webp` | 512 × 384 | transparent | binaer-rechnen | hoch | offen |
+| 1 | `kilometerzaehler.webp` | 512 × 384 | transparent | binaer-rechnen | hoch | eingebaut |
 | 2 | `kontoauszug.webp` | 512 × 384 | transparent | binaer-rechnen | hoch | Kopie von `synchronisation/kontoauszug.webp` (Runde 129 Nr. 1) |
 | 3 | `punktezaehler.webp` | 512 × 384 | transparent | binaer-rechnen | mittel | offen |
 
@@ -6139,7 +6139,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 3 | `klingeltaster.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
 | 4 | `wippe.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
 | 5 | `steckbrett.webp` | 384 × 384 | transparent | flipflop | mittel | übernommen aus `logikgatter/steckbrett.webp` |
-| 6 | `quarz.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 6 | `quarz.webp` | 384 × 384 | transparent | flipflop | hoch | eingebaut |
 | 7 | `drehkreuz.webp` | 384 × 384 | transparent | flipflop | hoch | übernommen aus `endliche-automaten/drehkreuz.webp` |
 | 8 | `ampeltaster.webp` | 384 × 384 | transparent | flipflop | mittel | Kopie von `automat-mit-ausgabe/ampeltaster.webp` (Runde 103 Nr. 5) |
 | 9 | `speicherriegel.webp` | 384 × 384 | transparent | flipflop | hoch | übernommen aus `datenmengen/speicherriegel.webp` |
@@ -6215,7 +6215,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 3 | `flasche.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
 | 4 | `rueckgabeschale.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
 | 5 | `ampeltaster.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
-| 6 | `fussgaengerampel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 6 | `fussgaengerampel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | eingebaut |
 | 7 | `zebrastreifen.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
 | 8 | `datenkabel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
 | 9 | `negativ.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
@@ -6364,14 +6364,14 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 |---|---|---|---|---|---|---|
 | 1 | `steckbrett.webp` | 384 × 384 | transparent | addierer | hoch | übernommen aus `logikgatter/steckbrett.webp` |
 | 2 | `rechenrahmen.webp` | 384 × 384 | transparent | addierer | mittel | offen |
-| 3 | `addiererbaustein.webp` | 384 × 384 | transparent | addierer | hoch | offen |
-| 4 | `zaehlwerk.webp` | 384 × 384 | transparent | addierer | hoch | offen |
+| 3 | `addiererbaustein.webp` | 384 × 384 | transparent | addierer | hoch | eingebaut |
+| 4 | `zaehlwerk.webp` | 384 × 384 | transparent | addierer | hoch | eingebaut |
 | 5 | `rechenheft.webp` | 384 × 384 | transparent | addierer | mittel | offen |
 | 6 | `prozessor.webp` | 384 × 384 | transparent | addierer | mittel | Kopie von `computer-aufbau/prozessor.webp` (Runde 65 Nr. 1) |
-| 7 | `dominosteine.webp` | 384 × 384 | transparent | addierer | hoch | offen |
+| 7 | `dominosteine.webp` | 384 × 384 | transparent | addierer | hoch | eingebaut |
 | 8 | `stoppuhr.webp` | 384 × 384 | transparent | addierer | mittel | übernommen aus `datenmengen/stoppuhr.webp` |
 | 9 | `taschenrechner.webp` | 384 × 384 | transparent | addierer | mittel | Kopie von `folgen-reihen/taschenrechner.webp` (Runde 153 Nr. 10) |
-| 10 | `rechenmaschine.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 10 | `rechenmaschine.webp` | 384 × 384 | transparent | addierer | mittel | eingebaut |
 
 ### Wo und warum
 
@@ -6577,7 +6577,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 11 | `kippschalter.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
 | 12 | `dimmer.webp` | 384 × 384 | transparent | kuenstliches-neuron | hoch | offen |
 | 13 | `rampe.webp` | 384 × 384 | transparent | kuenstliches-neuron | mittel | offen |
-| 14 | `nervenzelle.webp` | 384 × 384 | transparent | kuenstliches-neuron | mittel | offen |
+| 14 | `nervenzelle.webp` | 384 × 384 | transparent | kuenstliches-neuron | mittel | eingebaut |
 | 15 | `zaun.webp` | 384 × 384 | transparent | kuenstliches-neuron | mittel | offen |
 | 16 | `zwei-lichtschalter.webp` | 384 × 384 | transparent | kuenstliches-neuron | mittel | offen |
 
@@ -6644,18 +6644,18 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
 | 1 | `igel.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
-| 2 | `schnabeltier.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
-| 3 | `blauwal.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 2 | `schnabeltier.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | eingebaut |
+| 3 | `blauwal.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | eingebaut |
 | 4 | `spatz.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | übernommen aus `stromwirkungen/spatz.webp` |
-| 5 | `strauss.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 5 | `strauss.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | eingebaut |
 | 6 | `ente.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
-| 7 | `amsel.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 7 | `amsel.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | eingebaut |
 | 8 | `karpfen.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
 | 9 | `forelle.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
-| 10 | `goldfisch.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 10 | `goldfisch.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | eingebaut |
 | 11 | `hecht.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | übernommen aus `dynamische-systeme/hecht.webp` |
-| 12 | `lachs.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
-| 13 | `guppy.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
+| 12 | `lachs.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | eingebaut |
+| 13 | `guppy.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | eingebaut |
 | 14 | `birne.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | Kopie von `klassifikation/birne.webp` (Runde 123 Nr. 1) |
 | 15 | `bus.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
 | 16 | `brief.webp` | 384 × 384 | transparent | entscheidungsbaum | hoch | offen |
@@ -6935,7 +6935,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 7 | `briefkaesten.webp` | 512 × 384 | transparent | internet-weg | hoch | geliefert |
 | 8 | `umleitungsschild.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
 | 9 | `stoppuhr.webp` | 512 × 384 | transparent | internet-weg | hoch | geliefert |
-| 10 | `seekabel.webp` | 512 × 384 | transparent | internet-weg | mittel | offen |
+| 10 | `seekabel.webp` | 512 × 384 | transparent | internet-weg | mittel | eingebaut |
 | 11 | `strassenschild.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
 
 ### Wo und warum
