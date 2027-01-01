@@ -188,7 +188,7 @@ function experiment(v: PanelView, r: Rect, s: AirState): void {
   bottle(v, 74, -1, milkIn, inhale ? flow : 0);
   bottle(v, 246, -1, milkOut, inhale ? 0 : flow);
   // Schläuche zum Mundstück; beim Foto enden die Glasrohre waagerecht
-  const photo = !!(v.image('flaskClear') && v.image('flaskCloudy'));
+  const photo = ['flaskClear', 'flaskCloudy'].map((key) => v.image(key)).every(Boolean);
   g.lineCap = 'round';
   g.lineJoin = 'round';
   for (const [w, col] of [[8, c.tubeDark], [5, c.tube]] as const) {

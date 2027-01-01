@@ -56,7 +56,7 @@ function drawBeakers(v: View, r: Rect, s: IdentView): void {
   const rowH = 19;
   const showLegend = r.h - (y0 - r.y) > 300;
   // mit Fotos: eine Reihe Kacheln (Foto, Code, Kurzzeichen); Verwendung zeigt das Foto
-  const photos = r.h - (y0 - r.y) > (r.w < 400 ? 210 : 230) && PLASTICS.every((id) => v.image(id));
+  const photos = r.h - (y0 - r.y) > (r.w < 400 ? 210 : 230) && PLASTICS.map((id) => v.image(id)).every(Boolean);
   const tileW = (r.w - 28) / PLASTICS.length;
   const tileH = Math.min(58, tileW * 0.9);
   const legendH = photos ? tileH + 24 : showLegend ? Math.ceil(PLASTICS.length / cols) * rowH + 8 : 0;
