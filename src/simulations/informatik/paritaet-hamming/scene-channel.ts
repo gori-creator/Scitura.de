@@ -38,13 +38,14 @@ export function drawChannel(v: View, r: Rect, s: ChannelView): void {
   titleRow(v, tr(wide ? 'kTitle' : 'kTitleS'), r.w, tr('kFlips', { n: s.flips, m: LENGTH[s.method] * BLOCKS }));
   const bottom = footer(v, r, channelMessage(v, s));
   const top = 36;
-  const cell = wide ? 30 : 21;
+  // Unter dem Feld brauchen Zählung und Beispiel noch Platz über der Meldung
+  const cell = wide ? Math.min(30, Math.floor((bottom - 36 - 90) / 10)) : 21;
   const side = 10 * cell;
   drawBlocks(v, 8, top, cell, s);
   const lx = 8 + side + (wide ? 24 : 12);
   if (wide) {
-    drawTally(v, 8, top + side + 20, 100, s);
-    drawExample(v, 8, top + side + 46, s);
+    drawTally(v, 8, top + side + 16, Math.min(100, side / 3), s);
+    drawExample(v, 8, top + side + 36, s);
     const w = r.w - lx - 8;
     let y = drawCompare(v, { x: lx, y: top, w, h: 0 }, s) + 8;
     y += paragraph(v, tr('kLegend'), lx, y, w, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 8;
