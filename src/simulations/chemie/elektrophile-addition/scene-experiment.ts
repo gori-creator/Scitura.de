@@ -276,6 +276,21 @@ function drawZoom(v: View, r: Rect, sample: Sample, light: boolean): void {
   g.restore();
   const left: Molecule = sample === 'hexan' ? hexane() : hexene();
   const right: Molecule | null = sample === 'hexan' ? null : dibromohexane();
+  if (r.w < 250) {
+    // schmal: Ausgangsstoffe oben, Ergebnis darunter, sonst überlappen die Atomsymbole
+    const y1 = r.y + r.h * 0.24;
+    const y2 = r.y + r.h * 0.6;
+    const mw = r.w * 0.46;
+    drawMolecule(g, left, { style: 'skeletal', cx: r.x + 8 + mw / 2, cy: y1, bond: fitMolecule(left, 'skeletal', mw, r.h * 0.34, 20), colors: v.colors, theme: v.th, colorLabels: true });
+    label(v, '+ Br_{2}', r.x + 16 + mw, y1, { size: 13.5, weight: 600 });
+    const end = r.x + r.w - 10;
+    drawReactionArrow(g, end - 24, y1, end, y1, { color: v.th.text, lineWidth: 1.5, head: 7 });
+    const cx = r.x + r.w / 2;
+    if (right) drawMolecule(g, right, { style: 'skeletal', cx, cy: y2, bond: fitMolecule(right, 'skeletal', r.w - 30, r.h * 0.42, 24), colors: v.colors, theme: v.th, colorLabels: true });
+    else label(v, light ? 'C_{6}H_{13}Br + HBr' : v.tr('noReaction'), cx, y2, { size: 12.5, align: 'center', weight: light ? 600 : 400, color: light ? v.th.text : v.th.muted });
+    if (right || light) label(v, v.tr(right ? 'additionLabel' : 'substitutionLabel'), r.x + r.w - 8, r.y + r.h - 9, { size: 11, align: 'right', color: v.th.series[right ? 2 : 1] });
+    return;
+  }
   const w3 = (r.w - 60) / 3;
   const bondL = fitMolecule(left, 'skeletal', w3 * 1.1, r.h - 26, 22);
   drawMolecule(g, left, { style: 'skeletal', cx: r.x + w3 * 0.6, cy: r.y + r.h / 2 - 4, bond: bondL, colors: v.colors, theme: v.th, colorLabels: true });

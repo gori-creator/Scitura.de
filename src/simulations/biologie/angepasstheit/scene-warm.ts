@@ -98,6 +98,7 @@ export function drawSize(v: PanelView, r: Rect, a: number, t: number, set: (t: n
   v.grab('t', { x: ax.left - 8, y: ax.top, w: ax.right - ax.left + 16, h: ax.bottom - ax.top + 8 }, (x) => set(Math.round(Math.max(0, Math.min(120, ax.invX(x))))));
 }
 
+const PIC: Record<(typeof PENGUINS)[number]['id'], string> = { galapagos: 'galapagospinguin', humboldt: 'humboldtpinguin', magellan: 'magellanpinguin', koenig: 'koenigspinguin', kaiser: 'pinguin' };
 export function drawPenguins(v: PanelView, r: Rect, art: number): void {
   const g = v.g;
   const f = frame(r);
@@ -145,13 +146,14 @@ export function drawPenguins(v: PanelView, r: Rect, art: number): void {
       g.lineWidth = 2;
       g.stroke();
     }
-    photo(v, 'pinguin', { x: x + 2, y: base - u.h * k, w: w - 4, h: u.h * k });
+    const box: Rect = { x: x + 2, y: base - u.h * k, w: w - 4, h: u.h * k };
+    if (!photo(v, PIC[u.id], box)) photo(v, 'pinguin', box);
     v.hit(`art-${i}`, z, loc(v, PENGUIN[u.id]));
     x += w;
   });
   const ty = m.y + m.h + 8;
   label(v, T(v, `${P.h} cm hoch, ${n(P.m)} kg, ${P.lat === 0 ? 'am Äquator' : `etwa ${P.lat}° Süd`}`, `${P.h} cm tall, ${n(P.m)} kg, ${P.lat === 0 ? 'at the equator' : `about ${P.lat}° south`}`), p.x + 14, ty + 9, { size: fit(v, T(v, `${P.h} cm hoch, ${n(P.m)} kg, etwa ${P.lat}° Süd`, `${P.h} cm tall, ${n(P.m)} kg, about ${P.lat}° south`), 15, p.w - 28, 700), weight: 700 });
-  paragraph(v, T(v, 'Die Größen stimmen, alle fünf Bilder zeigen aber einen Kaiserpinguin.', 'The sizes are correct, but all five pictures show an emperor penguin.'), p.x + 14, ty + 23, p.w - 28, { size: 13, color: v.th.muted, maxH: th - 34 });
+  paragraph(v, T(v, 'Alle fünf Arten stehen im gleichen Maßstab nebeneinander.', 'All five species stand side by side at the same scale.'), p.x + 14, ty + 23, p.w - 28, { size: 13, color: v.th.muted, maxH: th - 34 });
 
   const ex = f.narrow ? 68 : 74;
   const ax = chart(v, q, {

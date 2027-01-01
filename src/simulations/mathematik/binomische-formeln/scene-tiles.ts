@@ -1,7 +1,7 @@
 /** Puzzle: x², p Streifen und q Plättchen – wird daraus ein Quadrat? */
 import { withAlpha } from '../../../sim-core';
-import { num, sumText } from './text';
-import { cards, label, roundBox, split, type Card, type View } from './ui';
+import { num, sumText } from '../../../sim-core/math';
+import { cards, label, roundBox, split, type Card, type View } from '../../../sim-core/math-view';
 import { puzzle } from './views';
 
 /** Länge von x im Bild (in Plättchen); absichtlich keine ganze Zahl. */

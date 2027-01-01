@@ -5,7 +5,7 @@
  */
 import { degToRad, drawCard, ease, formatPiFraction, mod, Plot, radToDeg, seededRandom, Surface, TapTarget, Tween, withAlpha, type Rect, type SimContext, type UpdateSource } from '../../../sim-core';
 import { angleTask, checkAngle, exactTrig, quadrant, relatedAngle, solveTrig, SPECIAL_ANGLES, tanDefined, type AngleTask, type Relation } from './model';
-import { drawCards, keep, type Card, type Row } from './cards';
+import { drawCards, keep, type Card, type Row } from '../../../sim-core/math';
 
 const TAU = Math.PI * 2;
 const ROMAN = ['', 'I', 'II', 'III', 'IV'];

@@ -16,7 +16,7 @@ interface Pair {
   wrong: readonly BiText[];
   why: BiText;
 }
-const PIC: Record<(typeof CASES)[number], string> = { spinne: 'spinne', hund: 'hund', ente: 'ente-weibchen', katze: 'katze', blaumeise: 'blaumeise', amsel: 'amsel', nuss: 'walnuss', biene: 'honigbiene' };
+const PIC: Record<(typeof CASES)[number], string> = { spinne: 'spinne', hund: 'hund', ente: 'ente-weibchen', katze: 'katze', blaumeise: 'blaumeise', amsel: 'amsel', nuss: 'eichhoernchen', biene: 'honigbiene' };
 
 const TERMS: readonly (readonly [BiText, BiText])[] = [
   [L('Prägung', 'imprinting'), L('Ein Tier lernt in einer kurzen, empfindlichen Zeit sehr dauerhaft, wem es folgt.', 'An animal learns in a short sensitive period, and very lastingly, whom to follow.')],

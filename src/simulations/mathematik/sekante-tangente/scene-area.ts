@@ -4,7 +4,7 @@
  * aneinandergelegt hat er die Länge 2x₀ + h – das ist der Differenzenquotient.
  */
 import { withAlpha } from '../../../sim-core';
-import { badge, cards, label, line, split, tag, type Grip, type Row, type View } from './ui';
+import { badge, cards, label, line, split, tag, type Grip, type Row, type View } from '../../../sim-core/math-view';
 
 export const AREA_STEPS = 4;
 

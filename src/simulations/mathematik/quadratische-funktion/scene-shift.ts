@@ -1,7 +1,7 @@
 /** Warum „x − d“ nach rechts verschiebt: Wertetabelle und Graph Schritt für Schritt. */
 import { withAlpha } from '../../../sim-core';
-import { num, sumText } from './text';
-import { cards, dot, head, label, line, paper, roundBox, split, tag, type Card, type View } from './ui';
+import { num, sumText } from '../../../sim-core/math';
+import { cards, dot, head, label, line, paper, roundBox, split, tag, type Card, type View } from '../../../sim-core/math-view';
 
 export const SHIFT_STEPS = 4;
 

@@ -145,7 +145,7 @@ export function drawWinter(v: PanelView, r: Rect, a: WinterAnimal, m: number, se
     if (a === 'eichhoernchen') {
       const k = sc.h * 0.36;
       drey(v, x, sc.y + sc.h * 0.42, k);
-      if (!photo(v, 'eichhoernchen', { x: x + k * 1.1, y: base - d * 0.6, w: d * 0.6, h: d * 0.6 })) photo(v, 'walnuss', { x: x + k * 1.5, y: base - d * 0.22, w: d * 0.22, h: d * 0.22 });
+      if (!photo(v, 'eichhoernchen', { x: Math.min(x + k * 1.1, sc.x + sc.w - d * 0.56), y: base - d * 0.6, w: d * 0.6, h: d * 0.6 })) photo(v, 'walnuss', { x: x + k * 1.5, y: base - d * 0.22, w: d * 0.22, h: d * 0.22 });
     } else if (a === 'storch' && !on) {
       const t = v.hide ? T(v, 'nicht da', 'not here') : T(v, 'im Süden', 'in the south');
       const w = measure(v, t, 17, 700) + 28;
@@ -156,7 +156,7 @@ export function drawWinter(v: PanelView, r: Rect, a: WinterAnimal, m: number, se
     }
     else if ((a === 'igel' || a === 'zauneidechse') && !on) {
       den(v, x, base, d * 1.25, a === 'igel');
-      photo(v, a, a === 'igel' ? { x: x - d * 0.3, y: base - d * 0.44, w: d * 0.6, h: d * 0.46 } : { x: x - d * 0.42, y: base - d * 0.26, w: d * 0.84, h: d * 0.26 });
+      if (a !== 'igel' || !photo(v, 'igel-schlafend', { x: x - d * 0.25, y: base - d * 0.46, w: d * 0.5, h: d * 0.5 })) photo(v, a, a === 'igel' ? { x: x - d * 0.3, y: base - d * 0.44, w: d * 0.6, h: d * 0.46 } : { x: x - d * 0.42, y: base - d * 0.26, w: d * 0.84, h: d * 0.26 });
     } else photo(v, a, { x: x - d / 2, y: base - d, w: d, h: d });
   });
   const text = v.hide ? T(v, 'Wie kommt dieses Tier durch den Winter? Achte auf die Körpertemperatur.', 'How does this animal get through the winter? Look at the body temperature.') : loc(v, STRATEGY_TEXT[s]);
@@ -234,7 +234,7 @@ export function drawSleep(v: PanelView, r: Rect, sleep: boolean, mass: number): 
     const k = 1 + 0.02 * Math.sin((v.still ? 0 : v.time) * (h.atem / 60) * TAU);
     if (sleep) den(v, x, base, d * 1.3, true);
     const z = (sleep ? d * 0.58 : d * 0.9) * k;
-    photo(v, 'igel', { x: x - z / 2, y: base - z * 0.86, w: z, h: z * 0.86 });
+    if (!sleep || !photo(v, 'igel-schlafend', { x: x - z * 0.45, y: base - z * 0.84, w: z * 0.9, h: z * 0.9 })) photo(v, 'igel', { x: x - z / 2, y: base - z * 0.86, w: z, h: z * 0.86 });
   });
   const n = (x: number) => v.fmt.num(x, 0);
   const a = massAfter(mass);

@@ -23,7 +23,7 @@ const curves = (m: unknown) => m === 'kurven' || m === 'eingriff' || m === 'gren
 export default defineSimulation({
   id: 'raeuber-beute',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
-  images: { meadow: 'wiese.webp', wood: 'wald.webp', hare: 'feldhase.webp', fox: 'fuchs.webp' },
+  images: { meadow: 'wiese.webp', wood: 'wald.webp', hare: 'feldhase.webp', fox: 'fuchs.webp', hedge: 'verstecke-hecke.webp', ledger: 'kontorbuch.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
   params: [

@@ -1,7 +1,7 @@
 /** Von links und rechts: zwei Sekanten und die Grenzwerte ihrer Steigungen. */
 import { withAlpha } from '../../../sim-core';
 import { SIDES, sameLimit, type SideId } from './model';
-import { cards, dot, label, line, paper, roundBox, split, tag, type Grip, type Row, type View } from './ui';
+import { cards, dot, label, line, paper, roundBox, split, tag, type Grip, type Row, type View } from '../../../sim-core/math-view';
 
 export interface SidesState {
   id: SideId;

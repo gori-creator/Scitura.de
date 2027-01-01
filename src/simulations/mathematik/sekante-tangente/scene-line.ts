@@ -1,6 +1,6 @@
 /** Gleichung der Tangente und der Normalen in P, mit Steigungswinkel und Achsenschnittpunkten. */
 import { FUNCTIONS, normalLine, slopeAngle, tangentLine, type FunctionId } from './model';
-import { arc, cards, dot, line, paper, par, rel, split, tag, type Card, type Grip, type View } from './ui';
+import { arc, cards, dot, line, paper, par, rel, split, tag, type Card, type Grip, type View } from '../../../sim-core/math-view';
 
 export type LineFn = Exclude<FunctionId, 'abs' | 'car'>;
 

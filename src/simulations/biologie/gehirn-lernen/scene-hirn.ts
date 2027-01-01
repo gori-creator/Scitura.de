@@ -177,11 +177,13 @@ export function drawReflex(v: PanelView, r: Rect, way: Way, ms: number, set: (ms
       g.save();
       g.translate(hx, hy);
       g.rotate(-0.1 - (1 - u) * 0.4);
-      g.fillStyle = '#9aa5b1';
-      g.fillRect(8, -2.5, k * 0.75, 5);
-      g.fillStyle = '#d1493b';
-      roundRect(g, 0, -k * 0.13, k * 0.11, k * 0.26, 4);
-      g.fill();
+      if (!photo(v, 'reflexhammer', { x: 0, y: -k * 0.17, w: k * 0.86, h: k * 0.344 })) {
+        g.fillStyle = '#9aa5b1';
+        g.fillRect(8, -2.5, k * 0.75, 5);
+        g.fillStyle = '#d1493b';
+        roundRect(g, 0, -k * 0.13, k * 0.11, k * 0.26, 4);
+        g.fill();
+      }
       g.restore();
     } else {
       const bk = Math.min(m.h * 0.4, m.w * 0.27);

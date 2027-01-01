@@ -1,5 +1,5 @@
 import { defineSimulation, drawArrowHead, drawCard, ease, mixColor, prefersReducedMotion, roundRect, Surface, TapTarget, withAlpha, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import {
   exactAt,
   floorSqrt,

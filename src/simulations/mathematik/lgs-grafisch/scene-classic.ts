@@ -22,7 +22,7 @@ import {
   type Line,
   type Solution,
 } from './model';
-import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
+import { drawCards, keep, splitLayout, type Card, type Row } from '../../../sim-core/math';
 
 type Form = 'normal' | 'general' | 'tarif';
 

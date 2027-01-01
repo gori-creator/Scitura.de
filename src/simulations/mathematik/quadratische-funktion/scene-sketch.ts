@@ -3,7 +3,7 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { paintArch } from './scene-arch';
 import { lane } from './scene-brake';
 import type { Sketch } from './tasks';
-import { dot, head, line, paper, tag, type View } from './ui';
+import { dot, head, line, paper, tag, type View } from '../../../sim-core/math-view';
 import { archY } from './views';
 
 export function drawSketch(v: View, box: Rect, s: Sketch, images: { bus?: HTMLImageElement; car?: HTMLImageElement }): void {

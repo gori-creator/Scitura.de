@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, roundRect, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
-import { drawCards, type Card, type Row } from './cards';
+import { drawCards, type Card, type Row } from '../../../sim-core/math';
 import {
   betaError,
   checkExercise,

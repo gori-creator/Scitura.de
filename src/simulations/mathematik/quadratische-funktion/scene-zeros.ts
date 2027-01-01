@@ -1,6 +1,6 @@
 /** Nullstellen berechnen: Rechnung in Schritten, daneben Mitte und Abstand an der Parabel. */
-import { num } from './text';
-import { cards, dot, head, line, paper, split, tag, type Card, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { cards, dot, head, line, paper, split, tag, type Card, type View } from '../../../sim-core/math-view';
 import { EQUATIONS, exact, middleGap, ZERO_STEPS, zeroSteps, type Method } from './views';
 
 export function drawZeros(v: View, W: number, H: number, s: { no: number; method: Method; step: number; secret: boolean }): void {

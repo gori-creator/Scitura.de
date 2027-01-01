@@ -1,6 +1,6 @@
 /** Hohlzylinder: liegendes Rohr, Querschnitt als Kreisring und die Rechnung bis zur Masse. */
 import type { Rect } from '../../../sim-core';
-import type { Card } from './cards';
+import type { Card } from '../../../sim-core/math';
 import type { MaterialId, tube } from './model';
 import { dim, ellipse, glue, label, line, lyingTube, tone, type View } from './ui';
 

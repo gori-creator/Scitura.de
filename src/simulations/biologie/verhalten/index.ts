@@ -12,7 +12,7 @@ const is =
   (v: Record<string, unknown>): boolean =>
     modes.includes(String(v.mode));
 
-const PHOTOS = ['amsel', 'ball', 'blaumeise', 'honigbiene', 'hund', 'katze', 'kohlmeise', 'rabenkraehe', 'schnecke', 'spinne', 'ente-weibchen', 'walnuss'];
+const PHOTOS = ['amsel', 'ball', 'blaumeise', 'honigbiene', 'hund', 'katze', 'kohlmeise', 'rabenkraehe', 'schnecke', 'spinne', 'ente-weibchen', 'walnuss', 'eichhoernchen', 'entenkueken', 'moewenkueken'];
 const drawTaskFigure = (v: PanelView, r: Rect, f: TaskFigure): void => {
   photo(v, f.pic, { x: r.x + 12, y: r.y + 12, w: r.w - 24, h: r.h - 24 });
 };

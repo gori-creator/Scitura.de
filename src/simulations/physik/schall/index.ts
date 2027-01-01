@@ -1159,7 +1159,7 @@ export default defineSimulation({
       const top0 = R.y + 36;
       const bot0 = R.y + R.h - 42;
       // Bilder der Lebewesen links vor den Namen (nur wenn alle Tierfotos da sind)
-      const photos = HEARING.every((hh) => hh.id === 'human' || ctx.images.get(hh.id));
+      const photos = HEARING.map((hh) => hh.id === 'human' || ctx.images.get(hh.id)).every(Boolean);
       const iconH = photos ? Math.min(((bot0 - top0) / HEARING.length) * 0.9, narrow() ? 30 : 46) : 0;
       const iconW = iconH * (ANIMAL_CROP.w / ANIMAL_CROP.h);
       const x0 = R.x + (narrow() ? 80 : 110) + (photos ? iconW + 6 : 0);

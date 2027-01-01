@@ -139,6 +139,7 @@ const TEXTS = {
   o_haut: ['Haut', 'Skin'],
   o_rest: ['übrige', 'others'],
   oNote: ['Strich: Wert in Ruhe. Richtwerte für untrainierte Erwachsene.', 'Line: value at rest. Typical values for untrained adults.'],
+  phErgo: ['Fahrradergometer', 'Exercise bike'],
   oNoteLong: ['Strich: Wert in Ruhe. Richtwerte für untrainierte Erwachsene, von Mensch zu Mensch verschieden.', 'Line: value at rest. Typical values for untrained adults; they differ from person to person.'],
   oHidden: ['Welche Organe bekommen bei Belastung mehr, welche weniger, welche gleich viel?', 'Which organs get more during exercise, which less, which the same?'],
 

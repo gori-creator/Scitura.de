@@ -123,7 +123,7 @@ export function drawFood(v: PanelView, id: FoodId, r: Rect): void {
   if (id === 'butterbrot') {
     if (photo(v, 'sandwich', r)) return;
     // Behelf: Brotscheibe und davor ein Stück Butter
-    if (v.image('bread') && v.image('butter')) {
+    if (['bread', 'butter'].map((key) => v.image(key)).every(Boolean)) {
       photo(v, 'bread', { x: r.x, y: r.y, w: r.w * 0.86, h: r.h * 0.86 });
       photo(v, 'butter', { x: r.x + r.w * 0.4, y: r.y + r.h * 0.42, w: r.w * 0.6, h: r.h * 0.6 });
       return;

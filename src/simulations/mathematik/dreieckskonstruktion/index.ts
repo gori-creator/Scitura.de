@@ -1,5 +1,5 @@
 import { defineSimulation, drawArrowHead, drawCard, ease, mixColor, prefersReducedMotion, roundRect, scaledSprite, Surface, withAlpha, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import { FAMILY, givenParts, isSsW, pieces, solve, sssGap, sswAnalysis, stepPlan, thirdAngle, type Case, type Given, type Pt, type Solution, type StepKind } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
