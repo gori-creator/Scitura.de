@@ -71,6 +71,15 @@ Titelbilder mit fachlichem Fehler.
 | [P51](P51.md) | Nachlieferung: Titelbilder | 8 | 8 |
 | [P52](P52.md) | Nachlieferung: Titelbilder und Fotos | 8 | 25 |
 | [P53](P53.md) | Abschlusspaket: Titelbilder und Fotos | 15 | 41 |
+| [P54](P54.md) | Biologie Welle 4: Fotos 1/2 | 5 | 35 |
+| [P55](P55.md) | Biologie Welle 4: Fotos 2/2 | 6 | 32 |
+| [P56](P56.md) | Biologie Welle 5: Fotos 1/2 | 7 | 43 |
+| [P57](P57.md) | Biologie Welle 5: Fotos 2/2 | 8 | 42 |
+| [P58](P58.md) | Biologie Welle 6: Fotos 1/2 | 7 | 44 |
+| [P59](P59.md) | Biologie Welle 6: Fotos 2/2 | 7 | 30 |
+| [P60](P60.md) | Biologie Welle 4: Titelbilder | 10 | 10 |
+| [P61](P61.md) | Biologie Welle 5: Titelbilder | 12 | 12 |
+| [P62](P62.md) | Biologie Welle 6: Titelbilder | 14 | 14 |
 
 ### Teil 3: eher Deko (14 Pakete, 102 Bilder erzeugen, 595 Dateien)
 
