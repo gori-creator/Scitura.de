@@ -41,6 +41,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "PTL.3",
               title: L("Die fünf Klassen der Wirbeltiere", "The five classes of vertebrates"),
               summary: L("Wirbeltierklassen und ihre Anpassungen an den Lebensraum. Optional: Gefährdung von Arten und Lebensräumen.", "Vertebrate classes and their adaptations to habitats. Optional: threats to species and habitats."),
+              simulations: ["wirbeltiere"],
             },
             {
               code: "PTL.4",

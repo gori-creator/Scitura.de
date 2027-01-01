@@ -9038,3 +9038,22 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung.  Neue Wün
 | `verhalten` | `schnecke` | `src/assets/sims/verhalten/schnecke.webp` (aus `biodiversitaet/schnecke.webp`) | 384 × 384 | Kosten und Nutzen | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `spinne` | `src/assets/sims/verhalten/spinne.webp` (aus `biodiversitaet/spinne.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
 | `verhalten` | `walnuss` | `src/assets/sims/verhalten/walnuss.webp` (aus `hebelgesetz/walnuss.webp`, verkleinert) | 352 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+
+## Biologie: Die fünf Wirbeltierklassen (`wirbeltiere`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Der Pinguin ist verkleinert. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 228.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `wirbeltiere` | `amsel` | `src/assets/sims/wirbeltiere/amsel.webp` (aus `bestimmen/amsel.webp`) | 384 × 384 | alle Ansichten außer Frosch | Name als Text |
+| `wirbeltiere` | `delfin` | `src/assets/sims/wirbeltiere/delfin.webp` (aus `bestimmen/delfin.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `fledermaus` | `src/assets/sims/wirbeltiere/fledermaus.webp` (aus `bestimmen/fledermaus.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `forelle` | `src/assets/sims/wirbeltiere/forelle.webp` (aus `bestimmen/forelle.webp`) | 384 × 384 | alle Ansichten außer Frosch | Name als Text |
+| `wirbeltiere` | `grasfrosch` | `src/assets/sims/wirbeltiere/grasfrosch.webp` (aus `bestimmen/grasfrosch.webp`) | 384 × 384 | alle Ansichten | Name als Text |
+| `wirbeltiere` | `hai` | `src/assets/sims/wirbeltiere/hai.webp` (aus `bestimmen/hai.webp`) | 800 × 400 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `hund` | `src/assets/sims/wirbeltiere/hund.webp` (aus `bestimmen/hund.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `igel` | `src/assets/sims/wirbeltiere/igel.webp` (aus `entscheidungsbaum/igel.webp`) | 384 × 384 | alle Ansichten außer Frosch | Name als Text |
+| `wirbeltiere` | `pinguin` | `src/assets/sims/wirbeltiere/pinguin.webp` (aus `entscheidungsbaum/pinguin.webp`) | 237 × 420 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `schnabeltier` | `src/assets/sims/wirbeltiere/schnabeltier.webp` (aus `entscheidungsbaum/schnabeltier.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `strauss` | `src/assets/sims/wirbeltiere/strauss.webp` (aus `entscheidungsbaum/strauss.webp`) | 384 × 384 | Wer gehört wohin?, Aufgaben | Name als Text |
+| `wirbeltiere` | `zauneidechse` | `src/assets/sims/wirbeltiere/zauneidechse.webp` (aus `bestimmen/zauneidechse.webp`) | 800 × 400 | alle Ansichten außer Frosch | Name als Text |

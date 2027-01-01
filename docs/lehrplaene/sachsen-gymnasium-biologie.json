@@ -46,8 +46,9 @@
             "de": "Bau, Kiemenatmung und Fortpflanzung der Fische als Angepasstheit ans Wasser; Schutz der Bestände.",
             "en": "Structure, gill breathing and reproduction of fish as adaptations to water; protecting stocks."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "LB3",
@@ -59,8 +60,9 @@
             "de": "Merkmale, Metamorphose, Wanderung zum Laichgewässer und Schutz heimischer Lurche.",
             "en": "Features, metamorphosis, migration to breeding waters and protection of native amphibians."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "LB4",
@@ -72,8 +74,9 @@
             "de": "Hornhaut, Lungenatmung und Eiablage an Land als Angepasstheit; heimische und ausgestorbene Formen, Artenschutz.",
             "en": "Horny skin, lung breathing and egg-laying on land as adaptations; native and extinct forms, species protection."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "LB5",
@@ -86,7 +89,8 @@
             "en": "Feathers, body plan and air sacs for flight, beak shapes, reproduction and the hen’s egg, behaviour and bird protection."
           },
           "simulations": [
-            "verhalten"
+            "verhalten",
+            "wirbeltiere"
           ]
         },
         {
@@ -180,8 +184,9 @@
             "de": "Wirbeltierklassen nach Atmung, Körperbedeckung und Fortpflanzung in Bezug zum Lebensraum vergleichen.",
             "en": "Comparing the vertebrate classes by breathing, body covering and reproduction in relation to habitat."
           },
-          "simulations": [],
-          "luecke": "Wirbeltierklassen"
+          "simulations": [
+            "wirbeltiere"
+          ]
         },
         {
           "code": "WB",
@@ -307,7 +312,8 @@
             "en": "Comparing invertebrates and vertebrates by skeleton, respiratory organs and reproduction."
           },
           "simulations": [
-            "bestimmen"
+            "bestimmen",
+            "wirbeltiere"
           ]
         },
         {

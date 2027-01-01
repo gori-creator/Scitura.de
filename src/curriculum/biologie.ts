@@ -479,6 +479,24 @@ export const biologie: Subject = {
       description: L('Lebewesen und ihre Beziehungen im Lebensraum.', 'Living things and their relationships in a habitat.'),
       kmk: [],
       topics: [
+        topic('tiere', L('Tiere', 'Animals'), [
+          // Nr. 34
+          {
+            id: 'wirbeltiere',
+            status: 'ready',
+            slug: L('wirbeltierklassen', 'vertebrate-classes'),
+            title: L('Die fünf Wirbeltierklassen', 'The five classes of vertebrates'),
+            summary: L(
+              'Ordne zwölf Tiere ihren Klassen zu, betrachte ihre Haut unter der Lupe, vergleiche Atmung, Körpertemperatur und Nachwuchs und begleite eine Kaulquappe bis zum Frosch. Mit Aufgaben.',
+              'Sort twelve animals into their classes, look at their skin under the magnifier, compare breathing, body temperature and young, and follow a tadpole until it is a frog. With tasks.',
+            ),
+            grades: [5, 6],
+            keywords: L(
+              ['Wirbeltiere', 'Wirbeltierklassen', 'Fische', 'Amphibien', 'Lurche', 'Reptilien', 'Kriechtiere', 'Vögel', 'Säugetiere', 'Körperbedeckung', 'Schuppen', 'Federn', 'Fell', 'Kiemen', 'Lunge', 'Hautatmung', 'gleichwarm', 'wechselwarm', 'Laich', 'Kaulquappe', 'Metamorphose', 'Grasfrosch'],
+              ['vertebrates', 'classes of vertebrates', 'fish', 'amphibians', 'reptiles', 'birds', 'mammals', 'body covering', 'scales', 'feathers', 'fur', 'gills', 'lungs', 'skin breathing', 'warm-blooded', 'cold-blooded', 'spawn', 'tadpole', 'metamorphosis', 'common frog'],
+            ),
+          },
+        ]),
         topic('pflanzen', L('Blütenpflanzen', 'Flowering plants'), [
           // Nr. 21
           {

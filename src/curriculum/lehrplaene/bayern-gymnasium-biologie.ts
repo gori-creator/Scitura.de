@@ -153,6 +153,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT6 1.4.1",
               title: L("Wirbeltierklassen und einfache Evolution", "Vertebrate classes and simple evolution"),
               summary: L("Merkmale der Klassen und Vorteile durch veränderte Merkmale.", "Features of the classes and advantages of varied traits."),
+              simulations: ["wirbeltiere"],
             },
             {
               code: "NT6 1.4.2",

@@ -59,8 +59,9 @@
                 "de": "Wirbeltierklassen vergleichen; Angepasstheiten von Säugetieren und Vögeln, auch am Knochenbau.",
                 "en": "Comparing vertebrate classes; adaptations of mammals and birds, including bone structure."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "IF1.3",

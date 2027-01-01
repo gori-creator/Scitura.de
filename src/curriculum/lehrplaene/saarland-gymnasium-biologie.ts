@@ -71,6 +71,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "NW5.3.1",
               title: L("Haustiere", "Pets"),
               summary: L("Kennzeichen der Säugetiere, Recherche zu einem Haustier und artgerechte Haltung.", "Features of mammals, research on a pet and appropriate husbandry."),
+              simulations: ["wirbeltiere"],
             },
             {
               code: "NW5.3.2",
@@ -122,16 +123,19 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "NW6.5.1",
               title: L("Vögel", "Birds"),
               summary: L("Bau des Vogelkörpers für den Flug, Entwicklung und Schutz.", "Bird anatomy for flight, development and protection."),
+              simulations: ["wirbeltiere"],
             },
             {
               code: "NW6.5.2",
               title: L("Reptilien und Amphibien", "Reptiles and amphibians"),
               summary: L("Leben an Land und im Wasser, Individual- und Stammesentwicklung, Bedrohung.", "Life on land and in water, individual and evolutionary development, threats."),
+              simulations: ["wirbeltiere"],
             },
             {
               code: "NW6.5.3",
               title: L("Fische", "Fish"),
               summary: L("Angepasstheiten an das Wasser, Entwicklung und Artenschutz.", "Adaptations to water, development and protection."),
+              simulations: ["wirbeltiere"],
             },
           ],
         },

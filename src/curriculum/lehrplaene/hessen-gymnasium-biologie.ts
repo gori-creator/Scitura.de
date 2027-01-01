@@ -34,7 +34,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "5.1.2",
               title: L("Vielfalt ordnen und Artenschutz", "Classifying diversity and protecting species"),
               summary: L("Artbegriff, Aussterben, Ordnen in Reiche und Wirbeltierklassen, Fossilien.", "Species concept, extinction, sorting into kingdoms and vertebrate classes, fossils."),
-              simulations: ["biodiversitaet", "bestimmen"],
+              simulations: ["biodiversitaet", "bestimmen", "wirbeltiere"],
             },
           ],
         },
@@ -92,16 +92,19 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "6.2",
           title: L("Angepasstheit: Vögel oder Fische (22 Std.)", "Adaptation: birds or fish (22 h)"),
           summary: L("Eine Gruppe vertieft (Leichtbau und Feder oder Stromlinie, Kiemen, Schwimmblase), Wanderung, Orientierung und Fortpflanzung.", "One group in depth (lightweight construction and feathers, or streamlining, gills and swim bladder), migration, orientation and reproduction."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "6.3",
           title: L("Angepasstheit: Reptilien (8 Std.)", "Adaptation: reptiles (8 h)"),
           summary: L("Wechselwarme Tiere, Temperaturregulation, Wärmesinn und ausgestorbene Saurier.", "Ectothermic animals, temperature regulation, heat sense and extinct dinosaurs."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "6.4",
           title: L("Angepasstheit: Amphibien (8 Std.)", "Adaptation: amphibians (8 h)"),
           summary: L("Haut- und Lungenatmung, Metamorphose, Brutpflege und Gefährdung.", "Skin and lung breathing, metamorphosis, parental care and threats."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "6.5",

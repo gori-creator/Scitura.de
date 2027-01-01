@@ -265,8 +265,9 @@
                 "de": "Merkmale von Säugetieren, Vögeln, Reptilien, Amphibien und Fischen.",
                 "en": "Features of mammals, birds, reptiles, amphibians and fish."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             }
           ]
         }

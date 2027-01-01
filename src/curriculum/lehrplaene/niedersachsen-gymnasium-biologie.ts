@@ -126,6 +126,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW8.2",
               title: L("Wirbeltiergruppen", "Groups of vertebrates"),
               summary: L("Merkmale von Säugetieren, Vögeln, Reptilien, Amphibien und Fischen.", "Features of mammals, birds, reptiles, amphibians and fish."),
+              simulations: ["wirbeltiere"],
             },
           ],
         },

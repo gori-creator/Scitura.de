@@ -97,8 +97,9 @@
                 "de": "Säugetiere, Vögel, Fische, Lurche und Kriechtiere mit Modellversuchen und Sezieren.",
                 "en": "Mammals, birds, fish, amphibians and reptiles with model experiments and dissection."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "K2.3",

@@ -61,11 +61,13 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT3.1",
               title: L("Wirbeltierklassen und Körperbau", "Vertebrate classes and body plan"),
               summary: L("Klassen zuordnen, Skelette vergleichen, Atmung, Körperbedeckung, Temperatur und Fortpflanzung gegenüberstellen.", "Assigning classes, comparing skeletons, breathing, covering, temperature and reproduction."),
+              simulations: ["wirbeltiere"],
             },
             {
               code: "MNT3.2",
               title: L("Angepasstheit an Lebensraum und Lebensweise", "Adaptation to habitat and way of life"),
               summary: L("Säugetiere, Fische, Lurche, Kriechtiere und Vögel am Beispiel, mit Modellversuchen.", "Mammals, fish, amphibians, reptiles and birds by example, with model experiments."),
+              simulations: ["wirbeltiere"],
             },
             {
               code: "MNT3.3",

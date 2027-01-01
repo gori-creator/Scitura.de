@@ -64,7 +64,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.5.1",
               title: L("Merkmale von Tieren und Pflanzen", "Characteristics of animals and plants"),
               summary: L("Merkmale des Lebens, Körperbau, Fortpflanzung, Entwicklung und Verhalten; Arten mit einfachen Hilfen bestimmen.", "Signs of life, body structure, reproduction, development and behaviour; identifying species with simple keys."),
-              simulations: ["bestimmen", "verhalten"],
+              simulations: ["bestimmen", "verhalten", "wirbeltiere"],
             },
             {
               code: "3.5.2",

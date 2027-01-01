@@ -114,8 +114,9 @@
                 "de": "Klassen zuordnen, Skelette vergleichen, Atmung, Körperbedeckung, Temperatur und Fortpflanzung gegenüberstellen.",
                 "en": "Assigning classes, comparing skeletons, breathing, covering, temperature and reproduction."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "MNT3.2",
@@ -127,8 +128,9 @@
                 "de": "Säugetiere, Fische, Lurche, Kriechtiere und Vögel am Beispiel, mit Modellversuchen.",
                 "en": "Mammals, fish, amphibians, reptiles and birds by example, with model experiments."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "MNT3.3",

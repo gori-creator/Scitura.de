@@ -38,6 +38,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           code: "3.1.3",
           title: L("Wasser – ein lebenswichtiger Stoff: Fische", "Water, a vital substance: fish"),
           summary: L("Bedeutung des Wassers für Lebewesen und die Merkmale der Fische als Angepasstheit an Atmen, Schwimmen und Schweben.", "Why water matters for living things, and the features of fish as adaptations for breathing, swimming and buoyancy."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "3.1.4",
@@ -81,6 +82,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.5.4",
               title: L("Wirbeltierklassen, Fortpflanzung und Amphibienschutz", "Vertebrate classes, reproduction and amphibian protection"),
               summary: L("Die fünf Wirbeltiergruppen nach Merkmalen ordnen, Fortpflanzung und Jungentypen vergleichen, Gefährdung und Schutz der Amphibien.", "Sorting the five vertebrate groups by features, comparing reproduction and types of young, threats to amphibians and their protection."),
+              simulations: ["wirbeltiere"],
             },
           ],
         },

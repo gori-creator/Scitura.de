@@ -320,8 +320,9 @@
                 "de": "Merkmale der Klassen und Vorteile durch veränderte Merkmale.",
                 "en": "Features of the classes and advantages of varied traits."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "NT6 1.4.2",

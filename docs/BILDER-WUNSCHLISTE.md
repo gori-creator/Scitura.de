@@ -11727,6 +11727,26 @@ Zweig `bilder/r227-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verhalten.md`.
 
 **Titelbild** `verhalten.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a row of five yellow ducklings walking behind a rolling black and white football across a green meadow, a brown female duck watching in the background, cheerful morning light, no people, no text
 
+## Runde 228 · Biologie: Bilder für `wirbeltiere` · offen (01.01.2027)
+
+Zweig `bilder/r228-<lauf>`, Steckbrief `docs/biologie/steckbriefe/wirbeltiere.md`. Haut, Atmungsorgane und Kaulquappe zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `feuersalamander.webp` | 384 × 384 | transparent | Wer gehört wohin? (statt Hund) | Hund (vorhanden) |
+| 2 | `ringelnatter.webp` | 384 × 384 | transparent | Wer gehört wohin? (statt Strauß) | Strauß (vorhanden) |
+| 3 | `igeljunge.webp` | 384 × 384 | transparent | Eier und Junge | verkleinertes Igelfoto |
+
+**Prompts**
+
+1. > A single fire salamander, glossy black skin with bright yellow spots, seen from the side facing right, all four legs visible, square format
+2. > A single grass snake, grey body with two yellow crescent marks behind the head, loosely curled, head facing right, square format
+3. > A single very young hedgehog, a few weeks old, short pale and dark spines, small round body, standing in exact side view facing left, square format
+
+**Titelbild** `wirbeltiere.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a pond at the edge of a meadow, a trout under water, a brown frog on a stone, a green lizard on a sunny rock, a blackbird on a branch and a hedgehog in the grass, clear morning light, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

@@ -138,8 +138,9 @@
                 "de": "Kennzeichen der Säugetiere, Recherche zu einem Haustier und artgerechte Haltung.",
                 "en": "Features of mammals, research on a pet and appropriate husbandry."
               },
-              "simulations": [],
-              "luecke": "Haustiere und Abstammung"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "NW5.3.2",
@@ -251,8 +252,9 @@
                 "de": "Bau des Vogelkörpers für den Flug, Entwicklung und Schutz.",
                 "en": "Bird anatomy for flight, development and protection."
               },
-              "simulations": [],
-              "luecke": "Vogelflug"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "NW6.5.2",
@@ -264,8 +266,9 @@
                 "de": "Leben an Land und im Wasser, Individual- und Stammesentwicklung, Bedrohung.",
                 "en": "Life on land and in water, individual and evolutionary development, threats."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             },
             {
               "code": "NW6.5.3",
@@ -277,8 +280,9 @@
                 "de": "Angepasstheiten an das Wasser, Entwicklung und Artenschutz.",
                 "en": "Adaptations to water, development and protection."
               },
-              "simulations": [],
-              "luecke": "Wirbeltierklassen"
+              "simulations": [
+                "wirbeltiere"
+              ]
             }
           ]
         }

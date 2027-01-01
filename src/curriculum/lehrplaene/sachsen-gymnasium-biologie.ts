@@ -29,22 +29,25 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB2",
           title: L("LB 2: Fische in ihren Lebensräumen", "Area 2: fish in their habitats"),
           summary: L("Bau, Kiemenatmung und Fortpflanzung der Fische als Angepasstheit ans Wasser; Schutz der Bestände.", "Structure, gill breathing and reproduction of fish as adaptations to water; protecting stocks."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "LB3",
           title: L("LB 3: Lurche in ihren Lebensräumen", "Area 3: amphibians in their habitats"),
           summary: L("Merkmale, Metamorphose, Wanderung zum Laichgewässer und Schutz heimischer Lurche.", "Features, metamorphosis, migration to breeding waters and protection of native amphibians."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "LB4",
           title: L("LB 4: Kriechtiere in ihren Lebensräumen", "Area 4: reptiles in their habitats"),
           summary: L("Hornhaut, Lungenatmung und Eiablage an Land als Angepasstheit; heimische und ausgestorbene Formen, Artenschutz.", "Horny skin, lung breathing and egg-laying on land as adaptations; native and extinct forms, species protection."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "LB5",
           title: L("LB 5: Vögel in ihren Lebensräumen", "Area 5: birds in their habitats"),
           summary: L("Federn, Körperbau und Luftsäcke für das Fliegen, Schnabelformen, Fortpflanzung mit Hühnerei, Verhalten und Vogelschutz.", "Feathers, body plan and air sacs for flight, beak shapes, reproduction and the hen’s egg, behaviour and bird protection."),
-          simulations: ["verhalten"],
+          simulations: ["verhalten", "wirbeltiere"],
         },
         {
           code: "LB6",
@@ -85,6 +88,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB7",
           title: L("LB 7: Systematisierung", "Area 7: systematic review"),
           summary: L("Wirbeltierklassen nach Atmung, Körperbedeckung und Fortpflanzung in Bezug zum Lebensraum vergleichen.", "Comparing the vertebrate classes by breathing, body covering and reproduction in relation to habitat."),
+          simulations: ["wirbeltiere"],
         },
         {
           code: "WB",
@@ -143,7 +147,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB3",
           title: L("LB 3: Systematisierung", "Area 3: systematic review"),
           summary: L("Wirbellose und Wirbeltiere nach Skelett, Atmungsorganen und Fortpflanzung vergleichen.", "Comparing invertebrates and vertebrates by skeleton, respiratory organs and reproduction."),
-          simulations: ["bestimmen"],
+          simulations: ["bestimmen", "wirbeltiere"],
         },
         {
           code: "LB4",
