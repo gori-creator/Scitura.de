@@ -30,7 +30,7 @@ export default defineSimulation({
   layout: { aspect: 1.55, aspectNarrow: 0.56 },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
-  images: { pills: 'tabletten.webp', macrophage: 'fresszelle-rem.webp' },
+  images: { pills: 'tabletten.webp', macrophage: 'fresszelle-rem.webp', vaccineTray: 'impfbesteck.webp' },
   params: [
     {
       key: 'mode',

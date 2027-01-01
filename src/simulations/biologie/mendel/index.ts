@@ -23,7 +23,7 @@ const inModes = (m: unknown, ...ms: Mode[]) => (ms as string[]).includes(String(
  */
 export default defineSimulation({
   id: 'mendel',
-  images: { yellowRound: 'erbse-gelb-rund.webp', yellowWrinkled: 'erbse-gelb-kantig.webp', greenRound: 'erbse-gruen-rund.webp', greenWrinkled: 'erbse-gruen-kantig.webp' },
+  images: { yellowRound: 'erbse-gelb-rund.webp', yellowWrinkled: 'erbse-gelb-kantig.webp', greenRound: 'erbse-gruen-rund.webp', greenWrinkled: 'erbse-gruen-kantig.webp', peaPurple: 'erbsenbluete-lila.webp', peaWhite: 'erbsenbluete-weiss.webp', wonderRed: 'wunderblume-rot.webp', wonderPink: 'wunderblume-rosa.webp', wonderWhite: 'wunderblume-weiss.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
   layout: { aspect: 1.55, aspectNarrow: 0.5, aspectPhone: 0.5 },

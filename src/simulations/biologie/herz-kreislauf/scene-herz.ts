@@ -138,6 +138,20 @@ export function drawBeat(v: PanelView, r: Rect, s: BeatState): void {
     y += paragraph(v, v.hide ? v.tr('pAsk') : v.tr(`t_${st.phase}`), info.x + inner, y, info.w - 2 * inner, { size: 13.5, maxH: f.narrow ? 58 : 100 }) + 8;
     const rest = info.y + info.h - y;
     if (rest > 40) valveLines(v, { x: info.x + inner, y, w: info.w - 2 * inner, h: rest - 6 }, s);
+    // Stethoskop (damit hört man die Herztöne) im freien Raum über der Farb-Anmerkung
+    const scope = v.image('stethoscope');
+    const room = Math.min(72, info.y + info.h - 68 - (y + 62));
+    if (scope && !f.narrow && room >= 40) {
+      const sx = info.x + info.w - inner - room;
+      const sy = info.y + info.h - 68 - room;
+      // dunkler Grund: heller Schimmer, damit sich der schwarze Schlauch abhebt
+      if (v.th.dark) {
+        roundRect(v.g, sx, sy, room, room, 12);
+        v.g.fillStyle = withAlpha(v.th.text, 0.2);
+        v.g.fill();
+      }
+      v.g.drawImage(scope, sx, sy, room, room);
+    }
     if (!f.narrow && rest > 120) paragraph(v, v.tr('colorNote'), info.x + inner, info.y + info.h - 62, info.w - 2 * inner, { size: 12, color: v.th.muted, maxH: 56 });
   });
 }

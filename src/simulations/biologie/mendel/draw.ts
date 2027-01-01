@@ -1,7 +1,7 @@
 /**
  * Gezeichnete Gegenstände: Erbsenpflanze mit Schmetterlingsblüte, Samen, Wunderblume,
- * rote Blutzellen und Allel-Plättchen. Gezeichnet aus Verläufen; die Samen kommen als
- * Foto, die Zeichnung bleibt als Ersatz, solange das Foto nicht geladen ist.
+ * rote Blutzellen und Allel-Plättchen. Gezeichnet aus Verläufen; Samen und Blüten kommen
+ * als Foto, die Zeichnung bleibt als Ersatz, solange das Foto nicht geladen ist.
  */
 import { mixColor, withAlpha } from '../../../sim-core';
 import { textOn } from '../../../sim-core';
@@ -245,6 +245,34 @@ export function drawPod(v: BioView, x: number, y: number, w: number, seeds: read
 /* Schmetterlingsblüte und Pflanze                                     */
 /* ------------------------------------------------------------------ */
 
+/** Ausschnitt mit der Blüte im Foto 512 × 384: x, y, Breite, Höhe */
+const PEA_CROP = [95, 16, 322, 353] as const;
+const WONDER_CROP = [77, 16, 359, 353] as const;
+/** Mitte der Blütenkrone der Wunderblume, von oben im Ausschnitt */
+const WONDER_MID = 144;
+
+/** verkleinerte Kopie je Blütenfoto */
+const blooms = new WeakMap<object, HTMLCanvasElement>();
+
+function bloomSprite(v: BioView, key: string, crop: readonly [number, number, number, number]): HTMLCanvasElement | null {
+  const img = v.image(key);
+  if (!img || !(img.width > 0)) return null;
+  let c = blooms.get(img);
+  if (!c) {
+    const [x, y, w, h] = crop;
+    c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const cg = c.getContext('2d');
+    if (!cg) return null;
+    const k = img.width / 512;
+    cg.imageSmoothingQuality = 'high';
+    cg.drawImage(img, x * k, y * k, w * k, h * k, 0, 0, w, h);
+    blooms.set(img, c);
+  }
+  return c;
+}
+
 /**
  * Schmetterlingsblüte der Erbse von vorn: oben die große Fahne, seitlich zwei Flügel,
  * unten das Schiffchen (zwei verwachsene Blätter). `s` = halbe Breite.
@@ -253,6 +281,18 @@ export function drawPeaFlower(v: BioView, x: number, y: number, s: number, color
   if (!(s > 0)) return;
   const g = v.g;
   const white = color === palette(v).white;
+  const photo = bloomSprite(v, white ? 'peaWhite' : 'peaPurple', PEA_CROP);
+  if (photo) {
+    const h = s * 2.1;
+    const w = (h * photo.width) / photo.height;
+    g.save();
+    g.translate(x, y);
+    g.rotate(tilt);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(photo, -w / 2, s * 1.04 - h, w, h);
+    g.restore();
+    return;
+  }
   const light = mixColor(color, '#ffffff', white ? 0.6 : 0.42);
   const dark = mixColor(color, white ? '#8a86a8' : '#2a0a4a', white ? 0.35 : 0.32);
   const edge = mixColor(color, '#3a3360', white ? 0.42 : 0.45);
@@ -451,6 +491,18 @@ export function drawWonderFlower(v: BioView, x: number, y: number, r: number, co
   if (!(r > 0)) return;
   const g = v.g;
   const white = color === palette(v).white;
+  const photo = bloomSprite(v, white ? 'wonderWhite' : color === palette(v).red ? 'wonderRed' : 'wonderPink', WONDER_CROP);
+  if (photo) {
+    // Blütenkrone mit Radius r um (x, y), Röhre und Kelch hängen darunter
+    const k = r / (WONDER_CROP[2] / 2);
+    g.save();
+    g.translate(x, y);
+    g.rotate(turn);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(photo, -r, -WONDER_MID * k, 2 * r, photo.height * k);
+    g.restore();
+    return;
+  }
   g.save();
   g.translate(x, y);
   for (const a of [2.4, 0.75]) leaflet(v, 0, 0, r * 1.45, a);
