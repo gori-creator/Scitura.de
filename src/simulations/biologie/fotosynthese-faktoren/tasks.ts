@@ -15,6 +15,7 @@ export const KINDS: Record<Level, readonly TaskKind[]> = {
 };
 
 export type TaskFigure =
+  | { type: 'haus' }
   | { type: 'komp'; pMax: number; resp: number }
   | { type: 'blaetter' };
 
@@ -281,6 +282,7 @@ export function makeTask(n: number, level: Level): PhotoTask {
         [...FACTORS.filter((x) => x !== f).map((x) => act[x]), L('stärker schattieren', 'provide more shade')],
         WHY[f],
         { I: c.I, C: c.C, T: c.T, f },
+        { type: 'haus' },
       );
     }
     case 'bilanz': {

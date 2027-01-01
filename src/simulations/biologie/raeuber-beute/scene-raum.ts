@@ -73,7 +73,7 @@ export function drawWild(v: PanelView, r: Rect, s: RaumState): void {
     draw: () => void;
   }
   const items: Item[] = [];
-  if (s.cover) BUSHES.forEach(([x, y], i) => items.push({ y: Y(y) + size * 0.4, draw: () => drawBush(g, X(x), Y(y), size * 2.3, i + 1) }));
+  if (s.cover) BUSHES.forEach(([x, y], i) => items.push({ y: Y(y) + size * 0.4, draw: () => drawBush(g, X(x), Y(y), size * 2.3, i + 1, v.image('hedge')) }));
   const alive = (a: Animal, extra = 0) => a.born <= t && a.died + extra > t;
   const fade = (a: Animal) => Math.min(1, a.born < 0 ? 1 : (t - a.born) / 0.25);
   // Ein Fuchs läuft auf den Hasen zu, den er gleich fängt

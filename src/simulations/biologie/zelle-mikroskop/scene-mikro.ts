@@ -134,6 +134,17 @@ function specimenIcon(v: BioView, id: SpecimenId, box: Rect): void {
     }
   } else if (id === 'mund') {
     // Wattestäbchen
+    const swab = v.image('swab');
+    if (swab) {
+      // weißes Stäbchen: getönte Scheibe dahinter, sonst verschwindet es auf der Karte
+      g.fillStyle = withAlpha(v.th.series[0]!, 0.22);
+      g.beginPath();
+      g.arc(cx, cy, R * 1.08, 0, Math.PI * 2);
+      g.fill();
+      drawImageFit(g, swab, box);
+      g.restore();
+      return;
+    }
     g.strokeStyle = '#c9a97a';
     g.lineWidth = 4;
     g.lineCap = 'round';

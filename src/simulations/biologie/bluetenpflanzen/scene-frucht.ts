@@ -1,7 +1,7 @@
 /** Ansicht „Von der Blüte zur Frucht“: Kirsche im Zeitraffer, daneben ein Schnitt. */
 import { roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, chip, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
-import { colors, drawCherry, leafShape, oval, petal, sepal, shade, stamen, stroke } from './art';
+import { colors, drawCherry, leafShape, oval, petal, photoCard, sepal, shade, stamen, stroke } from './art';
 import { FRUIT_STAGES, fruitSize, fruitStage, petalFall, span, weekOf, WEEKS } from './model';
 
 export interface FruchtState {
@@ -170,6 +170,21 @@ export function drawFrucht(v: PanelView, r: Rect, s: FruchtState): void {
   const tx = scene.x + 16;
   const tw = scene.w - 32;
   const ty = scene.y + scene.h - 34;
+  // Foto links unten, wo neben Blüte und reifer Frucht Himmel frei ist
+  if (!v.hide && (stage === 'bluete' || stage === 'reif')) {
+    const bottom = ty - 12;
+    if (stage === 'bluete') {
+      // die offene Blüte hängt weit oben, darunter ist viel Platz
+      const w = Math.min(190, scene.w * 0.48);
+      const h = Math.min(w * 0.8, area * 0.42);
+      photoCard(v, 'blossomTwig', { x: scene.x + 8, y: bottom - h, w, h }, v.tr('phTwig'), [0.04, 0.07, 0.96, 0.94]);
+    } else {
+      // neben der großen Kirsche bleibt nur der linke Rand
+      const w = Math.min(150, bx - R * 1.05 - scene.x - 8);
+      const h = Math.min(w * 1.05, area * 0.42);
+      photoCard(v, 'cherries', { x: scene.x + 8, y: bottom - h, w, h }, v.tr('phCherries'), [0.06, 0.04, 0.94, 0.96]);
+    }
+  }
   roundRect(g, tx, ty, tw, 8, 4);
   g.fillStyle = withAlpha(v.th.text, 0.16);
   g.fill();

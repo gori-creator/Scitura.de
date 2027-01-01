@@ -328,6 +328,19 @@ function comparePhoto(v: PanelView, r: Rect): void {
   paragraph(v, text, r.x + w + 10, y + 2, r.w - w - 10, { size: 12, color: v.th.muted, maxH: Math.max(h, 60), lineHeight: 15 });
 }
 
+/** Unterarm mit Pflaster zum ersten Schritt; ohne Foto oder Platz entfällt er */
+function plasterPhoto(v: PanelView, r: Rect): void {
+  const img = v.image('plaster');
+  const h = img && img.width > 0 ? Math.min(r.h, (r.w * 0.55 * 276) / 471, 110) : 0;
+  if (!img || h < 50) return;
+  // Ausschnitt mit dem Arm aus dem Foto 512 × 384
+  const u = img.width / 512;
+  const w = (h * 471) / 276;
+  v.g.drawImage(img, 21 * u, 54 * u, 471 * u, 276 * u, r.x, r.y + (r.h - h) / 2, w, h);
+  const text = v.lang === 'de' ? 'Kleine Wunde, mit einem Pflaster abgedeckt.' : 'A small wound covered with a plaster.';
+  paragraph(v, text, r.x + w + 10, r.y + (r.h - h) / 2 + h * 0.2, r.w - w - 10, { size: 12, color: v.th.muted, maxH: h * 0.8, lineHeight: 15 });
+}
+
 export function drawFlow(v: PanelView, r: Rect, s: FlowState): void {
   const f = frame(r);
   const { pad, gap, inner, narrow } = f;
@@ -392,6 +405,7 @@ export function drawFlow(v: PanelView, r: Rect, s: FlowState): void {
     const by = Math.max(y + 8, bottom - boxH);
     // zur Fresszelle, wenn dazwischen Platz ist: Vergleichsbild
     if (selected === 'fress') comparePhoto(v, { x, y: y + 4, w, h: by - y - 10 });
+    else if (step === 0) plasterPhoto(v, { x, y: y + 4, w, h: by - y - 10 });
     const box: Rect = { x, y: by, w, h: bottom - by };
     if (box.h < 60) return;
     const col = cellColor(v, selected);

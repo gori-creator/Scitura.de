@@ -2,7 +2,7 @@
  * Kreuzungsschema mit zwei Eltern (Ansichten „Ein Merkmal“ und „Intermediär“):
  * Keimzellen antippen oder ins Schema ziehen, die Felder füllen sich mit Nachkommen.
  */
-import { ease, mixColor, roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { drawImageFit, ease, mixColor, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, label, paragraph, type BioView } from '../../../sim-core/bio';
 import { centered, fit, keepRatios, question, WIDE } from './common';
 import { drawBloodCell, drawGamete, drawGenotype, drawPeaFlower, drawPeaPlant, drawSeed, drawWonderFlower, palette } from './draw';
@@ -214,6 +214,23 @@ function ruleText(v: BioView, s: CrossState): string {
   return de ? 'Alle Nachkommen zeigen das dominante Merkmal, die Hälfte trägt a verdeckt.' : 'All offspring show the dominant trait; half carry a hidden.';
 }
 
+/** Klostergarten mit Erbsen, solange die Karte „Nachkommen“ noch leer ist */
+function gardenPhoto(v: BioView, r: Rect): void {
+  const img = v.image('garden');
+  const h = Math.min(r.h - 34, r.w * 1.1, 240);
+  if (!img || h < 60) return;
+  const g = v.g;
+  const w = Math.min(r.w, h * 1.78);
+  const x = r.x + (r.w - w) / 2;
+  g.save();
+  roundRect(g, x, r.y, w, h, 10);
+  g.clip();
+  drawImageFit(g, img, { x, y: r.y, w, h }, 'cover');
+  g.restore();
+  const text = v.lang === 'de' ? 'Klostergarten mit Erbsen, nachgestellt' : 'Monastery garden with peas, illustration';
+  centered(v, text, r.x + r.w / 2, r.y + h + 12, r.w, 12, v.th.muted);
+}
+
 function results(v: BioView, r: Rect, s: CrossState): void {
   const de = v.lang === 'de';
   const accent = v.th.series[3]!;
@@ -226,7 +243,8 @@ function results(v: BioView, r: Rect, s: CrossState): void {
     const msg = s.filled !== 15
       ? de ? 'Tippe auf die Keimzellen oder ziehe sie in das Schema.' : 'Tap the gametes or drag them into the square.'
       : de ? 'Wie verteilen sich die Nachkommen? Überlege zuerst.' : 'How are the offspring distributed? Think first.';
-    paragraph(v, msg, x, y, w, { size: 13.5, color: v.th.muted, maxH: bottom - y });
+    const used = paragraph(v, msg, x, y, w, { size: 13.5, color: v.th.muted, maxH: bottom - y });
+    if (s.kind !== 'blume' && s.kind !== 'blut') gardenPhoto(v, { x, y: y + used + 12, w, h: bottom - y - used - 12 });
     return;
   }
   const cells = square(s.p1, s.p2).flat();
