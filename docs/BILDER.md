@@ -493,6 +493,9 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Extremwertaufgaben | `metal` | `src/assets/sims/extremwert-parabel/blech.webp` (ersetzt, schon in BILDER.md) | 1536 × 512 | deckend |
 | Parabel durch drei Punkte | `ball` | `src/assets/sims/parabel-drei-punkte/ball.webp` | 255 × 256 | transparent |
 | Parabel durch drei Punkte | `river` | `src/assets/sims/parabel-drei-punkte/fluss.webp` | 2400 × 1187 | deckend |
+| Binomische Formeln | `grass` | `src/assets/sims/binomische-formeln/wiese.webp` (verkleinert aus `extremwert-parabel/wiese.webp`, Prompt siehe dort) | 560 × 560 | deckend |
+| Binomische Formeln | `stone` | `src/assets/sims/binomische-formeln/stein.webp` (verkleinert aus `leistung/stufe-stein.webp`, Prompt siehe dort) | 256 × 256 | deckend |
+| Binomische Formeln | `wood` | `src/assets/sims/binomische-formeln/holz.webp` (aus `quader-volumen/holz.webp`, Prompt siehe dort) | 512 × 512 | deckend |
 | LGS grafisch lösen | `phone` | `src/assets/sims/lgs-grafisch/handy.webp` | 265 × 565 | transparent |
 | Einfacher Stromkreis | `clamp` | `src/assets/sims/einfacher-stromkreis/krokodilklemme.webp` | 1600 × 310 | transparent |
 | Einfacher Stromkreis | `clip` | `src/assets/sims/einfacher-stromkreis/bueroklammer.webp` | 1600 × 354 | transparent |

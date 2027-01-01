@@ -313,7 +313,9 @@ export class TaskSheet {
       subText(g, tx.answer, r.x + 16, r.y + r.h / 2, lab);
       const free = r.w - 48 - measureSubText(g, tx.answer, lab);
       const big = style(narrow ? 22 : l.box * 0.44, 760, value ? color : withAlpha(t.muted, 0.6));
-      const shown = `${value || '?'}${s.unit ? ` ${/^10[⁻⁰¹²³]/.test(s.unit) ? '· ' : ''}${s.unit}` : ''}`;
+      // Einheit nicht doppelt zeigen, wenn sie schon mit eingetippt ist
+      const typed = !!s.unit && value.trim().toLowerCase().endsWith(s.unit.toLowerCase());
+      const shown = `${value || '?'}${s.unit && !typed ? ` ${/^10[⁻⁰¹²³]/.test(s.unit) ? '· ' : ''}${s.unit}` : ''}`;
       big.size = Math.max(13, Math.min(big.size, (big.size * free) / Math.max(1, measureSubText(g, shown, big))));
       subText(g, shown, r.x + r.w - 16, r.y + r.h / 2, { ...big, align: 'right' });
       y += r.h + 12;
