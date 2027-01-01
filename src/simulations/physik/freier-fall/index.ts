@@ -1179,7 +1179,7 @@ export default defineSimulation({
       const top = catchY - len + offset;
       // Mit den Hand-Fotos steht das Lineal oben weiter über: Es reicht dann sichtbar in die Öffnung
       // zwischen Daumen und Zeigefinger der haltenden Hand (sonst läge die Hand nur auf der Kante)
-      const photos = !!ctx.images.get(HAND.hold.key) && !!ctx.images.get(HAND.open.key);
+      const photos = [HAND.hold.key, HAND.open.key].map((key) => ctx.images.get(key)).every(Boolean);
       const head = photos ? 48 : 20;
       // Lineal
       gx.save();

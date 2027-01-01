@@ -253,23 +253,18 @@ export function initEnergyStage({ root, lang, journey }: EnergyStageOptions): ()
 
   const observer = new IntersectionObserver(scheduleVisibility, { rootMargin: '60px 0px', threshold: 0 });
   observer.observe(stage);
-  // Ladezeit: Programm und Bilder der Achterbahn nicht erst laden, wenn sie ins Bild kommt
-  // (dann wartete man beim Scrollen auf rund 500 KB), sondern schon, sobald die Startseite
-  // fertig ist und der Browser Zeit hat. Gestartet wird der Wagen weiter erst, wenn er sichtbar ist.
-  // Im Datensparmodus bleibt es beim Laden erst beim Hinscrollen.
-  const preload = () => {
-    if (!destroyed) void mount();
-  };
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  if (!saveData) {
-    const whenIdle = () => {
-      // Safari kennt requestIdleCallback erst ab Version 18
-      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(preload, { timeout: 2500 });
-      else setTimeout(preload, 800);
-    };
-    if (document.readyState === 'complete') whenIdle();
-    else window.addEventListener('load', whenIdle, { once: true });
-  }
+  // Ladezeit: Programm und Bilder der Achterbahn (rund 500 KB) erst laden, wenn jemand in ihre
+  // Nähe scrollt – gut eine Bildschirmhöhe vorher, damit man beim Ankommen nicht wartet.
+  // Gestartet wird der Wagen weiter erst, wenn er sichtbar ist.
+  const nearby = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      nearby.disconnect();
+      if (!destroyed) void mount();
+    },
+    { rootMargin: '120% 0px', threshold: 0 },
+  );
+  nearby.observe(stage);
   const listeners: [EventTarget, string, EventListener, AddEventListenerOptions?][] = [];
   const on = (target: EventTarget, type: string, listener: EventListener, options?: AddEventListenerOptions) => {
     target.addEventListener(type, listener, options);
@@ -325,6 +320,7 @@ export function initEnergyStage({ root, lang, journey }: EnergyStageOptions): ()
     cancelAnimationFrame(visibilityFrame);
     clock.pause();
     observer.disconnect();
+    nearby.disconnect();
     for (const [target, type, listener, options] of listeners) target.removeEventListener(type, listener, options);
     unArrival?.();
     unTheme();

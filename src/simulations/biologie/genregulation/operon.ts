@@ -249,9 +249,10 @@ export function drawScene(v: PanelView, r: Rect, s: SceneState): void {
   const P = seg('promotor');
   const reg = seg(lac ? 'lacI' : 'trpR');
   const last = segs[segs.length - 1]!;
-  const rw = Math.min(O.w * 1.12, 92 * u, (dy - my) * 0.62);
-  const pw = Math.min(P.w * (small ? 0.6 : 0.68), 74 * u, (dy - my) * 0.55);
-  const cytoH = dy - my;
+  // mindestens 20 px: beim Aufbau der Seite kann die Bühne kurz sehr niedrig sein
+  const cytoH = Math.max(20, dy - my);
+  const rw = Math.min(O.w * 1.12, 92 * u, cytoH * 0.62);
+  const pw = Math.min(P.w * (small ? 0.6 : 0.68), 74 * u, cytoH * 0.55);
   const defect: SegId | null = s.mut === 'o' ? 'operator' : s.mut === 'p' ? 'promotor' : s.mut === 'i' || s.mut === 'is' ? 'lacI' : s.mut === 'z' ? 'lacZ' : null;
 
   // Außenraum: Zucker in der Nährlösung
