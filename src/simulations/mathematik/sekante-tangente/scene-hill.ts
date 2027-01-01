@@ -1,5 +1,5 @@
 /** Mountainbike-Strecke im Schnitt, maßstäblich: Steigung in Prozent und Grad an jeder Stelle. */
-import { drawImageDimmed, withAlpha } from '../../../sim-core';
+import { drawImageDimmed, roundRect, withAlpha } from '../../../sim-core';
 import { slopeAngle, TRAIL, trail, trailSlope } from './model';
 import { cards, dot, label, line, rel, roundBox, split, tag, type Grip, type View } from './ui';
 
@@ -61,8 +61,7 @@ export function drawHillRide(v: View, W: number, H: number, s: HillState): Grip 
   const dark = th.dark;
   // Himmel, ferne Hügel, Wiese
   g.save();
-  g.beginPath();
-  g.roundRect(box.x, box.y, box.w, box.h, 12);
+  roundRect(g, box.x, box.y, box.w, box.h, 12);
   g.clip();
   const sky = g.createLinearGradient(0, box.y, 0, ground);
   sky.addColorStop(0, dark ? '#152238' : '#bcdcf7');
