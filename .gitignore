@@ -3,7 +3,7 @@ dist/
 .astro/
 
 # Abhängigkeiten
-node_modules/
+node_modules
 
 # Logs
 npm-debug.log*
