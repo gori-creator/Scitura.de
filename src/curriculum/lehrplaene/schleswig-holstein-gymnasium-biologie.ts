@@ -217,7 +217,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "B2.2",
               title: L("Stammbaumanalyse", "Pedigree analysis"),
               summary: L("Erbgänge beim Menschen erschließen.", "Working out patterns of inheritance in humans."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "B2.3",
@@ -396,7 +396,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB4a.3",
               title: L("Humangenetik und Krebs", "Human genetics and cancer"),
               summary: L("Stammbäume, Gentest und Beratung, Gentherapie, Onkogene und Anti-Onkogene.", "Pedigrees, genetic testing and counselling, gene therapy, oncogenes and tumour suppressors."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "IB4a.4",

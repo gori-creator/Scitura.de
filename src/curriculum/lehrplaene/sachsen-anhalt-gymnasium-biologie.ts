@@ -423,7 +423,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K3.4",
               title: L("Erbgänge und Stammbäume", "Inheritance patterns and pedigrees"),
               summary: L("Mendelsche Regeln, Codominanz, Familienstammbäume.", "Mendel’s laws, codominance, family pedigrees."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "K3.5",

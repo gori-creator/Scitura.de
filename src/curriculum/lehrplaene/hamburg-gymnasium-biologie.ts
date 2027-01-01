@@ -343,6 +343,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "4.1",
               title: L("Genregulation, Mutationen und Humangenetik", "Gene regulation, mutations and human genetics"),
               summary: L("Transkriptionsfaktoren und Methylierung, Genmutationen, Stammbäume, Gentests und Gentherapie. Auf erhöhtem Niveau zusätzlich: Histone, RNA-Interferenz, Krebs.", "Transcription factors and methylation, gene mutations, pedigrees, genetic tests and gene therapy. Advanced level additionally: histones, RNA interference, cancer."),
+              simulations: ["humangenetik"],
             },
             {
               code: "4.2",

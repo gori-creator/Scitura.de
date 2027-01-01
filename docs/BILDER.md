@@ -9123,3 +9123,10 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die sechs 
 | `haustiere` | `wildschwein` | `src/assets/sims/haustiere/wildschwein.webp` (aus `Schattenriss, aus schwein`) | 381 × 241 | Wildtier und Haustier | Name als Text |
 | `haustiere` | `wolf` | `src/assets/sims/haustiere/wolf.webp` (aus `Schattenriss, aus hund`) | 367 × 287 | Wildtier und Haustier | Name als Text |
 | `haustiere` | `ziege` | `src/assets/sims/haustiere/ziege.webp` (aus `ziegenproblem/ziege.webp`) | 500 × 500 | Wildtier und Haustier | Name als Text |
+
+## Biologie: Stammbäume beim Menschen (`humangenetik`, 01.01.2027)
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatz |
+|---|---|---|---|---|
+| `blutroehrchen` | `src/assets/sims/humangenetik/blutroehrchen.webp` | 512 × 384 | Ansicht „Chromosomenbild“, Herkunft der Zellen | gezeichnetes Röhrchen (`draw.ts`); Kopie von `uneigentliche-integrale/blutroehrchen.webp` (Prompt Runde 147 Nr. 12) |
+| `speichelprobe` | `src/assets/sims/humangenetik/speichelprobe.webp` | 384 × 384 | Ansicht „Stammbaum lesen“, Karte zur Person | gezeichnetes Probengefäß (`draw.ts`); Prompt `docs/bilder-pakete/P54.md`, P54-B Feld 3 |

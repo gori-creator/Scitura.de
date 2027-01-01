@@ -349,7 +349,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.7.3",
               title: L("Vererbung beim Menschen", "Human inheritance"),
               summary: L("Stammbäume und Karyogramme, Blutgruppen, Geschlechtsvererbung, genetische Beratung.", "Pedigrees and karyograms, blood groups, sex determination, genetic counselling."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "3.7.4",
@@ -503,6 +503,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.3.4",
               title: L("Genetik menschlicher Erkrankungen", "Genetics of human diseases"),
               summary: L("Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin.", "Family pedigrees, genetic tests and counselling, gene therapy, personalised medicine."),
+              simulations: ["humangenetik"],
             },
             {
               code: "3.2.3.5",
