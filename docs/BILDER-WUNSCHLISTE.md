@@ -1168,7 +1168,7 @@ Bänderschemata, Elektronen, Kurven und Zahlen zeichnet die Simulation selbst; d
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/baendermodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/baendermodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/baendermodell.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -1330,7 +1330,7 @@ Kennlinien, Schaltzeichen, Module im Schnitt und Zahlen zeichnet die Simulation 
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/solarzelle.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/solarzelle.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/solarzelle.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -1482,7 +1482,7 @@ Schaltzeichen, Kennlinien, Zahlen und Pfeile zeichnet die Simulation selbst; die
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/sensoren.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`. Motiv: > A simple circuit of two resistors in series between two rails, the upper one a thermistor symbol, with a wire tapped between them leading to a small lamp, a thermometer and a sun standing beside the circuit, and a gently falling curve on a small graph
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/sensoren.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/sensoren.webp`). Motiv: > A simple circuit of two resistors in series between two rails, the upper one a thermistor symbol, with a wire tapped between them leading to a small lamp, a thermometer and a sun standing beside the circuit, and a gently falling curve on a small graph
 
 ## Runde 153 · Mathematik: Bilder für `folgen-reihen` · offen (24.12.2026)
 
@@ -1658,7 +1658,7 @@ Rohre, Stromlinien, Pfeile und Zahlen zeichnet die Simulation selbst; die Fotos 
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/stroemung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/stroemung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/stroemung.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -1783,7 +1783,7 @@ Niveaus, Photonen, Spiegel im Schema, Strahlen, Diagramme und Zahlen zeichnet di
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/laser.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/laser.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/laser.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -1869,7 +1869,7 @@ Teilchensymbole, Diagramme, Spuren und Zahlen zeichnet die Simulation selbst; di
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/standardmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/standardmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/standardmodell.webp`).
 
 | Nr. | Simulation | Motiv | Stand |
 |---|---|---|---|
@@ -1995,7 +1995,7 @@ Diagramme, Linien, Achsen und Zahlen zeichnet die Simulation selbst; die Fotos z
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/minkowski.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/minkowski.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/minkowski.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2061,7 +2061,7 @@ Bahnen, Kurven, die Venusscheibe im Fernrohr und alle Zahlen zeichnet die Simula
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schleifenbahn.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schleifenbahn.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/schleifenbahn.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2124,7 +2124,7 @@ Pendel, Spuren, Karten, Diagramme und Zahlen zeichnet die Simulation selbst; die
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/doppelpendel.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/doppelpendel.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/doppelpendel.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2489,7 +2489,7 @@ Achsen, Pfeile, Kurven, Balken und Zahlen zeichnet die Simulation selbst; die Fo
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/drehimpuls.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/drehimpuls.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/drehimpuls.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2552,7 +2552,7 @@ Diagramme, Tabellen und Pfeile zeichnet die Simulation selbst; die Fotos zeigen 
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/kleine-schritte.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/kleine-schritte.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/kleine-schritte.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2618,7 +2618,7 @@ Strahlen, Spektren, Kristallebenen, Diagramme und Zahlen zeichnet die Simulation
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/roentgen.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/roentgen.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/roentgen.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2681,7 +2681,7 @@ Teilchen, Kurven, Tabellen und Zahlen zeichnet die Simulation selbst; die Fotos 
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/strahlenschutz.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/strahlenschutz.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/strahlenschutz.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2744,7 +2744,7 @@ Strahlen, Interferometer, Kurven und Zahlen zeichnet die Simulation selbst; die 
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/mach-zehnder.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/mach-zehnder.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/mach-zehnder.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2804,7 +2804,7 @@ Wellenfunktionen, Energiestufen, Farben und Zahlen zeichnet die Simulation selbs
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/potentialtopf.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/potentialtopf.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/potentialtopf.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2867,7 +2867,7 @@ Zeiger, Kurven, Schaltungen und Zahlen zeichnet die Simulation selbst; die Fotos
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/wechselstrom.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/wechselstrom.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/wechselstrom.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2933,7 +2933,7 @@ Energieflüsse, Kreisläufe, Kolben, Diagramme und Zahlen zeichnet die Simulatio
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/waermekraftmaschine.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/waermekraftmaschine.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/waermekraftmaschine.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -2996,7 +2996,7 @@ Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen zeichnet die Simulat
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/treibhauseffekt.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/treibhauseffekt.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). **Eingebaut** (`src/assets/vorschau/treibhauseffekt.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|

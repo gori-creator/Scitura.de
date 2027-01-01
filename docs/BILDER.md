@@ -160,7 +160,7 @@ Steckbrief: `docs/steckbriefe/platonische-koerper.md`. 19 Fotos sind aus anderen
 
 ## Bändermodell (`baendermodell`, Runde 157, 24.12.2026)
 
-Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baendermodell/`. 25 Fotos sind aus anderen Simulationen übernommen, 11 noch nicht geliefert (Runde 157); Titelbild bis dahin `thumb.svg`. Bänder, Kurven, Atome und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/physik/baendermodell/tiles.ts`.
+Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baendermodell/`. 25 Fotos sind aus anderen Simulationen übernommen, 11 noch nicht geliefert (Runde 157); Titelbild `src/assets/vorschau/baendermodell.webp`. Bänder, Kurven, Atome und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/physik/baendermodell/tiles.ts`.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
 | --- | --- | --- | --- | --- |
