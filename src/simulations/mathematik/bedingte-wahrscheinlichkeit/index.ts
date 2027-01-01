@@ -1,5 +1,5 @@
 import { defineSimulation, ease, offscreenCanvas, prefersReducedMotion, roundRect, shade, Surface, text, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import { assignRoles, naturalCounts, npv, ppv, ppvAfterTwo, rng, secondSetup, setupFromPercent, type Counts, type Role, type TestSetup } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -206,7 +206,7 @@ export default defineSimulation({
     const KS = de ? 'K' : 'D';
     const KB = de ? 'K̄' : 'D̄';
     const Kf = `\\t{${KS}}`;
-    const KBf = `\\o{\\t{${KS}}}`;
+    const KBf = `\\g{\\t{${KS}}}`;
 
     /* ---------------- Farben ---------------- */
     const RED = () => th().series[1]!;

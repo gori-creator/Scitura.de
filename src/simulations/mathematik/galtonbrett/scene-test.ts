@@ -1,7 +1,6 @@
 /** „Versuch gegen Theorie“: relative Häufigkeiten und ihre Abweichung. */
 import { drawCard, withAlpha, type Rect } from '../../../sim-core';
-import type { Card, Row } from './cards';
-import { holdFormulas as keep } from './notation';
+import { holdFormulas as keep, type Card, type Row } from '../../../sim-core/math';
 import { binomialMean, binomialPmf, countsOfRun, maxDeviation, statsFromCounts } from './model';
 import { box, label, percent, pill, polyline, woodBoard, type View } from './ui';
 

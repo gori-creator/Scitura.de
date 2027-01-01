@@ -2,7 +2,8 @@
 
 /**
  * Formeln in Fließtext nicht mitten in der Zeile trennen („p = π“, „2 · sin(3x)“).
- * Ist eine Formel dafür zu lang, darf sie vor + und − (außerhalb von Klammern) und nach = umbrechen.
+ * Ist eine Formel dafür zu lang, darf sie vor + und − (außerhalb von Klammern) und nach = umbrechen;
+ * ein kurzes Ergebnis wie „= 36“ bleibt dabei am Gleichheitszeichen.
  */
 export function holdFormulas(s: string, max = 24): string {
   const NB = '\u00a0';
@@ -26,7 +27,7 @@ export function holdFormulas(s: string, max = 24): string {
         const ch = word[i]!;
         if (ch === '(') d++;
         else if (ch === ')') d--;
-        const breakable = d === 0 && ch === NB && (/[+−]/.test(word[i + 1] ?? '') || word[i - 1] === '=');
+        const breakable = d === 0 && ch === NB && (/[+−]/.test(word[i + 1] ?? '') || (word[i - 1] === '=' && word.length - i > 4));
         out += breakable ? ' ' : ch;
       }
       return out;

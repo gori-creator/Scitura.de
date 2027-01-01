@@ -1,5 +1,5 @@
 import { defineSimulation, ease, Surface, TaskSheet, Tween } from '../../../sim-core';
-import { holdFormulas } from './notation';
+import { holdFormulas, num, sumText, type Lang } from '../../../sim-core/math';
 import { CLASSIC, createClassic } from './scene-classic';
 import { CROSS_STEPS, drawCross } from './scene-cross';
 import { drawCube } from './scene-cube';
@@ -8,8 +8,7 @@ import { drawSketch } from './scene-sketch';
 import { drawTiles } from './scene-tiles';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
-import { num, sumText, type Lang } from './text';
-import type { View } from './ui';
+import type { View } from '../../../sim-core/math-view';
 import { cross, linear, patio, polyOf, puzzle } from './views';
 
 const L = (de: string, en: string) => ({ de, en });

@@ -1,5 +1,5 @@
 import { defineSimulation, ease, formatNumber, mixColor, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import { B_MAX, B_MIN, balanceAt, centralDiff, compound, E, gapToE, isE, N_STEPS, nAt, periodOf, ratio, snapBase, tangentZero, type Period } from './model';
 
 const L = (de: string, en: string) => ({ de, en });

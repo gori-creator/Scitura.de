@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, ease, mixColor, Plot, prefersReducedMotion, roundRect, Surface, TapTarget, withAlpha, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import { analyze, degree, derive, evalPoly, inflectionInfo, limits, secondTest, sidesAt, signChart, symmetry, tangentLine, zeroOrder, zeros, type Analysis, type Poly, type Sign, type SignChart } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
