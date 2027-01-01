@@ -498,6 +498,9 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Extremwertaufgaben | `wall` | `src/assets/sims/extremwert-parabel/mauer.webp` | 677 × 118 | deckend |
 | Extremwertaufgaben | `wood` | `src/assets/sims/extremwert-parabel/holzdreieck.webp` (ersetzt, schon in BILDER.md) | 1173 × 1186 | transparent |
 | Extremwertaufgaben | `metal` | `src/assets/sims/extremwert-parabel/blech.webp` (ersetzt, schon in BILDER.md) | 1536 × 512 | deckend |
+| Satz des Thales | `ball` | `src/assets/sims/thales/fussball.webp` (Kopie von `3d-modellierung/fussball.webp`, Prompt siehe dort) | 256 × 256 | transparent |
+| Satz des Thales | `ladder` | `src/assets/sims/thales/leiter.webp` (Kopie von `pythagoras/leiter.webp`, Prompt siehe dort) | 198 × 1600 | transparent |
+| Satz des Thales | `wood` | `src/assets/sims/thales/holz.webp` (Kopie von `binomische-formeln/holz.webp`, Prompt siehe dort) | 512 × 512 | deckend |
 | Parabel durch drei Punkte | `ball` | `src/assets/sims/parabel-drei-punkte/ball.webp` | 255 × 256 | transparent |
 | Parabel durch drei Punkte | `river` | `src/assets/sims/parabel-drei-punkte/fluss.webp` | 2400 × 1187 | deckend |
 | Kugeln, Geraden und Ebenen | `earth` | `src/assets/sims/kugeln/erde.webp` (verkleinert aus `zehnerpotenzen/erde.webp`, Prompt siehe dort) | 560 × 560 | transparent |
