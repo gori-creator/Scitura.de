@@ -1029,14 +1029,14 @@ export const mathematik: Subject = {
             slug: L('lineare-funktion', 'linear-function'),
             title: L('Lineare Funktion', 'Linear function'),
             summary: L(
-              'Verändere Steigung und y-Achsenabschnitt einer Geraden, bestimme sie aus zwei Punkten oder einer Wertetabelle und übe mit Taxi, Kerze und Handytarifen.',
-              'Change the slope and the y-intercept of a line, find it from two points or a table of values and practise with taxis, candles and phone plans.',
+              'Verändere Steigung und y-Achsenabschnitt einer Geraden, bestimme sie aus zwei Punkten oder einer Wertetabelle. Erkenne an Messreihen, was linear ist, rechne Nullstelle und Schnittpunkt Schritt für Schritt und lass ein Auto ein Fahrrad einholen. Übungsaufgaben gibt es auf zwei Niveaus.',
+              'Change the slope and the y-intercept of a line, find it from two points or a table of values. Use measurements to see what is linear, calculate zeros and intersections step by step and let a car catch up with a bicycle. There are practice tasks on two levels.',
             ),
             grades: [7, 9],
             kmk: ['M-L3', 'M-K4', 'M-K5'],
             keywords: L(
-              ['Gerade', 'Steigung', 'Steigungsdreieck', 'y-Achsenabschnitt', 'Nullstelle', 'Schnittpunkt', 'parallel', 'senkrecht'],
-              ['line', 'slope', 'gradient', 'intercept', 'zero', 'intersection', 'parallel', 'perpendicular'],
+              ['Gerade', 'Steigung', 'Steigungsdreieck', 'y-Achsenabschnitt', 'Nullstelle', 'Schnittpunkt', 'parallel', 'senkrecht', 'Steigung in Prozent', 'proportional', 'Wertetabelle'],
+              ['line', 'slope', 'gradient', 'intercept', 'zero', 'intersection', 'parallel', 'perpendicular', 'slope in per cent', 'proportional', 'table of values'],
             ),
             thumb: 'line',
           },

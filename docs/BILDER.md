@@ -490,6 +490,11 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Extremwertaufgaben | `grass` | `src/assets/sims/extremwert-parabel/wiese.webp` | 900 × 900 | deckend |
 | Rechtecksummen | `car` | `src/assets/sims/ober-untersummen/auto.webp` (aus `sekante-tangente/auto.webp`, Prompt siehe dort) | 734 × 359 | transparent |
 | Rechtecksummen | `grass` | `src/assets/sims/ober-untersummen/wiese.webp` (verkleinert aus `extremwert-parabel/wiese.webp`, Prompt siehe dort) | 560 × 560 | deckend |
+| Lineare Funktion | `chair` | `src/assets/sims/lineare-funktion/rollstuhl.webp` (verkleinert aus `sin-cos-tan-dreieck/rollstuhl.webp`, Prompt siehe dort) | 360 × 306 | transparent |
+| Lineare Funktion | `bike` | `src/assets/sims/lineare-funktion/fahrrad.webp` (verkleinert aus `aenderungsrate/fahrrad.webp`, Prompt siehe dort) | 520 × 286 | transparent |
+| Lineare Funktion | `car` | `src/assets/sims/lineare-funktion/e-auto.webp` (verkleinert aus `batterien-akkus/e-auto.webp`, Prompt siehe dort) | 560 × 237 | transparent |
+| Lineare Funktion | `tea` | `src/assets/sims/lineare-funktion/teebecher.webp` (verkleinert aus `chemische-reaktion/teebecher.webp`, Prompt siehe dort) | 260 × 281 | transparent |
+| Lineare Funktion | `ball` | `src/assets/sims/lineare-funktion/stahlkugel.webp` (verkleinert aus `doppelpendel/stahlkugel.webp`, Prompt siehe dort) | 160 × 160 | transparent |
 | Extremwertaufgaben | `wall` | `src/assets/sims/extremwert-parabel/mauer.webp` | 677 × 118 | deckend |
 | Extremwertaufgaben | `wood` | `src/assets/sims/extremwert-parabel/holzdreieck.webp` (ersetzt, schon in BILDER.md) | 1173 × 1186 | transparent |
 | Extremwertaufgaben | `metal` | `src/assets/sims/extremwert-parabel/blech.webp` (ersetzt, schon in BILDER.md) | 1536 × 512 | deckend |
