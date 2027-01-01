@@ -225,9 +225,12 @@ export function drawBreath(v: PanelView, r: Rect, probe: Probe, t: number, set: 
     g.fill();
   });
   const ly = m.y + m.h + 18;
-  const items = [['o2', T(v, 'Sauerstoff', 'oxygen')], ['co2', T(v, f.narrow ? 'CO₂' : 'Kohlenstoffdioxid', f.narrow ? 'CO₂' : 'carbon dioxide')], ['n2', T(v, 'Stickstoff', 'nitrogen')]] as const;
+  const entries = (long: boolean) => [['o2', T(v, 'Sauerstoff', 'oxygen')], ['co2', long ? T(v, 'Kohlenstoffdioxid', 'carbon dioxide') : 'CO₂'], ['n2', T(v, 'Stickstoff', 'nitrogen')]] as const;
+  const space = (list: ReturnType<typeof entries>): number => (m.w - 4 - list.reduce((a, [, s]) => a + measure(v, s, 13) + 30, 0)) / 2;
+  // langer Name nur, wenn zwischen den Einträgen Platz bleibt
+  const items = entries(space(entries(true)) >= 10);
+  const free = space(items);
   let ix = m.x + 2;
-  const free = (m.w - 4 - items.reduce((a, [, s]) => a + measure(v, s, 13) + 30, 0)) / 2;
   items.forEach(([k, s]) => {
     molecule(g, ix + 12, ly, 7, 0, k);
     label(v, s, ix + 27, ly, { size: 13 });
