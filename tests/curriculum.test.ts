@@ -864,6 +864,29 @@ describe('Länder-Lehrpläne', () => {
     NOT_IN_CURRICULUM[c.id] = { ...NOT_IN_CURRICULUM[c.id], 'optische-taeuschungen': 'Optische Täuschungen, unmögliche Figuren und Legespiele werden in den erfassten Lernbereichen nicht genannt.' };
   }
 
+  // Biologie (Entwurf 01.01.2027): Themen, die der Plan des Landes nicht nennt
+  const NOT_IN_BIOLOGY: Record<string, string[]> = {
+    genregulation: ['bayern', 'berlin', 'brandenburg', 'hamburg', 'hessen', 'mecklenburg-vorpommern', 'niedersachsen', 'nordrhein-westfalen', 'sachsen-anhalt'],
+    blutzucker: ['berlin', 'brandenburg', 'mecklenburg-vorpommern', 'niedersachsen'],
+    bewegung: ['baden-wuerttemberg', 'hamburg', 'mecklenburg-vorpommern', 'niedersachsen', 'sachsen-anhalt'],
+    osmose: ['bayern'],
+    auge: ['nordrhein-westfalen'],
+    artbildung: ['saarland'],
+  };
+  const BIOLOGY_REASON: Record<string, string> = {
+    genregulation: 'Der Plan nennt Genregulation nur bei Eukaryoten; die Simulation zeigt Bakterien (Operon).',
+    blutzucker: 'Die Blutzuckerregelung steht nicht in den erfassten Lernbereichen.',
+    bewegung: 'Muskeln und Gelenke stehen nicht als Lernbereich im Plan.',
+    osmose: 'Osmose wird in den erfassten Jahrgängen nicht genannt (Klasse 11 fehlt als Quelle).',
+    auge: 'Das Auge steht in Nordrhein-Westfalen im Fach Physik.',
+    artbildung: 'Artbildung fehlt in der Fassung 2026 und im Leistungskurs-Plan.',
+  };
+  for (const [simId, states] of Object.entries(NOT_IN_BIOLOGY))
+    for (const state of states) {
+      const id = `${state}-gymnasium-biologie`;
+      NOT_IN_CURRICULUM[id] = { ...NOT_IN_CURRICULUM[id], [simId]: BIOLOGY_REASON[simId]! };
+    }
+
   it.each(STATE_CURRICULA.map((c) => [c.id, c] as const))('%s ordnet jede fertige Simulation einem Jahrgang zu (oder begründet die Ausnahme)', (id, curriculum) => {
     const used = new Set(curriculum.grades.flatMap((g) => simulationsOfGrade(g)));
     const except = NOT_IN_CURRICULUM[id] ?? {};

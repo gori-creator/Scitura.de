@@ -1,0 +1,1170 @@
+{
+  "id": "bayern-gymnasium-biologie",
+  "subject": "biologie",
+  "slug": {
+    "de": "bayern-gymnasium",
+    "en": "bavaria-gymnasium"
+  },
+  "state": {
+    "de": "Bayern",
+    "en": "Bavaria"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "LehrplanPLUS",
+  "grades": [
+    {
+      "grade": 5,
+      "sourceUrl": "https://www.lehrplanplus.bayern.de",
+      "units": [
+        {
+          "code": "NT5 2.1",
+          "title": {
+            "de": "Erkenntnisse gewinnen – kommunizieren – bewerten",
+            "en": "Gaining knowledge, communicating, evaluating"
+          },
+          "summary": {
+            "de": "Naturwissenschaftlich arbeiten: Fragen stellen, Versuche planen und auswerten, Darstellungen und Quellen nutzen und begründet bewerten.",
+            "en": "Working scientifically: asking questions, planning and evaluating experiments, using representations and sources and giving reasoned judgements."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "NT5 2.2",
+          "title": {
+            "de": "Biologie – die Wissenschaft von den Lebewesen",
+            "en": "Biology, the science of living things"
+          },
+          "summary": {
+            "de": "Lebewesen von Unbelebtem abgrenzen, Gewebe mikroskopieren und Tier- mit Pflanzenzellen vergleichen.",
+            "en": "Distinguishing living from non-living things, examining tissues under the microscope and comparing animal and plant cells."
+          },
+          "simulations": [
+            "zelle-mikroskop"
+          ]
+        },
+        {
+          "code": "NT5 2.3",
+          "title": {
+            "de": "Der Mensch als Lebewesen",
+            "en": "The human being as a living organism"
+          },
+          "summary": {
+            "de": "Sinne, Bewegung, Stoffwechsel und Fortpflanzung des Menschen.",
+            "en": "Human senses, movement, metabolism and reproduction."
+          },
+          "parts": [
+            {
+              "code": "NT5 2.3.1",
+              "title": {
+                "de": "Informationsaufnahme, -verarbeitung und Reaktion",
+                "en": "Receiving and processing information, reacting"
+              },
+              "summary": {
+                "de": "Sinnesorgane im Überblick, Reiz-Reaktions-Kette, Schutz der Sinne und Einfluss von Suchtmitteln auf die Reaktion.",
+                "en": "Overview of the sense organs, stimulus-response chain, protecting the senses and effects of drugs on reaction."
+              },
+              "simulations": [],
+              "luecke": "Haut und Sinne"
+            },
+            {
+              "code": "NT5 2.3.2",
+              "title": {
+                "de": "Aktive Bewegung",
+                "en": "Active movement"
+              },
+              "summary": {
+                "de": "Skelett, Gelenktypen, Muskeln als Gegenspieler und Gesundheit des Bewegungsapparats.",
+                "en": "Skeleton, types of joint, antagonistic muscles and healthy musculoskeletal system."
+              },
+              "simulations": [
+                "bewegung"
+              ]
+            },
+            {
+              "code": "NT5 2.3.3",
+              "title": {
+                "de": "Stoffwechsel: Ernährung, Verdauung und Zellatmung",
+                "en": "Metabolism: nutrition, digestion and respiration"
+              },
+              "summary": {
+                "de": "Nährstoffe und Energiegehalt, ausgewogene Ernährung, Verdauungsorgane und ein einfaches Schema der Zellatmung.",
+                "en": "Nutrients and energy content, balanced diet, digestive organs and a simple scheme of cellular respiration."
+              },
+              "simulations": [
+                "verdauung"
+              ]
+            },
+            {
+              "code": "NT5 2.3.4",
+              "title": {
+                "de": "Stoffwechsel: Gasaustausch und Blutkreislauf",
+                "en": "Metabolism: gas exchange and circulation"
+              },
+              "summary": {
+                "de": "Gasaustausch in Lunge und Gewebe, Herz und Gefäße, Puls und Atmung bei Belastung, Folgen des Rauchens.",
+                "en": "Gas exchange in lungs and tissues, heart and vessels, pulse and breathing during exercise, effects of smoking."
+              },
+              "simulations": [
+                "atmung",
+                "herz-kreislauf"
+              ]
+            },
+            {
+              "code": "NT5 2.3.5",
+              "title": {
+                "de": "Fortpflanzung, Wachstum und Entwicklung",
+                "en": "Reproduction, growth and development"
+              },
+              "summary": {
+                "de": "Geschlechtsorgane, Befruchtung, vereinfachter Zyklus, Pubertät, Hygiene und Schutz vor Missbrauch.",
+                "en": "Reproductive organs, fertilisation, a simplified cycle, puberty, hygiene and protection from abuse."
+              },
+              "simulations": [],
+              "luecke": "Pubertät und Fortpflanzung"
+            }
+          ]
+        },
+        {
+          "code": "NT5 2.4",
+          "title": {
+            "de": "Samenpflanzen als Lebewesen",
+            "en": "Seed plants as living things"
+          },
+          "summary": {
+            "de": "Blütenbau und Blütendiagramme, Bestäubung durch Wind und Tiere, Befruchtung und zwei Pflanzenfamilien.",
+            "en": "Flower structure and floral diagrams, wind and animal pollination, fertilisation and two plant families."
+          },
+          "simulations": [
+            "bluetenpflanzen"
+          ]
+        },
+        {
+          "code": "NT5 2.5",
+          "title": {
+            "de": "Ökosystem Grünland",
+            "en": "Grassland ecosystem"
+          },
+          "summary": {
+            "de": "Pflanzen bestimmen, Umweltfaktoren messen und intensive mit extensiver Bewirtschaftung vergleichen.",
+            "en": "Identifying plants, measuring environmental factors and comparing intensive with extensive land use."
+          },
+          "simulations": [],
+          "luecke": "Biodiversität und Naturschutz"
+        }
+      ],
+      "note": {
+        "de": "Natur und Technik ist ein Fächerverbund; erfasst ist nur der Schwerpunkt Biologie. Die Codes sind eigene Kurzcodes nach den Lernbereichsnummern des LehrplanPLUS. Der Lernbereich „Erkenntnisse gewinnen – kommunizieren – bewerten“ steht als Methodenzeile. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Science and Technology is a combined subject; only the biology strand is captured. Codes are our own short codes based on the LehrplanPLUS area numbers. The area on inquiry, communication and evaluation appears as a method row. Draft, please check against the curriculum."
+      }
+    },
+    {
+      "grade": 6,
+      "sourceUrl": "https://www.lehrplanplus.bayern.de",
+      "units": [
+        {
+          "code": "NT6 1.1",
+          "title": {
+            "de": "Erkenntnisse gewinnen – kommunizieren – bewerten",
+            "en": "Gaining knowledge, communicating, evaluating"
+          },
+          "summary": {
+            "de": "Naturwissenschaftlich arbeiten: Fragen stellen, Versuche planen und auswerten, Darstellungen und Quellen nutzen und begründet bewerten.",
+            "en": "Working scientifically: asking questions, planning and evaluating experiments, using representations and sources and giving reasoned judgements."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "NT6 1.2",
+          "title": {
+            "de": "Samenpflanzen als Lebewesen",
+            "en": "Seed plants as living things"
+          },
+          "summary": {
+            "de": "Fortpflanzung, Stoffwechsel und Reizbarkeit der Pflanzen.",
+            "en": "Reproduction, metabolism and responsiveness of plants."
+          },
+          "parts": [
+            {
+              "code": "NT6 1.2.1",
+              "title": {
+                "de": "Früchte, Samen und Keimung",
+                "en": "Fruits, seeds and germination"
+              },
+              "summary": {
+                "de": "Samenbau, Ausbreitungsstrategien, Bionik, ungeschlechtliche Vermehrung und Einflüsse auf Keimung und Wachstum.",
+                "en": "Seed structure, dispersal strategies, bionics, asexual reproduction and factors affecting germination and growth."
+              },
+              "simulations": [
+                "bluetenpflanzen"
+              ]
+            },
+            {
+              "code": "NT6 1.2.2",
+              "title": {
+                "de": "Fotosynthese und Zellatmung",
+                "en": "Photosynthesis and respiration"
+              },
+              "summary": {
+                "de": "Aufgaben von Wurzel, Spross und Blatt, beide Prozesse auf Teilchenebene und ihre Bedeutung.",
+                "en": "Functions of root, stem and leaf, both processes at particle level and their importance."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "NT6 1.2.3",
+              "title": {
+                "de": "Reizbarkeit der Pflanzen",
+                "en": "Responsiveness of plants"
+              },
+              "summary": {
+                "de": "Reaktionen auf Licht wie die Krümmung zum Licht und Vergleich mit der Reiz-Reaktions-Kette.",
+                "en": "Responses to light such as bending towards it, compared with the stimulus-response chain."
+              },
+              "simulations": [],
+              "luecke": "Pflanzenbewegungen"
+            }
+          ]
+        },
+        {
+          "code": "NT6 1.3",
+          "title": {
+            "de": "Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit",
+            "en": "Vertebrate biodiversity: variation and adaptation"
+          },
+          "summary": {
+            "de": "Wirbeltiere in Bewegung, Stoffwechsel, Fortpflanzung und Sinnen vergleichen.",
+            "en": "Comparing vertebrates in movement, metabolism, reproduction and senses."
+          },
+          "parts": [
+            {
+              "code": "NT6 1.3.1",
+              "title": {
+                "de": "Aktive Bewegung",
+                "en": "Active movement"
+              },
+              "summary": {
+                "de": "Fortbewegung im Wasser, an Land und in der Luft und Übertragung auf Technik.",
+                "en": "Locomotion in water, on land and in air, and its transfer to technology."
+              },
+              "simulations": [],
+              "luecke": "Angepasstheit an den Lebensraum"
+            },
+            {
+              "code": "NT6 1.3.2",
+              "title": {
+                "de": "Stoffaufnahme und Energiehaushalt",
+                "en": "Uptake of substances and energy budget"
+              },
+              "summary": {
+                "de": "Nahrungserwerb, Atmung in Wasser und Luft, Körpertemperatur und Überwinterung.",
+                "en": "Feeding strategies, breathing in water and air, body temperature and overwintering."
+              },
+              "simulations": [],
+              "luecke": "Angepasstheit an den Lebensraum"
+            },
+            {
+              "code": "NT6 1.3.3",
+              "title": {
+                "de": "Fortpflanzung und Individualentwicklung",
+                "en": "Reproduction and development"
+              },
+              "summary": {
+                "de": "Befruchtung, Eier, Metamorphose, Jungentypen, Brutpflege und Signale bei der Balz.",
+                "en": "Fertilisation, eggs, metamorphosis, types of young, parental care and courtship signals."
+              },
+              "simulations": [],
+              "luecke": "Wirbeltierklassen"
+            },
+            {
+              "code": "NT6 1.3.4",
+              "title": {
+                "de": "Informationsaufnahme",
+                "en": "Sensing information"
+              },
+              "summary": {
+                "de": "Besondere Sinnesleistungen wie Ultraschallortung oder Seitenlinienorgan.",
+                "en": "Special senses such as echolocation or the lateral line organ."
+              },
+              "simulations": [],
+              "luecke": "Sinnesleistungen bei Tieren"
+            }
+          ]
+        },
+        {
+          "code": "NT6 1.4",
+          "title": {
+            "de": "Verwandtschaft der Wirbeltiere und Evolution",
+            "en": "Vertebrate relationships and evolution"
+          },
+          "summary": {
+            "de": "Wirbeltierklassen nach Merkmalen ordnen, einfaches Evolutionsmodell, Züchtung und tiergerechte Haltung.",
+            "en": "Classifying vertebrates by features, a simple model of evolution, breeding and animal welfare."
+          },
+          "parts": [
+            {
+              "code": "NT6 1.4.1",
+              "title": {
+                "de": "Wirbeltierklassen und einfache Evolution",
+                "en": "Vertebrate classes and simple evolution"
+              },
+              "summary": {
+                "de": "Merkmale der Klassen und Vorteile durch veränderte Merkmale.",
+                "en": "Features of the classes and advantages of varied traits."
+              },
+              "simulations": [],
+              "luecke": "Wirbeltierklassen"
+            },
+            {
+              "code": "NT6 1.4.2",
+              "title": {
+                "de": "Züchtung, Nutz- und Heimtiere",
+                "en": "Breeding, farm animals and pets"
+              },
+              "summary": {
+                "de": "Züchtung mit natürlicher Evolution vergleichen und Haltung bewerten.",
+                "en": "Comparing breeding with natural evolution and judging animal husbandry."
+              },
+              "simulations": [],
+              "luecke": "Haustiere und Abstammung"
+            }
+          ]
+        },
+        {
+          "code": "NT6 1.5",
+          "title": {
+            "de": "Ökosystem Gewässer",
+            "en": "Aquatic ecosystem"
+          },
+          "summary": {
+            "de": "Abiotische Faktoren messen, Arten bestimmen, Nahrungsnetz und Einflüsse des Menschen.",
+            "en": "Measuring abiotic factors, identifying species, the food web and human influences."
+          },
+          "simulations": [
+            "nahrungsnetz"
+          ]
+        }
+      ],
+      "note": {
+        "de": "Natur und Technik ist ein Fächerverbund; erfasst ist nur der Schwerpunkt Biologie. Die Codes sind eigene Kurzcodes nach den Lernbereichsnummern des LehrplanPLUS. Der Lernbereich „Erkenntnisse gewinnen – kommunizieren – bewerten“ steht als Methodenzeile. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Science and Technology is a combined subject; only the biology strand is captured. Codes are our own short codes based on the LehrplanPLUS area numbers. The area on inquiry, communication and evaluation appears as a method row. Draft, please check against the curriculum."
+      }
+    },
+    {
+      "grade": 8,
+      "sourceUrl": "https://www.lehrplanplus.bayern.de",
+      "units": [
+        {
+          "code": "B8 1",
+          "title": {
+            "de": "Erkenntnisse gewinnen – kommunizieren – bewerten",
+            "en": "Gaining knowledge, communicating, evaluating"
+          },
+          "summary": {
+            "de": "Naturwissenschaftlich arbeiten: Fragen stellen, Versuche planen und auswerten, Darstellungen und Quellen nutzen und begründet bewerten.",
+            "en": "Working scientifically: asking questions, planning and evaluating experiments, using representations and sources and giving reasoned judgements."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "B8 2",
+          "title": {
+            "de": "Informationsaufnahme, -verarbeitung und Reaktion beim Menschen",
+            "en": "Human information reception, processing and response"
+          },
+          "summary": {
+            "de": "Nervensystem, Sinne und Hormone.",
+            "en": "Nervous system, senses and hormones."
+          },
+          "parts": [
+            {
+              "code": "B8 2.1",
+              "title": {
+                "de": "Nervenzelle und Synapse",
+                "en": "Neuron and synapse"
+              },
+              "summary": {
+                "de": "Bau der Nervenzelle, chemische Synapse und Weiterleitung in der Reiz-Reaktions-Kette.",
+                "en": "Structure of a neuron, chemical synapse and transmission along the stimulus-response chain."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "B8 2.2",
+              "title": {
+                "de": "Auge und Sehen",
+                "en": "The eye and vision"
+              },
+              "summary": {
+                "de": "Lichtbrechung, Akkommodation, Sehfehler, Sehsinneszellen und Wahrnehmung im Gehirn.",
+                "en": "Refraction, accommodation, vision defects, photoreceptors and perception in the brain."
+              },
+              "simulations": [
+                "auge"
+              ]
+            },
+            {
+              "code": "B8 2.3",
+              "title": {
+                "de": "Hören und Lärmschutz",
+                "en": "Hearing and noise protection"
+              },
+              "summary": {
+                "de": "Grundlagen des Hörens und Vermeidung von Hörschäden.",
+                "en": "Basics of hearing and preventing hearing damage."
+              },
+              "simulations": [],
+              "luecke": "Ohr und Hören"
+            },
+            {
+              "code": "B8 2.4",
+              "title": {
+                "de": "Hormone, Blutzucker und Stress",
+                "en": "Hormones, blood sugar and stress"
+              },
+              "summary": {
+                "de": "Wirkung von Hormonen, Blutzuckerregelung und Diabetes, Stressreaktion, Vergleich mit dem Nervensystem.",
+                "en": "How hormones act, blood sugar control and diabetes, the stress response, comparison with the nervous system."
+              },
+              "simulations": [
+                "blutzucker"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "B8 3",
+          "title": {
+            "de": "Fortpflanzung und Individualentwicklung des Menschen",
+            "en": "Human reproduction and development"
+          },
+          "summary": {
+            "de": "Sexualität, Pubertät, Zyklus mit Hormonen, Schwangerschaft, Empfängnisregelung und Schutz vor sexuell übertragbaren Krankheiten.",
+            "en": "Sexuality, puberty, the hormonal cycle, pregnancy, contraception and protection against sexually transmitted diseases."
+          },
+          "simulations": [],
+          "luecke": "Pubertät und Fortpflanzung"
+        },
+        {
+          "code": "B8 4",
+          "title": {
+            "de": "Verhalten – genetisch bedingt und erlernt",
+            "en": "Behaviour: innate and learned"
+          },
+          "summary": {
+            "de": "Auslösende Reize und innere Faktoren, angeborenes Verhalten, Prägung und Konditionierung.",
+            "en": "Triggering stimuli and internal factors, innate behaviour, imprinting and conditioning."
+          },
+          "simulations": [],
+          "luecke": "Verhalten"
+        },
+        {
+          "code": "B8 5",
+          "title": {
+            "de": "Suchtgefahren und Gesundheit",
+            "en": "Risks of addiction and health"
+          },
+          "summary": {
+            "de": "Genuss und Sucht unterscheiden, Suchtformen und Ursachen, Lebenskompetenzen.",
+            "en": "Distinguishing enjoyment from addiction, forms and causes of addiction, life skills."
+          },
+          "simulations": [],
+          "luecke": "Sucht"
+        },
+        {
+          "code": "B8 6",
+          "title": {
+            "de": "Ökosysteme unter dem Einfluss des Menschen",
+            "en": "Ecosystems under human influence"
+          },
+          "summary": {
+            "de": "Sukzession, Eingriffe in ein ortsnahes Ökosystem, Nachhaltigkeit und ökologischer Fußabdruck.",
+            "en": "Succession, human intervention in a local ecosystem, sustainability and ecological footprint."
+          },
+          "simulations": [],
+          "luecke": "Biodiversität und Naturschutz"
+        }
+      ],
+      "note": {
+        "de": "Die Codes sind eigene Kurzcodes nach den Lernbereichsnummern des LehrplanPLUS. Der Lernbereich „Erkenntnisse gewinnen – kommunizieren – bewerten“ steht als Methodenzeile.",
+        "en": "Codes are our own short codes based on the LehrplanPLUS area numbers. The area on inquiry, communication and evaluation appears as a method row."
+      }
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.lehrplanplus.bayern.de",
+      "units": [
+        {
+          "code": "B9 1",
+          "title": {
+            "de": "Erkenntnisse gewinnen – kommunizieren – bewerten",
+            "en": "Gaining knowledge, communicating, evaluating"
+          },
+          "summary": {
+            "de": "Naturwissenschaftlich arbeiten: Fragen stellen, Versuche planen und auswerten, Darstellungen und Quellen nutzen und begründet bewerten.",
+            "en": "Working scientifically: asking questions, planning and evaluating experiments, using representations and sources and giving reasoned judgements."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "B9 2",
+          "title": {
+            "de": "Mikroorganismen in der Biotechnologie",
+            "en": "Microorganisms in biotechnology"
+          },
+          "summary": {
+            "de": "Bakterien und Pilze, Vermehrung, Gärungen und Zellatmung, Lebensmittelherstellung und Konservierung.",
+            "en": "Bacteria and fungi, reproduction, fermentation and respiration, food production and preservation."
+          },
+          "simulations": [],
+          "luecke": "Mikroorganismen und Gärung"
+        },
+        {
+          "code": "B9 3",
+          "title": {
+            "de": "Genetik und Gentechnik",
+            "en": "Genetics and genetic engineering"
+          },
+          "summary": {
+            "de": "Vom Gen zum Merkmal, Vervielfältigung und Neukombination der Erbinformation.",
+            "en": "From gene to trait, copying and recombining genetic information."
+          },
+          "parts": [
+            {
+              "code": "B9 3.1",
+              "title": {
+                "de": "Proteine, DNA und Proteinbiosynthese",
+                "en": "Proteins, DNA and protein synthesis"
+              },
+              "summary": {
+                "de": "Vielfalt der Proteine, DNA-Modell und Grundprinzip vom Gen zum Merkmal.",
+                "en": "Diversity of proteins, a DNA model and the basic path from gene to trait."
+              },
+              "simulations": [
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "B9 3.2",
+              "title": {
+                "de": "Organisation und Vervielfältigung genetischer Information",
+                "en": "Organisation and copying of genetic information"
+              },
+              "summary": {
+                "de": "Chromosomen und Plasmid, Replikation, Zellzyklus und Mitose.",
+                "en": "Chromosomes and plasmids, replication, cell cycle and mitosis."
+              },
+              "simulations": [
+                "mitose",
+                "dna-replikation"
+              ]
+            },
+            {
+              "code": "B9 3.3",
+              "title": {
+                "de": "Veränderung und Neukombination genetischer Information",
+                "en": "Change and recombination of genetic information"
+              },
+              "summary": {
+                "de": "Meiose und Befruchtung, Trisomie 21, vorgeburtliche Diagnostik, Einbau von Fremd-DNA und ethische Fragen.",
+                "en": "Meiosis and fertilisation, trisomy 21, prenatal diagnosis, insertion of foreign DNA and ethical issues."
+              },
+              "simulations": [
+                "meiose"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "B9 4",
+          "title": {
+            "de": "Evolution",
+            "en": "Evolution"
+          },
+          "summary": {
+            "de": "Fossilreihen und Brückentiere, erweiterte Evolutionstheorie mit Variabilität, Selektion und Isolation.",
+            "en": "Fossil series and transitional forms, extended theory of evolution with variation, selection and isolation."
+          },
+          "simulations": [
+            "selektion",
+            "artbildung"
+          ]
+        },
+        {
+          "code": "B9 5",
+          "title": {
+            "de": "Biodiversität bei Wirbellosen – Variabilität und Angepasstheit",
+            "en": "Invertebrate biodiversity: variation and adaptation"
+          },
+          "summary": {
+            "de": "Insekten und andere Wirbellose vergleichen.",
+            "en": "Comparing insects and other invertebrates."
+          },
+          "parts": [
+            {
+              "code": "B9 5.1",
+              "title": {
+                "de": "Aktive Bewegung",
+                "en": "Active movement"
+              },
+              "summary": {
+                "de": "Außenskelett aus Chitin, Muskeln und Fortbewegung der Insekten.",
+                "en": "Chitin exoskeleton, muscles and insect locomotion."
+              },
+              "simulations": [],
+              "luecke": "Insekten"
+            },
+            {
+              "code": "B9 5.2",
+              "title": {
+                "de": "Stoffwechsel",
+                "en": "Metabolism"
+              },
+              "summary": {
+                "de": "Tracheen, offener Kreislauf, Mundwerkzeuge und Bedeutung für den Menschen.",
+                "en": "Tracheae, open circulation, mouthparts and relevance to humans."
+              },
+              "simulations": [],
+              "luecke": "Insekten"
+            },
+            {
+              "code": "B9 5.3",
+              "title": {
+                "de": "Fortpflanzung und Entwicklung",
+                "en": "Reproduction and development"
+              },
+              "summary": {
+                "de": "Fortpflanzungsformen, Häutung und Verwandlung.",
+                "en": "Forms of reproduction, moulting and metamorphosis."
+              },
+              "simulations": [],
+              "luecke": "Insekten"
+            },
+            {
+              "code": "B9 5.4",
+              "title": {
+                "de": "Sinne, Nervensystem und Kommunikation",
+                "en": "Senses, nervous system and communication"
+              },
+              "summary": {
+                "de": "Strickleiternervensystem, Facettenauge, Signale, Tarnung und Staatenbildung.",
+                "en": "Ladder-like nervous system, compound eyes, signals, camouflage and social colonies."
+              },
+              "simulations": [],
+              "luecke": "Insekten"
+            }
+          ]
+        },
+        {
+          "code": "B9 6",
+          "title": {
+            "de": "Ökosystem Boden",
+            "en": "Soil ecosystem"
+          },
+          "summary": {
+            "de": "Bodeneigenschaften, Nahrungsnetz, Humusbildung, Kohlenstoffkreislauf und Bodenschutz.",
+            "en": "Soil properties, food web, humus formation, carbon cycle and soil protection."
+          },
+          "simulations": [],
+          "luecke": "Stoffkreisläufe"
+        }
+      ],
+      "note": {
+        "de": "Die Codes sind eigene Kurzcodes nach den Lernbereichsnummern des LehrplanPLUS. Der Lernbereich „Erkenntnisse gewinnen – kommunizieren – bewerten“ steht als Methodenzeile.",
+        "en": "Codes are our own short codes based on the LehrplanPLUS area numbers. The area on inquiry, communication and evaluation appears as a method row."
+      }
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.lehrplanplus.bayern.de",
+      "units": [
+        {
+          "code": "B10 1",
+          "title": {
+            "de": "Erkenntnisse gewinnen – kommunizieren – bewerten",
+            "en": "Gaining knowledge, communicating, evaluating"
+          },
+          "summary": {
+            "de": "Naturwissenschaftlich arbeiten: Fragen stellen, Versuche planen und auswerten, Darstellungen und Quellen nutzen und begründet bewerten.",
+            "en": "Working scientifically: asking questions, planning and evaluating experiments, using representations and sources and giving reasoned judgements."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "B10 2",
+          "title": {
+            "de": "Ökosystem Mensch",
+            "en": "The human as an ecosystem"
+          },
+          "summary": {
+            "de": "Symbionten, Parasiten, Bakterien und Viren, Hygiene, unspezifische und spezifische Abwehr, Impfung und Antibiotikaresistenz.",
+            "en": "Symbionts, parasites, bacteria and viruses, hygiene, innate and adaptive defence, vaccination and antibiotic resistance."
+          },
+          "simulations": [
+            "immunsystem"
+          ]
+        },
+        {
+          "code": "B10 3",
+          "title": {
+            "de": "Stoff- und Energieumwandlung im Menschen",
+            "en": "Conversion of matter and energy in humans"
+          },
+          "summary": {
+            "de": "Nährstoffe, Verdauung, Gastransport und Energiegewinnung.",
+            "en": "Nutrients, digestion, gas transport and energy supply."
+          },
+          "parts": [
+            {
+              "code": "B10 3.1",
+              "title": {
+                "de": "Biomoleküle als Energieträger und Baustoffe",
+                "en": "Biomolecules as fuels and building materials"
+              },
+              "summary": {
+                "de": "Kohlenhydrate, Fette, Proteine, Vitamine und Mineralsalze und ausgewogene Ernährung.",
+                "en": "Carbohydrates, fats, proteins, vitamins and minerals, and a balanced diet."
+              },
+              "simulations": [],
+              "luecke": "Ernährung und Nährstoffe"
+            },
+            {
+              "code": "B10 3.2",
+              "title": {
+                "de": "Verdauung",
+                "en": "Digestion"
+              },
+              "summary": {
+                "de": "Enzyme als Biokatalysatoren und Einflüsse auf ihre Aktivität, Verdauungswege und Resorption im Dünndarm.",
+                "en": "Enzymes as biocatalysts and factors affecting their activity, the digestive tract and absorption in the small intestine."
+              },
+              "simulations": [
+                "enzyme",
+                "verdauung"
+              ]
+            },
+            {
+              "code": "B10 3.3",
+              "title": {
+                "de": "Gasaustausch und Atemgastransport",
+                "en": "Gas exchange and transport of respiratory gases"
+              },
+              "summary": {
+                "de": "Diffusion, Hämoglobin, Herz und Kreislauf, Gesundheit und Erkrankungen.",
+                "en": "Diffusion, haemoglobin, heart and circulation, health and disease."
+              },
+              "simulations": [
+                "atmung",
+                "herz-kreislauf"
+              ]
+            },
+            {
+              "code": "B10 3.4",
+              "title": {
+                "de": "Energiebereitstellung durch Stoffwechsel",
+                "en": "Energy supply by metabolism"
+              },
+              "summary": {
+                "de": "ATP, Zellatmung und Milchsäuregärung im Vergleich und Sportphysiologie.",
+                "en": "ATP, comparison of respiration and lactic acid fermentation, sports physiology."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            }
+          ]
+        },
+        {
+          "code": "B10 4",
+          "title": {
+            "de": "Vergangenheit und Zukunft des Menschen",
+            "en": "The past and future of humans"
+          },
+          "summary": {
+            "de": "Systematik der Lebewesen, Fossilfunde und Hypothesen zur Menschwerdung, Populationsentwicklung und kulturelle Evolution.",
+            "en": "Classification of organisms, fossil finds and hypotheses on human origins, population growth and cultural evolution."
+          },
+          "simulations": [],
+          "luecke": "Evolution des Menschen"
+        }
+      ],
+      "note": {
+        "de": "Die Codes sind eigene Kurzcodes nach den Lernbereichsnummern des LehrplanPLUS. Der Lernbereich „Erkenntnisse gewinnen – kommunizieren – bewerten“ steht als Methodenzeile.",
+        "en": "Codes are our own short codes based on the LehrplanPLUS area numbers. The area on inquiry, communication and evaluation appears as a method row."
+      }
+    },
+    {
+      "grade": 12,
+      "sourceUrl": "https://www.lehrplanplus.bayern.de",
+      "units": [
+        {
+          "code": "B12 1",
+          "title": {
+            "de": "Erkenntnisse gewinnen – kommunizieren – bewerten",
+            "en": "Gaining knowledge, communicating, evaluating"
+          },
+          "summary": {
+            "de": "Naturwissenschaftlich arbeiten: Fragen stellen, Versuche planen und auswerten, Darstellungen und Quellen nutzen und begründet bewerten.",
+            "en": "Working scientifically: asking questions, planning and evaluating experiments, using representations and sources and giving reasoned judgements."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "B12 2",
+          "title": {
+            "de": "Genetik und Gentechnik",
+            "en": "Genetics and genetic engineering"
+          },
+          "summary": {
+            "de": "Speicherung, Regulation, Weitergabe und Veränderung der Erbinformation.",
+            "en": "Storage, regulation, transmission and alteration of genetic information."
+          },
+          "parts": [
+            {
+              "code": "B12 2.1",
+              "title": {
+                "de": "Speicherung und Realisierung genetischer Information",
+                "en": "Storage and expression of genetic information"
+              },
+              "summary": {
+                "de": "DNA und RNA, genetischer Code und Proteinbiosynthese bei Eukaryoten. Auf erhöhtem Niveau zusätzlich: alternatives Spleißen, HIV, Antisense-RNA, Antibiotika und Knock-out-Organismen.",
+                "en": "DNA and RNA, the genetic code and protein synthesis in eukaryotes. Advanced level also: alternative splicing, HIV, antisense RNA, antibiotics and knock-out organisms."
+              },
+              "simulations": [
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "B12 2.2",
+              "title": {
+                "de": "Regulation der Genaktivität",
+                "en": "Regulation of gene activity"
+              },
+              "summary": {
+                "de": "Transkriptionsfaktoren, DNA-Methylierung und Stammzellen. Auf erhöhtem Niveau zusätzlich: RNA-Interferenz und Histonmodifikation.",
+                "en": "Transcription factors, DNA methylation and stem cells. Advanced level also: RNA interference and histone modification."
+              },
+              "simulations": [],
+              "luecke": "Epigenetik"
+            },
+            {
+              "code": "B12 2.3",
+              "title": {
+                "de": "Vervielfältigung genetischer Information",
+                "en": "Copying genetic information"
+              },
+              "summary": {
+                "de": "Replikation, PCR, Zellzyklus und Mitose. Auf erhöhtem Niveau zusätzlich: DNA-Reparatur, Apoptose und Tumorbildung.",
+                "en": "Replication, PCR, cell cycle and mitosis. Advanced level also: DNA repair, apoptosis and tumour formation."
+              },
+              "simulations": [
+                "dna-replikation",
+                "mitose",
+                "gentechnik"
+              ]
+            },
+            {
+              "code": "B12 2.4",
+              "title": {
+                "de": "Neukombination und Veränderung genetischer Information",
+                "en": "Recombination and alteration of genetic information"
+              },
+              "summary": {
+                "de": "Meiose, Genom- und Genmutationen, Veränderung von Erbanlagen (u. a. CRISPR/Cas), Anwendungen der Gentechnik und Ethik. Auf erhöhtem Niveau zusätzlich: gonosomale Abweichungen, Polyploidie und Krebsgene.",
+                "en": "Meiosis, genome and gene mutations, altering genes (e.g. CRISPR/Cas), applications of genetic engineering and ethics. Advanced level also: sex chromosome anomalies, polyploidy and cancer genes."
+              },
+              "simulations": [
+                "meiose"
+              ]
+            },
+            {
+              "code": "B12 2.5",
+              "title": {
+                "de": "Weitergabe genetischer Information",
+                "en": "Inheritance"
+              },
+              "summary": {
+                "de": "Mendelsche Regeln und ihre zellbiologischen Grundlagen, Ein- und Zweifaktorerbgänge, Rhesus- und AB0-System. Auf erhöhtem Niveau zusätzlich: Genkopplung und Crossing-over, epigenetische Vererbung.",
+                "en": "Mendelian rules and their cell biological basis, mono- and dihybrid crosses, Rhesus and AB0 systems. Advanced level also: gene linkage and crossing over, epigenetic inheritance."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "B12 2.6",
+              "title": {
+                "de": "Genetik menschlicher Erkrankungen und DNA-Analytik",
+                "en": "Human genetic disorders and DNA analysis"
+              },
+              "summary": {
+                "de": "Erbgänge und Stammbaumanalyse, Familienberatung, Gelelektrophorese, Fingerabdruck und Sequenzierung. Auf erhöhtem Niveau zusätzlich: Präimplantationsdiagnostik und personalisierte Medizin.",
+                "en": "Inheritance patterns and pedigrees, genetic counselling, gel electrophoresis, DNA profiling and sequencing. Advanced level also: preimplantation diagnosis and personalised medicine."
+              },
+              "simulations": [
+                "mendel",
+                "gentechnik"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "B12 3",
+          "title": {
+            "de": "Evolution",
+            "en": "Evolution"
+          },
+          "summary": {
+            "de": "Stammesgeschichte erforschen und Mechanismen der Evolution erklären.",
+            "en": "Investigating phylogeny and explaining mechanisms of evolution."
+          },
+          "parts": [
+            {
+              "code": "B12 3.1",
+              "title": {
+                "de": "Evolutionsforschung",
+                "en": "Evolutionary research"
+              },
+              "summary": {
+                "de": "Molekulare Homologien, Stammbäume und Kladogramme, Bestimmen und Ordnen der Lebewesen. Auf erhöhtem Niveau zusätzlich: Evolution des Menschen.",
+                "en": "Molecular homologies, phylogenetic trees and cladograms, identifying and classifying organisms. Advanced level also: human evolution."
+              },
+              "simulations": [
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "B12 3.2",
+              "title": {
+                "de": "Mechanismen der Evolution",
+                "en": "Mechanisms of evolution"
+              },
+              "summary": {
+                "de": "Darwin und Lamarck, synthetische Theorie mit Selektion und Drift, Artbildung und Koevolution. Auf erhöhtem Niveau zusätzlich: kulturelle Evolution und menschliche Eingriffe.",
+                "en": "Darwin and Lamarck, synthetic theory with selection and drift, speciation and coevolution. Advanced level also: cultural evolution and human intervention."
+              },
+              "simulations": [
+                "selektion",
+                "artbildung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "B12 4",
+          "title": {
+            "de": "Verhaltensökologie – Evolution und Angepasstheit von Verhalten",
+            "en": "Behavioural ecology: evolution and adaptiveness of behaviour"
+          },
+          "summary": {
+            "de": "Anpassungswert und Fitness, Kosten und Nutzen, Nahrungserwerb, Kooperation, Aggression und Fortpflanzung. Auf erhöhtem Niveau zusätzlich: Kommunikation und Sozialverhalten von Primaten.",
+            "en": "Adaptive value and fitness, costs and benefits, foraging, cooperation, aggression and reproduction. Advanced level also: communication and social behaviour of primates."
+          },
+          "simulations": [],
+          "luecke": "Verhalten"
+        }
+      ],
+      "note": {
+        "de": "Die Codes sind eigene Kurzcodes nach den Lernbereichsnummern des LehrplanPLUS. Der Lernbereich „Erkenntnisse gewinnen – kommunizieren – bewerten“ steht als Methodenzeile. Grundlegendes und erhöhtes Anforderungsniveau sind zusammengefasst. Der Fachlehrplan für Klasse 11 lag als Quelle nicht vor und fehlt deshalb hier. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Codes are our own short codes based on the LehrplanPLUS area numbers. The area on inquiry, communication and evaluation appears as a method row. Basic and advanced level are combined. The curriculum for grade 11 was not available as a source and is therefore missing here. Draft, please check against the curriculum."
+      }
+    },
+    {
+      "grade": 13,
+      "sourceUrl": "https://www.lehrplanplus.bayern.de",
+      "units": [
+        {
+          "code": "B13 1",
+          "title": {
+            "de": "Erkenntnisse gewinnen – kommunizieren – bewerten",
+            "en": "Gaining knowledge, communicating, evaluating"
+          },
+          "summary": {
+            "de": "Naturwissenschaftlich arbeiten: Fragen stellen, Versuche planen und auswerten, Darstellungen und Quellen nutzen und begründet bewerten.",
+            "en": "Working scientifically: asking questions, planning and evaluating experiments, using representations and sources and giving reasoned judgements."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "B13 2",
+          "title": {
+            "de": "Neuronale Informationsverarbeitung",
+            "en": "Neural information processing"
+          },
+          "summary": {
+            "de": "Nervenzellen, Synapsen und Störungen.",
+            "en": "Neurons, synapses and disorders."
+          },
+          "parts": [
+            {
+              "code": "B13 2.1",
+              "title": {
+                "de": "Nervenzelle, Membran und Potenziale",
+                "en": "Neuron, membrane and potentials"
+              },
+              "summary": {
+                "de": "Biomembran und Transport, Ruhe- und Aktionspotenzial, Erregungsleitung.",
+                "en": "Biomembrane and transport, resting and action potential, conduction of impulses."
+              },
+              "simulations": [
+                "aktionspotenzial"
+              ]
+            },
+            {
+              "code": "B13 2.2",
+              "title": {
+                "de": "Synapsen, Stoffwirkungen und Depression",
+                "en": "Synapses, drug action and depression"
+              },
+              "summary": {
+                "de": "Erregende Synapse, Angriffsorte für Medikamente und Suchtmittel, Depression und ihre Therapie. Auf erhöhtem Niveau zusätzlich: hemmende Synapsen und Verrechnung (EPSP, IPSP).",
+                "en": "Excitatory synapse, targets of drugs, depression and its treatment. Advanced level also: inhibitory synapses and integration (EPSP, IPSP)."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "B13 2.3",
+              "title": {
+                "de": "Lernen, Störungen, Stresshormone und Sinne (nur erhöhtes Niveau)",
+                "en": "Learning, disorders, stress hormones and senses (advanced level only)"
+              },
+              "summary": {
+                "de": "Neuronale Plastizität, Messverfahren, Erkrankungen, Stressachsen und Cortisol, Signalumwandlung im Auge und Sehphänomene.",
+                "en": "Neural plasticity, recording methods, diseases, stress axes and cortisol, transduction in the eye and visual phenomena."
+              },
+              "simulations": [],
+              "luecke": "Gehirn und Lernen"
+            }
+          ]
+        },
+        {
+          "code": "B13 3",
+          "title": {
+            "de": "Stoffwechselphysiologie der Zelle",
+            "en": "Cell metabolism"
+          },
+          "summary": {
+            "de": "Aufbau, Umbau und Abbau energiereicher Stoffe.",
+            "en": "Building, converting and breaking down energy-rich substances."
+          },
+          "parts": [
+            {
+              "code": "B13 3.1",
+              "title": {
+                "de": "Aufbau energiereicher Stoffe (Fotosynthese)",
+                "en": "Building energy-rich substances (photosynthesis)"
+              },
+              "summary": {
+                "de": "Abhängigkeit von Außenfaktoren, Pigmente, Blattbau, Licht- und Dunkelreaktionen. Auf erhöhtem Niveau zusätzlich: zyklischer Elektronentransport, Tracer-Methode und C4-Pflanzen.",
+                "en": "Effects of external factors, pigments, leaf structure, light-dependent and Calvin cycle reactions. Advanced level also: cyclic electron transport, tracer method and C4 plants."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "B13 3.2",
+              "title": {
+                "de": "Umbau von Stoffen und Enzymregulation",
+                "en": "Converting substances and enzyme regulation"
+              },
+              "summary": {
+                "de": "Verwendung der Glucose, nachwachsende Rohstoffe, Enzymhemmung und Regulation. Auf erhöhtem Niveau zusätzlich: Versuche zur Enzymaktivität und sekundäre Pflanzenstoffe.",
+                "en": "Uses of glucose, renewable raw materials, enzyme inhibition and regulation. Advanced level also: enzyme activity experiments and secondary plant compounds."
+              },
+              "simulations": [
+                "enzyme"
+              ]
+            },
+            {
+              "code": "B13 3.3",
+              "title": {
+                "de": "Abbau energiereicher Stoffe (Gärung und Zellatmung)",
+                "en": "Breaking down energy-rich substances (fermentation and respiration)"
+              },
+              "summary": {
+                "de": "Gärungen, Glykolyse bis Atmungskette, Vergleich mit der Fotosynthese und Energiebilanz. Auf erhöhtem Niveau zusätzlich: Fettsäureabbau und flexible Stoffwechselwege.",
+                "en": "Fermentation, glycolysis to the respiratory chain, comparison with photosynthesis and energy balance. Advanced level also: fatty acid oxidation and flexible pathways."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            }
+          ]
+        },
+        {
+          "code": "B13 4",
+          "title": {
+            "de": "Ökologie und Biodiversität",
+            "en": "Ecology and biodiversity"
+          },
+          "summary": {
+            "de": "Ökosysteme, menschliche Einflüsse und die Biosphäre.",
+            "en": "Ecosystems, human impact and the biosphere."
+          },
+          "parts": [
+            {
+              "code": "B13 4.1",
+              "title": {
+                "de": "Dynamische Prozesse in Ökosystemen",
+                "en": "Dynamic processes in ecosystems"
+              },
+              "summary": {
+                "de": "Abiotische und biotische Faktoren, Toleranzkurven, Nische, Nahrungsnetz, Kreisläufe und Populationsentwicklung. Auf erhöhtem Niveau zusätzlich: Stickstoffkreislauf, r- und K-Strategie, Lotka-Volterra und Populationsschätzung.",
+                "en": "Abiotic and biotic factors, tolerance curves, niche, food web, cycles and population development. Advanced level also: nitrogen cycle, r and K strategies, Lotka-Volterra and population estimates."
+              },
+              "simulations": [
+                "oekologische-nische",
+                "nahrungsnetz",
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "B13 4.2",
+              "title": {
+                "de": "Anthropogene Einflüsse und Wert der Biodiversität",
+                "en": "Human impact and the value of biodiversity"
+              },
+              "summary": {
+                "de": "Folgen des Treibhauseffekts, Ökosystemleistungen, Nutzen-Kosten-Abwägungen und Bewertung der Natur.",
+                "en": "Effects of the greenhouse effect, ecosystem services, cost-benefit analyses and valuing nature."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            },
+            {
+              "code": "B13 4.3",
+              "title": {
+                "de": "Ökologie der Biosphäre",
+                "en": "Ecology of the biosphere"
+              },
+              "summary": {
+                "de": "Zusammenarbeit von Disziplinen und Abwägen von Handlungsoptionen bei globalen Veränderungen. Auf erhöhtem Niveau zusätzlich: Wechselwirkungen von Biomen, Umweltchemikalien, Mikroplastik und invasive Arten.",
+                "en": "Interdisciplinary study of global change and weighing options. Advanced level also: interactions between biomes, environmental chemicals, microplastics and invasive species."
+              },
+              "simulations": [],
+              "luecke": "Klimawandel und Lebewesen"
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Die Codes sind eigene Kurzcodes nach den Lernbereichsnummern des LehrplanPLUS. Der Lernbereich „Erkenntnisse gewinnen – kommunizieren – bewerten“ steht als Methodenzeile. Grundlegendes und erhöhtes Anforderungsniveau sind zusammengefasst.",
+        "en": "Codes are our own short codes based on the LehrplanPLUS area numbers. The area on inquiry, communication and evaluation appears as a method row. Basic and advanced level are combined."
+      }
+    }
+  ]
+}
