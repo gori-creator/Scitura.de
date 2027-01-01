@@ -488,6 +488,8 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Umfang und Flächeninhalt | `ant` | `src/assets/sims/umfang-flaeche/ameise.webp` | 256 × 221 | transparent |
 | Gesetz der großen Zahlen | `die` | `src/assets/sims/gesetz-grosse-zahlen/wuerfel.webp` | 338 × 312 | transparent |
 | Extremwertaufgaben | `grass` | `src/assets/sims/extremwert-parabel/wiese.webp` | 900 × 900 | deckend |
+| Rechtecksummen | `car` | `src/assets/sims/ober-untersummen/auto.webp` (aus `sekante-tangente/auto.webp`, Prompt siehe dort) | 734 × 359 | transparent |
+| Rechtecksummen | `grass` | `src/assets/sims/ober-untersummen/wiese.webp` (verkleinert aus `extremwert-parabel/wiese.webp`, Prompt siehe dort) | 560 × 560 | deckend |
 | Extremwertaufgaben | `wall` | `src/assets/sims/extremwert-parabel/mauer.webp` | 677 × 118 | deckend |
 | Extremwertaufgaben | `wood` | `src/assets/sims/extremwert-parabel/holzdreieck.webp` (ersetzt, schon in BILDER.md) | 1173 × 1186 | transparent |
 | Extremwertaufgaben | `metal` | `src/assets/sims/extremwert-parabel/blech.webp` (ersetzt, schon in BILDER.md) | 1536 × 512 | deckend |
