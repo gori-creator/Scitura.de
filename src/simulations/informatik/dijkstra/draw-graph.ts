@@ -176,16 +176,20 @@ export function drawTable(v: View, x: number, y: number, w: number, t: Table, o:
   const heads = [v.tr('cNode'), v.tr('cDist'), v.tr('cPrev'), v.tr('cDone')];
   const headW = tall ? 0 : 66;
   const headH = tall ? 24 : 0;
-  const cw = tall ? w / 4 : (w - headW) / n;
+  // Breit: Spalten nach Länge der Überschrift („Vorgänger“ braucht mehr als „Knoten“)
+  const share = [0.2, 0.29, 0.33, 0.18];
+  const colW = (k: number) => (tall ? w * share[k]! : (w - headW) / n);
+  const colX = (k: number) => share.slice(0, k).reduce((a, b) => a + b, 0) * w;
   const ch = tall ? 23 : 25;
-  heads.forEach((s, k) => (tall ? text(v, s, x + k * cw + cw / 2, y + 15, { size: 12, weight: 600, align: 'center', color: v.th.muted }) : text(v, s, x, y + k * ch + ch / 2, { size: 11.5, weight: 600, base: 'middle', color: v.th.muted })));
+  heads.forEach((s, k) => (tall ? text(v, s, x + colX(k) + colW(k) / 2, y + 15, { size: 12, weight: 600, align: 'center', color: v.th.muted }) : text(v, s, x, y + k * ch + ch / 2, { size: 11.5, weight: 600, base: 'middle', color: v.th.muted })));
   for (let k = 0; k < n; k++) {
     const known = !o.hidden;
     const color = !known ? undefined : o.active === k ? warmColor(v) : o.focus === k ? mainColor(v) : t.done[k] ? okColor(v) : undefined;
     const prev = t.prev[k];
     const cells = [letter(k), known ? distText(t.dist[k]!) : '?', !known ? '?' : prev === null || prev === undefined ? '–' : letter(prev), known && t.done[k] ? '✓' : ''];
     cells.forEach((s, c) => {
-      const cx = tall ? x + c * cw : x + headW + k * cw;
+      const cw = colW(tall ? c : k);
+      const cx = tall ? x + colX(c) : x + headW + k * cw;
       const cy = tall ? y + headH + k * ch : y + c * ch;
       const strong = o.mark === k && c === 2;
       g.save();

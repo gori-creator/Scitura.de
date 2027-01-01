@@ -64,7 +64,14 @@ export function codeBox(v: View, r: { x: number; y: number; w: number; maxH: num
   let lines = v.compact ? narrowIndent(source.split('\n')) : source.split('\n');
   // Wird es zu eng, entfällt die letzte Zeile mit dem ersten Aufruf (unter 11 px ist nichts lesbar)
   if ((lines.length + (title ? 1.4 : 0)) * 16 + 18 > r.maxH && /^print\(/.test(lines[lines.length - 1]!)) lines = lines.slice(0, -2);
-  const want = v.compact ? 12.5 : 14;
+  // Lange Zeilen: halbe Einrückung und kleinere Schrift (nie unter 11 px), damit nichts abgeschnitten wird
+  const room = r.w - (numbers ? 44 : 20);
+  const longest = (ls: readonly string[]) => Math.max(...ls.map((l) => l.length));
+  let want = v.compact ? 12.5 : 14;
+  if (!v.compact && longest(lines) * 0.6 * want > room) {
+    want = Math.max(11, room / (longest(lines) * 0.6));
+    if (longest(lines) * 0.6 * want > room) lines = narrowIndent(lines);
+  }
   const h = Math.min(r.maxH, (lines.length + (title ? 1.4 : 0)) * want * 1.45 + 18);
   drawCodePanel(v.g, v.th, { x: r.x, y: r.y, w: r.w, h, lines, active, title, size: want, numbers });
   return h;
@@ -80,9 +87,9 @@ export function stats(v: View, r: Rect, items: readonly { label: string; value: 
     const lines = wrap(v, it.label, w - 4, size).slice(0, 2);
     lines.forEach((ln, k) => text(v, ln, x + w / 2, r.y + 15 + k * 14, { size, align: 'center', color: v.th.muted }));
     // Formeln sind länger als Zahlen: kleiner, bis sie in den Kasten passen
-    let big = v.compact ? 16 : 19;
+    let big = v.compact || lines.length > 1 ? 16 : 19;
     const mono = /^[\d\s\u202f.,?−]+$/.test(it.value);
     while (big > 12 && measure(v, it.value, big, 700, mono) > w - 8) big--;
-    text(v, it.value, x + w / 2, r.y + r.h - 10, { size: big, weight: 700, align: 'center', mono, color: it.color });
+    text(v, it.value, x + w / 2, r.y + r.h - (lines.length > 1 ? 7 : 10), { size: big, weight: 700, align: 'center', mono, color: it.color });
   });
 }

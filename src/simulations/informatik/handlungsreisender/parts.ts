@@ -64,7 +64,10 @@ export function codeBox(v: View, r: { x: number; y: number; w: number; maxH: num
   let lines = v.compact ? narrowIndent(source.split('\n')) : source.split('\n');
   // Wird es zu eng, entfällt die letzte Zeile mit dem ersten Aufruf (unter 11 px ist nichts lesbar)
   if ((lines.length + (title ? 1.4 : 0)) * 16 + 18 > r.maxH && /^print\(/.test(lines[lines.length - 1]!)) lines = lines.slice(0, -2);
-  const want = v.compact ? 12.5 : 14;
+  // Lange Zeilen werden kleiner geschrieben statt abgeschnitten (nicht unter 11 px)
+  const base = v.compact ? 12.5 : 14;
+  const widest = Math.max(...lines.map((l) => measure(v, l, base, 700, true))) + (numbers ? 40 : 24);
+  const want = Math.max(11, Math.min(base, (base * r.w) / widest));
   const h = Math.min(r.maxH, (lines.length + (title ? 1.4 : 0)) * want * 1.45 + 18);
   drawCodePanel(v.g, v.th, { x: r.x, y: r.y, w: r.w, h, lines, active, title, size: want, numbers });
   return h;

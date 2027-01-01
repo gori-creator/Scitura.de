@@ -83,7 +83,8 @@ export function drawBit(v: View, r: Rect, s: BitState): void {
     const cw = Math.min(210, bw * 0.3);
     qr = { x: 8 + cw + 8, y, w: bw - cw - 8, h: 0 };
   }
-  const R = v.compact ? 74 : Math.min(112, (r.h - 330) / 2 + 30);
+  // Neben dem Kreis muss die Tabelle mit ihren Überschriften Platz haben
+  const R = v.compact ? 74 : Math.min(112, (r.h - 330) / 2 + 30, Math.max(60, (qr.w - 330) / 2));
   const circleH = 2 * R + 40;
   const tableW = v.compact ? qr.w - 20 : Math.min(300, qr.w - (2 * R + 96));
   const headH = 30;
@@ -115,5 +116,5 @@ export function drawBit(v: View, r: Rect, s: BitState): void {
     y += h + 8;
   }
   const list: Parameters<typeof photos>[5] = [{ key: 'muenze', caption: 'pCoin' }, { key: 'kompass', caption: 'pCompass' }, { key: 'uhr', caption: 'pClock' }];
-  photos(v, 8, y, bw, bottom, v.compact ? [{ key: 'schalter', caption: 'pSwitch' }, ...list] : list, 150);
+  photos(v, 8, y, bw, bottom, v.compact || qr.h < 300 ? [{ key: 'schalter', caption: 'pSwitch' }, ...list] : list, 150);
 }
