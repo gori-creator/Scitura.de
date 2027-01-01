@@ -1,0 +1,1078 @@
+{
+  "id": "bremen-gymnasium-biologie",
+  "subject": "biologie",
+  "slug": {
+    "de": "bremen-gymnasium",
+    "en": "bremen-gymnasium"
+  },
+  "state": {
+    "de": "Bremen",
+    "en": "Bremen"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Bildungsplan",
+  "grades": [
+    {
+      "grade": 5,
+      "toGrade": 6,
+      "sourceUrl": "https://www.bildung.bremen.de",
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Pflanzen und Tiere in ihrem Lebensraum kennen lernen",
+            "en": "Getting to know plants and animals in their habitat"
+          },
+          "summary": {
+            "de": "Vielfalt, Angepasstheit und Entwicklung von Lebewesen.",
+            "en": "Diversity, adaptation and development of living things."
+          },
+          "parts": [
+            {
+              "code": "1.1",
+              "title": {
+                "de": "Vielfalt ordnen",
+                "en": "Classifying diversity"
+              },
+              "summary": {
+                "de": "Bedingungen für das Vorkommen von Lebewesen benennen und die Vielfalt ordnen.",
+                "en": "Naming the conditions under which living things occur and putting their diversity in order."
+              },
+              "simulations": [],
+              "luecke": "Bestimmen und Ordnen"
+            },
+            {
+              "code": "1.2",
+              "title": {
+                "de": "Angepasstheit und Überwinterung",
+                "en": "Adaptation and overwintering"
+              },
+              "summary": {
+                "de": "Körperbau, Lebensraum und Lebensweise im Zusammenhang; Winterschlaf, Winterruhe, Winterstarre, Wanderungen und Versuche zur Wärmeisolation.",
+                "en": "Linking body structure, habitat and way of life; hibernation, winter rest, torpor, migration and experiments on heat insulation."
+              },
+              "simulations": [],
+              "luecke": "Angepasstheit an den Lebensraum"
+            },
+            {
+              "code": "1.3",
+              "title": {
+                "de": "Blütenpflanze, Keimung und Wachstum",
+                "en": "Flowering plant, germination and growth"
+              },
+              "summary": {
+                "de": "Teile einer Blütenpflanze und ihre Aufgaben; Versuche zu Keimung und Wachstum.",
+                "en": "Parts of a flowering plant and their functions; experiments on germination and growth."
+              },
+              "simulations": [
+                "bluetenpflanzen"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2.1",
+          "title": {
+            "de": "Gesund bleiben",
+            "en": "Staying healthy"
+          },
+          "summary": {
+            "de": "Bewegung, Hören und Ernährung.",
+            "en": "Movement, hearing and nutrition."
+          },
+          "parts": [
+            {
+              "code": "2.1.1",
+              "title": {
+                "de": "Knochen, Gelenke und Muskeln",
+                "en": "Bones, joints and muscles"
+              },
+              "summary": {
+                "de": "Zusammenspiel des Bewegungsapparats erklären und modellieren.",
+                "en": "Explaining and modelling how the locomotor system works together."
+              },
+              "simulations": [
+                "bewegung"
+              ]
+            },
+            {
+              "code": "2.1.2",
+              "title": {
+                "de": "Ohr",
+                "en": "The ear"
+              },
+              "summary": {
+                "de": "Bau des Ohrs und Aufgaben seiner Teile.",
+                "en": "Structure of the ear and the functions of its parts."
+              },
+              "simulations": [],
+              "luecke": "Ohr und Hören"
+            },
+            {
+              "code": "2.1.3",
+              "title": {
+                "de": "Verdauungsorgane und Ernährung",
+                "en": "Digestive organs and nutrition"
+              },
+              "summary": {
+                "de": "Lage und Aufgaben ausgewählter Verdauungsorgane; Mahlzeiten beurteilen.",
+                "en": "Position and functions of selected digestive organs; assessing meals."
+              },
+              "simulations": [
+                "verdauung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "7",
+          "title": {
+            "de": "Erwachsen werden",
+            "en": "Growing up"
+          },
+          "summary": {
+            "de": "Beziehungen, Pubertät und Fortpflanzung.",
+            "en": "Relationships, puberty and reproduction."
+          },
+          "parts": [
+            {
+              "code": "7.1",
+              "title": {
+                "de": "Pubertät, Geschlechtsorgane und Identität",
+                "en": "Puberty, reproductive organs and identity"
+              },
+              "summary": {
+                "de": "Körperliche Veränderungen, Bau der Geschlechtsorgane, Körperpflege, geschlechtliche Vielfalt, Rollenbilder, Medien und Schutz vor Übergriffen.",
+                "en": "Bodily changes, structure of the reproductive organs, personal hygiene, gender diversity, role models, media and protection against abuse."
+              },
+              "simulations": [],
+              "luecke": "Pubertät und Fortpflanzung"
+            },
+            {
+              "code": "7.2",
+              "title": {
+                "de": "Schwangerschaft und Geburt",
+                "en": "Pregnancy and birth"
+              },
+              "summary": {
+                "de": "Verlauf der Schwangerschaft bis zur Geburt.",
+                "en": "The course of pregnancy up to birth."
+              },
+              "simulations": [],
+              "luecke": "Schwangerschaft"
+            },
+            {
+              "code": "7.3",
+              "title": {
+                "de": "Verhütung",
+                "en": "Contraception"
+              },
+              "summary": {
+                "de": "Verhütungsmittel als Schutz vor ungewollter Schwangerschaft und Infektionen.",
+                "en": "Contraceptives as protection against unwanted pregnancy and infections."
+              },
+              "simulations": [],
+              "luecke": "Verhütung"
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Biologie ist in 5/6 Teil des Verbundfachs Naturwissenschaft; erfasst sind nur die mit „(Biologie)“ gekennzeichneten Standards. Die Codes sind die Nummern der Standards im Plan, Unterbereiche eigene Gliederung.",
+        "en": "In grades 5/6 biology is part of the integrated science subject; only the standards marked “(Biologie)” are listed. Codes are the standard numbers of the curriculum, sub-units are our own breakdown."
+      }
+    },
+    {
+      "grade": 7,
+      "toGrade": 9,
+      "sourceUrl": "https://www.bildung.bremen.de",
+      "units": [
+        {
+          "code": "1",
+          "title": {
+            "de": "Lebewesen bestehen aus Zellen",
+            "en": "Living things consist of cells"
+          },
+          "summary": {
+            "de": "Kennzeichen des Lebendigen und Zellbau.",
+            "en": "Signs of life and cell structure."
+          },
+          "parts": [
+            {
+              "code": "1.1",
+              "title": {
+                "de": "Kennzeichen des Lebendigen",
+                "en": "Signs of life"
+              },
+              "summary": {
+                "de": "Kennzeichen und Organisationsebenen des Lebendigen; Tiere, Pflanzen und Pilze vergleichen.",
+                "en": "Signs of life and levels of organisation; comparing animals, plants and fungi."
+              },
+              "simulations": [],
+              "luecke": "Kennzeichen des Lebendigen"
+            },
+            {
+              "code": "1.2",
+              "title": {
+                "de": "Zellbau",
+                "en": "Cell structure"
+              },
+              "summary": {
+                "de": "Pro- und Eukaryotenzellen, Tier- und Pflanzenzellen, Organellen; Einzeller und Zellen mikroskopieren und zeichnen.",
+                "en": "Prokaryotic and eukaryotic cells, animal and plant cells, organelles; viewing and drawing single-celled organisms and cells."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "2",
+          "title": {
+            "de": "Von der Kenntnis der Arten zum Verständnis von Ökosystemen",
+            "en": "From knowing species to understanding ecosystems"
+          },
+          "summary": {
+            "de": "Arten, Stoffwechsel und Beziehungen im Ökosystem.",
+            "en": "Species, metabolism and relationships in ecosystems."
+          },
+          "parts": [
+            {
+              "code": "2.1",
+              "title": {
+                "de": "Artenkenntnis und Biodiversität",
+                "en": "Species knowledge and biodiversity"
+              },
+              "summary": {
+                "de": "Wirbellose, Wirbeltiere und Blütenpflanzen vergleichen; Aufbau eines Bestimmungsschlüssels.",
+                "en": "Comparing invertebrates, vertebrates and flowering plants; how an identification key is built."
+              },
+              "simulations": [],
+              "luecke": "Bestimmen und Ordnen"
+            },
+            {
+              "code": "2.2",
+              "title": {
+                "de": "Auf- und abbauender Stoffwechsel",
+                "en": "Anabolism and catabolism"
+              },
+              "summary": {
+                "de": "Laubblatt, Stofftransport, Fotosynthese und Zellatmung als Wortgleichungen; Umweltfaktoren im Versuch.",
+                "en": "Foliage leaf, transport, photosynthesis and respiration as word equations; experiments on environmental factors."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "2.3",
+              "title": {
+                "de": "Wechselbeziehungen und Energiefluss",
+                "en": "Interactions and energy flow"
+              },
+              "summary": {
+                "de": "Biotop, Biozönose und abiotische Faktoren, Trophieebenen, Nahrungsnetze, Biomassepyramide und Biodiversität.",
+                "en": "Biotope, biocoenosis and abiotic factors, trophic levels, food webs, biomass pyramid and biodiversity."
+              },
+              "simulations": [
+                "nahrungsnetz",
+                "oekologische-nische"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3",
+          "title": {
+            "de": "Der Einfluss des Menschen auf Lebensräume",
+            "en": "Human influence on habitats"
+          },
+          "summary": {
+            "de": "Naturschutz und Klima.",
+            "en": "Nature conservation and climate."
+          },
+          "parts": [
+            {
+              "code": "3.1",
+              "title": {
+                "de": "Naturschutz",
+                "en": "Nature conservation"
+              },
+              "summary": {
+                "de": "Folgen menschlicher Eingriffe, Schutzgebiete und Ausbau erneuerbarer Energien bewerten.",
+                "en": "Assessing the effects of human intervention, protected areas and the expansion of renewable energy."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            },
+            {
+              "code": "3.2",
+              "title": {
+                "de": "Klimawandel",
+                "en": "Climate change"
+              },
+              "summary": {
+                "de": "Kohlenstoffkreislauf und Treibhauseffekt, Folgen für Arten und eigene Handlungsmöglichkeiten.",
+                "en": "Carbon cycle and greenhouse effect, consequences for species and personal options for action."
+              },
+              "simulations": [],
+              "luecke": "Klimawandel und Lebewesen"
+            }
+          ]
+        },
+        {
+          "code": "4",
+          "title": {
+            "de": "Leben in der Atmosphäre",
+            "en": "Life in the atmosphere"
+          },
+          "summary": {
+            "de": "Atmungsorgane, Bauch- und Brustatmung, Gasaustausch und Folgen des Rauchens.",
+            "en": "Respiratory organs, abdominal and chest breathing, gas exchange and the effects of smoking."
+          },
+          "simulations": [
+            "atmung"
+          ]
+        },
+        {
+          "code": "5",
+          "title": {
+            "de": "Wahrnehmung und Verarbeitung",
+            "en": "Perception and processing"
+          },
+          "summary": {
+            "de": "Sehen und Nervensystem.",
+            "en": "Vision and nervous system."
+          },
+          "parts": [
+            {
+              "code": "5.1",
+              "title": {
+                "de": "Das Auge",
+                "en": "The eye"
+              },
+              "summary": {
+                "de": "Bau des Auges und Entstehung des Seheindrucks.",
+                "en": "Structure of the eye and how we see."
+              },
+              "simulations": [
+                "auge"
+              ]
+            },
+            {
+              "code": "5.2",
+              "title": {
+                "de": "Das Nervensystem",
+                "en": "The nervous system"
+              },
+              "summary": {
+                "de": "Zentrales und peripheres Nervensystem, Reiz-Reaktions-Schema, Nervenzelle.",
+                "en": "Central and peripheral nervous system, stimulus-response scheme, nerve cell."
+              },
+              "simulations": [],
+              "luecke": "Gehirn und Lernen"
+            },
+            {
+              "code": "5.3",
+              "title": {
+                "de": "Sucht",
+                "en": "Addiction"
+              },
+              "summary": {
+                "de": "Entstehung von Sucht, stoffgebundene und stoffungebundene Süchte, Beratung.",
+                "en": "How addiction develops, substance and behavioural addictions, advice services."
+              },
+              "simulations": [],
+              "luecke": "Sucht"
+            }
+          ]
+        },
+        {
+          "code": "6",
+          "title": {
+            "de": "Herzkreislaufsystem und Immunität",
+            "en": "Circulatory system and immunity"
+          },
+          "summary": {
+            "de": "Blut, Herz und Abwehr.",
+            "en": "Blood, heart and defence."
+          },
+          "parts": [
+            {
+              "code": "6.1",
+              "title": {
+                "de": "Blut und Herz",
+                "en": "Blood and heart"
+              },
+              "summary": {
+                "de": "Blutbestandteile, AB0-Blutgruppen, Herz und Kreislauf, Pulsmessungen, Blut- und Organspende.",
+                "en": "Blood components, ABO blood groups, heart and circulation, pulse measurements, blood and organ donation."
+              },
+              "simulations": [
+                "herz-kreislauf"
+              ]
+            },
+            {
+              "code": "6.2",
+              "title": {
+                "de": "Grundlagen der Immunität",
+                "en": "Basics of immunity"
+              },
+              "summary": {
+                "de": "Barrieren, Übertragungswege, Bakterien und Viren, Immunreaktion, Impfung und Antibiotika.",
+                "en": "Barriers, routes of transmission, bacteria and viruses, immune response, vaccination and antibiotics."
+              },
+              "simulations": [
+                "immunsystem"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "7",
+          "title": {
+            "de": "Ernährung und Verdauung",
+            "en": "Nutrition and digestion"
+          },
+          "summary": {
+            "de": "Nahrung und ihre Verarbeitung.",
+            "en": "Food and how it is processed."
+          },
+          "parts": [
+            {
+              "code": "7.1",
+              "title": {
+                "de": "Nährstoffe und gesunde Ernährung",
+                "en": "Nutrients and healthy eating"
+              },
+              "summary": {
+                "de": "Makromoleküle, Energiegehalt, Nachweise, Diäten, ernährungsbedingte Krankheiten und Nachhaltigkeit.",
+                "en": "Macromolecules, energy content, tests, diets, diet-related diseases and sustainability."
+              },
+              "simulations": [],
+              "luecke": "Ernährung und Nährstoffe"
+            },
+            {
+              "code": "7.2",
+              "title": {
+                "de": "Verdauung und Enzyme",
+                "en": "Digestion and enzymes"
+              },
+              "summary": {
+                "de": "Bau des Verdauungssystems; Enzyme als Biokatalysatoren nach dem Schlüssel-Schloss-Prinzip.",
+                "en": "Structure of the digestive system; enzymes as biocatalysts following the lock-and-key principle."
+              },
+              "simulations": [
+                "verdauung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "8",
+          "title": {
+            "de": "Entwicklung, Vielfalt und Verantwortung",
+            "en": "Development, diversity and responsibility"
+          },
+          "summary": {
+            "de": "Sexualität, Hormone und Verhütung.",
+            "en": "Sexuality, hormones and contraception."
+          },
+          "parts": [
+            {
+              "code": "8.1",
+              "title": {
+                "de": "Sexualität und Identität",
+                "en": "Sexuality and identity"
+              },
+              "summary": {
+                "de": "Pubertät, sexuelle Orientierung, geschlechtliche Identität und Geschlechtsorgane.",
+                "en": "Puberty, sexual orientation, gender identity and reproductive organs."
+              },
+              "simulations": [],
+              "luecke": "Pubertät und Fortpflanzung"
+            },
+            {
+              "code": "8.2",
+              "title": {
+                "de": "Hormonsystem",
+                "en": "Hormone system"
+              },
+              "summary": {
+                "de": "Hormone als Botenstoffe, Sexualhormone und Steuerung des Menstruationszyklus, Umwelteinflüsse.",
+                "en": "Hormones as messengers, sex hormones and control of the menstrual cycle, environmental influences."
+              },
+              "simulations": [],
+              "luecke": "Hormone und Stress"
+            },
+            {
+              "code": "8.3",
+              "title": {
+                "de": "Verhütung und Verantwortung",
+                "en": "Contraception and responsibility"
+              },
+              "summary": {
+                "de": "Verhütungsmethoden, sexuell übertragbare Krankheiten, Schwangerschaft und Schwangerschaftsabbruch.",
+                "en": "Contraceptive methods, sexually transmitted diseases, pregnancy and abortion."
+              },
+              "simulations": [],
+              "luecke": "Verhütung"
+            }
+          ]
+        },
+        {
+          "code": "9",
+          "title": {
+            "de": "Vom Molekül zur Vielfalt des Lebens",
+            "en": "From molecule to the diversity of life"
+          },
+          "summary": {
+            "de": "Genetik.",
+            "en": "Genetics."
+          },
+          "parts": [
+            {
+              "code": "9.1",
+              "title": {
+                "de": "Molekulare Genetik",
+                "en": "Molecular genetics"
+              },
+              "summary": {
+                "de": "DNA und Chromosomen, Genotyp und Phänotyp, Mitose im Zellzyklus.",
+                "en": "DNA and chromosomes, genotype and phenotype, mitosis in the cell cycle."
+              },
+              "simulations": [
+                "mitose"
+              ]
+            },
+            {
+              "code": "9.2",
+              "title": {
+                "de": "Genetische Variabilität",
+                "en": "Genetic variation"
+              },
+              "summary": {
+                "de": "Meiose, Karyogramme, Genom- und Genmutationen, Umwelteinfluss auf Gene.",
+                "en": "Meiosis, karyograms, genome and gene mutations, environmental influence on genes."
+              },
+              "simulations": [
+                "meiose"
+              ]
+            },
+            {
+              "code": "9.3",
+              "title": {
+                "de": "Klassische Genetik",
+                "en": "Classical genetics"
+              },
+              "summary": {
+                "de": "Mendelsche Regeln, Kreuzungsschemata und Stammbaumanalyse.",
+                "en": "Mendel's laws, crossing diagrams and pedigree analysis."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": {
+            "de": "Entwicklung des Lebens auf der Erde",
+            "en": "Development of life on Earth"
+          },
+          "summary": {
+            "de": "Entstehung des Lebens, Erdzeitalter, Fossilbildung und Altersbestimmung.",
+            "en": "Origin of life, geological eras, fossil formation and dating methods."
+          },
+          "simulations": [],
+          "luecke": "Belege der Evolution"
+        },
+        {
+          "code": "11",
+          "title": {
+            "de": "Verwandtschaft und evolutive Veränderung von Lebewesen",
+            "en": "Relationships and evolutionary change of organisms"
+          },
+          "summary": {
+            "de": "Belege, Theorien und Artbildung.",
+            "en": "Evidence, theories and speciation."
+          },
+          "parts": [
+            {
+              "code": "11.1",
+              "title": {
+                "de": "Belege und Stammbäume",
+                "en": "Evidence and phylogenetic trees"
+              },
+              "summary": {
+                "de": "Fossilien, Homologie und Analogie, Mosaikformen, Stammbäume der Wirbeltiere, Landgang.",
+                "en": "Fossils, homology and analogy, mosaic forms, vertebrate phylogeny, the move onto land."
+              },
+              "simulations": [
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "11.2",
+              "title": {
+                "de": "Theorien, Evolutionsfaktoren und Artbildung",
+                "en": "Theories, evolutionary factors and speciation"
+              },
+              "summary": {
+                "de": "Lamarck und Darwin, Artbegriffe, Evolutionsfaktoren, allopatrische Artbildung und Koevolution.",
+                "en": "Lamarck and Darwin, species concepts, evolutionary factors, allopatric speciation and coevolution."
+              },
+              "simulations": [
+                "selektion",
+                "artbildung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": {
+            "de": "Stammesgeschichte des Menschen",
+            "en": "Human phylogeny"
+          },
+          "summary": {
+            "de": "Vorkommen und Ausbreitung der Hominiden, Entwicklung zum Homo sapiens, Neandertaler und kulturelle Evolution.",
+            "en": "Occurrence and spread of hominids, development towards Homo sapiens, Neanderthals and cultural evolution."
+          },
+          "simulations": [],
+          "luecke": "Evolution des Menschen"
+        }
+      ],
+      "note": {
+        "de": "Zwölf verbindliche Rahmenthemen in festgelegter Reihenfolge, ohne Zuordnung zu einzelnen Jahrgängen. Codes = Nummern der Rahmenthemen bzw. Abschnitte; wo der Plan keine Unternummern hat, ist die Gliederung eigen.",
+        "en": "Twelve compulsory themes in a fixed order, not assigned to individual grades. Codes are the theme and section numbers; where the curriculum has no sub-numbers the breakdown is our own."
+      }
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.bildung.bremen.de",
+      "units": [
+        {
+          "code": "EF",
+          "title": {
+            "de": "Bau und Leistung von Zellen",
+            "en": "Structure and functions of cells"
+          },
+          "summary": {
+            "de": "Zellbiologie, Stoffwechsel und Genetik in der Einführungsphase.",
+            "en": "Cell biology, metabolism and genetics in the introductory phase."
+          },
+          "parts": [
+            {
+              "code": "EF.1",
+              "title": {
+                "de": "Cytologische Grundlagen",
+                "en": "Basics of cytology"
+              },
+              "summary": {
+                "de": "Organisationsebenen, mikroskopische Präparate, elektronenmikroskopischer Zellbau, Differenzierung, Pro- und Eukaryoten.",
+                "en": "Levels of organisation, microscope slides, cell ultrastructure, differentiation, prokaryotes and eukaryotes."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "EF.2",
+              "title": {
+                "de": "Makromoleküle",
+                "en": "Macromolecules"
+              },
+              "summary": {
+                "de": "Aufbau von Kohlenhydraten, Lipiden und Proteinen, Nachweise und Bedeutung für die Zelle.",
+                "en": "Structure of carbohydrates, lipids and proteins, tests and their importance for the cell."
+              },
+              "simulations": [],
+              "luecke": "Ernährung und Nährstoffe"
+            },
+            {
+              "code": "EF.3",
+              "title": {
+                "de": "Biomembran und Stofftransport",
+                "en": "Biomembrane and transport"
+              },
+              "summary": {
+                "de": "Kompartimentierung, Membranmodelle, Transportarten, Plasmolyse, ATP.",
+                "en": "Compartments, membrane models, types of transport, plasmolysis, ATP."
+              },
+              "simulations": [
+                "osmose"
+              ]
+            },
+            {
+              "code": "EF.4",
+              "title": {
+                "de": "Enzyme",
+                "en": "Enzymes"
+              },
+              "summary": {
+                "de": "Enzyme als Biokatalysatoren, Einflussfaktoren, Hemmung und Regulation.",
+                "en": "Enzymes as biocatalysts, influencing factors, inhibition and regulation."
+              },
+              "simulations": [
+                "enzyme"
+              ]
+            },
+            {
+              "code": "EF.5",
+              "title": {
+                "de": "Fotosynthese und Zellatmung",
+                "en": "Photosynthesis and respiration"
+              },
+              "summary": {
+                "de": "Feinbau von Chloroplast und Mitochondrium, abiotische Einflüsse, Stoff- und Energiebilanzen.",
+                "en": "Fine structure of chloroplast and mitochondrion, abiotic influences, material and energy balances."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "EF.6",
+              "title": {
+                "de": "DNA, Zellteilung und Vererbung",
+                "en": "DNA, cell division and inheritance"
+              },
+              "summary": {
+                "de": "Zellkern, DNA und Replikation, Mitose, Meiose mit Chromosomenfehlern, Mendelsche Regeln.",
+                "en": "Nucleus, DNA and replication, mitosis, meiosis with chromosome errors, Mendel's laws."
+              },
+              "simulations": [
+                "dna-replikation",
+                "mitose",
+                "meiose",
+                "mendel"
+              ]
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Einführungsphase (Jahrgang 10) mit dem Inhaltsbereich „Bau und Leistung von Zellen“. Codes EF, EF.1 usw. sind eigene Codes.",
+        "en": "Introductory phase (grade 10) with the content area “Structure and functions of cells”. Codes EF, EF.1 etc. are our own."
+      }
+    },
+    {
+      "grade": 11,
+      "toGrade": 12,
+      "sourceUrl": "https://www.bildung.bremen.de",
+      "units": [
+        {
+          "code": "Q1",
+          "title": {
+            "de": "Stoffwechsel I und Informationsverarbeitung in Lebewesen",
+            "en": "Metabolism I and information processing in organisms"
+          },
+          "summary": {
+            "de": "Energiestoffwechsel und Nervensystem.",
+            "en": "Energy metabolism and nervous system."
+          },
+          "parts": [
+            {
+              "code": "Q1.1",
+              "title": {
+                "de": "Redoxreaktionen, ATP-Bildung und Zellatmung",
+                "en": "Redox reactions, ATP synthesis and respiration"
+              },
+              "summary": {
+                "de": "Chemiosmose, Elektronentransportkette, Teilschritte und Bilanz der Zellatmung. Im Leistungskurs zusätzlich: Modell der Atmungskette, Gärungen.",
+                "en": "Chemiosmosis, electron transport chain, stages and balance of respiration. Advanced course additionally: model of the respiratory chain, fermentation."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            },
+            {
+              "code": "Q1.2",
+              "title": {
+                "de": "Nervenzellen und Potenziale",
+                "en": "Nerve cells and potentials"
+              },
+              "summary": {
+                "de": "Ruhe- und Aktionspotenzial, Ionenkanäle, Erregungsleitung und Potenzialmessung.",
+                "en": "Resting and action potential, ion channels, conduction and measuring potentials."
+              },
+              "simulations": [
+                "aktionspotenzial"
+              ]
+            },
+            {
+              "code": "Q1.3",
+              "title": {
+                "de": "Synapsen",
+                "en": "Synapses"
+              },
+              "summary": {
+                "de": "Erregende und neuromuskuläre Synapse, Wirkung von Stoffen und Giften. Im Leistungskurs zusätzlich: hemmende Synapse und Verrechnung.",
+                "en": "Excitatory and neuromuscular synapse, effects of substances and toxins. Advanced course additionally: inhibitory synapse and integration."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "Q1.4",
+              "title": {
+                "de": "Sinne, Lernen und Hormone (Leistungskurs)",
+                "en": "Senses, learning and hormones (advanced course)"
+              },
+              "summary": {
+                "de": "Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, neuronale Plastizität, Störungen, Hormonwirkung und Tracer-Methode.",
+                "en": "Advanced course only: sensory cells and receptor potential, neuronal plasticity, disorders, hormone action and the tracer method."
+              },
+              "simulations": [
+                "blutzucker"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "Q2",
+          "title": {
+            "de": "Stoffwechsel II und Lebewesen in ihrer Umwelt",
+            "en": "Metabolism II and organisms in their environment"
+          },
+          "summary": {
+            "de": "Ökologie und Fotosynthese.",
+            "en": "Ecology and photosynthesis."
+          },
+          "parts": [
+            {
+              "code": "Q2.1",
+              "title": {
+                "de": "Abiotische Faktoren",
+                "en": "Abiotic factors"
+              },
+              "summary": {
+                "de": "Biotop und Biozönose, Toleranzkurven und ökologische Potenz.",
+                "en": "Biotope and biocoenosis, tolerance curves and ecological potency."
+              },
+              "simulations": [
+                "oekologische-nische"
+              ]
+            },
+            {
+              "code": "Q2.2",
+              "title": {
+                "de": "Fotosynthese",
+                "en": "Photosynthesis"
+              },
+              "summary": {
+                "de": "Blattaufbau, Absorptions- und Wirkungsspektrum, Chromatografie, Licht- und Calvin-Reaktionen. Im Leistungskurs zusätzlich: energetisches Modell der Lichtreaktionen, C4-Pflanzen.",
+                "en": "Leaf structure, absorption and action spectrum, chromatography, light reactions and Calvin cycle. Advanced course additionally: energy model of the light reactions, C4 plants."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "Q2.3",
+              "title": {
+                "de": "Beziehungen zwischen Arten und Populationen",
+                "en": "Relationships between species and populations"
+              },
+              "summary": {
+                "de": "Konkurrenz, Parasitismus, Symbiose, Räuber und Beute, ökologische Nische, Populationswachstum. Im Leistungskurs zusätzlich: r- und K-Strategien.",
+                "en": "Competition, parasitism, symbiosis, predator and prey, ecological niche, population growth. Advanced course additionally: r and K strategies."
+              },
+              "simulations": [
+                "raeuber-beute",
+                "oekologische-nische"
+              ]
+            },
+            {
+              "code": "Q2.4",
+              "title": {
+                "de": "Stoffkreisläufe und Freilandarbeit",
+                "en": "Material cycles and fieldwork"
+              },
+              "summary": {
+                "de": "Kohlenstoffkreislauf, Energiefluss, Nahrungsnetz und Arterfassung. Im Leistungskurs zusätzlich: Stickstoffkreislauf, quantitative Erfassung.",
+                "en": "Carbon cycle, energy flow, food web and species surveys. Advanced course additionally: nitrogen cycle, quantitative surveys."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "Q2.5",
+              "title": {
+                "de": "Eingriffe des Menschen und Nachhaltigkeit",
+                "en": "Human impact and sustainability"
+              },
+              "summary": {
+                "de": "Treibhauseffekt, Ökosystemmanagement und Biodiversität. Im Leistungskurs zusätzlich: hormonartig wirkende Stoffe, ökologischer Fußabdruck.",
+                "en": "Greenhouse effect, ecosystem management and biodiversity. Advanced course additionally: hormone-like substances, ecological footprint."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            }
+          ]
+        },
+        {
+          "code": "Q3",
+          "title": {
+            "de": "Molekulargenetische Grundlagen des Lebens",
+            "en": "Molecular genetic basis of life"
+          },
+          "summary": {
+            "de": "Erbinformation, Regulation und Anwendungen.",
+            "en": "Genetic information, regulation and applications."
+          },
+          "parts": [
+            {
+              "code": "Q3.1",
+              "title": {
+                "de": "DNA und Replikation",
+                "en": "DNA and replication"
+              },
+              "summary": {
+                "de": "Bau von DNA und RNA, semikonservative Replikation und klassische Experimente dazu.",
+                "en": "Structure of DNA and RNA, semiconservative replication and the classic experiments."
+              },
+              "simulations": [
+                "dna-replikation"
+              ]
+            },
+            {
+              "code": "Q3.2",
+              "title": {
+                "de": "Proteinbiosynthese und Genmutationen",
+                "en": "Protein synthesis and gene mutations"
+              },
+              "summary": {
+                "de": "Transkription und Translation bei Pro- und Eukaryoten, Genwirkkette, Mutationstypen.",
+                "en": "Transcription and translation in prokaryotes and eukaryotes, gene-action chain, types of mutation."
+              },
+              "simulations": [
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "Q3.3",
+              "title": {
+                "de": "Genregulation, Epigenetik und Krebs",
+                "en": "Gene regulation, epigenetics and cancer"
+              },
+              "summary": {
+                "de": "Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: Histonmodifikation, Krebsgene, RNA-Interferenz.",
+                "en": "Transcription factors and methylation in eukaryotes. Advanced course additionally: histone modification, cancer genes, RNA interference."
+              },
+              "simulations": [
+                "genregulation"
+              ]
+            },
+            {
+              "code": "Q3.4",
+              "title": {
+                "de": "Genetik menschlicher Erkrankungen",
+                "en": "Genetics of human diseases"
+              },
+              "summary": {
+                "de": "Stammbäume, Gentests, Beratung, vorgeburtliche Diagnostik und Gentherapie.",
+                "en": "Pedigrees, genetic tests, counselling, prenatal diagnosis and gene therapy."
+              },
+              "simulations": [],
+              "luecke": "Humangenetik und Stammbaum"
+            },
+            {
+              "code": "Q3.5",
+              "title": {
+                "de": "Gentechnik (Leistungskurs)",
+                "en": "Genetic engineering (advanced course)"
+              },
+              "summary": {
+                "de": "Nur im Leistungskurs: PCR und Gelelektrophorese, Veränderung und Einbau von DNA, transgene Organismen.",
+                "en": "Advanced course only: PCR and gel electrophoresis, modifying and inserting DNA, transgenic organisms."
+              },
+              "simulations": [
+                "gentechnik"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "Q4",
+          "title": {
+            "de": "Evolutive Entstehung und Entwicklung der Vielfalt des Lebens",
+            "en": "Evolutionary origin and development of the diversity of life"
+          },
+          "summary": {
+            "de": "Evolution.",
+            "en": "Evolution."
+          },
+          "parts": [
+            {
+              "code": "Q4.1",
+              "title": {
+                "de": "Stammbäume und Belege",
+                "en": "Phylogenetic trees and evidence"
+              },
+              "summary": {
+                "de": "Ursprüngliche und abgeleitete Merkmale, molekularbiologische Homologien.",
+                "en": "Ancestral and derived characters, molecular homologies."
+              },
+              "simulations": [
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "Q4.2",
+              "title": {
+                "de": "Evolutionsfaktoren und Artbildung",
+                "en": "Evolutionary factors and speciation"
+              },
+              "summary": {
+                "de": "Mutation, Rekombination, Selektion, Isolation, Drift, Artbegriff, Artbildung und Koevolution; synthetische Theorie.",
+                "en": "Mutation, recombination, selection, isolation, drift, species concept, speciation and coevolution; modern synthesis."
+              },
+              "simulations": [
+                "selektion",
+                "artbildung"
+              ]
+            },
+            {
+              "code": "Q4.3",
+              "title": {
+                "de": "Verhalten, Fitness und Primaten",
+                "en": "Behaviour, fitness and primates"
+              },
+              "summary": {
+                "de": "Anpassungswert von Verhalten und Kosten-Nutzen-Analyse. Im Leistungskurs zusätzlich: Sozialverhalten der Primaten.",
+                "en": "Adaptive value of behaviour and cost-benefit analysis. Advanced course additionally: social behaviour of primates."
+              },
+              "simulations": [],
+              "luecke": "Verhalten"
+            },
+            {
+              "code": "Q4.4",
+              "title": {
+                "de": "Evolution des Menschen (Leistungskurs)",
+                "en": "Human evolution (advanced course)"
+              },
+              "summary": {
+                "de": "Nur im Leistungskurs: Fossilgeschichte, Ausbreitung des Homo sapiens und kulturelle Evolution.",
+                "en": "Advanced course only: fossil record, spread of Homo sapiens and cultural evolution."
+              },
+              "simulations": [],
+              "luecke": "Evolution des Menschen"
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Vier Themenblöcke der Qualifikationsphase; ihre Aufteilung ist laut Plan eine Anregung, darum keine Zuordnung zu 11 oder 12. Codes Q1–Q4 sind eigene Codes und keine Kurshalbjahre. Grund- und Leistungskurs in einem Eintrag; „Leistungskurs“ entspricht dem erhöhten Anforderungsniveau.",
+        "en": "Four topic blocks of the qualification phase; the curriculum offers this division as a suggestion, so nothing is assigned to grade 11 or 12. Codes Q1–Q4 are our own and not half-years. Basic and advanced course in one entry; “advanced course” means the higher level of requirement."
+      }
+    }
+  ]
+}

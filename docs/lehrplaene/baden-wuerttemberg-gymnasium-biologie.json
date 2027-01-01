@@ -1,0 +1,1023 @@
+{
+  "id": "baden-wuerttemberg-gymnasium-biologie",
+  "subject": "biologie",
+  "slug": {
+    "de": "baden-wuerttemberg-gymnasium",
+    "en": "baden-wuerttemberg-gymnasium"
+  },
+  "state": {
+    "de": "Baden-Württemberg",
+    "en": "Baden-Württemberg"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Bildungsplan 2016",
+  "grades": [
+    {
+      "grade": 5,
+      "toGrade": 6,
+      "sourceUrl": "https://www.bildungsplaene-bw.de",
+      "units": [
+        {
+          "code": "3.1.1",
+          "title": {
+            "de": "Denk- und Arbeitsweisen der Naturwissenschaften und der Technik (biologischer Anteil)",
+            "en": "Ways of thinking and working in science and technology (biological part)"
+          },
+          "summary": {
+            "de": "Arbeitsgeräte nutzen, beobachten und experimentieren, Wirbellose untersuchen, Pflanzen bestimmen und archivieren, Modelle kritisch betrachten.",
+            "en": "Using lab equipment, observing and experimenting, examining invertebrates, identifying and archiving plants, and judging models critically."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "3.1.2",
+          "title": {
+            "de": "Materialien trennen – Umwelt schützen: Recycling in der Natur",
+            "en": "Separating materials and protecting the environment: recycling in nature"
+          },
+          "summary": {
+            "de": "Wie Laub und andere Reste in der Natur durch Destruenten abgebaut werden; ein Destruent wird näher untersucht.",
+            "en": "How leaf litter and other remains are broken down by decomposers; one decomposer is examined more closely."
+          },
+          "simulations": [
+            "nahrungsnetz"
+          ]
+        },
+        {
+          "code": "3.1.3",
+          "title": {
+            "de": "Wasser – ein lebenswichtiger Stoff: Fische",
+            "en": "Water, a vital substance: fish"
+          },
+          "summary": {
+            "de": "Bedeutung des Wassers für Lebewesen und die Merkmale der Fische als Angepasstheit an Atmen, Schwimmen und Schweben.",
+            "en": "Why water matters for living things, and the features of fish as adaptations for breathing, swimming and buoyancy."
+          },
+          "simulations": [],
+          "luecke": "Angepasstheit an den Lebensraum"
+        },
+        {
+          "code": "3.1.4",
+          "title": {
+            "de": "Energie effizient nutzen (biologischer Anteil)",
+            "en": "Using energy efficiently (biological part)"
+          },
+          "summary": {
+            "de": "Energie in Natur und Nutzpflanzen sowie Angepasstheiten von Tieren.",
+            "en": "Energy in nature and crop plants, and adaptations of animals."
+          },
+          "parts": [
+            {
+              "code": "3.1.4.1",
+              "title": {
+                "de": "Energieübertragung und Nutzpflanzen",
+                "en": "Energy transfer and crop plants"
+              },
+              "summary": {
+                "de": "Energieketten von der Sonne über Pflanzen zum Menschen und die Bedeutung von Nutzpflanzen als Energiequelle.",
+                "en": "Energy chains from the sun via plants to humans, and crop plants as a source of energy."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "3.1.4.2",
+              "title": {
+                "de": "Überwinterung und energiesparende Fortbewegung",
+                "en": "Overwintering and energy-saving locomotion"
+              },
+              "summary": {
+                "de": "Wie Tiere durch das Jahr kommen (Winterschlaf, Kältestarre, Vogelzug) und wie Körperform und Skelett beim Schwimmen und Fliegen Energie sparen.",
+                "en": "How animals get through the year (hibernation, torpor, migration) and how body shape and skeleton save energy in swimming and flying."
+              },
+              "simulations": [],
+              "luecke": "Angepasstheit an den Lebensraum"
+            }
+          ]
+        },
+        {
+          "code": "3.1.5",
+          "title": {
+            "de": "Wirbeltiere",
+            "en": "Vertebrates"
+          },
+          "summary": {
+            "de": "Kennzeichen des Lebendigen, Säugetiere, Tierhaltung und die Wirbeltiergruppen.",
+            "en": "Characteristics of life, mammals, animal husbandry and the vertebrate groups."
+          },
+          "parts": [
+            {
+              "code": "3.1.5.1",
+              "title": {
+                "de": "Kennzeichen der Lebewesen",
+                "en": "Characteristics of living things"
+              },
+              "summary": {
+                "de": "Lebewesen an gemeinsamen Merkmalen erkennen und von Unbelebtem abgrenzen.",
+                "en": "Recognising living things by shared characteristics and distinguishing them from non-living objects."
+              },
+              "simulations": [],
+              "luecke": "Kennzeichen des Lebendigen"
+            },
+            {
+              "code": "3.1.5.2",
+              "title": {
+                "de": "Haus- und Nutztiere",
+                "en": "Pets and farm animals"
+              },
+              "summary": {
+                "de": "Körperbau und Lebensweise von Säugetieren in menschlicher Obhut vergleichen und Haltungsbedingungen bewerten.",
+                "en": "Comparing body structure and way of life of domestic mammals and judging how they are kept."
+              },
+              "simulations": [],
+              "luecke": "Haustiere und Abstammung"
+            },
+            {
+              "code": "3.1.5.3",
+              "title": {
+                "de": "Heimische Säugetiere und Einfluss des Menschen",
+                "en": "Native mammals and human influence"
+              },
+              "summary": {
+                "de": "Körperbau heimischer Säugetiere als Angepasstheit erklären und veränderte Lebensweisen, etwa bei Kulturfolgern, bewerten.",
+                "en": "Explaining the body structure of native mammals as adaptation and assessing changed ways of life, e.g. of species living near humans."
+              },
+              "simulations": [],
+              "luecke": "Angepasstheit an den Lebensraum"
+            },
+            {
+              "code": "3.1.5.4",
+              "title": {
+                "de": "Wirbeltierklassen, Fortpflanzung und Amphibienschutz",
+                "en": "Vertebrate classes, reproduction and amphibian protection"
+              },
+              "summary": {
+                "de": "Die fünf Wirbeltiergruppen nach Merkmalen ordnen, Fortpflanzung und Jungentypen vergleichen, Gefährdung und Schutz der Amphibien.",
+                "en": "Sorting the five vertebrate groups by features, comparing reproduction and types of young, threats to amphibians and their protection."
+              },
+              "simulations": [],
+              "luecke": "Wirbeltierklassen"
+            }
+          ]
+        },
+        {
+          "code": "3.1.6",
+          "title": {
+            "de": "Entwicklung des Menschen",
+            "en": "Human development"
+          },
+          "summary": {
+            "de": "Geschlechtsorgane, Veränderungen in der Pubertät, Menstruationszyklus, Zeugung, Schwangerschaft, Geburt und Intimhygiene.",
+            "en": "Reproductive organs, changes during puberty, the menstrual cycle, conception, pregnancy, birth and intimate hygiene."
+          },
+          "simulations": [],
+          "luecke": "Pubertät und Fortpflanzung"
+        },
+        {
+          "code": "3.1.7",
+          "title": {
+            "de": "Wirbellose",
+            "en": "Invertebrates"
+          },
+          "summary": {
+            "de": "Gruppen der Wirbellosen und die Insekten als Beispiel.",
+            "en": "Groups of invertebrates with insects as an example."
+          },
+          "parts": [
+            {
+              "code": "3.1.7.1",
+              "title": {
+                "de": "Vielfalt der Wirbellosen",
+                "en": "Diversity of invertebrates"
+              },
+              "summary": {
+                "de": "Heimische Wirbellose nennen und begründet Gruppen zuordnen.",
+                "en": "Naming native invertebrates and assigning them to groups with reasons."
+              },
+              "simulations": [],
+              "luecke": "Bestimmen und Ordnen"
+            },
+            {
+              "code": "3.1.7.2",
+              "title": {
+                "de": "Insekten",
+                "en": "Insects"
+              },
+              "summary": {
+                "de": "Körperbau im Vergleich zu Wirbeltieren, vollständige und unvollständige Verwandlung, Angepasstheiten und die Beziehung zu Blütenpflanzen.",
+                "en": "Body structure compared with vertebrates, complete and incomplete metamorphosis, adaptations and the relationship with flowering plants."
+              },
+              "simulations": [],
+              "luecke": "Insekten"
+            }
+          ]
+        },
+        {
+          "code": "3.1.8",
+          "title": {
+            "de": "Pflanzen",
+            "en": "Plants"
+          },
+          "summary": {
+            "de": "Bau, Keimung, Fortpflanzung und Vielfalt der Blütenpflanzen.",
+            "en": "Structure, germination, reproduction and diversity of flowering plants."
+          },
+          "parts": [
+            {
+              "code": "3.1.8.1",
+              "title": {
+                "de": "Blütenpflanzen: Organe, Keimung und Fortpflanzung",
+                "en": "Flowering plants: organs, germination and reproduction"
+              },
+              "summary": {
+                "de": "Organe und Blütenbau, Keimungsversuche, Bestäubung, Befruchtung, Fruchtbildung, Samenausbreitung und ungeschlechtliche Vermehrung.",
+                "en": "Organs and flower structure, germination experiments, pollination, fertilisation, fruit formation, seed dispersal and asexual reproduction."
+              },
+              "simulations": [
+                "bluetenpflanzen"
+              ]
+            },
+            {
+              "code": "3.1.8.2",
+              "title": {
+                "de": "Pflanzenfamilien und Bäume bestimmen",
+                "en": "Identifying plant families and trees"
+              },
+              "summary": {
+                "de": "Vertreter von Pflanzenfamilien am Blütenbau erkennen und heimische Laub- und Nadelbäume bestimmen.",
+                "en": "Recognising members of plant families by flower structure and identifying native broadleaf and coniferous trees."
+              },
+              "simulations": [],
+              "luecke": "Bestimmen und Ordnen"
+            }
+          ]
+        },
+        {
+          "code": "3.1.9",
+          "title": {
+            "de": "Ökologie",
+            "en": "Ecology"
+          },
+          "summary": {
+            "de": "Organismen eines Lebensraums bestimmen und jahreszeitliche Veränderungen mit Umweltfaktoren erklären.",
+            "en": "Identifying organisms of a habitat and explaining seasonal changes with environmental factors."
+          },
+          "simulations": [],
+          "luecke": "Bestimmen und Ordnen"
+        }
+      ],
+      "note": {
+        "de": "BNT 5/6 ist ein Fächerverbund; erfasst sind nur die Lernbereiche mit biologischem Inhalt (Zeilen unterhalb der Bereiche sind eigene Gliederung). Grundlage ist der Bildungsplan 2016; der neue G9-Bildungsplan ist noch nicht berücksichtigt. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "BNT 5/6 is a combined subject; only areas with biological content are captured (subdivisions are our own). Based on the 2016 curriculum; the new nine-year (G9) curriculum is not yet included. Draft, please check against the curriculum."
+      }
+    },
+    {
+      "grade": 7,
+      "toGrade": 8,
+      "sourceUrl": "https://www.bildungsplaene-bw.de",
+      "units": [
+        {
+          "code": "3.2.1",
+          "title": {
+            "de": "Zelle und Stoffwechsel",
+            "en": "Cells and metabolism"
+          },
+          "summary": {
+            "de": "Zellen, Gewebe und die Stoffwechselprozesse der Pflanzen und Tiere.",
+            "en": "Cells, tissues and metabolic processes of plants and animals."
+          },
+          "parts": [
+            {
+              "code": "3.2.1.1",
+              "title": {
+                "de": "Zellen, Zellteilung und Organe",
+                "en": "Cells, cell division and organs"
+              },
+              "summary": {
+                "de": "Tier- und Pflanzenzellen mikroskopieren, Zellbestandteile, Zellteilung und Wachstum, Gewebe im Laubblatt.",
+                "en": "Examining animal and plant cells under the microscope, cell components, cell division and growth, tissues of a leaf."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "3.2.1.2",
+              "title": {
+                "de": "Fotosynthese und Zellatmung",
+                "en": "Photosynthesis and cellular respiration"
+              },
+              "summary": {
+                "de": "Versuche zur Fotosynthese; beide Prozesse als Wortgleichungen und ihre Bedeutung.",
+                "en": "Photosynthesis experiments; both processes as word equations and their importance."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3.2.2",
+          "title": {
+            "de": "Humanbiologie",
+            "en": "Human biology"
+          },
+          "summary": {
+            "de": "Bau und Funktion des menschlichen Körpers und Gesundheit.",
+            "en": "Structure and function of the human body, and health."
+          },
+          "parts": [
+            {
+              "code": "3.2.2.1",
+              "title": {
+                "de": "Ernährung und Verdauung",
+                "en": "Nutrition and digestion"
+              },
+              "summary": {
+                "de": "Nährstoffe, Energiebedarf, gesunde Ernährung, Essstörungen, Verdauungsorgane und Enzyme.",
+                "en": "Nutrients, energy requirements, healthy eating, eating disorders, digestive organs and enzymes."
+              },
+              "simulations": [
+                "verdauung",
+                "enzyme"
+              ]
+            },
+            {
+              "code": "3.2.2.2",
+              "title": {
+                "de": "Atmung, Blut und Kreislaufsystem",
+                "en": "Breathing, blood and circulatory system"
+              },
+              "summary": {
+                "de": "Weg der Atemluft, Blutbestandteile, Herz und Kreislauf, Messungen unter Belastung und Gefahren des Rauchens.",
+                "en": "Path of inhaled air, blood components, heart and circulation, measurements during exercise and the dangers of smoking."
+              },
+              "simulations": [
+                "atmung",
+                "herz-kreislauf"
+              ]
+            },
+            {
+              "code": "3.2.2.3",
+              "title": {
+                "de": "Fortpflanzung und Entwicklung",
+                "en": "Reproduction and development"
+              },
+              "summary": {
+                "de": "Befruchtung, Schwangerschaft, Verhütung, Schutz vor sexuell übertragbaren Infektionen, sexuelle Vielfalt und Partnerschaft.",
+                "en": "Fertilisation, pregnancy, contraception, protection against sexually transmitted infections, sexual diversity and partnership."
+              },
+              "simulations": [],
+              "luecke": "Schwangerschaft"
+            },
+            {
+              "code": "3.2.2.4.1",
+              "title": {
+                "de": "Informationssysteme: Sinne und Auge",
+                "en": "Information systems: senses and the eye"
+              },
+              "summary": {
+                "de": "Reiz-Reaktions-Schema, Sinnesorgane und Sinneszellen, Bau des Auges, Akkommodation, Fehlsichtigkeit und Schutz.",
+                "en": "Stimulus-response chain, sense organs and sensory cells, structure of the eye, accommodation, vision defects and protection."
+              },
+              "simulations": [
+                "auge"
+              ]
+            },
+            {
+              "code": "3.2.2.4.2",
+              "title": {
+                "de": "Informationssysteme: Hormone, Blutzucker und Stress",
+                "en": "Information systems: hormones, blood sugar and stress"
+              },
+              "summary": {
+                "de": "Hormone als Botenstoffe, Regelung des Blutzuckers, Diabetes sowie Stressreaktion und Stressbewältigung.",
+                "en": "Hormones as messengers, blood sugar regulation, diabetes, the stress response and coping with stress."
+              },
+              "simulations": [
+                "blutzucker"
+              ]
+            },
+            {
+              "code": "3.2.2.4.3",
+              "title": {
+                "de": "Informationssysteme: Sucht",
+                "en": "Information systems: addiction"
+              },
+              "summary": {
+                "de": "Wie Sucht durch Stoffe oder Verhalten entsteht.",
+                "en": "How addiction to substances or behaviours develops."
+              },
+              "simulations": [],
+              "luecke": "Sucht"
+            },
+            {
+              "code": "3.2.2.5",
+              "title": {
+                "de": "Immunbiologie",
+                "en": "Immunology"
+              },
+              "summary": {
+                "de": "Bakterien und Viren, Verlauf einer Infektion, angeborene und erworbene Abwehr sowie aktive und passive Immunisierung.",
+                "en": "Bacteria and viruses, course of an infection, innate and acquired defence, active and passive immunisation."
+              },
+              "simulations": [
+                "immunsystem"
+              ]
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Unterbereiche ohne Plannummer sind eigene Gliederung; die Informationssysteme (Plan 3.2.2.4) sind in drei Zeilen 3.2.2.4.1–3.2.2.4.3 aufgeteilt. Grundlage ist der Bildungsplan 2016; der neue G9-Bildungsplan ist noch nicht berücksichtigt.",
+        "en": "Subdivisions without curriculum numbers are our own; information systems (plan 3.2.2.4) are split into three rows 3.2.2.4.1–3.2.2.4.3. Based on the 2016 curriculum; the new nine-year (G9) curriculum is not yet included."
+      }
+    },
+    {
+      "grade": 9,
+      "toGrade": 10,
+      "sourceUrl": "https://www.bildungsplaene-bw.de",
+      "units": [
+        {
+          "code": "3.3.1",
+          "title": {
+            "de": "Evolution",
+            "en": "Evolution"
+          },
+          "summary": {
+            "de": "Entwicklung des Lebens am Beispiel der Wirbeltiere und des Menschen.",
+            "en": "The development of life using vertebrates and humans."
+          },
+          "parts": [
+            {
+              "code": "3.3.1.1",
+              "title": {
+                "de": "Belege für Verwandtschaft",
+                "en": "Evidence for common descent"
+              },
+              "summary": {
+                "de": "Homologie, rudimentäre Organe, Fossilien und Mosaikformen; Angepasstheiten stammesgeschichtlich erklären.",
+                "en": "Homology, vestigial organs, fossils and transitional forms; explaining adaptations through evolutionary history."
+              },
+              "simulations": [
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "3.3.1.2",
+              "title": {
+                "de": "Darwins Evolutionstheorie",
+                "en": "Darwin’s theory of evolution"
+              },
+              "summary": {
+                "de": "Variation, Überproduktion, Konkurrenz, natürliche Auslese und Anpassung.",
+                "en": "Variation, overproduction, competition, natural selection and adaptation."
+              },
+              "simulations": [
+                "selektion"
+              ]
+            },
+            {
+              "code": "3.3.1.3",
+              "title": {
+                "de": "Evolution des Menschen",
+                "en": "Human evolution"
+              },
+              "summary": {
+                "de": "Der Weg zum modernen Menschen anhand ausgewählter Fossilfunde.",
+                "en": "The path to modern humans based on selected fossil finds."
+              },
+              "simulations": [],
+              "luecke": "Evolution des Menschen"
+            }
+          ]
+        },
+        {
+          "code": "3.3.2",
+          "title": {
+            "de": "Genetik",
+            "en": "Genetics"
+          },
+          "summary": {
+            "de": "Erbinformation, Zellteilungen, Vererbung und Gentechnik.",
+            "en": "Genetic information, cell divisions, inheritance and genetic engineering."
+          },
+          "parts": [
+            {
+              "code": "3.3.2.1",
+              "title": {
+                "de": "Chromosomen und Mitose",
+                "en": "Chromosomes and mitosis"
+              },
+              "summary": {
+                "de": "Chromosomen als Träger der Erbinformation, Zellzyklus und Mitose.",
+                "en": "Chromosomes as carriers of genetic information, cell cycle and mitosis."
+              },
+              "simulations": [
+                "mitose"
+              ]
+            },
+            {
+              "code": "3.3.2.2",
+              "title": {
+                "de": "Struktur der DNA",
+                "en": "Structure of DNA"
+              },
+              "summary": {
+                "de": "Einfaches DNA-Modell: Speichern, Verdoppeln und Verändern der Information.",
+                "en": "A simple DNA model: storing, copying and changing information."
+              },
+              "simulations": [
+                "dna-replikation"
+              ]
+            },
+            {
+              "code": "3.3.2.3",
+              "title": {
+                "de": "Meiose und Geschlechtsbestimmung",
+                "en": "Meiosis and sex determination"
+              },
+              "summary": {
+                "de": "Ablauf und Bedeutung der Meiose, Vergleich mit der Mitose und Geschlechtschromosomen.",
+                "en": "Process and significance of meiosis, comparison with mitosis, sex chromosomes."
+              },
+              "simulations": [
+                "meiose"
+              ]
+            },
+            {
+              "code": "3.3.2.4",
+              "title": {
+                "de": "Erbgänge, Stammbäume und Beratung",
+                "en": "Inheritance patterns, pedigrees and counselling"
+              },
+              "summary": {
+                "de": "Dominant-rezessive, autosomale und gonosomale Erbgänge, Stammbaumanalyse, genetische Beratung.",
+                "en": "Dominant-recessive, autosomal and sex-linked inheritance, pedigree analysis, genetic counselling."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "3.3.2.5",
+              "title": {
+                "de": "Mutationen",
+                "en": "Mutations"
+              },
+              "summary": {
+                "de": "Veränderungen der Erbinformation und ihre Folgen an Beispielen wie Trisomie 21.",
+                "en": "Changes in genetic information and their consequences, e.g. trisomy 21."
+              },
+              "simulations": [
+                "meiose"
+              ]
+            },
+            {
+              "code": "3.3.2.6",
+              "title": {
+                "de": "Einsatz der Gentechnik",
+                "en": "Uses of genetic engineering"
+              },
+              "summary": {
+                "de": "Anwendungen etwa in Landwirtschaft, Medikamentenherstellung und Tierzucht beurteilen.",
+                "en": "Assessing applications, e.g. in agriculture, drug production and animal breeding."
+              },
+              "simulations": [],
+              "luecke": "Gentechnik Anwendungen"
+            }
+          ]
+        },
+        {
+          "code": "3.3.3",
+          "title": {
+            "de": "Ökologie",
+            "en": "Ecology"
+          },
+          "summary": {
+            "de": "Ökosysteme untersuchen und menschliche Eingriffe bewerten.",
+            "en": "Investigating ecosystems and assessing human impact."
+          },
+          "parts": [
+            {
+              "code": "3.3.3.1",
+              "title": {
+                "de": "Ökosysteme und Umweltfaktoren",
+                "en": "Ecosystems and environmental factors"
+              },
+              "summary": {
+                "de": "Biosphäre, Biotop und Biozönose, abiotische Faktoren messen, Zeigerarten und Angepasstheiten.",
+                "en": "Biosphere, biotope and community, measuring abiotic factors, indicator species and adaptations."
+              },
+              "simulations": [
+                "oekologische-nische"
+              ]
+            },
+            {
+              "code": "3.3.3.2",
+              "title": {
+                "de": "Nahrungsbeziehungen, Energie und Stoffkreisläufe",
+                "en": "Food relationships, energy and matter cycles"
+              },
+              "summary": {
+                "de": "Nahrungsnetze, Biomassepyramide, Energiefluss sowie Kohlenstoff- oder Stickstoffkreislauf.",
+                "en": "Food webs, biomass pyramid, energy flow, carbon or nitrogen cycle."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "3.3.3.3",
+              "title": {
+                "de": "Beziehungen zwischen Lebewesen",
+                "en": "Relationships between organisms"
+              },
+              "summary": {
+                "de": "Konkurrenz, Räuber-Beute-Beziehung, Parasitismus und Symbiose.",
+                "en": "Competition, predator-prey relationships, parasitism and symbiosis."
+              },
+              "simulations": [
+                "raeuber-beute",
+                "oekologische-nische"
+              ]
+            },
+            {
+              "code": "3.3.3.4",
+              "title": {
+                "de": "Nachhaltigkeit und Biodiversität",
+                "en": "Sustainability and biodiversity"
+              },
+              "summary": {
+                "de": "Neobiota, Artenschutz und nachhaltiges Handeln lokal und global.",
+                "en": "Invasive species, species conservation and sustainable action locally and globally."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Die Unterbereiche sind eigene Gliederung. Grundlage ist der Bildungsplan 2016; der neue G9-Bildungsplan ist noch nicht berücksichtigt.",
+        "en": "Subdivisions are our own. Based on the 2016 curriculum; the new nine-year (G9) curriculum is not yet included."
+      }
+    },
+    {
+      "grade": 11,
+      "toGrade": 12,
+      "sourceUrl": "https://www.bildungsplaene-bw.de",
+      "units": [
+        {
+          "code": "3.4.1",
+          "title": {
+            "de": "System Zelle (Basis- und Leistungsfach)",
+            "en": "The cell as a system (basic and advanced course)"
+          },
+          "summary": {
+            "de": "Zellorganellen, Kompartimentierung und Biomembran.",
+            "en": "Cell organelles, compartmentalisation and the biomembrane."
+          },
+          "parts": [
+            {
+              "code": "3.4.1.1",
+              "title": {
+                "de": "Zellorganellen und Zelltypen",
+                "en": "Organelles and cell types"
+              },
+              "summary": {
+                "de": "Aufbau und Aufgaben der Organellen, Zelle als offenes System, Pro- und Eukaryoten. Im Leistungsfach zusätzlich: Strukturen in elektronenmikroskopischen Bildern zuordnen.",
+                "en": "Structure and function of organelles, the cell as an open system, prokaryotes and eukaryotes. Advanced course also: identifying structures in electron micrographs."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "3.4.1.2",
+              "title": {
+                "de": "Biomembran und Stofftransport",
+                "en": "Biomembrane and transport"
+              },
+              "summary": {
+                "de": "Membranmodell, Osmose und Plasmolyse, aktiver und passiver Transport, Membranfluss. Im Leistungsfach zusätzlich: Membranmodelle anhand von Versuchsbefunden beurteilen.",
+                "en": "Membrane model, osmosis and plasmolysis, active and passive transport, membrane flow. Advanced course also: evaluating membrane models against experimental evidence."
+              },
+              "simulations": [
+                "osmose"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3.5.1.3",
+          "title": {
+            "de": "Stoffwechselprozesse (nur Leistungsfach)",
+            "en": "Metabolic processes (advanced course only)"
+          },
+          "summary": {
+            "de": "Fotosynthese und Zellatmung mit Summenformeln, Teilschritte in den Reaktionsräumen und ATP als Energieüberträger.",
+            "en": "Photosynthesis and respiration with molecular equations, partial steps in their compartments and ATP as energy carrier."
+          },
+          "simulations": [],
+          "luecke": "Zellatmung"
+        },
+        {
+          "code": "3.4.2",
+          "title": {
+            "de": "Biomoleküle und molekulare Genetik",
+            "en": "Biomolecules and molecular genetics"
+          },
+          "summary": {
+            "de": "Proteine, Enzyme und die Weitergabe der Erbinformation.",
+            "en": "Proteins, enzymes and the transmission of genetic information."
+          },
+          "parts": [
+            {
+              "code": "3.4.2.1",
+              "title": {
+                "de": "Proteine und Enzyme",
+                "en": "Proteins and enzymes"
+              },
+              "summary": {
+                "de": "Makromoleküle, Proteinstrukturen, aktives Zentrum, Einflüsse auf die Enzymaktivität, Hemmung und Regulation.",
+                "en": "Macromolecules, protein structures, active site, factors affecting enzyme activity, inhibition and regulation."
+              },
+              "simulations": [
+                "enzyme"
+              ]
+            },
+            {
+              "code": "3.4.2.2",
+              "title": {
+                "de": "DNA und Replikation",
+                "en": "DNA and replication"
+              },
+              "summary": {
+                "de": "Merkmale der Doppelhelix und Verdopplung der DNA. Im Leistungsfach zusätzlich: DNA selbst isolieren.",
+                "en": "Features of the double helix and DNA replication. Advanced course also: isolating DNA experimentally."
+              },
+              "simulations": [
+                "dna-replikation"
+              ]
+            },
+            {
+              "code": "3.4.2.3",
+              "title": {
+                "de": "Proteinbiosynthese und Mutationen",
+                "en": "Protein biosynthesis and mutations"
+              },
+              "summary": {
+                "de": "Transkription, Translation, genetischer Code und Folgen von Mutationen. Im Leistungsfach zusätzlich: Unterschiede bei Pro- und Eukaryoten und Wirkung von Antibiotika.",
+                "en": "Transcription, translation, the genetic code and effects of mutations. Advanced course also: differences between prokaryotes and eukaryotes and the action of antibiotics."
+              },
+              "simulations": [
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "3.4.2.4",
+              "title": {
+                "de": "Genregulation (nur Leistungsfach)",
+                "en": "Gene regulation (advanced course only)"
+              },
+              "summary": {
+                "de": "Differenzielle Genaktivität und Regulation bei Prokaryoten.",
+                "en": "Differential gene activity and regulation in prokaryotes."
+              },
+              "simulations": [
+                "genregulation"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "3.4.3",
+          "title": {
+            "de": "Nervensystem",
+            "en": "Nervous system"
+          },
+          "summary": {
+            "de": "Informationsverarbeitung durch Nervenzellen und Sinne.",
+            "en": "Information processing by nerve cells and senses."
+          },
+          "parts": [
+            {
+              "code": "3.4.3.1",
+              "title": {
+                "de": "Nervenzelle und Potenziale",
+                "en": "Neuron and potentials"
+              },
+              "summary": {
+                "de": "Bau des Motoneurons, Ruhe- und Aktionspotenzial. Im Leistungsfach zusätzlich: kontinuierliche und saltatorische Erregungsleitung.",
+                "en": "Structure of the motor neuron, resting and action potential. Advanced course also: continuous and saltatory conduction."
+              },
+              "simulations": [
+                "aktionspotenzial"
+              ]
+            },
+            {
+              "code": "3.4.3.2",
+              "title": {
+                "de": "Synapse",
+                "en": "Synapse"
+              },
+              "summary": {
+                "de": "Erregungsübertragung an der Synapse. Im Leistungsfach zusätzlich: Verrechnung erregender und hemmender Signale.",
+                "en": "Transmission at the synapse. Advanced course also: integration of excitatory and inhibitory signals."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "3.4.3.3",
+              "title": {
+                "de": "Sinneszelle und Wahrnehmung",
+                "en": "Sensory cell and perception"
+              },
+              "summary": {
+                "de": "Reizaufnahme und Transduktion sowie Entstehung der Wahrnehmung im Gehirn. Im Leistungsfach zusätzlich: Second-Messenger-Prinzip an der Lichtsinneszelle.",
+                "en": "Stimulus reception, transduction and how perception arises in the brain. Advanced course also: second messenger principle in photoreceptors."
+              },
+              "simulations": [],
+              "luecke": "Signaltransduktion Sinnesorgane"
+            }
+          ]
+        },
+        {
+          "code": "3.5.4.2",
+          "title": {
+            "de": "Hormonsystem (nur Leistungsfach)",
+            "en": "Hormone system (advanced course only)"
+          },
+          "summary": {
+            "de": "Hormonelle Regelung des Stoffwechsels und Wirkung über Rezeptoren in Membran oder Zellplasma.",
+            "en": "Hormonal control of metabolism and action via membrane or cytoplasmic receptors."
+          },
+          "simulations": [
+            "blutzucker"
+          ]
+        },
+        {
+          "code": "3.5.4.3",
+          "title": {
+            "de": "Immunsystem (nur Leistungsfach)",
+            "en": "Immune system (advanced course only)"
+          },
+          "summary": {
+            "de": "Humorale und zelluläre Abwehr, Vielfalt der Antikörper, MHC, Allergie und Transplantation, HIV mit ELISA-Test und Therapieansätzen.",
+            "en": "Humoral and cellular defence, antibody diversity, MHC, allergy and transplantation, HIV with ELISA test and therapies."
+          },
+          "simulations": [
+            "immunsystem"
+          ]
+        },
+        {
+          "code": "3.4.4",
+          "title": {
+            "de": "Molekularbiologische Verfahren und Gentechnik",
+            "en": "Molecular biology techniques and genetic engineering"
+          },
+          "summary": {
+            "de": "Werkzeuge der Molekularbiologie und ihre Anwendungen.",
+            "en": "Tools of molecular biology and their applications."
+          },
+          "parts": [
+            {
+              "code": "3.4.4.1",
+              "title": {
+                "de": "Werkzeuge, PCR und genetischer Fingerabdruck",
+                "en": "Tools, PCR and DNA profiling"
+              },
+              "summary": {
+                "de": "Restriktionsenzyme, Plasmide, PCR, Gelelektrophorese und Fingerabdruck. Im Leistungsfach zusätzlich: ein eigenes molekularbiologisches Experiment.",
+                "en": "Restriction enzymes, plasmids, PCR, gel electrophoresis and DNA profiling. Advanced course also: carrying out a molecular biology experiment."
+              },
+              "simulations": [
+                "gentechnik"
+              ]
+            },
+            {
+              "code": "3.4.4.2",
+              "title": {
+                "de": "Transgene Organismen und Bewertung",
+                "en": "Transgenic organisms and evaluation"
+              },
+              "summary": {
+                "de": "Genübertragung und Selektion, Chancen und Risiken in Medizin und Landwirtschaft. Im Basisfach auch moderne Therapieansätze.",
+                "en": "Gene transfer and selection, opportunities and risks in medicine and agriculture. Basic course also covers modern therapies."
+              },
+              "simulations": [],
+              "luecke": "Gentechnik Anwendungen"
+            }
+          ]
+        },
+        {
+          "code": "3.4.5",
+          "title": {
+            "de": "Reproduktionsbiologie",
+            "en": "Reproductive biology"
+          },
+          "summary": {
+            "de": "Geschlechtliche und ungeschlechtliche Fortpflanzung, Klonen, künstliche Befruchtung, Keimbahntherapie und Pränataldiagnostik bewerten. Im Leistungsfach zusätzlich: Präimplantationsdiagnostik und ein moderner Therapieansatz (etwa bei Krebs oder mit Stammzellen).",
+            "en": "Sexual and asexual reproduction; cloning, in-vitro fertilisation, germline therapy and prenatal diagnosis. Advanced course also: preimplantation diagnosis and a modern therapy (e.g. for cancer or with stem cells)."
+          },
+          "simulations": [],
+          "luecke": "Reproduktionsmedizin"
+        },
+        {
+          "code": "3.4.6",
+          "title": {
+            "de": "Evolution und Ökologie",
+            "en": "Evolution and ecology"
+          },
+          "summary": {
+            "de": "Synthetische Evolutionstheorie und Biodiversität.",
+            "en": "Synthetic theory of evolution and biodiversity."
+          },
+          "parts": [
+            {
+              "code": "3.4.6.1",
+              "title": {
+                "de": "Verwandtschaft und Stammbäume",
+                "en": "Relationships and phylogenetic trees"
+              },
+              "summary": {
+                "de": "Merkmale und DNA-Vergleiche für Stammbäume nutzen. Im Leistungsfach zusätzlich: Homologie und Analogie, Artenvielfalt nach Kriterien ordnen.",
+                "en": "Using morphology and DNA comparisons to build trees. Advanced course also: homology and analogy, ordering species diversity by criteria."
+              },
+              "simulations": [
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "3.4.6.2",
+              "title": {
+                "de": "Evolutionsfaktoren",
+                "en": "Factors of evolution"
+              },
+              "summary": {
+                "de": "Mutation, Rekombination, Selektion und Isolation wirken auf den Genpool. Im Leistungsfach zusätzlich: abiotische und biotische Selektionsfaktoren.",
+                "en": "Mutation, recombination, selection and isolation act on the gene pool. Advanced course also: abiotic and biotic selection pressures."
+              },
+              "simulations": [
+                "selektion"
+              ]
+            },
+            {
+              "code": "3.4.6.3",
+              "title": {
+                "de": "Artbildung",
+                "en": "Speciation"
+              },
+              "summary": {
+                "de": "Entstehung neuer Arten und Angepasstheiten. Im Leistungsfach zusätzlich: ökologische Einnischung.",
+                "en": "Origin of new species and adaptations. Advanced course also: ecological niche formation."
+              },
+              "simulations": [
+                "artbildung"
+              ]
+            },
+            {
+              "code": "3.4.6.4",
+              "title": {
+                "de": "Biodiversität und Nachhaltigkeit",
+                "en": "Biodiversity and sustainability"
+              },
+              "summary": {
+                "de": "Vielfalt von Genen, Arten und Ökosystemen und die Verantwortung für ihren Erhalt.",
+                "en": "Diversity of genes, species and ecosystems and responsibility for conserving it."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            },
+            {
+              "code": "3.4.6.5",
+              "title": {
+                "de": "Evolution des Menschen (nur Leistungsfach)",
+                "en": "Human evolution (advanced course only)"
+              },
+              "summary": {
+                "de": "Besonderheiten der menschlichen Evolution und Bedeutung der kulturellen Evolution.",
+                "en": "Special features of human evolution and the role of cultural evolution."
+              },
+              "simulations": [],
+              "luecke": "Evolution des Menschen"
+            }
+          ]
+        }
+      ],
+      "note": {
+        "de": "Kursstufe 11/12 (G8): Basisfach (3.4) und Leistungsfach (3.5) zusammengefasst; Codes meist nach dem Basisfach, Nur-Leistungsfach-Bereiche mit 3.5-Codes, Unterbereiche eigene Gliederung. Grundlage ist der Bildungsplan 2016; der neue G9-Bildungsplan ist noch nicht berücksichtigt. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Upper school years 11/12 (eight-year Gymnasium): basic (3.4) and advanced course (3.5) combined; codes mostly follow the basic course, advanced-only areas use 3.5 codes, subdivisions are our own. Based on the 2016 curriculum; the new nine-year (G9) curriculum is not yet included. Draft, please check against the curriculum."
+      }
+    }
+  ]
+}
