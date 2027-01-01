@@ -495,7 +495,16 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Extremwertaufgaben | `metal` | `src/assets/sims/extremwert-parabel/blech.webp` (ersetzt, schon in BILDER.md) | 1536 × 512 | deckend |
 | Parabel durch drei Punkte | `ball` | `src/assets/sims/parabel-drei-punkte/ball.webp` | 255 × 256 | transparent |
 | Parabel durch drei Punkte | `river` | `src/assets/sims/parabel-drei-punkte/fluss.webp` | 2400 × 1187 | deckend |
+| Binomische Formeln | `grass` | `src/assets/sims/binomische-formeln/wiese.webp` (verkleinert aus `extremwert-parabel/wiese.webp`, Prompt siehe dort) | 560 × 560 | deckend |
+| Binomische Formeln | `stone` | `src/assets/sims/binomische-formeln/stein.webp` (verkleinert aus `leistung/stufe-stein.webp`, Prompt siehe dort) | 256 × 256 | deckend |
+| Binomische Formeln | `wood` | `src/assets/sims/binomische-formeln/holz.webp` (aus `quader-volumen/holz.webp`, Prompt siehe dort) | 512 × 512 | deckend |
+| Quadratische Funktion | `bus` | `src/assets/sims/quadratische-funktion/bus.webp` (verkleinert aus `brennstoffzelle/wasserstoff-bus.webp`, Prompt siehe dort) | 560 × 170 | transparent |
+| Quadratische Funktion | `car` | `src/assets/sims/quadratische-funktion/auto.webp` (aus `sekante-tangente/auto.webp`, Prompt siehe dort) | 734 × 359 | transparent |
 | LGS grafisch lösen | `phone` | `src/assets/sims/lgs-grafisch/handy.webp` | 265 × 565 | transparent |
+| LGS grafisch lösen | `apple` | `src/assets/sims/lgs-grafisch/apfel.webp` (aus `farben/apfel.webp`, Prompt siehe dort) | 384 × 384 | transparent |
+| LGS grafisch lösen | `banana` | `src/assets/sims/lgs-grafisch/banane.webp` (aus `farben/banane.webp`, Prompt siehe dort) | 384 × 384 | transparent |
+| LGS grafisch lösen | `bike` | `src/assets/sims/lgs-grafisch/fahrrad.webp` (verkleinert aus `aenderungsrate/fahrrad.webp`, Prompt siehe dort) | 420 × 230 | transparent |
+| LGS grafisch lösen | `car` | `src/assets/sims/lgs-grafisch/auto.webp` (aus `sekante-tangente/auto.webp`, Prompt siehe dort) | 734 × 359 | transparent |
 | Einfacher Stromkreis | `clamp` | `src/assets/sims/einfacher-stromkreis/krokodilklemme.webp` | 1600 × 310 | transparent |
 | Einfacher Stromkreis | `clip` | `src/assets/sims/einfacher-stromkreis/bueroklammer.webp` | 1600 × 354 | transparent |
 | Einfacher Stromkreis | `coin` | `src/assets/sims/einfacher-stromkreis/muenze.webp` | 1252 × 1251 | transparent |
@@ -1884,6 +1893,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 3; beim Einbau au
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | sekante-tangente | `car` | `src/assets/sims/sekante-tangente/auto.webp` | 734 × 359, transparent | „Geschwindigkeit eines Autos“ (`drawCar`): Auto bei P als Foto (64 · u px breit, Räder auf der Fahrbahn), das blasse Auto bei Q in der Farbe von Q eingefärbt (`tintedSprite`, 85 %) | gezeichnetes Auto |
+| sekante-tangente | `bike` | `src/assets/sims/sekante-tangente/fahrrad.webp` | 420 × 230, transparent, verkleinert aus `aenderungsrate/fahrrad.webp` (Prompt siehe dort) | „Steigung am Berg“ (`drawHillRide`): Fahrrad am Hang, um den Steigungswinkel gedreht, 46–84 px breit | gezeichnetes Fahrrad |
 
 ## Mathematik Runde 7: Die natürliche Exponentialfunktion (eingebaut 03.12.2026)
 

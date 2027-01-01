@@ -14,6 +14,16 @@ Man kann sie als **Flächen** sehen: Ein Quadrat mit der Seitenlänge $a + b$ be
 
 Die Formeln gelten für alle Zahlen – die Flächen sind nur eine Veranschaulichung für positive Längen (bei der 2. und 3. Formel mit $a > b$).
 
+### Das Malkreuz
+
+Woher kommen die Formeln? Beim Ausmultiplizieren wird jeder Summand der ersten Klammer mit jedem der zweiten malgenommen. Das **Malkreuz** ordnet die vier Produkte. Sind beide Klammern gleich, stehen in den beiden gemischten Feldern gleiche Terme – daher $2ab$. Unterscheiden sie sich nur im Vorzeichen, heben sich die gemischten Felder auf.
+
+$$
+(x + 4)(x - 4) = x^2 - 4x + 4x - 16 = x^2 - 16
+$$
+
+Das Malkreuz hilft auch, wenn gar keine binomische Formel passt, zum Beispiel bei $(2x + 1)(x + 4) = 2x^2 + 9x + 4$.
+
 ### Quadratische Ergänzung
 
 Die erste und zweite Formel lassen sich auch **rückwärts** nutzen. Bei $x^2 + 6x$ fehlt zum vollständigen Quadrat $(x + 3)^2 = x^2 + 6x + 9$ nur noch das Eckquadrat $3^2 = 9$. Man ergänzt es und zieht es gleich wieder ab:
@@ -24,6 +34,14 @@ $$
 
 So erhält man die **Scheitelpunktform** einer Parabel, hier mit dem Scheitel $S(-3 \mid -4)$. Allgemein: $x^2 + px + q = \left(x + \frac{p}{2}\right)^2 - \left(\frac{p}{2}\right)^2 + q$.
 
+### Dritte Potenz
+
+Ein Würfel mit der Kante $a + b$ zerfällt in acht Quader. Je drei davon sind gleich groß, weil die Kante $b$ in drei Richtungen liegen kann:
+
+$$
+(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3
+$$
+
 ## Ausprobieren
 
 1. Drücke **Zerlegen** und beobachte, in welche Teile das große Quadrat zerfällt. Wie viele Rechtecke $a \cdot b$ gibt es?
@@ -33,6 +51,11 @@ So erhält man die **Scheitelpunktform** einer Parabel, hier mit dem Scheitel $S
 5. **Kopfrechnen:** Wie rechnet man $49^2$ oder $52 \cdot 48$ ohne Taschenrechner? Die Skizze zeigt die Teilflächen. [49²](?mode=mental&mk=sq&n=49) · [72²](?mode=mental&mk=sq&n=72) · [52 · 48](?mode=mental&mk=prod&r=50&dd=2)
 6. **Quadratische Ergänzung:** Drücke „Ergänzen“. Ein Streifen wandert nach oben, und es fehlt nur noch ein Eckquadrat. Wie groß ist es? [x² + 6x + 5](?mode=complete&pc=6&qc=5) · [x² − 4x + 1](?mode=complete&pc=-4&qc=1)
 7. **Üben:** Welcher Term passt? Die falschen Antworten sind typische Fehler – nach dem Antippen steht dabei, welcher. [Üben](?mode=quiz&q=1)
+8. **Malkreuz:** Geh Schritt für Schritt vor. Bei welchen Klammern verschwindet das Glied mit $x$? [(x + 3)²](?mode=cross) · [(2x − 5)²](?mode=cross&k1=2&l1=-5&k2=2&l2=-5) · [(x + 4)(x − 4)](?mode=cross&l1=4&l2=-4) · [(2x + 1)(x + 4)](?mode=cross&k1=2&l1=1&l2=4)
+9. **Terrasse vergrößern:** Schätze zuerst, wie viele Platten fehlen. Drücke dann „Platten legen“. Warum reichen zwei Streifen nicht? [6 × 6 wird 7 × 7](?mode=patio) · [drei Reihen mehr](?mode=patio&tn=8&tk=3)
+10. **Puzzle:** Lassen sich die Teile zu einem Quadrat zusammenlegen? Ändere die Zahl der Plättchen, bis es passt. [x² + 6x + 9](?mode=tiles) · [x² + 8x + 12](?mode=tiles&pp=8&pq=12) · [x² + 5x + 6](?mode=tiles&pp=5&pq=6)
+11. **Würfel:** Zerlege den Würfel und dreh ihn. Welche Quader sind gleich groß? [(3 + 2)³](?mode=cube)
+12. **Aufgaben:** Hier gibt es zwei Niveaus. Die Skizze passt zu den Zahlen. [Grundniveau](?mode=train&an=1) · [erhöhtes Niveau](?mode=train&nv=2&an=1)
 
 ## Aufgaben
 
@@ -103,12 +126,50 @@ Scheitel $S(-4 \mid -19)$. [In der Simulation zeigen](?mode=complete&pc=8&qc=-3)
 
 </details>
 
+### Aufgabe 6: Die Terrasse
+
+Eine quadratische Terrasse wächst an zwei Seiten um je eine Reihe und bleibt quadratisch. Dafür braucht man $21$ neue Platten. Wie groß war sie vorher?
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Aus $n \times n$ wird $(n + 1) \times (n + 1)$. Neu sind $(n + 1)^2 - n^2 = 2n + 1$ Platten. Aus $2n + 1 = 21$ folgt $n = 10$. Vorher lagen also $10 \times 10 = 100$ Platten. [In der Simulation zeigen](?mode=patio&tn=10&lg=1)
+
+</details>
+
+### Aufgabe 7: Quadrat oder nicht?
+
+Welche Terme sind vollständige Quadrate: $x^2 + 10x + 25$, $x^2 + 8x + 12$ und $x^2 + 5x + 6{,}25$?
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+- $x^2 + 10x + 25 = (x + 5)^2$, denn $5^2 = 25$. [Zeigen](?mode=tiles&pp=10&pq=25&jo=1)
+- $x^2 + 8x + 12$ ist keines: Nötig wäre $4^2 = 16$, es fehlen $4$. [Zeigen](?mode=tiles&pp=8&pq=12&jo=1)
+- $x^2 + 5x + 6{,}25 = (x + 2{,}5)^2$. Mit ganzen Streifen lässt es sich nicht legen, rechnen kann man es trotzdem.
+
+</details>
+
+### Aufgabe 8: Hoch drei
+
+Berechne $11^3$ mit der Formel für $(a + b)^3$.
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$11^3 = (10 + 1)^3 = 1000 + 3 \cdot 100 + 3 \cdot 10 + 1 = 1331$
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Etwa Klasse 7/8 (Terme mit Klammern, binomische Formeln). Das Flächenmodell eignet sich als Einstieg und als Begründung, warum der Mischterm $2ab$ entsteht.
 - **Animation:** Der Knopf unter der Zeichenfläche zerlegt die Figur bzw. setzt sie wieder zusammen. Bei der dritten Formel wird ein Streifen gedreht und umgelegt – eine anschauliche Begründung für $a^2 - b^2$.
 - **Kopfrechnen als Einstieg:** „Wer rechnet $49^2$ schneller – mit Taschenrechner oder im Kopf?“ Die Ansicht „Kopfrechnen mit Formeln“ zeigt danach, warum der Trick funktioniert.
 - **Üben:** Die Aufgaben sind nummeriert, gleiche Nummer heißt gleiche Aufgabe. Ungerade Nummern verlangen Ausmultiplizieren, gerade Faktorisieren. Jede falsche Antwort steht für einen typischen Fehler, etwa einen vergessenen Mischterm oder ein falsches Vorzeichen.
+- **Malkreuz vor der Formel:** Wer zuerst einige Malkreuze ausfüllt, entdeckt die drei Formeln selbst. Regler ändern, Ergebnisse vergleichen, Regel formulieren lassen.
+- **Terrasse als Sachaufgabe:** „Aus 6 × 6 soll 7 × 7 werden. Wie viele Platten kaufen wir?“ Die häufige Antwort 12 führt direkt zur Ecke $b^2$.
+- **Aufgaben mit Nummern:** Gleiche Nummer heißt gleiche Aufgabe, auch im geteilten Link. So kann eine Gruppe zum Beispiel die Nummern 1 bis 9 bearbeiten und vergleichen. Das erhöhte Niveau enthält quadratische Ergänzung, Kürzen und $(a + b)^3$.
 - **Häufige Stolpersteine:**
   - $(a + b)^2 = a^2 + b^2$ („Quadrat wird auf die Summanden verteilt“).
   - Bei $(a - b)^2$ wird $+b^2$ als Fehler empfunden. Die Simulation zeigt, dass $b^2$ beim Abziehen der beiden Streifen doppelt abgezogen wird.
