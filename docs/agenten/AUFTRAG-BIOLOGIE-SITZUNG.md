@@ -77,6 +77,27 @@ Nur Themen, die in praktisch jedem Lehrplan stehen. Es baut die Leitung (Sitzung
 
 Bilderrunden: ab 209, je Simulation eine.
 
+## Welle 3 (Auftrag von Louis, 01.01.2027)
+
+Es baut Sitzung I. Auswahl: alle Themen ohne Simulation, die mindestens zehn Länder verlangen (`docs/lehrplaene/BIOLOGIE-UEBERSICHT.md`), in dieser Reihenfolge. Steckbrief je Simulation in `docs/biologie/steckbriefe/`, Zuordnung zu den Ländern gleich mit dem Bau. Je Simulation ein PR, höchstens vier offen.
+
+| Nr. | ID | Titel | Klasse | Länder | Kern der Simulation |
+|---|---|---|---|---|---|
+| 28 | `zellatmung` | Zellatmung und Gärung | 9–13 | 16 | Mitochondrium, vier Schritte mit Energiebilanz, mit und ohne Sauerstoff, Hefeversuch (Überblick und Wortgleichung stehen in `zellatmung-fotosynthese`) |
+| 29 | `biodiversitaet` | Artenvielfalt und Naturschutz | 5–13 | 16 | Arten zählen auf Probeflächen, Vielfalt vergleichen, Lebensräume verbinden, eingewanderte Arten |
+| 30 | `zyklus` | Pubertät, Zyklus und Schwangerschaft | 5–10 | 15 | Hormone und Zyklus als Kurve, Befruchtung, Entwicklung vor der Geburt; sachlich, nur schematische Zeichnungen |
+| 31 | `evolution-mensch` | Evolution des Menschen | 7–13 | 15 | Zeitstrahl der Funde, Schädel und Becken vergleichen, Ausbreitung, verzweigter Stammbusch statt Leiter |
+| 32 | `bestimmen` | Bestimmen und Ordnen | 5–10 | 12 | Bestimmungsschlüssel benutzen und selbst bauen, Verwandtschaft oder Ähnlichkeit |
+| 33 | `verhalten` | Verhalten bei Tieren | 5–13 | 12 | Angeboren oder erlernt, Konditionierung, Prägung, Kosten und Nutzen |
+| 34 | `wirbeltiere` | Die fünf Wirbeltierklassen | 5–6 | 11 | Haut, Atmung, Fortpflanzung und Körpertemperatur vergleichen |
+| 35 | `angepasstheit` | Leben im Winter, in der Wüste und im Wasser | 5–13 | 11 | Überwintern, Wärmehaushalt und Körpergröße, Wasser sparen; ohne Zweckdeutung |
+| 36 | `gehirn-lernen` | Gehirn und Lernen | 7–13 | 11 | Bereiche des Gehirns, Reflex und Reaktion, Gedächtnis, Lernkurve |
+| 37 | `stress-hormone` | Hormone und Stress | 7–13 | 11 | Schnelle und langsame Stressreaktion, Nerven und Hormone im Vergleich, Regelkreis |
+| 38 | `haustiere` | Vom Wolf zum Hund: Züchtung | 5–7 | 10 | Auslese durch den Menschen über Generationen, Haus- und Wildtier, Haltung |
+| 39 | `kennzeichen-lebendiges` | Was lebt? | 5–9 | 10 | Kennzeichen des Lebendigen an Lebewesen, Kerze, Roboter und Samen prüfen |
+
+Titel und Klassenstufen sind Entwürfe. Nächste Themen danach (sechs bis acht Länder): Insekten, Humangenetik und Stammbaum, Ernährung, Reaktionen der Fotosynthese, Epigenetik, Mutation. Verhütung, Sucht und Infektionskrankheiten erst nach Durchsicht durch eine Lehrkraft.
+
 ## Regeln für Biologie
 
 - Es gelten `CLAUDE.md`, `docs/ABLAUF-NEUE-SIMULATION.md` und `docs/agenten/QUALITAETSSICHERUNG.md`. Der Punkt „Länder-Lehrpläne“ entfällt vorerst und wird in Phase 3 nachgeholt.
