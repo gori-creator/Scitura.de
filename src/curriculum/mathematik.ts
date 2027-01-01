@@ -300,14 +300,14 @@ export const mathematik: Subject = {
             slug: L('binomische-formeln', 'binomial-formulas'),
             title: L('Binomische Formeln am Quadrat', 'Binomial formulas with squares'),
             summary: L(
-              'Die drei binomischen Formeln als Flächen: Ein Quadrat zerfällt in kleinere Quadrate und Rechtecke. Mit Kopfrechentricks, quadratischer Ergänzung und einem Übungsspiel zu typischen Fehlern.',
-              'The three binomial formulas as areas: a square splits into smaller squares and rectangles. With mental arithmetic tricks, completing the square and a practice game on typical mistakes.',
+              'Die drei binomischen Formeln als Flächen: Ein Quadrat zerfällt in kleinere Quadrate und Rechtecke. Auch dabei: Malkreuz, eine wachsende Terrasse, ein Puzzle zum vollständigen Quadrat, ein Holzwürfel (a + b)³, Kopfrechentricks, quadratische Ergänzung und Aufgaben auf zwei Niveaus.',
+              'The three binomial formulas as areas: a square splits into smaller squares and rectangles. Also: a multiplication grid, a growing patio, a puzzle on perfect squares, the wooden cube (a + b)³, mental arithmetic tricks, completing the square and exercises on two levels.',
             ),
             grades: [7, 9],
             kmk: ['M-L3', 'M-K1', 'M-K4'],
             keywords: L(
-              ['binomische Formel', 'Quadrat', 'Flächenmodell', 'ausmultiplizieren', 'Term', 'a plus b', 'Differenz'],
-              ['binomial formula', 'square', 'area model', 'expand', 'expression', 'difference of squares'],
+              ['binomische Formel', 'Quadrat', 'Flächenmodell', 'ausmultiplizieren', 'Term', 'a plus b', 'Differenz', 'Malkreuz', 'quadratische Ergänzung', 'faktorisieren'],
+              ['binomial formula', 'square', 'area model', 'expand', 'expression', 'difference of squares', 'multiplication grid', 'completing the square', 'factorise'],
             ),
             thumb: 'binomial',
           },
