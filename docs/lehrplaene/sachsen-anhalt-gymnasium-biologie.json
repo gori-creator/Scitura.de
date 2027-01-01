@@ -1,0 +1,1101 @@
+{
+  "id": "sachsen-anhalt-gymnasium-biologie",
+  "subject": "biologie",
+  "slug": {
+    "de": "sachsen-anhalt-gymnasium",
+    "en": "saxony-anhalt-gymnasium"
+  },
+  "state": {
+    "de": "Sachsen-Anhalt",
+    "en": "Saxony-Anhalt"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Fachlehrplan",
+  "grades": [
+    {
+      "grade": 5,
+      "toGrade": 6,
+      "sourceUrl": "https://www.lisa.sachsen-anhalt.de/",
+      "note": {
+        "de": "Kompetenzschwerpunkte für den Doppeljahrgang 5/6; die Nummern sind von uns vergeben.",
+        "en": "Focus areas for the double year 5/6; numbering is ours."
+      },
+      "units": [
+        {
+          "code": "K1",
+          "title": {
+            "de": "Biologie als Lehre von den lebenden Systemen erläutern",
+            "en": "Explaining biology as the study of living systems"
+          },
+          "summary": {
+            "de": "Merkmale von Lebewesen, Umgang mit der Lupe und verantwortliche Tierhaltung.",
+            "en": "Features of living things, using a hand lens and responsible animal keeping."
+          },
+          "parts": [
+            {
+              "code": "K1.1",
+              "title": {
+                "de": "Merkmale des Lebendigen",
+                "en": "Features of living things"
+              },
+              "summary": {
+                "de": "Stoffwechsel, Bewegung, Reizbarkeit, Wachstum und Fortpflanzung.",
+                "en": "Metabolism, movement, response to stimuli, growth and reproduction."
+              },
+              "simulations": [],
+              "luecke": "Kennzeichen des Lebendigen"
+            },
+            {
+              "code": "K1.2",
+              "title": {
+                "de": "Haus- und Nutztiere",
+                "en": "Pets and farm animals"
+              },
+              "summary": {
+                "de": "Bedeutung von Nutztieren und art- und verhaltensgerechte Haltung.",
+                "en": "Importance of farm animals and species-appropriate keeping."
+              },
+              "simulations": [],
+              "luecke": "Haustiere und Abstammung"
+            }
+          ]
+        },
+        {
+          "code": "K2",
+          "title": {
+            "de": "Angepasstheit der Wirbeltiere an Lebensweise und Lebensraum erläutern",
+            "en": "Explaining how vertebrates are adapted to life and habitat"
+          },
+          "summary": {
+            "de": "Wirbeltierklassen nach Bau, Lebensweise und Verwandtschaft vergleichen.",
+            "en": "Comparing vertebrate classes by structure, way of life and relationship."
+          },
+          "parts": [
+            {
+              "code": "K2.1",
+              "title": {
+                "de": "Merkmale, Fortpflanzung und Verwandtschaft",
+                "en": "Features, reproduction and relationships"
+              },
+              "summary": {
+                "de": "Körperbau, Bedeckung, Atmung, Körpertemperatur, Entwicklung und stammesgeschichtliche Verwandtschaft.",
+                "en": "Body plan, covering, breathing, body temperature, development and evolutionary relationship."
+              },
+              "simulations": [],
+              "luecke": "Wirbeltierklassen"
+            },
+            {
+              "code": "K2.2",
+              "title": {
+                "de": "Angepasstheiten an Lebensraum und Ernährung",
+                "en": "Adaptations to habitat and feeding"
+              },
+              "summary": {
+                "de": "Säugetiere, Vögel, Fische, Lurche und Kriechtiere mit Modellversuchen und Sezieren.",
+                "en": "Mammals, birds, fish, amphibians and reptiles with model experiments and dissection."
+              },
+              "simulations": [],
+              "luecke": "Angepasstheit an den Lebensraum"
+            },
+            {
+              "code": "K2.3",
+              "title": {
+                "de": "Nahrungsketten",
+                "en": "Food chains"
+              },
+              "summary": {
+                "de": "Nahrungsketten schematisch darstellen.",
+                "en": "Drawing simple food chains."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "K3",
+          "title": {
+            "de": "Die Entwicklung des Menschen in der Pubertät beschreiben",
+            "en": "Describing human development during puberty"
+          },
+          "summary": {
+            "de": "Geschlechtsorgane, Hygiene, Menstruationszyklus und sexuelle Selbstbestimmung.",
+            "en": "Reproductive organs, hygiene, menstrual cycle and sexual self-determination."
+          },
+          "simulations": [],
+          "luecke": "Pubertät und Fortpflanzung"
+        },
+        {
+          "code": "K4",
+          "title": {
+            "de": "Samenpflanzen und ihre Entwicklung beschreiben",
+            "en": "Describing seed plants and their development"
+          },
+          "summary": {
+            "de": "Bau, Stoffwechsel und Vermehrung von Samenpflanzen.",
+            "en": "Structure, metabolism and reproduction of seed plants."
+          },
+          "parts": [
+            {
+              "code": "K4.1",
+              "title": {
+                "de": "Organe, Blüte, Bestäubung und Keimung",
+                "en": "Organs, flower, pollination and germination"
+              },
+              "summary": {
+                "de": "Pflanzenorgane, ungeschlechtliche und geschlechtliche Vermehrung, Bestäubung und Keimungsbedingungen.",
+                "en": "Plant organs, asexual and sexual reproduction, pollination and conditions for germination."
+              },
+              "simulations": [
+                "bluetenpflanzen"
+              ]
+            },
+            {
+              "code": "K4.2",
+              "title": {
+                "de": "Speicherstoffe von Kulturpflanzen",
+                "en": "Storage substances in crops"
+              },
+              "summary": {
+                "de": "Stärke und Fett nachweisen und Versuche protokollieren.",
+                "en": "Testing for starch and fat and writing up experiments."
+              },
+              "simulations": [],
+              "luecke": "Speicherstoffe und Nachweise"
+            },
+            {
+              "code": "K4.3",
+              "title": {
+                "de": "Pflanzen bestimmen und einordnen",
+                "en": "Identifying and classifying plants"
+              },
+              "summary": {
+                "de": "Samenpflanzen nach Merkmalen bestimmen.",
+                "en": "Identifying seed plants by their features."
+              },
+              "simulations": [],
+              "luecke": "Bestimmen und Ordnen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "toGrade": 8,
+      "sourceUrl": "https://www.lisa.sachsen-anhalt.de/",
+      "note": {
+        "de": "Kompetenzschwerpunkte für den Doppeljahrgang 7/8; die Verteilung auf die Jahre regelt die Schule. Die Nummern sind von uns vergeben.",
+        "en": "Focus areas for the double year 7/8; schools distribute them. Numbering is ours."
+      },
+      "units": [
+        {
+          "code": "K1",
+          "title": {
+            "de": "Zelluläre Strukturen und Prozesse beobachten und darstellen",
+            "en": "Observing and presenting cell structures and processes"
+          },
+          "summary": {
+            "de": "Mikroskopieren, Zellbau, Ernährung, Zellteilung und Differenzierung.",
+            "en": "Microscopy, cell structure, nutrition, cell division and differentiation."
+          },
+          "parts": [
+            {
+              "code": "K1.1",
+              "title": {
+                "de": "Mikroskop und Zellbau",
+                "en": "Microscope and cell structure"
+              },
+              "summary": {
+                "de": "Präparate anfertigen und Pflanzen- und Tierzellen mit ihren Bestandteilen beschreiben.",
+                "en": "Preparing slides and describing plant and animal cells and their components."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "K1.2",
+              "title": {
+                "de": "Zellteilung und Differenzierung",
+                "en": "Cell division and differentiation"
+              },
+              "summary": {
+                "de": "Bedeutung der Zellteilung für Wachstum und Fortpflanzung, autotrophe und heterotrophe Zellen, Differenzierung.",
+                "en": "Role of cell division for growth and reproduction, autotrophic and heterotrophic cells, differentiation."
+              },
+              "simulations": [],
+              "luecke": "Einzeller und Zelldifferenzierung"
+            }
+          ]
+        },
+        {
+          "code": "K2",
+          "title": {
+            "de": "Mikroorganismen und ihre Bedeutung für den Menschen darstellen",
+            "en": "Presenting microorganisms and their importance for humans"
+          },
+          "summary": {
+            "de": "Bakterien und Hefen, Biotechnologie, Gärung und Infektionsschutz.",
+            "en": "Bacteria and yeasts, biotechnology, fermentation and infection control."
+          },
+          "simulations": [],
+          "luecke": "Mikroorganismen"
+        },
+        {
+          "code": "K3",
+          "title": {
+            "de": "Angepasstheit von wirbellosen Tieren an Lebensweise und Lebensraum erläutern",
+            "en": "Explaining how invertebrates are adapted to life and habitat"
+          },
+          "summary": {
+            "de": "Vielfalt der Wirbellosen, besonders der Insekten.",
+            "en": "Diversity of invertebrates, especially insects."
+          },
+          "parts": [
+            {
+              "code": "K3.1",
+              "title": {
+                "de": "Gruppen der Wirbellosen und Naturschutz",
+                "en": "Invertebrate groups and conservation"
+              },
+              "summary": {
+                "de": "Ringelwürmer, Spinnen, Krebse, Weichtiere, Biodiversität und Neozoen.",
+                "en": "Annelids, spiders, crustaceans, molluscs, biodiversity and introduced species."
+              },
+              "simulations": [],
+              "luecke": "Wirbellose Tiere"
+            },
+            {
+              "code": "K3.2",
+              "title": {
+                "de": "Insekten",
+                "en": "Insects"
+              },
+              "summary": {
+                "de": "Fortbewegung, Ernährung, Metamorphose, Honigbiene, Massenvermehrung.",
+                "en": "Movement, feeding, metamorphosis, honeybee, mass outbreaks."
+              },
+              "simulations": [],
+              "luecke": "Insekten"
+            }
+          ]
+        },
+        {
+          "code": "K4",
+          "title": {
+            "de": "System und Systemebenen am Beispiel des Menschen erklären",
+            "en": "Explaining systems and system levels using humans"
+          },
+          "summary": {
+            "de": "Organsysteme, Stoffwechsel, Gesundheit und Fortpflanzung.",
+            "en": "Organ systems, metabolism, health and reproduction."
+          },
+          "parts": [
+            {
+              "code": "K4.1",
+              "title": {
+                "de": "Ernährung und Verdauung",
+                "en": "Nutrition and digestion"
+              },
+              "summary": {
+                "de": "Nahrungsbestandteile, Enzyme, Verdauung, Nährstoffnachweise.",
+                "en": "Food components, enzymes, digestion, nutrient tests."
+              },
+              "simulations": [
+                "verdauung"
+              ]
+            },
+            {
+              "code": "K4.2",
+              "title": {
+                "de": "Atmung und Zellatmung",
+                "en": "Breathing and cellular respiration"
+              },
+              "summary": {
+                "de": "Atmungssystem, Atemfrequenz und Energiebereitstellung durch Zellatmung.",
+                "en": "Respiratory system, breathing rate and energy release by cellular respiration."
+              },
+              "simulations": [
+                "atmung"
+              ]
+            },
+            {
+              "code": "K4.3",
+              "title": {
+                "de": "Herz, Blut und Kreislauf",
+                "en": "Heart, blood and circulation"
+              },
+              "summary": {
+                "de": "Stofftransport, Ausscheidung, Puls und Blutdruck.",
+                "en": "Transport, excretion, pulse and blood pressure."
+              },
+              "simulations": [
+                "herz-kreislauf"
+              ]
+            },
+            {
+              "code": "K4.4",
+              "title": {
+                "de": "Infektionskrankheiten und Abwehr",
+                "en": "Infectious diseases and defence"
+              },
+              "summary": {
+                "de": "Krankheitsverlauf, Abwehr, Hygiene, Immunisierung und sexuell übertragbare Krankheiten.",
+                "en": "Course of disease, defences, hygiene, immunisation and sexually transmitted diseases."
+              },
+              "simulations": [
+                "immunsystem"
+              ]
+            },
+            {
+              "code": "K4.5",
+              "title": {
+                "de": "Schwangerschaft, Geburt und Verhütung",
+                "en": "Pregnancy, birth and contraception"
+              },
+              "summary": {
+                "de": "Schutz des Ungeborenen, Entwicklung und Verhütungsmöglichkeiten; Hormone als Botenstoffe.",
+                "en": "Protecting the unborn child, development and contraception; hormones as messengers."
+              },
+              "simulations": [],
+              "luecke": "Schwangerschaft"
+            }
+          ]
+        },
+        {
+          "code": "K5",
+          "title": {
+            "de": "System und Systemebenen am Beispiel von Samenpflanzen erklären",
+            "en": "Explaining systems and system levels using seed plants"
+          },
+          "summary": {
+            "de": "Gewebe und Organe der Samenpflanze und ihr Stoffwechsel.",
+            "en": "Tissues and organs of seed plants and their metabolism."
+          },
+          "parts": [
+            {
+              "code": "K5.1",
+              "title": {
+                "de": "Wasserhaushalt: Diffusion und Osmose",
+                "en": "Water balance: diffusion and osmosis"
+              },
+              "summary": {
+                "de": "Wurzel, Sprossachse und Blatt beim Aufnehmen und Leiten von Wasser.",
+                "en": "Root, stem and leaf in water uptake and transport."
+              },
+              "simulations": [
+                "osmose"
+              ]
+            },
+            {
+              "code": "K5.2",
+              "title": {
+                "de": "Fotosynthese, Atmung und Düngung",
+                "en": "Photosynthesis, respiration and fertilisation"
+              },
+              "summary": {
+                "de": "Gleichungen und Einflussfaktoren der Fotosynthese, Assimilation und Dissimilation, Bedeutung der Pflanzen.",
+                "en": "Equations and influences on photosynthesis, assimilation and dissimilation, importance of plants."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.lisa.sachsen-anhalt.de/",
+      "note": {
+        "de": "Die Nummern sind von uns vergeben.",
+        "en": "Numbering is ours."
+      },
+      "units": [
+        {
+          "code": "K1",
+          "title": {
+            "de": "Wechselwirkungen zwischen Mensch und Umwelt darstellen",
+            "en": "Presenting interactions between humans and their environment"
+          },
+          "summary": {
+            "de": "Reizaufnahme, Nervensystem, Regelung und Stress.",
+            "en": "Perception, nervous system, regulation and stress."
+          },
+          "parts": [
+            {
+              "code": "K1.1",
+              "title": {
+                "de": "Reize, Reflexe, Nervensysteme und Gehirn",
+                "en": "Stimuli, reflexes, nervous systems and brain"
+              },
+              "summary": {
+                "de": "Reiz und Reaktion, Nervensystemtypen, Gehirnbereiche und Wirkung von Suchtstoffen.",
+                "en": "Stimulus and response, types of nervous system, brain regions and effects of drugs."
+              },
+              "simulations": [],
+              "luecke": "Gehirn und Lernen"
+            },
+            {
+              "code": "K1.2",
+              "title": {
+                "de": "Sinnesorgane und Auge",
+                "en": "Sense organs and the eye"
+              },
+              "summary": {
+                "de": "Auge und ein weiteres Sinnesorgan untersuchen.",
+                "en": "Studying the eye and one further sense organ."
+              },
+              "simulations": [
+                "auge"
+              ]
+            },
+            {
+              "code": "K1.3",
+              "title": {
+                "de": "Regelkreis, Blutzucker und Stress",
+                "en": "Feedback loop, blood sugar and stress"
+              },
+              "summary": {
+                "de": "Regelung beim Menschen, Diabetes, Nerven und Hormone, Stressvermeidung.",
+                "en": "Regulation in humans, diabetes, nerves and hormones, avoiding stress."
+              },
+              "simulations": [
+                "blutzucker"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "K2",
+          "title": {
+            "de": "Wechselwirkungen zwischen Organismen untereinander und mit ihrer Umwelt im Ökosystem",
+            "en": "Interactions among organisms and with their environment in ecosystems"
+          },
+          "summary": {
+            "de": "Umweltfaktoren, Beziehungen und Ökosystem Wald.",
+            "en": "Environmental factors, relationships and the forest ecosystem."
+          },
+          "parts": [
+            {
+              "code": "K2.1",
+              "title": {
+                "de": "Umweltfaktoren und Toleranz",
+                "en": "Environmental factors and tolerance"
+              },
+              "summary": {
+                "de": "Systemebenen, Licht bei Pflanzen und Temperatur bei Tieren.",
+                "en": "Levels of organisation, light for plants and temperature for animals."
+              },
+              "simulations": [
+                "oekologische-nische"
+              ]
+            },
+            {
+              "code": "K2.2",
+              "title": {
+                "de": "Beziehungen zwischen Lebewesen",
+                "en": "Relationships between organisms"
+              },
+              "summary": {
+                "de": "Population, Konkurrenz, Tierstaat, Symbiose, Parasitismus, Räuber und Beute.",
+                "en": "Population, competition, animal societies, symbiosis, parasitism, predation."
+              },
+              "simulations": [
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "K2.3",
+              "title": {
+                "de": "Ökosystem Wald: Nahrungsnetz und Kreislauf",
+                "en": "Forest ecosystem: food web and cycle"
+              },
+              "summary": {
+                "de": "Aufbau des Waldes, Energiefluss und Kohlenstoffkreislauf, Schädlingsbekämpfung.",
+                "en": "Forest structure, energy flow and carbon cycle, pest control."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "K2.4",
+              "title": {
+                "de": "Bedeutung und Schutz",
+                "en": "Importance and protection"
+              },
+              "summary": {
+                "de": "Bedeutung des Waldes, Biodiversität, Neobiota und Nachhaltigkeit.",
+                "en": "Importance of forests, biodiversity, introduced species and sustainability."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.lisa.sachsen-anhalt.de/",
+      "note": {
+        "de": "Einführungsphase. Die Nummern sind von uns vergeben.",
+        "en": "Introductory phase. Numbering is ours."
+      },
+      "units": [
+        {
+          "code": "K1",
+          "title": {
+            "de": "Vererbungsvorgänge darstellen und deren Gesetzmäßigkeiten anwenden",
+            "en": "Presenting inheritance and applying its rules"
+          },
+          "summary": {
+            "de": "Von der DNA bis zur Humangenetik und Gentechnik.",
+            "en": "From DNA to human genetics and genetic engineering."
+          },
+          "parts": [
+            {
+              "code": "K1.1",
+              "title": {
+                "de": "DNA und Replikation",
+                "en": "DNA and replication"
+              },
+              "summary": {
+                "de": "Doppelhelix, Basenpaarung und Verdopplung.",
+                "en": "Double helix, base pairing and copying."
+              },
+              "simulations": [
+                "dna-replikation"
+              ]
+            },
+            {
+              "code": "K1.2",
+              "title": {
+                "de": "Chromosomen, Mitose und Meiose",
+                "en": "Chromosomes, mitosis and meiosis"
+              },
+              "summary": {
+                "de": "Zellteilungen und Neukombination.",
+                "en": "Cell divisions and recombination."
+              },
+              "simulations": [
+                "mitose",
+                "meiose"
+              ]
+            },
+            {
+              "code": "K1.3",
+              "title": {
+                "de": "Proteinbiosynthese",
+                "en": "Protein synthesis"
+              },
+              "summary": {
+                "de": "Grundlagen von Transkription und Translation.",
+                "en": "Basics of transcription and translation."
+              },
+              "simulations": [
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "K1.4",
+              "title": {
+                "de": "Mendel, Geschlecht und Blutgruppen",
+                "en": "Mendel, sex and blood groups"
+              },
+              "summary": {
+                "de": "Kreuzungsschemata und Vererbung beim Menschen.",
+                "en": "Crossing diagrams and inheritance in humans."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "K1.5",
+              "title": {
+                "de": "Mutation, Erbkrankheiten und Beratung",
+                "en": "Mutation, genetic disorders and counselling"
+              },
+              "summary": {
+                "de": "Mutagene, Genom- und Punktmutationen, Modifikation, Krebs, humangenetische Beratung.",
+                "en": "Mutagens, genome and point mutations, modification, cancer, genetic counselling."
+              },
+              "simulations": [],
+              "luecke": "Mutation"
+            },
+            {
+              "code": "K1.6",
+              "title": {
+                "de": "Gentechnik: Chancen und Risiken",
+                "en": "Genetic engineering: opportunities and risks"
+              },
+              "summary": {
+                "de": "Prinzip gentechnisch veränderter Organismen und ihre Bewertung.",
+                "en": "Principle of genetically modified organisms and their assessment."
+              },
+              "simulations": [],
+              "luecke": "Gentechnik"
+            }
+          ]
+        },
+        {
+          "code": "K2",
+          "title": {
+            "de": "Biologische Phänomene auf der Grundlage der Evolution interpretieren",
+            "en": "Interpreting biological phenomena in terms of evolution"
+          },
+          "summary": {
+            "de": "Ordnung der Lebewesen, Evolutionstheorie und Belege.",
+            "en": "Classification of life, theory of evolution and evidence."
+          },
+          "parts": [
+            {
+              "code": "K2.1",
+              "title": {
+                "de": "Darwins Theorie, Selektion und Züchtung",
+                "en": "Darwin’s theory, selection and breeding"
+              },
+              "summary": {
+                "de": "Variation und Selektion, Spezialisierung und Auslesezüchtung mit Modellversuch.",
+                "en": "Variation and selection, specialisation and selective breeding with a model experiment."
+              },
+              "simulations": [
+                "selektion"
+              ]
+            },
+            {
+              "code": "K2.2",
+              "title": {
+                "de": "Artbegriff und Ordnung der Lebewesen",
+                "en": "Species concept and classification"
+              },
+              "summary": {
+                "de": "Biologischer Artbegriff, natürliche und künstliche Systeme, fünf Reiche.",
+                "en": "Biological species concept, natural and artificial systems, five kingdoms."
+              },
+              "simulations": [
+                "artbildung"
+              ]
+            },
+            {
+              "code": "K2.3",
+              "title": {
+                "de": "Belege und Verwandtschaft",
+                "en": "Evidence and relationships"
+              },
+              "summary": {
+                "de": "Fossilien, Mosaikformen, homologe Organe und Verwandtschaft des Menschen.",
+                "en": "Fossils, mosaic forms, homologous organs and human relationships."
+              },
+              "simulations": [
+                "verwandtschaft"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "toGrade": 12,
+      "sourceUrl": "https://www.lisa.sachsen-anhalt.de/",
+      "note": {
+        "de": "gA = grundlegendes, eA = erhöhtes Anforderungsniveau, zusammengefasst; Gliederung nach dem eA. Im gA gehören Fotosynthese und Wasserhaushalt zum Schwerpunkt „Vom Umweltfaktor zum Ökosystem“. Das zweistündige Wahlpflichtfach (reduzierte Auswahl) ist nicht gesondert erfasst. Die Nummern sind von uns vergeben.",
+        "en": "gA = basic, eA = advanced level, combined; structure follows eA. In gA, photosynthesis and water balance belong to the ecosystem focus area. The two-hour elective course (a reduced selection) is not listed separately. Numbering is ours."
+      },
+      "units": [
+        {
+          "code": "K1",
+          "title": {
+            "de": "Von der Zelle zum Organismus I (eA) und Zellbiologie",
+            "en": "From cell to organism I (advanced) and cell biology"
+          },
+          "summary": {
+            "de": "Zellbau, Membran, Enzyme und Energiestoffwechsel.",
+            "en": "Cell structure, membrane, enzymes and energy metabolism."
+          },
+          "parts": [
+            {
+              "code": "K1.1",
+              "title": {
+                "de": "Tierische Zelle und Biomembran",
+                "en": "Animal cell and biomembrane"
+              },
+              "summary": {
+                "de": "Elektronenmikroskopisches Zellbild, Flüssig-Mosaik-Modell, Membranfluss und Transport.",
+                "en": "Electron-microscope view, fluid mosaic model, membrane flow and transport."
+              },
+              "simulations": [],
+              "luecke": "Bau der Biomembran"
+            },
+            {
+              "code": "K1.2",
+              "title": {
+                "de": "Enzyme",
+                "en": "Enzymes"
+              },
+              "summary": {
+                "de": "Proteinstruktur, Reaktionsverlauf, Temperatur, pH und Hemmstoffe mit Experimenten.",
+                "en": "Protein structure, course of reactions, temperature, pH and inhibitors with experiments."
+              },
+              "simulations": [
+                "enzyme"
+              ]
+            },
+            {
+              "code": "K1.3",
+              "title": {
+                "de": "Zellatmung und Gärung",
+                "en": "Cellular respiration and fermentation"
+              },
+              "summary": {
+                "de": "Mitochondrium, Teilschritte, ATP und Redoxreaktionen. Auf erhöhtem Niveau zusätzlich: Milchsäuregärung, Modell der Atmungskette, Tracer-Methode.",
+                "en": "Mitochondrion, stages, ATP and redox reactions. Advanced level also: lactic fermentation, respiratory chain model, tracer method."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            },
+            {
+              "code": "K1.4",
+              "title": {
+                "de": "Verdauung und Blutzuckerregulation (eA)",
+                "en": "Digestion and blood sugar regulation (advanced)"
+              },
+              "summary": {
+                "de": "Nur eA: Verdauung und Resorption der Kohlenhydrate, Nachweise, Regelkreis des Blutzuckers.",
+                "en": "eA only: digestion and absorption of carbohydrates, tests, blood sugar feedback loop."
+              },
+              "simulations": [
+                "verdauung",
+                "blutzucker"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "K2",
+          "title": {
+            "de": "Vom Reiz zur Reaktion",
+            "en": "From stimulus to response"
+          },
+          "summary": {
+            "de": "Informationsverarbeitung auf zellulärer und physiologischer Ebene.",
+            "en": "Information processing at cellular and physiological level."
+          },
+          "parts": [
+            {
+              "code": "K2.1",
+              "title": {
+                "de": "Neuron, Ruhe- und Aktionspotenzial",
+                "en": "Neuron, resting and action potential"
+              },
+              "summary": {
+                "de": "Marklose und markhaltige Neuronen, Erregungsleitung, Ionentheorie, Potenzialmessung.",
+                "en": "Unmyelinated and myelinated neurons, conduction, ionic theory, potential measurement."
+              },
+              "simulations": [
+                "aktionspotenzial"
+              ]
+            },
+            {
+              "code": "K2.2",
+              "title": {
+                "de": "Synapse und Reiz-Reaktions-Schema",
+                "en": "Synapse and stimulus-response"
+              },
+              "summary": {
+                "de": "Erregende Synapse und Muskelsynapse. Auf erhöhtem Niveau zusätzlich: Hemmung, Summation, Stoffe an Synapsen.",
+                "en": "Excitatory and neuromuscular synapse. Advanced level also: inhibition, summation, substances acting on synapses."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "K2.3",
+              "title": {
+                "de": "Sinneszellen, Hormone, Stress und Lernen (eA)",
+                "en": "Sensory cells, hormones, stress and learning (advanced)"
+              },
+              "summary": {
+                "de": "Nur eA: Fotorezeptoren, Hormonwirkung, Stress, Reflex und Konditionierung, Schlüsselreize, neuronale Plastizität.",
+                "en": "eA only: photoreceptors, hormone action, stress, reflex and conditioning, sign stimuli, neuronal plasticity."
+              },
+              "simulations": [],
+              "luecke": "Hormone und Stress"
+            }
+          ]
+        },
+        {
+          "code": "K3",
+          "title": {
+            "de": "Von der DNA zum Merkmal – Konstanz und Variabilität der genetischen Information",
+            "en": "From DNA to trait – constancy and variability of genetic information"
+          },
+          "summary": {
+            "de": "Speicherung, Weitergabe und Ausprägung der Erbinformation.",
+            "en": "Storage, transmission and expression of genetic information."
+          },
+          "parts": [
+            {
+              "code": "K3.1",
+              "title": {
+                "de": "Zellzyklus, Replikation und Rekombination",
+                "en": "Cell cycle, replication and recombination"
+              },
+              "summary": {
+                "de": "Nukleinsäuren, Verdopplung, Zellzyklus. Auf erhöhtem Niveau zusätzlich: Karyogramm.",
+                "en": "Nucleic acids, replication, cell cycle. Advanced level also: karyogram."
+              },
+              "simulations": [
+                "dna-replikation",
+                "mitose",
+                "meiose"
+              ]
+            },
+            {
+              "code": "K3.2",
+              "title": {
+                "de": "Proteinbiosynthese und Genmutationen",
+                "en": "Protein synthesis and gene mutations"
+              },
+              "summary": {
+                "de": "Genetischer Code, Gen und Merkmal, Mutagene.",
+                "en": "Genetic code, gene and trait, mutagens."
+              },
+              "simulations": [
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "K3.3",
+              "title": {
+                "de": "Genregulation und Zelldifferenzierung",
+                "en": "Gene regulation and cell differentiation"
+              },
+              "summary": {
+                "de": "Epigenom, Transkriptionsfaktoren, Stammzellen. Auf erhöhtem Niveau zusätzlich: Histon-Acetylierung, RNA-Interferenz, adulte Stammzellen.",
+                "en": "Epigenome, transcription factors, stem cells. Advanced level also: histone acetylation, RNA interference, adult stem cells."
+              },
+              "simulations": [],
+              "luecke": "Epigenetik"
+            },
+            {
+              "code": "K3.4",
+              "title": {
+                "de": "Erbgänge und Stammbäume",
+                "en": "Inheritance patterns and pedigrees"
+              },
+              "summary": {
+                "de": "Mendelsche Regeln, Codominanz, Familienstammbäume.",
+                "en": "Mendel’s laws, codominance, family pedigrees."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "K3.5",
+              "title": {
+                "de": "Gentechnik und Gentherapie",
+                "en": "Genetic engineering and gene therapy"
+              },
+              "summary": {
+                "de": "Gentest und Gentherapie. Auf erhöhtem Niveau zusätzlich: Krebs, Bakterien und Viren, Werkzeuge, PCR, Gelelektrophorese, genetischer Fingerabdruck.",
+                "en": "Genetic testing and gene therapy. Advanced level also: cancer, bacteria and viruses, tools, PCR, gel electrophoresis, DNA fingerprinting."
+              },
+              "simulations": [
+                "gentechnik"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "K4",
+          "title": {
+            "de": "Von der Zelle zum Organismus II: Pflanze, Wasserhaushalt und Fotosynthese",
+            "en": "From cell to organism II: plants, water balance and photosynthesis"
+          },
+          "summary": {
+            "de": "Pflanzenzelle, Osmose, Laubblatt und Fotosynthese.",
+            "en": "Plant cell, osmosis, leaf and photosynthesis."
+          },
+          "parts": [
+            {
+              "code": "K4.1",
+              "title": {
+                "de": "Pflanzenzelle, Osmose und Wassertransport",
+                "en": "Plant cell, osmosis and water transport"
+              },
+              "summary": {
+                "de": "Osmotisches System, Transpiration. Auf erhöhtem Niveau zusätzlich: Plasmolyse und Saugspannung.",
+                "en": "Osmotic system, transpiration. Advanced level also: plasmolysis and suction force."
+              },
+              "simulations": [
+                "osmose"
+              ]
+            },
+            {
+              "code": "K4.2",
+              "title": {
+                "de": "Fotosynthese: Reaktionen",
+                "en": "Photosynthesis: reactions"
+              },
+              "summary": {
+                "de": "Chloroplast, Absorptions- und Wirkungsspektrum, Calvin-Zyklus, Blattfarbstoffe. Auf erhöhtem Niveau zusätzlich: Lichtsammelkomplex, Energiemodell, C4-Pflanzen.",
+                "en": "Chloroplast, absorption and action spectrum, Calvin cycle, pigments. Advanced level also: light-harvesting complex, energy model, C4 plants."
+              },
+              "simulations": [],
+              "luecke": "Fotosynthese Reaktionen"
+            },
+            {
+              "code": "K4.3",
+              "title": {
+                "de": "Fotosynthese und Blattangepasstheit",
+                "en": "Photosynthesis and leaf adaptation"
+              },
+              "summary": {
+                "de": "Sonnen- und Schattenblätter, Xero- und Hygrophyten, abiotische Einflüsse auf die Fotosyntheserate.",
+                "en": "Sun and shade leaves, xerophytes and hygrophytes, abiotic influences on photosynthetic rate."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "K5",
+          "title": {
+            "de": "Vom Umweltfaktor zum Ökosystem – Variabilität und Angepasstheit",
+            "en": "From environmental factor to ecosystem – variability and adaptation"
+          },
+          "summary": {
+            "de": "Struktur, Energie und Beziehungen in Ökosystemen.",
+            "en": "Structure, energy and relationships in ecosystems."
+          },
+          "parts": [
+            {
+              "code": "K5.1",
+              "title": {
+                "de": "Toleranz, Nische und Beziehungen",
+                "en": "Tolerance, niche and relationships"
+              },
+              "summary": {
+                "de": "Physiologische und ökologische Potenz, Konkurrenz, Symbiose, Parasitismus, Räuber-Beute.",
+                "en": "Physiological and ecological tolerance, competition, symbiosis, parasitism, predation."
+              },
+              "simulations": [
+                "oekologische-nische",
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "K5.2",
+              "title": {
+                "de": "Energiefluss, Stoffkreisläufe und Sukzession",
+                "en": "Energy flow, cycles and succession"
+              },
+              "summary": {
+                "de": "Trophiestufen, Kohlenstoffkreislauf, Treibhauseffekt. Auf erhöhtem Niveau zusätzlich: Stickstoffkreislauf, Gewässerschutz, Gärung.",
+                "en": "Trophic levels, carbon cycle, greenhouse effect. Advanced level also: nitrogen cycle, water protection, fermentation."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "K5.3",
+              "title": {
+                "de": "Populationsentwicklung (eA)",
+                "en": "Population dynamics (advanced)"
+              },
+              "summary": {
+                "de": "Nur eA: exponentielles und logistisches Wachstum, K- und r-Strategen, Wärmehaushalt der Tiere.",
+                "en": "eA only: exponential and logistic growth, K and r strategists, animal heat balance."
+              },
+              "simulations": [],
+              "luecke": "Populationsentwicklung"
+            }
+          ]
+        },
+        {
+          "code": "K6",
+          "title": {
+            "de": "Von der Entstehung des Lebens zur Biodiversität – Geschichte und Verwandtschaft",
+            "en": "From the origin of life to biodiversity – history and relationships"
+          },
+          "summary": {
+            "de": "Synthetische Evolutionstheorie, Stammbäume und Verhalten.",
+            "en": "Synthetic theory of evolution, phylogenetic trees and behaviour."
+          },
+          "parts": [
+            {
+              "code": "K6.1",
+              "title": {
+                "de": "Evolutionsfaktoren und Artbildung",
+                "en": "Factors of evolution and speciation"
+              },
+              "summary": {
+                "de": "Genpool, Selektionsformen, Gendrift, Genfluss, Isolation, Artbildung.",
+                "en": "Gene pool, types of selection, drift, gene flow, isolation, speciation."
+              },
+              "simulations": [
+                "selektion",
+                "artbildung"
+              ]
+            },
+            {
+              "code": "K6.2",
+              "title": {
+                "de": "Stammbäume und Homologie",
+                "en": "Phylogenetic trees and homology"
+              },
+              "summary": {
+                "de": "Abgeleitete Merkmale, molekulare Uhr, Analogie und Konvergenz.",
+                "en": "Derived features, molecular clock, analogy and convergence."
+              },
+              "simulations": [
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "K6.3",
+              "title": {
+                "de": "Fitness und Verhalten",
+                "en": "Fitness and behaviour"
+              },
+              "summary": {
+                "de": "Fitnesskonzept, Altruismus, Kosten-Nutzen, sexuelle Selektion und Koevolution. Auf erhöhtem Niveau zusätzlich: Klimaregeln.",
+                "en": "Fitness concept, altruism, cost–benefit, sexual selection and coevolution. Advanced level also: climate rules."
+              },
+              "simulations": [],
+              "luecke": "Verhalten"
+            },
+            {
+              "code": "K6.4",
+              "title": {
+                "de": "Evolution des Menschen und Primatenverhalten (eA)",
+                "en": "Human evolution and primate behaviour (advanced)"
+              },
+              "summary": {
+                "de": "Nur eA: Fossilien, Ausbreitung, kulturelle Evolution und Sozialverhalten der Primaten.",
+                "en": "eA only: fossils, dispersal, cultural evolution and primate social behaviour."
+              },
+              "simulations": [],
+              "luecke": "Evolution des Menschen"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1515 @@
+{
+  "id": "saarland-gymnasium-biologie",
+  "subject": "biologie",
+  "slug": {
+    "de": "saarland-gymnasium",
+    "en": "saarland-gymnasium"
+  },
+  "state": {
+    "de": "Saarland",
+    "en": "Saarland"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Lehrplan",
+  "grades": [
+    {
+      "grade": 5,
+      "sourceUrl": "https://www.saarland.de/mbk",
+      "note": {
+        "de": "Fach Naturwissenschaften der Klassen 5 und 6, überwiegend biologisch; erfasst sind die biologischen Themenfelder. Die Codes sind von uns vergeben. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Integrated science in grades 5 and 6, mainly biological; the biological topic areas are listed. The codes are ours. Draft, please check against the curriculum."
+      },
+      "units": [
+        {
+          "code": "NW5.1",
+          "title": {
+            "de": "NaWi 5: Lebewesen bestehen aus Zellen",
+            "en": "Integrated science 5: living things are made of cells"
+          },
+          "summary": {
+            "de": "Kennzeichen des Lebens und erste Zellbetrachtungen (10 %).",
+            "en": "Characteristics of life and first look at cells (10 %)."
+          },
+          "parts": [
+            {
+              "code": "NW5.1.1",
+              "title": {
+                "de": "Kennzeichen der Lebewesen",
+                "en": "Characteristics of living things"
+              },
+              "summary": {
+                "de": "Belebtes und Unbelebtes anhand von Merkmalen unterscheiden.",
+                "en": "Telling living from non-living things by their features."
+              },
+              "simulations": [],
+              "luecke": "Kennzeichen des Lebendigen"
+            },
+            {
+              "code": "NW5.1.2",
+              "title": {
+                "de": "Mikroskop und Zellen",
+                "en": "Microscope and cells"
+              },
+              "summary": {
+                "de": "Lupe und Lichtmikroskop nutzen, Tier- und Pflanzenzellen vergleichen, Zellmodell bauen.",
+                "en": "Using magnifier and light microscope, comparing animal and plant cells, building a cell model."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "NW5.2",
+          "title": {
+            "de": "NaWi 5: Der Mensch als System: Bewegung und Ernährung",
+            "en": "Integrated science 5: movement and nutrition"
+          },
+          "summary": {
+            "de": "Bewegungsapparat und Verdauung (40 %).",
+            "en": "Locomotor system and digestion (40 %)."
+          },
+          "parts": [
+            {
+              "code": "NW5.2.1",
+              "title": {
+                "de": "Bewegung",
+                "en": "Movement"
+              },
+              "summary": {
+                "de": "Skelett, Knochen, Gelenke und Muskeln; Vorsorge für den Bewegungsapparat.",
+                "en": "Skeleton, bones, joints and muscles; looking after the locomotor system."
+              },
+              "simulations": [
+                "bewegung"
+              ]
+            },
+            {
+              "code": "NW5.2.2",
+              "title": {
+                "de": "Nährstoffe und gesunde Ernährung",
+                "en": "Nutrients and healthy eating"
+              },
+              "summary": {
+                "de": "Energie und Baustoffe, Nährstoffnachweise und Krankheiten vorbeugen.",
+                "en": "Energy and building materials, nutrient tests and preventing disease."
+              },
+              "simulations": [],
+              "luecke": "Ernährung und Nährstoffe"
+            },
+            {
+              "code": "NW5.2.3",
+              "title": {
+                "de": "Zähne und Verdauung",
+                "en": "Teeth and digestion"
+              },
+              "summary": {
+                "de": "Zahnarten und Zerlegung der Nahrung in kleinste Bestandteile.",
+                "en": "Types of teeth and breaking food down into its smallest parts."
+              },
+              "simulations": [
+                "verdauung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "NW5.3",
+          "title": {
+            "de": "NaWi 5: Säugetiere in ihrem Lebensraum",
+            "en": "Integrated science 5: mammals in their habitats"
+          },
+          "summary": {
+            "de": "Merkmale, Haltung und Angepasstheiten der Säugetiere (50 %).",
+            "en": "Features, husbandry and adaptations of mammals (50 %)."
+          },
+          "parts": [
+            {
+              "code": "NW5.3.1",
+              "title": {
+                "de": "Haustiere",
+                "en": "Pets"
+              },
+              "summary": {
+                "de": "Kennzeichen der Säugetiere, Recherche zu einem Haustier und artgerechte Haltung.",
+                "en": "Features of mammals, research on a pet and appropriate husbandry."
+              },
+              "simulations": [],
+              "luecke": "Haustiere und Abstammung"
+            },
+            {
+              "code": "NW5.3.2",
+              "title": {
+                "de": "Jäger und Nutztiere",
+                "en": "Predators and farm animals"
+              },
+              "summary": {
+                "de": "Hund und Katze als Jäger, Rind und Pferd, Züchtung und Folgen der Nutztierhaltung.",
+                "en": "Dogs and cats as hunters, cattle and horses, breeding and effects of livestock farming."
+              },
+              "simulations": [],
+              "luecke": "Haustiere und Abstammung"
+            },
+            {
+              "code": "NW5.3.3",
+              "title": {
+                "de": "Lebensräume der Säugetiere",
+                "en": "Mammal habitats"
+              },
+              "summary": {
+                "de": "Fledermaus und Blauwal, Überleben in der Kälte, Artenschutz.",
+                "en": "Bats and blue whales, surviving the cold, species protection."
+              },
+              "simulations": [],
+              "luecke": "Angepasstheit an den Lebensraum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 6,
+      "sourceUrl": "https://www.saarland.de/mbk",
+      "units": [
+        {
+          "code": "NW6.1",
+          "title": {
+            "de": "NaWi 6: Atmung",
+            "en": "Integrated science 6: breathing"
+          },
+          "summary": {
+            "de": "Luft, Atmungsorgane, Gasaustausch, Zellatmung und Rauchen (gemeinsam mit dem Blutkreislauf 25 %).",
+            "en": "Air, respiratory organs, gas exchange, cellular respiration and smoking (25 % together with circulation)."
+          },
+          "simulations": [
+            "atmung"
+          ]
+        },
+        {
+          "code": "NW6.2",
+          "title": {
+            "de": "NaWi 6: Blutkreislauf",
+            "en": "Integrated science 6: circulation"
+          },
+          "summary": {
+            "de": "Blut als Transportmittel, Herz, Zusammenspiel der Organsysteme und Herz-Kreislauf-Erkrankungen.",
+            "en": "Blood as a transport medium, heart, interaction of organ systems and cardiovascular diseases."
+          },
+          "simulations": [
+            "herz-kreislauf"
+          ]
+        },
+        {
+          "code": "NW6.3",
+          "title": {
+            "de": "NaWi 6: Wiederbelebung",
+            "en": "Integrated science 6: resuscitation"
+          },
+          "summary": {
+            "de": "Herzstillstand erkennen und Wiederbelebung durch Ersthelfer üben (5 %).",
+            "en": "Recognising cardiac arrest and practising bystander resuscitation (5 %)."
+          },
+          "simulations": [],
+          "luecke": "Erste Hilfe"
+        },
+        {
+          "code": "NW6.4",
+          "title": {
+            "de": "NaWi 6: Erwachsen werden",
+            "en": "Integrated science 6: growing up"
+          },
+          "summary": {
+            "de": "Körper, Pubertät, Zyklus, Schwangerschaft, Partnerschaft und Schutz vor Übergriffen (25 %).",
+            "en": "The body, puberty, menstrual cycle, pregnancy, relationships and protection against abuse (25 %)."
+          },
+          "simulations": [],
+          "luecke": "Pubertät und Fortpflanzung"
+        },
+        {
+          "code": "NW6.5",
+          "title": {
+            "de": "NaWi 6: Wirbeltiere in ihrem Lebensraum",
+            "en": "Integrated science 6: vertebrates in their habitats"
+          },
+          "summary": {
+            "de": "Vögel, Reptilien, Amphibien und Fische mit Angepasstheiten, Entwicklung und Artenschutz (45 %).",
+            "en": "Birds, reptiles, amphibians and fish with adaptations, development and protection (45 %)."
+          },
+          "parts": [
+            {
+              "code": "NW6.5.1",
+              "title": {
+                "de": "Vögel",
+                "en": "Birds"
+              },
+              "summary": {
+                "de": "Bau des Vogelkörpers für den Flug, Entwicklung und Schutz.",
+                "en": "Bird anatomy for flight, development and protection."
+              },
+              "simulations": [],
+              "luecke": "Vogelflug"
+            },
+            {
+              "code": "NW6.5.2",
+              "title": {
+                "de": "Reptilien und Amphibien",
+                "en": "Reptiles and amphibians"
+              },
+              "summary": {
+                "de": "Leben an Land und im Wasser, Individual- und Stammesentwicklung, Bedrohung.",
+                "en": "Life on land and in water, individual and evolutionary development, threats."
+              },
+              "simulations": [],
+              "luecke": "Wirbeltierklassen"
+            },
+            {
+              "code": "NW6.5.3",
+              "title": {
+                "de": "Fische",
+                "en": "Fish"
+              },
+              "summary": {
+                "de": "Angepasstheiten an das Wasser, Entwicklung und Artenschutz.",
+                "en": "Adaptations to water, development and protection."
+              },
+              "simulations": [],
+              "luecke": "Wirbeltierklassen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "sourceUrl": "https://www.saarland.de/mbk",
+      "units": [
+        {
+          "code": "W",
+          "title": {
+            "de": "Wiederbelebung – Wiederholung aus Klassenstufe 6",
+            "en": "Resuscitation – revision from grade 6"
+          },
+          "summary": {
+            "de": "Maßnahmen der Wiederbelebung wiederholen und üben (5 %).",
+            "en": "Revising and practising resuscitation (5 %)."
+          },
+          "simulations": [],
+          "luecke": "Erste Hilfe"
+        },
+        {
+          "code": "E",
+          "title": {
+            "de": "Evolution: Evolutionstheorie von Darwin",
+            "en": "Evolution: Darwin’s theory"
+          },
+          "summary": {
+            "de": "Wie sich Arten nach Darwin durch Variation und Auslese entwickeln (5 %).",
+            "en": "How species develop through variation and selection according to Darwin (5 %)."
+          },
+          "simulations": [
+            "selektion"
+          ]
+        },
+        {
+          "code": "B",
+          "title": {
+            "de": "Samenpflanzen: Bau und Fortpflanzung",
+            "en": "Seed plants: structure and reproduction"
+          },
+          "summary": {
+            "de": "Organe, Vermehrung, Samen und Stoffwechsel der Pflanzen (50 %).",
+            "en": "Organs, reproduction, seeds and metabolism of plants (50 %)."
+          },
+          "parts": [
+            {
+              "code": "B.1",
+              "title": {
+                "de": "Bau der Samenpflanzen",
+                "en": "Structure of seed plants"
+              },
+              "summary": {
+                "de": "Grundorgane und ihre Aufgaben.",
+                "en": "Basic organs and their functions."
+              },
+              "simulations": [],
+              "luecke": "Pflanzenorgane"
+            },
+            {
+              "code": "B.2",
+              "title": {
+                "de": "Fortpflanzung und Vermehrung",
+                "en": "Reproduction"
+              },
+              "summary": {
+                "de": "Ungeschlechtliche Vermehrung, Blüten, Bestäubung und Samenverbreitung.",
+                "en": "Asexual reproduction, flowers, pollination and seed dispersal."
+              },
+              "simulations": [
+                "bluetenpflanzen"
+              ]
+            },
+            {
+              "code": "B.3",
+              "title": {
+                "de": "Bau und Keimung von Samen",
+                "en": "Seed structure and germination"
+              },
+              "summary": {
+                "de": "Embryo im Samen und Bedingungen der Keimung.",
+                "en": "The embryo in the seed and conditions for germination."
+              },
+              "simulations": [
+                "bluetenpflanzen"
+              ]
+            },
+            {
+              "code": "B.4",
+              "title": {
+                "de": "Wasseraufnahme und Stofftransport",
+                "en": "Water uptake and transport"
+              },
+              "summary": {
+                "de": "Aufnahme durch die Wurzel und Leitung in der Sprossachse.",
+                "en": "Uptake by roots and transport in the stem."
+              },
+              "simulations": [],
+              "luecke": "Pflanzenorgane"
+            },
+            {
+              "code": "B.5",
+              "title": {
+                "de": "Fotosynthese und Zellatmung",
+                "en": "Photosynthesis and respiration"
+              },
+              "summary": {
+                "de": "Blätter als Ort der Fotosynthese, Nährstoffbildung mit Licht, Atmung der Pflanzen.",
+                "en": "Leaves as the site of photosynthesis, making nutrients with light, respiration in plants."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "I",
+          "title": {
+            "de": "Insekten",
+            "en": "Insects"
+          },
+          "summary": {
+            "de": "Körperbau, Staatenbildung und Schutz (25 %).",
+            "en": "Body plan, social life and protection (25 %)."
+          },
+          "parts": [
+            {
+              "code": "I.1",
+              "title": {
+                "de": "Körperbau der Insekten",
+                "en": "Insect body plan"
+              },
+              "summary": {
+                "de": "Gemeinsame Merkmale der artenreichsten Tiergruppe.",
+                "en": "Shared features of the most species-rich animal group."
+              },
+              "simulations": [],
+              "luecke": "Insekten"
+            },
+            {
+              "code": "I.2",
+              "title": {
+                "de": "Bienen und Artenschutz",
+                "en": "Bees and protection"
+              },
+              "summary": {
+                "de": "Leben im Bienenstaat, Bedrohung und Schutz von Insekten.",
+                "en": "Life in a bee colony, threats to insects and their protection."
+              },
+              "simulations": [],
+              "luecke": "Insekten"
+            }
+          ]
+        },
+        {
+          "code": "Ö",
+          "title": {
+            "de": "Ökosystem Wald",
+            "en": "The forest ecosystem"
+          },
+          "summary": {
+            "de": "Vielfalt, Nahrungsbeziehungen, Schichten und Bedrohung des Waldes (15 %).",
+            "en": "Diversity, feeding relationships, layers and threats in the forest (15 %)."
+          },
+          "parts": [
+            {
+              "code": "Ö.1",
+              "title": {
+                "de": "Nahrungsbeziehungen und Stoffkreisläufe",
+                "en": "Feeding relationships and matter cycles"
+              },
+              "summary": {
+                "de": "Nahrungsnetze, Symbiose, Parasitismus, Konkurrenz, Energiefluss und Kreisläufe.",
+                "en": "Food webs, symbiosis, parasitism, competition, energy flow and cycles."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "Ö.2",
+              "title": {
+                "de": "Stockwerke und Gefährdung",
+                "en": "Forest layers and threats"
+              },
+              "summary": {
+                "de": "Lebewesen im Mischwald, Stockwerke und Bedrohung des Waldes.",
+                "en": "Organisms in mixed forest, its layers and threats to it."
+              },
+              "simulations": [],
+              "luecke": "Ökosystem Wald"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "sourceUrl": "https://www.saarland.de/mbk",
+      "units": [
+        {
+          "code": "F",
+          "title": {
+            "de": "Fitness und Gesundheit",
+            "en": "Fitness and health"
+          },
+          "summary": {
+            "de": "Training, Ernährung, Diabetes und Stress (50 %).",
+            "en": "Training, nutrition, diabetes and stress (50 %)."
+          },
+          "parts": [
+            {
+              "code": "F.1",
+              "title": {
+                "de": "Fitnesstraining aus biologischer Sicht",
+                "en": "The biology of fitness training"
+              },
+              "summary": {
+                "de": "Ausdauer- und Krafttraining, Sauerstoffversorgung der Muskeln, Muskelsucht und Doping.",
+                "en": "Endurance and strength training, oxygen supply to muscles, muscle addiction and doping."
+              },
+              "simulations": [],
+              "luecke": "Training und Muskeln"
+            },
+            {
+              "code": "F.2",
+              "title": {
+                "de": "Ernährung und Fitness",
+                "en": "Nutrition and fitness"
+              },
+              "summary": {
+                "de": "Zusammenhang von Sport, Ernährung und Gesundheit.",
+                "en": "Links between sport, nutrition and health."
+              },
+              "simulations": [],
+              "luecke": "Ernährung und Nährstoffe"
+            },
+            {
+              "code": "F.3",
+              "title": {
+                "de": "Blutzucker und Diabetes",
+                "en": "Blood sugar and diabetes"
+              },
+              "summary": {
+                "de": "Zuckerkonsum, hormonelle Regulation des Blutzuckers und Vorbeugung von Diabetes.",
+                "en": "Sugar intake, hormonal control of blood sugar and preventing diabetes."
+              },
+              "simulations": [
+                "blutzucker"
+              ]
+            },
+            {
+              "code": "F.4",
+              "title": {
+                "de": "Stress und Entspannung (fakultativ)",
+                "en": "Stress and relaxation (optional)"
+              },
+              "summary": {
+                "de": "Hormonelle Stressreaktion und Entspannungstechniken.",
+                "en": "Hormonal stress response and relaxation techniques."
+              },
+              "simulations": [],
+              "luecke": "Hormone und Stress"
+            },
+            {
+              "code": "F.5",
+              "title": {
+                "de": "Berufsbilder",
+                "en": "Careers"
+              },
+              "summary": {
+                "de": "Berufe rund um Sport, Ernährung und Gesundheit vorstellen.",
+                "en": "Presenting careers in sport, nutrition and health."
+              },
+              "method": true,
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "M",
+          "title": {
+            "de": "Das Meer beginnt hier",
+            "en": "The sea starts here"
+          },
+          "summary": {
+            "de": "Meere als Ökosysteme und ihre Gefährdung (50 %).",
+            "en": "Seas as ecosystems and the threats to them (50 %)."
+          },
+          "parts": [
+            {
+              "code": "M.1",
+              "title": {
+                "de": "Bedeutung der Meere",
+                "en": "Importance of the seas"
+              },
+              "summary": {
+                "de": "Verbindung des Menschen zum Meer und das größte zusammenhängende Ökosystem.",
+                "en": "Our connection with the sea, the largest continuous ecosystem."
+              },
+              "simulations": [],
+              "luecke": "Ökosystem Gewässer"
+            },
+            {
+              "code": "M.2",
+              "title": {
+                "de": "Marine Ökosysteme",
+                "en": "Marine ecosystems"
+              },
+              "summary": {
+                "de": "Vielfalt und Vernetzung mariner Lebensräume an Beispielen.",
+                "en": "Diversity and complexity of marine habitats, using examples."
+              },
+              "simulations": [],
+              "luecke": "Ökosystem Gewässer"
+            },
+            {
+              "code": "M.3",
+              "title": {
+                "de": "Meere in Gefahr",
+                "en": "Seas under threat"
+              },
+              "summary": {
+                "de": "Belastungen der Meere und Schutzmöglichkeiten.",
+                "en": "Pressures on the oceans and ways to protect them."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            }
+          ]
+        },
+        {
+          "code": "FM",
+          "title": {
+            "de": "Methodenpraktikum (fakultativ)",
+            "en": "Methods course (optional)"
+          },
+          "summary": {
+            "de": "Naturwissenschaftlicher Erkenntnisweg, Hypothesen, Theorien und eigene Experimente.",
+            "en": "The scientific method, hypotheses, theories and designing experiments."
+          },
+          "method": true,
+          "simulations": []
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.saarland.de/mbk",
+      "note": {
+        "de": "Klassenstufe 9 mit den Lehrplänen aller Zweige und des naturwissenschaftlichen Zweigs in einer Stufe; Zusätze stehen als eigene Zeilen mit „NW-Zweig“. Die Codes sind teils von uns vergeben. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Grade 9 combines the general curriculum and that of the science track; additions are separate lines marked “Science track”. Some codes are ours. Draft, please check against the curriculum."
+      },
+      "units": [
+        {
+          "code": "N",
+          "title": {
+            "de": "Nervensystem – Unser Körper verarbeitet Informationen",
+            "en": "Nervous system – how the body processes information"
+          },
+          "summary": {
+            "de": "Sinne und Nervenzellen (40 %).",
+            "en": "Senses and nerve cells (40 %)."
+          },
+          "parts": [
+            {
+              "code": "N.1",
+              "title": {
+                "de": "Sinnesorgane und Ohr",
+                "en": "Sense organs and the ear"
+              },
+              "summary": {
+                "de": "Umwandlung von Reizen und Hören mit den Haarzellen.",
+                "en": "Converting stimuli and hearing with hair cells."
+              },
+              "simulations": [],
+              "luecke": "Ohr und Hören"
+            },
+            {
+              "code": "N.2",
+              "title": {
+                "de": "Erregungsleitung und Drogen",
+                "en": "Signal conduction and drugs"
+              },
+              "summary": {
+                "de": "Nerven leiten zum Gehirn; Drogen stören die Weiterleitung.",
+                "en": "Nerves carry signals to the brain; drugs disrupt transmission."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "N.3",
+              "title": {
+                "de": "NW-Zweig: Auge und Sinnesexperimente",
+                "en": "Science track: the eye and sense experiments"
+              },
+              "summary": {
+                "de": "Bau und Leistung des Auges, Sinne experimentell untersuchen; fakultativ Reizreaktionen bei Pflanzen.",
+                "en": "Structure and function of the eye, experiments on the senses; optionally plant responses to stimuli."
+              },
+              "simulations": [
+                "auge"
+              ]
+            },
+            {
+              "code": "N.4",
+              "title": {
+                "de": "NW-Zweig: Drogen und Sucht",
+                "en": "Science track: drugs and addiction"
+              },
+              "summary": {
+                "de": "Legale und illegale Drogen und Formen der Sucht.",
+                "en": "Legal and illegal drugs and forms of addiction."
+              },
+              "simulations": [],
+              "luecke": "Sucht"
+            },
+            {
+              "code": "N.5",
+              "title": {
+                "de": "NW-Zweig: Lernen und Gehirn",
+                "en": "Science track: learning and the brain"
+              },
+              "summary": {
+                "de": "Veränderung des Gehirns beim Lernen und Lernstress.",
+                "en": "How learning changes the brain, and study stress."
+              },
+              "simulations": [],
+              "luecke": "Gehirn und Lernen"
+            }
+          ]
+        },
+        {
+          "code": "S",
+          "title": {
+            "de": "Sexualkunde – Aufgeklärt und selbstbestimmt",
+            "en": "Sex education – informed and self-determined"
+          },
+          "summary": {
+            "de": "Pubertät und verantwortlicher Umgang mit Sexualität (30 %, im NW-Zweig 20 %).",
+            "en": "Puberty and responsible sexuality (30 %, science track 20 %)."
+          },
+          "parts": [
+            {
+              "code": "S.1",
+              "title": {
+                "de": "Pubertät und Hormone",
+                "en": "Puberty and hormones"
+              },
+              "summary": {
+                "de": "Körperliche und seelische Veränderungen unter dem Einfluss von Hormonen.",
+                "en": "Physical and emotional changes driven by hormones."
+              },
+              "simulations": [],
+              "luecke": "Pubertät und Fortpflanzung"
+            },
+            {
+              "code": "S.2",
+              "title": {
+                "de": "Selbstbestimmung und Verhütung",
+                "en": "Consent and contraception"
+              },
+              "summary": {
+                "de": "Keine Sexualität unter Zwang; Folgen von ungeschütztem Verkehr.",
+                "en": "No forced sexuality; consequences of unprotected sex."
+              },
+              "simulations": [],
+              "luecke": "Verhütung"
+            },
+            {
+              "code": "S.3",
+              "title": {
+                "de": "NW-Zweig: Zyklus, Vielfalt und Krankheiten",
+                "en": "Science track: cycle, diversity and diseases"
+              },
+              "summary": {
+                "de": "Hormonsteuerung des Zyklus, sexuelle Identitäten und sexuell übertragbare Krankheiten.",
+                "en": "Hormonal control of the cycle, sexual identities and sexually transmitted infections."
+              },
+              "simulations": [],
+              "luecke": "Pubertät und Fortpflanzung"
+            }
+          ]
+        },
+        {
+          "code": "I",
+          "title": {
+            "de": "Immunsystem – Unser Körper kann sich wehren",
+            "en": "Immune system – how the body defends itself"
+          },
+          "summary": {
+            "de": "Erreger und ihre Abwehr (30 %, im NW-Zweig 40 %).",
+            "en": "Pathogens and defence (30 %, science track 40 %)."
+          },
+          "parts": [
+            {
+              "code": "I.1",
+              "title": {
+                "de": "Bakterien und Viren",
+                "en": "Bacteria and viruses"
+              },
+              "summary": {
+                "de": "Krankheitserreger und Wirkung von Antibiotika.",
+                "en": "Pathogens and the effect of antibiotics."
+              },
+              "simulations": [],
+              "luecke": "Infektionskrankheiten"
+            },
+            {
+              "code": "I.2",
+              "title": {
+                "de": "Immunabwehr und Impfung",
+                "en": "Immune defence and vaccination"
+              },
+              "summary": {
+                "de": "Abwehr durch das Immunsystem, aktive und passive Impfung.",
+                "en": "Defence by the immune system, active and passive vaccination."
+              },
+              "simulations": [
+                "immunsystem"
+              ]
+            },
+            {
+              "code": "I.3",
+              "title": {
+                "de": "NW-Zweig: Seuchen und HIV",
+                "en": "Science track: epidemics and HIV"
+              },
+              "summary": {
+                "de": "Verlauf und Ausbreitung von Infektionen; wie HIV das Immunsystem schwächt.",
+                "en": "Course and spread of infections; how HIV weakens the immune system."
+              },
+              "simulations": [],
+              "luecke": "Infektionskrankheiten"
+            },
+            {
+              "code": "I.4",
+              "title": {
+                "de": "NW-Zweig: Allergien und Autoimmunerkrankungen",
+                "en": "Science track: allergies and autoimmune diseases"
+              },
+              "summary": {
+                "de": "Fehlreaktionen des Immunsystems gegen harmlose Stoffe oder eigenes Gewebe.",
+                "en": "Misguided immune reactions against harmless substances or the body’s own tissue."
+              },
+              "simulations": [],
+              "luecke": "Allergien"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.saarland.de/mbk",
+      "units": [
+        {
+          "code": "O",
+          "title": {
+            "de": "Organspenden können Leben retten",
+            "en": "Organ donation saves lives"
+          },
+          "summary": {
+            "de": "Transplantation und Blutspende (20 %).",
+            "en": "Transplants and blood donation (20 %)."
+          },
+          "parts": [
+            {
+              "code": "O.1",
+              "title": {
+                "de": "Organ- und Gewebetransplantation",
+                "en": "Organ and tissue transplants"
+              },
+              "summary": {
+                "de": "Voraussetzungen, Leben mit Spenderorgan und Entscheidung zum Spendeausweis.",
+                "en": "Requirements, living with a donor organ and the donor card decision."
+              },
+              "simulations": [],
+              "luecke": "Organtransplantation"
+            },
+            {
+              "code": "O.2",
+              "title": {
+                "de": "Blutspende und Blutgruppen",
+                "en": "Blood donation and blood groups"
+              },
+              "summary": {
+                "de": "Bedarf an Blutspenden und wer spenden kann.",
+                "en": "The need for blood donations and who can give."
+              },
+              "simulations": [],
+              "luecke": "Blut"
+            }
+          ]
+        },
+        {
+          "code": "V",
+          "title": {
+            "de": "Vererbung und Evolution",
+            "en": "Inheritance and evolution"
+          },
+          "summary": {
+            "de": "Gene, Chromosomen, Erbgänge und Evolution (80 %).",
+            "en": "Genes, chromosomes, inheritance patterns and evolution (80 %)."
+          },
+          "parts": [
+            {
+              "code": "V.1",
+              "title": {
+                "de": "Gene und Stammbäume",
+                "en": "Genes and pedigrees"
+              },
+              "summary": {
+                "de": "Vererbung von Genen in Stammbäumen darstellen.",
+                "en": "Showing inheritance of genes in family trees."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "V.2",
+              "title": {
+                "de": "Chromosomen und Zellteilung",
+                "en": "Chromosomes and cell division"
+              },
+              "summary": {
+                "de": "Chromosomen mikroskopieren, ordnen und an Tochterzellen weitergeben.",
+                "en": "Viewing chromosomes, arranging them and passing them to daughter cells."
+              },
+              "simulations": [
+                "mitose",
+                "meiose"
+              ]
+            },
+            {
+              "code": "V.3",
+              "title": {
+                "de": "Mendel, Erbgänge und Blutgruppen",
+                "en": "Mendel, inheritance and blood groups"
+              },
+              "summary": {
+                "de": "Vorhersagen mit Mendels Regeln, Stammbaumanalyse und Blutgruppenvererbung.",
+                "en": "Predictions with Mendel’s laws, pedigree analysis and blood group inheritance."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "V.4",
+              "title": {
+                "de": "Rekombination und Evolution",
+                "en": "Recombination and evolution"
+              },
+              "summary": {
+                "de": "Vielfalt durch Neukombination homologer Chromosomen.",
+                "en": "Variety through recombination of homologous chromosomes."
+              },
+              "simulations": [
+                "meiose",
+                "selektion"
+              ]
+            },
+            {
+              "code": "V.5",
+              "title": {
+                "de": "Evolution des Menschen",
+                "en": "Human evolution"
+              },
+              "summary": {
+                "de": "Stammesgeschichte des Menschen.",
+                "en": "The evolutionary history of humans."
+              },
+              "simulations": [],
+              "luecke": "Evolution des Menschen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "sourceUrl": "https://www.saarland.de/mbk",
+      "note": {
+        "de": "Einführungsphase der gymnasialen Oberstufe. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Introductory phase of upper secondary school. Draft, please check against the curriculum."
+      },
+      "units": [
+        {
+          "code": "Z",
+          "title": {
+            "de": "Zytologie – Lebewesen bestehen aus Zellen",
+            "en": "Cytology – living things are made of cells"
+          },
+          "summary": {
+            "de": "Zellen, Membranen, Organellen und Stammzellen (60 %).",
+            "en": "Cells, membranes, organelles and stem cells (60 %)."
+          },
+          "parts": [
+            {
+              "code": "Z.1",
+              "title": {
+                "de": "Zellen und Zellspezialisierung",
+                "en": "Cells and specialisation"
+              },
+              "summary": {
+                "de": "Tier- und Pflanzenzelle, Bakterien als Anfang, spezialisierte Zellen und Zellverbände.",
+                "en": "Animal and plant cells, bacteria at the beginning, specialised cells and tissues."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "Z.2",
+              "title": {
+                "de": "Biomembranen",
+                "en": "Biomembranes"
+              },
+              "summary": {
+                "de": "Dynamik, selektive Permeabilität und Transport.",
+                "en": "Dynamics, selective permeability and transport."
+              },
+              "simulations": [
+                "osmose"
+              ]
+            },
+            {
+              "code": "Z.3",
+              "title": {
+                "de": "Zellorganellen",
+                "en": "Organelles"
+              },
+              "summary": {
+                "de": "Mitochondrien, Chloroplasten und Zellkern mit ihrer Bedeutung.",
+                "en": "Mitochondria, chloroplasts and nucleus and their roles."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "Z.4",
+              "title": {
+                "de": "Stammzellen",
+                "en": "Stem cells"
+              },
+              "summary": {
+                "de": "Möglichkeiten und ethische Fragen der Stammzellforschung.",
+                "en": "Potential and ethical questions of stem cell research."
+              },
+              "simulations": [],
+              "luecke": "Stammzellen"
+            }
+          ]
+        },
+        {
+          "code": "G",
+          "title": {
+            "de": "Genetik – Variabilität führt zu Vielfalt",
+            "en": "Genetics – variability creates diversity"
+          },
+          "summary": {
+            "de": "DNA, Vererbung und Entstehung von Vielfalt (40 %).",
+            "en": "DNA, inheritance and origin of diversity (40 %)."
+          },
+          "parts": [
+            {
+              "code": "G.1",
+              "title": {
+                "de": "DNA, Gene und Replikation",
+                "en": "DNA, genes and replication"
+              },
+              "summary": {
+                "de": "DNA als Erbinformation, Gene codieren Enzyme, enzymatische Verdopplung.",
+                "en": "DNA as genetic information, genes coding for enzymes, enzyme-driven copying."
+              },
+              "simulations": [
+                "dna-replikation",
+                "enzyme"
+              ]
+            },
+            {
+              "code": "G.2",
+              "title": {
+                "de": "Meiose",
+                "en": "Meiosis"
+              },
+              "summary": {
+                "de": "Genetische Vielfalt durch die Reifeteilung.",
+                "en": "Genetic diversity through meiotic division."
+              },
+              "simulations": [
+                "meiose"
+              ]
+            },
+            {
+              "code": "G.3",
+              "title": {
+                "de": "Stammbäume und Erbkrankheiten",
+                "en": "Pedigrees and inherited diseases"
+              },
+              "summary": {
+                "de": "Erbgänge aus Stammbäumen ableiten, Folgen genetisch bedingter Krankheiten.",
+                "en": "Deducing inheritance from pedigrees and consequences of genetic diseases."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "G.4",
+              "title": {
+                "de": "Variabilität und Selektion",
+                "en": "Variability and selection"
+              },
+              "summary": {
+                "de": "Mutation, Rekombination und natürliche Selektion als Motor der Evolution.",
+                "en": "Mutation, recombination and natural selection as the engine of evolution."
+              },
+              "simulations": [
+                "selektion"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "sourceUrl": "https://www.saarland.de/mbk",
+      "note": {
+        "de": "Hauptphase, 1. und 2. Halbjahr; Grundkurs (Fassung 2026) und Leistungskurs in einem Eintrag. Die Codes der Zeilen sind aus den Themenfeldern vereinfacht. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Main phase, first and second half-years; basic course (2026 edition) and advanced course in one entry. Row codes are simplified from the topic fields. Draft, please check against the curriculum."
+      },
+      "units": [
+        {
+          "code": "G",
+          "title": {
+            "de": "Genetik",
+            "en": "Genetics"
+          },
+          "summary": {
+            "de": "Molekulargenetik, Genregulation, Mutationen und Gendiagnostik (1. Halbjahr, 80 %).",
+            "en": "Molecular genetics, gene regulation, mutations and genetic diagnosis (first half-year, 80 %)."
+          },
+          "parts": [
+            {
+              "code": "G.1",
+              "title": {
+                "de": "Struktur und Verdopplung der DNA",
+                "en": "Structure and copying of DNA"
+              },
+              "summary": {
+                "de": "Bau der DNA und exakte Kopie. Im Leistungskurs zusätzlich: Vervielfältigung im Reagenzglas.",
+                "en": "Structure of DNA and exact copying. Advanced course also: amplification in vitro."
+              },
+              "simulations": [
+                "dna-replikation"
+              ]
+            },
+            {
+              "code": "G.2",
+              "title": {
+                "de": "Vom Gen zum Merkmal",
+                "en": "From gene to trait"
+              },
+              "summary": {
+                "de": "Ablesen und Übersetzen der Erbinformation und Ausprägung von Merkmalen.",
+                "en": "Transcription and translation and the expression of traits."
+              },
+              "simulations": [
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "G.3",
+              "title": {
+                "de": "Steuerung der Genaktivität",
+                "en": "Control of gene activity"
+              },
+              "summary": {
+                "de": "Regulation des Ablesens. Im Leistungskurs zusätzlich: Umwelteinflüsse auf Gene.",
+                "en": "Regulating transcription. Advanced course also: environmental effects on genes."
+              },
+              "simulations": [
+                "genregulation"
+              ]
+            },
+            {
+              "code": "G.4",
+              "title": {
+                "de": "Mutationen",
+                "en": "Mutations"
+              },
+              "summary": {
+                "de": "Äußere Einflüsse und Arten der Genveränderung. Im Leistungskurs zusätzlich: unterschiedliche Folgen.",
+                "en": "External influences and types of genetic change. Advanced course also: differing consequences."
+              },
+              "simulations": [],
+              "luecke": "Mutation"
+            },
+            {
+              "code": "G.5",
+              "title": {
+                "de": "Gendiagnostik und Eingriffe in Gene",
+                "en": "Genetic diagnosis and gene modification"
+              },
+              "summary": {
+                "de": "Diagnose und Therapie genetischer Krankheiten. Im Leistungskurs zusätzlich: Untersuchungsverfahren und gezielte Genveränderung mit Chancen und Risiken.",
+                "en": "Diagnosis and therapy of genetic diseases. Advanced course also: analysis methods and targeted gene editing with opportunities and risks."
+              },
+              "simulations": [
+                "gentechnik"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "S",
+          "title": {
+            "de": "Stoffwechsel",
+            "en": "Metabolism"
+          },
+          "summary": {
+            "de": "Enzyme, Zellatmung, Fotosynthese und Kohlenstoffkreislauf (ab 1. Halbjahr, Schwerpunkt 2. Halbjahr).",
+            "en": "Enzymes, respiration, photosynthesis and the carbon cycle (from the first half-year, mainly the second)."
+          },
+          "parts": [
+            {
+              "code": "S.1",
+              "title": {
+                "de": "Enzyme",
+                "en": "Enzymes"
+              },
+              "summary": {
+                "de": "Biokatalysatoren: Struktur, Funktion, Einflussfaktoren und Coenzyme.",
+                "en": "Biocatalysts: structure, function, influencing factors and coenzymes."
+              },
+              "simulations": [
+                "enzyme"
+              ]
+            },
+            {
+              "code": "S.2",
+              "title": {
+                "de": "Dissimilation",
+                "en": "Catabolism"
+              },
+              "summary": {
+                "de": "Zellatmung und ATP. Im Leistungskurs zusätzlich: Nährstoffspaltung und Gärung.",
+                "en": "Cellular respiration and ATP. Advanced course also: digestion of nutrients and fermentation."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            },
+            {
+              "code": "S.3",
+              "title": {
+                "de": "Fotosynthese: Bedingungen",
+                "en": "Photosynthesis: conditions"
+              },
+              "summary": {
+                "de": "Sauerstoffbildung, Abhängigkeit von Außenfaktoren und Assimilation.",
+                "en": "Oxygen release, dependence on external factors and assimilation."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "S.4",
+              "title": {
+                "de": "Fotosynthese: Blatt und Reaktionen",
+                "en": "Photosynthesis: leaf and reactions"
+              },
+              "summary": {
+                "de": "Blatt und Chloroplast, Pigmente, Primär- und Sekundärreaktionen. Im Leistungskurs zusätzlich: räumlich getrennte CO₂-Fixierung.",
+                "en": "Leaf and chloroplast, pigments, light-dependent and light-independent reactions. Advanced course also: spatially separated CO₂ fixation."
+              },
+              "simulations": [],
+              "luecke": "Fotosynthese Reaktionen"
+            },
+            {
+              "code": "S.5",
+              "title": {
+                "de": "Stoffwechsel und Energiefluss",
+                "en": "Metabolism and energy flow"
+              },
+              "summary": {
+                "de": "Kopplung von Auf- und Abbau im Kohlenstoffkreislauf.",
+                "en": "Coupling of build-up and breakdown in the carbon cycle."
+              },
+              "simulations": [],
+              "luecke": "Stoffkreisläufe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 13,
+      "sourceUrl": "https://www.saarland.de/mbk",
+      "note": {
+        "de": "Hauptphase, 3. und 4. Halbjahr; Ökologie beginnt laut Plan schon im 2. Halbjahr und ist hier zusammen eingetragen. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Main phase, third and fourth half-years; ecology already starts in the second half-year according to the plan and is listed here in one place. Draft, please check against the curriculum."
+      },
+      "units": [
+        {
+          "code": "Ö",
+          "title": {
+            "de": "Ökologie",
+            "en": "Ecology"
+          },
+          "summary": {
+            "de": "Aufbau und Veränderung von Ökosystemen (2./3. Halbjahr).",
+            "en": "Structure and change of ecosystems (second and third half-years)."
+          },
+          "parts": [
+            {
+              "code": "Ö.1",
+              "title": {
+                "de": "Faktoren und Modelle von Ökosystemen",
+                "en": "Factors and models of ecosystems"
+              },
+              "summary": {
+                "de": "Modelle, abiotische und biotische Faktoren und ihr Zusammenwirken.",
+                "en": "Models, abiotic and biotic factors and how they interact."
+              },
+              "simulations": [
+                "oekologische-nische",
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "Ö.2",
+              "title": {
+                "de": "Wechselbeziehungen und ökologische Nische",
+                "en": "Interactions and ecological niche"
+              },
+              "summary": {
+                "de": "Beziehungen zwischen Lebewesen und Einnischung.",
+                "en": "Relationships between organisms and niche formation."
+              },
+              "simulations": [
+                "oekologische-nische",
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "Ö.3",
+              "title": {
+                "de": "Populationsdynamik",
+                "en": "Population dynamics"
+              },
+              "summary": {
+                "de": "Im Leistungskurs zusätzlich: Wachstum und Veränderung von Populationen.",
+                "en": "Advanced course also: growth and change of populations."
+              },
+              "simulations": [
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "Ö.4",
+              "title": {
+                "de": "Veränderung und Management von Ökosystemen",
+                "en": "Change and management of ecosystems"
+              },
+              "summary": {
+                "de": "Einflüsse des Menschen, Erhaltung und Biodiversität. Im Leistungskurs zusätzlich: eigene Handlungsmöglichkeiten.",
+                "en": "Human influence, conservation and biodiversity. Advanced course also: personal options for action."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            }
+          ]
+        },
+        {
+          "code": "E",
+          "title": {
+            "de": "Evolution",
+            "en": "Evolution"
+          },
+          "summary": {
+            "de": "Artwandel, Verwandtschaft und Mensch (3. Halbjahr).",
+            "en": "Change of species, relatedness and humans (third half-year)."
+          },
+          "parts": [
+            {
+              "code": "E.1",
+              "title": {
+                "de": "Vielfalt, Fitness und Evolutionstheorie",
+                "en": "Diversity, fitness and evolutionary theory"
+              },
+              "summary": {
+                "de": "Biodiversität, Angepasstheit, Selektion und Bausteine der Theorie.",
+                "en": "Biodiversity, adaptation, selection and building blocks of the theory."
+              },
+              "simulations": [
+                "selektion"
+              ]
+            },
+            {
+              "code": "E.2",
+              "title": {
+                "de": "Koevolution und Verhalten",
+                "en": "Coevolution and behaviour"
+              },
+              "summary": {
+                "de": "Wechselseitige Anpassung und Verhalten als Ergebnis der Evolution.",
+                "en": "Mutual adaptation and behaviour as a product of evolution."
+              },
+              "simulations": [],
+              "luecke": "Verhalten"
+            },
+            {
+              "code": "E.3",
+              "title": {
+                "de": "Stammesgeschichte und Verwandtschaft",
+                "en": "Phylogeny and relatedness"
+              },
+              "summary": {
+                "de": "Konvergenz, Stammbäume und wissenschaftliche Kontroversen.",
+                "en": "Convergence, trees and scientific controversies."
+              },
+              "simulations": [
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "E.4",
+              "title": {
+                "de": "Evolution des Menschen",
+                "en": "Human evolution"
+              },
+              "summary": {
+                "de": "Im Leistungskurs zusätzlich: Vergleich mit Menschenaffen und Stellung des Menschen.",
+                "en": "Advanced course also: comparison with apes and the position of humans."
+              },
+              "simulations": [],
+              "luecke": "Evolution des Menschen"
+            }
+          ]
+        },
+        {
+          "code": "Inf",
+          "title": {
+            "de": "Informationsverarbeitung in Lebewesen",
+            "en": "Information processing in living things"
+          },
+          "summary": {
+            "de": "Reize, Nervenzellen, Synapsen und Steuerung (4. Halbjahr).",
+            "en": "Stimuli, neurons, synapses and control (fourth half-year)."
+          },
+          "parts": [
+            {
+              "code": "Inf.1",
+              "title": {
+                "de": "Reizbarkeit und Membranpotenzial",
+                "en": "Irritability and membrane potential"
+              },
+              "summary": {
+                "de": "Reaktionen, Nervenzellen und Ruhepotenzial. Im Leistungskurs zusätzlich: Rezeptorpotenzial.",
+                "en": "Responses, neurons and resting potential. Advanced course also: receptor potential."
+              },
+              "simulations": [
+                "aktionspotenzial"
+              ]
+            },
+            {
+              "code": "Inf.2",
+              "title": {
+                "de": "Aktionspotenzial und Erregungsleitung",
+                "en": "Action potential and conduction"
+              },
+              "summary": {
+                "de": "Weiterleitung über das Axon und ihre Geschwindigkeit.",
+                "en": "Conduction along the axon and its speed."
+              },
+              "simulations": [
+                "aktionspotenzial"
+              ]
+            },
+            {
+              "code": "Inf.3",
+              "title": {
+                "de": "Synapsen",
+                "en": "Synapses"
+              },
+              "summary": {
+                "de": "Übertragung an Nerven- und Muskelzellen, neuroaktive Stoffe. Im Leistungskurs zusätzlich: Verrechnung.",
+                "en": "Transmission to neurons and muscle cells, neuroactive substances. Advanced course also: integration."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "Inf.4",
+              "title": {
+                "de": "Lernen und Erkrankungen",
+                "en": "Learning and disorders"
+              },
+              "summary": {
+                "de": "Im Leistungskurs zusätzlich: Wirkung des Lernens auf Synapsen und Krankheiten des Nervensystems. Fakultativ: Sucht, Emotionen und im Grundkurs auch Nervenkrankheiten.",
+                "en": "Advanced course also: effect of learning on synapses and diseases of the nervous system. Optional: addiction, emotions and, in the basic course, nervous diseases as well."
+              },
+              "simulations": [],
+              "luecke": "Gehirn und Lernen"
+            },
+            {
+              "code": "Inf.5",
+              "title": {
+                "de": "Nerven- und Hormonsystem",
+                "en": "Nervous and hormonal system"
+              },
+              "summary": {
+                "de": "Im Leistungskurs zusätzlich: vegetatives Nervensystem, Hormone und Stress. Im Grundkurs fakultativ: vegetatives Nervensystem.",
+                "en": "Advanced course also: autonomic nervous system, hormones and stress. Optional in the basic course: autonomic nervous system."
+              },
+              "simulations": [],
+              "luecke": "Hormone und Stress"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

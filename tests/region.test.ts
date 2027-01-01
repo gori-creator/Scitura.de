@@ -102,9 +102,9 @@ describe('Einstellung Bundesland', () => {
     expect(regionGrades('reflexion', 'musterland', curricula)).toEqual([7]);
     expect(regionOrders('ohmsches-gesetz', curricula)['musterland']).toBe(8000);
     expect(regionCss(regionIds(curricula))).toContain('[data-region="musterland"]');
-    // Der Bayern-Physik-Lehrplan steht mit Mathematik, Chemie und Informatik unter "bayern".
+    // Der Bayern-Physik-Lehrplan steht mit Mathematik, Chemie, Informatik und Biologie unter "bayern".
     expect(curriculumFor('physik', 'bayern', curricula)?.id).toBe('bayern-gymnasium-physik');
-    expect(regionsOf('de', curricula).find((r) => r.id === 'bayern')?.curricula).toHaveLength(4);
+    expect(regionsOf('de', curricula).find((r) => r.id === 'bayern')?.curricula).toHaveLength(5);
   });
 
   it('gruppiert die Fachseite nach Jahrgangsstufen ohne Simulationen zu verlieren', () => {

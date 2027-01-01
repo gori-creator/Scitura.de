@@ -1,0 +1,1653 @@
+{
+  "id": "sachsen-gymnasium-biologie",
+  "subject": "biologie",
+  "slug": {
+    "de": "sachsen-gymnasium",
+    "en": "saxony-gymnasium"
+  },
+  "state": {
+    "de": "Sachsen",
+    "en": "Saxony"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Lehrplan",
+  "grades": [
+    {
+      "grade": 5,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "note": {
+        "de": "Pflicht-Lernbereiche mit Zeitrichtwerten; die Wahlbereiche jeder Stufe sind als eine Zeile zusammengefasst. Die Codes LB und WB folgen der Bezeichnung „Lernbereich“ bzw. „Wahlbereich“ im Plan.",
+        "en": "Compulsory areas with suggested lesson numbers; the electives of each year are combined into one row. Codes LB and WB follow the plan’s “learning area” and “elective area”."
+      },
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Merkmale des Lebens",
+            "en": "Area 1: characteristics of life"
+          },
+          "summary": {
+            "de": "Lebewesen von Unbelebtem unterscheiden und erste Arbeitsweisen der Biologie kennenlernen.",
+            "en": "Telling living things from non-living ones and first methods of biology."
+          },
+          "simulations": [],
+          "luecke": "Kennzeichen des Lebendigen"
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Fische in ihren Lebensräumen",
+            "en": "Area 2: fish in their habitats"
+          },
+          "summary": {
+            "de": "Bau, Kiemenatmung und Fortpflanzung der Fische als Angepasstheit ans Wasser; Schutz der Bestände.",
+            "en": "Structure, gill breathing and reproduction of fish as adaptations to water; protecting stocks."
+          },
+          "simulations": [],
+          "luecke": "Wirbeltierklassen"
+        },
+        {
+          "code": "LB3",
+          "title": {
+            "de": "LB 3: Lurche in ihren Lebensräumen",
+            "en": "Area 3: amphibians in their habitats"
+          },
+          "summary": {
+            "de": "Merkmale, Metamorphose, Wanderung zum Laichgewässer und Schutz heimischer Lurche.",
+            "en": "Features, metamorphosis, migration to breeding waters and protection of native amphibians."
+          },
+          "simulations": [],
+          "luecke": "Wirbeltierklassen"
+        },
+        {
+          "code": "LB4",
+          "title": {
+            "de": "LB 4: Kriechtiere in ihren Lebensräumen",
+            "en": "Area 4: reptiles in their habitats"
+          },
+          "summary": {
+            "de": "Hornhaut, Lungenatmung und Eiablage an Land als Angepasstheit; heimische und ausgestorbene Formen, Artenschutz.",
+            "en": "Horny skin, lung breathing and egg-laying on land as adaptations; native and extinct forms, species protection."
+          },
+          "simulations": [],
+          "luecke": "Wirbeltierklassen"
+        },
+        {
+          "code": "LB5",
+          "title": {
+            "de": "LB 5: Vögel in ihren Lebensräumen",
+            "en": "Area 5: birds in their habitats"
+          },
+          "summary": {
+            "de": "Federn, Körperbau und Luftsäcke für das Fliegen, Schnabelformen, Fortpflanzung mit Hühnerei, Verhalten und Vogelschutz.",
+            "en": "Feathers, body plan and air sacs for flight, beak shapes, reproduction and the hen’s egg, behaviour and bird protection."
+          },
+          "simulations": [],
+          "luecke": "Vogelflug"
+        },
+        {
+          "code": "LB6",
+          "title": {
+            "de": "LB 6: Säugetiere in ihren Lebensräumen",
+            "en": "Area 6: mammals in their habitats"
+          },
+          "summary": {
+            "de": "Merkmale, Verhalten und Angepasstheit der Säugetiere; Übertragung auf den Menschen.",
+            "en": "Features, behaviour and adaptations of mammals, applied to humans."
+          },
+          "parts": [
+            {
+              "code": "LB6.1",
+              "title": {
+                "de": "Merkmale, Haustiere und Wildtiere",
+                "en": "Features, domestic and wild animals"
+              },
+              "summary": {
+                "de": "Typische Merkmale, heimische Wildtiere, Haustierrassen und ihre Abstammung, Schutz.",
+                "en": "Typical features, native wild animals, domestic breeds and their ancestry, protection."
+              },
+              "simulations": [],
+              "luecke": "Haustiere und Abstammung"
+            },
+            {
+              "code": "LB6.2",
+              "title": {
+                "de": "Verhalten der Säugetiere",
+                "en": "Behaviour of mammals"
+              },
+              "summary": {
+                "de": "Sinnesleistungen, Verständigung und Zusammenleben, beobachtet an Haus- und Wildtieren.",
+                "en": "Senses, communication and social life, observed in domestic and wild animals."
+              },
+              "simulations": [],
+              "luecke": "Verhalten"
+            },
+            {
+              "code": "LB6.3",
+              "title": {
+                "de": "Angepasstheit: Gliedmaßen, Gebiss, Lunge",
+                "en": "Adaptations: limbs, teeth, lungs"
+              },
+              "summary": {
+                "de": "Gliedmaßen und Gebisse passend zu Lebensraum und Nahrung; Lungenbläschen und Gasaustausch.",
+                "en": "Limbs and teeth suited to habitat and food; alveoli and gas exchange."
+              },
+              "simulations": [],
+              "luecke": "Angepasstheit an den Lebensraum"
+            },
+            {
+              "code": "LB6.4",
+              "title": {
+                "de": "Skelett von Säugetier und Mensch",
+                "en": "Skeleton of mammals and humans"
+              },
+              "summary": {
+                "de": "Körpergliederung und Skelett im Vergleich.",
+                "en": "Comparing body plan and skeleton."
+              },
+              "simulations": [
+                "bewegung"
+              ]
+            },
+            {
+              "code": "LB6.5",
+              "title": {
+                "de": "Fortpflanzung des Menschen und Pubertät",
+                "en": "Human reproduction and puberty"
+              },
+              "summary": {
+                "de": "Geschlechtsorgane, Pubertät, Eltern-Kind-Beziehung und Schutz vor Missbrauch.",
+                "en": "Reproductive organs, puberty, parent–child relationship and protection from abuse."
+              },
+              "simulations": [],
+              "luecke": "Pubertät und Fortpflanzung"
+            }
+          ]
+        },
+        {
+          "code": "LB7",
+          "title": {
+            "de": "LB 7: Systematisierung",
+            "en": "Area 7: systematic review"
+          },
+          "summary": {
+            "de": "Wirbeltierklassen nach Atmung, Körperbedeckung und Fortpflanzung in Bezug zum Lebensraum vergleichen.",
+            "en": "Comparing the vertebrate classes by breathing, body covering and reproduction in relation to habitat."
+          },
+          "simulations": [],
+          "luecke": "Wirbeltierklassen"
+        },
+        {
+          "code": "WB",
+          "title": {
+            "de": "Wahlbereiche: Überwinterung, Saurier, Tierhaltung",
+            "en": "Electives: overwintering, dinosaurs, animal care"
+          },
+          "summary": {
+            "de": "Wahlthemen zu Überwinterungsstrategien, ausgestorbenen Kriechtieren und artgerechter Haltung.",
+            "en": "Options on overwintering strategies, extinct reptiles and species-appropriate keeping."
+          },
+          "simulations": [],
+          "luecke": "Wahlthemen Wirbeltiere"
+        }
+      ]
+    },
+    {
+      "grade": 6,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Samenpflanzen",
+            "en": "Area 1: seed plants"
+          },
+          "summary": {
+            "de": "Bau und Aufgaben der Pflanzenorgane, Blütenbiologie und ausgewählte Pflanzenfamilien.",
+            "en": "Structure and functions of plant organs, flower biology and selected plant families."
+          },
+          "parts": [
+            {
+              "code": "LB1.1",
+              "title": {
+                "de": "Organe und Fotosynthese",
+                "en": "Organs and photosynthesis"
+              },
+              "summary": {
+                "de": "Wurzel, Sprossachse und Laubblatt mit ihren Aufgaben; Ausgangsstoffe, Produkte und Bedingungen der Fotosynthese.",
+                "en": "Root, stem and leaf and their jobs; reactants, products and conditions of photosynthesis."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "LB1.2",
+              "title": {
+                "de": "Blüte, Bestäubung und Samenbildung",
+                "en": "Flower, pollination and seed formation"
+              },
+              "summary": {
+                "de": "Blütenteile, Bestäubung, Befruchtung und Samenbildung.",
+                "en": "Parts of the flower, pollination, fertilisation and seed formation."
+              },
+              "simulations": [
+                "bluetenpflanzen"
+              ]
+            },
+            {
+              "code": "LB1.3",
+              "title": {
+                "de": "Pflanzenfamilien und Herbarium",
+                "en": "Plant families and herbarium"
+              },
+              "summary": {
+                "de": "Kreuz-, Lippen- und Schmetterlingsblütler untersuchen, mit Schlüssel bestimmen und ein Herbar anlegen.",
+                "en": "Examining three flowering plant families, identifying with a key and making a herbarium."
+              },
+              "simulations": [],
+              "luecke": "Bestimmen und Ordnen"
+            }
+          ]
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Wirbellose Tiere in ihren Lebensräumen",
+            "en": "Area 2: invertebrates in their habitats"
+          },
+          "summary": {
+            "de": "Vielfalt der Wirbellosen mit Regenwurm, Insekten und Parasiten.",
+            "en": "Diversity of invertebrates with earthworm, insects and parasites."
+          },
+          "parts": [
+            {
+              "code": "LB2.1",
+              "title": {
+                "de": "Regenwurm, Parasiten und Vielfalt",
+                "en": "Earthworm, parasites and diversity"
+              },
+              "summary": {
+                "de": "Überblick über Tiergruppen, Angepasstheit des Regenwurms und Gesundheitsrisiken durch Parasiten.",
+                "en": "Overview of animal groups, adaptations of the earthworm and health risks from parasites."
+              },
+              "simulations": [],
+              "luecke": "Wirbellose Tiere"
+            },
+            {
+              "code": "LB2.2",
+              "title": {
+                "de": "Insekten und Bienenstaat",
+                "en": "Insects and the bee colony"
+              },
+              "summary": {
+                "de": "Insektenordnungen, Metamorphose, Angepasstheiten und Arbeitsteilung bei der Honigbiene.",
+                "en": "Insect orders, metamorphosis, adaptations and division of labour in honeybees."
+              },
+              "simulations": [],
+              "luecke": "Insekten"
+            }
+          ]
+        },
+        {
+          "code": "LB3",
+          "title": {
+            "de": "LB 3: Systematisierung",
+            "en": "Area 3: systematic review"
+          },
+          "summary": {
+            "de": "Wirbellose und Wirbeltiere nach Skelett, Atmungsorganen und Fortpflanzung vergleichen.",
+            "en": "Comparing invertebrates and vertebrates by skeleton, respiratory organs and reproduction."
+          },
+          "simulations": [],
+          "luecke": "Bestimmen und Ordnen"
+        },
+        {
+          "code": "LB4",
+          "title": {
+            "de": "LB 4: Wald als Lebensgemeinschaft",
+            "en": "Area 4: the forest community"
+          },
+          "summary": {
+            "de": "Aufbau des Waldes, seine Lebewesen, Beziehungen und Schutz.",
+            "en": "Structure of the forest, its organisms, relationships and protection."
+          },
+          "parts": [
+            {
+              "code": "LB4.1",
+              "title": {
+                "de": "Schichten, Pilze, Moose, Farne und Waldschutz",
+                "en": "Layers, fungi, mosses, ferns and forest protection"
+              },
+              "summary": {
+                "de": "Stockwerke und Jahreszeiten im Mischwald, Sporenpflanzen und Pilze, Gefährdung und Erhalt.",
+                "en": "Layers and seasons of a mixed forest, spore plants and fungi, threats and conservation."
+              },
+              "simulations": [],
+              "luecke": "Ökosystem Wald"
+            },
+            {
+              "code": "LB4.2",
+              "title": {
+                "de": "Nahrungsbeziehungen im Wald",
+                "en": "Feeding relationships in the forest"
+              },
+              "summary": {
+                "de": "Nahrungsnetze aus Pflanzen, Pflanzenfressern, Fleischfressern und Zersetzern.",
+                "en": "Food webs of plants, herbivores, carnivores and decomposers."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LB5",
+          "title": {
+            "de": "LB 5: Pflanzliche und tierische Zellen",
+            "en": "Area 5: plant and animal cells"
+          },
+          "summary": {
+            "de": "Geschichte der Zellenlehre, Lichtmikroskop, Zellbestandteile und eigene Präparate.",
+            "en": "History of cell theory, light microscope, cell components and own slides."
+          },
+          "simulations": [
+            "zelle-mikroskop"
+          ]
+        },
+        {
+          "code": "WB",
+          "title": {
+            "de": "Wahlbereiche: Spinnen, Weichtiere, Heilpflanzen, Pfütze",
+            "en": "Electives: spiders, molluscs, medicinal plants, puddle life"
+          },
+          "summary": {
+            "de": "Wahlthemen zu weiteren Tiergruppen, Heilpflanzen und Mikroskopieren von Gewässerproben.",
+            "en": "Options on further animal groups, medicinal plants and microscopy of water samples."
+          },
+          "simulations": [],
+          "luecke": "Wahlthemen Artenvielfalt"
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Bakterien und Viren",
+            "en": "Area 1: bacteria and viruses"
+          },
+          "summary": {
+            "de": "Bau, Vermehrung und Bedeutung von Bakterien und Viren.",
+            "en": "Structure, reproduction and importance of bacteria and viruses."
+          },
+          "parts": [
+            {
+              "code": "LB1.1",
+              "title": {
+                "de": "Bakterien",
+                "en": "Bacteria"
+              },
+              "summary": {
+                "de": "Formen, Zellbau, ungeschlechtliche Vermehrung und Bedeutung; Züchtungsversuche.",
+                "en": "Shapes, cell structure, asexual reproduction and importance; culture experiments."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "LB1.2",
+              "title": {
+                "de": "Viren",
+                "en": "Viruses"
+              },
+              "summary": {
+                "de": "Aufbau der Viren und ihre Rolle als Krankheitserreger.",
+                "en": "Structure of viruses and their role as pathogens."
+              },
+              "simulations": [],
+              "luecke": "Infektionskrankheiten"
+            }
+          ]
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Blutkreislauf des Menschen und Immunbiologie",
+            "en": "Area 2: human circulation and immunology"
+          },
+          "summary": {
+            "de": "Blut, Kreislauf und Abwehr des Körpers.",
+            "en": "Blood, circulation and the body’s defences."
+          },
+          "parts": [
+            {
+              "code": "LB2.1",
+              "title": {
+                "de": "Blut, Herz und Kreislauf",
+                "en": "Blood, heart and circulation"
+              },
+              "summary": {
+                "de": "Blutbestandteile, Gefäße, Herz, Körper- und Lungenkreislauf, Puls und Blutdruck, Herzgesundheit.",
+                "en": "Blood components, vessels, heart, systemic and pulmonary circulation, pulse, blood pressure, heart health."
+              },
+              "simulations": [
+                "herz-kreislauf"
+              ]
+            },
+            {
+              "code": "LB2.2",
+              "title": {
+                "de": "Immunsystem und Impfung",
+                "en": "Immune system and vaccination"
+              },
+              "summary": {
+                "de": "Überblick über die Abwehr, Antikörper, aktive und passive Immunisierung, Vorbeugung.",
+                "en": "Overview of defences, antibodies, active and passive immunisation, prevention."
+              },
+              "simulations": [
+                "immunsystem"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LB3",
+          "title": {
+            "de": "LB 3: Ernährung, Verdauung und Ausscheidung beim Menschen",
+            "en": "Area 3: human nutrition, digestion and excretion"
+          },
+          "summary": {
+            "de": "Nahrung, ihr Abbau und die Organe, die Stoffe abgeben.",
+            "en": "Food, how it is broken down and the organs that release substances."
+          },
+          "parts": [
+            {
+              "code": "LB3.1",
+              "title": {
+                "de": "Nahrungsbestandteile und gesunde Ernährung",
+                "en": "Food components and healthy diet"
+              },
+              "summary": {
+                "de": "Nährstoffe und Ergänzungsstoffe, Ernährungsformen und Essstörungen.",
+                "en": "Nutrients and supplementary substances, diets and eating disorders."
+              },
+              "simulations": [],
+              "luecke": "Ernährung und Nährstoffe"
+            },
+            {
+              "code": "LB3.2",
+              "title": {
+                "de": "Verdauung",
+                "en": "Digestion"
+              },
+              "summary": {
+                "de": "Weg der Nahrung, Abbau durch Enzyme und Aufnahme der Bausteine.",
+                "en": "Path of food, breakdown by enzymes and absorption."
+              },
+              "simulations": [
+                "verdauung"
+              ]
+            },
+            {
+              "code": "LB3.3",
+              "title": {
+                "de": "Lunge und Atmung",
+                "en": "Lungs and breathing"
+              },
+              "summary": {
+                "de": "Bau der Lunge, Gasaustausch und Atembewegungen unter Belastung.",
+                "en": "Lung structure, gas exchange and breathing movements under exertion."
+              },
+              "simulations": [
+                "atmung"
+              ]
+            },
+            {
+              "code": "LB3.4",
+              "title": {
+                "de": "Haut, Nieren und Gesunderhaltung",
+                "en": "Skin, kidneys and staying healthy"
+              },
+              "summary": {
+                "de": "Ausscheidung über Haut und Nieren, Rauchen, Hautkrebs, Dialyse und Organspende.",
+                "en": "Excretion through skin and kidneys, smoking, skin cancer, dialysis and organ donation."
+              },
+              "simulations": [],
+              "luecke": "Haut und Niere"
+            }
+          ]
+        },
+        {
+          "code": "LB4",
+          "title": {
+            "de": "LB 4: Stütz- und Bewegungssystem des Menschen",
+            "en": "Area 4: the human musculoskeletal system"
+          },
+          "summary": {
+            "de": "Skelett, Knochen, Gelenke und Muskeln als Gegenspieler; Haltungsschäden vorbeugen.",
+            "en": "Skeleton, bones, joints and antagonistic muscles; preventing postural damage."
+          },
+          "simulations": [
+            "bewegung"
+          ]
+        },
+        {
+          "code": "WB",
+          "title": {
+            "de": "Wahlbereiche: Ernährung, Fitness, Mikroben",
+            "en": "Electives: nutrition, fitness, microbes"
+          },
+          "summary": {
+            "de": "Wahlthemen zu Essverhalten, Gesundheit durch Lebensweise und Bedeutung von Mikroorganismen.",
+            "en": "Options on eating behaviour, healthy lifestyle and the role of microorganisms."
+          },
+          "simulations": [],
+          "luecke": "Wahlthemen Gesundheit"
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Sinnesorgane, Nerven- und Hormonsystem des Menschen",
+            "en": "Area 1: human senses, nervous and hormone systems"
+          },
+          "summary": {
+            "de": "Reizaufnahme, Informationsverarbeitung und Regulation im Körper.",
+            "en": "Receiving stimuli, processing information and regulation in the body."
+          },
+          "parts": [
+            {
+              "code": "LB1.1",
+              "title": {
+                "de": "Sinne und Auge",
+                "en": "Senses and the eye"
+              },
+              "summary": {
+                "de": "Überblick über die Sinne; Strahlengang, Nah- und Ferneinstellung, Helligkeitsanpassung und Augenschutz.",
+                "en": "Overview of the senses; ray path, accommodation, adaptation and eye protection."
+              },
+              "simulations": [
+                "auge"
+              ]
+            },
+            {
+              "code": "LB1.2",
+              "title": {
+                "de": "Nervensystem, Reflexe und Gesunderhaltung",
+                "en": "Nervous system, reflexes and health"
+              },
+              "summary": {
+                "de": "Gehirn, Rückenmark, peripheres und vegetatives Nervensystem, Reflexe, Schlaf und Stress.",
+                "en": "Brain, spinal cord, peripheral and autonomic system, reflexes, sleep and stress."
+              },
+              "simulations": [],
+              "luecke": "Gehirn und Lernen"
+            },
+            {
+              "code": "LB1.3",
+              "title": {
+                "de": "Nervenzelle und Synapse",
+                "en": "Neuron and synapse"
+              },
+              "summary": {
+                "de": "Wie Erregungen elektrisch geleitet und durch Botenstoffe übertragen werden.",
+                "en": "How signals travel electrically and are passed on by transmitters."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "LB1.4",
+              "title": {
+                "de": "Suchtgefahren",
+                "en": "Addiction risks"
+              },
+              "summary": {
+                "de": "Suchtmittel und Mediensucht mit ihren Folgen beurteilen.",
+                "en": "Judging drugs and media addiction and their consequences."
+              },
+              "simulations": [],
+              "luecke": "Sucht"
+            },
+            {
+              "code": "LB1.5",
+              "title": {
+                "de": "Hormone und Blutzucker",
+                "en": "Hormones and blood sugar"
+              },
+              "summary": {
+                "de": "Hormondrüsen, Wirkprinzip, Regelkreis, Zusammenspiel mit dem Nervensystem und Diabetes.",
+                "en": "Endocrine glands, mode of action, feedback loop, interplay with the nervous system and diabetes."
+              },
+              "simulations": [
+                "blutzucker"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Sexualität des Menschen",
+            "en": "Area 2: human sexuality"
+          },
+          "summary": {
+            "de": "Fortpflanzung, Entwicklung und verantwortlicher Umgang mit Sexualität.",
+            "en": "Reproduction, development and responsible sexuality."
+          },
+          "parts": [
+            {
+              "code": "LB2.1",
+              "title": {
+                "de": "Geschlechtsorgane, Zyklus und Vielfalt",
+                "en": "Reproductive organs, cycle and diversity"
+              },
+              "summary": {
+                "de": "Geschlechtsorgane, Keimzellen, Menstruationszyklus, sexuelle Vielfalt und Schutz vor Missbrauch.",
+                "en": "Reproductive organs, gametes, menstrual cycle, sexual diversity and protection from abuse."
+              },
+              "simulations": [],
+              "luecke": "Pubertät und Fortpflanzung"
+            },
+            {
+              "code": "LB2.2",
+              "title": {
+                "de": "Befruchtung, Schwangerschaft und Geburt",
+                "en": "Fertilisation, pregnancy and birth"
+              },
+              "summary": {
+                "de": "Vorgeburtliche Entwicklung, Geburt und Verantwortung für das Kind.",
+                "en": "Prenatal development, birth and responsibility for the child."
+              },
+              "simulations": [],
+              "luecke": "Schwangerschaft"
+            },
+            {
+              "code": "LB2.3",
+              "title": {
+                "de": "Verhütung und Schutz vor Krankheiten",
+                "en": "Contraception and disease prevention"
+              },
+              "summary": {
+                "de": "Verhütungsmethoden, Schwangerschaftsabbruch und sexuell übertragbare Krankheiten.",
+                "en": "Contraceptive methods, abortion and sexually transmitted diseases."
+              },
+              "simulations": [],
+              "luecke": "Verhütung"
+            }
+          ]
+        },
+        {
+          "code": "WB",
+          "title": {
+            "de": "Wahlbereiche: Stress, Sinne, Erste Hilfe",
+            "en": "Electives: stress, senses, first aid"
+          },
+          "summary": {
+            "de": "Wahlthemen zu Stressbewältigung, Sinneswahrnehmung und Erster Hilfe.",
+            "en": "Options on coping with stress, sensory perception and first aid."
+          },
+          "simulations": [],
+          "luecke": "Wahlthemen Gesundheit"
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Anatomie und Physiologie der Samenpflanzen",
+            "en": "Area 1: anatomy and physiology of seed plants"
+          },
+          "summary": {
+            "de": "Organisationsebenen, Bau der Organe sowie Stoff- und Energiewechsel der Pflanze.",
+            "en": "Levels of organisation, organ structure and plant metabolism."
+          },
+          "parts": [
+            {
+              "code": "LB1.1",
+              "title": {
+                "de": "Bestimmen, Herbarisieren und Blüte",
+                "en": "Identification, herbarium and flower"
+              },
+              "summary": {
+                "de": "Pflanzenfamilien bestimmen; Blütenbau, Bestäubung, Fruchtbildung und Samenverbreitung.",
+                "en": "Identifying plant families; flower structure, pollination, fruit formation and seed dispersal."
+              },
+              "simulations": [
+                "bluetenpflanzen"
+              ]
+            },
+            {
+              "code": "LB1.2",
+              "title": {
+                "de": "Wurzel, Diffusion und Osmose",
+                "en": "Root, diffusion and osmosis"
+              },
+              "summary": {
+                "de": "Bau der Wurzel und Wasseraufnahme über Wurzelhaare.",
+                "en": "Root structure and water uptake through root hairs."
+              },
+              "simulations": [
+                "osmose"
+              ]
+            },
+            {
+              "code": "LB1.3",
+              "title": {
+                "de": "Sprossachse und Laubblatt",
+                "en": "Stem and leaf"
+              },
+              "summary": {
+                "de": "Gewebe mikroskopieren und zeichnen; Stofftransport, Transpiration und Spaltöffnungen.",
+                "en": "Microscopy and drawing of tissues; transport, transpiration and stomata."
+              },
+              "simulations": [],
+              "luecke": "Pflanzengewebe"
+            },
+            {
+              "code": "LB1.4",
+              "title": {
+                "de": "Fotosynthese",
+                "en": "Photosynthesis"
+              },
+              "summary": {
+                "de": "Chloroplasten, Bruttogleichung, Reaktionsbedingungen, Teilreaktionen und Bedeutung für das Leben.",
+                "en": "Chloroplasts, overall equation, conditions, partial reactions and importance for life."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "LB1.5",
+              "title": {
+                "de": "Zellatmung und Vergleich",
+                "en": "Cellular respiration and comparison"
+              },
+              "summary": {
+                "de": "Mitochondrien, Gleichung und Nachweise der Zellatmung; Assimilation und Dissimilation vergleichen.",
+                "en": "Mitochondria, equation and evidence of respiration; comparing assimilation and dissimilation."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            }
+          ]
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Zusammenhänge im Ökosystem",
+            "en": "Area 2: relationships in ecosystems"
+          },
+          "summary": {
+            "de": "Stehendes Gewässer als Ökosystem, Umweltfaktoren, Kreisläufe und Einfluss des Menschen.",
+            "en": "A still water body as ecosystem, environmental factors, cycles and human impact."
+          },
+          "parts": [
+            {
+              "code": "LB2.1",
+              "title": {
+                "de": "Lebensraum See und Verlandung",
+                "en": "The lake habitat and succession"
+              },
+              "summary": {
+                "de": "Zonierung, Zirkulation, typische Arten, Plankton und Sukzession.",
+                "en": "Zonation, mixing, typical species, plankton and succession."
+              },
+              "simulations": [],
+              "luecke": "Ökosystem Gewässer"
+            },
+            {
+              "code": "LB2.2",
+              "title": {
+                "de": "Abiotische Umweltfaktoren",
+                "en": "Abiotic factors"
+              },
+              "summary": {
+                "de": "Toleranzbereich sowie Licht, Temperatur und Wasser mit den Angepasstheiten.",
+                "en": "Tolerance range and light, temperature and water with the related adaptations."
+              },
+              "simulations": [
+                "oekologische-nische"
+              ]
+            },
+            {
+              "code": "LB2.3",
+              "title": {
+                "de": "Beziehungen zwischen Lebewesen",
+                "en": "Interactions between organisms"
+              },
+              "summary": {
+                "de": "Konkurrenz, Partnerschaft und Verbände, ökologische Nische, Symbiose, Parasitismus, Räuber und Beute.",
+                "en": "Competition, mating and groups, ecological niche, symbiosis, parasitism, predator and prey."
+              },
+              "simulations": [
+                "oekologische-nische",
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "LB2.4",
+              "title": {
+                "de": "Nahrungsnetze, Energiefluss und Kohlenstoffkreislauf",
+                "en": "Food webs, energy flow and carbon cycle"
+              },
+              "summary": {
+                "de": "Produzenten, Konsumenten, Destruenten, Treibhauseffekt und Klimafolgen.",
+                "en": "Producers, consumers, decomposers, greenhouse effect and climate impacts."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "LB2.5",
+              "title": {
+                "de": "Gewässeruntersuchung und Gewässerschutz",
+                "en": "Water study and protection"
+              },
+              "summary": {
+                "de": "Eutrophierung, Abwasserklärung, Artenschutz; Exkursion mit Messungen und Präsentation.",
+                "en": "Eutrophication, sewage treatment, species protection; field trip with measurements and presentation."
+              },
+              "simulations": [],
+              "luecke": "Ökosystem Gewässer"
+            }
+          ]
+        },
+        {
+          "code": "WB",
+          "title": {
+            "de": "Wahlbereiche: Wiese, Pilze, Bierbrauen",
+            "en": "Electives: meadow, fungi, brewing"
+          },
+          "summary": {
+            "de": "Wahlthemen zum Ökosystem Wiese, zu Pilzen und zur alkoholischen Gärung beim Brauen.",
+            "en": "Options on the meadow ecosystem, fungi and alcoholic fermentation in brewing."
+          },
+          "simulations": [],
+          "luecke": "Wahlthemen Ökologie"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Genetik",
+            "en": "Area 1: genetics"
+          },
+          "summary": {
+            "de": "Vererbung vom Chromosom bis zur Anwendung beim Menschen und in der Züchtung.",
+            "en": "Inheritance from chromosomes to applications in humans and breeding."
+          },
+          "parts": [
+            {
+              "code": "LB1.1",
+              "title": {
+                "de": "Genotyp, Phänotyp und Mendel",
+                "en": "Genotype, phenotype and Mendel"
+              },
+              "summary": {
+                "de": "Mutation und Modifikation unterscheiden; Mendelsche Regeln mit Kreuzungsschemata.",
+                "en": "Mutation versus modification; Mendel’s laws with crossing diagrams."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "LB1.2",
+              "title": {
+                "de": "Chromosomen, Mitose und Meiose",
+                "en": "Chromosomes, mitosis and meiosis"
+              },
+              "summary": {
+                "de": "Chromosomensätze, Bildung von Körper- und Keimzellen und genetische Vielfalt.",
+                "en": "Chromosome sets, formation of body and sex cells and genetic variety."
+              },
+              "simulations": [
+                "mitose",
+                "meiose"
+              ]
+            },
+            {
+              "code": "LB1.3",
+              "title": {
+                "de": "DNA und Replikation",
+                "en": "DNA and replication"
+              },
+              "summary": {
+                "de": "Nukleinsäuren, Verdopplung an der Replikationsgabel und Forschungsgeschichte.",
+                "en": "Nucleic acids, copying at the replication fork and history of discovery."
+              },
+              "simulations": [
+                "dna-replikation"
+              ]
+            },
+            {
+              "code": "LB1.4",
+              "title": {
+                "de": "Proteinsynthese",
+                "en": "Protein synthesis"
+              },
+              "summary": {
+                "de": "Vom Gen über den genetischen Code zum Merkmal.",
+                "en": "From gene via the genetic code to the trait."
+              },
+              "simulations": [
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "LB1.5",
+              "title": {
+                "de": "Mutationen",
+                "en": "Mutations"
+              },
+              "summary": {
+                "de": "Mutagene sowie Gen-, Chromosomen- und Genommutationen.",
+                "en": "Mutagens and gene, chromosome and genome mutations."
+              },
+              "simulations": [],
+              "luecke": "Mutation"
+            },
+            {
+              "code": "LB1.6",
+              "title": {
+                "de": "Humangenetik",
+                "en": "Human genetics"
+              },
+              "summary": {
+                "de": "Stammbäume, Blutgruppen, Geschlecht, Erbkrankheiten und ethische Fragen der Beratung.",
+                "en": "Pedigrees, blood groups, sex determination, genetic disorders and ethics of counselling."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "LB1.7",
+              "title": {
+                "de": "Züchtung und Gentechnik",
+                "en": "Breeding and genetic engineering"
+              },
+              "summary": {
+                "de": "Klassische Züchtungsmethoden und Prinzip der gentechnischen Veränderung.",
+                "en": "Classical breeding and the principle of genetic modification."
+              },
+              "simulations": [],
+              "luecke": "Züchtung und Gentechnik"
+            }
+          ]
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Entstehung der Artenvielfalt",
+            "en": "Area 2: origin of species diversity"
+          },
+          "summary": {
+            "de": "Evolutionstheorien, Entwicklungstendenzen und Belege.",
+            "en": "Theories of evolution, trends and evidence."
+          },
+          "parts": [
+            {
+              "code": "LB2.1",
+              "title": {
+                "de": "Evolutionsfaktoren und Artbildung",
+                "en": "Factors of evolution and speciation"
+              },
+              "summary": {
+                "de": "Historische Vorstellungen, Art und Population, Mutation, Rekombination, Selektion, Isolation.",
+                "en": "Historical ideas, species and population, mutation, recombination, selection, isolation."
+              },
+              "simulations": [
+                "selektion",
+                "artbildung"
+              ]
+            },
+            {
+              "code": "LB2.2",
+              "title": {
+                "de": "Entwicklungstendenzen und Angepasstheit",
+                "en": "Evolutionary trends and adaptation"
+              },
+              "summary": {
+                "de": "Höherentwicklung an Geweben und Lungen, Spezialisierungen und Koanpassung.",
+                "en": "Increasing complexity in tissues and lungs, specialisation and co-adaptation."
+              },
+              "simulations": [],
+              "luecke": "Angepasstheit an den Lebensraum"
+            },
+            {
+              "code": "LB2.3",
+              "title": {
+                "de": "Ursachen des Verhaltens",
+                "en": "Causes of behaviour"
+              },
+              "summary": {
+                "de": "Unmittelbare und evolutionäre Ursachen von angeborenem Verhalten und Lernen.",
+                "en": "Proximate and ultimate causes of innate behaviour and learning."
+              },
+              "simulations": [],
+              "luecke": "Verhalten"
+            },
+            {
+              "code": "LB2.4",
+              "title": {
+                "de": "Belege für die Evolution",
+                "en": "Evidence for evolution"
+              },
+              "summary": {
+                "de": "Fossilien, Zwischenformen und homologe Merkmale.",
+                "en": "Fossils, transitional forms and homologous features."
+              },
+              "simulations": [
+                "verwandtschaft"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LB3",
+          "title": {
+            "de": "LB 3: Stammesgeschichte des Menschen",
+            "en": "Area 3: human evolution"
+          },
+          "summary": {
+            "de": "Erdgeschichte, Vergleich mit Menschenaffen, Vorfahren des Menschen sowie biologische und kulturelle Evolution.",
+            "en": "Earth history, comparison with apes, human ancestors and biological and cultural evolution."
+          },
+          "simulations": [],
+          "luecke": "Evolution des Menschen"
+        },
+        {
+          "code": "WB",
+          "title": {
+            "de": "Wahlbereiche: Transgene Organismen, Entstehung des Lebens, Lernen",
+            "en": "Electives: transgenic organisms, origin of life, learning"
+          },
+          "summary": {
+            "de": "Wahlthemen zu Gentechnikanwendungen, Hypothesen zur Lebensentstehung und Gedächtnis.",
+            "en": "Options on uses of genetic engineering, hypotheses on the origin of life and memory."
+          },
+          "simulations": [],
+          "luecke": "Wahlthemen Genetik, Evolution"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "note": {
+        "de": "Grund- und Leistungskurs sind hier zusammengefasst; Zusätze des Leistungskurses stehen am Ende der Beschreibung oder sind im Titel genannt.",
+        "en": "Basic and advanced course are combined; advanced additions are at the end of the description or named in the title."
+      },
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Zellen, Gewebe und Organe und deren funktionsbezogene Differenzierung",
+            "en": "Area 1: cells, tissues and organs and their functional differentiation"
+          },
+          "summary": {
+            "de": "Von der Zelle über Membran und Erbinformation bis zu Enzymen.",
+            "en": "From the cell through membrane and genetic information to enzymes."
+          },
+          "parts": [
+            {
+              "code": "LB1.1",
+              "title": {
+                "de": "Organisationsstufen und Zellbau",
+                "en": "Levels of organisation and cell structure"
+              },
+              "summary": {
+                "de": "Organisationsebenen und Zellbestandteile im elektronenmikroskopischen Bild; Mikroskopieren. Im Leistungskurs zusätzlich: Procyte und Eucyte.",
+                "en": "Levels of organisation and cell components in electron-microscope view; microscopy. Advanced course also: procyte and eucyte."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "LB1.2",
+              "title": {
+                "de": "Biomembran und Stofftransport",
+                "en": "Biomembrane and transport"
+              },
+              "summary": {
+                "de": "Flüssig-Mosaik-Modell, Diffusion, Osmose, Plasmolyse, passiver und aktiver Transport. Im Leistungskurs zusätzlich: Zellwand, Endo- und Exocytose, Wasserpotenzial.",
+                "en": "Fluid mosaic model, diffusion, osmosis, plasmolysis, passive and active transport. Advanced course also: cell wall, endo- and exocytosis, water potential."
+              },
+              "simulations": [
+                "osmose"
+              ]
+            },
+            {
+              "code": "LB1.3",
+              "title": {
+                "de": "Pflanzengewebe und Wassertransport",
+                "en": "Plant tissues and water transport"
+              },
+              "summary": {
+                "de": "Gewebe von Wurzel, Spross und Blatt präparieren und den Wassertransport erklären. Im Leistungskurs zusätzlich: Bildungs- und Dauergewebe, Assimilattransport.",
+                "en": "Preparing root, stem and leaf tissues and explaining water transport. Advanced course also: meristems and permanent tissues, assimilate transport."
+              },
+              "simulations": [],
+              "luecke": "Pflanzengewebe"
+            },
+            {
+              "code": "LB1.4",
+              "title": {
+                "de": "Replikation und Proteinbiosynthese",
+                "en": "Replication and protein synthesis"
+              },
+              "summary": {
+                "de": "Semikonservative Replikation, Transkription und Translation. Im Leistungskurs zusätzlich: Vergleich von Pro- und Eukaryoten, Spleißen.",
+                "en": "Semiconservative replication, transcription and translation. Advanced course also: prokaryotes versus eukaryotes, splicing."
+              },
+              "simulations": [
+                "dna-replikation",
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "LB1.5",
+              "title": {
+                "de": "Genregulation und Epigenetik",
+                "en": "Gene regulation and epigenetics"
+              },
+              "summary": {
+                "de": "Steuerung der Genaktivität bei Eukaryoten durch Transkriptionsfaktoren und DNA-Methylierung. Im Leistungskurs zusätzlich: Operonmodell, Histonmodifikation, RNA-Interferenz.",
+                "en": "Control of gene activity in eukaryotes by transcription factors and DNA methylation. Advanced course also: operon model, histone modification, RNA interference."
+              },
+              "simulations": [
+                "genregulation"
+              ]
+            },
+            {
+              "code": "LB1.6",
+              "title": {
+                "de": "Enzyme",
+                "en": "Enzymes"
+              },
+              "summary": {
+                "de": "Spezifität, Aktivierungsenergie, Einfluss von Temperatur und pH, Hemmtypen, Experimente. Im Leistungskurs zusätzlich: Klassifizierung und technische Nutzung.",
+                "en": "Specificity, activation energy, effect of temperature and pH, inhibition, experiments. Advanced course also: classification and technical uses."
+              },
+              "simulations": [
+                "enzyme"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Assimilation und Dissimilation – Redoxprozesse zellulärer Strukturen",
+            "en": "Area 2: assimilation and dissimilation – redox processes in cell structures"
+          },
+          "summary": {
+            "de": "Aufbauender und abbauender Stoffwechsel.",
+            "en": "Anabolic and catabolic metabolism."
+          },
+          "parts": [
+            {
+              "code": "LB2.1",
+              "title": {
+                "de": "Lichtreaktion und Calvin-Zyklus",
+                "en": "Light reactions and Calvin cycle"
+              },
+              "summary": {
+                "de": "Bau der Chloroplasten, Pigmente, Primär- und Sekundärreaktion, Nachweise. Im Leistungskurs zusätzlich: Lichtsammelkomplexe, Tracer-Methode, C3- und C4-Pflanzen.",
+                "en": "Chloroplast structure, pigments, light and dark reactions, tests. Advanced course also: light-harvesting complexes, tracer method, C3 and C4 plants."
+              },
+              "simulations": [],
+              "luecke": "Fotosynthese Reaktionen"
+            },
+            {
+              "code": "LB2.2",
+              "title": {
+                "de": "Umwelteinflüsse auf die Fotosynthese",
+                "en": "Environmental effects on photosynthesis"
+              },
+              "summary": {
+                "de": "Fotosyntheserate in Abhängigkeit von Licht, Kohlenstoffdioxid und Temperatur.",
+                "en": "Rate of photosynthesis depending on light, carbon dioxide and temperature."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "LB2.3",
+              "title": {
+                "de": "Zellatmung",
+                "en": "Cellular respiration"
+              },
+              "summary": {
+                "de": "Mitochondrium, Glykolyse, Citratzyklus, Atmungskette und Energiebilanz.",
+                "en": "Mitochondrion, glycolysis, citric acid cycle, respiratory chain and energy balance."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            },
+            {
+              "code": "LB2.4",
+              "title": {
+                "de": "Chemosynthese und Gärung (Leistungskurs)",
+                "en": "Chemosynthesis and fermentation (advanced)"
+              },
+              "summary": {
+                "de": "Nur im Leistungskurs: Stickstoffbakterien, Milchsäure- und alkoholische Gärung im Vergleich zur Atmung.",
+                "en": "Advanced course only: nitrifying bacteria, lactic and alcoholic fermentation compared with respiration."
+              },
+              "simulations": [],
+              "luecke": "Gärung"
+            },
+            {
+              "code": "LB2.5",
+              "title": {
+                "de": "Verdauung als heterotrophe Assimilation (Leistungskurs)",
+                "en": "Digestion as heterotrophic assimilation (advanced)"
+              },
+              "summary": {
+                "de": "Nur im Leistungskurs: Enzyme der Verdauung, Nachweisversuche und Aufbau körpereigener Stoffe.",
+                "en": "Advanced course only: digestive enzymes, tests and building the body’s own substances."
+              },
+              "simulations": [
+                "verdauung"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LB3",
+          "title": {
+            "de": "LB 3: Ökologie und Nachhaltigkeit",
+            "en": "Area 3: ecology and sustainability"
+          },
+          "summary": {
+            "de": "Ein naturnahes Landökosystem untersuchen und schützen.",
+            "en": "Studying and protecting a near-natural land ecosystem."
+          },
+          "parts": [
+            {
+              "code": "LB3.1",
+              "title": {
+                "de": "Abiotische Faktoren und Angepasstheit",
+                "en": "Abiotic factors and adaptation"
+              },
+              "summary": {
+                "de": "Biotop und Biozönose, Toleranzbereich, Temperatur, Wasser und Licht.",
+                "en": "Biotope and community, tolerance range, temperature, water and light."
+              },
+              "simulations": [
+                "oekologische-nische"
+              ]
+            },
+            {
+              "code": "LB3.2",
+              "title": {
+                "de": "Biotische Faktoren und ökologische Nische",
+                "en": "Biotic factors and ecological niche"
+              },
+              "summary": {
+                "de": "Konkurrenz, Symbiose, Parasitismus, Räuber-Beute und Nischenbildung.",
+                "en": "Competition, symbiosis, parasitism, predation and niches."
+              },
+              "simulations": [
+                "oekologische-nische",
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "LB3.3",
+              "title": {
+                "de": "Populationswachstum (Leistungskurs)",
+                "en": "Population growth (advanced)"
+              },
+              "summary": {
+                "de": "Nur im Leistungskurs: exponentielles und logistisches Wachstum, Fortpflanzungsstrategien, Lotka-Volterra-Regeln.",
+                "en": "Advanced course only: exponential and logistic growth, reproductive strategies, Lotka–Volterra rules."
+              },
+              "simulations": [
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "LB3.4",
+              "title": {
+                "de": "Nahrungsnetz, Energiefluss und Stoffkreisläufe",
+                "en": "Food web, energy flow and nutrient cycles"
+              },
+              "summary": {
+                "de": "Trophiestufen, Energieentwertung und Kohlenstoffkreislauf. Im Leistungskurs zusätzlich: Stickstoffkreislauf.",
+                "en": "Trophic levels, energy loss and carbon cycle. Advanced course also: nitrogen cycle."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "LB3.5",
+              "title": {
+                "de": "Schutz, Management und Nachhaltigkeit",
+                "en": "Protection, management and sustainability"
+              },
+              "summary": {
+                "de": "Naturschutz, Klimawandel, Ökosystemmanagement, Schädlingsbekämpfung. Im Leistungskurs zusätzlich: Monokultur, ökologischer Fußabdruck, hormonartige Umweltstoffe.",
+                "en": "Conservation, climate change, ecosystem management, pest control. Advanced course also: monoculture, ecological footprint, endocrine disruptors."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            },
+            {
+              "code": "LB3.6",
+              "title": {
+                "de": "Ökologische Exkursion",
+                "en": "Ecology field trip"
+              },
+              "summary": {
+                "de": "Abiotische Faktoren messen, Arten bestimmen und den Zustand eines Ökosystems einschätzen.",
+                "en": "Measuring abiotic factors, identifying species and assessing an ecosystem."
+              },
+              "method": true,
+              "simulations": []
+            }
+          ]
+        },
+        {
+          "code": "WB",
+          "title": {
+            "de": "Wahlbereiche: Wüste, Energiehaushalt, Gärung, Gewässer und weitere",
+            "en": "Electives: desert, energy budget, fermentation, waters and more"
+          },
+          "summary": {
+            "de": "Grundkurs: Wüste, Energiehaushalt, Gärung, Fließgewässer. Leistungskurs: Wüste, Stadtökologie, Bioindikation, invasive Arten, nachwachsende Rohstoffe, Energiehaushalt.",
+            "en": "Basic: desert, energy budget, fermentation, running waters. Advanced: desert, urban ecology, bioindication, invasive species, renewable raw materials, energy budget."
+          },
+          "simulations": [],
+          "luecke": "Wahlthemen Ökologie"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "sourceUrl": "https://www.lasub.smk.sachsen.de/",
+      "note": {
+        "de": "Grund- und Leistungskurs sind zusammengefasst. Die Nummern LB 3 bis LB 5 folgen dem Leistungskurs; im Grundkurs gehören Verhalten und Evolution zum dortigen LB 3 „Biodiversität und ihre Entstehung“.",
+        "en": "Basic and advanced course are combined. Numbers LB 3 to LB 5 follow the advanced course; in the basic course behaviour and evolution belong to its area 3 on biodiversity."
+      },
+      "units": [
+        {
+          "code": "LB1",
+          "title": {
+            "de": "LB 1: Grundlagen, Anwendungen und Perspektiven der Genetik",
+            "en": "Area 1: principles, applications and prospects of genetics"
+          },
+          "summary": {
+            "de": "Vererbung, Humangenetik und Gentechnik.",
+            "en": "Inheritance, human genetics and genetic engineering."
+          },
+          "parts": [
+            {
+              "code": "LB1.1",
+              "title": {
+                "de": "Erbgänge und Variabilität",
+                "en": "Inheritance patterns and variability"
+              },
+              "summary": {
+                "de": "Mendelsche Regeln bei nicht gekoppelten Genen. Im Leistungskurs zusätzlich: Mutationsformen, Rekombination in der Meiose, Genkopplung.",
+                "en": "Mendel’s laws for unlinked genes. Advanced course also: types of mutation, recombination in meiosis, linkage."
+              },
+              "simulations": [
+                "mendel",
+                "meiose"
+              ]
+            },
+            {
+              "code": "LB1.2",
+              "title": {
+                "de": "Arbeitstechniken der Humangenetik",
+                "en": "Techniques in human genetics"
+              },
+              "summary": {
+                "de": "Stammbaumanalyse, Hybridisierung, PCR, Sequenzierung, Gelelektrophorese und Diagnostik. Im Leistungskurs zusätzlich: Karyogramm.",
+                "en": "Pedigree analysis, hybridisation, PCR, sequencing, gel electrophoresis and diagnosis. Advanced course also: karyogram."
+              },
+              "simulations": [
+                "mendel",
+                "gentechnik"
+              ]
+            },
+            {
+              "code": "LB1.3",
+              "title": {
+                "de": "Gentherapie und Stammzellen",
+                "en": "Gene therapy and stem cells"
+              },
+              "summary": {
+                "de": "Somatische Gentherapie, Vektoren, Stammzellen, Embryonenschutz und Präimplantationsdiagnostik.",
+                "en": "Somatic gene therapy, vectors, stem cells, embryo protection and preimplantation diagnosis."
+              },
+              "simulations": [],
+              "luecke": "Stammzellen"
+            },
+            {
+              "code": "LB1.4",
+              "title": {
+                "de": "Krebs (Leistungskurs)",
+                "en": "Cancer (advanced)"
+              },
+              "summary": {
+                "de": "Nur im Leistungskurs: Onkogene, Tumorsuppressorgene und personalisierte Medizin.",
+                "en": "Advanced course only: oncogenes, tumour suppressor genes and personalised medicine."
+              },
+              "simulations": [],
+              "luecke": "Krebs"
+            },
+            {
+              "code": "LB1.5",
+              "title": {
+                "de": "Gentechnik mit Bakterien und Viren (Leistungskurs)",
+                "en": "Genetic engineering with bacteria and viruses (advanced)"
+              },
+              "summary": {
+                "de": "Nur im Leistungskurs: Vektoren, Genaustausch bei Bakterien, Vermehrung von Viren und transgene Organismen.",
+                "en": "Advanced course only: vectors, bacterial gene transfer, viral replication and transgenic organisms."
+              },
+              "simulations": [],
+              "luecke": "Gentechnik"
+            }
+          ]
+        },
+        {
+          "code": "LB2",
+          "title": {
+            "de": "LB 2: Kommunikation zwischen Zellen",
+            "en": "Area 2: communication between cells"
+          },
+          "summary": {
+            "de": "Immunsystem, Nervensystem und Hormone.",
+            "en": "Immune system, nervous system and hormones."
+          },
+          "parts": [
+            {
+              "code": "LB2.1",
+              "title": {
+                "de": "Immunbiologie",
+                "en": "Immunology"
+              },
+              "summary": {
+                "de": "Unspezifische und spezifische Abwehr, Immunisierung. Im Leistungskurs zusätzlich: Infektionskrankheiten, Antibiotikaresistenz, Abstoßung von Transplantaten.",
+                "en": "Innate and adaptive defence, immunisation. Advanced course also: infectious diseases, antibiotic resistance, transplant rejection."
+              },
+              "simulations": [
+                "immunsystem"
+              ]
+            },
+            {
+              "code": "LB2.2",
+              "title": {
+                "de": "Ruhe- und Aktionspotenzial, Erregungsleitung",
+                "en": "Resting and action potential, conduction"
+              },
+              "summary": {
+                "de": "Ionenverteilung, Potenzialmessung und Leitung an Axonen. Im Leistungskurs zusätzlich: Sinneszellen und Rezeptorpotenzial, Experimente.",
+                "en": "Ion distribution, potential measurement and conduction along axons. Advanced course also: sensory cells and receptor potential, experiments."
+              },
+              "simulations": [
+                "aktionspotenzial"
+              ]
+            },
+            {
+              "code": "LB2.3",
+              "title": {
+                "de": "Synapsen und Neurotoxine",
+                "en": "Synapses and neurotoxins"
+              },
+              "summary": {
+                "de": "Erregungsübertragung an Nerven- und Muskelzelle, Transmitter, Drogen und Gifte. Im Leistungskurs zusätzlich: Verrechnung durch Summation.",
+                "en": "Transmission to neurons and muscle, transmitters, drugs and toxins. Advanced course also: summation."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "LB2.4",
+              "title": {
+                "de": "Lernen, Hormone und Stress (Leistungskurs)",
+                "en": "Learning, hormones and stress (advanced)"
+              },
+              "summary": {
+                "de": "Nur im Leistungskurs: neuronale Plastizität, Messverfahren wie EEG, Zusammenspiel von Hormon- und Nervensystem.",
+                "en": "Advanced course only: neuronal plasticity, methods such as EEG, interplay of hormones and nerves."
+              },
+              "simulations": [],
+              "luecke": "Hormone und Stress"
+            }
+          ]
+        },
+        {
+          "code": "LB3",
+          "title": {
+            "de": "LB 3: Verhalten von Tier und Mensch",
+            "en": "Area 3: animal and human behaviour"
+          },
+          "summary": {
+            "de": "Ursachen und Anpassungswert von Verhalten. Im Leistungskurs zusätzlich: Methoden der Verhaltensforschung und Sozialverhalten von Primaten.",
+            "en": "Causes and adaptive value of behaviour. Advanced course also: methods of ethology and primate social behaviour."
+          },
+          "simulations": [],
+          "luecke": "Verhalten"
+        },
+        {
+          "code": "LB4",
+          "title": {
+            "de": "LB 4: Biodiversität und ihre Entstehung",
+            "en": "Area 4: biodiversity and its origin"
+          },
+          "summary": {
+            "de": "Artbegriff, synthetische Evolutionstheorie, Belege und Stammbäume.",
+            "en": "Species concept, synthetic theory of evolution, evidence and phylogenetic trees."
+          },
+          "parts": [
+            {
+              "code": "LB4.1",
+              "title": {
+                "de": "Evolutionsfaktoren und Artbildung",
+                "en": "Factors of evolution and speciation"
+              },
+              "summary": {
+                "de": "Mutation, Rekombination, Selektion, Isolation, Migration, Gendrift, Koevolution; Abgrenzung zu nicht-naturwissenschaftlichen Auffassungen.",
+                "en": "Mutation, recombination, selection, isolation, migration, genetic drift, coevolution; distinction from non-scientific views."
+              },
+              "simulations": [
+                "selektion",
+                "artbildung"
+              ]
+            },
+            {
+              "code": "LB4.2",
+              "title": {
+                "de": "Molekulare Belege und Stammbäume",
+                "en": "Molecular evidence and phylogenetic trees"
+              },
+              "summary": {
+                "de": "Sequenzvergleiche, ursprüngliche und abgeleitete Merkmale.",
+                "en": "Sequence comparison, ancestral and derived features."
+              },
+              "simulations": [
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "LB4.3",
+              "title": {
+                "de": "Evolution des Menschen (Leistungskurs)",
+                "en": "Human evolution (advanced)"
+              },
+              "summary": {
+                "de": "Nur im Leistungskurs: Fossilgeschichte, Ausbreitung, kulturelle Evolution und Gleichartigkeit heutiger Menschen.",
+                "en": "Advanced course only: fossil record, dispersal, cultural evolution and equality of modern humans."
+              },
+              "simulations": [],
+              "luecke": "Evolution des Menschen"
+            }
+          ]
+        },
+        {
+          "code": "LB5",
+          "title": {
+            "de": "LB 5: Systematisierung und Vernetztheit (Leistungskurs)",
+            "en": "Area 5: review and interconnections (advanced)"
+          },
+          "summary": {
+            "de": "Nur im Leistungskurs: Inhalte über die Systemebenen hinweg ordnen und präsentieren.",
+            "en": "Advanced course only: organising and presenting content across levels of biological systems."
+          },
+          "method": true,
+          "simulations": []
+        },
+        {
+          "code": "WB",
+          "title": {
+            "de": "Wahlbereiche: Allergien, Krebs, Nervensysteme, Verhalten, Gentechnik und weitere",
+            "en": "Electives: allergies, cancer, nervous systems, behaviour, genetics and more"
+          },
+          "summary": {
+            "de": "Grundkurs: Allergien, Krebs, Nervensysteme, Verhaltenspraktikum, Grüne Gentechnik. Leistungskurs: Allergien/Autoimmunität, Stoffwechselevolution, Gefäßpflanzen, Verhalten, Genetik-Praktikum.",
+            "en": "Basic: allergies, cancer, nervous systems, behaviour lab, plant biotechnology. Advanced: allergy/autoimmunity, evolution of metabolism, vascular plants, behaviour, genetics lab."
+          },
+          "simulations": [],
+          "luecke": "Wahlthemen Oberstufe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,973 @@
+{
+  "id": "nordrhein-westfalen-gymnasium-biologie",
+  "subject": "biologie",
+  "slug": {
+    "de": "nordrhein-westfalen-gymnasium",
+    "en": "north-rhine-westphalia-gymnasium"
+  },
+  "state": {
+    "de": "Nordrhein-Westfalen",
+    "en": "North Rhine-Westphalia"
+  },
+  "schoolType": {
+    "de": "Gymnasium",
+    "en": "Gymnasium"
+  },
+  "sourceName": "Kernlehrplan",
+  "grades": [
+    {
+      "grade": 5,
+      "toGrade": 6,
+      "sourceUrl": "https://www.schulentwicklung.nrw.de/lehrplaene/",
+      "note": {
+        "de": "Kernlehrplan Sekundarstufe I (G9), Erprobungsstufe. Die Nummern der Schwerpunkte sind von uns vergeben. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Core curriculum for lower secondary (G9), orientation stage. The numbering of the focus topics is ours. Draft, please check against the curriculum."
+      },
+      "units": [
+        {
+          "code": "IF1",
+          "title": {
+            "de": "Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen",
+            "en": "Content area 1: diversity and adaptations of living things"
+          },
+          "summary": {
+            "de": "Merkmale des Lebens, Wirbeltiere und Samenpflanzen.",
+            "en": "Features of life, vertebrates and seed plants."
+          },
+          "parts": [
+            {
+              "code": "IF1.1",
+              "title": {
+                "de": "Merkmale von Lebewesen und Zellen",
+                "en": "Features of living things and cells"
+              },
+              "summary": {
+                "de": "Kennzeichen des Lebendigen, Arbeitsweise der Biologie, Tier- und Pflanzenzellen mikroskopieren und zeichnen.",
+                "en": "Characteristics of life, how biology works, examining and drawing animal and plant cells."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "IF1.2",
+              "title": {
+                "de": "Vielfalt der Wirbeltiere",
+                "en": "Diversity of vertebrates"
+              },
+              "summary": {
+                "de": "Wirbeltierklassen vergleichen; Angepasstheiten von Säugetieren und Vögeln, auch am Knochenbau.",
+                "en": "Comparing vertebrate classes; adaptations of mammals and birds, including bone structure."
+              },
+              "simulations": [],
+              "luecke": "Wirbeltierklassen"
+            },
+            {
+              "code": "IF1.3",
+              "title": {
+                "de": "Züchtung und Nutztierhaltung",
+                "en": "Breeding and livestock farming"
+              },
+              "summary": {
+                "de": "Wild- und Nutztiere vergleichen, Haltungsformen und Tierschutz bewerten.",
+                "en": "Comparing wild and farm animals, judging husbandry systems and animal welfare."
+              },
+              "simulations": [],
+              "luecke": "Haustiere und Abstammung"
+            },
+            {
+              "code": "IF1.4",
+              "title": {
+                "de": "Bau der Samenpflanzen und Fotosynthese",
+                "en": "Structure of seed plants and photosynthesis"
+              },
+              "summary": {
+                "de": "Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung.",
+                "en": "How plant organs work together, photosynthesis as a word equation and why it matters."
+              },
+              "simulations": [],
+              "luecke": "Fotosynthese Grundlagen"
+            },
+            {
+              "code": "IF1.5",
+              "title": {
+                "de": "Fortpflanzung, Ausbreitung und Keimung",
+                "en": "Reproduction, dispersal and germination"
+              },
+              "summary": {
+                "de": "Blüten präparieren, Früchte und Samen, Keimungsversuche.",
+                "en": "Dissecting flowers, fruits and seeds, germination experiments."
+              },
+              "simulations": [
+                "bluetenpflanzen"
+              ]
+            },
+            {
+              "code": "IF1.6",
+              "title": {
+                "de": "Artenkenntnis",
+                "en": "Identifying species"
+              },
+              "summary": {
+                "de": "Heimische Samenpflanzen mit einem Bestimmungsschlüssel bestimmen.",
+                "en": "Identifying native seed plants with a key."
+              },
+              "simulations": [],
+              "luecke": "Bestimmen und Ordnen"
+            }
+          ]
+        },
+        {
+          "code": "IF2",
+          "title": {
+            "de": "Inhaltsfeld 2: Mensch und Gesundheit",
+            "en": "Content area 2: humans and health"
+          },
+          "summary": {
+            "de": "Bewegung, Ernährung, Atmung und Blutkreislauf.",
+            "en": "Movement, nutrition, breathing and circulation."
+          },
+          "parts": [
+            {
+              "code": "IF2.1",
+              "title": {
+                "de": "Bewegungssystem",
+                "en": "Locomotor system"
+              },
+              "summary": {
+                "de": "Skelettabschnitte und das Zusammenspiel von Knochen und Muskeln.",
+                "en": "Parts of the skeleton and how bones and muscles work together."
+              },
+              "simulations": [
+                "bewegung"
+              ]
+            },
+            {
+              "code": "IF2.2",
+              "title": {
+                "de": "Ernährung und Verdauung",
+                "en": "Nutrition and digestion"
+              },
+              "summary": {
+                "de": "Nährstoffnachweise, Verdauungsorgane, Enzymmodelle, Oberflächenvergrößerung und ausgewogene Ernährung.",
+                "en": "Nutrient tests, digestive organs, enzyme models, surface enlargement and balanced diet."
+              },
+              "simulations": [
+                "verdauung"
+              ]
+            },
+            {
+              "code": "IF2.3",
+              "title": {
+                "de": "Atmung",
+                "en": "Breathing"
+              },
+              "summary": {
+                "de": "Atmungsorgane, Atembewegungen, Gasaustausch und Folgen des Rauchens.",
+                "en": "Respiratory organs, breathing movements, gas exchange and effects of smoking."
+              },
+              "simulations": [
+                "atmung"
+              ]
+            },
+            {
+              "code": "IF2.4",
+              "title": {
+                "de": "Blut und Blutkreislauf",
+                "en": "Blood and circulation"
+              },
+              "summary": {
+                "de": "Herz, Kreislauf, Blut als Transportmittel und Belastung.",
+                "en": "Heart, circulation, blood as a transport medium and physical exertion."
+              },
+              "simulations": [
+                "herz-kreislauf"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "IF3",
+          "title": {
+            "de": "Inhaltsfeld 3: Sexualerziehung",
+            "en": "Content area 3: sex education"
+          },
+          "summary": {
+            "de": "Pubertät, Geschlechtsorgane, Hygiene, Zyklus, Verhütung, Befruchtung, Schwangerschaft und Geburt.",
+            "en": "Puberty, sex organs, hygiene, cycle, contraception, fertilisation, pregnancy and birth."
+          },
+          "simulations": [],
+          "luecke": "Pubertät und Fortpflanzung"
+        }
+      ]
+    },
+    {
+      "grade": 7,
+      "toGrade": 10,
+      "sourceUrl": "https://www.schulentwicklung.nrw.de/lehrplaene/",
+      "note": {
+        "de": "Bis zum Ende der Sekundarstufe I (Klassen 7 bis 10): Der Kernlehrplan legt keine Jahrgänge fest, die Verteilung regelt der schulinterne Lehrplan. Die Nummern der Schwerpunkte sind von uns vergeben. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Up to the end of lower secondary (grades 7 to 10): the core curriculum does not assign content to grades; the school’s own curriculum does. The numbering of the focus topics is ours. Draft, please check against the curriculum."
+      },
+      "units": [
+        {
+          "code": "IF4",
+          "title": {
+            "de": "Inhaltsfeld 4: Ökologie und Naturschutz",
+            "en": "Content area 4: ecology and conservation"
+          },
+          "summary": {
+            "de": "Heimisches Ökosystem, Stoff- und Energiefluss und Naturschutz.",
+            "en": "A local ecosystem, flow of matter and energy, and conservation."
+          },
+          "parts": [
+            {
+              "code": "IF4.1",
+              "title": {
+                "de": "Merkmale eines Ökosystems",
+                "en": "Features of an ecosystem"
+              },
+              "summary": {
+                "de": "Biotop und Biozönose erkunden, Arten bestimmen, Jahreslauf, Wirbellose und Pilze.",
+                "en": "Exploring habitat and community, identifying species, seasons, invertebrates and fungi."
+              },
+              "simulations": [],
+              "luecke": "Bestimmen und Ordnen"
+            },
+            {
+              "code": "IF4.2",
+              "title": {
+                "de": "Angepasstheiten und Wechselwirkungen",
+                "en": "Adaptations and interactions"
+              },
+              "summary": {
+                "de": "Abiotische und biotische Faktoren, Parasitismus, Symbiose und Koexistenz von Arten.",
+                "en": "Abiotic and biotic factors, parasitism, symbiosis and coexistence of species."
+              },
+              "simulations": [
+                "oekologische-nische"
+              ]
+            },
+            {
+              "code": "IF4.3",
+              "title": {
+                "de": "Fotosynthese und Zellatmung",
+                "en": "Photosynthesis and respiration"
+              },
+              "summary": {
+                "de": "Grundprinzip beider Vorgänge, historische Experimente, Blattpräparate.",
+                "en": "Principle of both processes, historical experiments, leaf specimens."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "IF4.4",
+              "title": {
+                "de": "Nahrungsnetze und Stoffkreisläufe",
+                "en": "Food webs and matter cycles"
+              },
+              "summary": {
+                "de": "Produzenten, Konsumenten, Destruenten, Kohlenstoffkreislauf und Energieentwertung.",
+                "en": "Producers, consumers, decomposers, carbon cycle and energy degradation."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "IF4.5",
+              "title": {
+                "de": "Naturschutz und Nachhaltigkeit",
+                "en": "Conservation and sustainability"
+              },
+              "summary": {
+                "de": "Sukzession, Eingriffe des Menschen, Biotop- und Artenschutz.",
+                "en": "Succession, human impact, protecting habitats and species."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            }
+          ]
+        },
+        {
+          "code": "IF5",
+          "title": {
+            "de": "Inhaltsfeld 5: Evolution",
+            "en": "Content area 5: evolution"
+          },
+          "summary": {
+            "de": "Selektionstheorie, Geschichte des Lebens und Evolution des Menschen.",
+            "en": "Theory of selection, history of life and human evolution."
+          },
+          "parts": [
+            {
+              "code": "IF5.1",
+              "title": {
+                "de": "Grundzüge der Evolutionstheorie",
+                "en": "Basics of evolutionary theory"
+              },
+              "summary": {
+                "de": "Variabilität, natürliche Selektion, Fortpflanzungserfolg und Vergleich mit Züchtung.",
+                "en": "Variation, natural selection, reproductive success and comparison with breeding."
+              },
+              "simulations": [
+                "selektion"
+              ]
+            },
+            {
+              "code": "IF5.2",
+              "title": {
+                "de": "Entwicklung des Lebens auf der Erde",
+                "en": "History of life on Earth"
+              },
+              "summary": {
+                "de": "Erdzeitalter, Fossilien, Artbegriff und Verwandtschaft der Wirbeltiere.",
+                "en": "Geological eras, fossils, species concept and relatedness of vertebrates."
+              },
+              "simulations": [
+                "artbildung",
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "IF5.3",
+              "title": {
+                "de": "Evolution des Menschen",
+                "en": "Human evolution"
+              },
+              "summary": {
+                "de": "Merkmalsänderungen bei den Hominiden anhand von Fossilfunden.",
+                "en": "Changes in hominid traits based on fossil finds."
+              },
+              "simulations": [],
+              "luecke": "Evolution des Menschen"
+            }
+          ]
+        },
+        {
+          "code": "IF6",
+          "title": {
+            "de": "Inhaltsfeld 6: Genetik",
+            "en": "Content area 6: genetics"
+          },
+          "summary": {
+            "de": "Zytogenetik und Vererbungsregeln.",
+            "en": "Cytogenetics and rules of inheritance."
+          },
+          "parts": [
+            {
+              "code": "IF6.1",
+              "title": {
+                "de": "DNA und Proteinbiosynthese",
+                "en": "DNA and protein synthesis"
+              },
+              "summary": {
+                "de": "DNA als Erbsubstanz und das Prinzip, nach dem aus Genen Proteine entstehen.",
+                "en": "DNA as genetic material and the principle by which genes give rise to proteins."
+              },
+              "simulations": [
+                "dna-replikation",
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "IF6.2",
+              "title": {
+                "de": "Zellzyklus, Mitose und Meiose",
+                "en": "Cell cycle, mitosis and meiosis"
+              },
+              "summary": {
+                "de": "Zellteilung, Keimzellbildung und Rekombination.",
+                "en": "Cell division, formation of gametes and recombination."
+              },
+              "simulations": [
+                "mitose",
+                "meiose"
+              ]
+            },
+            {
+              "code": "IF6.3",
+              "title": {
+                "de": "Karyogramm, Trisomie 21 und Pränataldiagnostik",
+                "en": "Karyotype, trisomy 21 and prenatal diagnosis"
+              },
+              "summary": {
+                "de": "Chromosomensatz des Menschen, Genommutation und Grenzen der Diagnostik.",
+                "en": "Human chromosome set, genome mutation and limits of diagnosis."
+              },
+              "simulations": [
+                "meiose"
+              ]
+            },
+            {
+              "code": "IF6.4",
+              "title": {
+                "de": "Regeln der Vererbung",
+                "en": "Rules of inheritance"
+              },
+              "summary": {
+                "de": "Gen und Allel, einfache Erbgänge und Familienstammbäume.",
+                "en": "Genes and alleles, simple inheritance and family pedigrees."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "IF7",
+          "title": {
+            "de": "Inhaltsfeld 7: Mensch und Gesundheit",
+            "en": "Content area 7: humans and health"
+          },
+          "summary": {
+            "de": "Hormone, Immunbiologie und Neurobiologie.",
+            "en": "Hormones, immunology and neurobiology."
+          },
+          "parts": [
+            {
+              "code": "IF7.1",
+              "title": {
+                "de": "Hormonelle Regulation",
+                "en": "Hormonal control"
+              },
+              "summary": {
+                "de": "Blutzuckerregulation und Diabetes Typ 1 und 2.",
+                "en": "Regulation of blood sugar and type 1 and type 2 diabetes."
+              },
+              "simulations": [
+                "blutzucker"
+              ]
+            },
+            {
+              "code": "IF7.2",
+              "title": {
+                "de": "Immunbiologie",
+                "en": "Immunology"
+              },
+              "summary": {
+                "de": "Bakterien und Viren, Immunreaktion, Allergie, Impfung, Antibiotika und Transplantation.",
+                "en": "Bacteria and viruses, immune response, allergy, vaccination, antibiotics and transplants."
+              },
+              "simulations": [
+                "immunsystem"
+              ]
+            },
+            {
+              "code": "IF7.3",
+              "title": {
+                "de": "Neurobiologie",
+                "en": "Neurobiology"
+              },
+              "summary": {
+                "de": "Reiz und Reaktion, Reflexe, einfache Modelle von Neuron und Synapse.",
+                "en": "Stimulus and response, reflexes, simple models of neuron and synapse."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "IF7.4",
+              "title": {
+                "de": "Drogen und Stress",
+                "en": "Drugs and stress"
+              },
+              "summary": {
+                "de": "Wirkungen von Suchtmitteln und Reaktionen des Körpers auf Stress.",
+                "en": "Effects of addictive substances and the body’s response to stress."
+              },
+              "simulations": [],
+              "luecke": "Hormone und Stress"
+            }
+          ]
+        },
+        {
+          "code": "IF8",
+          "title": {
+            "de": "Inhaltsfeld 8: Sexualerziehung",
+            "en": "Content area 8: sex education"
+          },
+          "summary": {
+            "de": "Zyklus, Entwicklung des Ungeborenen und Umgang mit Sexualität.",
+            "en": "Cycle, development of the unborn child and dealing with sexuality."
+          },
+          "parts": [
+            {
+              "code": "IF8.1",
+              "title": {
+                "de": "Zyklus und Schwangerschaft",
+                "en": "Cycle and pregnancy"
+              },
+              "summary": {
+                "de": "Hormonelle Steuerung des Zyklus und Embryonalentwicklung.",
+                "en": "Hormonal control of the cycle and embryonic development."
+              },
+              "simulations": [],
+              "luecke": "Schwangerschaft"
+            },
+            {
+              "code": "IF8.2",
+              "title": {
+                "de": "Verhütung und Verantwortung",
+                "en": "Contraception and responsibility"
+              },
+              "summary": {
+                "de": "Verhütungsmethoden und Pearl-Index, Schwangerschaftsabbruch, sexuelle Vielfalt.",
+                "en": "Contraceptive methods and the Pearl index, abortion, sexual diversity."
+              },
+              "simulations": [],
+              "luecke": "Verhütung"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "sourceUrl": "https://www.schulentwicklung.nrw.de/lehrplaene/",
+      "note": {
+        "de": "Einführungsphase nach dem Kernlehrplan Sekundarstufe II „ab 2027“: Er tritt am 1. August 2027 mit der Einführungsphase in Kraft; bis dahin gilt die Fassung 2022. Die Codes sind von uns vergeben. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Introductory phase according to the upper-secondary core curriculum from 2027: it takes effect on 1 August 2027 starting with the introductory phase; until then the 2022 edition applies. The codes are ours. Draft, please check against the curriculum."
+      },
+      "units": [
+        {
+          "code": "EF",
+          "title": {
+            "de": "Inhaltsfeld Zellbiologie",
+            "en": "Content area: cell biology"
+          },
+          "summary": {
+            "de": "Bau, Genetik, Biochemie und Physiologie der Zelle.",
+            "en": "Structure, genetics, biochemistry and physiology of the cell."
+          },
+          "parts": [
+            {
+              "code": "EF.1",
+              "title": {
+                "de": "Aufbau der Zelle",
+                "en": "Structure of the cell"
+              },
+              "summary": {
+                "de": "Pro- und Eukaryoten, Organellen, Kompartimentierung, Endosymbiose und Zelldifferenzierung.",
+                "en": "Prokaryotes and eukaryotes, organelles, compartments, endosymbiosis and cell differentiation."
+              },
+              "simulations": [
+                "zelle-mikroskop"
+              ]
+            },
+            {
+              "code": "EF.2",
+              "title": {
+                "de": "Genetik der Zelle",
+                "en": "Genetics of the cell"
+              },
+              "summary": {
+                "de": "Zellzyklus und Mitose, Meiose, Rekombination, Karyogramm; Zytostatika und Stammzellen bewerten.",
+                "en": "Cell cycle and mitosis, meiosis, recombination, karyotype; judging cytostatics and stem cells."
+              },
+              "simulations": [
+                "mitose",
+                "meiose"
+              ]
+            },
+            {
+              "code": "EF.3",
+              "title": {
+                "de": "Familienstammbäume",
+                "en": "Family pedigrees"
+              },
+              "summary": {
+                "de": "Vererbungsregeln auf Grundlage der Meiose bei der Stammbaumanalyse anwenden.",
+                "en": "Applying rules of inheritance based on meiosis to pedigree analysis."
+              },
+              "simulations": [
+                "mendel"
+              ]
+            },
+            {
+              "code": "EF.4",
+              "title": {
+                "de": "Stoffgruppen",
+                "en": "Classes of biomolecules"
+              },
+              "summary": {
+                "de": "Kohlenhydrate, Lipide und Proteine.",
+                "en": "Carbohydrates, lipids and proteins."
+              },
+              "simulations": [],
+              "luecke": "Biomoleküle"
+            },
+            {
+              "code": "EF.5",
+              "title": {
+                "de": "Biomembranen und Stofftransport",
+                "en": "Biomembranes and transport"
+              },
+              "summary": {
+                "de": "Aufbau, Transport, Diffusion und Osmose, Signalweitergabe und Zellerkennung.",
+                "en": "Structure, transport, diffusion and osmosis, signal transduction and cell recognition."
+              },
+              "simulations": [
+                "osmose"
+              ]
+            },
+            {
+              "code": "EF.6",
+              "title": {
+                "de": "Energieumwandlung und Enzyme",
+                "en": "Energy conversion and enzymes"
+              },
+              "summary": {
+                "de": "ATP-ADP-System, auf- und abbauender Stoffwechsel, Enzymkinetik und -regulation.",
+                "en": "ATP–ADP system, anabolism and catabolism, enzyme kinetics and regulation."
+              },
+              "simulations": [
+                "enzyme"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "toGrade": 13,
+      "sourceUrl": "https://www.schulentwicklung.nrw.de/lehrplaene/",
+      "note": {
+        "de": "Qualifikationsphase nach dem Kernlehrplan „ab 2027“ (gilt aufsteigend, bis dahin die Fassung 2022). Grund- und Leistungskurs in einem Eintrag. Die Codes sind von uns vergeben. Entwurf, bitte am Lehrplan prüfen.",
+        "en": "Qualification phase according to the core curriculum from 2027 (phased in; until then the 2022 edition applies). Basic and advanced course in one entry. The codes are ours. Draft, please check against the curriculum."
+      },
+      "units": [
+        {
+          "code": "Q.1",
+          "title": {
+            "de": "Inhaltsfeld Neurobiologie",
+            "en": "Content area: neurobiology"
+          },
+          "summary": {
+            "de": "Informationsverarbeitung in Nervensystem und Hormonsystem.",
+            "en": "Information processing in the nervous and hormonal systems."
+          },
+          "parts": [
+            {
+              "code": "Q.1.1",
+              "title": {
+                "de": "Nervenzellen und Potenziale",
+                "en": "Neurons and potentials"
+              },
+              "summary": {
+                "de": "Ruhe- und Aktionspotenzial, Erregungsleitung und Potenzialmessung. Im Leistungskurs zusätzlich: Sinneszellen und Rezeptorpotenzial.",
+                "en": "Resting and action potential, conduction and measurement. Advanced course also: sensory cells and receptor potential."
+              },
+              "simulations": [
+                "aktionspotenzial"
+              ]
+            },
+            {
+              "code": "Q.1.2",
+              "title": {
+                "de": "Synapse",
+                "en": "Synapse"
+              },
+              "summary": {
+                "de": "Erregende und neuromuskuläre Synapse, Wirkung von Stoffen. Im Leistungskurs zusätzlich: hemmende Synapse und Summation.",
+                "en": "Excitatory and neuromuscular synapse, effects of substances. Advanced course also: inhibitory synapse and summation."
+              },
+              "simulations": [
+                "synapse"
+              ]
+            },
+            {
+              "code": "Q.1.3",
+              "title": {
+                "de": "Hormone, Lernen und Störungen",
+                "en": "Hormones, learning and disorders"
+              },
+              "summary": {
+                "de": "Im Leistungskurs zusätzlich: Hormonwirkung und Verschränkung mit Nerven, zelluläre Lernprozesse und Störungen des Nervensystems.",
+                "en": "Advanced course also: hormone action and interplay with nerves, cellular basis of learning and disorders of the nervous system."
+              },
+              "simulations": [],
+              "luecke": "Gehirn und Lernen"
+            }
+          ]
+        },
+        {
+          "code": "Q.2",
+          "title": {
+            "de": "Inhaltsfeld Stoffwechselphysiologie",
+            "en": "Content area: metabolism"
+          },
+          "summary": {
+            "de": "Auf- und abbauender Stoffwechsel.",
+            "en": "Anabolic and catabolic metabolism."
+          },
+          "parts": [
+            {
+              "code": "Q.2.1",
+              "title": {
+                "de": "Zusammenhänge der Stoffwechselwege",
+                "en": "How metabolic pathways connect"
+              },
+              "summary": {
+                "de": "Enzymregulation, Transport zwischen Kompartimenten, chemiosmotische ATP-Bildung und Redoxreaktionen. Im Leistungskurs zusätzlich: Tracer-Methoden.",
+                "en": "Enzyme regulation, transport between compartments, chemiosmotic ATP synthesis and redox reactions. Advanced course also: tracer methods."
+              },
+              "simulations": [
+                "enzyme"
+              ]
+            },
+            {
+              "code": "Q.2.2",
+              "title": {
+                "de": "Fotosynthese: Blatt, Pigmente und Umweltfaktoren",
+                "en": "Photosynthesis: leaf, pigments and environmental factors"
+              },
+              "summary": {
+                "de": "Angepasstheit von Blatt und Chloroplast, Absorptions- und Wirkungsspektrum, Chromatografie, abiotische Faktoren.",
+                "en": "Adaptations of leaf and chloroplast, absorption and action spectra, chromatography, abiotic factors."
+              },
+              "simulations": [
+                "fotosynthese-faktoren"
+              ]
+            },
+            {
+              "code": "Q.2.3",
+              "title": {
+                "de": "Primär- und Sekundärreaktionen",
+                "en": "Light-dependent and light-independent reactions"
+              },
+              "summary": {
+                "de": "Zusammenhang der Reaktionen und Calvin-Zyklus. Im Leistungskurs zusätzlich: Modell der Lichtreaktionen und C4-Pflanzen.",
+                "en": "How the reactions are linked and the Calvin cycle. Advanced course also: model of the light reactions and C4 plants."
+              },
+              "simulations": [],
+              "luecke": "Fotosynthese Reaktionen"
+            },
+            {
+              "code": "Q.2.4",
+              "title": {
+                "de": "Abbauender Stoffwechsel",
+                "en": "Catabolism"
+              },
+              "summary": {
+                "de": "Mitochondrium, Glykolyse, Citratzyklus und Atmungskette. Im Leistungskurs zusätzlich: Vorgänge ohne Sauerstoff.",
+                "en": "Mitochondrion, glycolysis, citric acid cycle and respiratory chain. Advanced course also: anaerobic processes."
+              },
+              "simulations": [],
+              "luecke": "Zellatmung"
+            }
+          ]
+        },
+        {
+          "code": "Q.3",
+          "title": {
+            "de": "Inhaltsfeld Ökologie",
+            "en": "Content area: ecology"
+          },
+          "summary": {
+            "de": "Ökosysteme und der Einfluss des Menschen.",
+            "en": "Ecosystems and human impact."
+          },
+          "parts": [
+            {
+              "code": "Q.3.1",
+              "title": {
+                "de": "Umweltfaktoren und ökologische Nische",
+                "en": "Environmental factors and ecological niche"
+              },
+              "summary": {
+                "de": "Toleranzkurven, ökologische Potenz, Beziehungen zwischen Lebewesen und Nische.",
+                "en": "Tolerance curves, ecological potency, relationships between organisms and the niche."
+              },
+              "simulations": [
+                "oekologische-nische"
+              ]
+            },
+            {
+              "code": "Q.3.2",
+              "title": {
+                "de": "Populationen",
+                "en": "Populations"
+              },
+              "summary": {
+                "de": "Räuber-Beute-Beziehungen. Im Leistungskurs zusätzlich: Fortpflanzungsstrategien, exponentielles und logistisches Wachstum.",
+                "en": "Predator–prey relationships. Advanced course also: reproductive strategies, exponential and logistic growth."
+              },
+              "simulations": [
+                "raeuber-beute"
+              ]
+            },
+            {
+              "code": "Q.3.3",
+              "title": {
+                "de": "Stoffkreisläufe und Energiefluss",
+                "en": "Matter cycles and energy flow"
+              },
+              "summary": {
+                "de": "Nahrungsnetz und Kohlenstoffkreislauf, Erfassen von Arten. Im Leistungskurs zusätzlich: Stickstoffkreislauf.",
+                "en": "Food web and carbon cycle, recording species. Advanced course also: nitrogen cycle."
+              },
+              "simulations": [
+                "nahrungsnetz"
+              ]
+            },
+            {
+              "code": "Q.3.4",
+              "title": {
+                "de": "Mensch, Nachhaltigkeit und Biodiversität",
+                "en": "Humans, sustainability and biodiversity"
+              },
+              "summary": {
+                "de": "Treibhauseffekt, Ökosystemmanagement, Renaturierung und Erhalt der Vielfalt.",
+                "en": "Greenhouse effect, ecosystem management, restoration and preserving diversity."
+              },
+              "simulations": [],
+              "luecke": "Biodiversität und Naturschutz"
+            }
+          ]
+        },
+        {
+          "code": "Q.4",
+          "title": {
+            "de": "Inhaltsfeld Genetik und Evolution",
+            "en": "Content area: genetics and evolution"
+          },
+          "summary": {
+            "de": "Molekulargenetik, Humangenetik und Evolution.",
+            "en": "Molecular genetics, human genetics and evolution."
+          },
+          "parts": [
+            {
+              "code": "Q.4.1",
+              "title": {
+                "de": "DNA und Replikation",
+                "en": "DNA and replication"
+              },
+              "summary": {
+                "de": "Bau der DNA und semikonservative Verdopplung.",
+                "en": "Structure of DNA and semi-conservative replication."
+              },
+              "simulations": [
+                "dna-replikation"
+              ]
+            },
+            {
+              "code": "Q.4.2",
+              "title": {
+                "de": "Proteinbiosynthese, Genregulation und Mutation",
+                "en": "Protein synthesis, gene regulation and mutation"
+              },
+              "summary": {
+                "de": "Transkription, Translation, Transkriptionsfaktoren, DNA-Methylierung und Genmutationen. Im Leistungskurs zusätzlich: Histone und RNA-Interferenz.",
+                "en": "Transcription, translation, transcription factors, DNA methylation and gene mutations. Advanced course also: histones and RNA interference."
+              },
+              "simulations": [
+                "proteinbiosynthese"
+              ]
+            },
+            {
+              "code": "Q.4.3",
+              "title": {
+                "de": "Genetik menschlicher Erkrankungen",
+                "en": "Genetics of human diseases"
+              },
+              "summary": {
+                "de": "Stammbäume, Gentest, Beratung und Gentherapie.",
+                "en": "Pedigrees, genetic testing, counselling and gene therapy."
+              },
+              "simulations": [],
+              "luecke": "Humangenetik und Stammbaum"
+            },
+            {
+              "code": "Q.4.4",
+              "title": {
+                "de": "Krebs",
+                "en": "Cancer"
+              },
+              "summary": {
+                "de": "Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin.",
+                "en": "Advanced course also: cancer cells, oncogenes, tumour suppressor genes and personalised medicine."
+              },
+              "simulations": [],
+              "luecke": "Krebs"
+            },
+            {
+              "code": "Q.4.5",
+              "title": {
+                "de": "Gentechnische Verfahren",
+                "en": "Genetic engineering methods"
+              },
+              "summary": {
+                "de": "Im Leistungskurs zusätzlich: PCR, Gelelektrophorese, Einbau von DNA und Gentherapieverfahren.",
+                "en": "Advanced course also: PCR, gel electrophoresis, inserting DNA and gene therapy methods."
+              },
+              "simulations": [
+                "gentechnik"
+              ]
+            },
+            {
+              "code": "Q.4.6",
+              "title": {
+                "de": "Synthetische Evolutionstheorie",
+                "en": "Modern evolutionary synthesis"
+              },
+              "summary": {
+                "de": "Evolutionsfaktoren, Fitness, Koevolution und Abgrenzung von nicht naturwissenschaftlichen Vorstellungen.",
+                "en": "Factors of evolution, fitness, coevolution and distinction from non-scientific ideas."
+              },
+              "simulations": [
+                "selektion"
+              ]
+            },
+            {
+              "code": "Q.4.7",
+              "title": {
+                "de": "Artbildung, Stammbäume und Verwandtschaft",
+                "en": "Speciation, trees and relatedness"
+              },
+              "summary": {
+                "de": "Artbegriff, Isolation, molekulare Homologien und Merkmale.",
+                "en": "Species concept, isolation, molecular homologies and traits."
+              },
+              "simulations": [
+                "artbildung",
+                "verwandtschaft"
+              ]
+            },
+            {
+              "code": "Q.4.8",
+              "title": {
+                "de": "Sozialverhalten der Primaten",
+                "en": "Social behaviour of primates"
+              },
+              "summary": {
+                "de": "Im Leistungskurs zusätzlich: Ursachen des Verhaltens und Fortpflanzungsverhalten.",
+                "en": "Advanced course also: causes of behaviour and reproductive behaviour."
+              },
+              "simulations": [],
+              "luecke": "Verhalten"
+            },
+            {
+              "code": "Q.4.9",
+              "title": {
+                "de": "Evolution und kulturelle Evolution des Menschen",
+                "en": "Human biological and cultural evolution"
+              },
+              "summary": {
+                "de": "Im Leistungskurs zusätzlich: Ursprung, Fossilien, Verbreitung, Werkzeuge und Sprache.",
+                "en": "Advanced course also: origin, fossils, dispersal, tools and language."
+              },
+              "simulations": [],
+              "luecke": "Evolution des Menschen"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
