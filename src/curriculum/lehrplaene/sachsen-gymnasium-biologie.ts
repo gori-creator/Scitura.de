@@ -44,6 +44,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB5",
           title: L("LB 5: Vögel in ihren Lebensräumen", "Area 5: birds in their habitats"),
           summary: L("Federn, Körperbau und Luftsäcke für das Fliegen, Schnabelformen, Fortpflanzung mit Hühnerei, Verhalten und Vogelschutz.", "Feathers, body plan and air sacs for flight, beak shapes, reproduction and the hen’s egg, behaviour and bird protection."),
+          simulations: ["verhalten"],
         },
         {
           code: "LB6",
@@ -59,6 +60,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB6.2",
               title: L("Verhalten der Säugetiere", "Behaviour of mammals"),
               summary: L("Sinnesleistungen, Verständigung und Zusammenleben, beobachtet an Haus- und Wildtieren.", "Senses, communication and social life, observed in domestic and wild animals."),
+              simulations: ["verhalten"],
             },
             {
               code: "LB6.3",
@@ -75,6 +77,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB6.5",
               title: L("Fortpflanzung des Menschen und Pubertät", "Human reproduction and puberty"),
               summary: L("Geschlechtsorgane, Pubertät, Eltern-Kind-Beziehung und Schutz vor Missbrauch.", "Reproductive organs, puberty, parent–child relationship and protection from abuse."),
+              simulations: ["zyklus"],
             },
           ],
         },
@@ -115,6 +118,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.3",
               title: L("Pflanzenfamilien und Herbarium", "Plant families and herbarium"),
               summary: L("Kreuz-, Lippen- und Schmetterlingsblütler untersuchen, mit Schlüssel bestimmen und ein Herbar anlegen.", "Examining three flowering plant families, identifying with a key and making a herbarium."),
+              simulations: ["bestimmen"],
             },
           ],
         },
@@ -139,6 +143,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB3",
           title: L("LB 3: Systematisierung", "Area 3: systematic review"),
           summary: L("Wirbellose und Wirbeltiere nach Skelett, Atmungsorganen und Fortpflanzung vergleichen.", "Comparing invertebrates and vertebrates by skeleton, respiratory organs and reproduction."),
+          simulations: ["bestimmen"],
         },
         {
           code: "LB4",
@@ -302,16 +307,19 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.1",
               title: L("Geschlechtsorgane, Zyklus und Vielfalt", "Reproductive organs, cycle and diversity"),
               summary: L("Geschlechtsorgane, Keimzellen, Menstruationszyklus, sexuelle Vielfalt und Schutz vor Missbrauch.", "Reproductive organs, gametes, menstrual cycle, sexual diversity and protection from abuse."),
+              simulations: ["zyklus"],
             },
             {
               code: "LB2.2",
               title: L("Befruchtung, Schwangerschaft und Geburt", "Fertilisation, pregnancy and birth"),
               summary: L("Vorgeburtliche Entwicklung, Geburt und Verantwortung für das Kind.", "Prenatal development, birth and responsibility for the child."),
+              simulations: ["zyklus"],
             },
             {
               code: "LB2.3",
               title: L("Verhütung und Schutz vor Krankheiten", "Contraception and disease prevention"),
               summary: L("Verhütungsmethoden, Schwangerschaftsabbruch und sexuell übertragbare Krankheiten.", "Contraceptive methods, abortion and sexually transmitted diseases."),
+              simulations: ["zyklus"],
             },
           ],
         },
@@ -335,7 +343,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.1",
               title: L("Bestimmen, Herbarisieren und Blüte", "Identification, herbarium and flower"),
               summary: L("Pflanzenfamilien bestimmen; Blütenbau, Bestäubung, Fruchtbildung und Samenverbreitung.", "Identifying plant families; flower structure, pollination, fruit formation and seed dispersal."),
-              simulations: ["bluetenpflanzen"],
+              simulations: ["bluetenpflanzen", "bestimmen"],
             },
             {
               code: "LB1.2",
@@ -475,6 +483,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.3",
               title: L("Ursachen des Verhaltens", "Causes of behaviour"),
               summary: L("Unmittelbare und evolutionäre Ursachen von angeborenem Verhalten und Lernen.", "Proximate and ultimate causes of innate behaviour and learning."),
+              simulations: ["verhalten"],
             },
             {
               code: "LB2.4",
@@ -488,6 +497,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB3",
           title: L("LB 3: Stammesgeschichte des Menschen", "Area 3: human evolution"),
           summary: L("Erdgeschichte, Vergleich mit Menschenaffen, Vorfahren des Menschen sowie biologische und kulturelle Evolution.", "Earth history, comparison with apes, human ancestors and biological and cultural evolution."),
+          simulations: ["evolution-mensch"],
         },
         {
           code: "WB",
@@ -619,6 +629,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               title: L("Ökologische Exkursion", "Ecology field trip"),
               summary: L("Abiotische Faktoren messen, Arten bestimmen und den Zustand eines Ökosystems einschätzen.", "Measuring abiotic factors, identifying species and assessing an ecosystem."),
               method: true,
+              simulations: ["bestimmen"],
             },
           ],
         },
@@ -702,6 +713,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB3",
           title: L("LB 3: Verhalten von Tier und Mensch", "Area 3: animal and human behaviour"),
           summary: L("Ursachen und Anpassungswert von Verhalten. Im Leistungskurs zusätzlich: Methoden der Verhaltensforschung und Sozialverhalten von Primaten.", "Causes and adaptive value of behaviour. Advanced course also: methods of ethology and primate social behaviour."),
+          simulations: ["verhalten"],
         },
         {
           code: "LB4",
@@ -724,6 +736,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB4.3",
               title: L("Evolution des Menschen (Leistungskurs)", "Human evolution (advanced)"),
               summary: L("Nur im Leistungskurs: Fossilgeschichte, Ausbreitung, kulturelle Evolution und Gleichartigkeit heutiger Menschen.", "Advanced course only: fossil record, dispersal, cultural evolution and equality of modern humans."),
+              simulations: ["evolution-mensch"],
             },
           ],
         },

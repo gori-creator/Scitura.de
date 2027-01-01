@@ -112,8 +112,9 @@
                 "de": "Heimische Samenpflanzen mit einem Bestimmungsschlüssel bestimmen.",
                 "en": "Identifying native seed plants with a key."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             }
           ]
         },
@@ -196,8 +197,9 @@
             "de": "Pubertät, Geschlechtsorgane, Hygiene, Zyklus, Verhütung, Befruchtung, Schwangerschaft und Geburt.",
             "en": "Puberty, sex organs, hygiene, cycle, contraception, fertilisation, pregnancy and birth."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         }
       ]
     },
@@ -231,8 +233,9 @@
                 "de": "Biotop und Biozönose erkunden, Arten bestimmen, Jahreslauf, Wirbellose und Pilze.",
                 "en": "Exploring habitat and community, identifying species, seasons, invertebrates and fungi."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "IF4.2",
@@ -343,8 +346,9 @@
                 "de": "Merkmalsänderungen bei den Hominiden anhand von Fossilfunden.",
                 "en": "Changes in hominid traits based on fossil finds."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },
@@ -508,8 +512,9 @@
                 "de": "Hormonelle Steuerung des Zyklus und Embryonalentwicklung.",
                 "en": "Hormonal control of the cycle and embryonic development."
               },
-              "simulations": [],
-              "luecke": "Schwangerschaft"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "IF8.2",
@@ -521,8 +526,9 @@
                 "de": "Verhütungsmethoden und Pearl-Index, Schwangerschaftsabbruch, sexuelle Vielfalt.",
                 "en": "Contraceptive methods and the Pearl index, abortion, sexual diversity."
               },
-              "simulations": [],
-              "luecke": "Verhütung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         }
@@ -955,8 +961,9 @@
                 "de": "Im Leistungskurs zusätzlich: Ursachen des Verhaltens und Fortpflanzungsverhalten.",
                 "en": "Advanced course also: causes of behaviour and reproductive behaviour."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "Q.4.9",
@@ -968,8 +975,9 @@
                 "de": "Im Leistungskurs zusätzlich: Ursprung, Fossilien, Verbreitung, Werkzeuge und Sprache.",
                 "en": "Advanced course also: origin, fossils, dispersal, tools and language."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

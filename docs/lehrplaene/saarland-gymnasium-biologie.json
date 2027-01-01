@@ -226,8 +226,9 @@
             "de": "Körper, Pubertät, Zyklus, Schwangerschaft, Partnerschaft und Schutz vor Übergriffen (25 %).",
             "en": "The body, puberty, menstrual cycle, pregnancy, relationships and protection against abuse (25 %)."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "NW6.5",
@@ -738,8 +739,9 @@
                 "de": "Körperliche und seelische Veränderungen unter dem Einfluss von Hormonen.",
                 "en": "Physical and emotional changes driven by hormones."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "S.2",
@@ -751,8 +753,9 @@
                 "de": "Keine Sexualität unter Zwang; Folgen von ungeschütztem Verkehr.",
                 "en": "No forced sexuality; consequences of unprotected sex."
               },
-              "simulations": [],
-              "luecke": "Verhütung"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "S.3",
@@ -764,8 +767,9 @@
                 "de": "Hormonsteuerung des Zyklus, sexuelle Identitäten und sexuell übertragbare Krankheiten.",
                 "en": "Hormonal control of the cycle, sexual identities and sexually transmitted infections."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -959,8 +963,9 @@
                 "de": "Stammesgeschichte des Menschen.",
                 "en": "The evolutionary history of humans."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }
@@ -1403,8 +1408,9 @@
                 "de": "Wechselseitige Anpassung und Verhalten als Ergebnis der Evolution.",
                 "en": "Mutual adaptation and behaviour as a product of evolution."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "E.3",
@@ -1430,8 +1436,9 @@
                 "de": "Im Leistungskurs zusätzlich: Vergleich mit Menschenaffen und Stellung des Menschen.",
                 "en": "Advanced course also: comparison with apes and the position of humans."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },

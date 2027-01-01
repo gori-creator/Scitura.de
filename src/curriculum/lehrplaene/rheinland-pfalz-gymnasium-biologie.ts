@@ -47,7 +47,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "TF4.1",
               title: L("Lebensräume und Nahrungsbeziehungen", "Habitats and food relationships"),
               summary: L("Nahrungsketten und -netze, Räuber und Beute, Angepasstheit und Arten bestimmen.", "Food chains and webs, predator and prey, adaptation and identifying species."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "bestimmen"],
             },
             {
               code: "TF4.2",
@@ -83,6 +83,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "TF8.3",
               title: L("Pubertät, Sexualität und Entwicklung", "Puberty, sexuality and development"),
               summary: L("Geschlechtsmerkmale, Zyklus, Keimzellen, Befruchtung, Schwangerschaft, Verhütung und Schutz vor Missbrauch.", "Sex characteristics, cycle, gametes, fertilisation, pregnancy, contraception and protection from abuse."),
+              simulations: ["zyklus"],
             },
           ],
         },
@@ -98,7 +99,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF1",
           title: L("Themenfeld 1: Vielfalt", "Topic field 1: diversity"),
           summary: L("Kennzeichen des Lebendigen, Systematik und Artenkenntnis, Biodiversität.", "Characteristics of life, classification and species knowledge, biodiversity."),
-          simulations: ["biodiversitaet"],
+          simulations: ["biodiversitaet", "bestimmen"],
         },
         {
           code: "TF2",
@@ -128,6 +129,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF6",
           title: L("Themenfeld 6: Erwachsen werden", "Topic field 6: growing up"),
           summary: L("Hormone, Zyklus, Befruchtung, Sexualität, Verhütung und Verantwortung.", "Hormones, menstrual cycle, fertilisation, sexuality, contraception and responsibility."),
+          simulations: ["zyklus"],
         },
         {
           code: "TF7",
@@ -162,6 +164,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF12",
           title: L("Themenfeld 12: Biologische Anthropologie", "Topic field 12: biological anthropology"),
           summary: L("Menschwerdung, Verhalten als Erbe der Evolution, kulturelle Evolution und Folgen menschlichen Handelns.", "Human origins, behaviour as an evolutionary legacy, cultural evolution and consequences of human action."),
+          simulations: ["evolution-mensch"],
         },
       ],
     },
@@ -272,7 +275,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT3.1",
               title: L("Abstammung und Verwandtschaft", "Descent and relationships"),
               summary: L("Stammbäume, molekulare Homologien, Morphologie. Im Leistungsfach zusätzlich: Paläontologie, Biogeografie und Evolution des Menschen.", "Phylogenetic trees, molecular homologies, morphology. Advanced course also: palaeontology, biogeography and human evolution."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "evolution-mensch"],
             },
             {
               code: "LT3.2",
@@ -284,6 +287,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT3.3",
               title: L("Verhalten als Ergebnis von Evolution – Verhaltensökologie", "Behaviour as a product of evolution"),
               summary: L("Anpassungswert, proximate und ultimate Erklärungen, Sozialverhalten von Primaten. Im Leistungsfach zusätzlich: Ursachen von Verhalten, kulturelle Evolution und Paarungsstrategien.", "Adaptive value, proximate and ultimate explanations, primate social behaviour. Advanced course also: causes of behaviour, cultural evolution, mating strategies."),
+              simulations: ["verhalten"],
             },
             {
               code: "LT3.W",

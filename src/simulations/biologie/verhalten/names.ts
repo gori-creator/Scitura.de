@@ -1,0 +1,19 @@
+/** Namen und Erklärungen der Ansichten „Attrappe“ und „Angeboren oder erlernt?“. */
+import { L, type BiText } from '../../../sim-core/bio';
+import type { Case, Origin, Reward, Spot } from './model';
+
+export const SPOT_NAMES: Record<Spot, BiText> = { ohne: L('ohne Fleck', 'no spot'), gelb: L('gelb', 'yellow'), weiss: L('weiß', 'white'), blau: L('blau', 'blue'), rot: L('rot', 'red'), schwarz: L('schwarz', 'black') };
+export const SPOT_COLOR: Record<Spot, string | null> = { ohne: null, gelb: '#f6dc62', weiss: '#ffffff', blau: '#2f6fc4', rot: '#d6322f', schwarz: '#23262b' };
+export const REWARD_NAMES: Record<Reward, BiText> = { immer: L('jedes Mal Futter', 'food every time'), zweite: L('jedes zweite Mal Futter', 'food every second time'), nie: L('nie Futter', 'never any food') };
+export const ORIGIN_NAMES: Record<Origin, BiText> = { a: L('angeboren', 'innate'), e: L('erlernt', 'learned'), b: L('beides', 'both') };
+
+export const CASE_TEXT: Record<Case, { short: BiText; what: BiText; why: BiText }> = {
+  spinne: { short: L('Netz bauen', 'Building a web'), what: L('Eine junge Kreuzspinne baut ihr erstes Netz. Sie hat nie eine andere Spinne dabei gesehen.', 'A young garden spider builds its first web. It has never seen another spider do so.'), why: L('Ohne Vorbild und ohne Übung entsteht gleich ein Radnetz.', 'Without a model and without practice an orb web appears straight away.') },
+  hund: { short: L('Pfote geben', 'Giving a paw'), what: L('Ein Hund gibt auf ein Wort hin die Pfote.', 'A dog gives its paw when it hears a word.'), why: L('Er hat die Verbindung von Wort, Handlung und Belohnung geübt. Andere Hunde können es nicht.', 'It practised the link between word, action and reward. Other dogs cannot do it.') },
+  ente: { short: L('Der Mutter folgen', 'Following mother'), what: L('Entenküken laufen kurz nach dem Schlüpfen ihrer Mutter nach.', 'Ducklings follow their mother soon after hatching.'), why: L('Das Nachlaufen ist angeboren. Wem sie folgen, lernen sie in den ersten Stunden: Prägung.', 'Following is innate. Whom they follow they learn in the first hours: imprinting.') },
+  katze: { short: L('Milch saugen', 'Suckling milk'), what: L('Ein Kätzchen sucht gleich nach der Geburt die Zitze und saugt.', 'A kitten searches for the teat right after birth and suckles.'), why: L('Es kann das sofort, noch mit geschlossenen Augen.', 'It can do this at once, with its eyes still closed.') },
+  blaumeise: { short: L('Milchflasche öffnen', 'Opening milk bottles'), what: L('In England öffneten Blaumeisen die Deckel von Milchflaschen und tranken den Rahm.', 'In England blue tits opened the lids of milk bottles and drank the cream.'), why: L('Die Technik breitete sich aus, weil Vögel von anderen lernten.', 'The technique spread because birds learned from others.') },
+  amsel: { short: L('Singen', 'Singing'), what: L('Ein junger Singvogel singt die Strophe seiner Art.', 'A young songbird sings the song of its species.'), why: L('Grundzüge sind angeboren. Ohne Vorbild wird der Gesang aber unvollständig.', 'The basics are innate. But without a model the song remains incomplete.') },
+  nuss: { short: L('Nuss vergraben', 'Burying a nut'), what: L('Ein allein aufgezogenes Eichhörnchen vergräbt seine allererste Nuss.', 'A squirrel raised alone buries its very first nut.'), why: L('Die Bewegungen laufen gleich beim ersten Mal wie bei erfahrenen Tieren ab.', 'The movements are the same the very first time as in experienced animals.') },
+  biene: { short: L('Blütenfarbe merken', 'Remembering colours'), what: L('Eine Honigbiene fliegt gezielt zu der Blütenfarbe, bei der sie schon viel Nektar fand.', 'A honey bee flies straight to the flower colour where it found plenty of nectar before.'), why: L('Die Farbe lernt sie durch Belohnung. Wechselt der Nektar, lernt sie um.', 'It learns the colour by reward. If the nectar moves, it learns anew.') },
+};

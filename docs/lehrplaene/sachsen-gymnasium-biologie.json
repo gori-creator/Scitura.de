@@ -85,8 +85,9 @@
             "de": "Federn, Körperbau und Luftsäcke für das Fliegen, Schnabelformen, Fortpflanzung mit Hühnerei, Verhalten und Vogelschutz.",
             "en": "Feathers, body plan and air sacs for flight, beak shapes, reproduction and the hen’s egg, behaviour and bird protection."
           },
-          "simulations": [],
-          "luecke": "Vogelflug"
+          "simulations": [
+            "verhalten"
+          ]
         },
         {
           "code": "LB6",
@@ -122,8 +123,9 @@
                 "de": "Sinnesleistungen, Verständigung und Zusammenleben, beobachtet an Haus- und Wildtieren.",
                 "en": "Senses, communication and social life, observed in domestic and wild animals."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "LB6.3",
@@ -162,8 +164,9 @@
                 "de": "Geschlechtsorgane, Pubertät, Eltern-Kind-Beziehung und Schutz vor Missbrauch.",
                 "en": "Reproductive organs, puberty, parent–child relationship and protection from abuse."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -248,8 +251,9 @@
                 "de": "Kreuz-, Lippen- und Schmetterlingsblütler untersuchen, mit Schlüssel bestimmen und ein Herbar anlegen.",
                 "en": "Examining three flowering plant families, identifying with a key and making a herbarium."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             }
           ]
         },
@@ -302,8 +306,9 @@
             "de": "Wirbellose und Wirbeltiere nach Skelett, Atmungsorganen und Fortpflanzung vergleichen.",
             "en": "Comparing invertebrates and vertebrates by skeleton, respiratory organs and reproduction."
           },
-          "simulations": [],
-          "luecke": "Bestimmen und Ordnen"
+          "simulations": [
+            "bestimmen"
+          ]
         },
         {
           "code": "LB4",
@@ -661,8 +666,9 @@
                 "de": "Geschlechtsorgane, Keimzellen, Menstruationszyklus, sexuelle Vielfalt und Schutz vor Missbrauch.",
                 "en": "Reproductive organs, gametes, menstrual cycle, sexual diversity and protection from abuse."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "LB2.2",
@@ -674,8 +680,9 @@
                 "de": "Vorgeburtliche Entwicklung, Geburt und Verantwortung für das Kind.",
                 "en": "Prenatal development, birth and responsibility for the child."
               },
-              "simulations": [],
-              "luecke": "Schwangerschaft"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "LB2.3",
@@ -687,8 +694,9 @@
                 "de": "Verhütungsmethoden, Schwangerschaftsabbruch und sexuell übertragbare Krankheiten.",
                 "en": "Contraceptive methods, abortion and sexually transmitted diseases."
               },
-              "simulations": [],
-              "luecke": "Verhütung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -733,7 +741,8 @@
                 "en": "Identifying plant families; flower structure, pollination, fruit formation and seed dispersal."
               },
               "simulations": [
-                "bluetenpflanzen"
+                "bluetenpflanzen",
+                "bestimmen"
               ]
             },
             {
@@ -1053,8 +1062,9 @@
                 "de": "Unmittelbare und evolutionäre Ursachen von angeborenem Verhalten und Lernen.",
                 "en": "Proximate and ultimate causes of innate behaviour and learning."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "LB2.4",
@@ -1082,8 +1092,9 @@
             "de": "Erdgeschichte, Vergleich mit Menschenaffen, Vorfahren des Menschen sowie biologische und kulturelle Evolution.",
             "en": "Earth history, comparison with apes, human ancestors and biological and cultural evolution."
           },
-          "simulations": [],
-          "luecke": "Evolution des Menschen"
+          "simulations": [
+            "evolution-mensch"
+          ]
         },
         {
           "code": "WB",
@@ -1380,7 +1391,9 @@
                 "en": "Measuring abiotic factors, identifying species and assessing an ecosystem."
               },
               "method": true,
-              "simulations": []
+              "simulations": [
+                "bestimmen"
+              ]
             }
           ]
         },
@@ -1567,8 +1580,9 @@
             "de": "Ursachen und Anpassungswert von Verhalten. Im Leistungskurs zusätzlich: Methoden der Verhaltensforschung und Sozialverhalten von Primaten.",
             "en": "Causes and adaptive value of behaviour. Advanced course also: methods of ethology and primate social behaviour."
           },
-          "simulations": [],
-          "luecke": "Verhalten"
+          "simulations": [
+            "verhalten"
+          ]
         },
         {
           "code": "LB4",
@@ -1620,8 +1634,9 @@
                 "de": "Nur im Leistungskurs: Fossilgeschichte, Ausbreitung, kulturelle Evolution und Gleichartigkeit heutiger Menschen.",
                 "en": "Advanced course only: fossil record, dispersal, cultural evolution and equality of modern humans."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },

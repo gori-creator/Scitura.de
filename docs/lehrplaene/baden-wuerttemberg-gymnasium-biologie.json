@@ -31,7 +31,9 @@
             "en": "Using lab equipment, observing and experimenting, examining invertebrates, identifying and archiving plants, and judging models critically."
           },
           "method": true,
-          "simulations": []
+          "simulations": [
+            "bestimmen"
+          ]
         },
         {
           "code": "3.1.2",
@@ -175,8 +177,9 @@
             "de": "Geschlechtsorgane, Veränderungen in der Pubertät, Menstruationszyklus, Zeugung, Schwangerschaft, Geburt und Intimhygiene.",
             "en": "Reproductive organs, changes during puberty, the menstrual cycle, conception, pregnancy, birth and intimate hygiene."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "3.1.7",
@@ -199,8 +202,9 @@
                 "de": "Heimische Wirbellose nennen und begründet Gruppen zuordnen.",
                 "en": "Naming native invertebrates and assigning them to groups with reasons."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "3.1.7.2",
@@ -252,8 +256,9 @@
                 "de": "Vertreter von Pflanzenfamilien am Blütenbau erkennen und heimische Laub- und Nadelbäume bestimmen.",
                 "en": "Recognising members of plant families by flower structure and identifying native broadleaf and coniferous trees."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             }
           ]
         },
@@ -267,8 +272,9 @@
             "de": "Organismen eines Lebensraums bestimmen und jahreszeitliche Veränderungen mit Umweltfaktoren erklären.",
             "en": "Identifying organisms of a habitat and explaining seasonal changes with environmental factors."
           },
-          "simulations": [],
-          "luecke": "Bestimmen und Ordnen"
+          "simulations": [
+            "bestimmen"
+          ]
         }
       ],
       "note": {
@@ -374,8 +380,9 @@
                 "de": "Befruchtung, Schwangerschaft, Verhütung, Schutz vor sexuell übertragbaren Infektionen, sexuelle Vielfalt und Partnerschaft.",
                 "en": "Fertilisation, pregnancy, contraception, protection against sexually transmitted infections, sexual diversity and partnership."
               },
-              "simulations": [],
-              "luecke": "Schwangerschaft"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "3.2.2.4.1",
@@ -494,8 +501,9 @@
                 "de": "Der Weg zum modernen Menschen anhand ausgewählter Fossilfunde.",
                 "en": "The path to modern humans based on selected fossil finds."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },
@@ -1012,8 +1020,9 @@
                 "de": "Besonderheiten der menschlichen Evolution und Bedeutung der kulturellen Evolution.",
                 "en": "Special features of human evolution and the role of cultural evolution."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

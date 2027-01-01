@@ -11653,6 +11653,80 @@ Zweig `bilder/r222-<lauf>`, Steckbrief `docs/biologie/steckbriefe/zellatmung.md`
 
 **Titelbild** `zellatmung.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a cut-open mitochondrion with folded inner membrane in warm pink tones, a small chain of grey carbon balls entering on the left, golden glowing round tokens leaving on the right, no people, no text
 
+## Runde 224 · Biologie: Bilder für `zyklus` · offen (01.01.2027)
+
+Zweig `bilder/r224-<lauf>`, Steckbrief `docs/biologie/steckbriefe/zyklus.md`. Nur Gegenstände: Organe, Keim und Ungeborenes zeichnet die Simulation selbst schematisch.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `kondom.webp` | 384 × 384 | transparent | Verhütung vergleichen | nur Text |
+| 2 | `pille.webp` | 384 × 384 | transparent | Verhütung vergleichen | nur Text |
+| 3 | `spirale.webp` | 384 × 384 | transparent | Verhütung vergleichen | nur Text |
+
+**Prompts**
+
+1. > A single sealed square foil condom packet, plain blue foil with a round outline showing through, unopened, seen slightly from above, medical teaching material, square format
+2. > A single blister pack of contraceptive pills, 21 small round pale tablets in three rows, silver foil and clear plastic, plain, seen slightly from above, medical teaching material, square format
+3. > A single small T-shaped copper intrauterine device (IUD), white plastic with fine copper wire around the stem and two thin threads at the lower end, medical teaching material, square format
+
+**Titelbild** `zyklus.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a tidy school desk with an open wall calendar, a red apple, a small potted plant with a new shoot and a simple paper model of a uterus with two ovaries in soft red and pink paper, warm daylight, no people, no text
+
+## Runde 225 · Biologie: Bilder für `evolution-mensch` · offen (01.01.2027)
+
+Zweig `bilder/r225-<lauf>`, Steckbrief `docs/biologie/steckbriefe/evolution-mensch.md`. Nur Gegenstände: Schädel, Knochen und Weltkarte zeichnet die Simulation selbst. Emmerähre, Buch und Laptop sind vorhanden.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `steinwerkzeug.webp` | 384 × 384 | transparent | Kultur und Gene: erste Steinwerkzeuge | Punkt auf der Zeitleiste |
+| 2 | `faustkeil.webp` | 384 × 384 | transparent | Kultur und Gene: Faustkeil | Punkt auf der Zeitleiste |
+| 3 | `lagerfeuer.webp` | 384 × 384 | transparent | Kultur und Gene: Feuer | Punkt auf der Zeitleiste |
+| 4 | `holzspeer.webp` | 384 × 384 | transparent | Kultur und Gene: Holzspeere | Punkt auf der Zeitleiste |
+| 5 | `hoehlenbild.webp` | 384 × 384 | transparent | Kultur und Gene: Höhlenbilder | Punkt auf der Zeitleiste |
+| 6 | `tontafel.webp` | 384 × 384 | transparent | Kultur und Gene: Schrift | Punkt auf der Zeitleiste |
+
+**Prompts**
+
+1. > A single simple Oldowan-type stone tool, a rounded grey river cobble with a few flakes struck off one side forming a rough sharp edge, square format
+2. > A single Acheulean hand axe of brown flint, teardrop-shaped, symmetrical, worked on both faces with clearly visible flake scars, pointed end up, square format
+3. > A small campfire of a few crossed logs with bright orange flames and glowing embers, square format
+4. > A single prehistoric wooden throwing spear made from a slender spruce trunk, sharpened at the tip, without any stone point, lying diagonally across the image, square format
+5. > A piece of pale cave wall with a prehistoric painting of a bison in red ochre and black charcoal, irregular broken edges, square format
+6. > A single small ancient clay tablet with rows of wedge-shaped cuneiform impressions, light brown, slightly worn edges, square format
+
+**Titelbild** `evolution-mensch.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a wide branching bush with five friendly stylised hominin skulls in side view at different branch tips, only one branch reaching the top edge, a teardrop-shaped stone hand axe in front, warm savannah colours, no people, no text
+
+## Runde 226 · Biologie: Titelbild für `bestimmen` · offen (01.01.2027)
+
+Zweig `bilder/r226-<lauf>`, Steckbrief `docs/biologie/steckbriefe/bestimmen.md`. Alle Tierfotos sind vorhanden, die Blätter zeichnet die Simulation selbst. Es fehlt nur das Titelbild.
+
+**Titelbild** `bestimmen.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a branching wooden path seen from above that splits twice like a decision tree, at its ends an oak leaf with round lobes, a maple leaf with pointed lobes, a red ladybird with black spots and a brown snail with a shell, a magnifying glass lying at the start of the path, fresh green meadow colours, no people, no text
+
+## Runde 227 · Biologie: Bilder für `verhalten` · offen (01.01.2027)
+
+Zweig `bilder/r227-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verhalten.md`. Den Möwenkopf zeichnet die Simulation selbst (Attrappe aus Pappe).
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `ente-weibchen.webp` | 384 × 384 | transparent | Prägung, Angeboren oder erlernt? | umgefärbtes Foto einer Stockente (vorhanden) |
+| 2 | `entenkueken.webp` | 384 × 384 | transparent | Prägung | gezeichnetes Küken |
+| 3 | `moewenkueken.webp` | 384 × 384 | transparent | Möwenküken und Attrappe | gezeichnetes Küken |
+| 4 | `eichhoernchen.webp` | 384 × 384 | transparent | Angeboren oder erlernt? | Walnuss (vorhanden) |
+
+**Prompts**
+
+1. > A single female mallard duck standing in exact side view facing right, mottled brown plumage, brownish orange bill, blue wing patch, square format
+2. > A single yellow and brown mallard duckling walking in exact side view facing right, fluffy down, square format
+3. > A single fluffy herring gull chick, greyish beige down with dark spots, standing in exact side view facing right, looking slightly upwards, dark bill with pale tip, square format
+4. > A single red squirrel sitting in exact side view facing right, holding a hazelnut in its front paws, bushy tail raised, square format
+
+**Titelbild** `verhalten.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a row of five yellow ducklings walking behind a rolling black and white football across a green meadow, a brown female duck watching in the background, cheerful morning light, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

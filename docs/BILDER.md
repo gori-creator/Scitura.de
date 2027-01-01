@@ -8973,3 +8973,68 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 | `biodiversitaet` | `waldkauz` | `src/assets/sims/biodiversitaet/waldkauz.webp` (aus `nahrungsnetz/waldkauz.webp`) | 384 × 384 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
 | `biodiversitaet` | `weizenaehren` | `src/assets/sims/biodiversitaet/weizenaehren.webp` (aus `lineare-optimierung/weizenaehren.webp`) | 256 × 512 | Weizenfeld beim Zählen | gezeichnetes Blatt |
 | `biodiversitaet` | `zauneidechse` | `src/assets/sims/biodiversitaet/zauneidechse.webp` (aus `oekologische-nische/zauneidechse.webp`) | 800 × 400 | Art beim Zählen, Vergleichen, Planen und in Aufgaben | gezeichneter Umriss |
+
+## Biologie: Pubertät, Zyklus und Schwangerschaft (`zyklus`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 224.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `zyklus` | `apfel` | `src/assets/sims/zyklus/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 384 × 384 | Größenvergleich am Lineal | roter Kreis |
+| `zyklus` | `kirsche` | `src/assets/sims/zyklus/kirsche.webp` (aus `osmose/kirsche.webp`) | wie Vorlage | Größenvergleich am Lineal | dunkelroter Kreis |
+
+## Biologie: Evolution des Menschen (`evolution-mensch`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 225. Schädel, Knochen und Karte zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `evolution-mensch` | `acker` | `src/assets/sims/evolution-mensch/aehre-emmer.webp` (aus `artbildung/aehre-emmer.webp`) | wie Vorlage | Kultur und Gene: Ackerbau | Punkt auf der Zeitleiste |
+| `evolution-mensch` | `druck` | `src/assets/sims/evolution-mensch/buch.webp` (aus `sprachmodell/buch.webp`) | wie Vorlage | Kultur und Gene: Buchdruck | Punkt auf der Zeitleiste |
+| `evolution-mensch` | `netz` | `src/assets/sims/evolution-mensch/laptop.webp` (aus `datenmengen/laptop.webp`) | wie Vorlage | Kultur und Gene: World Wide Web | Punkt auf der Zeitleiste |
+
+## Biologie: Bestimmen und Ordnen (`bestimmen`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die acht Blätter zeichnet die Simulation selbst. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 226.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `bestimmen` | `ameise` | `src/assets/sims/bestimmen/ameise.webp` (aus `carbonsaeuren`) | 256 × 221 | Schlüssel benutzen und bauen | gezeichneter Umriss |
+| `bestimmen` | `amsel` | `src/assets/sims/bestimmen/amsel.webp` (aus `artbildung`) | 384 × 384 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `delfin` | `src/assets/sims/bestimmen/delfin.webp` (aus `verwandtschaft`) | 384 × 384 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `fledermaus` | `src/assets/sims/bestimmen/fledermaus.webp` (aus `biodiversitaet`) | 384 × 384 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `forelle` | `src/assets/sims/bestimmen/forelle.webp` (aus `entscheidungsbaum`) | 384 × 384 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `grasfrosch` | `src/assets/sims/bestimmen/grasfrosch.webp` (aus `biodiversitaet`) | 384 × 384 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `hai` | `src/assets/sims/bestimmen/hai.webp` (aus `verwandtschaft`) | 800 × 400 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `heuschrecke` | `src/assets/sims/bestimmen/heuschrecke.webp` (aus `biodiversitaet`) | 384 × 384 | Schlüssel benutzen und bauen | gezeichneter Umriss |
+| `bestimmen` | `honigbiene` | `src/assets/sims/bestimmen/honigbiene.webp` (aus `biodiversitaet`) | 768 × 512 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `hund` | `src/assets/sims/bestimmen/hund.webp` (aus `entscheidungsbaum`) | 384 × 384 | Vom Reich zur Art | gezeichneter Umriss |
+| `bestimmen` | `katze` | `src/assets/sims/bestimmen/katze.webp` (aus `entscheidungsbaum`) | 384 × 384 | Vom Reich zur Art | gezeichneter Umriss |
+| `bestimmen` | `loewenzahn` | `src/assets/sims/bestimmen/loewenzahn.webp` (aus `biodiversitaet`) | 512 × 512 | Vom Reich zur Art | gezeichneter Umriss |
+| `bestimmen` | `marienkaefer` | `src/assets/sims/bestimmen/marienkaefer.webp` (aus `bubble-sort`, verkleinert) | 640 × 341 | Schlüssel benutzen und bauen | gezeichneter Umriss |
+| `bestimmen` | `regenwurm` | `src/assets/sims/bestimmen/regenwurm.webp` (aus `nahrungsnetz`) | 384 × 384 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `schmetterling` | `src/assets/sims/bestimmen/schmetterling.webp` (aus `biodiversitaet`) | 735 × 478 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `schnecke` | `src/assets/sims/bestimmen/schnecke.webp` (aus `biodiversitaet`) | 384 × 384 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `singdrossel` | `src/assets/sims/bestimmen/singdrossel.webp` (aus `artbildung`) | 384 × 384 | Vom Reich zur Art | gezeichneter Umriss |
+| `bestimmen` | `sonnenblume` | `src/assets/sims/bestimmen/sonnenblume.webp` (aus `biodiversitaet`) | 384 × 768 | Vom Reich zur Art | gezeichneter Umriss |
+| `bestimmen` | `spinne` | `src/assets/sims/bestimmen/spinne.webp` (aus `biodiversitaet`) | 384 × 384 | Schlüssel oder Ordnen | gezeichneter Umriss |
+| `bestimmen` | `zauneidechse` | `src/assets/sims/bestimmen/zauneidechse.webp` (aus `biodiversitaet`) | 800 × 400 | Schlüssel oder Ordnen | gezeichneter Umriss |
+
+## Biologie: Verhalten bei Tieren (`verhalten`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung.  Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 227.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `verhalten` | `amsel` | `src/assets/sims/verhalten/amsel.webp` (aus `artbildung/amsel.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `ball` | `src/assets/sims/verhalten/ball.webp` (aus `schiefer-wurf/ball.webp`) | 256 × 256 | Prägung | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `blaumeise` | `src/assets/sims/verhalten/blaumeise.webp` (aus `nahrungsnetz/blaumeise.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `ente-weibchen` | `src/assets/sims/verhalten/ente-weibchen.webp` (aus `oekologische-nische/stockente.webp`, umgefärbt: braunes Gefieder wie beim Weibchen) | 384 × 384 | Prägung, Angeboren oder erlernt? | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `honigbiene` | `src/assets/sims/verhalten/honigbiene.webp` (aus `biodiversitaet/honigbiene.webp`) | 768 × 512 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `hund` | `src/assets/sims/verhalten/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Glocke und Futter, Angeboren oder erlernt? | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `katze` | `src/assets/sims/verhalten/katze.webp` (aus `entscheidungsbaum/katze.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `kohlmeise` | `src/assets/sims/verhalten/kohlmeise.webp` (aus `selektion/kohlmeise.webp`) | 384 × 384 | Lernen am Erfolg | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `rabenkraehe` | `src/assets/sims/verhalten/rabenkraehe.webp` (aus `artbildung/rabenkraehe.webp`) | 384 × 384 | Kosten und Nutzen | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `schnecke` | `src/assets/sims/verhalten/schnecke.webp` (aus `biodiversitaet/schnecke.webp`) | 384 × 384 | Kosten und Nutzen | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `spinne` | `src/assets/sims/verhalten/spinne.webp` (aus `biodiversitaet/spinne.webp`) | 384 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |
+| `verhalten` | `walnuss` | `src/assets/sims/verhalten/walnuss.webp` (aus `hebelgesetz/walnuss.webp`, verkleinert) | 352 × 384 | Angeboren oder erlernt?, Aufgaben | Name als Text, bei Ente, Ball und Schnecke einfache Form |

@@ -55,7 +55,8 @@
                 "en": "Structure, reproduction and importance of seed plants, germination experiments. Optional: herbarium and identification key."
               },
               "simulations": [
-                "bluetenpflanzen"
+                "bluetenpflanzen",
+                "bestimmen"
               ]
             },
             {
@@ -255,8 +256,9 @@
                 "de": "Arten bestimmen; Bau, Fortpflanzung und Bedeutung der Insekten. Optional: weitere Wirbellose, Parasiten und Symbionten.",
                 "en": "Identifying species; structure, reproduction and importance of insects. Optional: other invertebrates, parasites and symbionts."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "2.1.2",
@@ -340,7 +342,8 @@
               },
               "simulations": [
                 "auge",
-                "blutzucker"
+                "blutzucker",
+                "zyklus"
               ]
             },
             {
@@ -381,8 +384,9 @@
                 "de": "Einordnung des Menschen in die Stammesgeschichte.",
                 "en": "The place of humans in phylogeny."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }
@@ -506,7 +510,8 @@
           },
           "simulations": [
             "verwandtschaft",
-            "selektion"
+            "selektion",
+            "evolution-mensch"
           ]
         }
       ],
@@ -750,7 +755,8 @@
               "simulations": [
                 "selektion",
                 "artbildung",
-                "verwandtschaft"
+                "verwandtschaft",
+                "verhalten"
               ]
             },
             {
@@ -763,8 +769,9 @@
                 "de": "Nur erhöhtes Niveau: Stammesgeschichte und Ausbreitung des Menschen, kulturelle Evolution, Sozialverhalten der Primaten.",
                 "en": "Advanced level only: human phylogeny and dispersal, cultural evolution, social behaviour of primates."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

@@ -172,8 +172,9 @@
                 "de": "Befruchtung, Entwicklung im Mutterleib und Pubertät.",
                 "en": "Fertilisation, development in the womb and puberty."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -211,8 +212,9 @@
                 "de": "Arten einer ausgewählten Gruppe kennen; Angepasstheit von Lebewesen an die Jahreszeiten und an ihre Lebensweise.",
                 "en": "Knowing species of a selected group; adaptedness of living things to the seasons and their way of life."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "FW7.3",
@@ -445,8 +447,9 @@
             "de": "Arten nach Ähnlichkeiten im Körperbau in ein gestuftes System einordnen.",
             "en": "Arranging species in a hierarchical system according to similarities in body structure."
           },
-          "simulations": [],
-          "luecke": "Bestimmen und Ordnen"
+          "simulations": [
+            "bestimmen"
+          ]
         }
       ],
       "note": {
@@ -511,8 +514,9 @@
             "de": "Hormone als Botenstoffe am Beispiel der Sexualhormone.",
             "en": "Hormones as messengers, using sex hormones as the example."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "FW6",
@@ -914,8 +918,9 @@
                 "de": "Kosten und Nutzen von Verhalten, Sozial- und Paarungsverhalten bei Primaten.",
                 "en": "Costs and benefits of behaviour, social and mating behaviour of primates."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "QP2.8",
@@ -927,8 +932,9 @@
                 "de": "Ursprung und Ausbreitung des Menschen, Fossilfunde, Stammbäume und kulturelle Evolution.",
                 "en": "Origin and dispersal of humans, fossil finds, phylogenetic trees and cultural evolution."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },

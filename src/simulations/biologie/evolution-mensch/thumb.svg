@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="currentColor" stroke="none">
+    <rect x="20" y="118" width="62" height="13" rx="6" fill-opacity="0.35" />
+    <rect x="66" y="96" width="52" height="13" rx="6" fill-opacity="0.45" />
+    <rect x="100" y="74" width="34" height="13" rx="6" fill-opacity="0.45" />
+    <rect x="96" y="52" width="74" height="13" rx="6" fill-opacity="0.7" />
+    <rect x="146" y="30" width="26" height="13" rx="6" />
+  </g>
+  <path d="M16 148H176M176 20V148" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+  <path d="M208 78C204 46 232 26 260 30C290 34 306 62 298 88C292 104 276 108 262 108C250 110 238 118 222 120C212 120 210 112 211 102Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
+  <path d="M214 126C212 138 208 146 216 150C234 152 254 142 262 112" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse cx="226" cy="84" rx="11" ry="10" fill="currentColor" />
+</svg>

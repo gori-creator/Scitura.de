@@ -126,8 +126,9 @@
             "de": "Geschlechtsorgane, Hygiene, Menstruationszyklus und sexuelle Selbstbestimmung.",
             "en": "Reproductive organs, hygiene, menstrual cycle and sexual self-determination."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "K4",
@@ -177,8 +178,9 @@
                 "de": "Samenpflanzen nach Merkmalen bestimmen.",
                 "en": "Identifying seed plants by their features."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             }
           ]
         }
@@ -364,8 +366,9 @@
                 "de": "Schutz des Ungeborenen, Entwicklung und Verhütungsmöglichkeiten; Hormone als Botenstoffe.",
                 "en": "Protecting the unborn child, development and contraception; hormones as messengers."
               },
-              "simulations": [],
-              "luecke": "Schwangerschaft"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -699,7 +702,8 @@
                 "en": "Fossils, mosaic forms, homologous organs and human relationships."
               },
               "simulations": [
-                "verwandtschaft"
+                "verwandtschaft",
+                "evolution-mensch"
               ]
             }
           ]
@@ -833,8 +837,9 @@
                 "de": "Nur eA: Fotorezeptoren, Hormonwirkung, Stress, Reflex und Konditionierung, Schlüsselreize, neuronale Plastizität.",
                 "en": "eA only: photoreceptors, hormone action, stress, reflex and conditioning, sign stimuli, neuronal plasticity."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "verhalten"
+              ]
             }
           ]
         },
@@ -1081,8 +1086,9 @@
                 "de": "Fitnesskonzept, Altruismus, Kosten-Nutzen, sexuelle Selektion und Koevolution. Auf erhöhtem Niveau zusätzlich: Klimaregeln.",
                 "en": "Fitness concept, altruism, cost–benefit, sexual selection and coevolution. Advanced level also: climate rules."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "K6.4",
@@ -1094,8 +1100,9 @@
                 "de": "Nur eA: Fossilien, Ausbreitung, kulturelle Evolution und Sozialverhalten der Primaten.",
                 "en": "eA only: fossils, dispersal, cultural evolution and primate social behaviour."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

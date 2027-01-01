@@ -83,7 +83,8 @@
                 "en": "Food chains and webs, predator and prey, adaptation and identifying species."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "bestimmen"
               ]
             },
             {
@@ -166,8 +167,9 @@
                 "de": "Geschlechtsmerkmale, Zyklus, Keimzellen, Befruchtung, Schwangerschaft, Verhütung und Schutz vor Missbrauch.",
                 "en": "Sex characteristics, cycle, gametes, fertilisation, pregnancy, contraception and protection from abuse."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         }
@@ -193,7 +195,8 @@
             "en": "Characteristics of life, classification and species knowledge, biodiversity."
           },
           "simulations": [
-            "biodiversitaet"
+            "biodiversitaet",
+            "bestimmen"
           ]
         },
         {
@@ -268,8 +271,9 @@
             "de": "Hormone, Zyklus, Befruchtung, Sexualität, Verhütung und Verantwortung.",
             "en": "Hormones, menstrual cycle, fertilisation, sexuality, contraception and responsibility."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "TF7",
@@ -355,8 +359,9 @@
             "de": "Menschwerdung, Verhalten als Erbe der Evolution, kulturelle Evolution und Folgen menschlichen Handelns.",
             "en": "Human origins, behaviour as an evolutionary legacy, cultural evolution and consequences of human action."
           },
-          "simulations": [],
-          "luecke": "Evolution des Menschen"
+          "simulations": [
+            "evolution-mensch"
+          ]
         }
       ],
       "note": {
@@ -594,7 +599,8 @@
                 "en": "Phylogenetic trees, molecular homologies, morphology. Advanced course also: palaeontology, biogeography and human evolution."
               },
               "simulations": [
-                "verwandtschaft"
+                "verwandtschaft",
+                "evolution-mensch"
               ]
             },
             {
@@ -622,8 +628,9 @@
                 "de": "Anpassungswert, proximate und ultimate Erklärungen, Sozialverhalten von Primaten. Im Leistungsfach zusätzlich: Ursachen von Verhalten, kulturelle Evolution und Paarungsstrategien.",
                 "en": "Adaptive value, proximate and ultimate explanations, primate social behaviour. Advanced course also: causes of behaviour, cultural evolution, mating strategies."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "LT3.W",

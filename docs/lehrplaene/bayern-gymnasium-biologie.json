@@ -123,8 +123,9 @@
                 "de": "Geschlechtsorgane, Befruchtung, vereinfachter Zyklus, Pubertät, Hygiene und Schutz vor Missbrauch.",
                 "en": "Reproductive organs, fertilisation, a simplified cycle, puberty, hygiene and protection from abuse."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -152,8 +153,9 @@
             "de": "Pflanzen bestimmen, Umweltfaktoren messen und intensive mit extensiver Bewirtschaftung vergleichen.",
             "en": "Identifying plants, measuring environmental factors and comparing intensive with extensive land use."
           },
-          "simulations": [],
-          "luecke": "Biodiversität und Naturschutz"
+          "simulations": [
+            "bestimmen"
+          ]
         }
       ],
       "note": {
@@ -347,7 +349,8 @@
             "en": "Measuring abiotic factors, identifying species, the food web and human influences."
           },
           "simulations": [
-            "nahrungsnetz"
+            "nahrungsnetz",
+            "bestimmen"
           ]
         }
       ],
@@ -451,8 +454,9 @@
             "de": "Sexualität, Pubertät, Zyklus mit Hormonen, Schwangerschaft, Empfängnisregelung und Schutz vor sexuell übertragbaren Krankheiten.",
             "en": "Sexuality, puberty, the hormonal cycle, pregnancy, contraception and protection against sexually transmitted diseases."
           },
-          "simulations": [],
-          "luecke": "Pubertät und Fortpflanzung"
+          "simulations": [
+            "zyklus"
+          ]
         },
         {
           "code": "B8 4",
@@ -464,8 +468,9 @@
             "de": "Auslösende Reize und innere Faktoren, angeborenes Verhalten, Prägung und Konditionierung.",
             "en": "Triggering stimuli and internal factors, innate behaviour, imprinting and conditioning."
           },
-          "simulations": [],
-          "luecke": "Verhalten"
+          "simulations": [
+            "verhalten"
+          ]
         },
         {
           "code": "B8 5",
@@ -797,8 +802,9 @@
             "de": "Systematik der Lebewesen, Fossilfunde und Hypothesen zur Menschwerdung, Populationsentwicklung und kulturelle Evolution.",
             "en": "Classification of organisms, fossil finds and hypotheses on human origins, population growth and cultural evolution."
           },
-          "simulations": [],
-          "luecke": "Evolution des Menschen"
+          "simulations": [
+            "evolution-mensch"
+          ]
         }
       ],
       "note": {
@@ -944,7 +950,9 @@
                 "en": "Molecular homologies, phylogenetic trees and cladograms, identifying and classifying organisms. Advanced level also: human evolution."
               },
               "simulations": [
-                "verwandtschaft"
+                "verwandtschaft",
+                "evolution-mensch",
+                "bestimmen"
               ]
             },
             {
@@ -959,7 +967,8 @@
               },
               "simulations": [
                 "selektion",
-                "artbildung"
+                "artbildung",
+                "evolution-mensch"
               ]
             }
           ]
@@ -974,8 +983,9 @@
             "de": "Anpassungswert und Fitness, Kosten und Nutzen, Nahrungserwerb, Kooperation, Aggression und Fortpflanzung. Auf erhöhtem Niveau zusätzlich: Kommunikation und Sozialverhalten von Primaten.",
             "en": "Adaptive value and fitness, costs and benefits, foraging, cooperation, aggression and reproduction. Advanced level also: communication and social behaviour of primates."
           },
-          "simulations": [],
-          "luecke": "Verhalten"
+          "simulations": [
+            "verhalten"
+          ]
         }
       ],
       "note": {

@@ -266,8 +266,9 @@
                 "de": "Geschlechtsorgane, Zyklus, Schwangerschaft, Verhütung, Vielfalt und übertragbare Krankheiten.",
                 "en": "Reproductive organs, cycle, pregnancy, contraception, diversity and transmitted diseases."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -323,7 +324,8 @@
               },
               "simulations": [
                 "artbildung",
-                "verwandtschaft"
+                "verwandtschaft",
+                "bestimmen"
               ]
             },
             {
@@ -336,8 +338,9 @@
                 "de": "Vereinfachter Stammbaum und Vorfahren des Menschen.",
                 "en": "Simplified family tree and human ancestors."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         },
@@ -392,7 +395,8 @@
                 "en": "Knowing native species and protecting diversity."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "bestimmen"
               ]
             },
             {
@@ -929,8 +933,9 @@
                 "de": "Anpassungswert von Verhalten, Kosten und Nutzen, Sozialverhalten.",
                 "en": "Adaptive value of behaviour, costs and benefits, social behaviour."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "IB4b.4",
@@ -942,8 +947,9 @@
                 "de": "Fossilgeschichte, Ausbreitung und kulturelle Evolution.",
                 "en": "Fossil record, dispersal and cultural evolution."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }

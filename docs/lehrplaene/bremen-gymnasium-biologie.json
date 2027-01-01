@@ -41,8 +41,9 @@
                 "de": "Bedingungen für das Vorkommen von Lebewesen benennen und die Vielfalt ordnen.",
                 "en": "Naming the conditions under which living things occur and putting their diversity in order."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "bestimmen"
+              ]
             },
             {
               "code": "1.2",
@@ -148,8 +149,9 @@
                 "de": "Körperliche Veränderungen, Bau der Geschlechtsorgane, Körperpflege, geschlechtliche Vielfalt, Rollenbilder, Medien und Schutz vor Übergriffen.",
                 "en": "Bodily changes, structure of the reproductive organs, personal hygiene, gender diversity, role models, media and protection against abuse."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "7.2",
@@ -161,8 +163,9 @@
                 "de": "Verlauf der Schwangerschaft bis zur Geburt.",
                 "en": "The course of pregnancy up to birth."
               },
-              "simulations": [],
-              "luecke": "Schwangerschaft"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "7.3",
@@ -174,8 +177,9 @@
                 "de": "Verhütungsmittel als Schutz vor ungewollter Schwangerschaft und Infektionen.",
                 "en": "Contraceptives as protection against unwanted pregnancy and infections."
               },
-              "simulations": [],
-              "luecke": "Verhütung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         }
@@ -252,7 +256,8 @@
                 "en": "Comparing invertebrates, vertebrates and flowering plants; how an identification key is built."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "bestimmen"
               ]
             },
             {
@@ -497,8 +502,9 @@
                 "de": "Pubertät, sexuelle Orientierung, geschlechtliche Identität und Geschlechtsorgane.",
                 "en": "Puberty, sexual orientation, gender identity and reproductive organs."
               },
-              "simulations": [],
-              "luecke": "Pubertät und Fortpflanzung"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "8.2",
@@ -510,8 +516,9 @@
                 "de": "Hormone als Botenstoffe, Sexualhormone und Steuerung des Menstruationszyklus, Umwelteinflüsse.",
                 "en": "Hormones as messengers, sex hormones and control of the menstrual cycle, environmental influences."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "zyklus"
+              ]
             },
             {
               "code": "8.3",
@@ -523,8 +530,9 @@
                 "de": "Verhütungsmethoden, sexuell übertragbare Krankheiten, Schwangerschaft und Schwangerschaftsabbruch.",
                 "en": "Contraceptive methods, sexually transmitted diseases, pregnancy and abortion."
               },
-              "simulations": [],
-              "luecke": "Verhütung"
+              "simulations": [
+                "zyklus"
+              ]
             }
           ]
         },
@@ -648,8 +656,9 @@
             "de": "Vorkommen und Ausbreitung der Hominiden, Entwicklung zum Homo sapiens, Neandertaler und kulturelle Evolution.",
             "en": "Occurrence and spread of hominids, development towards Homo sapiens, Neanderthals and cultural evolution."
           },
-          "simulations": [],
-          "luecke": "Evolution des Menschen"
+          "simulations": [
+            "evolution-mensch"
+          ]
         }
       ],
       "note": {
@@ -1057,8 +1066,9 @@
                 "de": "Anpassungswert von Verhalten und Kosten-Nutzen-Analyse. Im Leistungskurs zusätzlich: Sozialverhalten der Primaten.",
                 "en": "Adaptive value of behaviour and cost-benefit analysis. Advanced course additionally: social behaviour of primates."
               },
-              "simulations": [],
-              "luecke": "Verhalten"
+              "simulations": [
+                "verhalten"
+              ]
             },
             {
               "code": "Q4.4",
@@ -1070,8 +1080,9 @@
                 "de": "Nur im Leistungskurs: Fossilgeschichte, Ausbreitung des Homo sapiens und kulturelle Evolution.",
                 "en": "Advanced course only: fossil record, spread of Homo sapiens and cultural evolution."
               },
-              "simulations": [],
-              "luecke": "Evolution des Menschen"
+              "simulations": [
+                "evolution-mensch"
+              ]
             }
           ]
         }
