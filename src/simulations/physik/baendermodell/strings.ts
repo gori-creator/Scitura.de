@@ -149,7 +149,7 @@ export const STRINGS = {
     lHeat: 'Überschuss → Wärme',
     lStuff: 'Halbleiter',
     lVolt: 'Spannung mindestens',
-    lNote: 'Werte für reine Kristalle. | Störstellen färben Edelsteine | oft anders. | Silizium ist indirekt: | keine gute Lichtquelle.',
+    lNote: 'Werte für reine Kristalle. Störstellen | ändern oft die Farbe. Silizium ist | indirekt: keine gute Lichtquelle.',
 
     tSupra: 'Supraleitung',
     sv_kurve: 'Widerstand',
@@ -386,7 +386,7 @@ export const STRINGS = {
     lHeat: 'Excess → heat',
     lStuff: 'Semiconductor',
     lVolt: 'Voltage at least',
-    lNote: 'Values for pure crystals. | Impurities often give gemstones | other colours. | Silicon is indirect: | no good light source.',
+    lNote: 'Values for pure crystals. Impurities | often change the colour. Silicon is | indirect: a poor light source.',
 
     tSupra: 'Superconductivity',
     sv_kurve: 'Resistance',

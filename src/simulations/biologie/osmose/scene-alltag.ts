@@ -72,13 +72,47 @@ export interface DailyState {
 
 /* ------------------------------ Szenen ---------------------------------- */
 
+type Photo = CanvasImageSource & { width: number; height: number };
+
+const clamp01 = (x: number): number => Math.min(1, Math.max(0, x));
+
+/**
+ * Kirschfoto (512 × 512) so legen, dass die Mitte der Frucht auf (cx, cy) liegt und die
+ * Frucht (etwa 267 Bildpunkte breit) 2,1 R misst. `mid` = Fruchtmitte im Foto.
+ */
+function cherryPhoto(g: CanvasRenderingContext2D, img: Photo, mid: number, cx: number, cy: number, R: number): void {
+  const s = (2.1 * R) / 267;
+  g.drawImage(img, cx - mid * s, cy - 376 * s, 512 * s, 512 * s);
+}
+
 function cherry(v: BioView, r: Rect, k: number): { x: number; y: number } {
   const g = v.g;
   const th = v.th;
   const red = mixColor(th.series[1]!, '#000000', 0.18);
-  const R = Math.min(r.w * 0.2, r.h * 0.26) * (1 + 0.14 * k);
+  const whole = v.image('cherry');
+  const split = v.image('cherrySplit');
+  const photo = whole && split;
+  // das Foto hat einen langen Stiel: etwas kleiner und tiefer
+  const R = Math.min(r.w * 0.2, r.h * (photo ? 0.165 : 0.26)) * (1 + 0.14 * k);
   const cx = r.x + r.w / 2;
-  const cy = r.y + r.h * 0.6;
+  const cy = r.y + r.h * (photo ? 0.66 : 0.6);
+  if (photo) {
+    // kurzes Überblenden beim Aufreißen
+    const open = clamp01((k - 0.5) / 0.15);
+    g.save();
+    if (open < 1) cherryPhoto(g, whole, 221, cx, cy, R);
+    g.globalAlpha *= open;
+    if (open > 0) cherryPhoto(g, split, 256, cx, cy, R);
+    g.restore();
+  } else drawnCherry(v, r, k, cx, cy, R, red);
+  // Regentropfen
+  rain(v, r, cx, cy, R);
+  return { x: cx - R * 0.95, y: cy };
+}
+
+function drawnCherry(v: BioView, r: Rect, k: number, cx: number, cy: number, R: number, red: string): void {
+  const g = v.g;
+  const th = v.th;
   // Stiel und Blatt
   g.strokeStyle = mixColor(th.series[2]!, '#000000', 0.35);
   g.lineWidth = Math.max(4, R * 0.08);
@@ -127,7 +161,11 @@ function cherry(v: BioView, r: Rect, k: number): { x: number; y: number } {
     g.fill();
     g.stroke();
   }
-  // Regentropfen
+}
+
+function rain(v: BioView, r: Rect, cx: number, cy: number, R: number): void {
+  const g = v.g;
+  const th = v.th;
   const rand = seededRandom(5);
   const water = bioColors(th).water;
   for (let i = 0; i < 26; i++) {
@@ -143,7 +181,6 @@ function cherry(v: BioView, r: Rect, k: number): { x: number; y: number } {
     g.quadraticCurveTo(x - 5, y - 1, x, y - 11);
     g.fill();
   }
-  return { x: cx - R * 0.95, y: cy };
 }
 
 function leaf(v: BioView, x: number, y: number, len: number, angle: number, droop: number, color: string): void {
@@ -178,12 +215,49 @@ function leaf(v: BioView, x: number, y: number, len: number, angle: number, droo
   g.restore();
 }
 
+/** Tropfen Dressing, zufällig in der Breite w und der Höhe h über (cx, y) */
+function dressing(v: BioView, cx: number, y: number, w: number, h: number, alpha: number): void {
+  const g = v.g;
+  const rand = seededRandom(9);
+  const oil = mixColor(v.th.series[3]!, '#ffffff', 0.2);
+  for (let i = 0; i < 20; i++) {
+    const x = cx + (rand() - 0.5) * w;
+    const py = y - rand() * h;
+    g.fillStyle = withAlpha(oil, alpha);
+    g.beginPath();
+    g.ellipse(x, py, 4.5, 3.2, rand() * 3, 0, Math.PI * 2);
+    g.fill();
+  }
+}
+
+/** Schüssel als Foto: frisch, dann mit Dressing schlaff und glänzend */
+function saladPhoto(v: BioView, r: Rect, k: number, fresh: Photo, limp: Photo): { x: number; y: number } {
+  const g = v.g;
+  const W = Math.min(r.w * 0.78, r.h * 0.86);
+  const cx = r.x + r.w / 2;
+  // Schüsselboden liegt im Foto bei 450 von 512
+  const top = r.y + r.h * 0.93 - (450 / 512) * W;
+  const a = clamp01((k - 0.35) / 0.3);
+  g.save();
+  softShadow(g, v.th.dark, 14, 6);
+  if (a < 1) g.drawImage(fresh, cx - W / 2, top, W, W);
+  g.globalAlpha *= a;
+  if (a > 0) g.drawImage(limp, cx - W / 2, top, W, W);
+  g.restore();
+  // fallende Tropfen, solange das Dressing dazukommt
+  if (k > 0.05 && a < 1) dressing(v, cx, top + W * 0.4, W * 0.6, W * 0.22, 0.85 * (1 - a));
+  return { x: cx - W * 0.36, y: top + W * 0.4 };
+}
+
 function salad(v: BioView, r: Rect, k: number): { x: number; y: number } {
   const g = v.g;
   const th = v.th;
   const cx = r.x + r.w / 2;
   const base = r.y + r.h * 0.72;
   const size = Math.min(r.w * 0.42, r.h * 0.5);
+  const fresh = v.image('saladFresh');
+  const limp = v.image('saladLimp');
+  if (fresh && limp) return saladPhoto(v, r, k, fresh, limp);
   const tone = mixColor(th.series[2]!, '#b4e35a', 0.55 - 0.3 * k);
   // flacher Teller: frische Blätter stehen, schlaffe liegen
   g.save();
@@ -206,18 +280,7 @@ function salad(v: BioView, r: Rect, k: number): { x: number; y: number } {
   leaves.forEach(([a, l], i) => leaf(v, Math.cos(a) * 12, 0, size * l, a, k, i % 2 ? tone : mixColor(tone, '#000000', 0.1)));
   g.restore();
   // Dressing: Tropfen über den Blättern
-  if (k > 0.05) {
-    const rand = seededRandom(9);
-    const oil = mixColor(th.series[3]!, '#ffffff', 0.2);
-    for (let i = 0; i < 20; i++) {
-      const x = cx + (rand() - 0.5) * size * 1.6;
-      const y = base - 4 - rand() * size * 0.55 * (1 - 0.62 * k);
-      g.fillStyle = withAlpha(oil, 0.85);
-      g.beginPath();
-      g.ellipse(x, y, 4.5, 3.2, rand() * 3, 0, Math.PI * 2);
-      g.fill();
-    }
-  }
+  if (k > 0.05) dressing(v, cx, base - 4, size * 1.6, size * 0.55 * (1 - 0.62 * k), 0.85);
   return { x: cx - size * 0.85, y: base - size * 0.45 * (1 - 0.5 * k) };
 }
 

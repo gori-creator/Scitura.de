@@ -29,7 +29,7 @@ const PER_STATION = 4.5;
 export default defineSimulation({
   id: 'verdauung',
   layout: { aspect: 1.55, aspectNarrow: 0.54 },
-  images: { bread: 'brot.webp', egg: 'ei-gekocht.webp', apple: 'apfel.webp', butter: 'butter.webp', sandwich: 'butterbrot.webp', beans: 'bohnen.webp' },
+  images: { bread: 'brot.webp', egg: 'ei-gekocht.webp', apple: 'apfel.webp', butter: 'butter.webp', sandwich: 'butterbrot.webp', beans: 'bohnen.webp', oilWater: 'glas-oel-wasser.webp', emulsion: 'glas-emulsion.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben' && v.mode !== 'flaeche',
   params: [

@@ -57,6 +57,39 @@ export function cutOut(data, key, strength, back) {
 }
 
 /**
+ * Freistellen für Motive, in denen die Hintergrundfarbe selbst vorkommt (z. B. grüne Flüssigkeit): Nur
+ * Hintergrund, der vom Bildrand aus erreichbar ist, wird durchsichtig, dazu ein schmaler Saum daran.
+ */
+export function cutOutProtected(data, key, strength, back, w, h, width = 3) {
+  const plain = cutOut(data, key, strength, back);
+  const near = new Int8Array(w * h).fill(-1);
+  const queue = new Int32Array(w * h);
+  let n = 0;
+  let head = 0;
+  const visit = (p, step) => {
+    if (near[p] !== -1) return;
+    const k = keyness(key, data[p * 4], data[p * 4 + 1], data[p * 4 + 2]);
+    const next = step === 0 && k > strength * 0.7 ? 0 : step + 1;
+    if (next > width) return;
+    near[p] = next;
+    queue[n++] = p;
+  };
+  for (let x = 0; x < w; x++) for (const p of [x, (h - 1) * w + x]) visit(p, 0);
+  for (let y = 0; y < h; y++) for (const p of [y * w, y * w + w - 1]) visit(p, 0);
+  while (head < n) {
+    const p = queue[head++];
+    const x = p % w;
+    if (x > 0) visit(p - 1, near[p]);
+    if (x < w - 1) visit(p + 1, near[p]);
+    if (p >= w) visit(p - w, near[p]);
+    if (p < (h - 1) * w) visit(p + w, near[p]);
+  }
+  const out = Buffer.from(data);
+  for (let p = 0; p < w * h; p++) if (near[p] >= 0) plain.copy(out, p * 4, p * 4, p * 4 + 4);
+  return out;
+}
+
+/**
  * Zusammenhängende Flächen den Feldern zuordnen: Ein Motiv gehört ganz zu dem Feld, in dem sein
  * Schwerpunkt liegt, auch wenn es etwas in das Nachbarfeld ragt. Liefert je Bildpunkt das Feld (oder -1).
  */
@@ -152,15 +185,18 @@ export async function cutSheet(sheet, source, root = '') {
   const strength = keyness(key, ...back);
   const cut = cutOut(raw, key, strength, back);
   const { cellOf, overflow } = assignCells(cut, W, H, cols, rows);
+  const safe = sheet.cells.some((c) => c.keepKey) ? cutOutProtected(raw, key, strength, back, W, H) : null;
+  const safeCells = safe && assignCells(safe, W, H, cols, rows).cellOf;
   const px = { raw: { width: W, height: H, channels: 4 } };
   for (const [i, cell] of sheet.cells.entries()) {
-    const own = Buffer.from(cut);
+    const own = Buffer.from(cell.keepKey ? safe : cut);
+    const owner = cell.keepKey ? safeCells : cellOf;
     for (let p = 0; p < W * H; p++) {
       const x = p % W;
       const y = (p - x) / W;
       const home = Math.min(rows - 1, Math.floor((y * rows) / H)) * cols + Math.min(cols - 1, Math.floor((x * cols) / W));
       // zarte Stellen ohne eigene Fläche bleiben in ihrem Feld
-      if ((cellOf[p] === -1 ? home : cellOf[p]) !== i) own[p * 4 + 3] = 0;
+      if ((owner[p] === -1 ? home : owner[p]) !== i) own[p * 4 + 3] = 0;
     }
     const box = bounds(own, W, H);
     if (!box) {

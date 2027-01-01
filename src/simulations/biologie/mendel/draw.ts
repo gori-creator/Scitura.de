@@ -1,6 +1,7 @@
 /**
  * Gezeichnete Gegenstände: Erbsenpflanze mit Schmetterlingsblüte, Samen, Wunderblume,
- * rote Blutzellen und Allel-Plättchen. Alles aus Verläufen, ohne Bilder.
+ * rote Blutzellen und Allel-Plättchen. Gezeichnet aus Verläufen; die Samen kommen als
+ * Foto, die Zeichnung bleibt als Ersatz, solange das Foto nicht geladen ist.
  */
 import { mixColor, withAlpha } from '../../../sim-core';
 import { textOn } from '../../../sim-core';
@@ -107,7 +108,31 @@ export function drawGamete(v: BioView, x: number, y: number, r: number, geno: st
 /* Samen                                                               */
 /* ------------------------------------------------------------------ */
 
-/** Erbsensamen: rund als glänzende Kugel, kantig mit Dellen und Falten */
+/**
+ * Verkleinerte Kopie je Samenfoto: Viele kleine Samen werden so nicht jedes Bild neu
+ * aus dem großen Foto gerechnet. Ausschnitt ist das Quadrat um den Samen im Foto 512 × 384.
+ */
+const SPRITE = 192;
+const sprites = new WeakMap<object, HTMLCanvasElement>();
+
+function seedSprite(v: BioView, yellow: boolean, wrinkled: boolean): HTMLCanvasElement | null {
+  const img = v.image(`${yellow ? 'yellow' : 'green'}${wrinkled ? 'Wrinkled' : 'Round'}`);
+  if (!img || !(img.width > 0)) return null;
+  let c = sprites.get(img);
+  if (!c) {
+    c = document.createElement('canvas');
+    c.width = c.height = SPRITE;
+    const cg = c.getContext('2d');
+    if (!cg) return null;
+    cg.imageSmoothingQuality = 'high';
+    const k = img.height / 384;
+    cg.drawImage(img, (img.width - 353 * k) / 2, 16 * k, 353 * k, 353 * k, 0, 0, SPRITE, SPRITE);
+    sprites.set(img, c);
+  }
+  return c;
+}
+
+/** Erbsensamen: Foto, sonst rund als glänzende Kugel, kantig mit Dellen und Falten */
 export function drawSeed(v: BioView, x: number, y: number, r: number, yellow: boolean, wrinkled: boolean, variant = 0): void {
   if (!(r > 0)) return;
   const g = v.g;
@@ -132,6 +157,13 @@ export function drawSeed(v: BioView, x: number, y: number, r: number, yellow: bo
   g.beginPath();
   g.ellipse(x + r * 0.12, y + r * 0.92, r * 0.82, r * 0.22, 0, 0, Math.PI * 2);
   g.fill();
+  const photo = seedSprite(v, yellow, wrinkled);
+  if (photo) {
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(photo, x - r, y - r, 2 * r, 2 * r);
+    g.restore();
+    return;
+  }
   outline();
   g.fillStyle = radial(g, x, y, r, mixColor(base, '#ffffff', 0.55), mixColor(base, '#5a4300', yellow ? 0.32 : 0.45));
   g.fill();

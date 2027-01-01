@@ -32,6 +32,21 @@ $$
 T:\ (\vec x - \vec b) \cdot (\vec b - \vec m) = 0
 $$
 
+### Von der allgemeinen Form zum Mittelpunkt
+
+Oft ist die Kugelgleichung ausmultipliziert, zum Beispiel $x_1^2 + x_2^2 + x_3^2 - 2x_1 - 4x_2 - 6x_3 + 5 = 0$. Man sortiert nach Koordinaten und **ergänzt dreimal quadratisch**. So entsteht $(x_1 - 1)^2 + (x_2 - 2)^2 + (x_3 - 3)^2 = 9$. Steht rechts eine negative Zahl, ist es keine Kugel. Bei null bleibt nur ein Punkt.
+
+### Die Erde als Kugel
+
+- **Breitenkreise:** Die Ebene zum Breitengrad $\varphi$ hat vom Erdmittelpunkt den Abstand $d = R \cdot \sin\varphi$. Der Breitenkreis hat den Radius $\rho = \sqrt{R^2 - d^2} = R \cdot \cos\varphi$.
+- **Blick vom Satelliten:** Alle Tangenten vom Satelliten $S$ berühren die Erde in einem Kreis. Im rechtwinkligen Dreieck gilt $d = \frac{R^2}{|MS|}$. Sichtbar ist der Anteil $\frac{h}{2\,|MS|}$ der Oberfläche, also immer weniger als die Hälfte.
+
+Gerechnet wird mit einer glatten Kugel, $R = 6371$ km. In Wirklichkeit ist die Erde an den Polen leicht abgeplattet. Empfang gibt es in der Praxis erst, wenn der Satellit einige Grad über dem Horizont steht. Das Foto der Erde dient nur der Anschauung.
+
+### Zwei Kugeln
+
+Ein Navigationsgerät kennt seine Entfernungen zu Satelliten. Jede Entfernung legt eine Kugel fest. Zwei Kugeln mit dem Abstand $a$ der Mittelpunkte schneiden sich in einem Kreis, wenn $|r_1 - r_2| < a < r_1 + r_2$ gilt. Zieht man die beiden Gleichungen voneinander ab, fallen die Quadrate weg und es bleibt die **Ebene des Schnittkreises**. Eine dritte Kugel lässt meist noch zwei Punkte übrig. Echte Geräte brauchen mindestens vier Satelliten, weil auch ihre Uhr ungenau ist.
+
 ## Ausprobieren
 
 1. Ziehe den Punkt $P$ durch den Raum und beobachte die Punktprobe in der Tafel. Wann wird aus „$>$“ ein „$=$“? [Punkt auf K](?p1=1&p2=2&p3=6)
@@ -41,6 +56,11 @@ $$
 5. Verschiebe bei „Kugel und Gerade“ die Gerade $x_3$-parallel immer weiter nach außen: Sekante, Tangente, Passante. Achte auf das Vorzeichen von $D$. [Tangente](?mode=line&a1=4&a2=2&a3=0&u1=0&u2=0&u3=1) · [Passante](?mode=line&a1=5&a2=2&a3=0&u1=0&u2=0&u3=1)
 6. Ziehe bei „Tangentialebene“ den Punkt $B$ über die Kugel. Der rechte Winkel zwischen $\overrightarrow{MB}$ und der Ebene bleibt immer erhalten. [Tangentialebene](?mode=tangent)
 7. Starte den **Rundflug**: Erst von allen Seiten sieht man, dass der Schnittkreis wirklich in der Ebene liegt.
+8. **Gleichung umformen:** Geh die vier Schritte durch. Welche zwei Gleichungen ergeben keine Kugel? [Mittelpunkt ablesen](?mode=form&st=4) · [Gar keine Kugel](?mode=form&gl=6&st=4)
+9. **Breitenkreise der Erde:** Bei welcher Breite ist der Kreis halb so lang wie der Äquator? Schätze zuerst. [52,5°](?mode=earth) · [60°](?mode=earth&br=60)
+10. **Sicht vom Satelliten:** Wie viel Erde sieht man aus der Raumstation? [GPS](?mode=sat) · [Raumstation](?mode=sat&so=iss)
+11. **Zwei Kugeln:** Verändere den Abstand $a$, bis sich die Kugeln nur noch berühren. Das geht auf zwei Arten. [Schnittkreis](?mode=pair) · [Berührung](?mode=pair&ab=9)
+12. **Üben:** Aufgaben auf zwei Niveaus, mit Lösungsweg. [Grundniveau](?mode=train&an=1) · [Erhöhtes Niveau](?mode=train&nv=2&an=1)
 
 ## Aufgaben
 
@@ -111,11 +131,46 @@ $d = \frac{|2 - 2 + 6 - 12|}{\sqrt{4 + 1 + 4}} = \frac{6}{3} = 2 < 3$: Schnittkr
 
 </details>
 
+### Aufgabe 7: Mittelpunkt und Radius
+
+Bestimme Mittelpunkt und Radius der Kugel $x_1^2 + x_2^2 + x_3^2 - 6x_1 + 2x_2 - 4x_3 - 2 = 0$. [Aufgabe laden](?mode=form&gl=3&st=1&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$(x_1 - 3)^2 + (x_2 + 1)^2 + (x_3 - 2)^2 = 2 + 9 + 1 + 4 = 16$, also $M(3 \mid -1 \mid 2)$ und $r = 4$. [Rechnung zeigen](?mode=form&gl=3&st=4)
+
+</details>
+
+### Aufgabe 8: Der halbe Äquator
+
+Welchen Radius hat der Breitenkreis bei $60°$? Wie lang ist er im Vergleich zum Äquator? [Aufgabe laden](?mode=earth&br=60&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$\rho = 6371 \cdot \cos 60° \approx 3186$ km, genau die Hälfte von $R$. Auch der Umfang ist deshalb halb so lang: rund $20\,015$ km. [In der Simulation zeigen](?mode=earth&br=60)
+
+</details>
+
+### Aufgabe 9: Zwei Entfernungen
+
+Zwei Satelliten stehen in $M_1(0 \mid 0 \mid 0)$ und $M_2(6 \mid 0 \mid 0)$. Ein Empfänger ist von ihnen 5 und 4 Einheiten entfernt. Auf welchem Kreis liegt er? [Aufgabe laden](?mode=pair&ab=6&q1=5&q2=4&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Die Gleichungen $x_1^2 + x_2^2 + x_3^2 = 25$ und $(x_1 - 6)^2 + x_2^2 + x_3^2 = 16$ voneinander abziehen: $12x_1 - 36 = 9$, also $x_1 = 3{,}75$. Radius: $\rho = \sqrt{25 - 3{,}75^2} \approx 3{,}31$. [In der Simulation zeigen](?mode=pair&ab=6&q1=5&q2=4)
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Oberstufe, analytische Geometrie: die Kugel mit Kugelgleichung, Lage zu Ebenen und Geraden und Tangentialebene – Umfang und Gewichtung unterscheiden sich je nach Lehrplan. Geeignet als Einstieg (Kugel als Punktmenge) und zur Übung.
 - **Verbindung zu Bekanntem:** Die Kugelgleichung ist der räumliche Abstand $|\overrightarrow{MX}|$ – wie die Kreisgleichung in der Ebene. Der Schnittkreis greift den Abstand Punkt–Ebene und den Satz des Pythagoras auf.
 - **Animation als Gesprächsanlass:** Beim Durchschieben der Ebene kann die Klasse vorher vermuten, wie $\rho$ von $d$ abhängt (kein linearer Zusammenhang, sondern ein Viertelkreis).
+- **Erde als Modell:** Gruppen berechnen die Länge des Breitenkreises durch den eigenen Ort und prüfen sie mit Atlas oder Globus.
+- **Ortung nachspielen:** Zwei Schnüre an zwei Punkten im Raum festhalten. Wo kann das gemeinsame Ende überall sein? Der Kreis wird sofort sichtbar.
 - **Häufige Stolpersteine:**
   - In der Kugelgleichung werden die Vorzeichen verwechselt: Zu $M(1 \mid -2 \mid 3)$ gehört $(x_2 + 2)^2$.
   - Rechts steht $r^2$, nicht $r$ – die Punktprobe vergleicht mit $r^2$.

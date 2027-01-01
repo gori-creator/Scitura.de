@@ -24,7 +24,7 @@ const PUFFS = 10;
 export default defineSimulation({
   id: 'atmung',
   layout: { aspect: 1.55, aspectNarrow: 0.56 },
-  images: { bike: 'fahrrad.webp' },
+  images: { bike: 'fahrrad.webp', bellJar: 'glockenmodell.webp', spirometer: 'spirometer.webp', flaskClear: 'waschflasche-klar.webp', flaskCloudy: 'waschflasche-trueb.webp' },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
   params: [

@@ -94,7 +94,7 @@ export function drawTest(v: EnzView, r: Rect, s: TestState): void {
   const wells = drawSpotPlate(v, box, 4, colors);
   const seen = seenClear(s);
   wells.forEach((w, i) => {
-    label(v, v.fmt.num(i * s.step, 1), w.x, w.y + w.r + 9, { size: 12, weight: 600, align: 'center', color: dark ? '#1b2330' : v.th.text });
+    label(v, v.fmt.num(i * s.step, 1), w.x, w.labelY, { size: 12, weight: 600, align: 'center', color: dark ? '#1b2330' : v.th.text });
     if (!v.hide && seen !== null && Math.abs(i * s.step - seen) < 1e-9) {
       g.save();
       g.strokeStyle = v.th.series[2]!;

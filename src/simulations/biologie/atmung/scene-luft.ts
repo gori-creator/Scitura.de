@@ -76,10 +76,46 @@ function composition(v: PanelView, r: Rect): void {
   else paragraph(v, `${v.tr('lDots')} ${v.tr('lRound')}`, r.x + inner, ny + 2, w, { size: 12, color: v.th.muted, maxH: r.y + r.h - ny - 4 });
 }
 
+/**
+ * Waschflasche als Foto (384 × 640): Flasche von y = 46 bis 200, Rohrenden bei y = 50 und
+ * 44,5 links und rechts der Mitte. Die Trübung blendet das milchige Foto über das klare.
+ */
+function photoBottle(v: PanelView, x: number, milk: number, bubbling: number): boolean {
+  const clear = v.image('flaskClear');
+  const cloudy = v.image('flaskCloudy');
+  if (!clear || !cloudy) return false;
+  const g = v.g;
+  const s = 154 / 589;
+  const w = 384 * s;
+  const h = 640 * s;
+  g.save();
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(clear, x - w / 2, 46 - 26 * s, w, h);
+  g.globalAlpha = Math.min(1, Math.max(0, milk));
+  g.drawImage(cloudy, x - w / 2, 46 - 26 * s, w, h);
+  g.restore();
+  bubbles(v, x, bubbling, colors(v).tubeDark);
+  return true;
+}
+
+/** Gasbläschen, die am Ende des Tauchrohrs (bei `x`) aufsteigen */
+function bubbles(v: PanelView, x: number, bubbling: number, color: string): void {
+  const g = v.g;
+  for (let i = 0; i < 6 && bubbling > 0.05; i++) {
+    const f = (((i / 6 + v.time * 0.9) % 1) + 1) % 1;
+    g.beginPath();
+    g.arc(x + Math.sin(i * 5 + f * 6) * 7 * f, 184 - f * 54, 2.5 + 2.5 * bubbling * f, 0, Math.PI * 2);
+    g.strokeStyle = color;
+    g.lineWidth = 1.4;
+    g.stroke();
+  }
+}
+
 /** Waschflasche in Entwurfskoordinaten; `long` = Seite des Tauchrohrs (−1 links) */
 function bottle(v: PanelView, x: number, long: -1 | 1, milk: number, bubbling: number): void {
   const g = v.g;
   const c = colors(v);
+  if (photoBottle(v, x, milk, bubbling)) return;
   const dip = x + long * 14;
   const short = x - long * 14;
   const shape = new Path2D();
@@ -102,14 +138,7 @@ function bottle(v: PanelView, x: number, long: -1 | 1, milk: number, bubbling: n
   g.globalAlpha = 0.55 + 0.45 * milk;
   g.fillRect(x - 50, 128, 100, 80);
   g.globalAlpha = 1;
-  for (let i = 0; i < 6 && bubbling > 0.05; i++) {
-    const f = (((i / 6 + v.time * 0.9) % 1) + 1) % 1;
-    g.beginPath();
-    g.arc(dip + Math.sin(i * 5 + f * 6) * 7 * f, 184 - f * 54, 2.5 + 2.5 * bubbling * f, 0, Math.PI * 2);
-    g.strokeStyle = v.th.dark ? '#ffffff' : c.tubeDark;
-    g.lineWidth = 1.4;
-    g.stroke();
-  }
+  bubbles(v, dip, bubbling, v.th.dark ? '#ffffff' : c.tubeDark);
   g.restore();
   g.strokeStyle = c.tubeDark;
   g.lineWidth = 2.6;
@@ -158,16 +187,23 @@ function experiment(v: PanelView, r: Rect, s: AirState): void {
   const milkIn = v.hide ? 0 : turbidity(s.n, false);
   bottle(v, 74, -1, milkIn, inhale ? flow : 0);
   bottle(v, 246, -1, milkOut, inhale ? 0 : flow);
-  // Schläuche zum Mundstück
+  // Schläuche zum Mundstück; beim Foto enden die Glasrohre waagerecht
+  const photo = !!(v.image('flaskClear') && v.image('flaskCloudy'));
   g.lineCap = 'round';
   g.lineJoin = 'round';
   for (const [w, col] of [[8, c.tubeDark], [5, c.tube]] as const) {
     g.strokeStyle = col;
     g.lineWidth = w;
     g.beginPath();
-    g.moveTo(88, 46);
-    g.bezierCurveTo(88, 16, 130, 30, 160, 30);
-    g.bezierCurveTo(196, 30, 232, 16, 232, 46);
+    if (photo) {
+      g.moveTo(118, 50);
+      g.bezierCurveTo(142, 50, 136, 30, 160, 30);
+      g.bezierCurveTo(184, 30, 178, 50, 202, 50);
+    } else {
+      g.moveTo(88, 46);
+      g.bezierCurveTo(88, 16, 130, 30, 160, 30);
+      g.bezierCurveTo(196, 30, 232, 16, 232, 46);
+    }
     g.moveTo(160, 30);
     g.lineTo(160, 62);
     g.stroke();
@@ -181,10 +217,17 @@ function experiment(v: PanelView, r: Rect, s: AirState): void {
     g.fillStyle = v.th.series[4]!;
     drawArrowHead(g, x, y, angle, 11);
   };
-  flowArrow(108, 28.5, inhale ? 0.1 : Math.PI + 0.1, inhale && flow > 0.1);
-  flowArrow(214, 27.5, inhale ? Math.PI - 0.1 : 0.15, !inhale && flow > 0.1);
-  flowArrow(60, 34, Math.PI / 2, inhale && flow > 0.1);
-  flowArrow(260, 34, -Math.PI / 2, !inhale && flow > 0.1);
+  if (photo) {
+    flowArrow(142, 39, -0.7, inhale && flow > 0.1);
+    flowArrow(181, 40, 0.7, !inhale && flow > 0.1);
+    flowArrow(27, 50, 0, inhale && flow > 0.1);
+    flowArrow(298, 50, 0, !inhale && flow > 0.1);
+  } else {
+    flowArrow(108, 28.5, inhale ? 0.1 : Math.PI + 0.1, inhale && flow > 0.1);
+    flowArrow(214, 27.5, inhale ? Math.PI - 0.1 : 0.15, !inhale && flow > 0.1);
+    flowArrow(60, 34, Math.PI / 2, inhale && flow > 0.1);
+    flowArrow(260, 34, -Math.PI / 2, !inhale && flow > 0.1);
+  }
   g.restore();
   const size = Math.max(11, Math.min(13, 12 * p.s));
   const tx = (x: number) => p.x + x * p.s;

@@ -156,9 +156,33 @@ export function drawWaterBath(v: EnzView, x: number, bottom: number, w: number, 
 }
 
 /** Tüpfelplatte von oben: Porzellan mit runden Mulden; gibt die Mitten der Mulden zurück */
-export function drawSpotPlate(v: EnzView, r: Rect, cols: number, colors: readonly (string | null)[]): { x: number; y: number; r: number }[] {
+export function drawSpotPlate(v: EnzView, r: Rect, cols: number, colors: readonly (string | null)[]): Well[] {
   const g = v.g;
   const dark = v.th.dark;
+  const photo = v.image('plate');
+  // Foto 512 × 384: Platte 456 × 353 ab (28, 16), Mulden 4 × 3, Radius 45
+  const s = Math.min(r.w / 456, r.h / 353);
+  if (photo && photo.width > 0 && cols === 4 && colors.length === 12 && s >= 0.38) {
+    const left = r.x + (r.w - 456 * s) / 2;
+    const k = photo.width / 512;
+    g.save();
+    softShadow(g, dark, 12, 4);
+    g.drawImage(photo, 28 * k, 16 * k, 456 * k, 353 * k, left, r.y, 456 * s, 353 * s);
+    g.restore();
+    if (dark) {
+      g.fillStyle = withAlpha(v.th.bg, 0.16);
+      roundRect(g, left + 2 * s, r.y + s, 452 * s, 351 * s, 24 * s);
+      g.fill();
+    }
+    return colors.map((c, i) => {
+      const x = left + (97 - 28 + 106 * (i % 4)) * s;
+      const y = r.y + (88 - 16 + 105 * Math.floor(i / 4)) * s;
+      const q = 45 * s * 0.84;
+      if (c) drop(g, x, y, q, c);
+      // Uhrzeit auf dem Steg unter der Mulde
+      return { x, y, r: q + 1, labelY: y + 52.5 * s + 1 };
+    });
+  }
   const rows = Math.ceil(colors.length / cols);
   const china = dark ? '#c4cbd4' : '#f7f8fa';
   g.save();
@@ -191,28 +215,46 @@ export function drawSpotPlate(v: EnzView, r: Rect, cols: number, colors: readonl
     g.beginPath();
     g.arc(x, y, rad, 0, Math.PI * 2);
     g.fill();
-    if (c) {
-      const q = rad * 0.84;
-      const d = g.createRadialGradient(x - q * 0.35, y - q * 0.4, q * 0.05, x, y, q);
-      d.addColorStop(0, mixColor(c, '#ffffff', 0.45));
-      d.addColorStop(0.4, c);
-      d.addColorStop(1, mixColor(c, '#000000', 0.28));
-      g.fillStyle = d;
-      g.beginPath();
-      g.arc(x, y, q, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = 'rgba(255,255,255,0.7)';
-      g.beginPath();
-      g.ellipse(x - q * 0.36, y - q * 0.44, q * 0.2, q * 0.12, -0.6, 0, Math.PI * 2);
-      g.fill();
-    }
-    return { x, y, r: rad };
+    if (c) drop(g, x, y, rad * 0.84, c);
+    return { x, y, r: rad, labelY: y + rad + 9 };
   });
+}
+
+export interface Well {
+  x: number;
+  y: number;
+  r: number;
+  /** Mitte der Uhrzeit unter der Mulde */
+  labelY: number;
+}
+
+/** gefärbter Tropfen in einer Mulde */
+function drop(g: CanvasRenderingContext2D, x: number, y: number, q: number, c: string): void {
+  const d = g.createRadialGradient(x - q * 0.35, y - q * 0.4, q * 0.05, x, y, q);
+  d.addColorStop(0, mixColor(c, '#ffffff', 0.45));
+  d.addColorStop(0.4, c);
+  d.addColorStop(1, mixColor(c, '#000000', 0.28));
+  g.fillStyle = d;
+  g.beginPath();
+  g.arc(x, y, q, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.7)';
+  g.beginPath();
+  g.ellipse(x - q * 0.36, y - q * 0.44, q * 0.2, q * 0.12, -0.6, 0, Math.PI * 2);
+  g.fill();
 }
 
 /** Braune Tropfflasche mit schwarzem Gummihütchen */
 export function drawDropper(v: EnzView, x: number, bottom: number, h: number): void {
   const g = v.g;
+  const img = v.image('dropper');
+  if (img && img.width > 0) {
+    // Flasche 123 × 353 ab (131, 16) im Foto 384 × 384
+    const k = img.width / 384;
+    const w = h * (123 / 353);
+    g.drawImage(img, 131 * k, 16 * k, 123 * k, 353 * k, x - w / 2, bottom - h, w, h);
+    return;
+  }
   const w = h * 0.42;
   const brown = v.th.dark ? '#9a5a26' : '#8a4a1a';
   const body = h * 0.58;
@@ -246,17 +288,10 @@ export function drawEgg(v: EnzView, x: number, y: number, R: number, cooked: boo
   const g = v.g;
   const dark = v.th.dark;
   const yolk = v.th.dark ? '#f0b440' : '#f2a91e';
-  // Foto: rohes Eiklar freigestellt, gekochtes Ei rund ausgeschnitten
+  // Fotos (quadratisch, freigestellt): dasselbe Ei vor und nach dem Erhitzen
   const img = v.image(cooked ? 'eggSet' : 'eggRaw');
   if (img && img.width > 0) {
-    g.save();
-    if (cooked) {
-      g.beginPath();
-      g.arc(x, y, R, 0, Math.PI * 2);
-      g.clip();
-    }
     g.drawImage(img, x - R, y - R, 2 * R, 2 * R);
-    g.restore();
     return;
   }
   g.save();

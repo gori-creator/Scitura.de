@@ -25,6 +25,7 @@ const DURATION: Record<string, number> = { weg: 26, trans: 16, lation: 34, splei
  */
 export default defineSimulation({
   id: 'proteinbiosynthese',
+  images: { cellRound: 'erythrozyt-rund.webp', cellSickle: 'erythrozyt-sichel.webp' },
   animated: true,
   animatedIf: timed,
   layout: { aspect: 1.6, aspectNarrow: 0.5, aspectPhone: 0.5 },
@@ -399,7 +400,7 @@ export default defineSimulation({
           fmt: ctx.fmt,
           tr,
           hit: (id, rect, label) => hits.push({ id, r: rect, label }),
-          image: () => null,
+          image: (key) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null,
           time,
           still: prefersReducedMotion(),
         };

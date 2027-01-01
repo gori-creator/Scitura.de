@@ -20,15 +20,15 @@ Steckbrief: `docs/steckbriefe/waermeausdehnung.md`. Die älteren Fotos stehen in
 | `cube` | `src/assets/sims/waermeausdehnung/eiswuerfel.webp` | Dichte, Eis, Üben | Kopie aus `src/assets/sims/aggregatzustaende/eiswuerfel.webp` |
 | `scale` | `src/assets/sims/waermeausdehnung/digitalwaage.webp` | Teilchen, Üben | Kopie aus `src/assets/sims/kalorimetrie/digitalwaage.webp` |
 | `train` | `src/assets/sims/waermeausdehnung/zug.webp` | Alltag (Schiene) | Kopie aus `src/assets/sims/newtonsche-gesetze/zug.webp` |
-| `rail` | `src/assets/sims/waermeausdehnung/schienenstoss.webp` | Alltag (Schiene), Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: Schienenstücke mit Lücke auf Schwellen; Prompt: A short section of a railway rail joint: two steel rail ends on wooden sleepers with a clearly visible small expansion gap between them, joined by a bolted fishplate, seen from a slight angle |
-| `ballRing` | `src/assets/sims/waermeausdehnung/kugel-ring.webp` | Platte mit Loch, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: Kugel an einer Kette und Ring am Stiel; Prompt: A school physics ball and ring apparatus: a brass ball hanging on a short chain from a handle and next to it a brass ring on a second handle, the ball slightly smaller than the ring opening |
-| `bimetal` | `src/assets/sims/waermeausdehnung/bimetallstreifen.webp` | Stab und Bimetall, Thermostat, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: eingespannter Streifen über einer Flamme; Prompt: A school bimetal strip clamped in a small black holder, made of two differently coloured metal layers (silvery and coppery) visible along the edge, gently curved |
-| `dial` | `src/assets/sims/waermeausdehnung/bimetallthermometer.webp` | Flüssigkeiten, Thermostat, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: runde Anzeige mit Zeiger; Prompt: A simple round bimetal dial thermometer with a metal case and a single pointer, blank white dial without any numbers or letters, short metal stem |
+| `rail` | `src/assets/sims/waermeausdehnung/schienenstoss.webp` | Alltag (Schiene), Üben | (Runde 177), Ersatz gezeichnet: Schienenstücke mit Lücke auf Schwellen; Prompt: A short section of a railway rail joint: two steel rail ends on wooden sleepers with a clearly visible small expansion gap between them, joined by a bolted fishplate, seen from a slight angle |
+| `ballRing` | `src/assets/sims/waermeausdehnung/kugel-ring.webp` | Platte mit Loch, Üben | (Runde 177), Ersatz gezeichnet: Kugel an einer Kette und Ring am Stiel; Prompt: A school physics ball and ring apparatus: a brass ball hanging on a short chain from a handle and next to it a brass ring on a second handle, the ball slightly smaller than the ring opening |
+| `bimetal` | `src/assets/sims/waermeausdehnung/bimetallstreifen.webp` | Stab und Bimetall, Thermostat, Üben | (Runde 177), Ersatz gezeichnet: eingespannter Streifen über einer Flamme; Prompt: A school bimetal strip clamped in a small black holder, made of two differently coloured metal layers (silvery and coppery) visible along the edge, gently curved |
+| `dial` | `src/assets/sims/waermeausdehnung/bimetallthermometer.webp` | Flüssigkeiten, Thermostat, Üben | (Runde 177), Ersatz gezeichnet: runde Anzeige mit Zeiger; Prompt: A simple round bimetal dial thermometer with a metal case and a single pointer, blank white dial without any numbers or letters, short metal stem |
 | `jar` | `src/assets/sims/waermeausdehnung/marmeladenglas.webp` | Platte mit Loch, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: Glas mit Deckel; Prompt: A plain glass jam jar filled with red jam, closed with a silver metal screw lid, no label |
-| `tank` | `src/assets/sims/waermeausdehnung/ausdehnungsgefaess.webp` | Flüssigkeiten, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: rotes Gefäß mit Anschluss; Prompt: A red membrane expansion vessel of a home heating system with a short pipe connection at the top, no labels, no stickers |
-| `frost` | `src/assets/sims/waermeausdehnung/frostsprengung.webp` | Eis, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: gespaltener Fels mit Eis im Spalt; Prompt: A grey rock boulder split by frost, a wide crack filled with white ice, small broken stone pieces beside it |
-| `burstPipe` | `src/assets/sims/waermeausdehnung/wasserrohr-geplatzt.webp` | Eis, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: Rohr mit Riss; Prompt: A short copper water pipe that has burst with a long split along its side, a little ice showing inside the split |
-| `loop` | `src/assets/sims/waermeausdehnung/dehnungsbogen.webp` | Stab, Brücke, Schiene, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: Rohr mit U-förmigem Bogen; Prompt: An industrial insulated steel pipeline section with a U-shaped expansion loop, resting on two small supports, seen from a slight angle |
+| `tank` | `src/assets/sims/waermeausdehnung/ausdehnungsgefaess.webp` | Flüssigkeiten, Üben | (Runde 177), Ersatz gezeichnet: rotes Gefäß mit Anschluss; Prompt: A red membrane expansion vessel of a home heating system with a short pipe connection at the top, no labels, no stickers |
+| `frost` | `src/assets/sims/waermeausdehnung/frostsprengung.webp` | Eis, Üben | (Runde 177), Ersatz gezeichnet: gespaltener Fels mit Eis im Spalt; Prompt: A grey rock boulder split by frost, a wide crack filled with white ice, small broken stone pieces beside it |
+| `burstPipe` | `src/assets/sims/waermeausdehnung/wasserrohr-geplatzt.webp` | Eis, Üben | (Runde 177), Ersatz gezeichnet: Rohr mit Riss; Prompt: A short copper water pipe that has burst with a long split along its side, a little ice showing inside the split |
+| `loop` | `src/assets/sims/waermeausdehnung/dehnungsbogen.webp` | Stab, Brücke, Schiene, Üben | (Runde 177), Ersatz gezeichnet: Rohr mit U-förmigem Bogen; Prompt: An industrial insulated steel pipeline section with a U-shaped expansion loop, resting on two small supports, seen from a slight angle |
 
 ## Druck, Ausbau (`druck`, Runde 173, 25.12.2026)
 
@@ -51,20 +51,20 @@ Steckbrief: `docs/steckbriefe/druck.md`. Ablage `src/assets/sims/druck/`. 14 Fot
 | `src/assets/sims/druck/konservendose.webp` | `druck`: Halbkugeln | gezeichnet; Kopie aus `src/assets/sims/3d-modellierung/konservendose.webp` |
 | `src/assets/sims/druck/infusionsbeutel.webp` | `druck`: Blutdruck, Üben | gezeichnet; Kopie aus `src/assets/sims/konzentration/infusionsbeutel.webp` |
 | `src/assets/sims/druck/ski.webp` | `druck`: Auflage, Üben | zwei Ski mit Bindung gezeichnet; noch nicht geliefert (Runde 173); Prompt: A pair of modern alpine skis lying flat side by side, seen at a slightly raised angle, without bindings decoration |
-| `src/assets/sims/druck/schneeschuhe.webp` | `druck`: Auflage, Üben | zwei ovale Rahmen mit Bindung gezeichnet; noch nicht geliefert (Runde 173); Prompt: A pair of modern snowshoes with tubular aluminium frames and straps, lying side by side, seen from above at a slight angle |
+| `src/assets/sims/druck/schneeschuhe.webp` | `druck`: Auflage, Üben | zwei ovale Rahmen mit Bindung gezeichnet (Runde 173); Prompt: A pair of modern snowshoes with tubular aluminium frames and straps, lying side by side, seen from above at a slight angle |
 | `src/assets/sims/druck/kuechenmesser.webp` | `druck`: Auflage, Üben | Messer gezeichnet; noch nicht geliefert (Runde 173); Prompt: A single plain kitchen chef knife with a steel blade and wooden handle, seen from the side, blade pointing left |
-| `src/assets/sims/druck/wagenheber.webp` | `druck`: Hydraulik, Üben | Scherenheber gezeichnet; noch nicht geliefert (Runde 173); Prompt: A hydraulic bottle jack for cars in red painted steel with its pump handle, seen from a slight angle |
-| `src/assets/sims/druck/bagger.webp` | `druck`: Hydraulik, Üben | Bagger mit Arm gezeichnet; noch nicht geliefert (Runde 173); Prompt: A compact yellow excavator with visible hydraulic cylinders on the arm, side view, empty cab |
-| `src/assets/sims/druck/spritzen-schlauch.webp` | `druck`: Hydraulik, Halm, Üben | zwei Zylinder mit Schlauch gezeichnet; noch nicht geliefert (Runde 173); Prompt: Two clear plastic syringes of clearly different diameters without needles, connected at their tips by a short transparent tube filled with blue water |
-| `src/assets/sims/druck/saugnapf.webp` | `druck`: Halbkugeln, Üben | Saugnapf gezeichnet; noch nicht geliefert (Runde 173); Prompt: A single large rubber suction cup lifter with a handle, seen from a slight angle |
-| `src/assets/sims/druck/staudamm.webp` | `druck`: Wasser, Gefäße | Querschnitt einer Staumauer gezeichnet; noch nicht geliefert (Runde 173); Prompt: A scale model cutaway of a concrete gravity dam that is much thicker at the bottom than at the top, with blue water on one side |
-| `src/assets/sims/druck/schwengelpumpe.webp` | `druck`: Halm, Üben | Pumpe mit Schwengel gezeichnet; noch nicht geliefert (Runde 173); Prompt: An old cast iron hand water pump with a long lever handle and spout |
+| `src/assets/sims/druck/wagenheber.webp` | `druck`: Hydraulik, Üben | Scherenheber gezeichnet (Runde 173); Prompt: A hydraulic bottle jack for cars in red painted steel with its pump handle, seen from a slight angle |
+| `src/assets/sims/druck/bagger.webp` | `druck`: Hydraulik, Üben | Bagger mit Arm gezeichnet (Runde 173); Prompt: A compact yellow excavator with visible hydraulic cylinders on the arm, side view, empty cab |
+| `src/assets/sims/druck/spritzen-schlauch.webp` | `druck`: Hydraulik, Halm, Üben | zwei Zylinder mit Schlauch gezeichnet (Runde 173); Prompt: Two clear plastic syringes of clearly different diameters without needles, connected at their tips by a short transparent tube filled with blue water |
+| `src/assets/sims/druck/saugnapf.webp` | `druck`: Halbkugeln, Üben | Saugnapf gezeichnet (Runde 173); Prompt: A single large rubber suction cup lifter with a handle, seen from a slight angle |
+| `src/assets/sims/druck/staudamm.webp` | `druck`: Wasser, Gefäße | Querschnitt einer Staumauer gezeichnet (Runde 173); Prompt: A scale model cutaway of a concrete gravity dam that is much thicker at the bottom than at the top, with blue water on one side |
+| `src/assets/sims/druck/schwengelpumpe.webp` | `druck`: Halm, Üben | Pumpe mit Schwengel gezeichnet (Runde 173); Prompt: An old cast iron hand water pump with a long lever handle and spout |
 | `src/assets/sims/druck/autoreifen.webp` | `druck`: Messen | Reifen mit Felge gezeichnet; noch nicht geliefert (Runde 173); Prompt: A single car tyre on a plain alloy wheel, slightly angled front view |
-| `src/assets/sims/druck/tiefenmesser.webp` | `druck`: Wasser, Üben | Messgerät am Band gezeichnet; noch nicht geliefert (Runde 173); Prompt: A diving depth gauge with a wrist strap and a round analogue dial that has a needle but no numbers or markings text |
+| `src/assets/sims/druck/tiefenmesser.webp` | `druck`: Wasser, Üben | Messgerät am Band gezeichnet (Runde 173); Prompt: A diving depth gauge with a wrist strap and a round analogue dial that has a needle but no numbers or markings text |
 
 ## Optische Täuschungen (`optische-taeuschungen`, Runde 166, 25.12.2026)
 
-Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`. Ablage `src/assets/sims/optische-taeuschungen/`. 13 Fotos sind aus anderen Simulationen übernommen, 5 noch nicht geliefert (Runde 166); Titelbild bis dahin `thumb.svg`. Alle Figuren, Linien, Maße und Teile sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/optische-taeuschungen/tiles.ts`.
+Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`. Ablage `src/assets/sims/optische-taeuschungen/`. 13 Fotos sind aus anderen Simulationen übernommen, 5 noch nicht geliefert (Runde 166); Titelbild `src/assets/vorschau/optische-taeuschungen.webp`. Alle Figuren, Linien, Maße und Teile sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/optische-taeuschungen/tiles.ts`.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik und Herkunft |
 |---|---|---|---|---|
@@ -81,15 +81,15 @@ Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`. Ablage `src/assets/sims
 | `mauer` | `src/assets/sims/optische-taeuschungen/mauer.webp` | 677 × 118 | `optische-taeuschungen`: Parallel, Kippfiguren | Ziegelmauer gezeichnet; Kopie aus `extremwert-parabel/mauer.webp` |
 | `bahnsteig` | `src/assets/sims/optische-taeuschungen/bahnsteig.webp` | 1600 × 900 | `optische-taeuschungen`: Ponzo | Bahnsteig gezeichnet; Kopie aus `verteilungen/bahnsteig.webp` |
 | `papier` | `src/assets/sims/optische-taeuschungen/papier.webp` | 384 × 384 | `optische-taeuschungen`: Größen, Üben | Papierstapel gezeichnet; Kopie aus `farben/papier.webp` |
-| `tangram` | `src/assets/sims/optische-taeuschungen/tangram.webp` | 512 × 384 | `optische-taeuschungen`: Tangram, Üben | gezeichnet (sieben Teile im Holzrahmen); noch nicht geliefert (Runde 166) |
-| `vase` | `src/assets/sims/optische-taeuschungen/porzellanvase.webp` | 512 × 384 | `optische-taeuschungen`: Vase oder Gesichter | gezeichnet (Vase); noch nicht geliefert (Runde 166) |
-| `schienen` | `src/assets/sims/optische-taeuschungen/eisenbahnschienen.webp` | 512 × 384 | `optische-taeuschungen`: Ponzo | gezeichnet (zulaufende Gleise); noch nicht geliefert (Runde 166) |
+| `tangram` | `src/assets/sims/optische-taeuschungen/tangram.webp` | 512 × 384 | `optische-taeuschungen`: Tangram, Üben | gezeichnet (sieben Teile im Holzrahmen) (Runde 166) |
+| `vase` | `src/assets/sims/optische-taeuschungen/porzellanvase.webp` | 512 × 384 | `optische-taeuschungen`: Vase oder Gesichter | gezeichnet (Vase) (Runde 166) |
+| `schienen` | `src/assets/sims/optische-taeuschungen/eisenbahnschienen.webp` | 512 × 384 | `optische-taeuschungen`: Ponzo | gezeichnet (zulaufende Gleise) (Runde 166) |
 | `fassade` | `src/assets/sims/optische-taeuschungen/fliesen-versetzt.webp` | 512 × 384 | `optische-taeuschungen`: Kaffeehauswand | gezeichnet (versetzte Reihen); noch nicht geliefert (Runde 166) |
 | `tische` | `src/assets/sims/optische-taeuschungen/zwei-tische.webp` | 512 × 384 | `optische-taeuschungen`: Tischplatten, Üben | gezeichnet (zwei Tische); noch nicht geliefert (Runde 166) |
 
 ## Der goldene Schnitt (`goldener-schnitt`, Runde 163, 24.12.2026)
 
-Steckbrief: `docs/steckbriefe/goldener-schnitt.md`. Ablage `src/assets/sims/goldener-schnitt/`. 17 Fotos sind aus anderen Simulationen übernommen, 13 noch nicht geliefert (Runde 163); Titelbild bis dahin `thumb.svg`. Strecken, Zirkelbögen, Rechtecke, Fünfecke, Punktmuster und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/goldener-schnitt/tiles.ts`.
+Steckbrief: `docs/steckbriefe/goldener-schnitt.md`. Ablage `src/assets/sims/goldener-schnitt/`. 17 Fotos sind aus anderen Simulationen übernommen, 13 noch nicht geliefert (Runde 163); Titelbild `src/assets/vorschau/goldener-schnitt.webp`. Strecken, Zirkelbögen, Rechtecke, Fünfecke, Punktmuster und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/goldener-schnitt/tiles.ts`.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
 | --- | --- | --- | --- | --- |
@@ -107,19 +107,19 @@ Steckbrief: `docs/steckbriefe/goldener-schnitt.md`. Ablage `src/assets/sims/gold
 | `blatt` | `src/assets/sims/goldener-schnitt/blatt.webp` (aus `farben/blatt.webp`) | 384 × 384 | `goldener-schnitt`: Nachmessen (eigene Messung) | gezeichnet (Laubblatt); Prompt dort |
 | `kirchturm` | `src/assets/sims/goldener-schnitt/kirchturm.webp` (aus `zahlensysteme/kirchturm.webp`) | 320 × 960 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Turm); Prompt dort |
 | `buch` | `src/assets/sims/goldener-schnitt/buch.webp` (aus `sprachmodell/buch.webp`) | 512 × 384 | `goldener-schnitt`: Die Zahl φ, Nachmessen, Üben | gezeichnet (offenes Buch); Prompt dort |
-| `nautilus` | `src/assets/sims/goldener-schnitt/nautilus.webp` | 512 × 384 | `goldener-schnitt`: Rechteck, Nachmessen, Üben | gezeichnet (aufgeschnittenes Gehäuse mit Kammern); noch nicht geliefert (Runde 163); Prompt: A chambered nautilus shell cut in half, showing its spiral chambers, seen exactly from the side |
-| `schnecke` | `src/assets/sims/goldener-schnitt/schneckenhaus.webp` | 512 × 384 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Schneckenhaus); noch nicht geliefert (Runde 163); Prompt: An empty garden snail shell seen from the side showing its spiral clearly |
-| `tempel` | `src/assets/sims/goldener-schnitt/tempel-parthenon.webp` | 512 × 384 | `goldener-schnitt`: Nachmessen (Parthenon), Üben | gezeichnet (Tempelfront mit Säulen); noch nicht geliefert (Runde 163); Prompt: The Parthenon temple ruins in Athens, front view from the west, straight on, the whole facade visible, only the building |
-| `pyramide` | `src/assets/sims/goldener-schnitt/cheops-pyramide.webp` | 512 × 384 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Pyramide); noch nicht geliefert (Runde 163); Prompt: The Great Pyramid of Giza seen from ground level at a slight angle, only the pyramid and a strip of sand, no people |
-| `zapfen` | `src/assets/sims/goldener-schnitt/kiefernzapfen.webp` | 512 × 384 | `goldener-schnitt`: Fibonacci, Üben | gezeichnet (Zapfen mit Schuppen); noch nicht geliefert (Runde 163); Prompt: A pine cone seen from its base, showing the spiral rows of scales clearly |
-| `ananas` | `src/assets/sims/goldener-schnitt/ananas.webp` | 512 × 384 | `goldener-schnitt`: Fibonacci, Üben | gezeichnet (Ananas); noch nicht geliefert (Runde 163); Prompt: A whole ripe pineapple with its spiral pattern of scales clearly visible |
-| `gaense` | `src/assets/sims/goldener-schnitt/gaensebluemchen.webp` | 512 × 384 | `goldener-schnitt`: Blattstellung, Üben | gezeichnet (Blüte von oben); noch nicht geliefert (Runde 163); Prompt: A single daisy flower head seen exactly from above, the yellow centre with its spiral florets clearly visible |
-| `sukkulente` | `src/assets/sims/goldener-schnitt/sukkulente.webp` | 512 × 384 | `goldener-schnitt`: Blattstellung, Üben | gezeichnet (Rosette von oben); noch nicht geliefert (Runde 163); Prompt: A rosette succulent plant seen exactly from above, leaves arranged in a spiral |
+| `nautilus` | `src/assets/sims/goldener-schnitt/nautilus.webp` | 512 × 384 | `goldener-schnitt`: Rechteck, Nachmessen, Üben | gezeichnet (aufgeschnittenes Gehäuse mit Kammern) (Runde 163); Prompt: A chambered nautilus shell cut in half, showing its spiral chambers, seen exactly from the side |
+| `schnecke` | `src/assets/sims/goldener-schnitt/schneckenhaus.webp` | 512 × 384 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Schneckenhaus) (Runde 163); Prompt: An empty garden snail shell seen from the side showing its spiral clearly |
+| `tempel` | `src/assets/sims/goldener-schnitt/tempel-parthenon.webp` | 512 × 384 | `goldener-schnitt`: Nachmessen (Parthenon), Üben | gezeichnet (Tempelfront mit Säulen) (Runde 163); Prompt: The Parthenon temple ruins in Athens, front view from the west, straight on, the whole facade visible, only the building |
+| `pyramide` | `src/assets/sims/goldener-schnitt/cheops-pyramide.webp` | 512 × 384 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Pyramide) (Runde 163); Prompt: The Great Pyramid of Giza seen from ground level at a slight angle, only the pyramid and a strip of sand, no people |
+| `zapfen` | `src/assets/sims/goldener-schnitt/kiefernzapfen.webp` | 512 × 384 | `goldener-schnitt`: Fibonacci, Üben | gezeichnet (Zapfen mit Schuppen) (Runde 163); Prompt: A pine cone seen from its base, showing the spiral rows of scales clearly |
+| `ananas` | `src/assets/sims/goldener-schnitt/ananas.webp` | 512 × 384 | `goldener-schnitt`: Fibonacci, Üben | gezeichnet (Ananas) (Runde 163); Prompt: A whole ripe pineapple with its spiral pattern of scales clearly visible |
+| `gaense` | `src/assets/sims/goldener-schnitt/gaensebluemchen.webp` | 512 × 384 | `goldener-schnitt`: Blattstellung, Üben | gezeichnet (Blüte von oben) (Runde 163); Prompt: A single daisy flower head seen exactly from above, the yellow centre with its spiral florets clearly visible |
+| `sukkulente` | `src/assets/sims/goldener-schnitt/sukkulente.webp` | 512 × 384 | `goldener-schnitt`: Blattstellung, Üben | gezeichnet (Rosette von oben) (Runde 163); Prompt: A rosette succulent plant seen exactly from above, leaves arranged in a spiral |
 | `a4` | `src/assets/sims/goldener-schnitt/din-a4-blatt.webp` | 512 × 384 | `goldener-schnitt`: Rechteck DIN A4, Üben | gezeichnet (Blatt mit Zeilen); noch nicht geliefert (Runde 163); Prompt: A single blank white sheet of paper in portrait orientation, A4 proportions, very slightly curled corner, seen straight from above |
 | `rahmen` | `src/assets/sims/goldener-schnitt/bilderrahmen.webp` | 512 × 384 | `goldener-schnitt`: Rechteck, Nachmessen, Üben | gezeichnet (Rahmen mit Landschaft); noch nicht geliefert (Runde 163); Prompt: An empty plain wooden picture frame in landscape orientation, seen straight from the front |
-| `seestern` | `src/assets/sims/goldener-schnitt/seestern.webp` | 512 × 384 | `goldener-schnitt`: Fünfeck, Üben | gezeichnet (Seestern); noch nicht geliefert (Runde 163); Prompt: A starfish with five arms seen exactly from above |
-| `apfelquer` | `src/assets/sims/goldener-schnitt/apfel-querschnitt.webp` | 512 × 384 | `goldener-schnitt`: Fünfeck, Üben | gezeichnet (Apfelscheibe mit Stern); noch nicht geliefert (Runde 163); Prompt: An apple cut crosswise, the five-pointed star of seed chambers clearly visible, seen from above |
-| `romanesco` | `src/assets/sims/goldener-schnitt/romanesco.webp` | 512 × 384 | `goldener-schnitt`: Blattstellung, Üben | gezeichnet (Romanesco); noch nicht geliefert (Runde 163); Prompt: A whole romanesco cauliflower seen from above, the spiral cones clearly visible |
+| `seestern` | `src/assets/sims/goldener-schnitt/seestern.webp` | 512 × 384 | `goldener-schnitt`: Fünfeck, Üben | gezeichnet (Seestern) (Runde 163); Prompt: A starfish with five arms seen exactly from above |
+| `apfelquer` | `src/assets/sims/goldener-schnitt/apfel-querschnitt.webp` | 512 × 384 | `goldener-schnitt`: Fünfeck, Üben | gezeichnet (Apfelscheibe mit Stern) (Runde 163); Prompt: An apple cut crosswise, the five-pointed star of seed chambers clearly visible, seen from above |
+| `romanesco` | `src/assets/sims/goldener-schnitt/romanesco.webp` | 512 × 384 | `goldener-schnitt`: Blattstellung, Üben | gezeichnet (Romanesco) (Runde 163); Prompt: A whole romanesco cauliflower seen from above, the spiral cones clearly visible |
 ## Platonische Körper (`platonische-koerper`)
 
 Steckbrief: `docs/steckbriefe/platonische-koerper.md`. 19 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 162 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 162 Nr. 13, bis dahin `thumb.svg`. Alle Körper, Netze und Tabellen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/platonische-koerper/tiles.ts`.
@@ -160,12 +160,12 @@ Steckbrief: `docs/steckbriefe/platonische-koerper.md`. 19 Fotos sind aus anderen
 
 ## Bändermodell (`baendermodell`, Runde 157, 24.12.2026)
 
-Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baendermodell/`. 25 Fotos sind aus anderen Simulationen übernommen, 11 noch nicht geliefert (Runde 157); Titelbild bis dahin `thumb.svg`. Bänder, Kurven, Atome und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/physik/baendermodell/tiles.ts`.
+Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baendermodell/`. 25 Fotos sind aus anderen Simulationen übernommen, 11 noch nicht geliefert (Runde 157); Titelbild `src/assets/vorschau/baendermodell.webp`. Bänder, Kurven, Atome und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/physik/baendermodell/tiles.ts`.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
 | --- | --- | --- | --- | --- |
 | `kupfer` | `src/assets/sims/baendermodell/kupfer.webp` (aus `halbleiter-solarzelle/kupfer.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Besetzung, Widerstand, Üben | gezeichnet (Drahtrolle); Prompt dort |
-| `magnesium` | `src/assets/sims/baendermodell/magnesiumband.webp` | 512 × 384 | `baendermodell`: Leiter/Halbleiter/Isolator (Magnesium); Üben | gezeichnet (aufgerolltes Band); noch nicht geliefert (Runde 157); Prompt: A loosely coiled ribbon of silvery-grey magnesium metal, matte surface |
+| `magnesium` | `src/assets/sims/baendermodell/magnesiumband.webp` | 512 × 384 | `baendermodell`: Leiter/Halbleiter/Isolator (Magnesium); Üben | gezeichnet (aufgerolltes Band) (Runde 157); Prompt: A loosely coiled ribbon of silvery-grey magnesium metal, matte surface |
 | `germanium` | `src/assets/sims/baendermodell/germanium.webp` (aus `halbleiter-solarzelle/germanium.webp`) | wie dort | `baendermodell`: Stoffe, Besetzung, Licht, Üben | gezeichnet (Brocken); Prompt dort |
 | `galliumarsenid` | `src/assets/sims/baendermodell/galliumarsenid.webp` (aus `halbleiter-solarzelle/galliumarsenid.webp`) | wie dort | `baendermodell`: Stoffe, Besetzung, Licht | gezeichnet (gespaltene Scheibe); Prompt dort |
 | `siliciumcarbid` | `src/assets/sims/baendermodell/siliciumcarbid.webp` (aus `halbleiter-solarzelle/siliciumcarbid.webp`) | wie dort | `baendermodell`: Stoffe, Besetzung, Licht, Üben | gezeichnet (Kristallbrocken); Prompt dort |
@@ -177,12 +177,12 @@ Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baender
 | `chip` | `src/assets/sims/baendermodell/chip.webp` (aus `potentialtopf/chip.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Üben | gezeichnet (Gehäuse mit Beinen); Prompt dort |
 | `led` | `src/assets/sims/baendermodell/led.webp` (aus `diode-transistor/led.webp`) | wie dort | `baendermodell`: Stoffe, Licht, Üben | gezeichnet (Diode mit Beinen); Prompt dort |
 | `ledlampe` | `src/assets/sims/baendermodell/led-lampe.webp` (aus `potentialtopf/led.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Lampe mit Sockel); Prompt dort |
-| `ledfarben` | `src/assets/sims/baendermodell/leuchtdioden-farben.webp` | 512 × 384 | `baendermodell`: Licht (Leuchtdiode); Üben | gezeichnet (drei LEDs in Rot, Grün, Blau); noch nicht geliefert (Runde 157); Prompt: Three single through-hole light-emitting diodes standing side by side, one glowing red, one glowing green and one glowing blue, wire legs visible |
+| `ledfarben` | `src/assets/sims/baendermodell/leuchtdioden-farben.webp` | 512 × 384 | `baendermodell`: Licht (Leuchtdiode); Üben | gezeichnet (drei LEDs in Rot, Grün, Blau) (Runde 157); Prompt: Three single through-hole light-emitting diodes standing side by side, one glowing red, one glowing green and one glowing blue, wire legs visible |
 | `monitor` | `src/assets/sims/baendermodell/monitor.webp` (aus `potentialtopf/monitor.webp`) | wie dort | `baendermodell`: Licht | gezeichnet (Bildschirm); Prompt dort |
 | `fernbedienung` | `src/assets/sims/baendermodell/fernbedienung.webp` (aus `batterien-akkus/fernbedienung.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Gerät mit Tasten); Prompt dort |
 | `prisma` | `src/assets/sims/baendermodell/prisma.webp` (aus `potentialtopf/prisma.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Prisma mit Farben); Prompt dort |
 | `sonnencreme` | `src/assets/sims/baendermodell/sonnencreme.webp` (aus `potentialtopf/sonnencreme.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Tube); Prompt dort |
-| `cdspigment` | `src/assets/sims/baendermodell/cadmiumgelb.webp` | 512 × 384 | `baendermodell`: Licht (Cadmiumsulfid) | gezeichnet (gelbes Pulver in Schale); noch nicht geliefert (Runde 157); Prompt: A small glass dish with a neat heap of bright yellow pigment powder |
+| `cdspigment` | `src/assets/sims/baendermodell/cadmiumgelb.webp` | 512 × 384 | `baendermodell`: Licht (Cadmiumsulfid) | gezeichnet (gelbes Pulver in Schale) (Runde 157); Prompt: A small glass dish with a neat heap of bright yellow pigment powder |
 | `spule` | `src/assets/sims/baendermodell/kupferspule.webp` (aus `magnetfeld-spule/kupferspule.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Üben | gezeichnet (Wicklung); Prompt dort |
 | `mast` | `src/assets/sims/baendermodell/hochspannungsmast.webp` (aus `energieversorgung/hochspannungsmast.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Widerstand, Üben | gezeichnet (Gittermast); Prompt dort |
 | `toaster` | `src/assets/sims/baendermodell/toaster.webp` (aus `stromwirkungen/toaster.webp`) | wie dort | `baendermodell`: Widerstand, Üben | gezeichnet (Toaster); Prompt dort |
@@ -191,15 +191,15 @@ Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baender
 | `thermometer` | `src/assets/sims/baendermodell/thermometer.webp` (aus `teilchenmodell/thermometer.webp`) | wie dort | `baendermodell`: Besetzung, Üben | gezeichnet (Thermometer); Prompt dort |
 | `netzgeraet` | `src/assets/sims/baendermodell/netzgeraet.webp` (aus `ohmsches-gesetz/netzgeraet.webp`) | wie dort | `baendermodell`: Stoffe, Widerstand, Üben | gezeichnet (Gehäuse mit Buchsen); Prompt dort |
 | `messgeraet` | `src/assets/sims/baendermodell/messgeraet.webp` (aus `ohmsches-gesetz/messgeraet.webp`) | wie dort | `baendermodell`: Widerstand, Üben | gezeichnet (Handgerät); Prompt dort |
-| `pt100` | `src/assets/sims/baendermodell/pt100-fuehler.webp` | 512 × 384 | `baendermodell`: Widerstand (Messfühler); Üben | gezeichnet (Metallhülse mit Kabel); noch nicht geliefert (Runde 157); Prompt: A stainless steel Pt100 temperature probe: a thin metal sheath with a connector head and a short grey cable |
+| `pt100` | `src/assets/sims/baendermodell/pt100-fuehler.webp` | 512 × 384 | `baendermodell`: Widerstand (Messfühler); Üben | gezeichnet (Metallhülse mit Kabel) (Runde 157); Prompt: A stainless steel Pt100 temperature probe: a thin metal sheath with a connector head and a short grey cable |
 | `fieberthermometer` | `src/assets/sims/baendermodell/fieberthermometer.webp` | 512 × 384 | `baendermodell`: Widerstand (Messfühler); Üben | gezeichnet (Thermometer mit leerer Anzeige); noch nicht geliefert (Runde 157); Prompt: A generic white digital clinical thermometer with a blank display and a metal tip |
 | `stabmagnet` | `src/assets/sims/baendermodell/stabmagnet.webp` (aus `induktion/stabmagnet.webp`) | wie dort | `baendermodell`: Supraleitung, Üben | gezeichnet (Stabmagnet); Prompt dort |
-| `schwebeversuch` | `src/assets/sims/baendermodell/schwebeversuch.webp` | 512 × 384 | `baendermodell`: Supraleitung (Schweben); Üben | gezeichnet (Magnet über schwarzer Scheibe); noch nicht geliefert (Runde 157); Prompt: A small cube-shaped silver magnet floating a few millimetres above a round black ceramic superconductor disc in a white insulating dish with liquid nitrogen mist |
-| `stickstoff` | `src/assets/sims/baendermodell/stickstoffgefaess.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Gefäß mit Nebel); noch nicht geliefert (Runde 157); Prompt: A generic stainless steel liquid nitrogen dewar flask with a loose lid and a little white mist at the neck, no writing |
+| `schwebeversuch` | `src/assets/sims/baendermodell/schwebeversuch.webp` | 512 × 384 | `baendermodell`: Supraleitung (Schweben); Üben | gezeichnet (Magnet über schwarzer Scheibe) (Runde 157); Prompt: A small cube-shaped silver magnet floating a few millimetres above a round black ceramic superconductor disc in a white insulating dish with liquid nitrogen mist |
+| `stickstoff` | `src/assets/sims/baendermodell/stickstoffgefaess.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Gefäß mit Nebel) (Runde 157); Prompt: A generic stainless steel liquid nitrogen dewar flask with a loose lid and a little white mist at the neck, no writing |
 | `mrt` | `src/assets/sims/baendermodell/mrt-geraet.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Ring mit Liege); noch nicht geliefert (Runde 157); Prompt: A generic white magnetic resonance imaging scanner with its round tunnel and an empty patient table |
-| `maglev` | `src/assets/sims/baendermodell/magnetschwebebahn.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Zug über Fahrbahn); noch nicht geliefert (Runde 157); Prompt: A generic white magnetically levitated train on its guideway, seen from the side at a slight angle, no lettering |
-| `supraleiterkabel` | `src/assets/sims/baendermodell/supraleiterkabel.webp` | 512 × 384 | `baendermodell`: Supraleitung (Widerstand); Üben | gezeichnet (Querschnitt mit Bändern); noch nicht geliefert (Runde 157); Prompt: A cut end of a superconducting power cable showing concentric layers: thin metallic tapes around a hollow cooling channel and white insulation |
-| `beschleuniger` | `src/assets/sims/baendermodell/beschleunigermagnet.webp` | 512 × 384 | `baendermodell`: Supraleitung (Widerstand); Üben | gezeichnet (blaues Rohr auf Stützen); noch nicht geliefert (Runde 157); Prompt: A long blue dipole magnet segment of a generic particle accelerator on two supports, no signs or lettering |
+| `maglev` | `src/assets/sims/baendermodell/magnetschwebebahn.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Zug über Fahrbahn) (Runde 157); Prompt: A generic white magnetically levitated train on its guideway, seen from the side at a slight angle, no lettering |
+| `supraleiterkabel` | `src/assets/sims/baendermodell/supraleiterkabel.webp` | 512 × 384 | `baendermodell`: Supraleitung (Widerstand); Üben | gezeichnet (Querschnitt mit Bändern) (Runde 157); Prompt: A cut end of a superconducting power cable showing concentric layers: thin metallic tapes around a hollow cooling channel and white insulation |
+| `beschleuniger` | `src/assets/sims/baendermodell/beschleunigermagnet.webp` | 512 × 384 | `baendermodell`: Supraleitung (Widerstand); Üben | gezeichnet (blaues Rohr auf Stützen) (Runde 157); Prompt: A long blue dipole magnet segment of a generic particle accelerator on two supports, no signs or lettering |
 ## Solarzelle (`solarzelle`)
 
 Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 156“. Ersatzgrafiken: `src/simulations/physik/solarzelle/tiles.ts`.
@@ -488,6 +488,8 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Umfang und Flächeninhalt | `ant` | `src/assets/sims/umfang-flaeche/ameise.webp` | 256 × 221 | transparent |
 | Gesetz der großen Zahlen | `die` | `src/assets/sims/gesetz-grosse-zahlen/wuerfel.webp` | 338 × 312 | transparent |
 | Extremwertaufgaben | `grass` | `src/assets/sims/extremwert-parabel/wiese.webp` | 900 × 900 | deckend |
+| Rechtecksummen | `car` | `src/assets/sims/ober-untersummen/auto.webp` (aus `sekante-tangente/auto.webp`, Prompt siehe dort) | 734 × 359 | transparent |
+| Rechtecksummen | `grass` | `src/assets/sims/ober-untersummen/wiese.webp` (verkleinert aus `extremwert-parabel/wiese.webp`, Prompt siehe dort) | 560 × 560 | deckend |
 | Lineare Funktion | `chair` | `src/assets/sims/lineare-funktion/rollstuhl.webp` (verkleinert aus `sin-cos-tan-dreieck/rollstuhl.webp`, Prompt siehe dort) | 360 × 306 | transparent |
 | Lineare Funktion | `bike` | `src/assets/sims/lineare-funktion/fahrrad.webp` (verkleinert aus `aenderungsrate/fahrrad.webp`, Prompt siehe dort) | 520 × 286 | transparent |
 | Lineare Funktion | `car` | `src/assets/sims/lineare-funktion/e-auto.webp` (verkleinert aus `batterien-akkus/e-auto.webp`, Prompt siehe dort) | 560 × 237 | transparent |
@@ -496,8 +498,15 @@ Stand Oktober 2026: Alle Bilder dieser Tabelle sind vorhanden. Neue Einträge ko
 | Extremwertaufgaben | `wall` | `src/assets/sims/extremwert-parabel/mauer.webp` | 677 × 118 | deckend |
 | Extremwertaufgaben | `wood` | `src/assets/sims/extremwert-parabel/holzdreieck.webp` (ersetzt, schon in BILDER.md) | 1173 × 1186 | transparent |
 | Extremwertaufgaben | `metal` | `src/assets/sims/extremwert-parabel/blech.webp` (ersetzt, schon in BILDER.md) | 1536 × 512 | deckend |
+| Satz des Thales | `ball` | `src/assets/sims/thales/fussball.webp` (Kopie von `3d-modellierung/fussball.webp`, Prompt siehe dort) | 256 × 256 | transparent |
+| Satz des Thales | `ladder` | `src/assets/sims/thales/leiter.webp` (Kopie von `pythagoras/leiter.webp`, Prompt siehe dort) | 198 × 1600 | transparent |
+| Satz des Thales | `wood` | `src/assets/sims/thales/holz.webp` (Kopie von `binomische-formeln/holz.webp`, Prompt siehe dort) | 512 × 512 | deckend |
 | Parabel durch drei Punkte | `ball` | `src/assets/sims/parabel-drei-punkte/ball.webp` | 255 × 256 | transparent |
 | Parabel durch drei Punkte | `river` | `src/assets/sims/parabel-drei-punkte/fluss.webp` | 2400 × 1187 | deckend |
+| Kugeln, Geraden und Ebenen | `earth` | `src/assets/sims/kugeln/erde.webp` (verkleinert aus `zehnerpotenzen/erde.webp`, Prompt siehe dort) | 560 × 560 | transparent |
+| Kugeln, Geraden und Ebenen | `pole` | `src/assets/sims/kugeln/erde-pol.webp` (aus `kreisgleichung/erde.webp`, Prompt siehe dort) | 256 × 256 | transparent |
+| Kugeln, Geraden und Ebenen | `sat` | `src/assets/sims/kugeln/satellit.webp` (zugeschnitten aus `kreisgleichung/gps-satellit.webp`, Prompt siehe dort) | 614 × 198 | transparent |
+| Kugeln, Geraden und Ebenen | `iss` | `src/assets/sims/kugeln/raumstation.webp` (verkleinert aus `uneigentliche-integrale/raumstation.webp`, Prompt siehe dort) | 480 × 227 | transparent |
 | Binomische Formeln | `grass` | `src/assets/sims/binomische-formeln/wiese.webp` (verkleinert aus `extremwert-parabel/wiese.webp`, Prompt siehe dort) | 560 × 560 | deckend |
 | Binomische Formeln | `stone` | `src/assets/sims/binomische-formeln/stein.webp` (verkleinert aus `leistung/stufe-stein.webp`, Prompt siehe dort) | 256 × 256 | deckend |
 | Binomische Formeln | `wood` | `src/assets/sims/binomische-formeln/holz.webp` (aus `quader-volumen/holz.webp`, Prompt siehe dort) | 512 × 512 | deckend |
@@ -2193,13 +2202,13 @@ Erzeugt mit ChatGPT (OpenAI), Fotos 1–6 zeigen dieselbe Person. Die Prompts st
 | `src/assets/sims/farben/cd.webp` | Kopie aus `abtasten` | Prisma (Vergleich Beugung) |
 | `src/assets/sims/farben/sonnenbrille.webp` | Kopie aus `lineare-regression` | Üben (Filter) |
 | `src/assets/sims/farben/sonne.webp` | Kopie aus `drehimpuls` | Regenbogen (verdeckt), Üben |
-| `src/assets/sims/farben/regenbogen.webp` | Runde 178 Nr. 1, noch nicht geliefert; Prompt: A vivid natural rainbow arching over a green rural landscape after rain, dark grey sky behind it | Regenbogen |
-| `src/assets/sims/farben/spruehregenbogen.webp` | Runde 178 Nr. 2, noch nicht geliefert; Prompt: Fine water spray from a garden hose nozzle in bright low sunlight, a clear small rainbow visible in the mist, garden background | Regenbogen |
+| `src/assets/sims/farben/regenbogen.webp` | Runde 178 Nr. 1,; Prompt: A vivid natural rainbow arching over a green rural landscape after rain, dark grey sky behind it | Regenbogen |
+| `src/assets/sims/farben/spruehregenbogen.webp` | Runde 178 Nr. 2,; Prompt: Fine water spray from a garden hose nozzle in bright low sunlight, a clear small rainbow visible in the mist, garden background | Regenbogen |
 | `src/assets/sims/farben/regentropfen.webp` | Runde 178 Nr. 3, noch nicht geliefert; Prompt: Extreme close-up of round water drops on a green leaf, sunlight sparkling in them | Regenbogen, Üben |
-| `src/assets/sims/farben/kristallprisma.webp` | Runde 178 Nr. 4, noch nicht geliefert; Prompt: A small faceted crystal pendant in a sunny window casting a bright rainbow-coloured spectrum onto a white wall | Prisma |
-| `src/assets/sims/farben/druckerpatronen.webp` | Runde 178 Nr. 5, noch nicht geliefert; Prompt: Three generic inkjet printer ink cartridges side by side, visibly cyan, magenta and yellow | Subtraktiv |
+| `src/assets/sims/farben/kristallprisma.webp` | Runde 178 Nr. 4,; Prompt: A small faceted crystal pendant in a sunny window casting a bright rainbow-coloured spectrum onto a white wall | Prisma |
+| `src/assets/sims/farben/druckerpatronen.webp` | Runde 178 Nr. 5,; Prompt: Three generic inkjet printer ink cartridges side by side, visibly cyan, magenta and yellow | Subtraktiv |
 | `src/assets/sims/farben/buntglasfenster.webp` | Runde 178 Nr. 6, noch nicht geliefert; Prompt: A small stained-glass window with simple geometric panes in red, blue, green and yellow, daylight shining through | Subtraktiv |
-| `src/assets/sims/farben/bildpunkte-makro.webp` | Runde 178 Nr. 7, noch nicht geliefert; Prompt: Extreme macro photograph of an LCD screen showing a regular grid of tiny red, green and blue subpixel stripes | Bildschirm |
+| `src/assets/sims/farben/bildpunkte-makro.webp` | Runde 178 Nr. 7,; Prompt: Extreme macro photograph of an LCD screen showing a regular grid of tiny red, green and blue subpixel stripes | Bildschirm |
 
 ## Runden 13 und 14 · Restliche gezeichnete Gegenstände (eingebaut 05.12.2026)
 
@@ -8319,7 +8328,7 @@ Alle Fotos haben eine gezeichnete Ersatzgrafik (`drawings.ts`). `oszilloskop.web
 | `wafer` | `src/assets/sims/teilchen-felder/siliciumscheibe.webp` | wie Vorlage | Hall-Effekt (Halbleiter); Üben | `tunneleffekt/siliciumscheibe.webp` (Prompt dort) | gezeichnetes Motiv |
 | `kupfer` | `src/assets/sims/teilchen-felder/kupferdraht.webp` | wie Vorlage | Hall-Effekt (Kupfer); Üben | `tunneleffekt/kupferdraht.webp` (Prompt dort) | gezeichnetes Motiv |
 | `sonne` | `src/assets/sims/teilchen-felder/sonne.webp` | wie Vorlage | Schraubenbahn und Polarlicht | `treibhauseffekt/sonne.webp` (Prompt dort) | gezeichnetes Motiv |
-| `pet` | `src/assets/sims/teilchen-felder/pet-scanner.webp` | 512 × 384, transparent | Zyklotron; Üben | schon bestellt für `standardmodell` (`standardmodell/pet-scanner.webp`, Prompt dort); nach Lieferung kopieren | gezeichnet: Ring mit Liege |
+| `pet` | `src/assets/sims/teilchen-felder/pet-scanner.webp` | 512 × 384, transparent | Zyklotron; Üben | schon bestellt für `standardmodell` (`standardmodell/pet-scanner.webp`, Prompt dort); eingebaut | gezeichnet: Ring mit Liege |
 | `ablenkroehre` | `src/assets/sims/teilchen-felder/ablenkroehre.webp` | 512 × 384, transparent | Ablenkung im Querfeld; Üben | Runde 171: A school physics electron deflection tube: a large evacuated glass bulb with two parallel metal plates inside, an electron gun in a glass neck on the left, mounted on a small black stand | gezeichnet: Ablenkröhre mit Plattenpaar |
 | `roehrentv` | `src/assets/sims/teilchen-felder/roehrenfernseher.webp` | 512 × 384, transparent | Längsfeld; Querfeld; Oszilloskop; Üben | Runde 171: A generic old cathode-ray tube television set from the 1980s with a curved dark glass screen and two round control knobs, seen at a slight angle, screen switched off | gezeichnet: Röhrenfernseher |
 | `millikan` | `src/assets/sims/teilchen-felder/millikan-apparat.webp` | 512 × 384, transparent | Millikan; Üben | Runde 171: A school Millikan oil drop apparatus: a small round plate capacitor chamber with a transparent wall on a metal base, a short measuring microscope pointing into the chamber from the side | gezeichnet: Gerät mit kleiner Kammer und Mikroskop |
@@ -8540,6 +8549,13 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `osmose` | `cucumber` | `src/assets/sims/osmose/gurke.webp` (aus `naehrstoffe/gurke.webp`) | 384 × 384 | Alltag: Gurkenscheiben mit Salz | gezeichnete Scheiben |
 | `osmose` | `bag` | `src/assets/sims/osmose/infusionsbeutel.webp` (aus `konzentration/infusionsbeutel.webp`) | 384 × 640 | Alltag: Infusion | gezeichneter Beutel |
 | `osmose` | `sea` | `src/assets/sims/osmose/meer.webp` (aus `treibhauseffekt/meer.webp`) | 480 × 320 | Alltag: Meerwasser (Hintergrund) | einfarbiger Hintergrund |
+| `osmose` | `cherry` | `src/assets/sims/osmose/kirsche.webp` | 512 × 512 | Alltag: Kirschen im Regen | gezeichnete Kirsche |
+| `osmose` | `cherrySplit` | `src/assets/sims/osmose/kirsche-geplatzt.webp` | 512 × 512 | Alltag: gerissene Kirsche | gezeichnete Kirsche mit Riss |
+| `osmose` | `saladFresh` | `src/assets/sims/osmose/salat-frisch.webp` | 512 × 512 | Alltag: knackiger Salat | gezeichneter Salat |
+| `osmose` | `saladLimp` | `src/assets/sims/osmose/salat-schlaff.webp` | 512 × 512 | Alltag: Salat mit Dressing, schlaff | gezeichneter Salat |
+| `osmose` | `onion` | `src/assets/sims/osmose/zwiebel-rot.webp` | 512 × 512 | Pflanzenzelle: Herkunft der Zellen | keine (entfällt) |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 192.
 
 ## Biologie: Enzyme (`enzyme`, 27.12.2026)
 
@@ -8554,8 +8570,12 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `enzyme` | `milk` | `src/assets/sims/enzyme/milch.webp` (aus `kohlenhydrate/milch.webp`) | 384 × 384 | Schlüssel und Schloss: Milchzucker | gezeichnetes Glas Milch |
 | `enzyme` | `malt` | `src/assets/sims/enzyme/malz.webp` (aus `kohlenhydrate/malz.webp`) | 384 × 384 | Schlüssel und Schloss: Malzzucker | gezeichnete Körner |
 | `enzyme` | `sugar` | `src/assets/sims/enzyme/zuckerwuerfel.webp` (aus `kohlenhydrate/zuckerwuerfel.webp`) | 400 × 400 | Schlüssel und Schloss: Haushaltszucker | gezeichneter Würfel |
-| `enzyme` | `eggRaw` | `src/assets/sims/enzyme/eiklar.webp` (aus `proteine/eiklar.webp`) | 384 × 384 | Temperatur: Eiklar roh | gezeichnetes rohes Ei |
-| `enzyme` | `eggSet` | `src/assets/sims/enzyme/ei-gekocht.webp` (aus `proteine/ei-gekocht.webp`) | 384 × 384 | Temperatur: Eiklar gestockt | gezeichnetes gestocktes Ei |
+| `enzyme` | `eggRaw` | `src/assets/sims/enzyme/rohes-ei.webp` | 384 × 384 | Temperatur: vor dem Erhitzen | gezeichnetes Ei |
+| `enzyme` | `eggSet` | `src/assets/sims/enzyme/spiegelei.webp` | 384 × 384 | Temperatur: gestockt | gezeichnetes Ei |
+| `enzyme` | `dropper` | `src/assets/sims/enzyme/iodloesung.webp` | 384 × 384 | Versuch Stärkeabbau: Iodlösung | gezeichnete Flasche |
+| `enzyme` | `plate` | `src/assets/sims/enzyme/tuepfelplatte.webp` | 512 × 384 | Versuch Stärkeabbau: Tüpfelplatte | gezeichnete Platte |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 202.
 
 ## Biologie: Fotosynthese: Licht, CO₂ und Temperatur (`fotosynthese-faktoren`, 27.12.2026)
 
@@ -8566,6 +8586,11 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `fotosynthese-faktoren` | `bench` | `src/assets/sims/fotosynthese-faktoren/labortisch.webp` (aus `zellatmung-fotosynthese/labortisch.webp`) | 1600 × 1000 | Versuch: Hintergrund | gezeichneter Labortisch |
 | `fotosynthese-faktoren` | `weed` | `src/assets/sims/fotosynthese-faktoren/wasserpest.webp` (aus `zellatmung-fotosynthese/wasserpest.webp`) | 384 × 640 | Versuch: Wasserpest im Becherglas | gezeichnete Sprosse |
 | `fotosynthese-faktoren` | `leaf` | `src/assets/sims/fotosynthese-faktoren/blatt.webp` (aus `binaerbaum/blatt.webp`) | 384 × 384 | Licht, CO₂, Temperatur, Was begrenzt?: Blatt | gezeichnetes Blatt |
+| `fotosynthese-faktoren` | `lamp` | `src/assets/sims/fotosynthese-faktoren/pflanzenlampe.webp` | 512 × 384 | Versuch Wasserpest: Lampe | gezeichnete Lampe |
+| `fotosynthese-faktoren` | `sunLeaf` | `src/assets/sims/fotosynthese-faktoren/sonnenblatt.webp` | 512 × 384 | Sonnenblatt | gezeichnetes Blatt |
+| `fotosynthese-faktoren` | `shadeLeaf` | `src/assets/sims/fotosynthese-faktoren/schattenblatt.webp` | 512 × 384 | Schattenblatt | gezeichnetes Blatt |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 203.
 
 ## Biologie: Herz und Blutkreislauf (`herz-kreislauf`, 27.12.2026)
 
@@ -8584,10 +8609,22 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `aktionspotenzial` | `scope` | `src/assets/sims/aktionspotenzial/oszilloskop.webp` (aus `schall/oszilloskop.webp`) | 768 × 512 | Schwelle: Ergebnis des Versuchs | nur Text |
+| `aktionspotenzial` | `electrode` | `src/assets/sims/aktionspotenzial/mikroelektrode.webp` | 512 × 256 | Messaufbau: Mikroelektrode | gezeichnete Pipette |
+| `aktionspotenzial` | `squid` | `src/assets/sims/aktionspotenzial/kalmar.webp` | 512 × 384 | Infokarte zum Modell | Umriss |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 205.
 
 ## Biologie: Synapse (`synapse`, 27.12.2026)
 
-Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Synapse, Teilchen, Muskel, Auge und Nervenzelle zeichnet die Simulation selbst.
+Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Synapse, Teilchen, Muskel, Auge und Nervenzelle zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `synapse` | `curare` | `src/assets/sims/synapse/curare-liane.webp` | 384 × 384 | Gifte: Curare | keine (entfällt) |
+| `synapse` | `nikotin` | `src/assets/sims/synapse/tabakblatt.webp` | 384 × 384 | Gifte: Nikotin | keine (entfällt) |
+| `synapse` | `atropin` | `src/assets/sims/synapse/tollkirsche.webp` | 384 × 384 | Gifte: Atropin | keine (entfällt) |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 206.
 
 ## Biologie: Räuber und Beute (`raeuber-beute`, 27.12.2026)
 
@@ -8597,6 +8634,10 @@ Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Syna
 |---|---|---|---|---|---|
 | `raeuber-beute` | `meadow` | `src/assets/sims/raeuber-beute/wiese.webp` (aus `dynamische-systeme/wiese.webp`) | 900 × 900 | Lebensraum und begrenzte Nahrung: Boden | grüne Fläche |
 | `raeuber-beute` | `wood` | `src/assets/sims/raeuber-beute/wald.webp` (aus `dynamische-systeme/wald.webp`) | 480 × 320 | Waldrand im Hintergrund | dunkelgrüner Streifen |
+| `raeuber-beute` | `hare` | `src/assets/sims/raeuber-beute/feldhase.webp` | 512 × 384 | Lebensraum, begrenzte Nahrung, Kurven: Hase | gezeichneter Hase |
+| `raeuber-beute` | `fox` | `src/assets/sims/raeuber-beute/fuchs.webp` | 512 × 384 | Lebensraum, begrenzte Nahrung, Kurven: Fuchs | gezeichneter Fuchs |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 208.
 
 ## Biologie: Natürliche Selektion (`selektion`, 27.12.2026)
 
@@ -8605,6 +8646,12 @@ Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Syna
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `selektion` | `dish` | `src/assets/sims/selektion/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Antibiotikum: Schale unter der Lupe | gezeichnete Schale |
+| `selektion` | `mothLight` | `src/assets/sims/selektion/birkenspanner-hell.webp` | 512 × 384 | Räuber spielen, Generationen: heller Falter | gezeichneter Falter |
+| `selektion` | `mothDark` | `src/assets/sims/selektion/birkenspanner-dunkel.webp` | 512 × 384 | Räuber spielen, Generationen: dunkler Falter | gezeichneter Falter |
+| `selektion` | `tit` | `src/assets/sims/selektion/kohlmeise.webp` | 384 × 384 | Räuber spielen: Vogel neben der Anleitung | keine (entfällt) |
+| `selektion` | `finch` | `src/assets/sims/selektion/grundfink.webp` | 512 × 384 | Selektionsformen: neben der Zeilenüberschrift (breite Ansicht) | keine (entfällt) |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 207.
 
 ## Biologie: Blutzucker und Hormone (`blutzucker`, 29.12.2026)
 
@@ -8614,17 +8661,23 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 - `src/assets/sims/blutzucker/brot.webp` – Kopie aus `src/assets/sims/enzyme/`, Prompt dort (Schlüssel `brot`; Zeitleiste; Ersatz: gezeichnetes Brot).
 - `src/assets/sims/blutzucker/saft.webp` – Kopie aus `src/assets/sims/naehrstoffe/apfelsaft.webp`, Prompt dort (Schlüssel `saft`; Störungen; Ersatz: gezeichnetes Glas).
 - `src/assets/sims/blutzucker/fahrrad.webp` – Kopie aus `src/assets/sims/entscheidungsbaum/`, Prompt dort (Schlüssel `fahrrad`; Zeitleiste und Spiel; Ersatz: gezeichnetes Fahrrad).
-- `src/assets/sims/blutzucker/messgeraet.webp` – noch nicht geliefert, Runde 212 Nr. 1 (Schlüssel `messgeraet`; Regelkreis; Ersatz: gezeichnetes Messgerät).
+- `src/assets/sims/blutzucker/messgeraet.webp` – 384 × 384, Runde 212 Nr. 1, Prompt in `docs/BILDER-WUNSCHLISTE.md` (Schlüssel `messgeraet`; Regelkreis, der Wert wird auf die Anzeige geschrieben; Ersatz: gezeichnetes Messgerät).
 - `src/assets/sims/blutzucker/zuckergetraenk.webp` – noch nicht geliefert, Runde 212 Nr. 2 (Schlüssel `getraenk`; Störungen; Ersatz: Glas Saft).
 - `src/assets/sims/blutzucker/fruehstueck.webp` – noch nicht geliefert, Runde 212 Nr. 3 (Schlüssel `fruehstueck`; Zeitleiste; Ersatz: Brot).
 
 ## Biologie: Atmung und Lunge (`atmung`, 29.12.2026)
 
-Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 211. Körper, Atemwege, Lunge, Glockenmodell, Waschflaschen, Bläschen und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 211. Körper, Atemwege, Lunge, Bläschen und Kurven zeichnet die Simulation selbst, weil sich alles bewegt.
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `atmung` | `bike` | `src/assets/sims/atmung/fahrrad.webp` (aus `leistung/fahrrad.webp`) | 768 × 512 | Belastung: Zeichen über dem Brustkorb (nur breite Ansicht) | ohne Bild nur der Brustkorb |
+| `atmung` | `bellJar` | `src/assets/sims/atmung/glockenmodell.webp` | 512 × 640 | Atembewegung: kleines Vergleichsfoto zum gezeichneten Glockenmodell (nur breite Ansicht) | keine (die Zeichnung bleibt) |
+| `atmung` | `spirometer` | `src/assets/sims/atmung/spirometer.webp` | 512 × 384 | Lungenvolumen: neben der Überschrift | keine (entfällt) |
+| `atmung` | `flaskClear` | `src/assets/sims/atmung/waschflasche-klar.webp` | 384 × 640 | Versuch mit Kalkwasser: Waschflasche | gezeichnete Waschflasche |
+| `atmung` | `flaskCloudy` | `src/assets/sims/atmung/waschflasche-trueb.webp` | 384 × 640 | Versuch mit Kalkwasser: wird über die klare Flasche eingeblendet | gezeichnete Waschflasche |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 209 (die vier Dateien standen dort unter `verdauung`).
 
 ## Biologie: Immunsystem und Impfung (`immunsystem`, 29.12.2026)
 
@@ -8633,6 +8686,10 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `immunsystem` | `pills` | `src/assets/sims/immunsystem/tabletten.webp` (aus `exponentielles-wachstum/tabletten.webp`) | 487 × 297, transparent | Üben: Aufgaben zu Antibiotika | gezeichnete Tabletten |
+| `immunsystem` | `macrophage` | `src/assets/sims/immunsystem/fresszelle-rem.webp` | 512 × 384 | Abwehr im Überblick: Fresszelle zum Vergleich | keine (entfällt) |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 210.
+
 ## Biologie: Verdauung (`verdauung`, 29.12.2026)
 
 Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 209. Körper, Organe, Enzyme, Moleküle, Zotte und Becherglas zeichnet die Simulation selbst, weil sich alles bewegt.
@@ -8640,12 +8697,16 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original. Organe,
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|
 | `verdauung` | `bread` | `src/assets/sims/verdauung/brot.webp` (aus `enzyme/brot.webp`) | 384 × 384 | Mahlzeit: Brot, Butterbrot | gezeichnete Brotscheibe |
-| `verdauung` | `egg` | `src/assets/sims/verdauung/ei-gekocht.webp` (aus `enzyme/ei-gekocht.webp`) | 384 × 384 | Mahlzeit: Ei | gezeichnetes halbes Ei |
+| `verdauung` | `egg` | `src/assets/sims/verdauung/ei-gekocht.webp` (aus `proteine/ei-gekocht.webp`) | 384 × 384 | Mahlzeit: Ei | gezeichnetes halbes Ei |
 | `verdauung` | `apple` | `src/assets/sims/verdauung/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 384 × 384 | Mahlzeit: Apfel | gezeichneter Apfel |
 | `verdauung` | `butter` | `src/assets/sims/verdauung/butter.webp` (aus `naehrstoffe/butter.webp`) | 384 × 384 | Mahlzeit: Butterbrot (mit der Brotscheibe) | gezeichnetes Butterbrot |
 
 | `verdauung` | `sandwich` | `src/assets/sims/verdauung/butterbrot.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Butterbrot | Brotscheibe mit Butterstück |
 | `verdauung` | `beans` | `src/assets/sims/verdauung/bohnen.webp` (noch nicht vorhanden, Runde 209) | 384 × 384 | Mahlzeit: Bohnen | gezeichnete Schale mit Bohnen |
+| `verdauung` | `oilWater` | `src/assets/sims/verdauung/glas-oel-wasser.webp` | 384 × 512 | Fettverdauung: Versuche ohne Emulgator | gezeichnetes Glas |
+| `verdauung` | `emulsion` | `src/assets/sims/verdauung/glas-emulsion.webp` | 384 × 512 | Fettverdauung: Versuche mit Galle | gezeichnetes Glas |
+
+Eigene Fotos (eingebaut 01.01.2027): Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 209.
 
 ## Biologie: Nahrungsnetz und Energiefluss (`nahrungsnetz`, 30.12.2026)
 
@@ -8700,9 +8761,9 @@ Ein Foto ist aus `raeuber-beute` übernommen (Kopie). Alle übrigen Bilder komme
 | `auge` | `book` | `src/assets/sims/auge/buch.webp` (aus `goldener-schnitt/buch.webp`) | 512 × 384 | Nah und fern: naher Gegenstand | gezeichnetes Buch |
 | `auge` | `tree` | `src/assets/sims/auge/baum.webp` (aus `strahlensaetze/baum.webp`) | 666 × 1000 | Nah und fern, Brille, Straßenszene: ferner Gegenstand | gezeichneter Baum |
 | `auge` | `land` | `src/assets/sims/auge/landstrasse.webp` (aus `newtonsche-gesetze/landstrasse.webp`) | 1600 × 900 | Netzhaut: Hintergrund der Straßenszene | Himmel und Wiese in Farbflächen |
-| `auge` | `street` | `src/assets/sims/auge/strasse-szene.webp` (noch nicht vorhanden, Runde 214) | 960 × 540 | Netzhaut: Szene bei Tag und Dämmerung | zusammengesetzte Szene mit Baum, rotem Auto und Schild |
-| `auge` | `glassesMinus` | `src/assets/sims/auge/brille-zerstreuung.webp` (noch nicht vorhanden, Runde 214) | 640 × 300 | Fehlsichtigkeit: Brille mit Zerstreuungslinsen | gezeichnete Brille |
-| `auge` | `glassesPlus` | `src/assets/sims/auge/brille-sammel.webp` (noch nicht vorhanden, Runde 214) | 640 × 300 | Fehlsichtigkeit: Brille mit Sammellinsen | gezeichnete Brille |
+| `auge` | `street` | `src/assets/sims/auge/strasse-szene.webp` (Runde 214, Prompt in `docs/BILDER-WUNSCHLISTE.md`) | 960 × 540 | Netzhaut: Szene bei Tag und Dämmerung | zusammengesetzte Szene mit Baum, rotem Auto und Schild |
+| `auge` | `glassesMinus` | `src/assets/sims/auge/brille-zerstreuung.webp` (Runde 214, Prompt in `docs/BILDER-WUNSCHLISTE.md`) | 640 × 300 | Fehlsichtigkeit: Brille mit Zerstreuungslinsen | gezeichnete Brille |
+| `auge` | `glassesPlus` | `src/assets/sims/auge/brille-sammel.webp` (Runde 214, Prompt in `docs/BILDER-WUNSCHLISTE.md`) | 640 × 300 | Fehlsichtigkeit: Brille mit Sammellinsen | gezeichnete Brille |
 ## Biologie: Muskeln und Gelenke (`bewegung`, 29.12.2026)
 
 Arm, Skelett, Gelenke, Muskeln und Filamente zeichnet die Simulation selbst. Fotos nur als Beiwerk (Runde 213, noch nicht vorhanden). Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 213.
@@ -8791,3 +8852,58 @@ Teils aus vorhandenen Bildern übernommen (Prompts dort); neue Wünsche in `docs
 | `verwandtschaft` | `hai` | `src/assets/sims/verwandtschaft/hai.webp` (noch nicht vorhanden, Runde 221) | 800 × 400 | Delfin und Hai | gezeichneter Hai |
 | `verwandtschaft` | `maulwurf` | `src/assets/sims/verwandtschaft/maulwurf.webp` (noch nicht vorhanden, Runde 221) | 640 × 480 | Grabbeine | gezeichneter Maulwurf |
 | `verwandtschaft` | `grille` | `src/assets/sims/verwandtschaft/maulwurfsgrille.webp` (noch nicht vorhanden, Runde 221) | 640 × 480 | Grabbeine | gezeichnete Maulwurfsgrille |
+
+## Biologie: Mendelsche Regeln (`mendel`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 195.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `mendel` | `yellowRound` | `src/assets/sims/mendel/erbse-gelb-rund.webp` | 512 × 384 | Erbsen: gelb, rund | gezeichnete Erbse |
+| `mendel` | `yellowWrinkled` | `src/assets/sims/mendel/erbse-gelb-kantig.webp` | 512 × 384 | Erbsen: gelb, kantig | gezeichnete Erbse |
+| `mendel` | `greenRound` | `src/assets/sims/mendel/erbse-gruen-rund.webp` | 512 × 384 | Erbsen: grün, rund | gezeichnete Erbse |
+| `mendel` | `greenWrinkled` | `src/assets/sims/mendel/erbse-gruen-kantig.webp` | 512 × 384 | Erbsen: grün, kantig | gezeichnete Erbse |
+
+## Biologie: Mitose (`mitose`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 193.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `mitose` | `roots` | `src/assets/sims/mitose/zwiebel-wurzeln-glas.webp` | 512 × 640 | Wurzelspitze: Herkunft des Präparats (breite Ansicht) | keine (entfällt) |
+| `mitose` | `slide` | `src/assets/sims/mitose/zwiebelwurzel-praeparat.webp` | 768 × 576 | Wurzelspitze: „So etwa sieht ein Präparat aus“ (Ausschnitt, breite Ansicht) | gezeichnetes Zellfeld |
+
+## Biologie: Meiose (`meiose`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 194.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `meiose` | `lily` | `src/assets/sims/meiose/lilienbluete.webp` | 512 × 384 | Ablauf: klassisches Präparat (Staubbeutel) | keine (entfällt) |
+
+## Biologie: DNA-Replikation (`dna-replikation`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 196.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `dna-replikation` | `strawberry` | `src/assets/sims/dna-replikation/erdbeer-dna.webp` | 384 × 512 | Doppelhelix: echte DNA-Fäden | keine (entfällt) |
+| `dna-replikation` | `centrifuge` | `src/assets/sims/dna-replikation/zentrifuge.webp` | 512 × 384 | Meselson und Stahl: neben den Molekülen | keine (entfällt) |
+
+## Biologie: Proteinbiosynthese (`proteinbiosynthese`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 197.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `proteinbiosynthese` | `cellRound` | `src/assets/sims/proteinbiosynthese/erythrozyt-rund.webp` | 384 × 384 | Mutation: gesundes rotes Blutkörperchen | gezeichnete Zelle |
+| `proteinbiosynthese` | `cellSickle` | `src/assets/sims/proteinbiosynthese/erythrozyt-sichel.webp` | 384 × 384 | Mutation: Sichelzelle | gezeichnete Zelle |
+
+## Biologie: Zellen unter dem Mikroskop (`zelle-mikroskop`, 01.01.2027)
+
+Eigene Fotos; Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 191.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `zelle-mikroskop` | `onion` | `src/assets/sims/zelle-mikroskop/kuechenzwiebel.webp` | 512 × 512 | Auswahl der Präparate: Zwiebel | gezeichnetes Zeichen |
+| `zelle-mikroskop` | `dish` | `src/assets/sims/zelle-mikroskop/petrischale-kolonien.webp` | 512 × 384 | Auswahl der Präparate: Bakterien | gezeichnetes Zeichen |

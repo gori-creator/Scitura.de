@@ -11,8 +11,8 @@ export function countBox(v: PanelView, b: Rect, kind: 'prey' | 'fox', text: stri
   g.fillStyle = withAlpha(kind === 'prey' ? preyColor(v) : foxColor(v), v.th.dark ? 0.24 : 0.12);
   g.fill();
   const s = Math.min(20, b.h * 0.5);
-  if (kind === 'prey') drawHare(g, b.x + s + 9, b.y + b.h / 2 + 1, s);
-  else drawFox(g, b.x + s + 9, b.y + b.h / 2, s);
+  if (kind === 'prey') drawHare(g, b.x + s + 9, b.y + b.h / 2 + 1, s, 1, 0, false, 1, v.image('hare'));
+  else drawFox(g, b.x + s + 9, b.y + b.h / 2, s, 1, 0, 1, v.image('fox'));
   label(v, text, b.x + b.w - 12, b.y + b.h / 2, { size: 18, weight: 750, align: 'right' });
 }
 
@@ -92,7 +92,7 @@ export function drawWild(v: PanelView, r: Rect, s: RaumState): void {
     const hop = v.still ? 0 : Math.max(0, Math.sin(t * 7 + i * 1.7)) * 0.7;
     const y = Y(q.y);
     const k = 0.78 + 0.34 * q.y;
-    items.push({ y: y + size * 0.5 * k, draw: () => drawHare(g, X(q.x), y, size * k, q.dx > 0 ? -1 : 1, hop, false, fade(h) * (1 - gone)) });
+    items.push({ y: y + size * 0.5 * k, draw: () => drawHare(g, X(q.x), y, size * k, q.dx > 0 ? -1 : 1, hop, false, fade(h) * (1 - gone), v.image('hare')) });
   });
   s.w.foxes.forEach((f, i) => {
     if (!alive(f)) return;
@@ -104,7 +104,7 @@ export function drawWild(v: PanelView, r: Rect, s: RaumState): void {
     const dir = a && m > 0.05 && m < 0.95 ? (a.x > q.x ? -1 : 1) : q.dx > 0 ? -1 : 1;
     const k = 0.78 + 0.34 * yy;
     const y = Y(yy);
-    items.push({ y: y + size * 0.75 * k, draw: () => drawFox(g, X(x), y, size * 1.5 * k, dir, v.still ? 0.6 : t * 11 + i, fade(f)) });
+    items.push({ y: y + size * 0.75 * k, draw: () => drawFox(g, X(x), y, size * 1.5 * k, dir, v.still ? 0.6 : t * 11 + i, fade(f), v.image('fox')) });
   });
   items.sort((a, b) => a.y - b.y);
   for (const it of items) it.draw();

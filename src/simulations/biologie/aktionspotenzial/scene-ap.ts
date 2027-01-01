@@ -1,6 +1,6 @@
 /** Ansicht „Aktionspotenzial“: Kurve und Kanäle zeigen denselben Augenblick. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, chart, clipTo, curve, drawStraightMembrane, fit, fluidCard, frame, handle, label, paragraph, type Axes, type PanelView } from '../../../sim-core/bio';
+import { card, cardTitle, chart, clipTo, curve, drawStraightMembrane, fit, fluidCard, frame, handle, label, measure, paragraph, type Axes, type PanelView } from '../../../sim-core/bio';
 import { at, AXON_D, HH, kOpen, naGate, phaseAt, PHASES, phases, REST, share, single, START, T_AP, type PhaseId } from './model';
 import { tag } from './scene-ruhe';
 import { drawKChannel, drawNaChannel, drawPump, flow, ionColor, row, wrap1 } from './shapes';
@@ -27,6 +27,38 @@ export function level(v: PanelView, a: Axes, y: number, text: string, color: str
   g.stroke();
   g.restore();
   label(v, text, a.right - 3, a.Y(y) - 8, { size: 12, align: 'right', color, halo: true });
+}
+
+/** Mikroelektrode senkrecht, Spitze bei (x, y), Länge len: Foto (gedreht) oder gezeichnet */
+function electrode(v: PanelView, x: number, y: number, len: number): void {
+  const g = v.g;
+  const img = v.image('electrode');
+  g.save();
+  g.translate(x, y);
+  if (img && img.width > 0) {
+    // im Foto liegt die Spitze bei (69, 246) und die Achse 31° über der Waagerechten (Bild 512 × 256)
+    const k = img.width / 512;
+    const s = len / 425;
+    g.rotate((-59 * Math.PI) / 180);
+    g.scale(s / k, s / k);
+    g.drawImage(img, -69 * k, -246 * k);
+  } else {
+    const w = Math.max(5, len * 0.045);
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(-w, -len * 0.62);
+    g.lineTo(w, -len * 0.62);
+    g.closePath();
+    g.fillStyle = withAlpha(v.th.series[0]!, 0.25);
+    g.fill();
+    g.strokeStyle = v.th.muted;
+    g.lineWidth = 1.2;
+    g.stroke();
+    roundRect(g, -w * 1.7, -len, w * 3.4, len * 0.4, 3);
+    g.fillStyle = v.th.muted;
+    g.fill();
+  }
+  g.restore();
 }
 
 export function drawAp(v: PanelView, r: Rect, s: ApState): void {
@@ -86,8 +118,13 @@ export function drawAp(v: PanelView, r: Rect, s: ApState): void {
     drawPump(v, xs[2], my, cw * 1.2, th * 1.6, s.pump ? (v.still ? 0.2 : wrap1(v.time * 0.2)) : null);
     if (gate === 'offen') flow(v, xs[0], my, th * 0.7, 'na', x.V < HH.eNa ? 1 : -1, Math.min(1, 0.35 + Math.abs(x.iNa) / 500), v.time * 0.9, 5.5);
     if (kOpen(x)) flow(v, xs[1], my, th * 0.7, 'k', -1, Math.min(1, 0.2 + x.iK / 700), v.time * 0.7, 5.5);
-    // Ladungen an der Membran
-    for (const q of [0.06, 0.37, 0.67, 0.95])
+    // Messelektrode: Spitze im Zellinneren, von oben durch die Membran gestochen
+    const ex = mem.x + mem.w * 0.37;
+    const tipY = my + th / 2 + 14;
+    const probe = tipY - mem.y - 8 >= 90;
+    if (probe) electrode(v, ex, tipY, tipY - mem.y - 8);
+    // Ladungen an der Membran (unter der Elektrode keine)
+    for (const q of probe ? [0.06, 0.67, 0.95] : [0.06, 0.37, 0.67, 0.95])
       for (const up of [true, false]) {
         const plus = up === x.V < 0;
         const k = Math.min(1, 0.25 + Math.abs(x.V) / 60);
@@ -98,6 +135,8 @@ export function drawAp(v: PanelView, r: Rect, s: ApState): void {
     tag(v, v.tr('outside'), mem.x + 10, mem.y + 14);
     tag(v, v.tr(f.narrow ? 'insideS' : 'inside'), mem.x + 10, mem.y + mem.h - (f.narrow ? 32 : 34));
     label(v, `${v.fmt.num(x.V, 0)} mV`, mem.x + mem.w - 12, mem.y + 16, { size: 17, weight: 750, align: 'right', halo: true });
+    const name = v.lang === 'de' ? 'Messelektrode' : 'electrode';
+    if (probe && ex + 20 + measure(v, name, 12, 650) < mem.x + mem.w - 80) label(v, name, ex + 18, mem.y + 16, { size: 12, weight: 650, color: v.th.muted, halo: true });
     const names = [v.tr('chNa'), v.tr('chK'), v.tr('pumpS')];
     names.forEach((t, i) => label(v, t, xs[i]!, mem.y + mem.h - 13, { size: fit(v, t, 13, mem.w * 0.31, 650), weight: 650, align: 'center', color: i === 0 ? ionColor(v, 'na') : i === 1 ? ionColor(v, 'k') : s.pump ? v.th.series[4] : v.th.muted, halo: true }));
   });

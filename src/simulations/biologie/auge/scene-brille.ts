@@ -1,5 +1,5 @@
 /** Ansicht „Fehlsichtigkeit“: Augapfel zu lang oder zu kurz, passende Linse wählen. */
-import { withAlpha, type Rect } from '../../../sim-core';
+import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, fit, frame, label, paragraph, type PanelView } from '../../../sim-core/bio';
 import { at, CORNEA_APEX, drawEye, drawRay, fitEye, palette, rayPath, retinaX } from './eye';
 import { imagePlace, residual, sightError, type SightType } from './model';
@@ -44,6 +44,12 @@ export function drawGlasses(v: PanelView, r: Rect, d: number): void {
   const img = d === 0 ? null : v.image(d < 0 ? 'glassesMinus' : 'glassesPlus');
   if (img) {
     const k = Math.min(r.w / img.width, r.h / img.height);
+    // dunkler Grund: heller Schimmer, damit sich das dunkle Gestell abhebt
+    if (v.th.dark) {
+      roundRect(g, r.x + r.w / 2 - img.width * k * 0.52, r.y, img.width * k * 1.04, r.h, 14);
+      g.fillStyle = withAlpha(v.th.text, 0.2);
+      g.fill();
+    }
     g.drawImage(img, r.x + (r.w - img.width * k) / 2, r.y + (r.h - img.height * k) / 2, img.width * k, img.height * k);
     return;
   }

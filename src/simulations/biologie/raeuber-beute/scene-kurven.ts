@@ -51,8 +51,8 @@ function both(v: PanelView, a: Axes, run: Run, t: number, animals = true): void 
   const fox = at(run.p, t) > 0.01;
   // liegen beide Kurven dicht beieinander, steht der Hase darüber
   if (fox && Math.abs(fy - hy) < 19) hy = fy - 19;
-  if (fox) drawFox(v.g, x, fy, 14);
-  drawHare(v.g, x, hy, 13);
+  if (fox) drawFox(v.g, x, fy, 14, 1, 0, 1, v.image('fox'));
+  drawHare(v.g, x, hy, 13, 1, 0, false, 1, v.image('hare'));
 }
 
 const axis = (v: PanelView, top: number) => ({ x1: YEARS, y1: top, xTicks: [0, 10, 20, 30, 40, 50, 60], yTicks: [0, top / 4, top / 2, (3 * top) / 4, top], xLabel: v.tr('axYears'), yLabel: v.tr('axNumber') });
@@ -194,8 +194,8 @@ export function drawCut(v: PanelView, r: Rect, s: CutState): void {
         label(v, v.tr(k ? 'aftS' : 'befS'), bx + bw / 2, base + 12, { size: 12, align: 'center', color: v.th.muted });
       });
       const sz = narrow ? 13 : 17;
-      if (kind === 'prey') drawHare(g, gx + w * 0.07, base - sz * 0.5, sz);
-      else drawFox(g, gx + w * 0.07, base - sz * 0.5, sz);
+      if (kind === 'prey') drawHare(g, gx + w * 0.07, base - sz * 0.5, sz, 1, 0, false, 1, v.image('hare'));
+      else drawFox(g, gx + w * 0.07, base - sz * 0.5, sz, 1, 0, 1, v.image('fox'));
     });
   });
   const low: Rect = { x: pad, y: r.h - pad - lowH, w: W, h: lowH };
@@ -261,11 +261,11 @@ export function drawLimit(v: PanelView, r: Rect, s: LimitState): void {
   const nf = Math.min(12, Math.round(P / per));
   for (let i = 0; i < 80; i++) {
     const q = place(rnd());
-    if (i < nh) list.push({ y: q.y, f: () => drawHare(g, q.x, q.y, size, q.dir) });
+    if (i < nh) list.push({ y: q.y, f: () => drawHare(g, q.x, q.y, size, q.dir, 0, false, 1, v.image('hare')) });
   }
   for (let i = 0; i < 12; i++) {
     const q = place(rnd());
-    if (i < nf) list.push({ y: q.y + size * 0.2, f: () => drawFox(g, q.x, q.y, size * 1.45, q.dir, 0.6) });
+    if (i < nf) list.push({ y: q.y + size * 0.2, f: () => drawFox(g, q.x, q.y, size * 1.45, q.dir, 0.6, 1, v.image('fox')) });
   }
   list.sort((p, q) => p.y - q.y).forEach((q) => q.f());
   roundRect(g, box.x + 8, box.y + box.h - 30, Math.min(box.w - 16, 176), 22, 11);

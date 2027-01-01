@@ -115,9 +115,14 @@ function bench(v: PanelView, r: Rect, s: TestState, rate: number): void {
   const lampH = hb * (r.h < 230 ? 0.76 : 0.92);
   const geo = labLampGeometry({ x: 0, y: floor, h: lampH, angle: 0 });
   const zero = bx - hw;
-  const left = r.x + 14 + lampH * 0.21;
-  const perCm = (zero - (left + geo.mouthX)) / D_MAX;
+  const lamp = v.image('lamp');
+  const photo = !!lamp && lamp.width > 0;
+  // Foto: Fuß und Schirm reichen von der Öffnung 0,67 Lampenhöhen nach links
+  const first = photo ? r.x + 10 + lampH * 0.67 : r.x + 14 + lampH * 0.21 + geo.mouthX;
+  const perCm = (zero - first) / D_MAX;
   const mouth = zero - s.d * perCm;
+  // Höhe der Lampenöffnung
+  const lightY = floor - lampH * (photo ? 0.786 : 0.835);
   const ry = floor + 7;
   g.fillStyle = v.th.dark ? '#c9b98f' : '#f0dca4';
   roundRect(g, zero - D_MAX * perCm - 12, ry, D_MAX * perCm + 16, 20, 3);
@@ -135,12 +140,13 @@ function bench(v: PanelView, r: Rect, s: TestState, rate: number): void {
   }
   const tint = LAMP_COLOR[s.color];
   const strength = Math.min(1, 0.35 + 0.65 * Math.sqrt(lampLight(s.d) / 1600));
-  drawLightCone(g, { x: mouth, y: floor - lampH + lampH * 0.165, angle: 0, length: zero - mouth + hw * 1.9, spread: Math.min(0.5, Math.atan((hb * 0.42) / Math.max(20, zero - mouth))), width: lampH * 0.24, intensity: 1, theme: v.th, color: tint });
-  drawLabLamp(g, { x: mouth - geo.mouthX, y: floor, h: lampH, theme: v.th, angle: 0, on: 1 });
+  drawLightCone(g, { x: mouth, y: lightY, angle: 0, length: zero - mouth + hw * 1.9, spread: Math.min(0.5, Math.atan((hb * 0.42) / Math.max(20, zero - mouth))), width: lampH * 0.24, intensity: 1, theme: v.th, color: tint });
+  if (photo) photoLamp(v, lamp!, mouth, floor, lampH);
+  else drawLabLamp(g, { x: mouth - geo.mouthX, y: floor, h: lampH, theme: v.th, angle: 0, on: 1 });
   // Farbfilter vor der Lampe
   if (s.color !== 'weiss') {
     g.fillStyle = withAlpha(tint, 0.85);
-    roundRect(g, mouth + 3, floor - lampH + lampH * 0.165 - lampH * 0.15, 4, lampH * 0.3, 2);
+    roundRect(g, mouth + 3, lightY - lampH * (photo ? 0.21 : 0.15), 4, lampH * (photo ? 0.42 : 0.3), 2);
     g.fill();
   }
   // Becherglas
@@ -178,7 +184,25 @@ function bench(v: PanelView, r: Rect, s: TestState, rate: number): void {
   const dist = `${v.fmt.num(s.d, 0)} cm`;
   tag(v, dist, Math.max(r.x + 30, Math.min(zero - 30, (mouth + zero) / 2)), floor - 16, 13, { align: 'center', width: measure(v, dist, 13, 650) });
   g.restore();
-  v.grab('lampe', { x: r.x, y: floor - lampH - 8, w: zero - r.x + 6, h: lampH + 40 }, (px) => s.setD((zero - px - geo.mouthX) / perCm));
+  v.grab('lampe', { x: r.x, y: floor - lampH - 8, w: zero - r.x + 6, h: lampH + 40 }, (px) => s.setD((zero - px - (photo ? lampH * 0.4 : geo.mouthX)) / perCm));
+}
+
+/** Lampenfoto gespiegelt, damit die Öffnung nach rechts zeigt; (mouth, floor) = Öffnung und Tisch */
+function photoLamp(v: PanelView, img: CanvasImageSource & { width: number }, mouth: number, floor: number, h: number): void {
+  const g = v.g;
+  // im Foto 512 × 384: Öffnung bei x = 140…162 (Mitte y = 92), Unterkante des Fußes bei y = 367, Höhe 350
+  const s = h / 350;
+  const k = img.width / 512;
+  g.save();
+  g.translate(mouth, floor);
+  g.scale(-s, s);
+  g.drawImage(img, -140, -367, img.width / k, (img.width * 0.75) / k);
+  // leuchtende Öffnung
+  g.fillStyle = 'rgba(255,226,138,0.85)';
+  g.beginPath();
+  g.ellipse(11, -275, 9, 68, 0, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
 }
 
 /** Stoppuhr: Foto oder gezeichnet, Zeiger gezeichnet */
