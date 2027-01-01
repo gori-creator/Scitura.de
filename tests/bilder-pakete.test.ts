@@ -34,7 +34,10 @@ describe('Bildpakete (docs/bilder-pakete)', () => {
     const files = sheets.flatMap((s) => s.cells.flatMap((c) => c.targets.map((t) => t.file)));
     expect(new Set(files).size).toBe(files.length);
     const sims = new Set(files.map((f) => f.split('/')[1] === 'vorschau' ? f.split('/')[2]!.replace('.webp', '') : f.split('/')[1]!));
-    for (const id of sims) expect(existsSync(`src/content/simulations/de/${id}.md`), id).toBe(true);
+    // Bilder dürfen auch vorab bestellt werden: dann muss die Simulation im Biologie-Plan stehen (Tabellenzeile mit Nummer).
+    const plan = readFileSync('docs/agenten/AUFTRAG-BIOLOGIE-SITZUNG.md', 'utf8');
+    const planned = new Set([...plan.matchAll(/^\| \d+(?: ✓[^|]*)? \| `([a-z0-9-]+)` \|/gm)].map((m) => m[1]!));
+    for (const id of sims) expect(existsSync(`src/content/simulations/de/${id}.md`) || planned.has(id), id).toBe(true);
   });
 
   it('kein Bogen hat mehr Motive als Felder', () => {
