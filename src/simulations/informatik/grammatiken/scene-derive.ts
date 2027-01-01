@@ -200,7 +200,7 @@ export function drawDerive(v: View, r: Rect, s: DeriveState): void {
     drawTile(v, { x: sx, y: sy, w: sw, h: Math.min(150, side.h * 0.34) }, imageKey(s.picture));
     sy += Math.min(150, side.h * 0.34) + 8;
     sy += paragraph(v, about, sx, sy, sw, { size: 13, maxLines: 5 }) + 10;
-    heading(v, t(v, 'Weitere Wörter dieser Grammatik', 'More words of this grammar'), sx, sy + 12);
+    heading(v, t(v, 'Weitere Wörter', 'More words'), sx, sy + 12);
     sy += 20;
     paragraph(v, t(v, 'Eine Grammatik erzeugt viele Wörter:', 'A grammar generates many words:'), sx, sy, sw, { size: 12.5, color: v.th.muted });
     sy += wrap(v, t(v, 'Eine Grammatik erzeugt viele Wörter:', 'A grammar generates many words:'), sw, 12.5).length * 18 + 4;

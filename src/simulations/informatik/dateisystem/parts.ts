@@ -109,8 +109,10 @@ export function veil(v: View, r: Rect): void {
 export function valueRows(v: View, r: Rect, rows: readonly (readonly [string, string])[], rowH = 22): number {
   rows.forEach(([name, value], i) => {
     const y = r.y + i * rowH + rowH / 2;
-    text(v, name, r.x, y, { size: 13, base: 'middle' });
-    text(v, value, r.x + r.w, y, { size: 13.5, weight: 700, align: 'right', base: 'middle' });
+    // Wird es zu eng, beide etwas kleiner, damit sich Name und Wert nicht berühren
+    const tight = measure(v, name, 13) + measure(v, value, 13.5, 700) + 10 > r.w;
+    text(v, name, r.x, y, { size: tight ? 11.5 : 13, base: 'middle' });
+    text(v, value, r.x + r.w, y, { size: tight ? 12 : 13.5, weight: 700, align: 'right', base: 'middle' });
   });
   return rows.length * rowH;
 }

@@ -96,6 +96,6 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (free > 110) {
     const h = Math.min(wide ? 200 : 230, free);
     if (!wide) drawTile(v, { x, y: bottom - h, w: full, h }, TASK_TILE[task.kind]!, v.tr(`t${task.kind}`));
-    else drawTile(v, { x: x + (full - 280) / 2, y: bottom - h, w: 280, h }, TASK_TILE[(task.kind % 12) + 1]!);
+    else drawTile(v, { x: x + Math.max(0, (w - 280) / 2), y: bottom - h, w: Math.min(280, w), h }, TASK_TILE[(task.kind % 12) + 1]!);
   }
 }
