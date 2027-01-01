@@ -16,7 +16,7 @@ $$
 
 Important: you must **not plug in** $h = 0$. That would give $\frac{0}{0}$, and you cannot divide by $0$. Instead you look at what $m_s$ approaches as $h$ gets smaller – from the right ($h > 0$) and from the left ($h < 0$).
 
-### Example: $f(x) = x^2$ (h-method)
+### Example: $f(x) = x^2$ (h-method, first principles)
 
 $$
 m_s = \frac{(x_0 + h)^2 - x_0^2}{h} = \frac{2x_0 h + h^2}{h} = 2x_0 + h \;\xrightarrow{\;h \to 0\;}\; 2x_0
@@ -24,13 +24,31 @@ $$
 
 Cancelling $h$ is allowed as long as $h \neq 0$. So $f'(x_0) = 2x_0$, e.g. $f'(1) = 2$. The tangent at $P(1 \mid 1)$ has the equation $y = 2(x - 1) + 1 = 2x - 1$.
 
+As an **area** you can see this without formulas: $x^2$ is the area of a square. If the side grows by $h$, two strips $x_0 \cdot h$ and a small corner $h^2$ are added. All three parts are $h$ wide. Laid end to end they form one strip of length $2x_0 + h$ – that is the difference quotient. As $h$ tends to $0$ the corner vanishes and $2x_0$ remains. [The square grows](?mode=area&st=2)
+
+### Equation of the tangent and the normal
+
+The tangent at $P(x_0 \mid f(x_0))$ has slope $m = f'(x_0)$:
+
+$$
+t(x) = f'(x_0) \cdot (x - x_0) + f(x_0).
+$$
+
+The **normal** is perpendicular to the tangent at $P$. Its slope is $m_n = -\frac{1}{m}$, because perpendicular lines satisfy $m \cdot m_n = -1$. If the tangent is horizontal ($m = 0$), the normal is the vertical line $x = x_0$. The **angle of slope** satisfies $\tan \alpha = m$.
+
 ### When there is no limit: the kink of $|x|$
 
 For $f(x) = |x|$ and $x_0 = 0$ we get $m_s = \frac{|h|}{h}$. For every $h > 0$ this is $1$, for every $h < 0$ it is $-1$. From the right and from the left you get different values. The limit does not exist, and $f$ is **not differentiable** at $0$. The graph has a **kink** there, and there is no tangent.
 
+Not every function with two terms has a kink. If you continue the parabola $x^2$ from $x = 1$ with the line $2x - 1$, they join smoothly: from the left and from the right you get $2$. For $f(x) = \sqrt[3]{x}$, however, the difference quotient at $0$ grows without bound. The tangent is vertical there, and a vertical line has no slope. At a **jump** there is no derivative either.
+
 ### Average and instantaneous speed
 
 A toy car rolls down a ramp and speeds up evenly: after $t$ seconds it has travelled $s(t) = 0.1t^2 + 0.2t$ (in m). The **secant slope** $\frac{s(t_0 + h) - s(t_0)}{h}$ is the **average speed** between $t_0$ and $t_0 + h$; the **tangent slope** $s'(t_0) = 0.2t_0 + 0.2$ is the **instantaneous speed** – what a speedometer would show.
+
+### Gradient of a road
+
+A gradient of $12\%$ means: for every $100\,\text{m}$ across, the road goes up $12\,\text{m}$, so $m = 0.12$ and $\alpha = \tan^{-1}(0.12) \approx 6.8°$. Between two points this is an **average** (secant). How steep it really is at one spot is given by the **tangent**. The trail in the simulation is made up but drawn to scale; only the bike is too large.
 
 ### Locally, every smooth graph looks like a straight line
 
@@ -47,6 +65,12 @@ If you magnify the graph around the point $P$ more and more, it gets straighter 
 7. **Magnifier:** press “Zoom in” several times. From what magnification can you no longer tell graph and tangent apart? Also try the kink. [Magnifier on the parabola](?mode=zoom&fn=x2&x0=1&zl=1) · [Magnifier at the kink](?mode=zoom&fn=abs&x0=0&zl=3)
 8. **Speed:** drag $Q$ towards $P$. What do the two needles on the speedometer show? [Toy car](?mode=speed&x0=2&h=2&tangent=1)
 9. **Game:** turn the orange line until it just touches the graph at $P$, then have it checked. [Place the tangent](?mode=fit&q=1&mu=0)
+
+10. **First principles as an area:** go through the four steps. Which part vanishes as $h$ tends to $0$? [Step 3](?mode=area&st=3&ah=0.5)
+11. **From the left and the right:** which of the six graphs have a derivative at the marked point? [Two terms with a kink](?mode=sides&sf=bend&sh=0.8) · [Two terms, smooth](?mode=sides&sf=smooth&sh=1) · [Vertical tangent](?mode=sides&sf=root3&sh=0.5)
+12. **Tangent and normal:** drag $P$ to the vertex of the parabola. What happens to the normal? [Tangent to x²](?mode=line)
+13. **Gradient on a hill:** let the bike ride. Where is it steepest, where almost level? [Uphill](?mode=hill) · [Steepest descent](?mode=hill&bx=150&bd=50)
+14. **Practice:** solve ten tasks at [basic level](?mode=train&an=1) or [advanced level](?mode=train&nv=2&an=1).
 
 ## Exercises
 
@@ -134,6 +158,39 @@ $h = 0.1$: $\frac{0.1 - 0}{0.1} = 1$. $\;h = -0.1$: $\frac{0.1 - 0}{-0.1} = -1$.
 
 </details>
 
+### Exercise 8: Equations of tangent and normal
+
+For $f(x) = x^2$ find the equations of the tangent and the normal at $x_0 = 1$. What is the angle of slope of the tangent? [Load the exercise](?mode=line&lf=x2&lx=1&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$f(1) = 1$ and $f'(1) = 2$. Tangent: $y = 2(x - 1) + 1 = 2x - 1$. Normal: $m_n = -\frac{1}{2}$, so $y = -0.5(x - 1) + 1 = -0.5x + 1.5$. Angle: $\alpha = \tan^{-1}(2) \approx 63.4°$. [Show in the simulation](?mode=line&lf=x2&lx=1)
+
+</details>
+
+### Exercise 9: Kink or smooth?
+
+Let $f(x) = x^2$ for $x \le 1$ and $f(x) = 2 - x$ for $x > 1$. Examine the difference quotient at $1$ from the left and from the right. Is $f$ differentiable there? [Load the exercise](?mode=sides&sf=bend&sh=1&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+Left ($h < 0$): $\frac{(1 + h)^2 - 1}{h} = 2 + h \to 2$. Right ($h > 0$): $\frac{2 - (1 + h) - 1}{h} = \frac{-h}{h} = -1$. The limits differ, the graph has a kink: $f$ is not differentiable at $1$. [Show in the simulation](?mode=sides&sf=bend&sh=1)
+
+</details>
+
+### Exercise 10: Another function with the h-method
+
+Differentiate $f(x) = 3x^2 + x$ at a point $x_0$ with the h-method and compute $f'(2)$.
+
+<details>
+<summary>Show solution</summary>
+
+$\frac{3(x_0 + h)^2 + (x_0 + h) - 3x_0^2 - x_0}{h} = \frac{6x_0 h + 3h^2 + h}{h} = 6x_0 + 3h + 1 \to 6x_0 + 1$. So $f'(2) = 13$.
+
+</details>
+
 ## Ideas for the classroom
 
 - **Use:** Upper secondary, introduction to calculus (slopes of secants and tangents, average and instantaneous rate of change, derivative function, tangent equation). The **h → 0** animation shrinks $h$ logarithmically, so the approach stays evenly visible.
@@ -142,7 +199,10 @@ $h = 0.1$: $\frac{0.1 - 0}{0.1} = 1$. $\;h = -0.1$: $\frac{0.1 - 0}{-0.1} = -1$.
 - **Two-sided limit:** Compare $h > 0$ and $h < 0$ first for $x^2$ (same limit) and then for $|x|$ (different values). This makes it tangible why differentiability needs more than "the graph has no jump".
 - **Magnifier:** the “Magnifier” view makes local linearity visible: differentiable means looking like a straight line close up. The kink of $|x|$ is the counterexample.
 - **Game “Place the tangent”:** the tasks are numbered. The deviation of the slope angle is assessed, so steep and flat points are equally fair. A good warm-up before the derivative is calculated.
+- **First principles as an area:** the view has four steps and works well before the calculation on the board. Dividing by $h$ becomes visible as the length of the strip.
+- **Exercises:** “Practice” has nine kinds of tasks at basic level and ten at advanced level. The number is part of the link, so everyone gets the same task.
 - **Common pitfalls:**
+  - Gradient in percent and angle get mixed up: $100\%$ is $45°$, not $90°$.
   - "The tangent touches the graph at only one point" – for the cubic function the tangent often cuts the graph at another point.
   - Secant and tangent get mixed up. In the simulation the secant is a solid line and the tangent is dashed; the legend shows both line styles.
   - When cancelling $h$, students forget that this only works for $h \neq 0$.

@@ -1635,14 +1635,14 @@ export const mathematik: Subject = {
             slug: L('sekante-tangente', 'secant-to-tangent'),
             title: L('Von der Sekante zur Tangente', 'From secant to tangent'),
             summary: L(
-              'Lass einen Punkt Q auf P zulaufen: Aus der Sekante wird die Tangente und aus der mittleren Steigung die Ableitung. Mit Lupe, Spielzeugauto samt Tacho und einem Spiel zum Anlegen der Tangente.',
-              'Let a point Q move towards P: the secant becomes the tangent, and the average slope becomes the derivative. With a magnifier, a toy car with speedometer and a game for placing the tangent.',
+              'Lass einen Punkt Q auf P zulaufen: Aus der Sekante wird die Tangente und aus der mittleren Steigung die Ableitung. Mit h-Methode als Fläche, Lupe, Grenzwerten von links und rechts, Tangente und Normale, Auto, Bergstrecke und Aufgaben.',
+              'Let a point Q move towards P: the secant becomes the tangent, and the average slope becomes the derivative. With first principles as an area, a magnifier, limits from both sides, tangent and normal, a car, a hill ride and exercises.',
             ),
             grades: [10, 11],
             kmk: ['M-L3', 'M-K4', 'M-K5'],
             keywords: L(
-              ['Sekante', 'Tangente', 'Differenzenquotient', 'Differentialquotient', 'Ableitung', 'Steigung', 'Grenzwert', 'h-Methode', 'lokale Änderungsrate'],
-              ['secant', 'tangent', 'difference quotient', 'derivative', 'slope', 'limit', 'rate of change'],
+              ['Sekante', 'Tangente', 'Differenzenquotient', 'Differentialquotient', 'Ableitung', 'Steigung', 'Grenzwert', 'h-Methode', 'lokale Änderungsrate', 'Normale', 'Tangentengleichung', 'Differenzierbarkeit', 'Steigungswinkel'],
+              ['secant', 'tangent', 'difference quotient', 'derivative', 'slope', 'limit', 'rate of change', 'normal', 'tangent equation', 'differentiability', 'angle of slope'],
             ),
             thumb: 'secant',
           },

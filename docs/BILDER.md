@@ -1882,6 +1882,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 3; beim Einbau au
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
 | sekante-tangente | `car` | `src/assets/sims/sekante-tangente/auto.webp` | 734 × 359, transparent | „Geschwindigkeit eines Autos“ (`drawCar`): Auto bei P als Foto (64 · u px breit, Räder auf der Fahrbahn), das blasse Auto bei Q in der Farbe von Q eingefärbt (`tintedSprite`, 85 %) | gezeichnetes Auto |
+| sekante-tangente | `bike` | `src/assets/sims/sekante-tangente/fahrrad.webp` | 420 × 230, transparent, verkleinert aus `aenderungsrate/fahrrad.webp` (Prompt siehe dort) | „Steigung am Berg“ (`drawHillRide`): Fahrrad am Hang, um den Steigungswinkel gedreht, 46–84 px breit | gezeichnetes Fahrrad |
 
 ## Mathematik Runde 7: Die natürliche Exponentialfunktion (eingebaut 03.12.2026)
 
