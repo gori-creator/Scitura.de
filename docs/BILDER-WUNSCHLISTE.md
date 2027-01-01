@@ -1595,7 +1595,7 @@ Diagramme, Urnenkugeln, Bäume und Zahlen zeichnet die Simulation selbst; die Fo
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/verteilungen.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/verteilungen.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/verteilungen.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
@@ -1932,7 +1932,7 @@ Graphen, Flächen, Säulen, Tabellen, Pfeile und das Horn selbst zeichnet die Si
 
 ### Titelbild
 
-Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/uneigentliche-integrale.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/uneigentliche-integrale.webp`, Stil nach `docs/VORSCHAUBILDER.md`). **Eingebaut** (`src/assets/vorschau/uneigentliche-integrale.webp`).
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
