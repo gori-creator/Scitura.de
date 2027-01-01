@@ -1082,14 +1082,14 @@ export const mathematik: Subject = {
             slug: L('quadratische-funktion', 'quadratic-function'),
             title: L('Quadratische Funktion', 'Quadratic function'),
             summary: L(
-              'Strecke, spiegle und verschiebe Parabeln und lies Scheitelpunkt und Nullstellen ab. Mit Schnittpunkten von Parabel und Gerade, einer Wurfparabel und einem Spiel zum Nachstellen von Parabeln.',
-              'Stretch, reflect and shift parabolas and read off the vertex and the zeros. With intersections of parabola and line, a ball being thrown and a game for copying parabolas.',
+              'Strecke, spiegle und verschiebe Parabeln und lies Scheitelpunkt und Nullstellen ab. Mit Schnittpunkten von Parabel und Gerade, einer Wurfparabel und einem Spiel zum Nachstellen von Parabeln. Auch dabei: Nullstellen in drei Verfahren, Brückenbogen, Bremsweg und Übungsaufgaben auf zwei Niveaus.',
+              'Stretch, reflect and shift parabolas and read off the vertex and the zeros. With intersections of parabola and line, a ball being thrown and a game for copying parabolas. Also included: zeros with three methods, a bridge arch, braking distances and exercises at two levels.',
             ),
             grades: [9, 10],
             kmk: ['M-L3', 'M-K4', 'M-K5'],
             keywords: L(
-              ['Parabel', 'Scheitelpunkt', 'Scheitelpunktform', 'Normalparabel', 'Nullstellen', 'Diskriminante', 'Lösungsformel', 'Streckfaktor'],
-              ['parabola', 'vertex', 'vertex form', 'zeros', 'roots', 'discriminant', 'quadratic formula'],
+              ['Parabel', 'Scheitelpunkt', 'Scheitelpunktform', 'Normalparabel', 'Nullstellen', 'Diskriminante', 'Lösungsformel', 'Streckfaktor', 'pq-Formel', 'abc-Formel', 'quadratische Ergänzung', 'Bremsweg', 'Brückenbogen'],
+              ['parabola', 'vertex', 'vertex form', 'zeros', 'roots', 'discriminant', 'quadratic formula', 'completing the square', 'braking distance', 'bridge arch'],
             ),
             thumb: 'parabola',
           },
