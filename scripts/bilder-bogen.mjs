@@ -20,22 +20,84 @@ const FILL = 0.92;
 /** Wie stark ein Pixel der Hintergrundfarbe gleicht (0 = gar nicht) */
 const keyness = (key, r, g, b) => (key === 'green' ? g - Math.max(r, b) : Math.min(r, b) - g);
 
-/** Zelle freistellen: Hintergrundfarbe zu Transparenz, Farbsaum entfernen */
-export function cutOut(data, key, strength) {
+/**
+ * Freistellen: Hintergrundfarbe zu Transparenz. Durchscheinende Stellen (Glas, Nebel, Kanten) sind eine
+ * Mischung aus Motiv und Hintergrund; der Hintergrundanteil wird herausgerechnet, damit kein Farbstich bleibt.
+ */
+export function cutOut(data, key, strength, back) {
   const out = Buffer.from(data);
-  const high = strength * 0.85;
-  const low = strength * 0.12;
+  const high = strength * 0.9;
+  const low = strength * 0.1;
   for (let i = 0; i < out.length; i += 4) {
     const k = keyness(key, out[i], out[i + 1], out[i + 2]);
-    if (k <= low) continue;
-    out[i + 3] = k >= high ? 0 : Math.round((255 * (high - k)) / (high - low));
-    if (key === 'green') out[i + 1] -= k;
+    if (k >= high) {
+      out[i + 3] = 0;
+      continue;
+    }
+    if (k > low) {
+      const alpha = (high - k) / (high - low);
+      out[i + 3] = Math.round(255 * alpha);
+      for (let c = 0; c < 3; c++) out[i + c] = Math.max(0, Math.min(255, Math.round((data[i + c] - (1 - alpha) * back[c]) / alpha)));
+    }
+    // Rest des Farbstichs entfernen
+    const rest = Math.max(0, keyness(key, out[i], out[i + 1], out[i + 2]));
+    if (key === 'green') out[i + 1] -= rest;
     else {
-      out[i] -= k;
-      out[i + 2] -= k;
+      out[i] -= rest;
+      out[i + 2] -= rest;
+    }
+    // sehr durchsichtige Stellen sind fast nur Rauschen: entfärben
+    if (out[i + 3] < 150 && out[i + 3] > 0) {
+      const grey = Math.round(0.3 * out[i] + 0.59 * out[i + 1] + 0.11 * out[i + 2]);
+      const t = 1 - out[i + 3] / 150;
+      for (let c = 0; c < 3; c++) out[i + c] = Math.round(out[i + c] * (1 - t) + grey * t);
     }
   }
   return out;
+}
+
+/**
+ * Zusammenhängende Flächen den Feldern zuordnen: Ein Motiv gehört ganz zu dem Feld, in dem sein
+ * Schwerpunkt liegt, auch wenn es etwas in das Nachbarfeld ragt. Liefert je Bildpunkt das Feld (oder -1).
+ */
+export function assignCells(data, w, h, cols, rows) {
+  const cw = w / cols;
+  const ch = h / rows;
+  const label = new Int32Array(w * h).fill(-1);
+  const owner = [];
+  const overflow = [];
+  const queue = new Int32Array(w * h);
+  const solid = (p) => data[p * 4 + 3] > 40;
+  for (let start = 0; start < w * h; start++) {
+    if (label[start] !== -1 || !solid(start)) continue;
+    const id = owner.length;
+    let n = 0;
+    let head = 0;
+    let sx = 0;
+    let sy = 0;
+    const cells = new Map();
+    queue[n++] = start;
+    label[start] = id;
+    while (head < n) {
+      const p = queue[head++];
+      const x = p % w;
+      const y = (p - x) / w;
+      sx += x;
+      sy += y;
+      const c = Math.min(rows - 1, Math.floor(y / ch)) * cols + Math.min(cols - 1, Math.floor(x / cw));
+      cells.set(c, (cells.get(c) ?? 0) + 1);
+      for (const q of [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, y > 0 ? p - w : -1, y < h - 1 ? p + w : -1])
+        if (q >= 0 && label[q] === -1 && solid(q)) {
+          label[q] = id;
+          queue[n++] = q;
+        }
+    }
+    const cell = Math.min(rows - 1, Math.floor(sy / n / ch)) * cols + Math.min(cols - 1, Math.floor(sx / n / cw));
+    owner.push(cell);
+    // mehr als ein Viertel in einem fremden Feld: wahrscheinlich sind zwei Motive verbunden
+    for (const [c, count] of cells) if (c !== cell && count > n * 0.25 && n > 400) overflow.push([cell, c]);
+  }
+  return { cellOf: label.map((id) => (id < 0 ? -1 : owner[id])), overflow };
 }
 
 /** Kleinstes Rechteck um alle sichtbaren Pixel; einzelne Störpixel zählen nicht */
@@ -77,26 +139,42 @@ export async function cutSheet(sheet, source, root = '') {
     }
     return warnings;
   }
-  const cw = Math.floor(meta.width / cols);
-  const ch = Math.floor(meta.height / rows);
+  const W = meta.width;
+  const H = meta.height;
+  const raw = await sharp(source).ensureAlpha().raw().toBuffer();
+  // Hintergrundfarbe rundum am Bildrand messen (Mittelwert der Punkte, die der Farbe gleichen)
+  const border = [];
+  for (let x = 0; x < W; x += 4) border.push(x, (H - 1) * W + x);
+  for (let y = 0; y < H; y += 4) border.push(y * W, y * W + W - 1);
+  const match = border.map((p) => [raw[p * 4], raw[p * 4 + 1], raw[p * 4 + 2]]).filter(([r, g, b]) => keyness(key, r, g, b) > 90);
+  if (match.length < border.length * 0.6) return ['Der Hintergrund ist nicht einfarbig. Nichts abgelegt.'];
+  const back = [0, 1, 2].map((c) => match.reduce((sum, v) => sum + v[c], 0) / match.length);
+  const strength = keyness(key, ...back);
+  const cut = cutOut(raw, key, strength, back);
+  const { cellOf, overflow } = assignCells(cut, W, H, cols, rows);
+  const px = { raw: { width: W, height: H, channels: 4 } };
   for (const [i, cell] of sheet.cells.entries()) {
-    const area = { left: (i % cols) * cw, top: Math.floor(i / cols) * ch, width: cw, height: ch };
-    const raw = await sharp(source).ensureAlpha().extract(area).raw().toBuffer();
-    // Hintergrundfarbe an den vier Ecken messen
-    const corners = [0, cw - 1, (ch - 1) * cw, ch * cw - 1].map((p) => keyness(key, raw[p * 4], raw[p * 4 + 1], raw[p * 4 + 2])).sort((a, b) => a - b);
-    const strength = corners[1];
-    if (strength < 90) {
-      warnings.push(`Feld ${i + 1} (${cell.name}): Hintergrund ist nicht einfarbig`);
-      continue;
+    const own = Buffer.from(cut);
+    for (let p = 0; p < W * H; p++) {
+      const x = p % W;
+      const y = (p - x) / W;
+      const home = Math.min(rows - 1, Math.floor((y * rows) / H)) * cols + Math.min(cols - 1, Math.floor((x * cols) / W));
+      // zarte Stellen ohne eigene Fläche bleiben in ihrem Feld
+      if ((cellOf[p] === -1 ? home : cellOf[p]) !== i) own[p * 4 + 3] = 0;
     }
-    const cut = cutOut(raw, key, strength);
-    const box = bounds(cut, cw, ch);
+    const box = bounds(own, W, H);
     if (!box) {
       warnings.push(`Feld ${i + 1} (${cell.name}): leer`);
       continue;
     }
-    if (box.left === 0 || box.top === 0 || box.left + box.width === cw || box.top + box.height === ch) warnings.push(`Feld ${i + 1} (${cell.name}): berührt den Rand des Felds`);
-    const px = { raw: { width: cw, height: ch, channels: 4 } };
+    if (overflow.some(([a, b]) => a === i || b === i)) {
+      warnings.push(`Feld ${i + 1} (${cell.name}): ist mit dem Nachbarfeld verbunden, nicht abgelegt`);
+      continue;
+    }
+    if (box.left === 0 || box.top === 0 || box.left + box.width === W || box.top + box.height === H) {
+      warnings.push(`Feld ${i + 1} (${cell.name}): am Bildrand abgeschnitten, nicht abgelegt`);
+      continue;
+    }
     for (const t of cell.targets) {
       let image;
       if (sheet.kind === 'foto') {
@@ -106,7 +184,7 @@ export async function cutSheet(sheet, source, root = '') {
         const part = await sharp(raw, px).extract(inner).png().toBuffer();
         image = sharp(part).removeAlpha().resize(t.w, t.h, { fit: 'cover' });
       } else {
-        const part = await sharp(cut, px).extract(box).png().toBuffer();
+        const part = await sharp(own, px).extract(box).png().toBuffer();
         const object = await sharp(part).resize(Math.round(t.w * FILL), Math.round(t.h * FILL), { fit: 'inside' }).png().toBuffer();
         image = sharp({ create: { width: t.w, height: t.h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: object, gravity: 'centre' }]);
         image = sharp(await image.png().toBuffer());
