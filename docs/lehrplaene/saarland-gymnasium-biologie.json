@@ -549,8 +549,9 @@
                 "de": "Hormonelle Stressreaktion und Entspannungstechniken.",
                 "en": "Hormonal stress response and relaxation techniques."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "stress-hormone"
+              ]
             },
             {
               "code": "F.5",
@@ -1524,8 +1525,9 @@
                 "de": "Im Leistungskurs zusätzlich: vegetatives Nervensystem, Hormone und Stress. Im Grundkurs fakultativ: vegetatives Nervensystem.",
                 "en": "Advanced course also: autonomic nervous system, hormones and stress. Optional in the basic course: autonomic nervous system."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "stress-hormone"
+              ]
             }
           ]
         }

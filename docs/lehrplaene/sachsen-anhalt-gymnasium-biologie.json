@@ -475,7 +475,8 @@
                 "en": "Regulation in humans, diabetes, nerves and hormones, avoiding stress."
               },
               "simulations": [
-                "blutzucker"
+                "blutzucker",
+                "stress-hormone"
               ]
             }
           ]
@@ -843,7 +844,8 @@
               },
               "simulations": [
                 "verhalten",
-                "gehirn-lernen"
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             }
           ]

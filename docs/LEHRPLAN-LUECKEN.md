@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **199 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **193 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (177)
+## Biologie (171)
 
 ### Baden-Württemberg · Gymnasium (9)
 
@@ -413,7 +413,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Q2.2 | Spannungsfeld Evolutionstheorie (nicht verbindlich) | Ethische Fragen und Verhältnis von Wissenschaft und Religion. Im Leistungskurs zusätzlich: Missbrauch der Evolutionstheorie. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
-### Mecklenburg-Vorpommern · Gymnasium (21)
+### Mecklenburg-Vorpommern · Gymnasium (20)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -433,13 +433,12 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | Z.2 | Zytologie › Biomembran | Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide. |
 | 11/12 | S.2 | Stoffwechselphysiologie › Fotosynthese | Chloroplast, lichtabhängige Reaktion und Calvin-Zyklus. Im Leistungskurs zusätzlich: Pigmente, Absorptionsspektren und C4-Pflanzen. |
 | 11/12 | N.1 | Neurophysiologie › Grundlagen der Neurophysiologie | Reiz, Sinneszelle und Bau der Nervenzelle. Im Leistungskurs zusätzlich: Reizarten, Myelin und Codierung. |
-| 11/12 | N.4 | Neurophysiologie › Zentrales Nervensystem und Hormone | Im Leistungskurs zusätzlich: neurodegenerative Erkrankungen, Hormondrüsen, Hormonwirkung und Verschränkung mit dem Nervensystem. |
 | 11/12 | G.4 | Genetik › Krebs | Im Leistungskurs zusätzlich: Entstehung von Krebs, Onkogene und Therapieansätze. |
 | 11/12 | G.6 | Genetik › Mutation, Modifikation und Humangenetik | Reaktionsnorm, Mutationsarten, Erbkrankheiten und pränatale Diagnostik. Im Leistungskurs zusätzlich: Chromosomen- und Genommutationen. |
 | 11/12 | G.8 | Genetik › CRISPR-Cas | Im Leistungskurs zusätzlich: Grundprinzip, Chancen und Risiken der Genschere. |
 | 11/12 | E.1 | Evolution › Entstehung von Leben | Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen. |
 
-### Niedersachsen · Gymnasium (16)
+### Niedersachsen · Gymnasium (15)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -458,21 +457,19 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | QP2.3 | Vielfalt des Lebens › Mutationen und Gendiagnostik | Genmutationen, Stammbäume, Gentests, Beratung und Gentherapie. |
 | 12/13 | QP2.4 | Vielfalt des Lebens › Krebs | Fehlgesteuerter Zellzyklus, Krebsgene und personalisierte Medizin. |
 | 12/13 | QP3.2 | Lebewesen in ihrer Umwelt › Populationswachstum | Exponentielles und logistisches Wachstum, r- und K-Strategien. |
-| 12/13 | QP4.2 | Informationsverarbeitung in Lebewesen › Neuronale und hormonelle Information | Wirkung von Peptid- und Steroidhormonen und ihre Verknüpfung mit dem Nervensystem. |
 
-### Nordrhein-Westfalen · Gymnasium (7)
+### Nordrhein-Westfalen · Gymnasium (6)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | IF1.3 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Züchtung und Nutztierhaltung | Wild- und Nutztiere vergleichen, Haltungsformen und Tierschutz bewerten. |
 | 5/6 | IF1.4 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Bau der Samenpflanzen und Fotosynthese | Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung. |
-| 7–10 | IF7.4 | Inhaltsfeld 7: Mensch und Gesundheit › Drogen und Stress | Wirkungen von Suchtmitteln und Reaktionen des Körpers auf Stress. |
 | 11 | EF.4 | Inhaltsfeld Zellbiologie › Stoffgruppen | Kohlenhydrate, Lipide und Proteine. |
 | 12/13 | Q.2.3 | Inhaltsfeld Stoffwechselphysiologie › Primär- und Sekundärreaktionen | Zusammenhang der Reaktionen und Calvin-Zyklus. Im Leistungskurs zusätzlich: Modell der Lichtreaktionen und C4-Pflanzen. |
 | 12/13 | Q.4.3 | Inhaltsfeld Genetik und Evolution › Genetik menschlicher Erkrankungen | Stammbäume, Gentest, Beratung und Gentherapie. |
 | 12/13 | Q.4.4 | Inhaltsfeld Genetik und Evolution › Krebs | Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin. |
 
-### Rheinland-Pfalz · Gymnasium (8)
+### Rheinland-Pfalz · Gymnasium (7)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -483,9 +480,8 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LT2.W | Leitthema 2: Genetische Grundlagen des Lebens › Wahlpflichtbausteine zur Genetik | Zwei werden gewählt: Meilensteine, Züchtung, Gene und Umwelt, Entwicklung, Altern, Geschlecht, Fortpflanzung, Reproduktionsmedizin, Immunbiologie, Allergien, Diagnostik. |
 | 12/13 | LT3.W | Leitthema 3: Entstehung und Entwicklung des Lebens › Wahlpflichtbausteine zur Evolution | Zwei werden gewählt: Entstehung des Lebens, Erdgeschichte, Landgang, Fossilien, Evo-Devo, Phylogenetik, Experimente, angewandte Evolution, Theoriegeschichte, Tarnen und Warnen. |
 | 12/13 | LT4.W | Leitthema 4: Lebewesen in ihrer Umwelt › Wahlpflichtbausteine zur Ökologie | Zwei werden gewählt, etwa extreme Standorte, Landwirtschaft, Neobiota, Rohstoffe, Ökosysteme, Kommunikation, Bionik, Mikrobiom, Waldschäden, Tierhaltung, Stadtökologie. |
-| 12/13 | LT5.W | Leitthema 5: Informationsverarbeitung in Lebewesen › Wahlpflichtbausteine zur Informationsverarbeitung | Zwei werden gewählt: Evolution, Stress, Emotionen, Schmerz, Sucht, Erkrankungen, Chronobiologie, Pflanzen und Einzeller, Sinnesleistungen, Sprache, Neuroethik, Psychoneuroimmunologie, Verhaltensforschung. |
 
-### Saarland · Gymnasium (26)
+### Saarland · Gymnasium (24)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -500,7 +496,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7 | I.1 | Insekten › Körperbau der Insekten | Gemeinsame Merkmale der artenreichsten Tiergruppe. |
 | 8 | F.1 | Fitness und Gesundheit › Fitnesstraining aus biologischer Sicht | Ausdauer- und Krafttraining, Sauerstoffversorgung der Muskeln, Muskelsucht und Doping. |
 | 8 | F.2 | Fitness und Gesundheit › Ernährung und Fitness | Zusammenhang von Sport, Ernährung und Gesundheit. |
-| 8 | F.4 | Fitness und Gesundheit › Stress und Entspannung (fakultativ) | Hormonelle Stressreaktion und Entspannungstechniken. |
 | 8 | M.1 | Das Meer beginnt hier › Bedeutung der Meere | Verbindung des Menschen zum Meer und das größte zusammenhängende Ökosystem. |
 | 8 | M.2 | Das Meer beginnt hier › Marine Ökosysteme | Vielfalt und Vernetzung mariner Lebensräume an Beispielen. |
 | 8 | M.3 | Das Meer beginnt hier › Meere in Gefahr | Belastungen der Meere und Schutzmöglichkeiten. |
@@ -514,7 +509,6 @@ Alle Lernbereiche haben eine Simulation.
 | 11 | Z.4 | Zytologie – Lebewesen bestehen aus Zellen › Stammzellen | Möglichkeiten und ethische Fragen der Stammzellforschung. |
 | 12 | G.4 | Genetik › Mutationen | Äußere Einflüsse und Arten der Genveränderung. Im Leistungskurs zusätzlich: unterschiedliche Folgen. |
 | 12 | S.4 | Stoffwechsel › Fotosynthese: Blatt und Reaktionen | Blatt und Chloroplast, Pigmente, Primär- und Sekundärreaktionen. Im Leistungskurs zusätzlich: räumlich getrennte CO₂-Fixierung. |
-| 13 | Inf.5 | Informationsverarbeitung in Lebewesen › Nerven- und Hormonsystem | Im Leistungskurs zusätzlich: vegetatives Nervensystem, Hormone und Stress. Im Grundkurs fakultativ: vegetatives Nervensystem. |
 
 ### Sachsen-Anhalt · Gymnasium (13)
 

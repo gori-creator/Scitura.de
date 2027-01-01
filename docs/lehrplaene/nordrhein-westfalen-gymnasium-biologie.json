@@ -489,8 +489,9 @@
                 "de": "Wirkungen von Suchtmitteln und Reaktionen des Körpers auf Stress.",
                 "en": "Effects of addictive substances and the body’s response to stress."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "stress-hormone"
+              ]
             }
           ]
         },
@@ -704,7 +705,8 @@
                 "en": "Advanced course also: hormone action and interplay with nerves, cellular basis of learning and disorders of the nervous system."
               },
               "simulations": [
-                "gehirn-lernen"
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             }
           ]

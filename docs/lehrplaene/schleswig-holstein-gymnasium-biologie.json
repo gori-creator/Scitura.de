@@ -741,7 +741,8 @@
                 "en": "Receptor potential, hormone action, neuronal plasticity, disorders and methods."
               },
               "simulations": [
-                "gehirn-lernen"
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             }
           ]

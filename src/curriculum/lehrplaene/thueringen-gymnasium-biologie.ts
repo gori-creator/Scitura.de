@@ -382,7 +382,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.2.4",
               title: L("Hormone, Stress und Reizbarkeit bei Pflanzen (eA)", "Hormones, stress and plant responses (advanced)"),
               summary: L("Nur erhöhtes Niveau: Hormonwirkung, Blutzucker, Stressreaktion, Tropismen und Abwehrstoffe.", "Advanced only: hormone action, blood sugar, stress response, tropisms and plant defences."),
-              simulations: ["blutzucker"],
+              simulations: ["blutzucker", "stress-hormone"],
             },
           ],
         },

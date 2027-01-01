@@ -259,6 +259,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "F.4",
               title: L("Stress und Entspannung (fakultativ)", "Stress and relaxation (optional)"),
               summary: L("Hormonelle Stressreaktion und Entspannungstechniken.", "Hormonal stress response and relaxation techniques."),
+              simulations: ["stress-hormone"],
             },
             {
               code: "F.5",
@@ -700,6 +701,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Inf.5",
               title: L("Nerven- und Hormonsystem", "Nervous and hormonal system"),
               summary: L("Im Leistungskurs zusätzlich: vegetatives Nervensystem, Hormone und Stress. Im Grundkurs fakultativ: vegetatives Nervensystem.", "Advanced course also: autonomic nervous system, hormones and stress. Optional in the basic course: autonomic nervous system."),
+              simulations: ["stress-hormone"],
             },
           ],
         },

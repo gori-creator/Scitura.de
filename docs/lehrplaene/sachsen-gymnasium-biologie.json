@@ -607,7 +607,8 @@
                 "en": "Brain, spinal cord, peripheral and autonomic system, reflexes, sleep and stress."
               },
               "simulations": [
-                "gehirn-lernen"
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             },
             {
@@ -648,7 +649,8 @@
                 "en": "Endocrine glands, mode of action, feedback loop, interplay with the nervous system and diabetes."
               },
               "simulations": [
-                "blutzucker"
+                "blutzucker",
+                "stress-hormone"
               ]
             }
           ]
@@ -718,8 +720,9 @@
             "de": "Wahlthemen zu Stressbewältigung, Sinneswahrnehmung und Erster Hilfe.",
             "en": "Options on coping with stress, sensory perception and first aid."
           },
-          "simulations": [],
-          "luecke": "Wahlthemen Gesundheit"
+          "simulations": [
+            "stress-hormone"
+          ]
         }
       ]
     },
@@ -1577,7 +1580,8 @@
                 "en": "Advanced course only: neuronal plasticity, methods such as EEG, interplay of hormones and nerves."
               },
               "simulations": [
-                "gehirn-lernen"
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             }
           ]

@@ -480,6 +480,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP4.2",
               title: L("Neuronale und hormonelle Information", "Neural and hormonal information"),
               summary: L("Wirkung von Peptid- und Steroidhormonen und ihre Verknüpfung mit dem Nervensystem.", "Action of peptide and steroid hormones and their link with the nervous system."),
+              simulations: ["stress-hormone"],
             },
             {
               code: "QP4.3",

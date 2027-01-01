@@ -794,7 +794,8 @@
                 "en": "Excitatory and neuromuscular synapse, effects of substances. Advanced course also: summation, hormone action, second messengers."
               },
               "simulations": [
-                "synapse"
+                "synapse",
+                "stress-hormone"
               ]
             },
             {
@@ -821,8 +822,9 @@
                 "de": "Zwei werden gewählt: Evolution, Stress, Emotionen, Schmerz, Sucht, Erkrankungen, Chronobiologie, Pflanzen und Einzeller, Sinnesleistungen, Sprache, Neuroethik, Psychoneuroimmunologie, Verhaltensforschung.",
                 "en": "Two are chosen: evolution, stress, emotions, pain, addiction, diseases, chronobiology, plants and protists, special senses, language, neuroethics, psychoneuroimmunology, behavioural research."
               },
-              "simulations": [],
-              "luecke": "Wahlbausteine Neurobiologie"
+              "simulations": [
+                "stress-hormone"
+              ]
             },
             {
               "code": "LT5.M",

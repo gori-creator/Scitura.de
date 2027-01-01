@@ -519,7 +519,8 @@
               },
               "simulations": [
                 "blutzucker",
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stress-hormone"
               ]
             }
           ]
@@ -790,7 +791,8 @@
                 "en": "Receptor potential and sensory cells, hormone action, learning, neurological diseases and imaging methods."
               },
               "simulations": [
-                "gehirn-lernen"
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             }
           ]

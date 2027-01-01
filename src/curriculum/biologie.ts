@@ -263,6 +263,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('hormone', L('Hormone', 'Hormones'), [
+          // Nr. 37
+          {
+            id: 'stress-hormone',
+            status: 'ready',
+            slug: L('hormone-und-stress', 'hormones-and-stress'),
+            title: L('Hormone und Stress', 'Hormones and stress'),
+            summary: L(
+              'Verfolge, wie Nerven und Hormone den Körper bei Stress in Alarm versetzen. Mit Adrenalin und Cortisol im Blut, sechs Organen, passenden Empfängern, der Bremse im Regelkreis und Aufgaben.',
+              'Follow how nerves and hormones put the body on alert during stress. With adrenaline and cortisol in the blood, six organs, matching receptors, the brake in the control loop and tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Stress', 'Stressreaktion', 'Hormon', 'Adrenalin', 'Cortisol', 'CRH', 'ACTH', 'Nebenniere', 'Nebennierenmark', 'Nebennierenrinde', 'Hypothalamus', 'Hypophyse', 'Sympathikus', 'Parasympathikus', 'vegetatives Nervensystem', 'negative Rückkopplung', 'Regelkreis', 'Rezeptor', 'Zielzelle', 'Tagesrhythmus', 'Halbwertszeit'],
+              ['stress', 'stress response', 'hormone', 'adrenaline', 'cortisol', 'CRH', 'ACTH', 'adrenal gland', 'adrenal medulla', 'adrenal cortex', 'hypothalamus', 'pituitary gland', 'sympathetic nervous system', 'parasympathetic nervous system', 'autonomic nervous system', 'negative feedback', 'control loop', 'receptor', 'target cell', 'daily rhythm', 'half-life'],
+            ),
+          },
           // Nr. 18
           {
             id: 'blutzucker',

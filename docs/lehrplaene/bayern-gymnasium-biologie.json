@@ -441,7 +441,8 @@
                 "en": "How hormones act, blood sugar control and diabetes, the stress response, comparison with the nervous system."
               },
               "simulations": [
-                "blutzucker"
+                "blutzucker",
+                "stress-hormone"
               ]
             }
           ]
@@ -1062,7 +1063,8 @@
                 "en": "Neural plasticity, recording methods, diseases, stress axes and cortisol, transduction in the eye and visual phenomena."
               },
               "simulations": [
-                "gehirn-lernen"
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             }
           ]

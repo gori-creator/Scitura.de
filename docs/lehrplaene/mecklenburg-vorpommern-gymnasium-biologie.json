@@ -1207,8 +1207,9 @@
                 "de": "Im Leistungskurs zusätzlich: neurodegenerative Erkrankungen, Hormondrüsen, Hormonwirkung und Verschränkung mit dem Nervensystem.",
                 "en": "Advanced course also: neurodegenerative diseases, endocrine glands, hormone action and links with the nervous system."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "stress-hormone"
+              ]
             }
           ]
         },

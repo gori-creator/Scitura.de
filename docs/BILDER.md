@@ -9089,3 +9089,15 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Bil
 | `gehirn-lernen` | `luftballon` | `src/assets/sims/gehirn-lernen/luftballon.webp` (aus `ladungen-coulomb/luftballon.webp`) | 240 × 300 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
 | `gehirn-lernen` | `trompete` | `src/assets/sims/gehirn-lernen/trompete.webp` (aus `rotationskoerper/trompete.webp`) | 360 × 125 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
 | `gehirn-lernen` | `vogelfeder` | `src/assets/sims/gehirn-lernen/vogelfeder.webp` (aus `kleine-schritte/vogelfeder.webp`) | 360 × 135 | Kachel der Tätigkeit, Übungsaufgaben | Name als Text |
+
+## Biologie: Hormone und Stress (`stress-hormone`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. `koerper` ist ein Ausschnitt ohne Beine. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 231.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `stress-hormone` | `basketball` | `src/assets/sims/stress-hormone/basketball.webp` (aus `parameterkurven/basketball.webp`) | 249 × 249 | Auslöser, Übungsaufgaben | Name als Text |
+| `stress-hormone` | `hund` | `src/assets/sims/stress-hormone/hund.webp` (aus `wissensbasis/hund.webp`) | 384 × 384 | Auslöser, Übungsaufgaben | Name als Text |
+| `stress-hormone` | `koerper` | `src/assets/sims/stress-hormone/koerper.webp` (aus `herz-kreislauf/koerper.webp`) | 432 × 630 | Zwei Wege, Organe, Bremse | Name als Text |
+| `stress-hormone` | `mikrofon` | `src/assets/sims/stress-hormone/mikrofon.webp` (aus `parameterkurven/mikrofon.webp`) | 384 × 384 | Auslöser, Übungsaufgaben | Name als Text |
+| `stress-hormone` | `schluessel` | `src/assets/sims/stress-hormone/schluessel.webp` (aus `synchronisation/schluessel.webp`) | 100 × 300 | Übungsaufgabe Empfänger | Name als Text |

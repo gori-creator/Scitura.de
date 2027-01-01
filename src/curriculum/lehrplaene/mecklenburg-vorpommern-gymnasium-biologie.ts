@@ -562,6 +562,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "N.4",
               title: L("Zentrales Nervensystem und Hormone", "Central nervous system and hormones"),
               summary: L("Im Leistungskurs zusätzlich: neurodegenerative Erkrankungen, Hormondrüsen, Hormonwirkung und Verschränkung mit dem Nervensystem.", "Advanced course also: neurodegenerative diseases, endocrine glands, hormone action and links with the nervous system."),
+              simulations: ["stress-hormone"],
             },
           ],
         },

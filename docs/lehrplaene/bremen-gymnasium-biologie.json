@@ -848,7 +848,8 @@
               },
               "simulations": [
                 "blutzucker",
-                "gehirn-lernen"
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             }
           ]

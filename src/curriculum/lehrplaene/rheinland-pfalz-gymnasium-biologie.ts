@@ -359,7 +359,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT5.2",
               title: L("Neuronale und hormonelle Kommunikation: Synapse und Hormone", "Neural and hormonal communication: synapses and hormones"),
               summary: L("Erregende und neuromuskuläre Synapse und Stoffwirkungen. Im Leistungsfach zusätzlich: Summation, Hormonwirkung, Second Messenger.", "Excitatory and neuromuscular synapse, effects of substances. Advanced course also: summation, hormone action, second messengers."),
-              simulations: ["synapse"],
+              simulations: ["synapse", "stress-hormone"],
             },
             {
               code: "LT5.3",
@@ -371,6 +371,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT5.W",
               title: L("Wahlpflichtbausteine zur Informationsverarbeitung", "Elective modules on information processing"),
               summary: L("Zwei werden gewählt: Evolution, Stress, Emotionen, Schmerz, Sucht, Erkrankungen, Chronobiologie, Pflanzen und Einzeller, Sinnesleistungen, Sprache, Neuroethik, Psychoneuroimmunologie, Verhaltensforschung.", "Two are chosen: evolution, stress, emotions, pain, addiction, diseases, chronobiology, plants and protists, special senses, language, neuroethics, psychoneuroimmunology, behavioural research."),
+              simulations: ["stress-hormone"],
             },
             {
               code: "LT5.M",

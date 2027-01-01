@@ -196,7 +196,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.4.2",
               title: L("Informationssysteme: Hormone, Blutzucker und Stress", "Information systems: hormones, blood sugar and stress"),
               summary: L("Hormone als Botenstoffe, Regelung des Blutzuckers, Diabetes sowie Stressreaktion und Stressbewältigung.", "Hormones as messengers, blood sugar regulation, diabetes, the stress response and coping with stress."),
-              simulations: ["blutzucker"],
+              simulations: ["blutzucker", "stress-hormone"],
             },
             {
               code: "3.2.2.4.3",
@@ -409,7 +409,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           code: "3.5.4.2",
           title: L("Hormonsystem (nur Leistungsfach)", "Hormone system (advanced course only)"),
           summary: L("Hormonelle Regelung des Stoffwechsels und Wirkung über Rezeptoren in Membran oder Zellplasma.", "Hormonal control of metabolism and action via membrane or cytoplasmic receptors."),
-          simulations: ["blutzucker"],
+          simulations: ["blutzucker", "stress-hormone"],
         },
         {
           code: "3.5.4.3",

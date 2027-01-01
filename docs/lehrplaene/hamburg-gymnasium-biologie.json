@@ -344,7 +344,8 @@
               "simulations": [
                 "auge",
                 "blutzucker",
-                "zyklus"
+                "zyklus",
+                "stress-hormone"
               ]
             },
             {
@@ -632,7 +633,8 @@
                 "en": "Advanced level only: sensory cells, receptor potential, hormone action, disorders, cellular learning and investigation methods."
               },
               "simulations": [
-                "gehirn-lernen"
+                "gehirn-lernen",
+                "stress-hormone"
               ]
             }
           ]

@@ -1047,8 +1047,9 @@
                 "de": "Wirkung von Peptid- und Steroidhormonen und ihre Verknüpfung mit dem Nervensystem.",
                 "en": "Action of peptide and steroid hormones and their link with the nervous system."
               },
-              "simulations": [],
-              "luecke": "Hormone und Stress"
+              "simulations": [
+                "stress-hormone"
+              ]
             },
             {
               "code": "QP4.3",

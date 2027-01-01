@@ -412,7 +412,8 @@
                 "en": "Hormones as messengers, blood sugar regulation, diabetes, the stress response and coping with stress."
               },
               "simulations": [
-                "blutzucker"
+                "blutzucker",
+                "stress-hormone"
               ]
             },
             {
@@ -877,7 +878,8 @@
             "en": "Hormonal control of metabolism and action via membrane or cytoplasmic receptors."
           },
           "simulations": [
-            "blutzucker"
+            "blutzucker",
+            "stress-hormone"
           ]
         },
         {

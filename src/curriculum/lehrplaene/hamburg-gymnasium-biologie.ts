@@ -166,7 +166,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1",
               title: L("Sinne und Hormone", "Senses and hormones"),
               summary: L("Reizarten und ein Sinnesorgan, etwa das Auge; hormonelle Steuerung, z. B. Blutzucker oder Zyklus. Optional: Nervensystem und Reflexe.", "Types of stimuli and one sense organ such as the eye; hormonal control, e.g. blood sugar or the cycle. Optional: nervous system and reflexes."),
-              simulations: ["auge", "blutzucker", "zyklus"],
+              simulations: ["auge", "blutzucker", "zyklus", "stress-hormone"],
             },
             {
               code: "3.2.2",
@@ -298,7 +298,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.3",
               title: L("Sinne, Hormone und Plastizität (erhöhtes Niveau)", "Senses, hormones and plasticity (advanced level)"),
               summary: L("Nur erhöhtes Niveau: Sinneszellen, Rezeptorpotenzial, Hormonwirkung, Störungen, zelluläres Lernen und Untersuchungsverfahren.", "Advanced level only: sensory cells, receptor potential, hormone action, disorders, cellular learning and investigation methods."),
-              simulations: ["gehirn-lernen"],
+              simulations: ["gehirn-lernen", "stress-hormone"],
             },
           ],
         },

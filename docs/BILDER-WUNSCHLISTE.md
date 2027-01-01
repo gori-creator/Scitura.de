@@ -11789,6 +11789,12 @@ Zweig `bilder/r230-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gehirn-lernen.
 
 **Titelbild** `gehirn-lernen.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a realistic anatomical model of a human brain in side view on a wooden desk, next to an open book, blank flash cards and a wooden ruler, warm daylight, no people, no text
 
+## Runde 231 · Biologie: Bilder für `stress-hormone` · offen (01.01.2027)
+
+Zweig `bilder/r231-<lauf>`, Steckbrief `docs/biologie/steckbriefe/stress-hormone.md`. Nur das Titelbild fehlt. Drüsen, Organe, Zellen und Blutgefäß zeichnet die Simulation selbst, weil sie sich mit den Reglern ändern.
+
+**Titelbild** `stress-hormone.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a microphone on a small lectern in a bright classroom, next to it a realistic anatomical model of two kidneys with adrenal glands and a stopwatch, warm daylight, no people, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.
