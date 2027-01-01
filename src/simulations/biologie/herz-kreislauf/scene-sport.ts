@@ -119,6 +119,20 @@ export function drawSport(v: PanelView, r: Rect, s: SportState): void {
     label(v, val, vals.x + vals.w - inner - 58, y, { size: 19, weight: 750, align: 'right' });
   });
 
+  // Pulsuhr zwischen Bezeichnungen und Werten, nur wenn dort Platz ist
+  const watch = v.image('watch');
+  if (watch && !f.narrow) {
+    const left = vals.x + inner + Math.max(...rows.map(([name]) => measure(v, name, 14))) + 14;
+    const right = vals.x + vals.w - inner - 58 - 112;
+    const h = Math.min(right - left, 3 * rh - 4, 92);
+    if (h >= 44) {
+      // Ausschnitt mit der Uhr aus dem Foto 384 × 384
+      const u = watch.width / 384;
+      const w = (h * 236) / 353;
+      g.drawImage(watch, 74 * u, 16 * u, 236 * u, 353 * u, (left + right - w) / 2, ry + (3 * rh - h) / 2, w, h);
+    }
+  }
+
   // Verteilung
   card(v, bars, v.th.series[3]!);
   clipTo(v, bars, () => {
@@ -151,6 +165,21 @@ export function drawSport(v: PanelView, r: Rect, s: SportState): void {
       g.stroke();
       label(v, v.fmt.num(L.organs[o], 1), Math.max(bx + w, rx) + 6, y, { size: 13, weight: 650 });
     });
+    // Foto rechts neben den kurzen Balken (alle außer den Muskeln in der ersten Zeile)
+    const bike = v.image('ergometer');
+    if (bike) {
+      const longest = Math.max(...ORGANS.slice(1).map((o) => Math.max(L.organs[o], R0.organs[o])));
+      const left = bx + (v.hide ? 24 : (longest / 14) * room + 48);
+      const right = bars.x + bars.w - inner;
+      const top = yb + h + 4;
+      const size = Math.min(right - left, bars.y + bars.h - note - top - 18, 170);
+      if (size >= 60) {
+        const x = right - size - Math.min(30, (right - left - size) / 2);
+        g.drawImage(bike, x, top, size, size);
+        const cap = v.tr('phErgo');
+        label(v, cap, x + size / 2, top + size + 9, { size: fit(v, cap, 12, size + 30), align: 'center', color: v.th.muted });
+      }
+    }
     paragraph(v, v.tr(v.hide ? 'oHidden' : f.narrow ? 'oNoteLong' : 'oNote'), bars.x + inner, bars.y + bars.h - note + 1, bars.w - 2 * inner, { size: 12, color: v.th.muted, maxH: note - 5, lineHeight: 15 });
   });
 }

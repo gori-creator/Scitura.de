@@ -102,6 +102,7 @@ const TEXTS = {
 
   // Gewächshaus
   wTitle: ['Trüber Wintertag: Was stellst du ein?', 'Dull winter day: what do you set?'],
+  phHouse: ['Gewächshaus mit Tomatenpflanzen', 'Greenhouse with tomato plants'],
   wShort: ['Trüber Wintertag', 'Dull winter day'],
   bHead: ['Überschuss: {n} Punkte', 'Surplus: {n} points'],
   bHeadHidden: ['Lohnt sich die Einstellung?', 'Is this setting worth it?'],

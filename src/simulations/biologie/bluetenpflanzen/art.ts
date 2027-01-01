@@ -1,6 +1,6 @@
 /** Gezeichnete Pflanzen und Tiere: Kirschblüte, Biene, Pollen, Kirsche, Keimling. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import type { PanelView } from '../../../sim-core/bio';
+import { fit, label, type PanelView } from '../../../sim-core/bio';
 import { drawSphere, mixColor } from '../../../sim-core/chem';
 import type { PartId } from './model';
 
@@ -550,6 +550,30 @@ export function drop(g: G, x: number, y: number, r: number, color: string): void
 }
 
 /** Schild mit Text (Pille) */
+/**
+ * Foto auf einer kleinen Karte mit Bildunterschrift. `crop` ist der Ausschnitt mit dem
+ * Motiv (x0, y0, x1, y1 als Anteile). Ohne Foto erscheint nichts, die Zeichnung genügt.
+ */
+export function photoCard(v: PanelView, key: string, r: Rect, caption: string, crop: readonly [number, number, number, number]): void {
+  const img = v.image(key);
+  if (!img || r.w < 80 || r.h < 70) return;
+  const g = v.g;
+  roundRect(g, r.x, r.y, r.w, r.h, 10);
+  g.fillStyle = withAlpha(v.th.dark ? '#0f1620' : '#ffffff', 0.88);
+  g.fill();
+  g.strokeStyle = withAlpha(v.th.muted, 0.35);
+  g.lineWidth = 1.2;
+  g.stroke();
+  const sx = crop[0] * img.width;
+  const sy = crop[1] * img.height;
+  const sw = (crop[2] - crop[0]) * img.width;
+  const sh = (crop[3] - crop[1]) * img.height;
+  const room = r.h - 26;
+  const k = Math.min((r.w - 12) / sw, room / sh);
+  g.drawImage(img, sx, sy, sw, sh, r.x + (r.w - sw * k) / 2, r.y + 6 + (room - sh * k) / 2, sw * k, sh * k);
+  label(v, caption, r.x + r.w / 2, r.y + r.h - 10, { size: fit(v, caption, 11.5, r.w - 8), align: 'center', color: v.th.muted });
+}
+
 export function pill(v: PanelView, r: Rect, fill: string, border?: string): void {
   roundRect(v.g, r.x, r.y, r.w, r.h, r.h / 2);
   v.g.fillStyle = fill;

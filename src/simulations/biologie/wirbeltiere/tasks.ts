@@ -1,6 +1,6 @@
 /** Übungsaufgaben „Wirbeltierklassen“: sieben Arten je Niveau. */
 import { L, mix, num, pick, taskMaker, type BiText, type Level } from '../../../sim-core/bio';
-import { ANIMALS, CLASS_OF, CLASSES, type Animal, type Cls } from './model';
+import { ANIMALS, CLASS_OF, CLASSES, EXTRA, type Animal, type AnyAnimal, type Cls } from './model';
 import { ANIMAL_NAMES, CLASS_NAMES } from './names';
 
 export type TaskKind = 'klasse' | 'haut' | 'atmung' | 'junge' | 'temperatur' | 'aussage' | 'fremder' | 'steckbrief' | 'begruenden' | 'frosch' | 'ueberleben' | 'energie' | 'unterschied' | 'land';
@@ -8,7 +8,7 @@ export const KINDS: Record<Level, readonly TaskKind[]> = {
   grund: ['klasse', 'haut', 'temperatur', 'atmung', 'fremder', 'junge', 'aussage'],
   erhoeht: ['begruenden', 'ueberleben', 'steckbrief', 'frosch', 'unterschied', 'land', 'energie'],
 };
-export type TaskFigure = { pics: readonly Animal[] };
+export type TaskFigure = { pics: readonly AnyAnimal[] };
 
 interface Pair {
   q: BiText;
@@ -80,7 +80,7 @@ const ENERGY: readonly Pair[] = [
   { pic: 'zauneidechse', q: L('Warum liegt eine Eidechse morgens in der Sonne?', 'Why does a lizard lie in the sun in the morning?'), right: L('Sie wird dadurch warm und beweglich.', 'This makes it warm and agile.'), wrong: [L('Sie muss ihre Haut trocknen.', 'It has to dry its skin.'), L('Sie atmet so durch die Haut.', 'This is how it breathes through the skin.'), L('Sie kühlt ihren Körper.', 'It cools its body.')], why: L('Wechselwarme Tiere nehmen Wärme von außen auf. Die Sonne kann sie wärmer machen als die Luft.', 'Cold-blooded animals take up heat from outside. The sun can make them warmer than the air.') },
   { pic: 'amsel', q: L('Amseln sind auch im Winter aktiv, Eidechsen nicht. Warum?', 'Blackbirds are active in winter too, lizards are not. Why?'), right: L('Die Amsel hält ihre Körpertemperatur, die Eidechse nicht.', 'The blackbird keeps its body temperature, the lizard does not.'), wrong: [L('Die Amsel frisst im Winter nichts.', 'The blackbird eats nothing in winter.'), L('Eidechsen ziehen in den Süden.', 'Lizards migrate south.'), L('Die Eidechse hat ein zu dickes Fell.', 'The lizard’s fur is too thick.')], why: L('Eidechsen überwintern in Kältestarre. Die Amsel braucht dafür auch im Winter viel Futter.', 'Lizards spend the winter in cold torpor. In return the blackbird needs much food in winter too.') },
 ];
-const rep: Record<Cls, readonly Animal[]> = { f: ['forelle', 'hai'], a: ['grasfrosch'], r: ['zauneidechse'], v: ['amsel', 'pinguin', 'strauss'], s: ['hund', 'igel', 'fledermaus', 'delfin'] };
+const rep: Record<Cls, readonly AnyAnimal[]> = { f: ['forelle', 'hai'], a: ['grasfrosch'], r: ['zauneidechse', 'ringelnatter'], v: ['amsel', 'pinguin', 'strauss'], s: ['hund', 'igel', 'fledermaus', 'delfin'] };
 
 export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round, choice, numeric }) => {
   const others = (c: Cls): Cls[] => mix(r, CLASSES.filter((x) => x !== c)).slice(0, 3);
@@ -95,7 +95,8 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
   };
   switch (kind) {
     case 'klasse': {
-      const a = ANIMALS[(round * 5 + 5) % ANIMALS.length]!;
+      const pool = [...ANIMALS, ...EXTRA];
+      const a = pool[(round * 5 + 5) % pool.length]!;
       const c = CLASS_OF[a];
       return choice(L(`${ANIMAL_NAMES[a].de}: Zu welcher Klasse gehört dieses Tier?`, `${ANIMAL_NAMES[a].en}: which class does this animal belong to?`), CLASS_NAMES[c], others(c).map((x) => CLASS_NAMES[x]), L(`${ANIMAL_NAMES[a].de}: ${CLASS_NAMES[c].de}. Typisch: ${COVER[c].de}.`, `${ANIMAL_NAMES[a].en}: ${CLASS_NAMES[c].en.toLowerCase()}. Typical: ${COVER[c].en}.`), { a }, { pics: [a] });
     }

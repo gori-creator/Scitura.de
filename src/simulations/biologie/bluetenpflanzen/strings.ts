@@ -225,6 +225,12 @@ const TEXTS = {
   lblSea: ['Meer', 'sea'],
   lblSoil: ['neuer Platz', 'new spot'],
 
+  // Bildunterschriften
+  phTwig: ['Kirschzweig in Blüte', 'Cherry twig in blossom'],
+  phCherries: ['reife Süßkirschen', 'ripe sweet cherries'],
+  phHazel: ['Haselzweig', 'Hazel twig'],
+  phBeans: ['Bohnensamen', 'Bean seeds'],
+
   // Üben
   qSpot: ['gesucht', 'which?'],
   qOk: ['Richtig!', 'Correct!'],

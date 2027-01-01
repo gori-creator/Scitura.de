@@ -25,7 +25,7 @@ function drawTaskFigure(v: PanelView, r: Rect, f: TaskFigure): void {
 export default defineSimulation({
   id: 'evolution-mensch',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
-  images: { acker: 'aehre-emmer.webp', druck: 'buch.webp', netz: 'laptop.webp' },
+  images: { stein: 'steinwerkzeug.webp', faustkeil: 'faustkeil.webp', feuer: 'lagerfeuer.webp', speer: 'holzspeer.webp', kunst: 'hoehlenbild.webp', acker: 'aehre-emmer.webp', schrift: 'tontafel.webp', druck: 'buch.webp', netz: 'laptop.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'weg',
   params: [

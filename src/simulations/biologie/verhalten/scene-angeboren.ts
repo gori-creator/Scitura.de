@@ -52,7 +52,9 @@ export function drawDummy(v: PanelView, r: Rect, spot: Spot, probe: string): voi
   const rate = PECKS[spot] / 30;
   const t = v.still || v.hide || !seen ? 0 : Math.max(0, Math.sin(v.time * rate * Math.PI * 4)) ** 6;
   const x = Math.max(m.x + s * 0.5, at.x - s * 0.62);
-  chick(v, x + t * s * 0.1, yy + m.h * 0.1 - t * s * 0.1, s, { down: '#d9c9a2', spots: '#8d7a55', bill: '#4a3b2b', tilt: 0.55 });
+  const cx = x + t * s * 0.1;
+  const cb = yy + m.h * 0.1 - t * s * 0.1;
+  if (!photo(v, 'moewenkueken', { x: cx - s * 0.5, y: cb - s * 0.98, w: s, h: s })) chick(v, cx, cb, s, { down: '#d9c9a2', spots: '#8d7a55', bill: '#4a3b2b', tilt: 0.55 });
 
   card(v, b, v.th.series[0]!);
   const y1 = cardTitle(v, b, T(v, 'Schnabelhiebe in 30 Sekunden', 'Pecks in 30 seconds'), v.th.series[0]!);
@@ -111,7 +113,9 @@ export function drawImprint(v: PanelView, r: Rect, age: number, target: Target, 
     const go = !v.hide && i < k;
     // wer nicht folgt, bleibt sitzen
     const x = go ? tx - big * 0.55 - (i + 0.5) * s * 0.66 : m.x + m.w * (0.1 + i * 0.1);
-    chick(v, x, yy + (i % 2) * 5, s, { down: '#f0cf58', spots: '#8a6a2c', bill: '#c98b32', step: go && !v.still ? v.time * 11 + i * 2 : 0 });
+    const by = yy + (i % 2) * 5;
+    const hop = go && !v.still ? Math.abs(Math.sin(v.time * 9 + i)) * s * 0.05 : 0;
+    if (!photo(v, 'entenkueken', { x: x - s * 0.5, y: by - s * 0.97 - hop, w: s, h: s })) chick(v, x, by, s, { down: '#f0cf58', spots: '#8a6a2c', bill: '#c98b32', step: go && !v.still ? v.time * 11 + i * 2 : 0 });
   }
   const box: Rect = { x: tx - big / 2, y: yy - big, w: big, h: big };
   if (target === 'ball') {
@@ -155,7 +159,7 @@ export function drawImprint(v: PanelView, r: Rect, age: number, target: Target, 
 }
 
 /* ---------- Angeboren oder erlernt? ---------- */
-const PIC: Record<Case, string> = { spinne: 'spinne', hund: 'hund', ente: 'ente-weibchen', katze: 'katze', blaumeise: 'blaumeise', amsel: 'amsel', nuss: 'walnuss', biene: 'honigbiene' };
+const PIC: Record<Case, string> = { spinne: 'spinne', hund: 'hund', ente: 'ente-weibchen', katze: 'katze', blaumeise: 'blaumeise', amsel: 'amsel', nuss: 'eichhoernchen', biene: 'honigbiene' };
 export function drawOrigin(v: PanelView, r: Rect, i: number, zu: string): void {
   const g = v.g;
   const f = frame(r);

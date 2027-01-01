@@ -56,8 +56,8 @@ jobs:
         run: |
           node scripts/bildtests.mjs --erneuern
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'gori-creator'
+          git config user.email '210239397+gori-creator@users.noreply.github.com'
           git add -A tests/bildtests/referenz
           if git diff --cached --quiet; then
             echo 'Referenzbilder unverändert.'

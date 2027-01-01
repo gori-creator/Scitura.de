@@ -27,7 +27,7 @@ export default defineSimulation({
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
   animated: true,
   animatedIf: (v) => v.mode === 'igel' || v.mode === 'daemmung' || v.mode === 'wueste',
-  images: Object.fromEntries(['igel', 'zauneidechse', 'reh', 'storch', 'walnuss', 'pinguin', 'delfin', 'winterlandschaft', 'wueste'].map((k) => [k, `${k}.webp`])),
+  images: Object.fromEntries(['igel', 'zauneidechse', 'reh', 'storch', 'walnuss', 'pinguin', 'galapagospinguin', 'humboldtpinguin', 'magellanpinguin', 'koenigspinguin', 'igel-schlafend', 'eichhoernchen', 'dromedar', 'delfin', 'winterlandschaft', 'wueste'].map((k) => [k, `${k}.webp`])),
   params: [
     {
       key: 'mode',

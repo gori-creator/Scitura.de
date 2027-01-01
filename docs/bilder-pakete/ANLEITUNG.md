@@ -5,7 +5,7 @@ Für die Agenten-Sitzung, die Bilder erzeugt. Ziel: mit wenig Nutzung viele gute
 ## Ablauf je Paket
 
 1. Nur die Datei des Pakets lesen, z. B. `docs/bilder-pakete/P01.md`. Nicht `pakete.json`, nicht die Wunschliste, nicht den Code der Simulationen lesen.
-2. Neuer Zweig `bilder/p01` von `main` (Nummer des Pakets). Falls `sharp` fehlt: `npm ci`. Vor dem ersten Commit `git config user.name Codex` und `git config user.email codex@openai.com` setzen: keine erfundene Adresse, denn `irgendwas@users.noreply.github.com` ordnet GitHub einem fremden Konto zu.
+2. Neuer Zweig `bilder/p01` von `main` (Nummer des Pakets). Falls `sharp` fehlt: `npm ci`. Vor dem ersten Commit `git config user.name gori-creator` und `git config user.email 210239397+gori-creator@users.noreply.github.com` setzen und keine weiteren Namen in den Commit-Text schreiben. Keine erfundene Adresse, denn `irgendwas@users.noreply.github.com` ordnet GitHub einem fremden Konto zu.
 3. `node scripts/bilder-bogen.mjs --stand P01` zeigt, was noch fehlt. Nur das erzeugen.
 4. Je Abschnitt (`P01-A`, `P01-B` …) **genau ein** Bild mit dem eingebauten Bildwerkzeug erzeugen: Prompt unverändert, Format wie angegeben, mittlere Qualität, falls einstellbar. Nicht per Code zeichnen, keine Bilder aus dem Netz, keinen API-Schlüssel benutzen.
 5. Bogen schneiden: `node scripts/bilder-bogen.mjs P01-A <bilddatei>`. Das Skript stellt frei, skaliert und legt die Dateien unter `incoming/` ab.

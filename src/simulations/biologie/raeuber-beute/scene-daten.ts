@@ -23,6 +23,15 @@ export interface DataState {
 /** aufgeschlagenes Handelsbuch mit Zeilen */
 function ledger(v: PanelView, x: number, y: number, s: number): void {
   const g = v.g;
+  const img = v.image('ledger');
+  if (img) {
+    // Ausschnitt mit dem Buch aus dem Foto 384 × 384
+    const u = img.width / 384;
+    const w = 2.1 * s;
+    const h = (w * 254) / 353;
+    g.drawImage(img, 16 * u, 65 * u, 353 * u, 254 * u, x - w / 2, y - h / 2, w, h);
+    return;
+  }
   g.save();
   g.translate(x, y);
   g.scale(s, s);

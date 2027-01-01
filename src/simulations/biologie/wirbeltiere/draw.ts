@@ -650,7 +650,10 @@ export function clutch(v: PanelView, r: Rect, c: Cls): void {
       const big = Math.min(r.h * 0.72, r.w * 0.42);
       photo(v, 'igel', { x: X(0.03), y: Y(0.84) - big, w: big, h: big });
       const w = Math.min((r.w * 0.97 - big - 8) / 5.2, big * 0.36);
-      for (let i = 0; i < 5; i++) photo(v, 'igel', { x: X(0.03) + big + 4 + i * (w + 2), y: Y(0.84) - w + (i % 2) * 5 + 2, w, h: w });
+      for (let i = 0; i < 5; i++) {
+        const q: Rect = { x: X(0.03) + big + 4 + i * (w + 2), y: Y(0.84) - w + (i % 2) * 5 + 2, w, h: w };
+        if (!photo(v, 'igeljunge', q)) photo(v, 'igel', q);
+      }
     }
   });
 }
