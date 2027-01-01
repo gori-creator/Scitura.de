@@ -108,6 +108,8 @@ Schon versorgt und kein eigener Bau: Verhütung und Schwangerschaft (`zyklus`), 
 
 ### Welle 4
 
+Fertig gebaut: Nummern mit ✓.
+
 | Nr. | ID | Titel | Klasse | Länder | Kern der Simulation | Vorhandene Fotos |
 |---|---|---|---|---|---|---|
 | 40 ✓ | `insekten` | Insekten | 5–9 | 8 | Körperbau an der Biene, vollständige und unvollständige Verwandlung, Mundwerkzeuge, Atmung durch Tracheen, Bienenstaat | honigbiene, heuschrecke, schmetterling, raupe, marienkaefer, kaefer-eier, kaefer-larve |
