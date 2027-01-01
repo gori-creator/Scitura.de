@@ -351,14 +351,14 @@ export const mathematik: Subject = {
             slug: L('lgs-grafisch', 'linear-systems-graphically'),
             title: L('Lineare Gleichungssysteme grafisch lösen', 'Solving linear systems graphically'),
             summary: L(
-              'Zwei Gleichungen sind zwei Geraden. Ihr Schnittpunkt ist die Lösung, die du ablesen und durch Einsetzen prüfen kannst.',
-              'Two equations are two lines. Their point of intersection is the solution, which you can read off and check.',
+              'Zwei Gleichungen sind zwei Geraden. Ihr Schnittpunkt ist die Lösung, die du ablesen und durch Einsetzen prüfen kannst. Mit Rechnung Schritt für Schritt, einem Obsteinkauf, Auto und Fahrrad und Aufgaben.',
+              'Two equations are two lines. Their point of intersection is the solution, which you can read off and check. With step-by-step calculation, a fruit purchase, a car and a bike, and exercises.',
             ),
             grades: [8, 10],
             kmk: ['M-L3', 'M-K4', 'M-K3', 'M-K5'],
             keywords: L(
-              ['lineares Gleichungssystem', 'LGS', 'Schnittpunkt', 'grafisches Lösungsverfahren', 'Gerade', 'parallel', 'identisch', 'Lösungsmenge', 'Probe', 'Gleichsetzungsverfahren', 'Tarifvergleich'],
-              ['system of linear equations', 'simultaneous equations', 'intersection', 'graphical method', 'line', 'parallel', 'coincident', 'solution set', 'check', 'tariff comparison'],
+              ['lineares Gleichungssystem', 'LGS', 'Schnittpunkt', 'grafisches Lösungsverfahren', 'Gerade', 'parallel', 'identisch', 'Lösungsmenge', 'Probe', 'Gleichsetzungsverfahren', 'Einsetzungsverfahren', 'Additionsverfahren', 'Treffpunkt', 'Tarifvergleich'],
+              ['system of linear equations', 'simultaneous equations', 'intersection', 'graphical method', 'line', 'parallel', 'coincident', 'solution set', 'check', 'substitution', 'elimination', 'tariff comparison'],
             ),
           },
           {
