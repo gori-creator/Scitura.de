@@ -7,8 +7,9 @@ import { drawTile, type ImageKey } from './tiles';
 
 /** Kachel zur Aufgabe; breit steht sie unter der Abbildung, schmal unten, wenn Platz ist. */
 const TILES: Record<number, readonly ImageKey[]> = {
-  1: ['tastatur', 'drucker', 'headset', 'fuehler'],
-  2: ['prozessor', 'riegel', 'ssd', 'netzteil'],
+  // neutral: ein anderes Gerät würde verwirren, das gesuchte Bauteil die Lösung verraten
+  1: ['platine'],
+  2: ['laptop'],
   3: ['rechner', 'wasch', 'scanner', 'controller'],
   4: ['riegel', 'laptop'],
   5: ['schreibtisch', 'laptop', 'riegel'],

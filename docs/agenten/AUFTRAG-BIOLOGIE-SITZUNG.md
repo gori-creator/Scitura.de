@@ -37,7 +37,7 @@ Die Klassenstufen sind geschätzt und werden in Phase 3 geprüft.
 | 2 ✓ | `osmose` | Osmose: Wasser wandert durch die Membran | 9–12 | Konzentrationen einstellen; Zwiebelzelle (Plasmolyse) und rotes Blutkörperchen vergleichen |
 | 3 ✓ | `enzyme` | Enzyme | 9–12 | Schlüssel-Schloss-Modell; Temperatur, pH-Wert und Substratmenge; Hemmung als Vertiefung |
 | 4 ✓ | `fotosynthese-faktoren` | Fotosynthese: Licht, CO₂ und Temperatur | 7–12 | Messreihen, begrenzender Faktor, Lichtkompensationspunkt |
-| 5 | `herz-kreislauf` | Herz und Blutkreislauf | 5–10 | Herzzyklus mit Klappen und Druck, Körper- und Lungenkreislauf, Puls bei Belastung |
+| 5 ✓ | `herz-kreislauf` | Herz und Blutkreislauf | 5–10 | Herzzyklus mit Klappen und Druck, Körper- und Lungenkreislauf, Puls bei Belastung |
 | 6 ✓ | `mitose` | Mitose und Zellzyklus | 9–12 | Phasen Schritt für Schritt, Chromosomen zählen |
 | 7 ✓ | `meiose` | Meiose | 9–12 | Reduktions- und Äquationsteilung, Neukombination, Vergleich mit der Mitose |
 | 8 ✓ | `mendel` | Mendelsche Regeln | 9–12 | Kreuzungsschema, Zufall gegen erwartetes Verhältnis, dihybrid als Vertiefung |

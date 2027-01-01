@@ -112,6 +112,27 @@ export function drawBark(v: PanelView, r: Rect, soot: number): void {
   g.beginPath();
   g.rect(r.x, r.y, r.w, r.h);
   g.clip();
+  const light = v.image('barkLight');
+  const dim = v.image('barkDark');
+  if (light && dim) {
+    // Fotos der Rinde, Ausschnitt füllt den Stamm; dazwischen wird übergeblendet
+    const fill = (img: Photo) => {
+      const k = Math.max(r.w / img.width, r.h / img.height);
+      g.drawImage(img, r.x + (r.w - img.width * k) / 2, r.y + (r.h - img.height * k) / 2, img.width * k, img.height * k);
+    };
+    g.imageSmoothingQuality = 'high';
+    if (soot < 1) fill(light);
+    g.globalAlpha = Math.max(0, Math.min(1, soot));
+    if (soot > 0) fill(dim);
+    // die dunkle Rinde etwas aufhellen: dunkle Falter sind gut getarnt, bleiben aber zu finden
+    g.globalAlpha = 0.34 * Math.max(0, Math.min(1, soot));
+    g.fillStyle = '#9a8f86';
+    g.fillRect(r.x, r.y, r.w, r.h);
+    g.globalAlpha = 1;
+    trunkShade(g, r);
+    g.restore();
+    return;
+  }
   g.fillStyle = base;
   g.fillRect(r.x, r.y, r.w, r.h);
   const rnd = seededRandom(77);
@@ -152,8 +173,13 @@ export function drawBark(v: PanelView, r: Rect, soot: number): void {
       if (soot < 0.97) g.fill();
     }
   }
-  // Rundung des Stamms
   g.globalAlpha = 1;
+  trunkShade(g, r);
+  g.restore();
+}
+
+/** Rundung des Stamms: Ränder dunkler */
+function trunkShade(g: CanvasRenderingContext2D, r: Rect): void {
   const gr = g.createLinearGradient(r.x, 0, r.x + r.w, 0);
   gr.addColorStop(0, 'rgba(0,0,0,0.42)');
   gr.addColorStop(0.16, 'rgba(0,0,0,0.05)');
@@ -162,7 +188,6 @@ export function drawBark(v: PanelView, r: Rect, soot: number): void {
   gr.addColorStop(1, 'rgba(0,0,0,0.42)');
   g.fillStyle = gr;
   g.fillRect(r.x, r.y, r.w, r.h);
-  g.restore();
 }
 
 /** Kopf und Brust eines Grundfinken von der Seite, Blick nach rechts; `beak` 0…1 = Höhe des Schnabels */

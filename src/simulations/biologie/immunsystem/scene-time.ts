@@ -291,6 +291,9 @@ export function drawVaccine(v: PanelView, r: Rect, s: VaccineState): void {
     pic.w - 28,
   );
   col.passiv = cellColor(v, 'memory');
+  // Foto vom Impfbesteck rechts neben Überschrift und Legende, wenn dort Platz ist
+  const tray = v.image('vaccineTray');
+  if (tray && pic.w >= 340) g.drawImage(tray, pic.x + pic.w - 74, pic.y + 5, 68, 51);
   if (v.hide) veil(v, { x: a.left + 4, y: a.top, w: a.right - a.left - 4, h: a.bottom - a.top - 2 }, '');
   else {
     const dash = (k: 'aktiv' | 'passiv') => (k === 'passiv' ? [7, 4] : []);
@@ -351,7 +354,10 @@ export function drawVaccine(v: PanelView, r: Rect, s: VaccineState): void {
     const head = v.tr('inBlood', { d: s.day });
     label(v, head, x, by + 8, { size: fit(v, head, 13, w * 0.5, 700), weight: 700 });
     const mem = v.tr(s.art === 'aktiv' && hasMemory(s.day) ? 'memYes' : 'memNo');
-    label(v, mem, x + w, by + 8, { size: fit(v, mem, 12.5, w * 0.48), align: 'right', color: v.th.muted });
-    blood(v, { x, y: by + 18, w, h: bottom - by - 18 }, s.art, s.day);
+    // passt beides nicht in eine Zeile, steht der Hinweis darunter
+    const below = measure(v, head, 13, 700) + measure(v, mem, 12.5) + 8 > w;
+    label(v, mem, below ? x : x + w, by + (below ? 23 : 8), { size: fit(v, mem, 12.5, below ? w : w * 0.48), align: below ? 'left' : 'right', color: v.th.muted });
+    const dy = below ? 33 : 18;
+    blood(v, { x, y: by + dy, w, h: bottom - by - dy }, s.art, s.day);
   });
 }
