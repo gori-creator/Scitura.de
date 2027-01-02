@@ -1,6 +1,6 @@
 /** Rechenlogik der neuen Ansichten: Torwinkel, rutschende Leiter, Balken, Rechnen in Schritten. */
 import { angleAt, type Point } from './model';
-import { num, type Lang } from './text';
+import { num, type Lang } from '../../../sim-core/math';
 
 export type Two = readonly [string, string];
 

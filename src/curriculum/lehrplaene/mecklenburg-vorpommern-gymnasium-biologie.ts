@@ -421,7 +421,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "10.2.3",
               title: L("Vererbung beim Menschen", "Human inheritance"),
               summary: L("Stammbäume, genetische Beratung und Missbrauch der Genetik im Nationalsozialismus.", "Pedigrees, genetic counselling and the abuse of genetics under National Socialism."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
           ],
         },

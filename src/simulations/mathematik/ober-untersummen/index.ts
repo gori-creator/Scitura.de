@@ -1,13 +1,12 @@
 import { defineSimulation, ease, Surface, TaskSheet, Tween } from '../../../sim-core';
-import { holdFormulas } from './notation';
+import { holdFormulas, num, type Lang } from '../../../sim-core/math';
 import { CLASSIC, createClassic } from './scene-classic';
 import { drawDrive, drawLake, type Pics } from './scene-field';
 import { drawGap, drawProof } from './scene-gap';
 import { drawSketch } from './scene-sketch';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
-import { num, type Lang } from './text';
-import type { View } from './ui';
+import type { View } from '../../../sim-core/math-view';
 import { DRIVE_TIME, estimate, GAPS, gapOf, LAKE, LAKE_AREA, measureLake, PROOF_STEPS, upperX2, way, type DriveId, type DriveKind, type GapId, type LakeKind } from './views';
 
 const L = (de: string, en: string) => ({ de, en });

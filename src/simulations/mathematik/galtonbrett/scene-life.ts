@@ -1,7 +1,6 @@
 /** „Im Alltag“: dieselbe Rechnung ohne Brett. Ein Versuch ist ein Nagel, ein Treffer heißt „rechts“. */
 import { textOn, withAlpha, type Rect } from '../../../sim-core';
-import type { Card, Row } from './cards';
-import { holdFormulas as keep } from './notation';
+import { holdFormulas as keep, type Card, type Row } from '../../../sim-core/math';
 import { binomialCoefficient, binomialPmf, rangeProbability, rights, type ScenarioId } from './model';
 import { allPegs, ball, binNumbers, binWalls, box, disc, label, pathPoints, pegBoard, percent, polyline, powers, times, woodBoard, type View } from './ui';
 

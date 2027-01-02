@@ -1,7 +1,7 @@
 /** „Steigung in Prozent“ und „Einholen“. */
 import { drawImageDimmed, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { num } from './text';
-import { arc, cards, dot, label, line, paper, split, tag, type Row, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { arc, cards, dot, label, line, paper, split, tag, type Row, type View } from '../../../sim-core/math-view';
 import { chaseTime, meeting, type DataId, type RampObject } from './views';
 
 export type Pics = Partial<Record<DataId | RampObject, HTMLImageElement>>;

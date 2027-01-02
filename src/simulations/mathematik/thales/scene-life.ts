@@ -1,8 +1,8 @@
 /** „Torwinkel“, „Rutschende Leiter“ und „Balken aus einem Stamm“. */
 import { drawImageDimmed, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { rightMark, wedge } from './scene-figure';
-import { num } from './text';
-import { cards, dot, line, split, tag, type Grip, type Row, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { cards, dot, line, split, tag, type Grip, type Row, type View } from '../../../sim-core/math-view';
 import { arcPos, beam, goalCircle, GOAL, LADDER, ladder, onArc } from './views';
 
 type Img = HTMLImageElement | undefined;

@@ -1,6 +1,6 @@
 /** „Gleich viele Würfel“: alle Quader aus n Würfeln nebeneinander, im selben Maßstab. */
 import { drawCard, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import type { Card, Row } from './cards';
+import type { Card, Row } from '../../../sim-core/math';
 import { cuboidsWith, type Shape } from './model';
 import { DX, DY, fitSolid, label, solid, textWidth, tone, type View } from './ui';
 

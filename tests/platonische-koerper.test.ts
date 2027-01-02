@@ -262,7 +262,7 @@ describe('Aufgabenlinks verraten nichts', () => {
 
 describe('Tabelle auf kleinem Platz', () => {
   it('zeigt die gewählte Zeile immer', async () => {
-    const { visibleRows } = await import('../src/simulations/mathematik/platonische-koerper/table');
+    const { visibleRows } = await import('../src/sim-core/math-board');
     for (let active = 0; active < 10; active++) for (const h of [60, 90, 120, 150, 400]) expect(visibleRows(10, h, active)).toContain(active);
   });
 });

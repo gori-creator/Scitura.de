@@ -1,5 +1,5 @@
 import { defineSimulation, Surface, TaskSheet } from '../../../sim-core';
-import { holdFormulas } from './notation';
+import { holdFormulas, num as show, type Lang } from '../../../sim-core/math';
 import { CLASSIC, createClassic } from './scene-classic';
 import { drawEarth, drawSat, type Pics } from './scene-earth';
 import { drawForm } from './scene-form';
@@ -7,8 +7,7 @@ import { drawPair, pairName } from './scene-pair';
 import { drawSketch } from './scene-sketch';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
-import { num as show, type Lang } from './text';
-import type { View } from './ui';
+import type { View } from '../../../sim-core/math-view';
 import { centreText, EARTH, FORM_STEPS, FORMS, generalText, horizon, latitude, ORBITS, pair, type Orbit } from './views';
 
 const L = (de: string, en: string) => ({ de, en });

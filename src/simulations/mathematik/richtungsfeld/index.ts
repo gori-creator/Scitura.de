@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, roundRect, Surface, TapTarget, Tween, withAlpha, type Rect } from '../../../sim-core';
-import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from './rich';
+import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from '../../../sim-core/math';
 import { derivation, detectModel, eulerTable, exact, exactText, fineCurve, parseTerm, solveIVP, system, type Fn3, type Method, type Model, type Sys,
   fallSpeed,
   herdImmunity,

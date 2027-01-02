@@ -273,7 +273,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.3.2.4",
               title: L("Erbgänge, Stammbäume und Beratung", "Inheritance patterns, pedigrees and counselling"),
               summary: L("Dominant-rezessive, autosomale und gonosomale Erbgänge, Stammbaumanalyse, genetische Beratung.", "Dominant-recessive, autosomal and sex-linked inheritance, pedigree analysis, genetic counselling."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "3.3.2.5",

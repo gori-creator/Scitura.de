@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **173 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **166 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (151)
+## Biologie (144)
 
 ### Baden-Württemberg · Gymnasium (7)
 
@@ -339,7 +339,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | B12 2.2 | Genetik und Gentechnik › Regulation der Genaktivität | Transkriptionsfaktoren, DNA-Methylierung und Stammzellen. Auf erhöhtem Niveau zusätzlich: RNA-Interferenz und Histonmodifikation. |
 | 13 | B13 4.3 | Ökologie und Biodiversität › Ökologie der Biosphäre | Zusammenarbeit von Disziplinen und Abwägen von Handlungsoptionen bei globalen Veränderungen. Auf erhöhtem Niveau zusätzlich: Wechselwirkungen von Biomen, Umweltchemikalien, Mikroplastik und invasive Arten. |
 
-### Berlin · Gymnasium (10)
+### Berlin · Gymnasium (9)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -352,9 +352,8 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
 | 9/10 | 3.7.4 | Genetik › Mutation und Modifikation | Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung. |
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
-| 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 
-### Brandenburg · Gymnasium (10)
+### Brandenburg · Gymnasium (9)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -367,9 +366,8 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
 | 9/10 | 3.7.4 | Genetik › Mutation und Modifikation | Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung. |
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
-| 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 
-### Bremen · Gymnasium (7)
+### Bremen · Gymnasium (6)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -379,15 +377,13 @@ Alle Lernbereiche haben eine Simulation.
 | 7–9 | 7.1 | Ernährung und Verdauung › Nährstoffe und gesunde Ernährung | Makromoleküle, Energiegehalt, Nachweise, Diäten, ernährungsbedingte Krankheiten und Nachhaltigkeit. |
 | 7–9 | 10 | Entwicklung des Lebens auf der Erde | Entstehung des Lebens, Erdzeitalter, Fossilbildung und Altersbestimmung. |
 | 10 | EF.2 | Bau und Leistung von Zellen › Makromoleküle | Aufbau von Kohlenhydraten, Lipiden und Proteinen, Nachweise und Bedeutung für die Zelle. |
-| 11/12 | Q3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Stammbäume, Gentests, Beratung, vorgeburtliche Diagnostik und Gentherapie. |
 
-### Hamburg · Gymnasium (3)
+### Hamburg · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | SI.1 | Sinne und Beobachten › Hören und das Ohr | Funktionsmodelle des Ohrs im Themenfeld Schall, Licht und Sinne. |
 | 7–9 | 3.2.2 | Systeme mehrzelliger Organismen › Drogen und Suchtprävention | Wirkung von Drogen und Vorbeugung gegen Sucht. |
-| 11/12 | 4.1 | Vielfalt des Lebens › Genregulation, Mutationen und Humangenetik | Transkriptionsfaktoren und Methylierung, Genmutationen, Stammbäume, Gentests und Gentherapie. Auf erhöhtem Niveau zusätzlich: Histone, RNA-Interferenz, Krebs. |
 
 ### Hessen · Gymnasium (9)
 
@@ -427,7 +423,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | G.8 | Genetik › CRISPR-Cas | Im Leistungskurs zusätzlich: Grundprinzip, Chancen und Risiken der Genschere. |
 | 11/12 | E.1 | Evolution › Entstehung von Leben | Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen. |
 
-### Niedersachsen · Gymnasium (13)
+### Niedersachsen · Gymnasium (12)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -441,18 +437,16 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | FW6.4 | Reproduktion › Gene, Merkmale und Umwelt | Gene als Chromosomenabschnitte mit Bauanleitungen; Gene und Umwelt prägen den Phänotyp. |
 | 12/13 | QP1.1 | Leben und Energie › Energie für Lebensprozesse | Kopplung über ATP/ADP und Wärmeabgabe als Energieentwertung. |
 | 12/13 | QP2.2 | Vielfalt des Lebens › Steuerung der Genexpression | Hormone als Transkriptionsfaktoren, Methylierung, Histonveränderung und RNA-Interferenz. |
-| 12/13 | QP2.3 | Vielfalt des Lebens › Mutationen und Gendiagnostik | Genmutationen, Stammbäume, Gentests, Beratung und Gentherapie. |
 | 12/13 | QP2.4 | Vielfalt des Lebens › Krebs | Fehlgesteuerter Zellzyklus, Krebsgene und personalisierte Medizin. |
 | 12/13 | QP3.2 | Lebewesen in ihrer Umwelt › Populationswachstum | Exponentielles und logistisches Wachstum, r- und K-Strategien. |
 
-### Nordrhein-Westfalen · Gymnasium (5)
+### Nordrhein-Westfalen · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | IF1.4 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Bau der Samenpflanzen und Fotosynthese | Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung. |
 | 11 | EF.4 | Inhaltsfeld Zellbiologie › Stoffgruppen | Kohlenhydrate, Lipide und Proteine. |
 | 12/13 | Q.2.3 | Inhaltsfeld Stoffwechselphysiologie › Primär- und Sekundärreaktionen | Zusammenhang der Reaktionen und Calvin-Zyklus. Im Leistungskurs zusätzlich: Modell der Lichtreaktionen und C4-Pflanzen. |
-| 12/13 | Q.4.3 | Inhaltsfeld Genetik und Evolution › Genetik menschlicher Erkrankungen | Stammbäume, Gentest, Beratung und Gentherapie. |
 | 12/13 | Q.4.4 | Inhaltsfeld Genetik und Evolution › Krebs | Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin. |
 
 ### Rheinland-Pfalz · Gymnasium (6)
@@ -520,7 +514,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11 | E1 | Biochemische Grundlagen der Zellbiologie | Kohlenhydrate, Lipide, Proteine und Nukleinsäuren. |
 | 12/13 | IB1.3 | Inhaltsbereich 1: Leben und Energie › Lichtreaktionen und Calvin-Zyklus | Chloroplast, Pigmentspektren, Primär- und Sekundärreaktion, C4-Pflanzen, Chromatografie. |
 
-### Thüringen · Gymnasium (8)
+### Thüringen · Gymnasium (7)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -528,7 +522,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7/8 | 2.1.1.1.1 | Wirbellose in ihren Lebensräumen › Wirbellose als vielfältige Tiergruppe | Weichtiere, Ringelwürmer und Gliederfüßer, Bedeutung in der Natur und Schutz. |
 | 7/8 | 2.1.1.1.2 | Wirbellose in ihren Lebensräumen › Insekten | Bau, Atmung, Nervensystem, Ernährung, Metamorphose, Ordnungen und Insektenstaaten. |
 | 7/8 | 2.1.1.3.5 | Biologie des Menschen › Ausscheidung | Niere, Haut und Lunge als Ausscheidungsorgane. |
-| 10 | 2.3.1.1.5 | Genetik › Humangenetik | Erbkrankheiten, Stammbäume, Trisomie 21 und Pränataldiagnostik. |
 | 10 | 2.3.1.1.6 | Genetik › Gentechnik | Modellorganismen, Gentransfer (Insulin, Mais) und Bewertung. |
 | 11/12 | 4.1.3.2 | Inhaltsbereich Lebewesen in ihrer Umwelt › Populationsökologie (eA) | Nur erhöhtes Niveau: Regulationsfaktoren, Wachstumsmodelle, r- und K-Strategie. |
 | 11/12 | 4.1.3.4 | Inhaltsbereich Lebewesen in ihrer Umwelt › Einfluss des Menschen und Exkursion | Ökosystemmanagement, Treibhauseffekt, Arterfassung. Im erhöhten Niveau zusätzlich: Stadtökologie, hormonartige Stoffe, ökologischer Fußabdruck. |

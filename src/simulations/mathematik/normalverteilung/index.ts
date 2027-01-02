@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, ease, mixColor, Plot, prefersReducedMotion, roundRect, seededRandom, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import {
   binomCdf,
   binomMoments,

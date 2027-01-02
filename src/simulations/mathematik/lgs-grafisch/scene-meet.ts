@@ -2,7 +2,7 @@
 import { drawImageDimmed, roundRect, type Rect } from '../../../sim-core';
 import { fracText, isExactDecimal, value } from './model';
 import { bikeAt, carAt, meeting, tripSpan, type Trip } from './steps';
-import { cards, dot, line, paper, split, tag, type Card, type View } from './ui';
+import { cards, dot, line, paper, split, tag, type Card, type View } from '../../../sim-core/math-view';
 
 export interface RideImages {
   bike?: HTMLImageElement;

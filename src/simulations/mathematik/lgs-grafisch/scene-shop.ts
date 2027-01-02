@@ -1,7 +1,7 @@
 /** Obst einkaufen: Zwei Einkäufe vergleichen, bis nur noch eine Sorte übrig ist (Additionsverfahren mit Gegenständen). */
 import { drawImageDimmed, withAlpha, type Rect } from '../../../sim-core';
 import { cost, plan, SHOPPING, type Bag } from './steps';
-import { cards, label, line, measure, roundBox, split, type Card, type View } from './ui';
+import { cards, label, line, measure, roundBox, split, type Card, type View } from '../../../sim-core/math-view';
 
 export interface FruitImages {
   apple?: HTMLImageElement;

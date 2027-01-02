@@ -4,7 +4,7 @@ import { areas, footer, formulaBox, formulaHeight, stack, titleRow, veilCard, ty
 import { edgeForVolume, measures, PLATONIC_IDS, platonic, sphereSurface, type Measures, type PlatonicId, type V3 } from './model';
 import { NAMES } from './names';
 import { drawSolid, line, type Projector } from './render';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 
 export interface MeasureState {

@@ -59,7 +59,7 @@ import {
 } from '../src/simulations/mathematik/parameterkurven/model';
 import { BASIC, checkTask, CURVE_NAMES, makeTask, MAX_TASK, parseNumber, precision, TASK_COUNT, type Task } from '../src/simulations/mathematik/parameterkurven/tasks';
 import { PRESETS } from '../src/simulations/mathematik/parameterkurven/presets';
-import { plain } from '../src/simulations/mathematik/parameterkurven/math';
+import { plain } from '../src/sim-core/math-board';
 import { niceStep, viewRange, boundsOf } from '../src/simulations/mathematik/parameterkurven/plane';
 
 const spec = (kind: PathSpec['kind']): PathSpec => ({ kind, a: 4, b: 2, m: 3, n: 2, ph: 90 });
