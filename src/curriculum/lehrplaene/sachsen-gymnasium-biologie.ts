@@ -547,7 +547,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.2",
               title: L("Biomembran und Stofftransport", "Biomembrane and transport"),
               summary: L("Flüssig-Mosaik-Modell, Diffusion, Osmose, Plasmolyse, passiver und aktiver Transport. Im Leistungskurs zusätzlich: Zellwand, Endo- und Exocytose, Wasserpotenzial.", "Fluid mosaic model, diffusion, osmosis, plasmolysis, passive and active transport. Advanced course also: cell wall, endo- and exocytosis, water potential."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "LB1.3",

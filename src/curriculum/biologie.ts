@@ -97,6 +97,22 @@ export const biologie: Subject = {
             ),
             grades: [8, 12],
           },
+          // Nr. 65
+          {
+            id: 'biomembran',
+            status: 'ready',
+            slug: L('bau-der-biomembran', 'structure-of-the-biomembrane'),
+            title: L('Bau der Biomembran', 'Structure of the biomembrane'),
+            summary: L(
+              'Lass Lipide sich von selbst ordnen, erkunde das Flüssig-Mosaik-Modell, prüfe, was durch die Membran kommt, und teste Temperatur, Rote Bete und alte Membranmodelle. Mit Natrium-Kalium-Pumpe und Aufgaben.',
+              'Watch lipids arrange themselves, explore the fluid mosaic model, check what passes the membrane and test temperature, beetroot and older membrane models. With the sodium-potassium pump and tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Biomembran', 'Zellmembran', 'Phospholipid', 'Lipiddoppelschicht', 'Flüssig-Mosaik-Modell', 'hydrophil', 'hydrophob', 'Mizelle', 'Vesikel', 'Cholesterin', 'Membranprotein', 'Kanalprotein', 'Carrier', 'Rezeptor', 'Glykoprotein', 'Diffusion', 'erleichterte Diffusion', 'aktiver Transport', 'Natrium-Kalium-Pumpe', 'ATP', 'Fluidität', 'Rote Bete', 'Membranmodelle', 'Davson-Danielli', 'Singer-Nicolson'],
+              ['biomembrane', 'cell membrane', 'phospholipid', 'lipid bilayer', 'fluid mosaic model', 'hydrophilic', 'hydrophobic', 'micelle', 'vesicle', 'cholesterol', 'membrane protein', 'channel protein', 'carrier', 'receptor', 'glycoprotein', 'diffusion', 'facilitated diffusion', 'active transport', 'sodium-potassium pump', 'ATP', 'fluidity', 'beetroot', 'membrane models', 'Davson-Danielli', 'Singer-Nicolson'],
+            ),
+          },
         ]),
       ],
     }),
@@ -407,6 +423,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Immunsystem', 'Impfung', 'Antigen', 'Antikörper', 'Schlüssel-Schloss-Prinzip', 'Fresszelle', 'T-Helferzelle', 'T-Killerzelle', 'B-Zelle', 'Plasmazelle', 'Gedächtniszelle', 'Lymphozyten', 'angeborene Abwehr', 'erworbene Abwehr', 'Klonselektion', 'Erstreaktion', 'Zweitreaktion', 'aktive Immunisierung', 'passive Immunisierung', 'Herdenschutz', 'Antibiotika'],
               ['immune system', 'vaccination', 'antigen', 'antibody', 'lock and key', 'phagocyte', 'T helper cell', 'T killer cell', 'B cell', 'plasma cell', 'memory cell', 'lymphocyte', 'innate immunity', 'adaptive immunity', 'clonal selection', 'primary response', 'secondary response', 'active immunisation', 'passive immunisation', 'herd immunity', 'antibiotics'],
+            ),
+          },
+          // Nr. 64
+          {
+            id: 'allergien',
+            status: 'ready',
+            slug: L('allergien', 'allergies'),
+            title: L('Allergien', 'Allergies'),
+            summary: L(
+              'Warum reagiert die Abwehr auf Pollen? Mit erstem und weiterem Kontakt, Mastzelle und Histamin, Pollenkalender, gezeichnetem Hauttest, Notfall mit 112 und Aufgaben.',
+              'Why does the immune system react to pollen? With first and later contact, mast cell and histamine, pollen calendar, drawn skin test, emergency with 112 and tasks.',
+            ),
+            grades: [8, 9],
+            keywords: L(
+              ['Allergie', 'Allergen', 'Heuschnupfen', 'IgE', 'Mastzelle', 'Histamin', 'Sensibilisierung', 'Pollen', 'Pollenkalender', 'Hausstaubmilbe', 'Hauttest', 'Prick-Test', 'Unverträglichkeit', 'anaphylaktischer Schock', 'Notfall-Pen', 'Notruf 112'],
+              ['allergy', 'allergen', 'hay fever', 'IgE', 'mast cell', 'histamine', 'sensitisation', 'pollen', 'pollen calendar', 'house dust mite', 'skin prick test', 'intolerance', 'anaphylactic shock', 'emergency pen', 'call 112'],
             ),
           },
         ]),

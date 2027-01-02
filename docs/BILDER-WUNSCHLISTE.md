@@ -12101,3 +12101,21 @@ Zweig `bilder/r221-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verwandtschaft
 4. > A single European mole cricket (Gryllotalpa gryllotalpa) seen from the side, head facing right, velvety brown body, broad shovel-like digging forelegs clearly visible, long antennae, landscape format 4 : 3
 
 **Titelbild** `verwandtschaft.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic branching phylogenetic tree with rounded branches in friendly flat colours, a fish, a frog, a lizard, a blackbird and a mouse sitting at the branch tips which all end on the same vertical line, no people
+
+## Runde 260 · Biologie: Bilder für `allergien` · offen (02.01.2027)
+
+Zweig `bilder/r260-<lauf>`, Steckbrief `docs/biologie/steckbriefe/allergien.md`. Mastzelle, Antikörper, Unterarm und Notfallbilder zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/allergien/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `graeserbluete.webp` | 384 × 384 | transparent | Pollenkalender und Testfeld Gräser | gezeichnete Grasrispen |
+| 2 | `beifuss.webp` | 384 × 384 | transparent | Pollenkalender | gezeichnete Staude |
+| 3 | `erlenkaetzchen.webp` | 384 × 384 | transparent | Pollenkalender, neben der Hasel | Foto der Haselkätzchen |
+
+**Prompts**
+
+1. > A few flowering meadow grass stalks (Dactylis glomerata) with visible pale anthers, isolated on a transparent background, photorealistic, sharp, no text
+2. > A flowering shoot of common mugwort (Artemisia vulgaris) with deeply divided leaves and many tiny yellowish flower heads, isolated on a transparent background, photorealistic, sharp, no text
+3. > A black alder twig in early spring with long hanging male catkins and small woody cones, isolated on a transparent background, photorealistic, sharp, no text

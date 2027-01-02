@@ -356,6 +356,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K1.1",
               title: L("Tierische Zelle und Biomembran", "Animal cell and biomembrane"),
               summary: L("Elektronenmikroskopisches Zellbild, Flüssig-Mosaik-Modell, Membranfluss und Transport.", "Electron-microscope view, fluid mosaic model, membrane flow and transport."),
+              simulations: ["biomembran"],
             },
             {
               code: "K1.2",

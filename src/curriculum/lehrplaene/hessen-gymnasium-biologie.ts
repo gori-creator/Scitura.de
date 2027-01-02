@@ -273,7 +273,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "E.1.2",
               title: L("Biomembran, Osmose und Transport", "Biomembrane, osmosis and transport"),
               summary: L("Lipide und Kohlenhydrate, Membranmodelle, Diffusion, Osmose, Plasmolyse, aktiver und passiver Transport, Endo- und Exozytose.", "Lipids and carbohydrates, membrane models, diffusion, osmosis, plasmolysis, active and passive transport, endo- and exocytosis."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
           ],
         },

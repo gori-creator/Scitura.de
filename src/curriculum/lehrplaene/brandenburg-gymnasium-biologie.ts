@@ -304,7 +304,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.5.2",
               title: L("Immunsystem und Immunisierung", "Immune system and immunisation"),
               summary: L("Unspezifische und spezifische Abwehr, Antigen und Antikörper, aktive und passive Impfung, Allergien.", "Innate and adaptive defence, antigen and antibody, active and passive immunisation, allergies."),
-              simulations: ["immunsystem"],
+              simulations: ["immunsystem", "allergien"],
             },
           ],
         },
@@ -404,7 +404,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1.1",
               title: L("Biomembran und Stofftransport", "Biomembrane and transport"),
               summary: L("Kompartimentierung, Diffusion, Osmose und Plasmolyse, aktiver und passiver Transport, Endo- und Exocytose.", "Compartments, diffusion, osmosis and plasmolysis, active and passive transport, endocytosis and exocytosis."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "3.2.1.2",
