@@ -434,7 +434,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1.6",
               title: L("Sinne, Hormone und Lernen (Leistungskurs)", "Senses, hormones and learning (advanced course)"),
               summary: L("Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, Hormonwirkung und Verschränkung mit dem Nervensystem, zelluläre Grundlagen des Lernens und Störungen.", "Advanced course only: sensory cells and receptor potential, hormone action and its link with the nervous system, cellular basis of learning and disorders."),
-              simulations: ["gehirn-lernen", "stress-hormone"],
+              simulations: ["gehirn-lernen", "stress-hormone", "lichtsinneszelle"],
             },
           ],
         },

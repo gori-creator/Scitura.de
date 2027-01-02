@@ -400,7 +400,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q1.4",
               title: L("Sinne, Lernen und Hormone (Leistungskurs)", "Senses, learning and hormones (advanced course)"),
               summary: L("Nur im Leistungskurs: Sinneszellen und Rezeptorpotenzial, neuronale Plastizität, Störungen, Hormonwirkung und Tracer-Methode.", "Advanced course only: sensory cells and receptor potential, neuronal plasticity, disorders, hormone action and the tracer method."),
-              simulations: ["blutzucker", "gehirn-lernen", "stress-hormone"],
+              simulations: ["blutzucker", "gehirn-lernen", "stress-hormone", "lichtsinneszelle"],
             },
           ],
         },

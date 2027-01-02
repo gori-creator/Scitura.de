@@ -9499,3 +9499,15 @@ Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` s
 | `entstehung-leben` | `vulkankegel` | `src/assets/sims/entstehung-leben/vulkankegel.webp` (aus `funktionen-zwei-variablen/vulkankegel.webp`) | 512 × 384 | Schritte zur Zelle, Ort warmer Teich | gezeichneter Vulkan |
 | `entstehung-leben` | `blitz` | `src/assets/sims/entstehung-leben/blitz.webp` (aus `dynamische-systeme/blitz.webp`) | 512 × 384 | Funken im Versuch, Aufgaben | gezeichnete Zickzacklinie |
 | `entstehung-leben` | `src/assets/vorschau/entstehung-leben.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-B |
+
+## Biologie: Vom Licht zum Nervensignal (`lichtsinneszelle`, 02.01.2027)
+
+Vier Kopien vorhandener Fotos; Zelle, Scheibchen und Moleküle sind gezeichnet. Das Foto steht für den Reiz, nicht für die Sinneszelle.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `lichtsinneszelle` | `karotten` | `src/assets/sims/lichtsinneszelle/karotten.webp` (aus `src/assets/sims/farbstoffe/karotten.webp`) | 384 × 384 | Üben, Aufgaben zu Vitamin A | gezeichnetes Stäbchen |
+| `lichtsinneszelle` | `flakon` | `src/assets/sims/lichtsinneszelle/parfuemflakon.webp` (aus `src/assets/sims/sinne/parfuemflakon.webp`) | 384 × 384 | Andere Sinneszellen: Riechen, Üben | gezeichnete Flasche |
+| `lichtsinneszelle` | `gabel` | `src/assets/sims/lichtsinneszelle/stimmgabel.webp` (aus `src/assets/sims/ohr/stimmgabel.webp`) | 203 × 624 | Andere Sinneszellen: Hören, Üben | gezeichnete Stimmgabel |
+| `lichtsinneszelle` | `feder` | `src/assets/sims/lichtsinneszelle/vogelfeder.webp` (aus `src/assets/sims/sinne/vogelfeder.webp`) | 360 × 135 | Andere Sinneszellen: Tasten, Üben | gezeichnete Feder |
+| `lichtsinneszelle` | `src/assets/vorschau/lichtsinneszelle.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-F |

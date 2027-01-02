@@ -317,7 +317,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.1.1",
               title: L("Nervenzellen und Potenziale", "Neurons and potentials"),
               summary: L("Ruhe- und Aktionspotenzial, Erregungsleitung und Potenzialmessung. Im Leistungskurs zusätzlich: Sinneszellen und Rezeptorpotenzial.", "Resting and action potential, conduction and measurement. Advanced course also: sensory cells and receptor potential."),
-              simulations: ["aktionspotenzial"],
+              simulations: ["aktionspotenzial", "lichtsinneszelle"],
             },
             {
               code: "Q.1.2",
