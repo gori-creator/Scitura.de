@@ -592,7 +592,7 @@ export function drawScales(v: PanelView, r: Rect, kase: number, k: string): void
   const y1 = cardTitle(v, b, T(v, 'Wie wichtig ist dir das? Tippe an.', 'How important is this to you? Tap.'), blue);
   const [x, w] = [b.x + 12, b.w - 24];
   let ty = y1 + chipRow(v, x, y1, w, CASE.map((c, i) => ({ id: `fall-${i}`, name: c.name, on: kase === i, color: violet })), f.narrow ? 4 : 2) + 8;
-  const law = kase === 3 ? T(v, 'In Deutschland ist das Klonen von Menschen verboten.', 'In Germany cloning humans is prohibited.') : f.narrow ? T(v, 'Andere wägen anders ab. Ein richtiges Ergebnis gibt es nicht.', 'Others weigh differently. There is no correct result.') : '';
+  const law = kase === 3 ? T(v, 'In Deutschland ist das Klonen von Menschen verboten.', 'In Germany cloning humans is prohibited.') : f.narrow ? T(v, 'Ein richtiges Ergebnis gibt es hier nicht.', 'There is no correct result here.') : '';
   const foot = law ? 24 : 4;
   const rh = Math.min(46, (b.y + b.h - foot - ty) / 6);
   CASE[kase]!.arg.forEach((t, i) => {
