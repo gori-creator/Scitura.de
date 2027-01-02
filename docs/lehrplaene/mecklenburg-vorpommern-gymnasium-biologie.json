@@ -1411,7 +1411,8 @@
                 "en": "Tools, recombinant plasmids, transformation, selection and uses. Advanced course also: PCR, gel electrophoresis, DNA fingerprinting and gene transfer."
               },
               "simulations": [
-                "gentechnik"
+                "gentechnik",
+                "gentechnik-nutzen"
               ]
             },
             {
@@ -1424,8 +1425,9 @@
                 "de": "Im Leistungskurs zusätzlich: Grundprinzip, Chancen und Risiken der Genschere.",
                 "en": "Advanced course also: principle, opportunities and risks of gene editing."
               },
-              "simulations": [],
-              "luecke": "CRISPR"
+              "simulations": [
+                "gentechnik-nutzen"
+              ]
             }
           ]
         },

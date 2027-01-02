@@ -297,6 +297,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.3.1.1.6",
               title: L("Gentechnik", "Genetic engineering"),
               summary: L("Modellorganismen, Gentransfer (Insulin, Mais) und Bewertung.", "Model organisms, gene transfer (insulin, maize) and assessment."),
+              simulations: ["gentechnik-nutzen"],
             },
           ],
         },

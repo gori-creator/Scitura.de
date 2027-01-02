@@ -536,7 +536,8 @@
                 "en": "Genetics of bacteria and viruses, altering and inserting DNA, restriction enzymes and ligases, GM organisms and their evaluation. Advanced course also: genome editing (CRISPR-Cas9, gene drive) and production methods."
               },
               "simulations": [
-                "gentechnik"
+                "gentechnik",
+                "gentechnik-nutzen"
               ]
             },
             {

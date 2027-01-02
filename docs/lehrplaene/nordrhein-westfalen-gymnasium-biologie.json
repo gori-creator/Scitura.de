@@ -928,7 +928,8 @@
                 "en": "Advanced course also: PCR, gel electrophoresis, inserting DNA and gene therapy methods."
               },
               "simulations": [
-                "gentechnik"
+                "gentechnik",
+                "gentechnik-nutzen"
               ]
             },
             {

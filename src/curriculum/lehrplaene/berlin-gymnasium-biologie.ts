@@ -513,7 +513,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.3.5",
               title: L("Gentechnische Verfahren (Leistungskurs)", "Genetic engineering methods (advanced course)"),
               summary: L("Nur im Leistungskurs: PCR, Gelelektrophorese, Restriktionsenzyme, Plasmide, gentechnisch veränderte Organismen und Geneditierung.", "Advanced course only: PCR, gel electrophoresis, restriction enzymes, plasmids, genetically modified organisms and gene editing."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
           ],
         },

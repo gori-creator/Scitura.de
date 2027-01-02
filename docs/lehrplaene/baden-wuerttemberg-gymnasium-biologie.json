@@ -607,8 +607,9 @@
                 "de": "Anwendungen etwa in Landwirtschaft, Medikamentenherstellung und Tierzucht beurteilen.",
                 "en": "Assessing applications, e.g. in agriculture, drug production and animal breeding."
               },
-              "simulations": [],
-              "luecke": "Gentechnik Anwendungen"
+              "simulations": [
+                "gentechnik-nutzen"
+              ]
             }
           ]
         },
@@ -936,8 +937,9 @@
                 "de": "Genübertragung und Selektion, Chancen und Risiken in Medizin und Landwirtschaft. Im Basisfach auch moderne Therapieansätze.",
                 "en": "Gene transfer and selection, opportunities and risks in medicine and agriculture. Basic course also covers modern therapies."
               },
-              "simulations": [],
-              "luecke": "Gentechnik Anwendungen"
+              "simulations": [
+                "gentechnik-nutzen"
+              ]
             }
           ]
         },
