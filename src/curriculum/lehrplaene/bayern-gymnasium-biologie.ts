@@ -343,7 +343,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B10 2",
           title: L("Ökosystem Mensch", "The human as an ecosystem"),
           summary: L("Symbionten, Parasiten, Bakterien und Viren, Hygiene, unspezifische und spezifische Abwehr, Impfung und Antibiotikaresistenz.", "Symbionts, parasites, bacteria and viruses, hygiene, innate and adaptive defence, vaccination and antibiotic resistance."),
-          simulations: ["immunsystem", "bakterien-viren"],
+          simulations: ["immunsystem", "bakterien-viren", "parasiten"],
         },
         {
           code: "B10 3",

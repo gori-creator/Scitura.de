@@ -138,7 +138,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.1",
               title: L("Regenwurm, Parasiten und Vielfalt", "Earthworm, parasites and diversity"),
               summary: L("Überblick über Tiergruppen, Angepasstheit des Regenwurms und Gesundheitsrisiken durch Parasiten.", "Overview of animal groups, adaptations of the earthworm and health risks from parasites."),
-              simulations: ["wirbellose"],
+              simulations: ["wirbellose", "parasiten"],
             },
             {
               code: "LB2.2",
@@ -408,7 +408,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.3",
               title: L("Beziehungen zwischen Lebewesen", "Interactions between organisms"),
               summary: L("Konkurrenz, Partnerschaft und Verbände, ökologische Nische, Symbiose, Parasitismus, Räuber und Beute.", "Competition, mating and groups, ecological niche, symbiosis, parasitism, predator and prey."),
-              simulations: ["oekologische-nische", "raeuber-beute"],
+              simulations: ["oekologische-nische", "raeuber-beute", "parasiten"],
             },
             {
               code: "LB2.4",

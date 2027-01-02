@@ -124,7 +124,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF4.2",
               title: L("Angepasstheiten und Wechselwirkungen", "Adaptations and interactions"),
               summary: L("Abiotische und biotische Faktoren, Parasitismus, Symbiose und Koexistenz von Arten.", "Abiotic and biotic factors, parasitism, symbiosis and coexistence of species."),
-              simulations: ["oekologische-nische", "angepasstheit"],
+              simulations: ["oekologische-nische", "angepasstheit", "parasiten"],
             },
             {
               code: "IF4.3",

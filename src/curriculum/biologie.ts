@@ -1034,6 +1034,22 @@ export const biologie: Subject = {
               ['water bodies', 'stream', 'lake', 'river', 'lake ecosystem', 'water quality', 'indicator animals', 'saprobic index', 'stonefly larva', 'caddisfly larva', 'freshwater shrimp', 'sludge worm', 'thermocline', 'summer stratification', 'autumn turnover', 'density anomaly', 'eutrophication', 'algal bloom', 'phosphate', 'visibility', 'Secchi disc', 'oxygen', 'self-purification', 'waste water', 'salinity', 'sea', 'Baltic Sea'],
             ),
           },
+          // Nr. 73
+          {
+            id: 'parasiten',
+            status: 'ready',
+            slug: L('parasiten-und-wirte', 'parasites-and-hosts'),
+            title: L('Parasiten und ihre Wirte', 'Parasites and their hosts'),
+            summary: L(
+              'Folge dem Bandwurm von Wirt zu Wirt und unterbrich den Kreislauf, setz eine Zecke an den Grashalm, vergleiche Mistel und Schuppenwurz, beobachte Kuckuckseier über viele Generationen und ordne Beziehungen. Mit Aufgaben.',
+              'Follow the tapeworm from host to host and break the cycle, place a tick on a blade of grass, compare mistletoe and toothwort, watch cuckoo eggs over many generations and sort relationships. With tasks.',
+            ),
+            grades: [6, 10],
+            keywords: L(
+              ['Parasit', 'Parasitismus', 'Wirt', 'Endwirt', 'Zwischenwirt', 'Bandwurm', 'Rinderbandwurm', 'Finne', 'Zecke', 'Holzbock', 'Larve', 'Nymphe', 'Kopflaus', 'Läuse', 'Floh', 'Mistel', 'Schuppenwurz', 'Halbparasit', 'Vollparasit', 'Kuckuck', 'Brutparasitismus', 'Symbiose', 'Räuber', 'Beute', 'Hygiene', 'Angepasstheit', 'Koevolution'],
+              ['parasite', 'parasitism', 'host', 'final host', 'intermediate host', 'tapeworm', 'beef tapeworm', 'bladder worm', 'tick', 'larva', 'nymph', 'head louse', 'lice', 'flea', 'mistletoe', 'toothwort', 'hemiparasite', 'cuckoo', 'brood parasitism', 'symbiosis', 'predator', 'prey', 'hygiene', 'adaptation', 'coevolution'],
+            ),
+          },
           // Nr. 23
           {
             id: 'oekologische-nische',

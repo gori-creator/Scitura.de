@@ -372,8 +372,9 @@
                 "de": "Parasitische Würmer wie der Schweinefinnenbandwurm und Hygienemaßnahmen.",
                 "en": "Parasitic worms such as the pork tapeworm and hygiene measures."
               },
-              "simulations": [],
-              "luecke": "Parasiten"
+              "simulations": [
+                "parasiten"
+              ]
             }
           ]
         }
@@ -738,7 +739,8 @@
               },
               "simulations": [
                 "oekologische-nische",
-                "raeuber-beute"
+                "raeuber-beute",
+                "parasiten"
               ]
             }
           ]

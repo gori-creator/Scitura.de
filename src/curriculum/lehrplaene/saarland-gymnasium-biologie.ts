@@ -224,7 +224,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Ö.1",
               title: L("Nahrungsbeziehungen und Stoffkreisläufe", "Feeding relationships and matter cycles"),
               summary: L("Nahrungsnetze, Symbiose, Parasitismus, Konkurrenz, Energiefluss und Kreisläufe.", "Food webs, symbiosis, parasitism, competition, energy flow and cycles."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "parasiten"],
             },
             {
               code: "Ö.2",

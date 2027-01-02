@@ -12156,3 +12156,22 @@ Zweig `bilder/r258-<lauf>`, Steckbrief `docs/biologie/steckbriefe/klonen.md`. Ze
 1. > One young white-faced lamb standing, side view facing right, clean fleece, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 2. > Row of identical young apple trees with red apples in an orchard, view along the row, soft daylight, photorealistic, sharp, no people, no text
 
+## Runde 265 · Biologie: Bilder für `parasiten` · offen (02.01.2027)
+
+Zweig `bilder/r260-<lauf>`, Steckbrief `docs/biologie/steckbriefe/parasiten.md`. Bandwurm, Ei, Finne, junge Zecken, Nest und Schnitt durch den Ast zeichnet die Simulation selbst. `kuckucksnest-neu` und `bandwurm-neu` sind schon in Paket P63 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/parasiten/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `schuppenwurz.webp` | 384 × 384 | transparent | Mistel, Vollparasit | gezeichnete Pflanze |
+| 2 | `zecke-halm.webp` | 384 × 512 | transparent | Zecke, Aufgaben | Zecke von oben |
+| 3 | `teichrohrsaenger.webp` | 384 × 384 | transparent | Kuckuck, Wirt | Name als Text |
+| 4 | `heckenbraunelle.webp` | 384 × 384 | transparent | Kuckuck, Wirt | Name als Text |
+
+**Prompts**
+
+1. > Common toothwort (Lathraea squamaria), three pale pinkish-white flower spikes without any green leaves, drooping flowers on one side, whole plant above ground visible, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no ground, no shadow
+2. > One unfed adult female castor bean tick (Ixodes ricinus) clinging near the tip of a single upright blade of grass, exactly eight legs, front legs stretched out, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic macro, sharp, no text, no shadow
+3. > One Eurasian reed warbler (Acrocephalus scirpaceus), plain warm brown above, pale below, holding on to a single reed stem, side view, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+4. > One dunnock (Prunella modularis), grey head, brown streaked back, thin bill, standing, side view, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no ground, no shadow

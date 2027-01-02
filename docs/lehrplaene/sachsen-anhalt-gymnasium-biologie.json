@@ -527,7 +527,8 @@
                 "en": "Population, competition, animal societies, symbiosis, parasitism, predation."
               },
               "simulations": [
-                "raeuber-beute"
+                "raeuber-beute",
+                "parasiten"
               ]
             },
             {

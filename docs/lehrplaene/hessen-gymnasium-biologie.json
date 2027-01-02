@@ -308,7 +308,8 @@
               },
               "simulations": [
                 "nahrungsnetz",
-                "raeuber-beute"
+                "raeuber-beute",
+                "parasiten"
               ]
             },
             {
