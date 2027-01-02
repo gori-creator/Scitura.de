@@ -9535,3 +9535,17 @@ Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` s
 | `entstehung-leben` | `vulkankegel` | `src/assets/sims/entstehung-leben/vulkankegel.webp` (aus `funktionen-zwei-variablen/vulkankegel.webp`) | 512 × 384 | Schritte zur Zelle, Ort warmer Teich | gezeichneter Vulkan |
 | `entstehung-leben` | `blitz` | `src/assets/sims/entstehung-leben/blitz.webp` (aus `dynamische-systeme/blitz.webp`) | 512 × 384 | Funken im Versuch, Aufgaben | gezeichnete Zickzacklinie |
 | `entstehung-leben` | `src/assets/vorschau/entstehung-leben.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-B |
+
+## Biologie: Wie Sucht entsteht (`sucht`, 02.01.2027)
+
+Steckbrief: `docs/biologie/steckbriefe/sucht.md`. Drei Lieferfotos aus `incoming/sucht/`, zwei Kopien vorhandener Bilder. `e-zigarette` und `energydrink` bleiben in `incoming/` (wirken wie Werbung). Alles andere ist gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `sucht` | `slot` | `src/assets/sims/sucht/spielautomat.webp` (aus `incoming/sucht/spielautomat.webp`) | 384 × 512 | Warum Automaten fesseln, Aufgaben; Prompt: Paket P58-C | gezeichneter Automat |
+| `sucht` | `ash` | `src/assets/sims/sucht/aschenbecher.webp` (aus `incoming/sucht/aschenbecher.webp`) | 384 × 384 | Aufgabe zum Rauchen (klein); Prompt: Paket P55-A | gezeichnete Schale |
+| `sucht` | `beer` | `src/assets/sims/sucht/bierglas.webp` (aus `incoming/sucht/bierglas.webp`) | 384 × 512 | Aufgabe „Stoff oder Verhalten“ (klein); Prompt: Paket P58-C | gezeichnetes Glas |
+| `sucht` | `phone` | `src/assets/sims/sucht/handy.webp` | 265 × 565 | Auslöser-Schleife, Der Weg heraus, Aufgaben; Kopie aus `src/assets/sims/sensoren/handy.webp`, Prompt dort | gezeichnetes Handy |
+| `sucht` | `cup` | `src/assets/sims/sucht/kaffeetasse.webp` | 384 × 384 | Auslöser-Schleife (Gewohnheit Erwachsener); Kopie aus `src/assets/sims/chiralitaet/kaffeetasse.webp`, Prompt dort | gezeichnete Tasse |
+| `sucht` | `src/assets/vorschau/sucht.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-G |
+

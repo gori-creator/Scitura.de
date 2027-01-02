@@ -194,6 +194,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "5.3",
               title: L("Sucht", "Addiction"),
               summary: L("Entstehung von Sucht, stoffgebundene und stoffungebundene Süchte, Beratung.", "How addiction develops, substance and behavioural addictions, advice services."),
+              simulations: ["sucht"],
             },
           ],
         },

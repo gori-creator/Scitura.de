@@ -12011,3 +12011,23 @@ Zweig `bilder/r221-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verwandtschaft
 4. > A single European mole cricket (Gryllotalpa gryllotalpa) seen from the side, head facing right, velvety brown body, broad shovel-like digging forelegs clearly visible, long antennae, landscape format 4 : 3
 
 **Titelbild** `verwandtschaft.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic branching phylogenetic tree with rounded branches in friendly flat colours, a fish, a frog, a lizard, a blackbird and a mouse sitting at the branch tips which all end on the same vertical line, no people
+
+## Runde 264 · Biologie: Bilder für `sucht` · offen (02.01.2027)
+
+Steckbrief `docs/biologie/steckbriefe/sucht.md`. Wege, Wiese, Auge und Diagramme zeichnet die Simulation selbst. Spielautomat, Handy und Tasse sind vorhanden.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `signallampe.webp` | 384 × 512 | transparent | Besser als erwartet: Signal | gezeichnete Lampe |
+| 2 | `geschenkpaket.webp` | 384 × 384 | transparent | Besser als erwartet: mögliche Belohnung | gezeichnetes Päckchen |
+| 3 | `lautsprecher.webp` | 384 × 512 | transparent | Gewöhnung: Ton | gezeichneter Lautsprecher |
+| 4 | `parkbank.webp` | 512 × 384 | transparent | Der Weg heraus: Ziel des neuen Weges | gezeichnete Bank |
+
+**Prompts**
+
+1. > A single round amber signal lamp glowing warmly, on a small grey metal base, seen from the front, portrait format 3 : 4
+2. > A single closed gift box in violet with an orange ribbon and bow, seen slightly from above at the front, square format
+3. > A single small generic black loudspeaker box with two round drivers, seen from the front at a slight angle, no brand, portrait format 3 : 4
+4. > A single simple wooden park bench with a backrest, seen from the front at a slight angle, landscape format 4 : 3

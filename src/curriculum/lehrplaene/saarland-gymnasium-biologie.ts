@@ -337,6 +337,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "N.4",
               title: L("NW-Zweig: Drogen und Sucht", "Science track: drugs and addiction"),
               summary: L("Legale und illegale Drogen und Formen der Sucht.", "Legal and illegal drugs and forms of addiction."),
+              simulations: ["sucht"],
             },
             {
               code: "N.5",
