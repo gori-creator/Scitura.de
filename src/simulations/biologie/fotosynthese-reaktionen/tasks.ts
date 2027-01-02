@@ -171,8 +171,8 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, t) => {
       const nadph = r() < 0.5;
       return numeric(
         nadph
-          ? L(`Wie viele NADPH braucht der Calvin-Zyklus für ${g} Moleküle Glucose?`, `How many NADPH does the Calvin cycle need for ${g} molecules of glucose?`)
-          : L(`Wie viele ATP braucht der Calvin-Zyklus für ${g} Moleküle Glucose?`, `How many ATP does the Calvin cycle need for ${g} molecules of glucose?`),
+          ? L(`Wie viele NADPH braucht der Calvin-Zyklus für ${g} ${g === 1 ? 'Molekül' : 'Moleküle'} Glucose?`, `How many NADPH does the Calvin cycle need for ${g} ${g === 1 ? 'molecule' : 'molecules'} of glucose?`)
+          : L(`Wie viele ATP braucht der Calvin-Zyklus für ${g} ${g === 1 ? 'Molekül' : 'Moleküle'} Glucose?`, `How many ATP does the Calvin cycle need for ${g} ${g === 1 ? 'molecule' : 'molecules'} of glucose?`),
         nadph ? b.nadph : b.atp,
         0,
         '',

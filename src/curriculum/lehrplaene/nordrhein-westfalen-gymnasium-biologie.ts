@@ -117,7 +117,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF4.1",
               title: L("Merkmale eines Ökosystems", "Features of an ecosystem"),
               summary: L("Biotop und Biozönose erkunden, Arten bestimmen, Jahreslauf, Wirbellose und Pilze.", "Exploring habitat and community, identifying species, seasons, invertebrates and fungi."),
-              simulations: ["bestimmen"],
+              simulations: ["bestimmen", "wirbellose"],
             },
             {
               code: "IF4.2",
@@ -191,13 +191,13 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF6.3",
               title: L("Karyogramm, Trisomie 21 und Pränataldiagnostik", "Karyotype, trisomy 21 and prenatal diagnosis"),
               summary: L("Chromosomensatz des Menschen, Genommutation und Grenzen der Diagnostik.", "Human chromosome set, genome mutation and limits of diagnosis."),
-              simulations: ["meiose"],
+              simulations: ["meiose", "humangenetik"],
             },
             {
               code: "IF6.4",
               title: L("Regeln der Vererbung", "Rules of inheritance"),
               summary: L("Gen und Allel, einfache Erbgänge und Familienstammbäume.", "Genes and alleles, simple inheritance and family pedigrees."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
           ],
         },
@@ -279,7 +279,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "EF.3",
               title: L("Familienstammbäume", "Family pedigrees"),
               summary: L("Vererbungsregeln auf Grundlage der Meiose bei der Stammbaumanalyse anwenden.", "Applying rules of inheritance based on meiosis to pedigree analysis."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "EF.4",
@@ -416,6 +416,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.4.3",
               title: L("Genetik menschlicher Erkrankungen", "Genetics of human diseases"),
               summary: L("Stammbäume, Gentest, Beratung und Gentherapie.", "Pedigrees, genetic testing, counselling and gene therapy."),
+              simulations: ["humangenetik"],
             },
             {
               code: "Q.4.4",

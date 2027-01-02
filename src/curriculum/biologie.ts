@@ -390,6 +390,22 @@ export const biologie: Subject = {
               ['Mendel', 'heredity', 'Punnett square', 'genotype', 'phenotype', 'dominant', 'recessive', 'test cross', 'pedigree', 'blood groups', 'pea'],
             ),
           },
+          // Nr. 41
+          {
+            id: 'humangenetik',
+            status: 'ready',
+            slug: L('stammbaeume-beim-menschen', 'human-pedigrees'),
+            title: L('Stammbäume beim Menschen', 'Human pedigrees'),
+            summary: L(
+              'Lies Stammbäume, finde den Erbgang durch Ausschluss, lose Kinder aus, verfolge X und Y, ordne ein Karyogramm und vergleiche die Häufigkeit der Trisomie 21 nach dem Alter. Mit Aufgaben auf zwei Niveaus.',
+              'Read pedigrees, find the mode of inheritance by elimination, draw children at random, follow X and Y, sort a karyogram and see how trisomy 21 depends on age. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Stammbaum', 'Stammbaumanalyse', 'Humangenetik', 'Erbgang', 'autosomal', 'X-chromosomal', 'dominant', 'rezessiv', 'Überträger', 'Genotyp', 'Mukoviszidose', 'Rot-Grün-Sehschwäche', 'Hämophilie', 'Karyogramm', 'Trisomie 21', 'Chromosomen'],
+              ['pedigree', 'pedigree analysis', 'human genetics', 'inheritance', 'autosomal', 'X-linked', 'dominant', 'recessive', 'carrier', 'genotype', 'cystic fibrosis', 'colour blindness', 'haemophilia', 'karyogram', 'trisomy 21', 'chromosomes'],
+            ),
+          },
         ]),
         topic('molekulargenetik', L('Molekulargenetik', 'Molecular genetics'), [
           // Nr. 9
@@ -562,6 +578,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Wirbeltiere', 'Wirbeltierklassen', 'Fische', 'Amphibien', 'Lurche', 'Reptilien', 'Kriechtiere', 'Vögel', 'Säugetiere', 'Körperbedeckung', 'Schuppen', 'Federn', 'Fell', 'Kiemen', 'Lunge', 'Hautatmung', 'gleichwarm', 'wechselwarm', 'Laich', 'Kaulquappe', 'Metamorphose', 'Grasfrosch'],
               ['vertebrates', 'classes of vertebrates', 'fish', 'amphibians', 'reptiles', 'birds', 'mammals', 'body covering', 'scales', 'feathers', 'fur', 'gills', 'lungs', 'skin breathing', 'warm-blooded', 'cold-blooded', 'spawn', 'tadpole', 'metamorphosis', 'common frog'],
+            ),
+          },
+          // Nr. 50
+          {
+            id: 'wirbellose',
+            status: 'ready',
+            slug: L('wirbellose-tiere', 'invertebrates'),
+            title: L('Wirbellose Tiere', 'Invertebrates'),
+            summary: L(
+              'Ordne zwölf wirbellose Tiere ihren Gruppen zu, zähle Beine, blicke in Regenwurm, Schnecke, Spinne und Krebs, lass einen Regenwurm kriechen und Böden durchmischen und mache einen Wahlversuch mit Kellerasseln. Mit Aufgaben.',
+              'Sort twelve invertebrates into their groups, count legs, look inside earthworm, snail, spider and crayfish, let an earthworm creep and mix the soil and run a choice experiment with woodlice. With tasks.',
+            ),
+            grades: [5, 9],
+            keywords: L(
+              ['Wirbellose', 'Regenwurm', 'Ringelwürmer', 'Weichtiere', 'Schnecke', 'Muschel', 'Kalmar', 'Spinnentiere', 'Kreuzspinne', 'Krebstiere', 'Flusskrebs', 'Kellerassel', 'Gliederfüßer', 'Tausendfüßer', 'Nesseltiere', 'Qualle', 'Koralle', 'Stachelhäuter', 'Seestern', 'Seeigel', 'Außenskelett', 'Hautatmung', 'Kiemen', 'offener Blutkreislauf', 'Bauchmark', 'Ringmuskeln', 'Längsmuskeln', 'Boden', 'Wahlversuch'],
+              ['invertebrates', 'earthworm', 'ringed worms', 'annelids', 'molluscs', 'snail', 'mussel', 'squid', 'arachnids', 'garden spider', 'crustaceans', 'crayfish', 'woodlouse', 'arthropods', 'myriapods', 'centipede', 'cnidarians', 'jellyfish', 'coral', 'echinoderms', 'starfish', 'sea urchin', 'exoskeleton', 'skin breathing', 'gills', 'open circulation', 'ventral nerve cord', 'circular muscles', 'longitudinal muscles', 'soil', 'choice experiment'],
             ),
           },
           // Nr. 38

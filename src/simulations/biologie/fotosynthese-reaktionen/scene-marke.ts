@@ -83,8 +83,11 @@ function scene(v: PanelView, r: Rect, m: Marked, progress: number): void {
   const inY = [top + H * 0.22, top + H * 0.7] as const;
   (['wasser', 'co2'] as const).forEach((kind, i) => {
     const y = inY[i]!;
-    for (let k = 0; k < 6; k++) molecule(v, kind, lx + ((k % 3) - 1) * R * 5, y + (Math.floor(k / 3) - 0.5) * R * 3.4, R, m === kind);
-    label(v, NAME[kind][v.lang], lx, y + R * 3.4 + 12, { size: 13.5, weight: 750, align: 'center', halo: true });
+    // so viele Teilchen zeichnen, wie die Beschriftung sagt: 12 H₂O in vier Reihen, 6 CO₂ in zwei
+    const rows = kind === 'wasser' ? 4 : 2;
+    const gap = kind === 'wasser' ? R * 2.9 : R * 3.4;
+    for (let k = 0; k < rows * 3; k++) molecule(v, kind, lx + ((k % 3) - 1) * R * 5, y + (Math.floor(k / 3) - (rows - 1) / 2) * gap, R, m === kind);
+    label(v, NAME[kind][v.lang], lx, y + ((rows - 1) / 2) * gap + R * 1.7 + 12, { size: 13.5, weight: 750, align: 'center', halo: true });
   });
   arrow(v, r.x + r.w * 0.4, top + H * 0.47, r.x + r.w * 0.53, top + H * 0.47, v.th.muted, 5);
   label(v, T(v, 'Licht', 'light'), r.x + r.w * 0.465, top + H * 0.47 - 18, { size: 13, weight: 700, align: 'center', color: c.light });
