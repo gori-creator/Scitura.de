@@ -252,7 +252,7 @@ export default defineSimulation({
       else if (kind === 'ex') ctx.set({ ex: a === '1' });
       else if (kind === 'ro') ctx.set({ ro: a as Order, st: '' });
       else if (kind === 'tg') ctx.set({ tg: Number(a), st: '' });
-      else if (kind === 'opt') ctx.set({ qa: a });
+      else if (kind === 'opt' && verdict !== 'ok') ctx.set({ qa: a }); // Nach der richtigen Antwort bleibt die Auswahl stehen
       halt();
       if (mode() !== 'ueben') ctx.announce(message());
       refresh();

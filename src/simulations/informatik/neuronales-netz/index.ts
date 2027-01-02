@@ -257,6 +257,8 @@ export default defineSimulation({
     /* ---------------- Antippen ---------------- */
     function tap(id: string): void {
       const [kind = '', a = ''] = id.split('-');
+      // Nach der richtigen Antwort bleibt die Antwort stehen
+      if (qVerdict === 'ok' && mode() === 'ueben' && ['up', 'down', 'opt'].some((k) => id.startsWith(k))) return;
       if (kind === 'pt') {
         const { x } = setOf(String(p.ds)).train[Number(a)]!;
         ctx.set({ px: x[0]!, py: x[1]! });
@@ -269,7 +271,7 @@ export default defineSimulation({
         b[i] = Math.max(0, Math.min(8, b[i] + (kind === 'up' ? 1 : -1)));
         if (!b[0]) b[1] = 0;
         // Weiterbauen nimmt eine alte Rückmeldung weg
-        if (qVerdict !== 'ok') qVerdict = null;
+        qVerdict = null;
         ctx.set({ qa: b.join(' ') });
         ctx.announce(tr('bYours', { s: netName(sizesOf(...b)) }));
       } else if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
