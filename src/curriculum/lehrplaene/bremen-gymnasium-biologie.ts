@@ -471,7 +471,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q3.5",
               title: L("Gentechnik (Leistungskurs)", "Genetic engineering (advanced course)"),
               summary: L("Nur im Leistungskurs: PCR und Gelelektrophorese, Veränderung und Einbau von DNA, transgene Organismen.", "Advanced course only: PCR and gel electrophoresis, modifying and inserting DNA, transgenic organisms."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
           ],
         },

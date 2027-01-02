@@ -465,8 +465,9 @@
                 "de": "Gentest, Gentherapie und Klonen und ethische Fragen.",
                 "en": "Genetic testing, gene therapy, cloning and ethical questions."
               },
-              "simulations": [],
-              "luecke": "Gentechnik Anwendungen"
+              "simulations": [
+                "gentechnik-nutzen"
+              ]
             }
           ]
         },
@@ -698,8 +699,9 @@
             "de": "Präimplantationsdiagnostik und Ethik. Im Leistungskurs zusätzlich: CRISPR/Cas, Chancen und Risiken und Medikamentenherstellung.",
             "en": "Preimplantation diagnosis and ethics. Advanced course also: CRISPR/Cas, benefits and risks, drug production."
           },
-          "simulations": [],
-          "luecke": "CRISPR"
+          "simulations": [
+            "gentechnik-nutzen"
+          ]
         },
         {
           "code": "Q1.5",

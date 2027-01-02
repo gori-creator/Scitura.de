@@ -416,7 +416,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B12 2.4",
               title: L("Neukombination und Veränderung genetischer Information", "Recombination and alteration of genetic information"),
               summary: L("Meiose, Genom- und Genmutationen, Veränderung von Erbanlagen (u. a. CRISPR/Cas), Anwendungen der Gentechnik und Ethik. Auf erhöhtem Niveau zusätzlich: gonosomale Abweichungen, Polyploidie und Krebsgene.", "Meiosis, genome and gene mutations, altering genes (e.g. CRISPR/Cas), applications of genetic engineering and ethics. Advanced level also: sex chromosome anomalies, polyploidy and cancer genes."),
-              simulations: ["meiose"],
+              simulations: ["meiose", "gentechnik-nutzen"],
             },
             {
               code: "B12 2.5",

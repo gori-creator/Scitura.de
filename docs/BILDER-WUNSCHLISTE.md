@@ -11904,6 +11904,20 @@ Zweig `bilder/r238-<lauf>`, Steckbrief `docs/biologie/steckbriefe/einzeller.md`.
 
 1. > Photorealistic light micrograph of a single Gonium pectorale colony seen from above: a flat plate of exactly 16 bright green oval cells in transparent jelly, four in the centre and twelve around them, each with two fine flagella pointing outwards, pale grey bright-field background, sharp, no text, no labels, no scale bar
 
+## Runde 239 · Biologie: Bilder für `gentechnik-nutzen` · offen (02.01.2027)
+
+Zweig `bilder/r239-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gentechnik-nutzen.md`. Plasmid, DNA, Cas9 und Stoffwechselkette zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/gentechnik-nutzen/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `naehrboden-kolonien.webp` | 640 × 480 | transparent | Insulin, Schritt Auslesen | gezeichnete Petrischale |
+
+**Prompts**
+
+1. > A round glass Petri dish with pale yellow agar and about twelve small round cream-white bacterial colonies, seen from above at an angle of 50 degrees, centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no labels, no people, no hands, no shadow
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.
