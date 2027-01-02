@@ -374,6 +374,24 @@ export const biologie: Subject = {
             ),
           },
         ]),
+        topic('ausscheidung', L('Niere und Haut', 'Kidneys and skin'), [
+          // Nr. 61
+          {
+            id: 'niere',
+            status: 'ready',
+            slug: L('niere-und-haut', 'kidneys-and-skin'),
+            title: L('Niere und Haut', 'Kidneys and skin'),
+            summary: L(
+              'Finde heraus, was durch die Filterwand der Niere passt, ziehe einen Tropfen durch das Nierenkanälchen, vergleiche Trinken, Schwitzen und Harn, starte eine Dialyse und erkunde die Schichten der Haut bei Hitze und Kälte. Mit Aufgaben.',
+              'Find out what fits through the filter wall of the kidney, drag a drop through the tubule, compare drinking, sweating and urine, start a dialysis and explore the layers of the skin in heat and cold. With tasks.',
+            ),
+            grades: [7, 8],
+            keywords: L(
+              ['Niere', 'Haut', 'Ausscheidung', 'Harn', 'Urin', 'Primärharn', 'Nephron', 'Nierenkörperchen', 'Nierenkanälchen', 'Nierenrinde', 'Nierenmark', 'Nierenbecken', 'Harnleiter', 'Harnblase', 'Harnstoff', 'Wasserhaushalt', 'Dialyse', 'Nierenschwelle', 'Oberhaut', 'Lederhaut', 'Unterhaut', 'Schweißdrüse', 'Schwitzen', 'Gänsehaut'],
+              ['kidney', 'skin', 'excretion', 'urine', 'primary urine', 'nephron', 'glomerulus', 'tubule', 'renal cortex', 'renal medulla', 'renal pelvis', 'ureter', 'bladder', 'urea', 'water balance', 'dialysis', 'renal threshold', 'epidermis', 'dermis', 'subcutis', 'sweat gland', 'sweating', 'goose bumps'],
+            ),
+          },
+        ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
           // Nr. 48
           {
@@ -759,6 +777,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Nervenzelle', 'Neuron', 'Axon', 'Ruhepotenzial', 'Aktionspotenzial', 'Natriumkanal', 'Kaliumkanal', 'Natrium-Kalium-Pumpe', 'Depolarisation', 'Repolarisation', 'Hyperpolarisation', 'Schwelle', 'Alles-oder-nichts', 'Refraktärzeit', 'Myelin', 'Schnürring', 'saltatorisch', 'Erregungsleitung', 'Goldman', 'Hodgkin-Huxley'],
               ['nerve cell', 'neuron', 'axon', 'resting potential', 'action potential', 'sodium channel', 'potassium channel', 'sodium-potassium pump', 'depolarisation', 'repolarisation', 'hyperpolarisation', 'threshold', 'all or nothing', 'refractory period', 'myelin', 'node of Ranvier', 'saltatory', 'conduction', 'Goldman', 'Hodgkin-Huxley'],
+            ),
+          },
+          // Nr. 67
+          {
+            id: 'lichtsinneszelle',
+            status: 'ready',
+            slug: L('vom-licht-zum-nervensignal', 'from-light-to-nerve-signal'),
+            title: L('Vom Licht zum Nervensignal', 'From light to nerve signal'),
+            summary: L(
+              'Beobachte ein Stäbchen im Dunkeln und im Licht, ordne die Signalkette vom Rhodopsin bis zum Ionenkanal, zähle die Verstärkung, nimm eine Spannungskurve auf und vergleiche mit Riechen, Hören und Tasten. Mit Aufgaben.',
+              'Watch a rod cell in the dark and in light, order the signal chain from rhodopsin to the ion channel, count the amplification, record a voltage curve and compare with smell, hearing and touch. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Lichtsinneszelle', 'Fotorezeptor', 'Stäbchen', 'Rhodopsin', 'Retinal', 'Transducin', 'G-Protein', 'Phosphodiesterase', 'cGMP', 'Second Messenger', 'Dunkelstrom', 'Rezeptorpotenzial', 'Hyperpolarisation', 'Glutamat', 'Signaltransduktion', 'Signalverstärkung', 'Dunkeladaptation', 'Kohlrausch-Knick', 'Sinneszelle', 'Transduktion'],
+              ['photoreceptor', 'rod cell', 'rhodopsin', 'retinal', 'transducin', 'G protein', 'phosphodiesterase', 'cGMP', 'second messenger', 'dark current', 'receptor potential', 'hyperpolarisation', 'glutamate', 'signal transduction', 'amplification', 'dark adaptation', 'Kohlrausch kink', 'sensory cell', 'transduction'],
             ),
           },
         ]),

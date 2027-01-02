@@ -407,6 +407,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.4.3.3",
               title: L("Sinneszelle und Wahrnehmung", "Sensory cell and perception"),
               summary: L("Reizaufnahme und Transduktion sowie Entstehung der Wahrnehmung im Gehirn. Im Leistungsfach zusätzlich: Second-Messenger-Prinzip an der Lichtsinneszelle.", "Stimulus reception, transduction and how perception arises in the brain. Advanced course also: second messenger principle in photoreceptors."),
+              simulations: ["lichtsinneszelle"],
             },
           ],
         },

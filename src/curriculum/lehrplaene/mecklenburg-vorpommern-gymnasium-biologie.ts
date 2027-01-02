@@ -557,6 +557,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "N.1",
               title: L("Grundlagen der Neurophysiologie", "Basics of neurophysiology"),
               summary: L("Reiz, Sinneszelle und Bau der Nervenzelle. Im Leistungskurs zusätzlich: Reizarten, Myelin und Codierung.", "Stimulus, sensory cell and structure of the neuron. Advanced course also: types of stimuli, myelin and coding."),
+              simulations: ["lichtsinneszelle"],
             },
             {
               code: "N.2",

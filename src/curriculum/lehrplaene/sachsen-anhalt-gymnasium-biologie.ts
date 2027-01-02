@@ -166,7 +166,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K4.3",
               title: L("Herz, Blut und Kreislauf", "Heart, blood and circulation"),
               summary: L("Stofftransport, Ausscheidung, Puls und Blutdruck.", "Transport, excretion, pulse and blood pressure."),
-              simulations: ["herz-kreislauf", "blut"],
+              simulations: ["herz-kreislauf", "blut", "niere"],
             },
             {
               code: "K4.4",
@@ -399,7 +399,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K2.3",
               title: L("Sinneszellen, Hormone, Stress und Lernen (eA)", "Sensory cells, hormones, stress and learning (advanced)"),
               summary: L("Nur eA: Fotorezeptoren, Hormonwirkung, Stress, Reflex und Konditionierung, Schlüsselreize, neuronale Plastizität.", "eA only: photoreceptors, hormone action, stress, reflex and conditioning, sign stimuli, neuronal plasticity."),
-              simulations: ["verhalten", "gehirn-lernen", "stress-hormone"],
+              simulations: ["verhalten", "gehirn-lernen", "stress-hormone", "lichtsinneszelle"],
             },
           ],
         },
