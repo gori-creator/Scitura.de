@@ -101,7 +101,8 @@
               },
               "simulations": [
                 "wirbeltiere",
-                "angepasstheit"
+                "angepasstheit",
+                "vogelflug"
               ]
             },
             {

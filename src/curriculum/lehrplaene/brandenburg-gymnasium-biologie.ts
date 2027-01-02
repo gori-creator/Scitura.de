@@ -96,6 +96,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.6.1",
               title: L("Fortbewegung von Tieren", "How animals move"),
               summary: L("Gehen, Laufen, Fliegen und Schwimmen; Vogelkörper, Flügel, Federn und Schwimmblase als Angepasstheiten.", "Walking, running, flying and swimming; bird body, wings, feathers and swim bladder as adaptations."),
+              simulations: ["vogelflug"],
             },
             {
               code: "3.6.2",

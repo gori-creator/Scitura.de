@@ -9401,4 +9401,23 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos 
 | `gentechnik-nutzen` | `reis-golden` | `src/assets/sims/gentechnik-nutzen/reis-golden.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Goldener Reis, Abwägen, Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `reis-weiss` | `src/assets/sims/gentechnik-nutzen/reis-weiss.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Goldener Reis, Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `sojabohnen` | `src/assets/sims/gentechnik-nutzen/sojabohnen.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Abwägen | Name als Text |
+
+## Biologie: Vögel und Fliegen (`vogelflug`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos stammen aus der Lieferung in `incoming/vogelflug/`, Prompts in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 240.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `vogelflug` | `albatros` | `src/assets/sims/vogelflug/albatros.webp` (aus `incoming/vogelflug`) | 640 × 384 | Gleiten, Flügelformen | Name als Text |
+| `vogelflug` | `bussard-segelnd` | `src/assets/sims/vogelflug/bussard-segelnd.webp` (aus `incoming/vogelflug`) | 640 × 384 | Flügel im Wind, Gleiten, Flugarten, Flügelformen | Name als Text |
+| `vogelflug` | `daunenfeder` | `src/assets/sims/vogelflug/daunenfeder.webp` (aus `incoming/vogelflug`) | 384 × 384 | Federn und Aufgaben | Name als Text |
+| `vogelflug` | `kolibri` | `src/assets/sims/vogelflug/kolibri.webp` (aus `incoming/vogelflug`) | 384 × 384 | Flugarten, Flügelformen | Name als Text |
+| `vogelflug` | `mauersegler` | `src/assets/sims/vogelflug/mauersegler.webp` (aus `incoming/vogelflug`) | 512 × 384 | Gleiten, Flugarten, Flügelformen | Name als Text |
+| `vogelflug` | `pinguin` | `src/assets/sims/vogelflug/pinguin.webp` (aus `src/assets/sims/wirbeltiere`) | 237 × 420 | Flügelformen und Aufgaben | Name als Text |
+| `vogelflug` | `schwungfeder` | `src/assets/sims/vogelflug/schwungfeder.webp` (aus `incoming/vogelflug`) | 384 × 512 | Federn und Aufgaben | Name als Text |
+| `vogelflug` | `storch` | `src/assets/sims/vogelflug/storch.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Flügelformen und Aufgaben | Name als Text |
+| `vogelflug` | `strauss` | `src/assets/sims/vogelflug/strauss.webp` (aus `src/assets/sims/wirbeltiere`) | 384 × 384 | Flügelformen und Aufgaben | Name als Text |
+| `vogelflug` | `taube-flug` | `src/assets/sims/vogelflug/taube-flug.webp` (aus `incoming/vogelflug`) | 512 × 384 | Flugarten, Flügelformen | Name als Text |
+| `vogelflug` | `vogelknochen` | `src/assets/sims/vogelflug/vogelknochen.webp` (aus `incoming/vogelflug`) | 512 × 384 | Skelett und Knochen, Aufgaben | Name als Text |
+| `vogelflug` | `vogelskelett` | `src/assets/sims/vogelflug/vogelskelett.webp` (aus `incoming/vogelflug`) | 384 × 512 | Skelett und Knochen, Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `src/assets/vorschau/gentechnik-nutzen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-D |

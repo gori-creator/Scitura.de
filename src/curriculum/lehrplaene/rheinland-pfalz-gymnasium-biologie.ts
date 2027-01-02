@@ -37,7 +37,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF3",
           title: L("Themenfeld 3: Bewegung zu Wasser, zu Lande und in der Luft (biologischer Anteil)", "Topic field 3: movement in water, on land and in air (biological part)"),
           summary: L("Skelett, Gelenke und Muskeln als Gegenspieler, Energie aus Nährstoffen und Angepasstheit an Bewegung.", "Skeleton, joints and antagonistic muscles, energy from nutrients and adaptations for movement."),
-          simulations: ["bewegung"],
+          simulations: ["bewegung", "vogelflug"],
         },
         {
           code: "TF4",
