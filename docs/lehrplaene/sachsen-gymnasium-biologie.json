@@ -234,7 +234,8 @@
                 "en": "Root, stem and leaf and their jobs; reactants, products and conditions of photosynthesis."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "pflanzenorgane"
               ]
             },
             {
@@ -776,7 +777,8 @@
                 "en": "Root structure and water uptake through root hairs."
               },
               "simulations": [
-                "osmose"
+                "osmose",
+                "pflanzenorgane"
               ]
             },
             {
@@ -789,8 +791,9 @@
                 "de": "Gewebe mikroskopieren und zeichnen; Stofftransport, Transpiration und Spaltöffnungen.",
                 "en": "Microscopy and drawing of tissues; transport, transpiration and stomata."
               },
-              "simulations": [],
-              "luecke": "Pflanzengewebe"
+              "simulations": [
+                "pflanzenorgane"
+              ]
             },
             {
               "code": "LB1.4",

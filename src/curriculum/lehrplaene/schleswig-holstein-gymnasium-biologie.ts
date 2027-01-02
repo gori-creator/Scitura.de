@@ -66,7 +66,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A1.7",
               title: L("Bau und Entwicklung von Blütenpflanzen", "Structure and development of flowering plants"),
               summary: L("Blüte, Blatt, Spross, Wurzel sowie Keimung und Wachstum.", "Flower, leaf, stem, root, germination and growth."),
-              simulations: ["bluetenpflanzen"],
+              simulations: ["bluetenpflanzen", "pflanzenorgane"],
             },
           ],
         },

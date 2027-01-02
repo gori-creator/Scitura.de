@@ -36,7 +36,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "PTL.2",
               title: L("Samenpflanzen", "Seed plants"),
               summary: L("Bau, Fortpflanzung und Bedeutung von Samenpflanzen, Keimungsversuche. Optional: Herbarium und Bestimmungsschlüssel.", "Structure, reproduction and importance of seed plants, germination experiments. Optional: herbarium and identification key."),
-              simulations: ["bluetenpflanzen", "bestimmen"],
+              simulations: ["bluetenpflanzen", "bestimmen", "pflanzenorgane"],
             },
             {
               code: "PTL.3",

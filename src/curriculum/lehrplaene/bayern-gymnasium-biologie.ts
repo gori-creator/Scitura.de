@@ -109,7 +109,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT6 1.2.2",
               title: L("Fotosynthese und Zellatmung", "Photosynthesis and respiration"),
               summary: L("Aufgaben von Wurzel, Spross und Blatt, beide Prozesse auf Teilchenebene und ihre Bedeutung.", "Functions of root, stem and leaf, both processes at particle level and their importance."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "pflanzenorgane"],
             },
             {
               code: "NT6 1.2.3",

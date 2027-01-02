@@ -854,6 +854,22 @@ export const biologie: Subject = {
               ['flowering plants', 'flower', 'cherry blossom', 'pollination', 'fertilisation', 'pollen', 'pollen tube', 'stamen', 'carpel', 'stigma', 'style', 'ovary', 'ovule', 'fruit', 'seed', 'germination', 'germination experiment', 'bean', 'cress', 'honeybee', 'hazel', 'wind pollination', 'seed dispersal', 'floral diagram'],
             ),
           },
+          // Nr. 58
+          {
+            id: 'pflanzenorgane',
+            status: 'ready',
+            slug: L('wurzel-spross-blatt', 'root-stem-leaf'),
+            title: L('Wurzel, Spross, Blatt: Wasser in der Pflanze', 'Root, stem, leaf: water in the plant'),
+            summary: L(
+              'Nimm einer Rapspflanze ein Organ weg und vergleiche sie mit einer gesunden. Lass Wurzelhaare wachsen, schneide eine blau gefärbte Selleriestange durch, miss den Sog der Blätter mit einer Luftblase, enttarne Kartoffel und Kaktusdorn und tippe Gewebe im Querschnitt an. Mit Aufgaben.',
+              'Take an organ away from a rapeseed plant and compare it with a healthy one. Grow root hairs, cut a celery stick dyed blue, measure the pull of the leaves with an air bubble, unmask potato and cactus spine and tap tissues in cross section. With tasks.',
+            ),
+            grades: [5, 9],
+            keywords: L(
+              ['Pflanzenorgane', 'Wurzel', 'Spross', 'Sprossachse', 'Stängel', 'Blatt', 'Wurzelhaare', 'Oberflächenvergrößerung', 'Leitungsbahnen', 'Leitbündel', 'Wassertransport', 'Transpiration', 'Verdunstung', 'Transpirationssog', 'Spaltöffnung', 'Schließzellen', 'Potometer', 'Sellerie', 'Raps', 'Metamorphosen', 'Kartoffel', 'Zwiebel', 'Kohlrabi', 'Ranke', 'Dorn', 'Holzteil', 'Siebteil', 'Xylem', 'Phloem', 'Kambium', 'Jahresringe', 'Blattquerschnitt'],
+              ['plant organs', 'root', 'shoot', 'stem', 'leaf', 'root hairs', 'surface area', 'vascular bundles', 'water transport', 'transpiration', 'evaporation', 'transpiration pull', 'stoma', 'guard cells', 'potometer', 'celery', 'rapeseed', 'modified organs', 'potato', 'onion', 'kohlrabi', 'tendril', 'spine', 'xylem', 'phloem', 'cambium', 'annual rings', 'leaf section'],
+            ),
+          },
         ]),
         topic('oekosystem', L('Ökosystem', 'Ecosystem'), [
           // Nr. 55

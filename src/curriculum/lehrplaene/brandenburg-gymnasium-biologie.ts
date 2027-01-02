@@ -41,7 +41,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.3.1",
               title: L("Pflanzenwachstum und Gasaustausch", "Plant growth and gas exchange"),
               summary: L("Pflanzen wandeln Lichtenergie um (erste Vorstellung von der Fotosynthese); Pflanzen und Tiere tauschen Sauerstoff und Kohlenstoffdioxid aus.", "Plants convert light energy (a first idea of photosynthesis); plants and animals exchange oxygen and carbon dioxide."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "pflanzenorgane"],
             },
             {
               code: "3.3.2",

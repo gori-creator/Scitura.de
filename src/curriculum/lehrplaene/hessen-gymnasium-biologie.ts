@@ -74,7 +74,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "5.4",
           title: L("Der Lebenszyklus einer Blütenpflanze (16 Std.)", "Life cycle of a flowering plant (16 h)"),
           summary: L("Keimung, Organe, Fotosynthese als Wortgleichung, Blüte, Bestäubung, Früchte und Bestimmen.", "Germination, organs, photosynthesis as a word equation, flowers, pollination, fruits and identification."),
-          simulations: ["bluetenpflanzen", "bestimmen"],
+          simulations: ["bluetenpflanzen", "bestimmen", "pflanzenorgane"],
         },
       ],
     },

@@ -57,7 +57,8 @@
               },
               "simulations": [
                 "bluetenpflanzen",
-                "bestimmen"
+                "bestimmen",
+                "pflanzenorgane"
               ]
             },
             {

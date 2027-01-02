@@ -130,7 +130,8 @@
                 "en": "Flower, leaf, stem, root, germination and growth."
               },
               "simulations": [
-                "bluetenpflanzen"
+                "bluetenpflanzen",
+                "pflanzenorgane"
               ]
             }
           ]

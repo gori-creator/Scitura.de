@@ -79,7 +79,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K4.1",
               title: L("Organe, Blüte, Bestäubung und Keimung", "Organs, flower, pollination and germination"),
               summary: L("Pflanzenorgane, ungeschlechtliche und geschlechtliche Vermehrung, Bestäubung und Keimungsbedingungen.", "Plant organs, asexual and sexual reproduction, pollination and conditions for germination."),
-              simulations: ["bluetenpflanzen"],
+              simulations: ["bluetenpflanzen", "pflanzenorgane"],
             },
             {
               code: "K4.2",
@@ -191,7 +191,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K5.1",
               title: L("Wasserhaushalt: Diffusion und Osmose", "Water balance: diffusion and osmosis"),
               summary: L("Wurzel, Sprossachse und Blatt beim Aufnehmen und Leiten von Wasser.", "Root, stem and leaf in water uptake and transport."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "pflanzenorgane"],
             },
             {
               code: "K5.2",

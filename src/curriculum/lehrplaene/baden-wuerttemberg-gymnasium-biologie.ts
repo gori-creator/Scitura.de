@@ -123,7 +123,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.8.1",
               title: L("Blütenpflanzen: Organe, Keimung und Fortpflanzung", "Flowering plants: organs, germination and reproduction"),
               summary: L("Organe und Blütenbau, Keimungsversuche, Bestäubung, Befruchtung, Fruchtbildung, Samenausbreitung und ungeschlechtliche Vermehrung.", "Organs and flower structure, germination experiments, pollination, fertilisation, fruit formation, seed dispersal and asexual reproduction."),
-              simulations: ["bluetenpflanzen"],
+              simulations: ["bluetenpflanzen", "pflanzenorgane"],
             },
             {
               code: "3.1.8.2",

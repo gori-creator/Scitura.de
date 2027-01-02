@@ -9561,6 +9561,25 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder
 | `populationswachstum` | `pantoffeltierchen` | `src/assets/sims/populationswachstum/pantoffeltierchen.webp` (aus `incoming/populationswachstum/pantoffeltierchen.webp`) | 512 × 384 | Aufgaben | Name als Text |
 | `populationswachstum` | `rentier` | `src/assets/sims/populationswachstum/rentier.webp` (aus `incoming/populationswachstum/rentier.webp`) | 512 × 448 | Insel, Aufgaben | Name als Text |
 | `populationswachstum` | `wasserlinsen` | `src/assets/sims/populationswachstum/wasserlinsen.webp` (aus `incoming/populationswachstum/wasserlinsen.webp`) | 512 × 384 | Teich, Aufgaben | Name als Text |
+
+## Biologie: Wurzel, Spross, Blatt: Wasser in der Pflanze (`pflanzenorgane`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder aus `incoming/pflanzenorgane` stammen aus den Bilderpaketen (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 244.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `pflanzenorgane` | `baumscheibe` | `src/assets/sims/pflanzenorgane/baumscheibe.webp` (aus `incoming/pflanzenorgane/baumscheibe.webp`) | 384 × 384 | Gewebe im Schnitt, Aufgaben | Name als Text |
+| `pflanzenorgane` | `blatt` | `src/assets/sims/pflanzenorgane/blatt.webp` (aus `src/assets/sims/fotosynthese-faktoren/blatt.webp`) | 384 × 384 | Sog in den Blättern, Aufgaben | Name als Text |
+| `pflanzenorgane` | `erbsenranke` | `src/assets/sims/pflanzenorgane/erbsenranke.webp` (aus `incoming/pflanzenorgane/erbsenranke.webp`) | 384 × 384 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `kaktus-kugel` | `src/assets/sims/pflanzenorgane/kaktus-kugel.webp` (aus `incoming/pflanzenorgane/kaktus-kugel.webp`) | 384 × 384 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `karotten` | `src/assets/sims/pflanzenorgane/karotten.webp` (aus `src/assets/sims/farbstoffe/karotten.webp`) | 384 × 384 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `kartoffel` | `src/assets/sims/pflanzenorgane/kartoffel.webp` (aus `src/assets/sims/naehrstoffe/kartoffel.webp`) | 384 × 384 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `kohlrabi` | `src/assets/sims/pflanzenorgane/kohlrabi.webp` (aus `incoming/pflanzenorgane/kohlrabi.webp`) | 384 × 384 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `kressekeimling-wurzelhaare` | `src/assets/sims/pflanzenorgane/kressekeimling-wurzelhaare.webp` (aus `incoming/pflanzenorgane/kressekeimling-wurzelhaare.webp`) | 384 × 384 | Wurzelhaare, Aufgaben | Name als Text |
+| `pflanzenorgane` | `kuechenzwiebel` | `src/assets/sims/pflanzenorgane/kuechenzwiebel.webp` (aus `src/assets/sims/zelle-mikroskop/kuechenzwiebel.webp`) | 512 × 512 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `raps-ganz` | `src/assets/sims/pflanzenorgane/raps-ganz.webp` (aus `incoming/pflanzenorgane/raps-ganz.webp`) | 384 × 512 | Was fehlt der Pflanze?, Aufgaben | Name als Text |
+| `pflanzenorgane` | `sellerie-gefaerbt` | `src/assets/sims/pflanzenorgane/sellerie-gefaerbt.webp` (aus `incoming/pflanzenorgane/sellerie-gefaerbt.webp`) | 384 × 512 | Gefärbtes Wasser, Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `sellerie-querschnitt` | `src/assets/sims/pflanzenorgane/sellerie-querschnitt.webp` (aus `incoming/pflanzenorgane/sellerie-querschnitt.webp`) | 384 × 384 | Gefärbtes Wasser, Aufgaben | Name als Text |
 ## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
 
 Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).

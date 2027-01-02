@@ -344,8 +344,9 @@
                 "de": "Grundorgane und ihre Aufgaben.",
                 "en": "Basic organs and their functions."
               },
-              "simulations": [],
-              "luecke": "Pflanzenorgane"
+              "simulations": [
+                "pflanzenorgane"
+              ]
             },
             {
               "code": "B.2",
@@ -385,8 +386,9 @@
                 "de": "Aufnahme durch die Wurzel und Leitung in der Sprossachse.",
                 "en": "Uptake by roots and transport in the stem."
               },
-              "simulations": [],
-              "luecke": "Pflanzenorgane"
+              "simulations": [
+                "pflanzenorgane"
+              ]
             },
             {
               "code": "B.5",

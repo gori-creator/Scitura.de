@@ -42,7 +42,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "1.3",
               title: L("Blütenpflanze, Keimung und Wachstum", "Flowering plant, germination and growth"),
               summary: L("Teile einer Blütenpflanze und ihre Aufgaben; Versuche zu Keimung und Wachstum.", "Parts of a flowering plant and their functions; experiments on germination and growth."),
-              simulations: ["bluetenpflanzen"],
+              simulations: ["bluetenpflanzen", "pflanzenorgane"],
             },
           ],
         },
@@ -138,7 +138,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.2",
               title: L("Auf- und abbauender Stoffwechsel", "Anabolism and catabolism"),
               summary: L("Laubblatt, Stofftransport, Fotosynthese und Zellatmung als Wortgleichungen; Umweltfaktoren im Versuch.", "Foliage leaf, transport, photosynthesis and respiration as word equations; experiments on environmental factors."),
-              simulations: ["fotosynthese-faktoren", "zellatmung"],
+              simulations: ["fotosynthese-faktoren", "zellatmung", "pflanzenorgane"],
             },
             {
               code: "2.3",

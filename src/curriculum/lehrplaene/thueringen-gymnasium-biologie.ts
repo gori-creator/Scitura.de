@@ -36,7 +36,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT2.1",
               title: L("Aufbau und Ernährung", "Structure and nutrition"),
               summary: L("Wurzel und Spross, Stofftransport und Fotosynthese mit einfachen Versuchen.", "Root and shoot, transport and photosynthesis with simple experiments."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "pflanzenorgane"],
             },
             {
               code: "MNT2.2",
@@ -204,7 +204,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.2.1.1.1",
               title: L("Stofftransport und Laubblatt", "Transport and the leaf"),
               summary: L("Organe, Diffusion, Osmose, Transpirationssog und Blattbau.", "Organs, diffusion, osmosis, transpiration pull and leaf structure."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "pflanzenorgane"],
             },
             {
               code: "2.2.1.1.2",

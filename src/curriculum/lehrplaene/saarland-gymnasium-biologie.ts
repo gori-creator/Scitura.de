@@ -168,6 +168,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "B.1",
               title: L("Bau der Samenpflanzen", "Structure of seed plants"),
               summary: L("Grundorgane und ihre Aufgaben.", "Basic organs and their functions."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "B.2",
@@ -185,6 +186,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "B.4",
               title: L("Wasseraufnahme und Stofftransport", "Water uptake and transport"),
               summary: L("Aufnahme durch die Wurzel und Leitung in der Sprossachse.", "Uptake by roots and transport in the stem."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "B.5",
