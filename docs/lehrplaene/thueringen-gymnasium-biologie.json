@@ -367,8 +367,9 @@
                 "de": "Niere, Haut und Lunge als Ausscheidungsorgane.",
                 "en": "Kidneys, skin and lungs as excretory organs."
               },
-              "simulations": [],
-              "luecke": "Haut und Niere"
+              "simulations": [
+                "niere"
+              ]
             },
             {
               "code": "2.1.1.3.6",

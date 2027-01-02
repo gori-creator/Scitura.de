@@ -173,6 +173,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.3.5",
               title: L("Ausscheidung", "Excretion"),
               summary: L("Niere, Haut und Lunge als Ausscheidungsorgane.", "Kidneys, skin and lungs as excretory organs."),
+              simulations: ["niere"],
             },
             {
               code: "2.1.1.3.6",
@@ -368,7 +369,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.2.1",
               title: L("Neuron und Potenziale", "Neuron and potentials"),
               summary: L("Reiz-Reaktions-Kette, Ruhe- und Aktionspotenzial, Erregungsleitung. Im erhöhten Niveau zusätzlich: Sinneszellen und Rezeptorpotenzial.", "Stimulus–response, resting and action potential, conduction. Advanced also: sensory cells and receptor potential."),
-              simulations: ["aktionspotenzial"],
+              simulations: ["aktionspotenzial", "lichtsinneszelle"],
             },
             {
               code: "4.1.2.2",
