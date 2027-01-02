@@ -406,7 +406,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP2.3",
               title: L("Mutationen und Gendiagnostik", "Mutations and genetic diagnosis"),
               summary: L("Genmutationen, Stammbäume, Gentests, Beratung und Gentherapie.", "Gene mutations, pedigrees, genetic tests, counselling and gene therapy."),
-              simulations: ["humangenetik"],
+              simulations: ["mutation", "humangenetik"],
             },
             {
               code: "QP2.4",
