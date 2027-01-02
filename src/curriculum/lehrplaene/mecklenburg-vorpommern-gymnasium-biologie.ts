@@ -623,7 +623,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "G.2",
               title: L("Proteinbiosynthese und Genregulation", "Protein synthesis and gene regulation"),
               summary: L("Genetischer Code, Transkription, Translation, Transkriptionsfaktoren und Methylierung. Im Leistungskurs zusätzlich: Spleißen und weitere epigenetische Mechanismen.", "Genetic code, transcription, translation, transcription factors and methylation. Advanced course also: splicing and further epigenetic mechanisms."),
-              simulations: ["proteinbiosynthese"],
+              simulations: ["proteinbiosynthese", "epigenetik"],
             },
             {
               code: "G.3",
