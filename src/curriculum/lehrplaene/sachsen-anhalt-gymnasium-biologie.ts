@@ -422,6 +422,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K3.3",
               title: L("Genregulation und Zelldifferenzierung", "Gene regulation and cell differentiation"),
               summary: L("Epigenom, Transkriptionsfaktoren, Stammzellen. Auf erhöhtem Niveau zusätzlich: Histon-Acetylierung, RNA-Interferenz, adulte Stammzellen.", "Epigenome, transcription factors, stem cells. Advanced level also: histone acetylation, RNA interference, adult stem cells."),
+              simulations: ["epigenetik"],
             },
             {
               code: "K3.4",
