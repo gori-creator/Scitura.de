@@ -12060,24 +12060,6 @@ Zweig `bilder/r247-<lauf>`, Steckbrief `docs/biologie/steckbriefe/niere.md`. Fil
 2. > One dialyzer cartridge, transparent cylinder filled with fine white hollow fibres, one red and one blue end cap, upright, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 3. > One clear glass jug filled with still water, front view, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 
-## Runde 259 · Biologie: Bilder für `skelett` · offen (02.01.2027)
-
-Zweig `bilder/r259-<lauf>`, Steckbrief `docs/biologie/steckbriefe/skelett.md`. Den eingespannten Knochen, das federnde Modell und die Person mit Rucksack zeichnet die Simulation selbst. Das Titelbild ist schon da (P62); eine bessere Wirbelsäule und ein besserer Knochenschnitt sind in P63 bestellt.
-
-**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/skelett/<datei>`.
-
-| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
-|---|---|---|---|---|---|
-| 1 | `essigglas.webp` | 384 × 512 | transparent | Im Knochen, Essigbad | ohne Foto |
-| 2 | `brenner.webp` | 384 × 512 | transparent | Im Knochen, Ausglühen | ohne Foto |
-| 3 | `pferdeskelett.webp` | 512 × 384 | transparent | Tierskelette, drittes Tier | Katze und Vogel |
-
-**Prompts**
-
-1. > One clean chicken leg bone standing in a clear glass jar filled with clear vinegar, tiny gas bubbles on the bone, front view, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no label, no shadow
-2. > One laboratory gas burner with a roaring blue flame, metal tongs holding a small whitish bone in the flame, no hands, front view, isolated on a fully transparent background (real alpha channel), photorealistic, sharp, no text, no shadow
-3. > Complete mounted horse skeleton as a museum model, exact side view facing right, anatomically correct with seven neck vertebrae and single-toed hooves, all four legs visible, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
-
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.
@@ -12174,3 +12156,20 @@ Zweig `bilder/r258-<lauf>`, Steckbrief `docs/biologie/steckbriefe/klonen.md`. Ze
 1. > One young white-faced lamb standing, side view facing right, clean fleece, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 2. > Row of identical young apple trees with red apples in an orchard, view along the row, soft daylight, photorealistic, sharp, no people, no text
 
+## Runde 259 · Biologie: Bilder für `skelett` · offen (02.01.2027)
+
+Zweig `bilder/r259-<lauf>`, Steckbrief `docs/biologie/steckbriefe/skelett.md`. Den eingespannten Knochen, das federnde Modell und die Person mit Rucksack zeichnet die Simulation selbst. Das Titelbild ist schon da (P62); eine bessere Wirbelsäule und ein besserer Knochenschnitt sind in P63 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/skelett/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `essigglas.webp` | 384 × 512 | transparent | Im Knochen, Essigbad | ohne Foto |
+| 2 | `brenner.webp` | 384 × 512 | transparent | Im Knochen, Ausglühen | ohne Foto |
+| 3 | `pferdeskelett.webp` | 512 × 384 | transparent | Tierskelette, drittes Tier | Katze und Vogel |
+
+**Prompts**
+
+1. > One clean chicken leg bone standing in a clear glass jar filled with clear vinegar, tiny gas bubbles on the bone, front view, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no label, no shadow
+2. > One laboratory gas burner with a roaring blue flame, metal tongs holding a small whitish bone in the flame, no hands, front view, isolated on a fully transparent background (real alpha channel), photorealistic, sharp, no text, no shadow
+3. > Complete mounted horse skeleton as a museum model, exact side view facing right, anatomically correct with seven neck vertebrae and single-toed hooves, all four legs visible, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
