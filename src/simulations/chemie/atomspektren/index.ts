@@ -22,6 +22,7 @@ import {
   PROBE_IDS,
   PROBES,
   probeLines,
+  referenceLines,
   regionOf,
   SALT_IDS,
   SALTS,
@@ -896,7 +897,7 @@ export default defineSimulation({
       const marks: { nm: number; color: string }[] = [];
       sel.forEach((el) => {
         const c = cols[ELEMENT_IDS.indexOf(el) % cols.length]!;
-        for (const l of SPECTRA[el].lines) if (l.i >= 0.2) marks.push({ nm: l.nm, color: c });
+        for (const l of referenceLines(id, el)) if (l.i >= 0.2) marks.push({ nm: l.nm, color: c });
       });
       label(tx('Probe', 'Sample'), left + 2, y + 24, { size: 12.5, color: t.text, weight: 700 });
       const unk: Rect = { x: stripX, y, w: stripW, h: narrow ? 40 : 52 };
@@ -953,10 +954,10 @@ export default defineSimulation({
         }
         g.restore();
         label(narrow ? el : `${el} · ${elName(el)}`, left + 26, y + rowH / 2 + 4, { size: narrow ? 12 : 11.5, color: isSel ? t.text : t.muted, weight: isSel ? 700 : 600 });
-        drawSpectrum(g, r, SPECTRA[el].lines, { ...range, kind: 'emission', lineW: 2 }, t);
+        drawSpectrum(g, r, referenceLines(id, el), { ...range, kind: 'emission', lineW: 2 }, t);
         // Nach dem Prüfen: Wie viele kräftige Linien des Elements kommen in der Probe vor?
         if (analysis) {
-          const strong = SPECTRA[el].lines.filter((l) => isVisible(l.nm) && l.i >= 0.3).length;
+          const strong = referenceLines(id, el).filter((l) => isVisible(l.nm) && l.i >= 0.3).length;
           const found = Math.round(matchScore(id, el) * strong);
           const txt = tx(`${found} von ${strong} Linien`, `${found} of ${strong} lines`);
           const tw = textW(txt, 10.5, 700) + 10;
@@ -980,7 +981,12 @@ export default defineSimulation({
         const ok = analysis.correct;
         const parts: string[] = [];
         if (analysis.missing.length) parts.push(tx(`Es fehlen noch ${analysis.missing.length} Element(e).`, `${analysis.missing.length} element(s) still missing.`));
-        if (analysis.wrong.length) parts.push(tx(`Nicht enthalten: ${analysis.wrong.join(', ')}.`, `Not contained: ${analysis.wrong.join(', ')}.`));
+        if (analysis.wrong.length)
+          parts.push(
+            pr.kind === 'absorption'
+              ? tx(`Keine dunklen Linien von: ${analysis.wrong.join(', ')}.`, `No dark lines of: ${analysis.wrong.join(', ')}.`)
+              : tx(`Nicht enthalten: ${analysis.wrong.join(', ')}.`, `Not contained: ${analysis.wrong.join(', ')}.`),
+          );
         const msg = ok ? tx(`Richtig! Enthalten: ${PROBES[id].elements.map(elName).join(', ')}.`, `Correct! Contained: ${PROBES[id].elements.map(elName).join(', ')}.`) : parts.join(' ');
         g.save();
         g.font = `700 ${narrow ? 12 : 13}px ${t.font}`;
@@ -988,7 +994,7 @@ export default defineSimulation({
         wrapText(msg, left + 4, H - (narrow ? 50 : 34), fullW - 8, 16);
         g.restore();
         if (ok && id === 'quelle')
-          label(tx('Die blauen Linien gaben Caesium (lat. caesius = himmelblau), die roten Rubidium (rubidus = dunkelrot) den Namen.', 'The blue lines gave caesium (Latin caesius = sky blue) its name, the red ones rubidium (rubidus = dark red).'), left + 4, H - 12, { size: narrow ? 9.5 : 11, color: t.muted });
+          label(tx('Die blauen Linien gaben Caesium (lat. caesius = himmelblau), die tiefroten (um 780 nm) Rubidium (rubidus = dunkelrot) den Namen.', 'The blue lines gave caesium (Latin caesius = sky blue) its name, the deep red ones (near 780 nm) rubidium (rubidus = dark red).'), left + 4, H - 12, { size: narrow ? 9.5 : 11, color: t.muted });
         if (ok && id === 'sonne')
           label(tx('Helium wurde 1868 zuerst im Licht der Sonne entdeckt (helios = Sonne).', 'Helium was first discovered in sunlight in 1868 (helios = sun).'), left + 4, H - 12, { size: narrow ? 9.5 : 11, color: t.muted });
       }

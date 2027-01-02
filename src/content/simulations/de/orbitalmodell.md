@@ -4,7 +4,7 @@ description: "Orbitalmodell: s-, p- und d-Orbitale als drehbare Grenzfläche ode
 
 ## Worum geht es?
 
-Im Schalenmodell kreisen Elektronen auf festen Bahnen um den Kern. Dieses Bild erklärt vieles, aber nicht alles: Warum ist der Bindungswinkel im Methan 109,5°? Warum lässt sich die C=C-Doppelbindung nicht drehen? Warum hängt flüssiger Sauerstoff an einem Magneten?
+Im Schalenmodell sitzen die Elektronen auf Schalen mit fester Energie um den Kern. Dieses Bild erklärt vieles, aber nicht alles: Warum ist der Bindungswinkel im Methan 109,5°? Warum lässt sich die C=C-Doppelbindung nicht drehen? Warum hängt flüssiger Sauerstoff an einem Magneten?
 
 Das **Orbitalmodell** beantwortet diese Fragen. Es beruht auf der Quantenmechanik: Ein Elektron hat keine Bahn. Man kann nur angeben, **wo es sich mit welcher Wahrscheinlichkeit aufhält**.
 

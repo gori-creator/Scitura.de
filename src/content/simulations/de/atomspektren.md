@@ -85,7 +85,7 @@ Mit einem guten Spektroskop sieht man, dass die Natriumlinie **doppelt** ist (58
 
 ### Spektralanalyse
 
-Weil jedes Element ein eigenes Linienmuster hat, kann man aus einem Spektrum ablesen, welche Elemente eine Probe enthält. Robert Bunsen und Gustav Kirchhoff haben 1860 so zwei neue Elemente entdeckt: **Caesium** (lateinisch caesius, himmelblau) und **Rubidium** (rubidus, dunkelrot) – benannt nach der Farbe ihrer Linien.
+Weil jedes Element ein eigenes Linienmuster hat, kann man aus einem Spektrum ablesen, welche Elemente eine Probe enthält. Robert Bunsen und Gustav Kirchhoff haben 1860 und 1861 so zwei neue Elemente entdeckt: **Caesium** (lateinisch caesius, himmelblau) und **Rubidium** (rubidus, dunkelrot) – benannt nach der Farbe ihrer Linien.
 
 **Absorption:** Schickt man weißes Licht durch ein kühles Gas, verschluckt es genau die Farben, die es beim Leuchten aussenden würde. Im Sonnenlicht fehlen deshalb schmale Streifen, die **Fraunhofer-Linien**. Aus ihnen weiß man, welche Elemente es in der Sonne gibt.
 
@@ -97,7 +97,7 @@ Weil jedes Element ein eigenes Linienmuster hat, kann man aus einem Spektrum abl
 4. **Ansicht Wasserstoff:** [Hα](?mode=wasserstoff&n1=2&n2=3). Tippe nacheinander auf die Stufen 4, 5 und 6. Wie verändern sich Farbe und Abstand der Linien?
 5. Stelle [n₂ = 7](?mode=wasserstoff&n1=2&n2=7) ein. Wo liegt die Linie? Kannst du sie noch sehen?
 6. Wechsle zur [Lyman-Serie](?mode=wasserstoff&n1=1&n2=2). Warum sieht man keine dieser Linien?
-7. **Ansicht Termschema:** [Natrium](?mode=stufen&el=na&tr=1&lu=1). Schau durch die Lupe. Wie weit liegen die beiden Linien auseinander?
+7. **Ansicht Energiestufen:** [Natrium](?mode=stufen&el=na&tr=1&lu=1). Schau durch die Lupe. Wie weit liegen die beiden Linien auseinander?
 8. Gehe beim [Kalium](?mode=stufen&el=k&tr=1&lu=0) die Übergänge durch. Welche sind sichtbar, welche nicht?
 9. **Ansicht Spektralanalyse:** [Salzgemisch A](?mode=analyse&pr=gemisch1). Wähle Elemente aus, bis jede Linie erklärt ist. Prüfe dann deine Auswahl.
 10. Untersuche das [Mineralwasser](?mode=analyse&pr=quelle) wie Bunsen und Kirchhoff. Welche Linien passen zu keinem der bekannten Elemente Lithium und Natrium?

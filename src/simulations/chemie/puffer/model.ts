@@ -325,6 +325,8 @@ export function makeTask(n: number): BufferTask {
   const b = BUFFERS[lab];
   const pKa = pKaOf(b);
   const P = both(pKa);
+  // englischer Artikel: an acetic …, an ammonia …, a phosphate …
+  const An = lab === 'phosphate' ? 'A' : 'An';
   switch (kind) {
     case 'equal': {
       const c = pick([0.05, 0.1, 0.2, 0.5]);
@@ -333,7 +335,7 @@ export function makeTask(n: number): BufferTask {
         level: 1,
         text: L(
           `Ein ${b.name.de} enthält ${b.acid} und ${b.base} mit je c = ${de(c)} mol/L (pK_S = ${P.de}). Berechne den pH-Wert.`,
-          `A ${b.name.en.toLowerCase()} contains ${b.acid} and ${b.base}, each at c = ${en(c)} mol/L (pK_a = ${P.en}). Calculate the pH.`,
+          `${An} ${b.name.en.toLowerCase()} contains ${b.acid} and ${b.base}, each at c = ${en(c)} mol/L (pK_a = ${P.en}). Calculate the pH.`,
         ),
         answer: pKa,
         unit: '',
@@ -359,7 +361,7 @@ export function makeTask(n: number): BufferTask {
         level: 1,
         text: L(
           `Ein ${b.name.de} enthält c(${b.acid}) = ${de(ca)} mol/L und c(${b.base}) = ${de(cb)} mol/L (pK_S = ${P.de}). Berechne den pH-Wert.`,
-          `A ${b.name.en.toLowerCase()} contains c(${b.acid}) = ${en(ca)} mol/L and c(${b.base}) = ${en(cb)} mol/L (pK_a = ${P.en}). Calculate the pH.`,
+          `${An} ${b.name.en.toLowerCase()} contains c(${b.acid}) = ${en(ca)} mol/L and c(${b.base}) = ${en(cb)} mol/L (pK_a = ${P.en}). Calculate the pH.`,
         ),
         answer: pH,
         unit: '',
@@ -402,7 +404,7 @@ export function makeTask(n: number): BufferTask {
         level: 1,
         text: L(
           `Zu einem ${b.name.de} gibt man etwas ${acidAdded ? 'Salzsäure' : 'Natronlauge'}. Welches Teilchen des Puffers fängt die ${acidAdded ? 'H₃O⁺-Ionen' : 'OH⁻-Ionen'} ab? Gib die Nummer an.`,
-          `A little ${acidAdded ? 'hydrochloric acid' : 'sodium hydroxide solution'} is added to a ${b.name.en.toLowerCase()}. Which particle of the buffer captures the ${acidAdded ? 'H₃O⁺ ions' : 'OH⁻ ions'}? Enter the number.`,
+          `A little ${acidAdded ? 'hydrochloric acid' : 'sodium hydroxide solution'} is added to ${An.toLowerCase()} ${b.name.en.toLowerCase()}. Which particle of the buffer captures the ${acidAdded ? 'H₃O⁺ ions' : 'OH⁻ ions'}? Enter the number.`,
         ),
         answer,
         unit: '',
@@ -446,7 +448,7 @@ export function makeTask(n: number): BufferTask {
         level: 1,
         text: L(
           `Ein ${b.name.de} (pK_S = ${P.de}) soll pH ${de(target, 1)} haben. Berechne das Verhältnis c(${b.base}) : c(${b.acid}).`,
-          `A ${b.name.en.toLowerCase()} (pK_a = ${P.en}) is to have pH ${en(target, 1)}. Calculate the ratio c(${b.base}) : c(${b.acid}).`,
+          `${An} ${b.name.en.toLowerCase()} (pK_a = ${P.en}) is to have pH ${en(target, 1)}. Calculate the ratio c(${b.base}) : c(${b.acid}).`,
         ),
         answer: ratio,
         unit: '',
@@ -512,7 +514,7 @@ export function makeTask(n: number): BufferTask {
         level: 2,
         text: L(
           `Ein ${b.name.de} mit c(${b.acid}) = ${de(ca)} mol/L und c(${b.base}) = ${de(cb)} mol/L (pK_S = ${P.de}) wird auf das ${f}-Fache verdünnt. Welchen pH-Wert hat er danach (Henderson-Hasselbalch)?`,
-          `A ${b.name.en.toLowerCase()} with c(${b.acid}) = ${en(ca)} mol/L and c(${b.base}) = ${en(cb)} mol/L (pK_a = ${P.en}) is diluted ${f}-fold. What is its pH afterwards (Henderson–Hasselbalch)?`,
+          `${An} ${b.name.en.toLowerCase()} with c(${b.acid}) = ${en(ca)} mol/L and c(${b.base}) = ${en(cb)} mol/L (pK_a = ${P.en}) is diluted ${f}-fold. What is its pH afterwards (Henderson–Hasselbalch)?`,
         ),
         answer: pH,
         unit: '',
@@ -576,7 +578,7 @@ export function makeTask(n: number): BufferTask {
         level: 2,
         text: L(
           `Ein ${b.name.de} enthält ${nHA0} mmol ${b.acid} und ${nA0} mmol ${b.base} (pK_S = ${P.de}). Man gibt ${nAdd} mmol NaOH zu. Berechne den pH-Wert.`,
-          `A ${b.name.en.toLowerCase()} contains ${nHA0} mmol of ${b.acid} and ${nA0} mmol of ${b.base} (pK_a = ${P.en}). ${nAdd} mmol of NaOH are added. Calculate the pH.`,
+          `${An} ${b.name.en.toLowerCase()} contains ${nHA0} mmol of ${b.acid} and ${nA0} mmol of ${b.base} (pK_a = ${P.en}). ${nAdd} mmol of NaOH are added. Calculate the pH.`,
         ),
         answer: pH,
         unit: '',

@@ -125,7 +125,7 @@ Phosphoric acid $\text{H}_3\text{PO}_4$ gives up its three protons one after ano
 
 ## Tasks
 
-**1. Find the concentration.** 20 mL of hydrochloric acid are titrated with sodium hydroxide solution (c = 0.1 mol/L). The equivalence point is at 14.6 mL. What is the concentration of the hydrochloric acid? [Load task](?mode=labor&s=hcl&cs=0.073&vs=20&ct=0.1&v=0&ind=bromothymol-blue&_hide=1)
+**1. Find the concentration.** 20 mL of hydrochloric acid are titrated with sodium hydroxide solution (c = 0.1 mol/L). The equivalence point is at 14.6 mL. What is the concentration of the hydrochloric acid? [Load task](?mode=labor&s=hcl&uk=1&un=73&vs=20&ct=0.1&v=0&ind=bromothymol-blue&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -162,7 +162,7 @@ $\text{pOH} = \tfrac12\,(9.25 - \lg 0.05) = 5.28$, so $\text{pH} = 8.72$.
 
 <details><summary>Show solution</summary>
 
-At the equivalence point there are ammonium ions, the pH is 5.3. **Methyl red** (change 4.2–6.2) lies in the jump. Phenolphthalein would change right at the start, while plenty of ammonia is still left.
+At the equivalence point there are ammonium ions, the pH is 5.3. **Methyl red** (change 4.2–6.2) lies in the jump. Phenolphthalein would change long before the equivalence point (at about 8 mL), while plenty of ammonia is still left.
 
 </details>
 

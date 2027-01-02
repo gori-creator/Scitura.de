@@ -204,7 +204,7 @@ export default defineSimulation({
     { id: 'masse46', label: L('Propan, Dimethylether, Ethanol', 'Propane, dimethyl ether, ethanol'), values: { mode: 'vergleich', vgl: 'm46', rt: true } },
     { id: 'gruppe6', label: L('H₂O gegen H₂S', 'H₂O versus H₂S'), values: { mode: 'vergleich', vgl: 'gruppe6', rt: true } },
     { id: 'sieden100', label: L('Verdampfen: Wasser bei 100 °C', 'Evaporation: water at 100 °C'), values: { mode: 'verdampfen', s1: 'aceton', s2: 'h2o', temp: 110 } },
-    { id: 'sieden80', label: L('Verdampfen: Ethanol und Wasser bei 80 °C', 'Evaporation: ethanol and water at 80 °C'), values: { mode: 'verdampfen', s1: 'ethanol', s2: 'h2o', temp: 85 } },
+    { id: 'sieden80', label: L('Verdampfen: Ethanol und Wasser bei 85 °C', 'Evaporation: ethanol and water at 85 °C'), values: { mode: 'verdampfen', s1: 'ethanol', s2: 'h2o', temp: 85 } },
     { id: 'ueben', label: L('Üben', 'Practice'), values: { mode: 'ueben', qn: 1, qa: '' } },
   ],
   strings: {

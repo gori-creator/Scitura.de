@@ -61,7 +61,7 @@ Ein freies Elektronenpaar wird nur von **einem** Atomkern festgehalten. Es ist b
 
 ## Ausprobieren
 
-1. **Ansicht 3D-Modell:** [Methan](?mode=modell&mol=ch4&ep=1&wk=1). Ziehe am Modell, um es zu drehen. Findest du eine Lage, in der alle vier H-Atome gleich weit voneinander entfernt aussehen?
+1. **Ansicht 3D-Modell:** [Methan](?mode=modell&mol=ch4&ep=1&wk=1). Ziehe am Modell, um es zu drehen. Findest du eine Lage, in der die vier H-Atome wie die Ecken eines Quadrats aussehen?
 2. Schalte „Polyeder zeigen“ ein: [Methan mit Tetraeder](?mode=modell&mol=ch4&pol=1). Das C-Atom sitzt in der Mitte des Tetraeders.
 3. [Ammoniak](?mode=modell&mol=nh3&ep=1&wk=1): Wo sitzt das freie Elektronenpaar? Schalte es aus und wieder ein. Mit Polyeder sieht man die Pyramide: Das N-Atom liegt über dem Dreieck der H-Atome.
 4. [Wasser](?mode=modell&mol=h2o&ep=1&wk=1): Vergleiche mit [Wasser ohne freie Paare](?mode=modell&mol=h2o&ep=0&wk=1). Warum ist das Molekül trotzdem gewinkelt?

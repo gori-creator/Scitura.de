@@ -503,3 +503,12 @@ describe('Simulation', () => {
     for (const p of sim.params) expect(p.key.startsWith('_')).toBe(false);
   });
 });
+
+describe('Oktett-Ausnahmen in Schritt 1', () => {
+  it('SO₂ wird als Ausnahme mit 10 Elektronen am S genannt, CO₂ nicht', () => {
+    const text = (id: 'so2' | 'co2') => stepText(SPECIES[id], 1).map((t) => t.de).join(' ');
+    expect(analyse(SPECIES.so2).electrons).toBe(10);
+    expect(text('so2')).toContain('Ausnahme: S hat in dieser Schreibweise 10 Elektronen');
+    expect(text('co2')).not.toContain('Ausnahme');
+  });
+});

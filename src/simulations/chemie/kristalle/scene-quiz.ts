@@ -76,7 +76,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     label(v, v.tr('qSol'), x0, y + 6, { size: 14, weight: 700 });
     y += 16;
     let sol = loc(v, s.task.solution);
-    if (!s.task.options) sol += ` ${v.tr('qTol', { tol: v.fmt.num(s.task.tolerance ?? 0, (s.task.tolerance ?? 0) % 1 ? 1 : 0), unit: s.task.unit ?? '' })}`;
+    if (!s.task.options && s.task.tolerance) sol += ` ${v.tr('qTol', { tol: v.fmt.num(s.task.tolerance ?? 0, (s.task.tolerance ?? 0) % 1 ? 1 : 0), unit: s.task.unit ?? '' })}`;
     paragraph(v, sol, x0, y, w, { size: 14, maxH: Math.max(20, bottom - y) });
   }
 }
