@@ -250,8 +250,9 @@
                 "de": "Weichtiere, Ringelwürmer und Gliederfüßer, Bedeutung in der Natur und Schutz.",
                 "en": "Molluscs, annelids and arthropods, their role in nature and protection."
               },
-              "simulations": [],
-              "luecke": "Wirbellose Tiere"
+              "simulations": [
+                "wirbellose"
+              ]
             },
             {
               "code": "2.1.1.1.2",
@@ -263,8 +264,9 @@
                 "de": "Bau, Atmung, Nervensystem, Ernährung, Metamorphose, Ordnungen und Insektenstaaten.",
                 "en": "Structure, breathing, nervous system, feeding, metamorphosis, orders and insect societies."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             }
           ]
         },

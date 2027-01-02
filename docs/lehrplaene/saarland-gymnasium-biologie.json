@@ -425,8 +425,9 @@
                 "de": "Gemeinsame Merkmale der artenreichsten Tiergruppe.",
                 "en": "Shared features of the most species-rich animal group."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             },
             {
               "code": "I.2",
@@ -439,7 +440,8 @@
                 "en": "Life in a bee colony, threats to insects and their protection."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "insekten"
               ]
             }
           ]

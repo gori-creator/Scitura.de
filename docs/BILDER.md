@@ -9197,3 +9197,49 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Boh
 | `epigenetik` | `maus-gelb` | `src/assets/sims/epigenetik/maus-gelb.webp` (Prompt: Paket P54) | 384 × 384 | Gesichert? | gezeichnete Maus |
 | `epigenetik` | `maus-braun` | `src/assets/sims/epigenetik/maus-braun.webp` (Prompt: Paket P60) | 384 × 384 | Gesichert? | gezeichnete Maus |
 | `epigenetik` | – | `src/assets/vorschau/epigenetik.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-E |
+## Biologie: Insekten (`insekten`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Vierzehn Fotos aus den Lieferungen P54 und P55 (`incoming/insekten/`), Prompts dazu in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 234.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `insekten` | `ameise` | `src/assets/sims/insekten/ameise.webp` (aus `bestimmen/ameise.webp`) | 256 × 221 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `bienenkoenigin` | `src/assets/sims/insekten/bienenkoenigin.webp` (aus `bilder/p54`) | 384 × 384 | Königin, Arbeiterin, Drohn | Name als Text |
+| `insekten` | `bienenwabe` | `src/assets/sims/insekten/bienenwabe.webp` (aus `bilder/p55`) | 512 × 384 | Ein Bienenleben | Name als Text |
+| `insekten` | `facettenauge` | `src/assets/sims/insekten/facettenauge.webp` (aus `bilder/p55`) | 512 × 384 | Facettenauge | Name als Text |
+| `insekten` | `heuschrecke-larve` | `src/assets/sims/insekten/heuschrecke-larve.webp` (aus `bilder/p55`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
+| `insekten` | `heuschrecke` | `src/assets/sims/insekten/heuschrecke.webp` (aus `bestimmen/heuschrecke.webp`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `honigbiene` | `src/assets/sims/insekten/honigbiene.webp` (aus `bestimmen/honigbiene.webp`) | 768 × 512 | fast alle Ansichten | Name als Text |
+| `insekten` | `hummel` | `src/assets/sims/insekten/hummel.webp` (aus `bilder/p54`) | 384 × 384 | Nektar, Ordnung, Aufgaben | Name als Text |
+| `insekten` | `libelle` | `src/assets/sims/insekten/libelle.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `maikaefer` | `src/assets/sims/insekten/maikaefer.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `marienkaefer` | `src/assets/sims/insekten/marienkaefer.webp` (aus `bestimmen/marienkaefer.webp`) | 640 × 341 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `sonnenblume` | `src/assets/sims/insekten/sonnenblume.webp` (aus `bestimmen/sonnenblume.webp`) | 384 × 768 | Facettenauge, Ein Bienenleben | Name als Text |
+| `insekten` | `spinne` | `src/assets/sims/insekten/spinne.webp` (aus `bestimmen/spinne.webp`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `stechmuecke` | `src/assets/sims/insekten/stechmuecke.webp` (aus `bilder/p54`) | 384 × 384 | Mundwerkzeuge, Fliegen | Name als Text |
+| `insekten` | `stubenfliege` | `src/assets/sims/insekten/stubenfliege.webp` (aus `bilder/p54`) | 384 × 384 | Mundwerkzeuge, Nektar, Fliegen | Name als Text |
+| `insekten` | `tagpfauenauge-eier` | `src/assets/sims/insekten/tagpfauenauge-eier.webp` (aus `bilder/p55`) | 384 × 384 | Verwandlung | Name als Text |
+| `insekten` | `tagpfauenauge-puppe` | `src/assets/sims/insekten/tagpfauenauge-puppe.webp` (aus `bilder/p55`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
+| `insekten` | `tagpfauenauge-raupe` | `src/assets/sims/insekten/tagpfauenauge-raupe.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
+| `insekten` | `tagpfauenauge` | `src/assets/sims/insekten/tagpfauenauge.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Mundwerkzeuge, Nektar, Fliegen | Name als Text |
+| `insekten` | `wespe` | `src/assets/sims/insekten/wespe.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+## Biologie: Wirbellose Tiere (`wirbellose`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 236.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `wirbellose` | `flusskrebs` | `src/assets/sims/wirbellose/flusskrebs.webp` (aus `incoming/wirbellose/flusskrebs.webp`) | 512 × 384 | Gruppen, Beine, Blick ins Innere, Aufgaben | Name als Text |
+| `wirbellose` | `honigbiene` | `src/assets/sims/wirbellose/honigbiene.webp` (aus `src/assets/sims/bestimmen/honigbiene.webp`) | 768 × 512 | Beine zählen, Aufgaben | Name als Text |
+| `wirbellose` | `hundertfuesser` | `src/assets/sims/wirbellose/hundertfuesser.webp` (aus `incoming/wirbellose/hundertfuesser.webp`) | 384 × 384 | Gruppen, Beine, Aufgaben | Name als Text |
+| `wirbellose` | `kalmar` | `src/assets/sims/wirbellose/kalmar.webp` (aus `src/assets/sims/aktionspotenzial/kalmar.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `kellerassel` | `src/assets/sims/wirbellose/kellerassel.webp` (aus `incoming/wirbellose/kellerassel.webp`) | 384 × 384 | Gruppen, Beine, Aufgaben | Name als Text |
+| `wirbellose` | `koralle` | `src/assets/sims/wirbellose/koralle.webp` (aus `src/assets/sims/dynamische-systeme/koralle.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `kreuzspinne` | `src/assets/sims/wirbellose/kreuzspinne.webp` (aus `incoming/wirbellose/kreuzspinne.webp`) | 384 × 384 | Gruppen, Beine, Blick ins Innere, Aufgaben | Name als Text |
+| `wirbellose` | `miesmuschel` | `src/assets/sims/wirbellose/miesmuschel.webp` (aus `incoming/wirbellose/miesmuschel.webp`) | 384 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `qualle` | `src/assets/sims/wirbellose/qualle.webp` (aus `incoming/wirbellose/qualle.webp`) | 384 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `regenwurm` | `src/assets/sims/wirbellose/regenwurm.webp` (aus `src/assets/sims/bestimmen/regenwurm.webp`) | 384 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
+| `wirbellose` | `seeigel` | `src/assets/sims/wirbellose/seeigel.webp` (aus `incoming/wirbellose/seeigel.webp`) | 384 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `seestern` | `src/assets/sims/wirbellose/seestern.webp` (aus `src/assets/sims/goldener-schnitt/seestern.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
+| `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |

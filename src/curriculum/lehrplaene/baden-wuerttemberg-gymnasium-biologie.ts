@@ -26,7 +26,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           title: L("Denk- und Arbeitsweisen der Naturwissenschaften und der Technik (biologischer Anteil)", "Ways of thinking and working in science and technology (biological part)"),
           summary: L("Arbeitsgeräte nutzen, beobachten und experimentieren, Wirbellose untersuchen, Pflanzen bestimmen und archivieren, Modelle kritisch betrachten.", "Using lab equipment, observing and experimenting, examining invertebrates, identifying and archiving plants, and judging models critically."),
           method: true,
-          simulations: ["bestimmen"],
+          simulations: ["bestimmen", "wirbellose"],
         },
         {
           code: "3.1.2",
@@ -104,12 +104,13 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.7.1",
               title: L("Vielfalt der Wirbellosen", "Diversity of invertebrates"),
               summary: L("Heimische Wirbellose nennen und begründet Gruppen zuordnen.", "Naming native invertebrates and assigning them to groups with reasons."),
-              simulations: ["bestimmen"],
+              simulations: ["bestimmen", "wirbellose"],
             },
             {
               code: "3.1.7.2",
               title: L("Insekten", "Insects"),
               summary: L("Körperbau im Vergleich zu Wirbeltieren, vollständige und unvollständige Verwandlung, Angepasstheiten und die Beziehung zu Blütenpflanzen.", "Body structure compared with vertebrates, complete and incomplete metamorphosis, adaptations and the relationship with flowering plants."),
+              simulations: ["insekten"],
             },
           ],
         },
