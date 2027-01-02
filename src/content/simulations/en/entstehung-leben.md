@@ -135,7 +135,7 @@ How far before the end of a metre stick does Homo sapiens (300,000 years) begin?
 <details>
 <summary>Show solution</summary>
 
-300,000 : 4,500,000,000 · 1000 mm ≈ 0.07 mm. On the metre stick this is thinner than a hair.
+300,000 : 4,500,000,000 · 1000 mm ≈ 0.07 mm. On the metre stick this is about as thin as a hair.
 
 </details>
 

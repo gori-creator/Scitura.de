@@ -174,7 +174,7 @@ Modell: Von 1 Million Tieren werden 1 % rasch bedeckt. Davon bleiben 10 % erhalt
 
 ## Ideen für den Unterricht
 
-- **Abdrücke gießen:** Eine Muschel in Knete drücken und die Form mit Gips ausgießen. So entstehen Abdruck und Steinkern im Modell. Gips nicht um Körperteile gießen, denn er wird beim Abbinden heiß. Staub nicht einatmen.
+- **Abdrücke gießen:** Eine Muschel in Knete drücken und die Form mit Gips ausgießen. So entstehen Abdruck und Ausguss im Modell. Ein Steinkern wäre dagegen die Füllung im Inneren der Schale. Gips nicht um Körperteile gießen, denn er wird beim Abbinden heiß. Staub nicht einatmen.
 - **Schichtenglas:** Sand, Erde und Kies nacheinander in ein Glas füllen und kleine Gegenstände einlegen. Welche Lage ist die älteste?
 - **Typische Fehlvorstellungen:**
   - „Jedes tote Tier wird irgendwann ein Fossil.“ Nur sehr wenige.

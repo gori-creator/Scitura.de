@@ -174,7 +174,7 @@ Model: of 1 million animals 1 % are quickly buried. Of these 10 % are preserved 
 
 ## Ideas for lessons
 
-- **Casting imprints:** Press a shell into modelling clay and fill the shape with plaster. This models imprint and internal mould. Never cast plaster around parts of the body, because it gets hot while setting. Do not inhale the dust.
+- **Casting imprints:** Press a shell into modelling clay and fill the shape with plaster. This models an imprint and a cast. An internal mould would be the filling inside the shell. Never cast plaster around parts of the body, because it gets hot while setting. Do not inhale the dust.
 - **Layer jar:** Fill sand, soil and gravel into a jar one after another and add small objects. Which layer is the oldest?
 - **Typical misconceptions:**
   - “Every dead animal becomes a fossil some day.” Only very few do.
