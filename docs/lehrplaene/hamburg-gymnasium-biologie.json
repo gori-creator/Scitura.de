@@ -698,7 +698,8 @@
                 "en": "Carbon cycle, trophic levels, food web, field surveys. Advanced level additionally: nitrogen cycle, quantitative surveys."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stickstoffkreislauf"
               ]
             },
             {

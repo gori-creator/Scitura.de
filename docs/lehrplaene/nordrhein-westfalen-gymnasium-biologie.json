@@ -838,7 +838,8 @@
                 "en": "Food web and carbon cycle, recording species. Advanced course also: nitrogen cycle."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stickstoffkreislauf"
               ]
             },
             {

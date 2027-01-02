@@ -9580,6 +9580,25 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder
 | `pflanzenorgane` | `raps-ganz` | `src/assets/sims/pflanzenorgane/raps-ganz.webp` (aus `incoming/pflanzenorgane/raps-ganz.webp`) | 384 × 512 | Was fehlt der Pflanze?, Aufgaben | Name als Text |
 | `pflanzenorgane` | `sellerie-gefaerbt` | `src/assets/sims/pflanzenorgane/sellerie-gefaerbt.webp` (aus `incoming/pflanzenorgane/sellerie-gefaerbt.webp`) | 384 × 512 | Gefärbtes Wasser, Verkleidete Organe, Aufgaben | Name als Text |
 | `pflanzenorgane` | `sellerie-querschnitt` | `src/assets/sims/pflanzenorgane/sellerie-querschnitt.webp` (aus `incoming/pflanzenorgane/sellerie-querschnitt.webp`) | 384 × 384 | Gefärbtes Wasser, Aufgaben | Name als Text |
+
+## Biologie: Stickstoffkreislauf (`stickstoffkreislauf`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Vier Fotos kommen aus `incoming`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 245.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `stickstoffkreislauf` | `algenbluete` | `src/assets/sims/stickstoffkreislauf/algenbluete.webp` (aus `incoming/stickstoffkreislauf`) | 512 × 384 | Reise, Üben | Name als Text |
+| `stickstoffkreislauf` | `auto` | `src/assets/sims/stickstoffkreislauf/auto.webp` (aus `aenderungsrate`) | 512 × 220 | Die ganze Erde, Üben | Name als Text |
+| `stickstoffkreislauf` | `blitzeinschlag` | `src/assets/sims/stickstoffkreislauf/blitzeinschlag.webp` (aus `ladungen-coulomb`) | 512 × 384 | Die ganze Erde | Name als Text |
+| `stickstoffkreislauf` | `duengersack` | `src/assets/sims/stickstoffkreislauf/duengersack.webp` (aus `nachhaltigkeit`) | 384 × 512 | Die ganze Erde, Üben | Name als Text |
+| `stickstoffkreislauf` | `guellewagen` | `src/assets/sims/stickstoffkreislauf/guellewagen.webp` (aus `incoming/stickstoffkreislauf`) | 512 × 384 | Üben | Name als Text |
+| `stickstoffkreislauf` | `klee` | `src/assets/sims/stickstoffkreislauf/klee.webp` (aus `biodiversitaet`) | 384 × 384 | Reise, Klee und Gras, Acker, Die ganze Erde, Üben | Name als Text |
+| `stickstoffkreislauf` | `komposthaufen` | `src/assets/sims/stickstoffkreislauf/komposthaufen.webp` (aus `incoming/stickstoffkreislauf`) | 512 × 384 | Reise, Üben | Name als Text |
+| `stickstoffkreislauf` | `kuh` | `src/assets/sims/stickstoffkreislauf/kuh.webp` (aus `fette`) | 384 × 384 | Reise, Üben | Name als Text |
+| `stickstoffkreislauf` | `maispflanze` | `src/assets/sims/stickstoffkreislauf/maispflanze.webp` (aus `fotosynthese-reaktionen`) | 384 × 512 | Acker, Üben | Name als Text |
+| `stickstoffkreislauf` | `meer` | `src/assets/sims/stickstoffkreislauf/meer.webp` (aus `dichte-auftrieb`) | 512 × 288 | Die ganze Erde, Üben | Name als Text |
+| `stickstoffkreislauf` | `weizenaehren` | `src/assets/sims/stickstoffkreislauf/weizenaehren.webp` (aus `biodiversitaet`) | 256 × 512 | Acker, Üben | Name als Text |
+| `stickstoffkreislauf` | `wurzelknoellchen` | `src/assets/sims/stickstoffkreislauf/wurzelknoellchen.webp` (aus `incoming/stickstoffkreislauf`) | 384 × 512 | Üben (nur der Wurzelteil) | Name als Text |
 ## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
 
 Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).
