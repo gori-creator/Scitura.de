@@ -246,7 +246,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT2.2",
               title: L("Gentechnik und ihre Anwendung", "Genetic engineering and applications"),
               summary: L("Bakterien- und Virengenetik, Veränderung und Einbau von DNA, Restriktionsenzyme und Ligasen, gentechnisch veränderte Organismen und ihre Bewertung. Im Leistungsfach zusätzlich: Genome Editing (CRISPR-Cas9, Gene Drive) und Herstellungsverfahren.", "Genetics of bacteria and viruses, altering and inserting DNA, restriction enzymes and ligases, GM organisms and their evaluation. Advanced course also: genome editing (CRISPR-Cas9, gene drive) and production methods."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
             {
               code: "LT2.3",

@@ -1106,7 +1106,8 @@
                 "en": "Advanced course only: PCR, gel electrophoresis, restriction enzymes, plasmids, genetically modified organisms and gene editing."
               },
               "simulations": [
-                "gentechnik"
+                "gentechnik",
+                "gentechnik-nutzen"
               ]
             }
           ]

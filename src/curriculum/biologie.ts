@@ -506,6 +506,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
+          // Nr. 53
+          {
+            id: 'gentechnik-nutzen',
+            status: 'ready',
+            slug: L('gentechnik-anwendungen', 'uses-of-genetic-engineering'),
+            title: L('Gentechnik: Anwendungen', 'Uses of genetic engineering'),
+            summary: L(
+              'Baue einen Plasmidring für Insulin, führe die Genschere CRISPR/Cas9 zur Schnittstelle, verfolge Resistenz bei Bt-Mais, ergänze den Stoffwechsel von Reis und wäge Argumente ab. Mit Aufgaben.',
+              'Build a plasmid ring for insulin, lead the CRISPR/Cas9 gene scissors to the cutting site, follow resistance to Bt maize, complete the metabolism of rice and weigh up arguments. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Gentechnik', 'Insulin', 'Proinsulin', 'Plasmid', 'Promotor', 'Introns', 'Antibiotikaresistenz', 'Bioreaktor', 'CRISPR', 'Cas9', 'Genschere', 'Leit-RNA', 'PAM', 'Leseraster', 'Gentherapie', 'Sichelzellkrankheit', 'Bt-Mais', 'Maiszünsler', 'Resistenz', 'Goldener Reis', 'Beta-Carotin', 'Soja', 'transgen', 'GVO', 'Abwägen', 'Bewertung'],
+              ['genetic engineering', 'insulin', 'proinsulin', 'plasmid', 'promoter', 'introns', 'antibiotic resistance', 'bioreactor', 'CRISPR', 'Cas9', 'gene scissors', 'guide RNA', 'PAM', 'reading frame', 'gene therapy', 'sickle cell disease', 'Bt maize', 'corn borer', 'resistance', 'Golden Rice', 'beta-carotene', 'soya', 'transgenic', 'GMO', 'evaluation'],
+            ),
+          },
           // Nr. 24
           {
             id: 'gentechnik',

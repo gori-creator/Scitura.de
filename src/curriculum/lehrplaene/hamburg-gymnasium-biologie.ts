@@ -351,7 +351,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "4.2",
               title: L("Gentechnik (erhöhtes Niveau)", "Genetic engineering (advanced level)"),
               summary: L("Nur erhöhtes Niveau: PCR, Gelelektrophorese, Einbau von DNA und gentechnisch veränderte Organismen.", "Advanced level only: PCR, gel electrophoresis, inserting DNA and genetically modified organisms."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
             {
               code: "4.3",

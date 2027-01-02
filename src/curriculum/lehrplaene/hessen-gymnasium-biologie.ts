@@ -221,6 +221,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "9.4.3",
               title: L("Methoden der Gentechnik", "Methods of genetic engineering"),
               summary: L("Gentest, Gentherapie und Klonen und ethische Fragen.", "Genetic testing, gene therapy, cloning and ethical questions."),
+              simulations: ["gentechnik-nutzen"],
             },
           ],
         },
@@ -326,6 +327,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q1.4",
           title: L("Anwendungsgebiete der Gentechnik und ihre Herausforderungen (nicht verbindlich)", "Applications of genetic engineering and their challenges (optional)"),
           summary: L("Präimplantationsdiagnostik und Ethik. Im Leistungskurs zusätzlich: CRISPR/Cas, Chancen und Risiken und Medikamentenherstellung.", "Preimplantation diagnosis and ethics. Advanced course also: CRISPR/Cas, benefits and risks, drug production."),
+          simulations: ["gentechnik-nutzen"],
         },
         {
           code: "Q1.5",

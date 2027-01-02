@@ -427,7 +427,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.4.5",
               title: L("Gentechnische Verfahren", "Genetic engineering methods"),
               summary: L("Im Leistungskurs zusätzlich: PCR, Gelelektrophorese, Einbau von DNA und Gentherapieverfahren.", "Advanced course also: PCR, gel electrophoresis, inserting DNA and gene therapy methods."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
             {
               code: "Q.4.6",

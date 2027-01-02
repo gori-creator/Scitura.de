@@ -1019,7 +1019,8 @@
                 "en": "Advanced course only: PCR and gel electrophoresis, modifying and inserting DNA, transgenic organisms."
               },
               "simulations": [
-                "gentechnik"
+                "gentechnik",
+                "gentechnik-nutzen"
               ]
             }
           ]
