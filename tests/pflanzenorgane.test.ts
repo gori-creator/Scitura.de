@@ -52,7 +52,12 @@ describe('Wurzel, Spross, Blatt', () => {
         const d = t.data;
         if (t.kind === 'ringe') expect(t.answer).toBe(d.years);
         if (t.kind === 'haare') expect(t.answer).toBeCloseTo(Number(d.bare) + Number(d.n) * 0.03, 6);
-        if (t.kind === 'blase') expect(t.answer).toBeCloseTo(2, 9);
+        if (t.kind === 'blase') {
+          // aus dem Aufgabentext nachrechnen: Weg : Minuten : Blätter
+          const [blaetter, minuten, weg] = t.question.de.match(/\d+/g)!.map(Number) as [number, number, number];
+          expect(t.answer).toBeCloseTo(weg / minuten / blaetter, 9);
+          expect(t.answer).toBeGreaterThan(0.5);
+        }
         if (t.kind === 'spalt') expect(t.answer).toBe(Number(d.area) * Number(d.pct));
       }
       expect([...seen].sort()).toEqual([...KINDS[level]].sort());
