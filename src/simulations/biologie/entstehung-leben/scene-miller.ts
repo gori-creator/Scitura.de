@@ -310,7 +310,7 @@ export function drawMiller(v: PanelView, r: Rect, s: MillerState): void {
   const y0 = cardTitle(v, p, T(v, 'Versuch nach Miller und Urey, 1953', 'The Miller–Urey experiment, 1953'), v.th.series[0], T(v, 'Miller-Urey-Versuch', 'Miller–Urey experiment'));
   const gases = loc(v, GAS_LIST[s.gas]);
   const gh = paragraph(v, `${T(v, 'Gase', 'Gases')}: ${gases}`, p.x + 14, y0 - 4, p.w - 28, { size: 12.5, color: v.th.muted, maxH: 34 });
-  apparatus(v, { x: p.x + 8, y: y0 + gh - 2, w: p.w - 16, h: p.y + p.h - y0 - gh - 4 }, s);
+  apparatus(v, { x: p.x + 8, y: y0 + gh - 2, w: p.w - 16, h: p.y + p.h - y0 - gh - 12 }, s);
 
   card(v, q);
   const y = aminoYield(s.gas, s.spark, s.heat, s.t);
