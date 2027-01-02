@@ -173,6 +173,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('verdauung', L('Ernährung und Verdauung', 'Nutrition and digestion'), [
+          // Nr. 45
+          {
+            id: 'ernaehrung',
+            status: 'ready',
+            slug: L('ernaehrung-und-energiebedarf', 'nutrition-and-energy-needs'),
+            title: L('Ernährung und Energiebedarf', 'Nutrition and energy needs'),
+            summary: L(
+              'Stelle eine Mahlzeit zusammen, lies Nährwerttabellen, finde heraus, wofür der Körper Nährstoffe braucht, vergleiche Grund- und Leistungsumsatz und mache Lebensmittel haltbar. Mit Aufgaben.',
+              'Put a meal together, read nutrition tables, find out what the body needs nutrients for, compare basal and activity energy use and preserve food. With tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Ernährung', 'Nährstoffe', 'Kohlenhydrate', 'Fette', 'Eiweiß', 'Proteine', 'Vitamine', 'Mineralstoffe', 'Ballaststoffe', 'Wasser', 'Nährwerttabelle', 'Brennwert', 'Kilojoule', 'Kilokalorien', 'Grundumsatz', 'Leistungsumsatz', 'Energiebedarf', 'Zuckerwürfel', 'Haltbarmachen', 'Konservierung', 'Hygiene', 'Keime', 'Kühlen', 'Trocknen'],
+              ['nutrition', 'nutrients', 'carbohydrates', 'fats', 'protein', 'vitamins', 'minerals', 'dietary fibre', 'water', 'nutrition table', 'energy content', 'kilojoules', 'kilocalories', 'basal metabolic rate', 'activity energy', 'energy needs', 'sugar cubes', 'preserving food', 'preservation', 'hygiene', 'germs', 'cooling', 'drying'],
+            ),
+          },
           // Nr. 15
           {
             id: 'verdauung',

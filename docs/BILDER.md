@@ -9207,3 +9207,33 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos
 | `wirbellose` | `seestern` | `src/assets/sims/wirbellose/seestern.webp` (aus `src/assets/sims/goldener-schnitt/seestern.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
 | `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
 | `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |
+
+## Biologie: Ernährung und Energiebedarf (`ernaehrung`, 02.01.2027)
+
+Neue Fotos aus den Bilder-Paketen P54 und P55 sowie Kopien vorhandener Bilder (Prompts bei der jeweils ersten Verwendung).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `ernaehrung` | `vollkornbrot` | `src/assets/sims/ernaehrung/vollkornbrot.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `linsen` | `src/assets/sims/ernaehrung/linsen.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `reis` | `src/assets/sims/ernaehrung/reis-gekocht.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `pommes` | `src/assets/sims/ernaehrung/pommes.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `tofu` | `src/assets/sims/ernaehrung/tofu.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `haehnchen` | `src/assets/sims/ernaehrung/haehnchenfilet.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `muesli` | `src/assets/sims/ernaehrung/muesli.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `schokoriegel` | `src/assets/sims/ernaehrung/schokoriegel.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `wasser` | `src/assets/sims/ernaehrung/wasserglas.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `hamburger` | `src/assets/sims/ernaehrung/hamburger.webp` (Prompt: Paket P55) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `brokkoli` | `src/assets/sims/ernaehrung/brokkoli.webp` (Prompt: Paket P55) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `tomate` | `src/assets/sims/ernaehrung/tomate.webp` (Prompt: Paket P55) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `apfel` | `src/assets/sims/ernaehrung/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `banane` | `src/assets/sims/ernaehrung/banane.webp` (aus `naehrstoffe/banane.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `kaese` | `src/assets/sims/ernaehrung/kaese.webp` (aus `naehrstoffe/kaese.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `nuesse` | `src/assets/sims/ernaehrung/nuesse.webp` (aus `naehrstoffe/nuesse.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `nudeln` | `src/assets/sims/ernaehrung/nudeln.webp` (aus `naehrstoffe/nudeln.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `kartoffel` | `src/assets/sims/ernaehrung/kartoffel.webp` (aus `naehrstoffe/kartoffel.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `joghurt` | `src/assets/sims/ernaehrung/joghurt.webp` (aus `zellatmung/joghurt.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `ei` | `src/assets/sims/ernaehrung/spiegelei.webp` (aus `enzyme/spiegelei.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `cola` | `src/assets/sims/ernaehrung/cola.webp` (aus `ph-wert/cola.webp`) | 384 × 640 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `koerper` | `src/assets/sims/ernaehrung/koerper.webp` (aus `stress-hormone/koerper.webp`) | 432 × 630 | Aufgaben der Nährstoffe, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `vorschau` | `src/assets/vorschau/ernaehrung.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-F |

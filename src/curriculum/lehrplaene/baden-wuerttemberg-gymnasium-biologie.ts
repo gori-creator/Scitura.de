@@ -174,7 +174,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.1",
               title: L("Ernährung und Verdauung", "Nutrition and digestion"),
               summary: L("Nährstoffe, Energiebedarf, gesunde Ernährung, Essstörungen, Verdauungsorgane und Enzyme.", "Nutrients, energy requirements, healthy eating, eating disorders, digestive organs and enzymes."),
-              simulations: ["verdauung", "enzyme"],
+              simulations: ["verdauung", "enzyme", "ernaehrung"],
             },
             {
               code: "3.2.2.2",
