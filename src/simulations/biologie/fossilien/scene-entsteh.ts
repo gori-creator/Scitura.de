@@ -158,7 +158,8 @@ function scene(v: PanelView, r: Rect, place: Place, tempo: number, t: number): v
   under.forEach((c, i) => {
     g.fillStyle = c;
     g.beginPath();
-    const y = ground + i * H * 0.11;
+    // oberste Schicht etwas höher, damit die Wellen keine Lücke zur Deckschicht lassen
+    const y = ground + i * H * 0.11 - (i ? 0 : 3);
     g.moveTo(r.x, y);
     for (let x = 0; x <= W + 20; x += 20) g.lineTo(r.x + x, y + Math.sin(x / 47 + i) * 2.5);
     g.lineTo(r.x + W, r.y + H);

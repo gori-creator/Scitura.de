@@ -1,4 +1,5 @@
 /** Übungsaufgaben „Fossilien“: sieben Arten je Niveau. Zahlenlösungen bleiben unter 1000. */
+import { groupThousands } from '../../../sim-core';
 import { L, mix, num, pick, taskMaker, type BiText, type Level } from '../../../sim-core/bio';
 import type { Pic } from './art';
 import { depositYears, expectedFinds, SPAN, type Find } from './model';
@@ -10,6 +11,7 @@ export const KINDS: Record<Level, readonly TaskKind[]> = {
   erhoeht: ['zeit', 'fenster', 'funde', 'falte', 'rate', 'mosaik', 'lebend'],
 };
 export type TaskFigure = { pic: Pic };
+const big = (n: number): string => groupThousands(String(Math.round(n)));
 interface Pair {
   q: BiText;
   right: BiText;
@@ -113,7 +115,7 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
         y,
         0.5,
         '',
-        L(`${m} m = ${m * 1000} mm. ${m * 1000} : ${num(rate, 'de', 2)} = ${num(y * 1000, 'de', 0)} Jahre = ${num(y, 'de', 0)} Tausend Jahre. Echte Raten schwanken stark.`, `${m} m = ${m * 1000} mm. ${m * 1000} ÷ ${num(rate, 'en', 2)} = ${num(y * 1000, 'en', 0)} years = ${num(y, 'en', 0)} thousand years. Real rates vary a lot.`),
+        L(`${m} m = ${big(m * 1000)} mm. ${big(m * 1000)} : ${num(rate, 'de', 2)} = ${big(y * 1000)} Jahre = ${num(y, 'de', 0)} Tausend Jahre. Echte Raten schwanken stark.`, `${m} m = ${big(m * 1000)} mm. ${big(m * 1000)} ÷ ${num(rate, 'en', 2)} = ${big(y * 1000)} years = ${num(y, 'en', 0)} thousand years. Real rates vary a lot.`),
         { m, rate },
       );
     }
@@ -126,7 +128,7 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
         m,
         0.05,
         'm',
-        L(`${ky} 000 · ${num(rate, 'de', 2)} mm = ${num(m * 1000, 'de', 0)} mm = ${num(m, 'de', 1)} m`, `${ky},000 × ${num(rate, 'en', 2)} mm = ${num(m * 1000, 'en', 0)} mm = ${num(m, 'en', 1)} m`),
+        L(`${ky} 000 · ${num(rate, 'de', 2)} mm = ${big(m * 1000)} mm = ${num(m, 'de', 1)} m`, `${ky},000 × ${num(rate, 'en', 2)} mm = ${big(m * 1000)} mm = ${num(m, 'en', 1)} m`),
         { rate, ky },
       );
     }
@@ -141,7 +143,7 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
         n,
         0.5,
         '',
-        L(`${animals * 1000000} · ${num(covered / 100, 'de', 2)} · ${num(kept / 100, 'de', 2)} · ${num(found / 100, 'de', 2)} = ${num(n, 'de', 0)}`, `${animals * 1000000} × ${num(covered / 100, 'en', 2)} × ${num(kept / 100, 'en', 2)} × ${num(found / 100, 'en', 2)} = ${num(n, 'en', 0)}`),
+        L(`${big(animals * 1e6)} · ${num(covered / 100, 'de', 2)} · ${num(kept / 100, 'de', 2)} · ${num(found / 100, 'de', 2)} = ${num(n, 'de', 0)}`, `${big(animals * 1e6)} × ${num(covered / 100, 'en', 2)} × ${num(kept / 100, 'en', 2)} × ${num(found / 100, 'en', 2)} = ${num(n, 'en', 0)}`),
         { animals, covered, kept, found },
       );
     }
