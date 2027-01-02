@@ -998,6 +998,22 @@ export const biologie: Subject = {
               ['phylogenetic tree', 'phylogeny', 'relationship', 'last common ancestor', 'sister group', 'DNA comparison', 'UPGMA', 'homology', 'analogy', 'convergence', 'criteria of homology', 'monophyletic', 'derived traits', 'molecular clock', 'vertebrates', 'forelimbs', 'evolution'],
             ),
           },
+          // Nr. 63
+          {
+            id: 'entstehung-leben',
+            status: 'ready',
+            slug: L('entstehung-des-lebens', 'origin-of-life'),
+            title: L('Entstehung des Lebens', 'Origin of life'),
+            summary: L(
+              'Wiederhole den Miller-Urey-Versuch, lege Schritte zur ersten Zelle, prüfe die Endosymbiontentheorie und ordne große Ereignisse in die Erdgeschichte ein. Gesichertes und Vermutetes bleiben getrennt. Mit Aufgaben.',
+              'Repeat the Miller–Urey experiment, order steps towards the first cell, test the endosymbiotic theory and place great events in Earth’s history. Established facts and hypotheses stay apart. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Entstehung des Lebens', 'Miller-Urey', 'Uratmosphäre', 'Ursuppe', 'chemische Evolution', 'Aminosäuren', 'erste Zelle', 'Protozelle', 'RNA-Welt', 'Schwarzer Raucher', 'Meteorit', 'Endosymbiontentheorie', 'Endosymbiose', 'Mitochondrien', 'Chloroplasten', 'Stromatolithen', 'Erdzeitalter', 'Zeitachse'],
+              ['origin of life', 'Miller–Urey', 'early atmosphere', 'primordial soup', 'chemical evolution', 'amino acids', 'first cell', 'protocell', 'RNA world', 'black smoker', 'meteorite', 'endosymbiotic theory', 'endosymbiosis', 'mitochondria', 'chloroplasts', 'stromatolites', 'geological time', 'timeline'],
+            ),
+          },
         ]),
       ],
     }),
