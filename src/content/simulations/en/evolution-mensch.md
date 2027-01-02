@@ -139,7 +139,7 @@ In the model it takes about 2300 years by inheritance and about 92 years by lear
 
 ## Ideas for lessons
 
-- **Timeline in the corridor:** 7 metres of paper stand for 7 million years. Homo sapiens starts 30 cm before the end, farming a good centimetre before it.
+- **Timeline in the corridor:** 7 metres of paper stand for 7 million years. Homo sapiens starts 30 cm before the end, farming only a good centimetre before the end.
 - **Measuring skulls:** use skull models to check the features in the table.
 - **Checking pictures:** collect pictures of the “ape-to-human row” and improve them.
 - **Speaking with care:** talk about racism clearly and respectfully. Nobody is used as an example of a group.

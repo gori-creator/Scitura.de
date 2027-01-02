@@ -220,7 +220,7 @@ export function drawCourse(v: PanelView, r: Rect, s: CourseState): void {
     const tw = narrow ? W - 2 * inner : W * 0.6 - inner - 6;
     let ty = narrow ? y + 50 : y + 2;
     const p0 = s.p[0]!;
-    const key = p0 <= 0 ? 'cNone' : wl === wd ? 'cSame' : `${wd > wl ? 'cDark' : 'cLight'}${swapped ? 'Now' : ''}`;
+    const key = p0 <= 0 ? 'cNone' : p0 >= 1 ? 'cAll' : wl === wd ? 'cSame' : `${wd > wl ? 'cDark' : 'cLight'}${swapped ? 'Now' : ''}`;
     if (!v.hide) {
       label(v, v.tr('nowDark', { n: v.fmt.num(100 * share, 0) }), tx, ty + 7, { size: 15, weight: 700, color: cD });
       ty += 22;

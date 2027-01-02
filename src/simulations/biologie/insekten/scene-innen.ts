@@ -232,7 +232,7 @@ export function drawWork(v: PanelView, r: Rect, age: number, set: (age: number) 
   const acc = v.th.series[3]!;
   card(v, a, acc);
   const A = v.fmt.num(age, 0);
-  const y0 = cardTitle(v, a, v.hide ? T(v, `Arbeiterin, ${A} Tage alt`, `Worker, ${A} days old`) : `${T(v, 'Tag', 'Day')} ${A}: ${loc(v, JOB_NAMES[k])}`, acc);
+  const y0 = cardTitle(v, a, v.hide ? T(v, `Arbeiterin, ${A} ${age === 1 ? 'Tag' : 'Tage'} alt`, `Worker, ${A} ${age === 1 ? 'day' : 'days'} old`) : `${T(v, 'Tag', 'Day')} ${A}: ${loc(v, JOB_NAMES[k])}`, acc);
   const th = f.narrow ? 64 : 84;
   const m: Rect = { x: a.x + 12, y: y0, w: a.w - 24, h: a.y + a.h - y0 - th - 14 };
   clip(g, m, 12, () => {
