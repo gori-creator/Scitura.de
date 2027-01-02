@@ -140,8 +140,8 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 56 ✓ abgenommen | `gewaesser` | Bach und See | 7–9 | 2 | Zeigertiere und Wassergüte, Schichtung des Sees im Jahr, Nährstoffe und Algenblüte, Selbstreinigung, Meer als Vergleich | forelle, hecht, karpfen, seerose, schilf, wasserfloh, graureiher, wasserpest |
 | 57 ✓ abgenommen | `populationswachstum` | Populationen wachsen | 10–13 | 3 | Exponentiell und begrenzt, Kapazität, r- und K-Strategie, dichteabhängige Faktoren, nachhaltiger Fang (Räuber und Beute in `raeuber-beute`) | kaninchen, elefant, feldmaus |
 | 58 ✓ abgenommen | `pflanzenorgane` | Wurzel, Spross, Blatt: Wasser in der Pflanze | 5–9 | 3 | Aufgaben der Organe, Versuch mit gefärbtem Wasser, Transpirationssog, Gewebe im Querschnitt, abgewandelte Organe | karotten, kartoffel, kuechenzwiebel, blatt, wurzelwerk |
-| 59 ✓ | `stickstoffkreislauf` | Stickstoffkreislauf | 9–13 | 4 | Stationen und Umwandlungen durch Bakterien, Knöllchen, Düngung und Auswaschung (Kohlenstoff steht in `kohlenstoffkreislauf`) | klee, kuh, duengersack, gewitter, boden |
-| 60 ✓ | `blut` | Blut und Blutgruppen | 7–10 | 2 | Bestandteile trennen, Gerinnung, AB0 und Rhesus, Verträglichkeit bei Blutspenden | blutroehrchen, erythrozyt-rund, pflaster |
+| 59 ✓ abgenommen | `stickstoffkreislauf` | Stickstoffkreislauf | 9–13 | 4 | Stationen und Umwandlungen durch Bakterien, Knöllchen, Düngung und Auswaschung (Kohlenstoff steht in `kohlenstoffkreislauf`) | klee, kuh, duengersack, gewitter, boden |
+| 60 ✓ abgenommen | `blut` | Blut und Blutgruppen | 7–10 | 2 | Bestandteile trennen, Gerinnung, AB0 und Rhesus, Verträglichkeit bei Blutspenden | blutroehrchen, erythrozyt-rund, pflaster |
 | 61 ✓ | `niere` | Niere und Haut | 7–8 | 2 | Filtern und Zurückholen im Nephron, Harn und Trinkmenge, Dialyse, Haut als Organ | wasser, salz |
 
 ### Welle 6
@@ -154,7 +154,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 65 ✓ abgenommen | `biomembran` | Bau der Biomembran | 11–13 | 2 | Doppelschicht baut sich selbst, Flüssig-Mosaik-Modell, Temperatur und Beweglichkeit, Membranmodelle im Lauf der Zeit (Osmose steht in `osmose`) | oel, seifenblasen, rote-bete |
 | 66 | `stammzellen` | Stammzellen und Entwicklung | 11–13 | 2 | Von der Eizelle zum Gewebe, Potenz der Zellen, Gene als Schalter, Regeneration; ethische Fragen offen stellen | stickstoffgefaess |
 | 67 | `lichtsinneszelle` | Vom Licht zum Nervensignal | 11–13 | 3 | Stäbchen im Dunkeln und im Licht, Signalkette mit Verstärkung, Membranspannung, Vergleich mit anderen Sinneszellen | karotten |
-| 68 | `sucht` | Wie Sucht entsteht | 7–10 | 8 | Belohnungssystem als Modell, Gewöhnung, Auslöser und Ausstieg, Hilfsangebote; keine Mengen- oder Wirkungsanleitungen | handy, kaffeetasse |
+| 68 ✓ abgenommen | `sucht` | Wie Sucht entsteht | 7–10 | 8 | Belohnungssystem als Modell, Gewöhnung, Auslöser und Ausstieg, Hilfsangebote; keine Mengen- oder Wirkungsanleitungen | handy, kaffeetasse |
 | 69 | `pflanzenbewegung` | Pflanzen bewegen sich | 6–9 | 1 | Krümmung zum Licht, Schwerkraft, Ranken, Mimose und Venusfliegenfalle, Versuche mit der Keimspitze | sonnenblume, blumentopf |
 | 70 | `sukzession` | Sukzession: wie Lebensräume sich wandeln | 7–13 | 1 | Vom kahlen Boden zum Wald, Pionierarten, Artenzahl im Verlauf, Störungen | wiese, buchenwald |
 | 71 | `erste-hilfe` | Erste Hilfe und Wiederbelebung | 6–9 | 2 | Prüfen, Rufen, Drücken; Takt und Drucktiefe üben, Defibrillator, stabile Seitenlage; nur nach geltender Leitlinie | rettungsdecke, handy, pflaster |
