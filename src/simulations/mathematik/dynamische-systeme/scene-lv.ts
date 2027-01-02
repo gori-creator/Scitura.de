@@ -3,7 +3,7 @@ import type { Rect } from '../../../sim-core';
 import { areas, footer, legend, stack, text, titleRow, type Message, type View } from './common';
 import { drawChart, niceStep, type Pt } from './chart';
 import { LV_DT, LV_T, lotkaVolterra, lvCycle, lvEquilibrium, lvParams, type Cycle, type Orbit } from './model';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 
 export interface LvState {

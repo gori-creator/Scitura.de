@@ -4,7 +4,7 @@ import { areas, footer, legend, panel, stack, titleRow, type Message, type View 
 import { drawChart, type Pt } from './chart';
 import { dot } from './scene-lv';
 import { escapeTime, MANDEL_MAX, mandelOrbit, rOfC } from './model';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 
 export type MandelView = 'ganz' | 'tal' | 'antenne';

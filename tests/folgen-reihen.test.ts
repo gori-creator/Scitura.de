@@ -7,7 +7,7 @@ import { overtake } from '../src/simulations/mathematik/folgen-reihen/scene-comp
 import { savingsEnd, loanFormulaCent } from '../src/simulations/mathematik/folgen-reihen/scene-money';
 import { sumOf } from '../src/simulations/mathematik/folgen-reihen/scene-sums';
 import { partial } from '../src/simulations/mathematik/folgen-reihen/scene-infinite';
-import { plain } from '../src/simulations/mathematik/folgen-reihen/math';
+import { plain } from '../src/sim-core/math-board';
 import { IMAGES, CAPTIONS } from '../src/simulations/mathematik/folgen-reihen/tiles';
 import { DRAWINGS } from '../src/simulations/mathematik/folgen-reihen/drawings';
 

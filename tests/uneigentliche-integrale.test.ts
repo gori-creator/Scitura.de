@@ -10,7 +10,7 @@ import { colBig, drawPole } from '../src/simulations/mathematik/uneigentliche-in
 import { drawPower } from '../src/simulations/mathematik/uneigentliche-integrale/scene-power';
 import { drawQuiz } from '../src/simulations/mathematik/uneigentliche-integrale/scene-quiz';
 import { drawSketch, value } from '../src/simulations/mathematik/uneigentliche-integrale/sketch';
-import { plain } from '../src/simulations/mathematik/uneigentliche-integrale/math';
+import { plain } from '../src/sim-core/math-board';
 import { column } from '../src/simulations/mathematik/uneigentliche-integrale/common';
 import type { View } from '../src/simulations/mathematik/uneigentliche-integrale/common';
 import simulation from '../src/simulations/mathematik/uneigentliche-integrale/index';

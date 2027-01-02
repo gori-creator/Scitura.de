@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 type TableModule = { visibleRows?: (total: number, height: number, active?: number) => number[] };
-const tables = import.meta.glob<TableModule>('../src/simulations/*/*/table.ts', { eager: true });
+const tables = {
+  ...import.meta.glob<TableModule>('../src/simulations/*/*/table.ts', { eager: true }),
+  ...import.meta.glob<TableModule>('../src/sim-core/math-board/table.ts', { eager: true }),
+};
 
 describe('Wertetabellen: die gewählte Zeile bleibt sichtbar', () => {
   const list = Object.entries(tables).filter(([, m]) => typeof m.visibleRows === 'function');
-  it('findet die Tabellen', () => expect(list.length).toBeGreaterThanOrEqual(7));
+  // Die Tabelle im Tafel-Kern steht für fünf Simulationen
+  it('findet die Tabellen', () => expect(list.length).toBeGreaterThanOrEqual(3));
 
   it.each(list)('%s', (_, m) => {
     for (const total of [5, 10, 21])
