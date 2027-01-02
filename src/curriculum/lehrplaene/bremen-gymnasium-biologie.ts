@@ -162,6 +162,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "3.2",
               title: L("Klimawandel", "Climate change"),
               summary: L("Kohlenstoffkreislauf und Treibhauseffekt, Folgen für Arten und eigene Handlungsmöglichkeiten.", "Carbon cycle and greenhouse effect, consequences for species and personal options for action."),
+              simulations: ["klimawandel-lebewesen"],
             },
           ],
         },

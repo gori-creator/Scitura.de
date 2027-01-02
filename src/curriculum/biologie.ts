@@ -728,6 +728,22 @@ export const biologie: Subject = {
               ['ecology', 'environmental factors', 'abiotic', 'biotic', 'tolerance curve', 'optimum', 'pessimum', 'preferred range', 'temperature gradient trough', 'competition', 'competitive exclusion', 'competition avoidance', 'ecological niche', 'physiological potential', 'ecological potential', 'Lotka-Volterra', 'paramecium', 'water table experiment', 'ecogram', 'warm-blooded', 'cold-blooded'],
             ),
           },
+          // Nr. 51
+          {
+            id: 'klimawandel-lebewesen',
+            status: 'ready',
+            slug: L('lebewesen-im-klimawandel', 'life-and-climate-change'),
+            title: L('Lebewesen im Klimawandel', 'Living things in climate change'),
+            summary: L(
+              'Verschiebe Raupen und Küken im Frühling, lass Apfelbäume früher blühen, folge dem Schneehuhn auf den Berg, erwärme ein Korallenriff und zähle die Generationen des Borkenkäfers. Mit belegten Zahlen und Aufgaben.',
+              'Shift caterpillars and chicks in spring, let apple trees bloom earlier, follow the ptarmigan up the mountain, warm a coral reef and count the generations of the bark beetle. With sourced figures and tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Klimawandel', 'Erwärmung', 'Phänologie', 'Apfelblüte', 'Spätfrost', 'Trauerschnäpper', 'Zugvögel', 'Raupen', 'Nahrungsnetz', 'zeitliche Entkopplung', 'Alpenschneehuhn', 'Höhenstufen', 'Verbreitungsgebiet', 'Korallenbleiche', 'Korallenriff', 'Gradwochen', 'Symbiose', 'Borkenkäfer', 'Buchdrucker', 'Fichte', 'Trockenheit', 'Waldsterben', 'Artensterben', 'Biodiversität'],
+              ['climate change', 'warming', 'phenology', 'apple blossom', 'late frost', 'pied flycatcher', 'migratory birds', 'caterpillars', 'food web', 'phenological mismatch', 'rock ptarmigan', 'altitudinal zones', 'range shift', 'coral bleaching', 'coral reef', 'degree heating weeks', 'symbiosis', 'bark beetle', 'spruce', 'drought', 'forest dieback', 'extinction', 'biodiversity'],
+            ),
+          },
         ]),
         topic('populationen', L('Populationen', 'Populations'), [
           {
