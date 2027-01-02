@@ -295,6 +295,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT3.W",
               title: L("Wahlpflichtbausteine zur Evolution", "Elective modules on evolution"),
               summary: L("Zwei werden gewählt: Entstehung des Lebens, Erdgeschichte, Landgang, Fossilien, Evo-Devo, Phylogenetik, Experimente, angewandte Evolution, Theoriegeschichte, Tarnen und Warnen.", "Two are chosen: origin of life, Earth history, colonising land, fossils, evo-devo, phylogenetics, experiments, applied evolution, history of the theory, camouflage and warning."),
+              simulations: ["entstehung-leben"],
             },
             {
               code: "LT3.M",

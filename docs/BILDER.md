@@ -9375,3 +9375,18 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos 
 | `gentechnik-nutzen` | `reis-weiss` | `src/assets/sims/gentechnik-nutzen/reis-weiss.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Goldener Reis, Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `sojabohnen` | `src/assets/sims/gentechnik-nutzen/sojabohnen.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Abwägen | Name als Text |
 | `gentechnik-nutzen` | `src/assets/vorschau/gentechnik-nutzen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-D |
+
+## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
+
+Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `entstehung-leben` | `meteorit` | `src/assets/sims/entstehung-leben/meteorit.webp` (Prompt: Paket P58-B) | 384 × 384 | Schritte zur Zelle, Ort Meteorit | gezeichneter Gesteinsbrocken |
+| `entstehung-leben` | `schwarzer-raucher` | `src/assets/sims/entstehung-leben/schwarzer-raucher.webp` (Prompt: Paket P59-C) | 512 × 384 | Schritte zur Zelle, Ort Tiefsee | gezeichneter Schlot |
+| `entstehung-leben` | `stromatolithen` | `src/assets/sims/entstehung-leben/stromatolithen.webp` (Prompt: Paket P59-C) | 512 × 384 | Zeitachse, Aufgaben | Kugeln auf Farbfläche |
+| `entstehung-leben` | `gesteinsschichten` | `src/assets/sims/entstehung-leben/gesteinsschichten.webp` (Prompt: Paket P59-C) | 512 × 384 | Zeitachse, Aufgaben | Kugeln auf Farbfläche |
+| `entstehung-leben` | `cyanobakterien` | `src/assets/sims/entstehung-leben/cyanobakterien.webp` (Prompt: Paket P59-D) | 512 × 384 | Zeitachse, Belege (Plastid), Aufgaben | Zeichnung bzw. Kugeln |
+| `entstehung-leben` | `vulkankegel` | `src/assets/sims/entstehung-leben/vulkankegel.webp` (aus `funktionen-zwei-variablen/vulkankegel.webp`) | 512 × 384 | Schritte zur Zelle, Ort warmer Teich | gezeichneter Vulkan |
+| `entstehung-leben` | `blitz` | `src/assets/sims/entstehung-leben/blitz.webp` (aus `dynamische-systeme/blitz.webp`) | 512 × 384 | Funken im Versuch, Aufgaben | gezeichnete Zickzacklinie |
+| `entstehung-leben` | `src/assets/vorschau/entstehung-leben.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-B |

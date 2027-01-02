@@ -266,7 +266,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "E.1.1",
               title: L("Zelltypen und Organellen", "Cell types and organelles"),
               summary: L("Kennzeichen des Lebens, pro- und eukaryotische Zellen unter dem Mikroskop, Organellen und Einzeller bis Vielzeller.", "Characteristics of life, prokaryotic and eukaryotic cells under the microscope, organelles, unicellular to multicellular."),
-              simulations: ["zelle-mikroskop"],
+              simulations: ["zelle-mikroskop", "entstehung-leben"],
             },
             {
               code: "E.1.2",
