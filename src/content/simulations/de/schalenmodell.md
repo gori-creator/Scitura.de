@@ -129,7 +129,7 @@ Von innen nach außen: K höchstens 2, L höchstens 8, der Rest auf M. Magnesium
 
 ### Aufgabe 2: Wo steht Aluminium? (Grundniveau)
 
-Aluminium hat die Ordnungszahl 13. Gib die Elektronenverteilung an und bestimme Periode und Hauptgruppe. [Aufgabe laden](?mode=schalen&z=13&num=0)
+Aluminium hat die Ordnungszahl 13. Gib die Elektronenverteilung an und bestimme Periode und Hauptgruppe. [Aufgabe laden](?mode=schalen&z=13&fr=1&k=0&l=0&m=0&n=0&num=0)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -173,7 +173,7 @@ Das erste Elektron ist leicht abzutrennen, das zweite kostet rund neunmal so vie
 
 ### Aufgabe 6: Ein unbekanntes Element (erhöhtes Niveau)
 
-Ein Element der 3. Periode hat die Ionisierungsenergien 738, 1451, 7733 und 10 543 kJ/mol. Um welches Element handelt es sich? Begründe. [Aufgabe laden](?mode=ionisierung&lvl=adv&z=12&r=0&num=0)
+Ein Element der 3. Periode hat die Ionisierungsenergien 738, 1451, 7733 und 10 543 kJ/mol. Um welches Element handelt es sich? Begründe. (Die Simulation startet zum Vergleich mit Natrium.) [Aufgabe laden](?mode=ionisierung&lvl=adv&z=11&r=0&num=0)
 
 <details>
 <summary>Lösung anzeigen</summary>

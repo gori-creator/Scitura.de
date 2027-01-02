@@ -446,6 +446,18 @@ describe('Aufgaben', () => {
     }
   });
 
+  it('Indikator-Aufgabe: Umschlagbereiche wie im Kern', () => {
+    const t = makeTask(4);
+    for (const id of ['methyl-red', 'bromothymol-blue', 'phenolphthalein']) {
+      const [lo, hi] = indicatorById(id)!.range;
+      expect(t.text.en).toContain(`(${lo.toFixed(1)}–${hi.toFixed(1)})`);
+    }
+  });
+
+  it('Lernmaterial Aufgabe 1: Probe Nr. 73 hat c = 0,073 mol/L', () => {
+    expect(unknownConc(73, 'hcl')).toBe(0.073);
+  });
+
   it('Essig-Aufgabe: typischer Speiseessig (4–6 g in 100 mL)', () => {
     for (let n = 10; n <= 130; n += 12) {
       const t = makeTask(n);

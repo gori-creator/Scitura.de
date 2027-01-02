@@ -68,15 +68,15 @@ export function growExplain(v: View, id: SubstanceId, method: Method, speed: Spe
   if (method === 'verdunsten') {
     t = T(
       v,
-      `Das Wasser verdunstet, das ${name} bleibt zurück. Wenn zu wenig Wasser da ist, um alles gelöst zu halten, wachsen Kristalle. So gewinnt man Salz aus Meerwasser.`,
+      `Das Wasser verdunstet, ${id === 'salz' ? 'das' : 'der'} ${name} bleibt zurück. Wenn zu wenig Wasser da ist, um alles gelöst zu halten, wachsen Kristalle. So gewinnt man Salz aus Meerwasser.`,
       `The water evaporates, the ${name.toLowerCase()} stays behind. When there is too little water to keep everything dissolved, crystals grow. This is how salt is made from sea water.`,
     );
     if (id === 'zucker') t += T(v, ' Zucker bildet dabei zuerst einen dicken Sirup.', ' Sugar first forms a thick syrup.');
   } else if (id === 'alaun') {
     t = T(
       v,
-      'Warmes Wasser löst viel mehr Alaun als kaltes. Beim Abkühlen hat das Wasser keinen Platz mehr für alles – der Rest wächst als Kristall am Faden und am Boden.',
-      'Warm water dissolves much more alum than cold water. When it cools, the water has no room for all of it – the rest grows as crystals on the thread and at the bottom.',
+      'Warmes Wasser löst viel mehr Alaun als kaltes. Beim Abkühlen kann das Wasser nicht mehr alles gelöst halten – der Rest wächst als Kristall am Faden und am Boden.',
+      'Warm water dissolves much more alum than cold water. When it cools, the water cannot keep all of it dissolved – the rest grows as crystals on the thread and at the bottom.',
     );
   } else if (id === 'salz') {
     t = T(

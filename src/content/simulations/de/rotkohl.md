@@ -35,7 +35,7 @@ Was passiert, wenn man etwas Saures und etwas Alkalisches **mischt**? Tropft man
 
 - **Ansicht** wählen: Prüfen, Saft herstellen, Ordnen, Teststreifen, Zutropfen, Detektiv oder Üben.
 - **Prüfen:** Oben eine Flasche antippen. Bei **„Erst vermuten“** tippst du zuerst an: sauer, neutral oder alkalisch? Dann **„Tropfen dazu“** – Rotkohlsaft tropft ins Glas, und die Farbe erscheint. Auf der Farbskala darunter siehst du, wo die Farbe liegt.
-- **Saft herstellen:** Fünf Schritte vom Rotkohl zum Saft. Vor Schritt 3 vermutest du die Farbe des Safts. Zu jedem Schritt gibt es einen Sicherheitshinweis.
+- **Saft herstellen:** Fünf Schritte vom Rotkohl zum Saft. Vor Schritt 4 vermutest du die Farbe des Safts. Zu jedem Schritt gibt es einen Sicherheitshinweis.
 - **Ordnen:** Sechs Gläser mit Rotkohlsaft stehen durcheinander. Tippe zwei Gläser nacheinander an, dann tauschen sie die Plätze. Ordne von sauer (links) nach alkalisch (rechts) und tippe auf **„Prüfen“**.
 - **Teststreifen:** Links Rotkohlsaft, rechts ein Teststreifen mit derselben Flüssigkeit. **„Prüfen“** startet den Versuch. Unter **„Verdünnung“** kannst du die Probe 1 : 10 oder 1 : 100 mit Wasser verdünnen.
 - **Zutropfen:** Mit **„Zutropfen“** oder **„+ 2 mL Essig“** gibst du Essig in die blaue Natronlösung. Beobachte Farbe und Bläschen.
@@ -59,7 +59,7 @@ Was passiert, wenn man etwas Saures und etwas Alkalisches **mischt**? Tropft man
 - **Leitungswasser** ist in manchen Gegenden leicht alkalisch. Dann wird der Saft etwas bläulich statt violett.
 - **Sprudelwasser** verliert beim Stehen sein Gas und wird dann weniger sauer.
 - Beim **Verdünnen** rechnet das Modell vereinfacht. Sehr stark verdünnte Proben bleiben in der Simulation knapp unter oder über 7.
-- Beim **Zutropfen** rechnet das Modell mit 2 g Natron und einem typischen Haushaltsessig. Ein Teil des Kohlenstoffdioxids bleibt in der Lösung gelöst und macht sie schwach sauer. Deshalb wird sie kurz vor dem Ende schon violett.
+- Beim **Zutropfen** rechnet das Modell mit 2 g Natron und einem typischen Haushaltsessig. Ein Teil des Kohlenstoffdioxids bleibt in der Lösung gelöst und macht sie schwach sauer. Deshalb wird sie schon nach wenigen mL Essig violett.
 - Rotkohlsaft wird nach ein paar Tagen schlecht. Im Kühlschrank hält er länger.
 
 ## Ausprobieren

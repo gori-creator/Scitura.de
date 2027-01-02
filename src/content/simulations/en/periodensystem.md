@@ -56,7 +56,7 @@ Main-group elements form ions with the electron shell of a noble gas (**octet ru
 
 - The **shell model** is vivid, but electrons do not circle on fixed orbits. The orbital model describes probabilities of where they are found.
 - The **atomic radius** is not a sharp quantity. Covalent radii are shown.
-- From **rutherfordium (104)** on, only single atoms have been made, and they decay within seconds. Their properties are only predicted and are not shown as numbers.
+- From **rutherfordium (104)** on, only single atoms have been made, and they decay within seconds to hours. Their properties are only predicted and are not shown as numbers.
 
 ## Try it out
 
@@ -76,7 +76,7 @@ Main-group elements form ions with the electron shell of a noble gas (**octet ru
 
 ## Tasks
 
-**1. Reading the position.** Sulfur has atomic number 16. Give the shell occupation and explain in which period and main group sulfur is. [Load task](?mode=aufbau&e=16&box=0&_hide=1)
+**1. Reading the position.** Sulfur has atomic number 16. Give the shell occupation and explain in which period and main group sulfur is. The simulation starts with sodium; select sulfur to check your answer. [Load task](?mode=aufbau&e=11&box=0&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -84,7 +84,7 @@ Main-group elements form ions with the electron shell of a noble gas (**octet ru
 
 </details>
 
-**2. Ions and salts.** Which ions do magnesium and nitrogen form? Write the formula of magnesium nitride. [Load task](?mode=tipps&tip=salz&sm=Mg&sn=N&_hide=1)
+**2. Ions and salts.** Which ions do magnesium and nitrogen form? Write the formula of magnesium nitride. The simulation starts with aluminium oxide as an example; select magnesium and nitrogen to check your answer. [Load task](?mode=tipps&tip=salz&sm=Al&sn=O&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -108,7 +108,7 @@ Nitrogen has three single electrons in the three 2p orbitals (half-filled). Oxyg
 
 </details>
 
-**5. Energy levels (advanced).** An element of period 3 has the ionisation energies 578, 1817, 2745, 11 577 kJ/mol. Which element is it? [Load task](?mode=aufbau&e=13&ies=1&_hide=1)
+**5. Energy levels (advanced).** An element of period 3 has the ionisation energies 578, 1817, 2745, 11 577 kJ/mol. Which element is it? The simulation starts with sodium; compare the elements of period 3. [Load task](?mode=aufbau&e=11&ies=1&_hide=1)
 
 <details><summary>Show solution</summary>
 

@@ -372,6 +372,9 @@ describe('Spektralanalyse', () => {
 
   it('Sonnenlicht ist ein Absorptionsspektrum', () => {
     expect(PROBES.sonne.kind).toBe('absorption');
+    // Moleküle wie CaOH gibt es in der Sonne nicht: keine Banden im Absorptionsspektrum
+    expect(probeLines('sonne').some((l) => l.band)).toBe(false);
+    expect(matchScore('sonne', 'Ca')).toBe(1);
     expect(PROBES.gemisch1.kind).toBe('emission');
   });
 });

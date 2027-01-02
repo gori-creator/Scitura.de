@@ -74,7 +74,7 @@ Umgekehrt gilt für das Alter bei einem Rest-Anteil $p$: $t = T_{1/2} \cdot \log
 - **Radioaktive Präparate dürfen in der Schule nur Lehrkräfte mit Strahlenschutz-Qualifikation handhaben.** Die Simulation ersetzt Schülerversuche nicht, sie macht Strahlung nur sichtbar.
 - Grundregeln im Umgang mit Strahlung: **Abstand halten, abschirmen, kurz aufhalten.** In der Nähe von Präparaten nicht essen und nicht trinken.
 - Ein bestrahlter Gegenstand wird dadurch **nicht** selbst radioaktiv. Das zeigt die Ansicht „Strahlung und Zerfall“ hinter der Abschirmung.
-- Radioaktive Strahlung im Alltag ist meist sehr schwach (natürliche Strahlung). Medizinische Untersuchungen setzen sie bewusst und in kleinen Mengen ein.
+- Strahlung im Alltag ist meist sehr schwach (natürliche Strahlung). Medizinische Untersuchungen setzen sie bewusst und in kleinen Mengen ein.
 
 ## Modellgrenzen
 
@@ -83,7 +83,7 @@ Umgekehrt gilt für das Alter bei einem Rest-Anteil $p$: $t = T_{1/2} \cdot \log
 - **Neutrino** und **Antineutrino** erscheinen nur im vertieften Niveau in der Gleichung.
 - Die **Altersbestimmung** setzt voraus, dass der C-14-Anteil in der Luft immer gleich war. In Wirklichkeit wird die Messung kalibriert. Die Proben (Holzkohle, Holzbalken, Leinenstoff, Mammut-Knochen) sind **Beispiele**.
 - Im **Würfelmodell** entspricht ein Wurf einem Zeitschritt. Die Wahrscheinlichkeit von 1/6 ist für alle Würfel gleich und hängt **nicht vom Alter** ab, wie bei echten Kernen.
-- Halbwertszeiten sind **Modellwerte**, gerundet nach der Karlsruher Nuklidkarte (NUBASE2020). Kohlenstoff-14 hat 5730 Jahre wie in Schulbüchern.
+- Halbwertszeiten sind **Modellwerte**, gerundet nach der Karlsruher Nuklidkarte und NUBASE2020. Kohlenstoff-14 hat 5730 Jahre wie in Schulbüchern.
 - Die Simulation baut die Physik des Zerfallsgesetzes nicht nach. Das leistet [Radioaktiver Zerfall](../../../physik/atom-kern-und-quantenphysik/radioaktiver-zerfall/).
 
 ## Ausprobieren
@@ -105,7 +105,7 @@ Umgekehrt gilt für das Alter bei einem Rest-Anteil $p$: $t = T_{1/2} \cdot \log
 
 ### Aufgabe 1: Protonen und Neutronen
 
-Wie viele Protonen und Neutronen hat Kohlenstoff-14? [Aufgabe laden](?mode=kern&z=6&n=8&_hide=1)
+Wie viele Protonen und Neutronen hat Kohlenstoff-14? Die Simulation startet mit Kohlenstoff-12; stelle zur Kontrolle Kohlenstoff-14 ein. [Aufgabe laden](?mode=kern&z=6&n=6&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -149,7 +149,7 @@ Die **α-Strahlung**. α-Teilchen sind groß und schwer (2 Protonen, 2 Neutronen
 
 ### Aufgabe 5: Zwei Halbwertszeiten
 
-Wie viel Prozent der Kerne sind nach zwei Halbwertszeiten noch übrig? [Aufgabe laden](?mode=halbwert&ht=medizin&tr=tc99m&tt=12&_hide=1)
+Wie viel Prozent der Kerne sind nach zwei Halbwertszeiten noch übrig? Prüfe es danach mit dem Zeitregler. [Aufgabe laden](?mode=halbwert&ht=medizin&tr=tc99m&tt=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -193,7 +193,7 @@ Ein Proton wird zum Neutron: Die Massenzahl bleibt 18, die Ordnungszahl sinkt au
 
 ### Aufgabe 9: Alter einer Holzprobe (erhöhtes Niveau)
 
-Eine Holzprobe enthält noch 12,5 % des C-14-Anteils lebenden Holzes. Wie alt ist sie? [Aufgabe laden](?mode=halbwert&ht=alter&pr=holzkohle&pc=13&lvl=vertieft&_hide=1)
+Eine Holzprobe enthält noch 12,5 % des C-14-Anteils lebenden Holzes. Wie alt ist sie? Prüfe es danach mit dem Regler. [Aufgabe laden](?mode=halbwert&ht=alter&pr=holzkohle&pc=100&lvl=vertieft&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -204,7 +204,7 @@ $12{,}5\ \% = 0{,}5^3$: Das sind **3 Halbwertszeiten**. Alter: $3 \cdot 5730\ \t
 
 ### Aufgabe 10: Technetium-99m (erhöhtes Niveau)
 
-Wie viel Prozent des Technetium-99m (Halbwertszeit 6,0 h) sind nach 24 Stunden noch übrig? [Aufgabe laden](?mode=halbwert&ht=medizin&tr=tc99m&tt=24&lvl=vertieft&_hide=1)
+Wie viel Prozent des Technetium-99m (Halbwertszeit 6,0 h) sind nach 24 Stunden noch übrig? Prüfe es danach mit dem Zeitregler. [Aufgabe laden](?mode=halbwert&ht=medizin&tr=tc99m&tt=0&lvl=vertieft&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -215,7 +215,7 @@ $24\ \text{h} : 6\ \text{h} = 4$ Halbwertszeiten. $100\ \% \cdot 0{,}5^4 = 6{,}2
 
 ### Aufgabe 11: Kernspaltung (erhöhtes Niveau)
 
-$^{235}_{92}\mathrm{U} + {}^{1}_{0}\mathrm{n} \rightarrow {}^{141}_{56}\mathrm{Ba} + {}^{92}_{36}\mathrm{Kr} + x\,{}^{1}_{0}\mathrm{n}$. Wie groß ist $x$? [Aufgabe laden](?mode=zerfall&nu=spaltung&lvl=vertieft&_hide=1)
+$^{235}_{92}\mathrm{U} + {}^{1}_{0}\mathrm{n} \rightarrow {}^{141}_{56}\mathrm{Ba} + {}^{92}_{36}\mathrm{Kr} + x\,{}^{1}_{0}\mathrm{n}$. Wie groß ist $x$? Die Simulation startet mit der Kernfusion; wähle zur Kontrolle die Kernspaltung. [Aufgabe laden](?mode=zerfall&nu=fusion&lvl=vertieft&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -226,7 +226,7 @@ Massenzahlen: $235 + 1 = 236$ links. Rechts $141 + 92 + x = 233 + x$. Also $x = 
 
 ### Aufgabe 12: Iod-131 (erhöhtes Niveau)
 
-Iod-131 hat eine Halbwertszeit von 8,0 Tagen. Nach wie vielen Tagen ist nur noch ein Achtel übrig? [Aufgabe laden](?mode=halbwert&ht=medizin&tr=i131&tt=24&lvl=vertieft&_hide=1)
+Iod-131 hat eine Halbwertszeit von 8,0 Tagen. Nach wie vielen Tagen ist nur noch ein Achtel übrig? Prüfe es danach mit dem Zeitregler. [Aufgabe laden](?mode=halbwert&ht=medizin&tr=i131&tt=0&lvl=vertieft&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>

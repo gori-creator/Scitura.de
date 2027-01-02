@@ -108,6 +108,7 @@ export default defineSimulation({
     { key: 'pH', label: L('pH-Wert', 'pH') },
     { key: 'kind', label: L('Die Lösung ist', 'The solution is') },
     { key: 'dT', label: L('Erwärmung in K', 'Temperature rise in K') },
+    { key: 'rest', label: L('Übrig und entstanden', 'Left over and formed'), spoiler: true },
   ],
   presets: [
     { id: 'start', label: L('Natronlauge mit Indikator', 'Sodium hydroxide solution with indicator'), values: { mode: 'versuch', v: 0, ind: 'universal' } },
@@ -443,12 +444,14 @@ export default defineSimulation({
         [() => ion('Na', ax + lr, y - lr * 0.4, lr * 0.8, ''), tx('Natrium-Ionen Na⁺', 'sodium ions Na⁺'), P.na],
         [() => ion('Cl', ax + lr, y - lr * 0.4, lr * 0.9, ''), tx('Chlorid-Ionen Cl⁻', 'chloride ions Cl⁻'), P.cl],
       ];
-      for (const [draw, label, n] of rows2) {
+      for (const [i, [draw, label, n]] of rows2.entries()) {
         draw();
         text(label, ax + lr * 3.2, y, { size: fitSize(label, 13, 600, aw - lr * 3.2 - 30), weight: 600 });
-        text(String(n), ax + aw, y, { align: 'right', size: narrow ? 13 : 15, weight: 800 });
+        // gefragte Anzahlen im Aufgabenmodus (`_hide=1`) verdecken
+        const masked = ctx.isHidden('rest') && i < 3;
+        text(masked ? '?' : String(n), ax + aw, y, { align: 'right', size: narrow ? 13 : 15, weight: 800 });
         // Balken: Anzahl auf einen Blick
-        const bar = narrow ? 0 : 5;
+        const bar = narrow || masked ? 0 : 5;
         if (bar) {
           g.fillStyle = withAlpha(t.text, 0.08);
           roundRect(g, ax + lr * 3.2, y + 6, aw - lr * 3.2, bar, bar / 2);
@@ -686,6 +689,8 @@ export default defineSimulation({
       ctx.readout('pH', on ? fmt(pH, 1) : null);
       ctx.readout('kind', on ? KIND_NAME[kindOf(pH)][lang()] : null);
       ctx.readout('dT', m === 'versuch' ? fmt(deltaT(v), 2) : null);
+      const P = particles(v);
+      ctx.readout('rest', m === 'teilchen' ? `${P.oh} OH⁻, ${P.h3o} H₃O⁺, ${P.water} H₂O` : null);
     }
 
     return {

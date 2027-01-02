@@ -947,11 +947,15 @@ export function makeTask(n: number): CondTask {
     }
     case 'lines': {
       const a = pick([8, 9, 10, 12]);
-      const m1 = pick([2, 2.5, 3]);
+      const steep = pick([2, 2.5, 3]);
       const veq = pick([2, 2.5, 3, 4]);
+      // κ am Äquivalenzpunkt muss positiv bleiben
+      const m1 = a - steep * veq > 0.5 ? steep : 1.5;
       const kEq = a - m1 * veq;
       const m2 = pick([0.8, 1, 1.2]);
       const b2 = kEq - m2 * veq;
+      const b2De = b2 < 0 ? `(${de(b2)})` : de(b2);
+      const b2En = b2 < 0 ? `(${en(b2)})` : en(b2);
       return {
         kind,
         level: 1,
@@ -963,10 +967,10 @@ export function makeTask(n: number): CondTask {
         unit: 'mL',
         tol: 0.02,
         solution: {
-          de: `Gleichsetzen: ${de(a)} − ${de(m1)} V = ${de(b2)} + ${de(m2)} V → V = (${de(a)} − ${de(b2)}) / (${de(m1)} + ${de(m2)}) = ${de(veq)} mL`,
-          en: `Set equal: ${en(a)} − ${en(m1)} V = ${en(b2)} + ${en(m2)} V → V = (${en(a)} − ${en(b2)}) / (${en(m1)} + ${en(m2)}) = ${en(veq)} mL`,
+          de: `Gleichsetzen: ${de(a)} − ${de(m1)} V = ${de(b2)} + ${de(m2)} V → V = (${de(a)} − ${b2De}) / (${de(m1)} + ${de(m2)}) = ${de(veq)} mL`,
+          en: `Set equal: ${en(a)} − ${en(m1)} V = ${en(b2)} + ${en(m2)} V → V = (${en(a)} − ${b2En}) / (${en(m1)} + ${en(m2)}) = ${en(veq)} mL`,
         },
-        setup: base,
+        setup: { ...base, cs: (veq * base.ct) / base.vs },
       };
     }
     case 'kappaEq': {

@@ -433,3 +433,12 @@ describe('Simulation', () => {
     for (const p of sim.params) expect(p.key.startsWith('_')).toBe(false);
   });
 });
+
+describe('Hinweise zur Bindung', () => {
+  it('zwei Metalle: immer der Hinweis auf die Metallbindung', () => {
+    for (const [a, b] of [['Na', 'Mg'], ['Na', 'Na'], ['Na', 'Al']] as const) expect(bondInfo(a, b).note?.de).toContain('Metallbindung');
+  });
+  it('B–F: Bor ist kein Nichtmetall, der Hinweis behauptet das nicht', () => {
+    expect(bondInfo('B', 'F').note?.de).toContain('keines der beiden ist ein Metall');
+  });
+});

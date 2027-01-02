@@ -105,9 +105,9 @@ export default defineSimulation({
           ? L('Ändere das Verhältnis von Base zu Säure. Bei 1 : 1 ist pH = pK_S.', 'Change the ratio of base to acid. At 1 : 1, pH = pK_a.')
           : L('Rechne oder wähle die Nummer und gib sie ein.', 'Work it out or choose the number and enter it.'),
   readouts: [
-    { key: 'ph', label: L('pH Puffer', 'pH buffer') },
-    { key: 'pw', label: L('pH Wasser', 'pH water') },
-    { key: 'hh', label: L('pH nach Henderson-Hasselbalch', 'pH by Henderson–Hasselbalch') },
+    { key: 'ph', label: L('pH Puffer', 'pH buffer'), spoiler: true },
+    { key: 'pw', label: L('pH Wasser', 'pH water'), spoiler: true },
+    { key: 'hh', label: L('pH nach Henderson-Hasselbalch', 'pH by Henderson–Hasselbalch'), spoiler: true },
   ],
   presets: [
     { id: 'start', label: L('Acetatpuffer und Wasser', 'Acetate buffer and water'), values: { mode: 'versuch', buf: 'acetate', ca: 0.1, cb: 0.1, add: 'hcl', n: 2 } },
@@ -146,6 +146,8 @@ export default defineSimulation({
     const th = (): ChemTheme => ctx.theme;
     const mode = () => p.mode as Mode;
     const wideOf = (w: number, h: number) => w >= 600 && w / h >= 1.1;
+    /** Aufgabenmodus (`_hide=1`): gesuchte Werte und Rechenwege auch im Bild verdecken. */
+    const hideKey = () => ctx.isHidden('ph');
     const pKname = () => tx('pK_S', 'pK_a');
     const buf = () => bufferById(p.buf);
     const signed = () => (p.add === 'naoh' ? p.n : -p.n);
@@ -363,7 +365,7 @@ export default defineSimulation({
       const electrode = ctx.images.get('electrode');
       const probeBox = { x: cx + bh * 0.2, top: Math.max(by - bh - 10, below), bottom: by - 10, w: Math.max(8, bh * 0.08), theme: t };
       const probe = electrode ? drawPhElectrodePhoto(g, electrode, probeBox.x, probeBox.top, probeBox.bottom) : drawPhProbe(g, probeBox);
-      const sockets = drawMeter(g, { x: cx, y: my + mh / 2, w: mw, h: mh, value: ph2(pH), unit: 'pH', theme: t });
+      const sockets = drawMeter(g, { x: cx, y: my + mh / 2, w: mw, h: mh, value: hideKey() ? '?' : ph2(pH), unit: 'pH', theme: t });
       drawCable(g, probe.cable.x, probe.cable.y, sockets.plus.x, sockets.plus.y, t.text, 14);
       g.save();
       g.textAlign = 'center';
@@ -377,7 +379,7 @@ export default defineSimulation({
       g.fillText(sub, cx, by + 4);
       g.fillStyle = color;
       g.font = `700 12px ${t.font}`;
-      g.fillText(`ΔpH = ${dpH >= 0 ? '+' : '−'}${ph2(Math.abs(dpH))}`, cx, by + 19);
+      if (!hideKey()) g.fillText(`ΔpH = ${dpH >= 0 ? '+' : '−'}${ph2(Math.abs(dpH))}`, cx, by + 19);
       g.restore();
     }
 
@@ -444,7 +446,7 @@ export default defineSimulation({
       g.font = `700 11px ${t.font}`;
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      g.fillText(
+      if (!hideKey()) g.fillText(
         tx(`Puffer: n(${b.acid}) = ${num(nHA, 2)} mmol, n(${b.base}) = ${num(nA, 2)} mmol`, `Buffer: n(${b.acid}) = ${num(nHA, 2)} mmol, n(${b.base}) = ${num(nA, 2)} mmol`),
         box.x + 8,
         box.y + 6,
@@ -500,6 +502,10 @@ export default defineSimulation({
       const w = card(r, t.series[2]!);
       w.line(b.name[ctx.lang], t.text, 700, 12.5);
       w.line(`${b.acid} + H₂O ⇌ ${b.base} + H₃O⁺ · ${pKname()} = ${num(pKa, 2)}`, t.muted, 600, 11);
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.y += 4;
       w.line(tx('Säure dazu: die Base fängt H₃O⁺ ab', 'Acid added: the base captures H₃O⁺'), t.text, 700, 11.5);
       w.line(`${b.base} + H₃O⁺ → ${b.acid} + H₂O`, p.add === 'hcl' ? t.series[3]! : t.muted, 700, 11.5);
@@ -638,7 +644,7 @@ export default defineSimulation({
       w.line(tx(`${num(p.ca, 4)} mol/L ${b.acid} und ${num(p.cb, 4)} mol/L ${b.base}, 100 mL`, `${num(p.ca, 4)} mol/L ${b.acid} and ${num(p.cb, 4)} mol/L ${b.base}, 100 mL`), t.muted, 600, 11);
       w.y += 4;
       w.line(tx(`Zugabe: ${num(p.n, 1)} mmol ${p.add === 'hcl' ? 'HCl' : 'NaOH'}`, `Added: ${num(p.n, 1)} mmol ${p.add === 'hcl' ? 'HCl' : 'NaOH'}`), t.text, 700, 12);
-      w.line(tx(`Puffer: pH ${ph2(pb)} · Wasser: pH ${ph2(pw)}`, `Buffer: pH ${ph2(pb)} · water: pH ${ph2(pw)}`), t.text, 700, 12);
+      if (!hideKey()) w.line(tx(`Puffer: pH ${ph2(pb)} · Wasser: pH ${ph2(pw)}`, `Buffer: pH ${ph2(pb)} · water: pH ${ph2(pw)}`), t.text, 700, 12);
       w.y += 4;
       w.line(
         tx(
@@ -725,8 +731,8 @@ export default defineSimulation({
       if (hh !== null) {
         const ratio = p.cb / p.ca;
         w.line(`c(${b.base}) : c(${b.acid}) = ${num(p.cb, 4)} : ${num(p.ca, 4)} = ${num(ratio, 2)}`, t.series[0]!, 700, 11.5);
-        w.line(`pH = ${num(pKa, 2)} + lg(${num(ratio, 2)}) = ${num(pKa, 2)} ${Math.log10(ratio) >= 0 ? '+' : '−'} ${num(Math.abs(Math.log10(ratio)), 2)} = ${ph2(hh)}`, t.series[2]!, 700, 11.5);
-        w.line(tx(`genau gerechnet: pH = ${ph2(bufferPH(s))}`, `exact: pH = ${ph2(bufferPH(s))}`), t.muted, 600, 11);
+        if (!hideKey()) w.line(`pH = ${num(pKa, 2)} + lg(${num(ratio, 2)}) = ${num(pKa, 2)} ${Math.log10(ratio) >= 0 ? '+' : '−'} ${num(Math.abs(Math.log10(ratio)), 2)} = ${ph2(hh)}`, t.series[2]!, 700, 11.5);
+        if (!hideKey()) w.line(tx(`genau gerechnet: pH = ${ph2(bufferPH(s))}`, `exact: pH = ${ph2(bufferPH(s))}`), t.muted, 600, 11);
       } else w.line(tx('Für einen Puffer braucht man Säure und Base.', 'A buffer needs both acid and base.'), t.series[3]!, 700, 11.5);
       w.y += 4;
       w.line(
