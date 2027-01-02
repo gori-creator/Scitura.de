@@ -79,7 +79,7 @@ Um wie viele Tage liegen die beiden Gipfel auseinander? Was bedeutet das für di
 
 </details>
 
-### Aufgabe 2: Kurz vor der Ernte
+### Aufgabe 2: Später Frost
 
 Wann blüht der Baum in diesem Wetterjahr, und wann hätte er ohne Erwärmung geblüht? Lies nach deiner Schätzung im Diagramm ab. [Aufgabe laden](?mode=bluete&plus=1.5&jahr=41&_hide=1)
 
