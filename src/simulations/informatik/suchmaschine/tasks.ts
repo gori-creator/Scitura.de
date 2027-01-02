@@ -353,7 +353,7 @@ const CRITICAL: readonly Fact[] = [
     s: txt('Wenige, treffende Wörter schränken die Treffer am besten ein.', 'A few fitting words narrow down the hits best.'),
   },
   {
-    q: txt('Der Betreiber einer Website will nicht, dass eine Seite im Index landet. Was kann er tun?', 'The owner of a website does not want a page to get into the index. What can they do?'),
+    q: txt('Der Betreiber einer Website will nicht, dass Crawler eine Seite lesen. Was kann er tun?', 'The owner of a website does not want crawlers to read a page. What can they do?'),
     o: [
       txt('Crawlern in einer Datei mitteilen, dass sie die Seite auslassen sollen', 'Tell crawlers in a file to leave out the page'),
       txt('Die Seite in einer anderen Farbe gestalten', 'Design the page in a different colour'),
