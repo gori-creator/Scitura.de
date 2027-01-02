@@ -205,6 +205,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.4.3",
               title: L("Informationssysteme: Sucht", "Information systems: addiction"),
               summary: L("Wie Sucht durch Stoffe oder Verhalten entsteht.", "How addiction to substances or behaviours develops."),
+              simulations: ["sucht"],
             },
             {
               code: "3.2.2.5",

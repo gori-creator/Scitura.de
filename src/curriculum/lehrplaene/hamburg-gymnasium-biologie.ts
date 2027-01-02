@@ -175,6 +175,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2",
               title: L("Drogen und Suchtprävention", "Drugs and addiction prevention"),
               summary: L("Wirkung von Drogen und Vorbeugung gegen Sucht.", "Effects of drugs and preventing addiction."),
+              simulations: ["sucht"],
             },
             {
               code: "3.2.3",
