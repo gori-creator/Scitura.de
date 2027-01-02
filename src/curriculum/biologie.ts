@@ -63,6 +63,22 @@ export const biologie: Subject = {
             grades: [5, 11],
             kmk: [],
           },
+          // Nr. 52
+          {
+            id: 'einzeller',
+            status: 'ready',
+            slug: L('einzeller-vielzeller', 'single-cells-to-multicellular'),
+            title: L('Vom Einzeller zum Vielzeller', 'From single cells to multicellular life'),
+            summary: L(
+              'Durchsuche einen Tropfen Heuaufguss, lege dem Pantoffeltierchen einen Stein in den Weg, füttere eine Amöbe, löse Zellen aus Verbänden und ordne die Ebenen von der Zelle bis zum Lebewesen. Mit Aufgaben.',
+              'Search a drop of hay infusion, put a stone in the way of a paramecium, feed an amoeba, take cells out of groups and order the levels from cell to organism. With tasks.',
+            ),
+            grades: [5, 8],
+            keywords: L(
+              ['Einzeller', 'Vielzeller', 'Heuaufguss', 'Mikroskop', 'Pantoffeltierchen', 'Paramecium', 'Amöbe', 'Wechseltierchen', 'Augentierchen', 'Euglena', 'Kieselalge', 'Bakterien', 'pulsierende Vakuole', 'Wimpern', 'Scheinfüßchen', 'Zellkolonie', 'Gonium', 'Eudorina', 'Volvox', 'Chlamydomonas', 'Arbeitsteilung', 'Oberfläche', 'Volumen', 'Gewebe', 'Organ', 'Organsystem'],
+              ['single-celled', 'protozoa', 'multicellular', 'hay infusion', 'microscope', 'paramecium', 'amoeba', 'euglena', 'diatom', 'bacteria', 'contractile vacuole', 'cilia', 'pseudopod', 'cell colony', 'Gonium', 'Eudorina', 'Volvox', 'Chlamydomonas', 'division of labour', 'surface', 'volume', 'tissue', 'organ', 'organ system'],
+            ),
+          },
         ]),
         topic('stofftransport', L('Membran und Stofftransport', 'Membranes and transport'), [
           // Nr. 2

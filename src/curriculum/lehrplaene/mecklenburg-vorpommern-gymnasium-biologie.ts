@@ -144,6 +144,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.3.2",
               title: L("Einzeller", "Single-celled organisms"),
               summary: L("Tierische und pflanzliche Einzeller, autotrophe und heterotrophe Lebensweise.", "Animal-like and plant-like single-celled organisms, autotrophic and heterotrophic lifestyles."),
+              simulations: ["einzeller"],
             },
           ],
         },

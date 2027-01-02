@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <path d="M30 104C30 70 76 50 128 54C176 58 200 78 200 98C200 124 160 142 112 140C62 138 30 130 30 104Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="5" />
+  <path d="M30 88L16 80M44 72L34 58M66 60L60 44M92 55L90 38M118 54L120 37M144 56L150 40M168 63L178 49M188 76L202 65M26 112L10 116M40 126L28 138M62 136L54 151M88 140L84 156M116 140L118 157M144 138L150 154M170 129L181 143M190 116L205 126" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+  <ellipse cx="102" cy="92" rx="24" ry="14" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="58" cy="100" r="8" fill="none" stroke="currentColor" stroke-width="4" />
+  <circle cx="164" cy="92" r="8" fill="none" stroke="currentColor" stroke-width="4" />
+  <circle cx="134" cy="116" r="5" fill="currentColor" />
+  <circle cx="84" cy="120" r="5" fill="currentColor" />
+  <circle cx="262" cy="92" r="44" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="4" />
+  <circle cx="246" cy="76" r="10" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="276" cy="82" r="12" fill="currentColor" fill-opacity="0.75" />
+  <circle cx="256" cy="112" r="11" fill="currentColor" fill-opacity="0.75" />
+  <path d="M238 56h.1M262 54h.1M288 64h.1M226 90h.1M298 94h.1M232 112h.1M286 116h.1M274 128h.1" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+</svg>

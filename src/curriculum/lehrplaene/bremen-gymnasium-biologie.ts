@@ -118,7 +118,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "1.2",
               title: L("Zellbau", "Cell structure"),
               summary: L("Pro- und Eukaryotenzellen, Tier- und Pflanzenzellen, Organellen; Einzeller und Zellen mikroskopieren und zeichnen.", "Prokaryotic and eukaryotic cells, animal and plant cells, organelles; viewing and drawing single-celled organisms and cells."),
-              simulations: ["zelle-mikroskop"],
+              simulations: ["zelle-mikroskop", "einzeller"],
             },
           ],
         },
