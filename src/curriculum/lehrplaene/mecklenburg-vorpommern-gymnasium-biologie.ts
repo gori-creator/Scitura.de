@@ -416,6 +416,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "10.2.2",
               title: L("Mutation und Modifikation", "Mutation and modification"),
               summary: L("Gen-, Chromosomen- und Genommutationen im Vergleich zur Modifikation.", "Gene, chromosome and genome mutations compared with modification."),
+              simulations: ["mutation"],
             },
             {
               code: "10.2.3",
@@ -642,6 +643,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "G.6",
               title: L("Mutation, Modifikation und Humangenetik", "Mutation, modification and human genetics"),
               summary: L("Reaktionsnorm, Mutationsarten, Erbkrankheiten und pränatale Diagnostik. Im Leistungskurs zusätzlich: Chromosomen- und Genommutationen.", "Norm of reaction, mutation types, inherited diseases and prenatal diagnosis. Advanced course also: chromosome and genome mutations."),
+              simulations: ["mutation"],
             },
             {
               code: "G.7",

@@ -556,6 +556,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "G.4",
               title: L("Mutationen", "Mutations"),
               summary: L("Äußere Einflüsse und Arten der Genveränderung. Im Leistungskurs zusätzlich: unterschiedliche Folgen.", "External influences and types of genetic change. Advanced course also: differing consequences."),
+              simulations: ["mutation"],
             },
             {
               code: "G.5",
