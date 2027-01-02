@@ -558,6 +558,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "G.4",
               title: L("Mutationen", "Mutations"),
               summary: L("Äußere Einflüsse und Arten der Genveränderung. Im Leistungskurs zusätzlich: unterschiedliche Folgen.", "External influences and types of genetic change. Advanced course also: differing consequences."),
+              simulations: ["mutation"],
             },
             {
               code: "G.5",
@@ -594,6 +595,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "S.4",
               title: L("Fotosynthese: Blatt und Reaktionen", "Photosynthesis: leaf and reactions"),
               summary: L("Blatt und Chloroplast, Pigmente, Primär- und Sekundärreaktionen. Im Leistungskurs zusätzlich: räumlich getrennte CO₂-Fixierung.", "Leaf and chloroplast, pigments, light-dependent and light-independent reactions. Advanced course also: spatially separated CO₂ fixation."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "S.5",

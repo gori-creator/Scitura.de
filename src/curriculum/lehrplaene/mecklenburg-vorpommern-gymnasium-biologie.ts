@@ -368,7 +368,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "9.2.3",
               title: L("Schutz von Ökosystemen", "Protecting ecosystems"),
               summary: L("Biodiversität, Naturschutz, Nachhaltigkeit und Folgen des Klimawandels.", "Biodiversity, nature conservation, sustainability and effects of climate change."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "klimawandel-lebewesen"],
             },
           ],
         },
@@ -418,6 +418,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "10.2.2",
               title: L("Mutation und Modifikation", "Mutation and modification"),
               summary: L("Gen-, Chromosomen- und Genommutationen im Vergleich zur Modifikation.", "Gene, chromosome and genome mutations compared with modification."),
+              simulations: ["mutation"],
             },
             {
               code: "10.2.3",
@@ -518,6 +519,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "S.2",
               title: L("Fotosynthese", "Photosynthesis"),
               summary: L("Chloroplast, lichtabhängige Reaktion und Calvin-Zyklus. Im Leistungskurs zusätzlich: Pigmente, Absorptionsspektren und C4-Pflanzen.", "Chloroplast, light-dependent reactions and Calvin cycle. Advanced course also: pigments, absorption spectra and C4 plants."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "S.3",
@@ -621,7 +623,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "G.2",
               title: L("Proteinbiosynthese und Genregulation", "Protein synthesis and gene regulation"),
               summary: L("Genetischer Code, Transkription, Translation, Transkriptionsfaktoren und Methylierung. Im Leistungskurs zusätzlich: Spleißen und weitere epigenetische Mechanismen.", "Genetic code, transcription, translation, transcription factors and methylation. Advanced course also: splicing and further epigenetic mechanisms."),
-              simulations: ["proteinbiosynthese"],
+              simulations: ["proteinbiosynthese", "epigenetik"],
             },
             {
               code: "G.3",
@@ -644,6 +646,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "G.6",
               title: L("Mutation, Modifikation und Humangenetik", "Mutation, modification and human genetics"),
               summary: L("Reaktionsnorm, Mutationsarten, Erbkrankheiten und pränatale Diagnostik. Im Leistungskurs zusätzlich: Chromosomen- und Genommutationen.", "Norm of reaction, mutation types, inherited diseases and prenatal diagnosis. Advanced course also: chromosome and genome mutations."),
+              simulations: ["mutation"],
             },
             {
               code: "G.7",

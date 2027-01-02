@@ -400,12 +400,13 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP2.2",
               title: L("Steuerung der Genexpression", "Control of gene expression"),
               summary: L("Hormone als Transkriptionsfaktoren, Methylierung, Histonveränderung und RNA-Interferenz.", "Hormones as transcription factors, methylation, histone modification and RNA interference."),
+              simulations: ["epigenetik"],
             },
             {
               code: "QP2.3",
               title: L("Mutationen und Gendiagnostik", "Mutations and genetic diagnosis"),
               summary: L("Genmutationen, Stammbäume, Gentests, Beratung und Gentherapie.", "Gene mutations, pedigrees, genetic tests, counselling and gene therapy."),
-              simulations: ["humangenetik"],
+              simulations: ["mutation", "humangenetik"],
             },
             {
               code: "QP2.4",

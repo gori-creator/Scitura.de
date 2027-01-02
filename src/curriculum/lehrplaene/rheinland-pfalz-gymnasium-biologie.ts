@@ -124,7 +124,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF5",
           title: L("Themenfeld 5: Ökosysteme im Wandel", "Topic field 5: changing ecosystems"),
           summary: L("Umweltfaktoren, Trophiestufen, Stoffkreisläufe, Nachhaltigkeit und Eingriffe des Menschen.", "Environmental factors, trophic levels, matter cycles, sustainability and human impact."),
-          simulations: ["nahrungsnetz", "oekologische-nische", "biodiversitaet"],
+          simulations: ["nahrungsnetz", "oekologische-nische", "biodiversitaet", "klimawandel-lebewesen"],
         },
         {
           code: "TF6",
@@ -240,7 +240,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT2.1",
               title: L("Grundlagen der Molekulargenetik", "Basics of molecular genetics"),
               summary: L("DNA und RNA, Replikation, Proteinbiosynthese, Mutationen und Regulation bei Eukaryoten. Im Leistungsfach zusätzlich: Vergleich Pro- und Eukaryoten, Prozessierung, Operon-Modell, Histonmodifikation und RNA-Interferenz.", "DNA and RNA, replication, protein synthesis, mutations and eukaryotic regulation. Advanced course also: prokaryotes versus eukaryotes, processing, operon model, histone modification, RNA interference."),
-              simulations: ["dna-replikation", "proteinbiosynthese", "genregulation"],
+              simulations: ["dna-replikation", "proteinbiosynthese", "genregulation", "epigenetik"],
             },
             {
               code: "LT2.2",

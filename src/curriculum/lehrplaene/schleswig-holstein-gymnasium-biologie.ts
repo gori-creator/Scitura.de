@@ -231,7 +231,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
           code: "B3",
           title: L("Biodiversität, Nachhaltigkeit und Klimawandel", "Biodiversity, sustainability and climate change"),
           summary: L("Nachhaltigkeitsziele, Naturschutz und Klimafolgen vertiefen.", "Sustainability goals, conservation and climate impacts in depth."),
-          simulations: ["biodiversitaet"],
+          simulations: ["biodiversitaet", "klimawandel-lebewesen"],
         },
         {
           code: "B4",
@@ -311,6 +311,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB1.3",
               title: L("Lichtreaktionen und Calvin-Zyklus", "Light reactions and Calvin cycle"),
               summary: L("Chloroplast, Pigmentspektren, Primär- und Sekundärreaktion, C4-Pflanzen, Chromatografie.", "Chloroplast, pigment spectra, light and dark reactions, C4 plants, chromatography."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "IB1.4",
@@ -391,7 +392,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB4a.2",
               title: L("Genregulation und Epigenetik", "Gene regulation and epigenetics"),
               summary: L("Transkriptionsfaktoren, Methylierung, Histonmodifikation, RNA-Interferenz; Operonmodell als Beispiel.", "Transcription factors, methylation, histone modification, RNA interference; operon model as an example."),
-              simulations: ["genregulation"],
+              simulations: ["genregulation", "epigenetik"],
             },
             {
               code: "IB4a.3",

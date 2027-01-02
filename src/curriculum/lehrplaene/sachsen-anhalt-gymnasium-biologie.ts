@@ -303,6 +303,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K1.5",
               title: L("Mutation, Erbkrankheiten und Beratung", "Mutation, genetic disorders and counselling"),
               summary: L("Mutagene, Genom- und Punktmutationen, Modifikation, Krebs, humangenetische Beratung.", "Mutagens, genome and point mutations, modification, cancer, genetic counselling."),
+              simulations: ["mutation"],
             },
             {
               code: "K1.6",
@@ -420,6 +421,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K3.3",
               title: L("Genregulation und Zelldifferenzierung", "Gene regulation and cell differentiation"),
               summary: L("Epigenom, Transkriptionsfaktoren, Stammzellen. Auf erhöhtem Niveau zusätzlich: Histon-Acetylierung, RNA-Interferenz, adulte Stammzellen.", "Epigenome, transcription factors, stem cells. Advanced level also: histone acetylation, RNA interference, adult stem cells."),
+              simulations: ["epigenetik"],
             },
             {
               code: "K3.4",
@@ -450,6 +452,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K4.2",
               title: L("Fotosynthese: Reaktionen", "Photosynthesis: reactions"),
               summary: L("Chloroplast, Absorptions- und Wirkungsspektrum, Calvin-Zyklus, Blattfarbstoffe. Auf erhöhtem Niveau zusätzlich: Lichtsammelkomplex, Energiemodell, C4-Pflanzen.", "Chloroplast, absorption and action spectrum, Calvin cycle, pigments. Advanced level also: light-harvesting complex, energy model, C4 plants."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "K4.3",

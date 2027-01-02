@@ -108,6 +108,22 @@ export const biologie: Subject = {
               ['photosynthesis', 'light', 'carbon dioxide', 'CO₂', 'temperature', 'waterweed', 'limiting factor', 'light compensation point', 'light saturation', 'gross', 'net', 'respiration', 'sun leaf', 'shade leaf', 'greenhouse', 'temperature optimum', 'colour of light'],
             ),
           },
+          // Nr. 43
+          {
+            id: 'fotosynthese-reaktionen',
+            status: 'ready',
+            slug: L('reaktionen-der-fotosynthese', 'reactions-of-photosynthesis'),
+            title: L('Die Reaktionen der Fotosynthese', 'The reactions of photosynthesis'),
+            summary: L(
+              'Vom Blatt bis zur Thylakoidmembran: Lichtreaktionen und Calvin-Zyklus mit Bilanz, Herkunft des Sauerstoffs, Blattfarbstoffe, C4-Pflanzen und Aufgaben auf zwei Niveaus.',
+              'From the leaf to the thylakoid membrane: light reactions and Calvin cycle with their balance, origin of the oxygen, leaf pigments, C4 plants and tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Fotosynthese', 'Photosynthese', 'Lichtreaktion', 'Calvin-Zyklus', 'Dunkelreaktion', 'Chloroplast', 'Thylakoid', 'Stroma', 'Fotosystem', 'ATP-Synthase', 'NADPH', 'Protonengradient', 'Wasserspaltung', 'Rubisco', 'Chlorophyll', 'Carotinoide', 'Absorptionsspektrum', 'Wirkungsspektrum', 'Engelmann', 'Chromatografie', 'C4-Pflanzen', 'Tracer', 'Sauerstoff-18'],
+              ['photosynthesis', 'light reactions', 'Calvin cycle', 'dark reaction', 'chloroplast', 'thylakoid', 'stroma', 'photosystem', 'ATP synthase', 'NADPH', 'proton gradient', 'water splitting', 'Rubisco', 'chlorophyll', 'carotenoids', 'absorption spectrum', 'action spectrum', 'Engelmann', 'chromatography', 'C4 plants', 'tracer', 'oxygen-18'],
+            ),
+          },
         ]),
         topic('zellatmung', L('Zellatmung und Gärung', 'Cellular respiration and fermentation'), [
           // Nr. 28
@@ -440,6 +456,22 @@ export const biologie: Subject = {
               ['protein synthesis', 'transcription', 'translation', 'mRNA', 'tRNA', 'ribosome', 'codon', 'anticodon', 'codon wheel', 'genetic code', 'mutation', 'frameshift', 'sickle cell', 'splicing', 'intron', 'exon', 'template strand', 'RNA polymerase'],
             ),
           },
+          // Nr. 42
+          {
+            id: 'mutation',
+            status: 'ready',
+            slug: L('mutationen', 'mutations'),
+            title: L('Mutationen und ihre Folgen', 'Mutations and their effects'),
+            summary: L(
+              'Ändere eine Base, brich ein Chromosom und zähle Chromosomensätze. Mit UV-Schäden und Reparatur, Mutation oder Modifikation und Sichelzellen und Malaria. Mit Aufgaben.',
+              'Change one base, break a chromosome and count sets of chromosomes. Plus UV damage and repair, mutation or modification, sickle cells and malaria. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Mutation', 'Genmutation', 'Punktmutation', 'Chromosomenmutation', 'Genommutation', 'Polyploidie', 'Modifikation', 'UV-Strahlung', 'DNA-Reparatur', 'Thymindimer', 'Lichtschutzfaktor', 'Sichelzellanämie', 'Malaria', 'Rastermutation', 'Missense', 'Nonsense', 'stille Mutation'],
+              ['mutation', 'gene mutation', 'point mutation', 'chromosome mutation', 'genome mutation', 'polyploidy', 'modification', 'UV light', 'DNA repair', 'thymine dimer', 'sun protection factor', 'sickle cell disease', 'malaria', 'frameshift', 'missense', 'nonsense', 'silent mutation'],
+            ),
+          },
         ]),
         topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
           // Nr. 24
@@ -472,6 +504,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Genregulation', 'Operon', 'Lac-Operon', 'Trp-Operon', 'Operator', 'Promotor', 'Repressor', 'Regulatorgen', 'Strukturgene', 'Substratinduktion', 'Endprodukt-Repression', 'Katabolitrepression', 'cAMP', 'CAP', 'Diauxie', 'Jacob-Monod-Modell', 'Mutanten', 'Bakterien', 'Lactose', 'Tryptophan'],
               ['gene regulation', 'operon', 'lac operon', 'trp operon', 'operator', 'promoter', 'repressor', 'regulator gene', 'structural genes', 'substrate induction', 'end-product repression', 'catabolite repression', 'cAMP', 'CAP', 'diauxic growth', 'Jacob-Monod model', 'mutants', 'bacteria', 'lactose', 'tryptophan'],
+            ),
+          },
+          // Nr. 44
+          {
+            id: 'epigenetik',
+            status: 'ready',
+            slug: L('epigenetik-gene-an-und-aus', 'epigenetics-genes-on-and-off'),
+            title: L('Epigenetik: Gene an und aus', 'Epigenetics: genes on and off'),
+            summary: L(
+              'Gleiche DNA, verschiedene Zellen: Setze Methyl- und Acetylgruppen, schalte Transkriptionsfaktoren und erkunde Schildpattkatze, Bienen und die Frage, was gesichert ist.',
+              'Same DNA, different cells: add methyl and acetyl groups, switch transcription factors and explore the tortoiseshell cat, bees and what is really certain.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Epigenetik', 'DNA-Methylierung', 'Methylgruppe', 'Histon', 'Histon-Acetylierung', 'Acetylgruppe', 'Nukleosom', 'Chromatin', 'Transkriptionsfaktoren', 'Enhancer', 'Promotor', 'Genregulation bei Eukaryoten', 'Zelldifferenzierung', 'X-Inaktivierung', 'Barr-Körperchen', 'Schildpattkatze', 'Honigbiene', 'Gelée royale', 'Agouti-Maus', 'Vererbung'],
+              ['epigenetics', 'DNA methylation', 'methyl group', 'histone', 'histone acetylation', 'acetyl group', 'nucleosome', 'chromatin', 'transcription factors', 'enhancer', 'promoter', 'eukaryotic gene regulation', 'cell differentiation', 'X inactivation', 'Barr body', 'tortoiseshell cat', 'honeybee', 'royal jelly', 'agouti mouse', 'inheritance'],
             ),
           },
         ]),
@@ -726,6 +774,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Ökologie', 'Umweltfaktoren', 'abiotisch', 'biotisch', 'Toleranzkurve', 'Optimum', 'Pessimum', 'Vorzugsbereich', 'Temperaturorgel', 'Konkurrenz', 'Konkurrenzausschluss', 'Konkurrenzvermeidung', 'ökologische Nische', 'physiologische Potenz', 'ökologische Potenz', 'Lotka-Volterra', 'Pantoffeltierchen', 'Hohenheimer Versuch', 'Ökogramm', 'gleichwarm', 'wechselwarm'],
               ['ecology', 'environmental factors', 'abiotic', 'biotic', 'tolerance curve', 'optimum', 'pessimum', 'preferred range', 'temperature gradient trough', 'competition', 'competitive exclusion', 'competition avoidance', 'ecological niche', 'physiological potential', 'ecological potential', 'Lotka-Volterra', 'paramecium', 'water table experiment', 'ecogram', 'warm-blooded', 'cold-blooded'],
+            ),
+          },
+          // Nr. 51
+          {
+            id: 'klimawandel-lebewesen',
+            status: 'ready',
+            slug: L('lebewesen-im-klimawandel', 'life-and-climate-change'),
+            title: L('Lebewesen im Klimawandel', 'Living things in climate change'),
+            summary: L(
+              'Verschiebe Raupen und Küken im Frühling, lass Apfelbäume früher blühen, folge dem Schneehuhn auf den Berg, erwärme ein Korallenriff und zähle die Generationen des Borkenkäfers. Mit belegten Zahlen und Aufgaben.',
+              'Shift caterpillars and chicks in spring, let apple trees bloom earlier, follow the ptarmigan up the mountain, warm a coral reef and count the generations of the bark beetle. With sourced figures and tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Klimawandel', 'Erwärmung', 'Phänologie', 'Apfelblüte', 'Spätfrost', 'Trauerschnäpper', 'Zugvögel', 'Raupen', 'Nahrungsnetz', 'zeitliche Entkopplung', 'Alpenschneehuhn', 'Höhenstufen', 'Verbreitungsgebiet', 'Korallenbleiche', 'Korallenriff', 'Gradwochen', 'Symbiose', 'Borkenkäfer', 'Buchdrucker', 'Fichte', 'Trockenheit', 'Waldsterben', 'Artensterben', 'Biodiversität'],
+              ['climate change', 'warming', 'phenology', 'apple blossom', 'late frost', 'pied flycatcher', 'migratory birds', 'caterpillars', 'food web', 'phenological mismatch', 'rock ptarmigan', 'altitudinal zones', 'range shift', 'coral bleaching', 'coral reef', 'degree heating weeks', 'symbiosis', 'bark beetle', 'spruce', 'drought', 'forest dieback', 'extinction', 'biodiversity'],
             ),
           },
         ]),

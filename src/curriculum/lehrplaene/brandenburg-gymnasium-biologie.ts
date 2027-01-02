@@ -356,6 +356,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.7.4",
               title: L("Mutation und Modifikation", "Mutation and modification"),
               summary: L("Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung.", "Changes in genetic material and genetic disorders, distinguished from environmentally caused changes in traits."),
+              simulations: ["mutation"],
             },
           ],
         },
@@ -499,6 +500,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.3.3",
               title: L("Regulation der Genaktivität, Epigenetik und Krebs", "Gene regulation, epigenetics and cancer"),
               summary: L("Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene.", "Transcription factors and methylation in eukaryotes. Advanced course additionally: RNA interference, histone modification, cancer cells and oncogenes."),
+              simulations: ["epigenetik"],
             },
             {
               code: "3.2.3.4",
