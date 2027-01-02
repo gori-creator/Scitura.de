@@ -547,7 +547,8 @@
                 "en": "Body cells are genetically identical because of mitosis; nuclear transfer as the basic idea of cloning."
               },
               "simulations": [
-                "mitose"
+                "mitose",
+                "klonen"
               ]
             },
             {

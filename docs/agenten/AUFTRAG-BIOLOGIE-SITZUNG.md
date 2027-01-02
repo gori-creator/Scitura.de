@@ -161,7 +161,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 72 | `bionik` | Bionik: von der Natur abgeschaut | 5–6 | 1 | Vorbild und Technik zuordnen, Klette, Lotusblatt, Haihaut, Ahornfrucht; Versuch am Modell | lotusblatt, klette, hai, loewenzahn, fallschirm |
 | 73 | `parasiten` | Parasiten und ihre Wirte | 6–8 | 1 | Entwicklungskreis des Bandwurms, Zecke, Mistel, Kuckuck; Parasitismus und Symbiose unterscheiden, Hygiene | erreger |
 | 74 | `skelett` | Skelett und Haltung | 5–6 | 1 | Knochen benennen, Aufbau und Festigkeit, Wirbelsäule als Feder, Heben und Tragen, Tierskelette vergleichen (Gelenke in `bewegung`) | roentgenbild-hand, rucksack |
-| 75 | `klonen` | Klonen und Fortpflanzung im Labor | 9–13 | 2 | Ungeschlechtliche Vermehrung bei Pflanzen, Klonschaf, künstliche Befruchtung, Chancen und Grenzen abwägen ohne Vorgabe | petrischale, kartoffel |
+| 75 ✓ | `klonen` | Klonen und Fortpflanzung im Labor | 9–13 | 2 | Ungeschlechtliche Vermehrung bei Pflanzen, Klonschaf, künstliche Befruchtung, Chancen und Grenzen abwägen ohne Vorgabe | petrischale, kartoffel |
 
 Die Länderzahlen sind nach Themen-Namen gezählt und überschneiden sich zum Teil.
 

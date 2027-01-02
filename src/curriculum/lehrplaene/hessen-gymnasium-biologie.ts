@@ -222,7 +222,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "9.4.3",
               title: L("Methoden der Gentechnik", "Methods of genetic engineering"),
               summary: L("Gentest, Gentherapie und Klonen und ethische Fragen.", "Genetic testing, gene therapy, cloning and ethical questions."),
-              simulations: ["gentechnik-nutzen"],
+              simulations: ["gentechnik-nutzen", "klonen"],
             },
           ],
         },
