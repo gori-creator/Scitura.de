@@ -465,7 +465,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "10.4.1",
               title: L("Homologie und Stammbäume", "Homology and phylogenetic trees"),
               summary: L("Homologie und Konvergenz, Fossilien und Stammbäume.", "Homology and convergence, fossils and trees."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "fossilien"],
             },
             {
               code: "10.4.2",
@@ -675,6 +675,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "E.1",
               title: L("Entstehung von Leben", "Origin of life"),
               summary: L("Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen.", "Early atmosphere, Miller–Urey experiment, endosymbiosis and multicellularity. Advanced course also: archaea."),
+              simulations: ["entstehung-leben"],
             },
             {
               code: "E.2",
@@ -692,7 +693,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "E.4",
               title: L("Ergebnisse und Belege der Evolution", "Results and evidence of evolution"),
               summary: L("Homologe und analoge Organe, Übergangsformen. Im Leistungskurs zusätzlich: Rückbildungen, Atavismen und Fossilien.", "Homologous and analogous organs, transitional forms. Advanced course also: vestigial structures, atavisms and fossils."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "fossilien"],
             },
             {
               code: "E.5",

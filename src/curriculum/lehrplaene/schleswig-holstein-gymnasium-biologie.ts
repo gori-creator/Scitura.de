@@ -202,6 +202,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
           code: "B1",
           title: L("Evolutionstheorien und andere Erklärungsansätze", "Theories of evolution and other explanations"),
           summary: L("Naturwissenschaftliche Evolutionstheorie von anderen Deutungen abgrenzen; Fossilien als Belege.", "Distinguishing the scientific theory of evolution from other accounts; fossils as evidence."),
+          simulations: ["fossilien"],
         },
         {
           code: "B2",
@@ -261,7 +262,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "E2.1",
               title: L("Procyte, Eucyte und Endosymbiose", "Prokaryotic and eukaryotic cells, endosymbiosis"),
               summary: L("Kompartimente, Organellen, Vermehrung bei Bakterien und Endosymbiontentheorie.", "Compartments, organelles, bacterial reproduction and endosymbiotic theory."),
-              simulations: ["zelle-mikroskop"],
+              simulations: ["zelle-mikroskop", "entstehung-leben"],
             },
             {
               code: "E2.2",
