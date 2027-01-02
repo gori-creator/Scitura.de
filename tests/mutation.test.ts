@@ -20,6 +20,7 @@ describe('mutation: Gen', () => {
     expect(geneResult('einschub', 7, 'A').effect).toBe('raster');
     expect(geneResult('tausch', 1, 'A').effect).toBe('keine');
     expect(geneResult('tausch', 1, 'C').after.start).toBe(false);
+    for (const pos of [1, 2, 3]) expect(geneResult('tausch', pos, 'C').effect).toBe('start');
     expect(chainOf(GENE).aa.join('')).toBe('MVHLTPEEK');
   });
 });

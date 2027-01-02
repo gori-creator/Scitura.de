@@ -109,6 +109,8 @@ export function makeTask(num: number): QuizTask {
         const m = mutate(orig, kindOf, int(3, 11), pick(['A', 'C', 'G', 'U'] as RnaBase[]));
         if (assess(orig, m).verdict !== want.v) continue;
         const a = translate(m.mutated);
+        // sonst wäre „vorzeitiger Stopp“ ebenfalls richtig
+        if (want.v === 'raster' && a.stopped) continue;
         return choice('advanced', L(`Aus der mRNA ${orig} wird ${m.mutated}. Welche Art von Mutation ist das?`, `The mRNA ${orig} becomes ${m.mutated}. What kind of mutation is it?`), want.name, types.filter((t) => t !== want).map((t) => t.name), L(`Vorher ${chainText(translate(orig).chain)}, nachher ${chainText(a.chain)}: ${want.name.de}.`, `Before ${chainText(translate(orig).chain)}, after ${chainText(a.chain)}: ${want.name.en}.`));
       }
       return makeTask(2);
