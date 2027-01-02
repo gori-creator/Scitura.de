@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **103 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **101 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (81)
+## Biologie (79)
 
 ### Baden-Württemberg · Gymnasium (4)
 
@@ -345,12 +345,11 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
 
-### Bremen · Gymnasium (3)
+### Bremen · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–9 | 5.3 | Wahrnehmung und Verarbeitung › Sucht | Entstehung von Sucht, stoffgebundene und stoffungebundene Süchte, Beratung. |
-| 7–9 | 10 | Entwicklung des Lebens auf der Erde | Entstehung des Lebens, Erdzeitalter, Fossilbildung und Altersbestimmung. |
 | 10 | EF.2 | Bau und Leistung von Zellen › Makromoleküle | Aufbau von Kohlenhydraten, Lipiden und Proteinen, Nachweise und Bedeutung für die Zelle. |
 
 ### Hamburg · Gymnasium (1)
@@ -445,13 +444,12 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | K1.1 | Von der Zelle zum Organismus I (eA) und Zellbiologie › Tierische Zelle und Biomembran | Elektronenmikroskopisches Zellbild, Flüssig-Mosaik-Modell, Membranfluss und Transport. |
 | 11/12 | K5.3 | Vom Umweltfaktor zum Ökosystem – Variabilität und Angepasstheit › Populationsentwicklung (eA) | Nur eA: exponentielles und logistisches Wachstum, K- und r-Strategen, Wärmehaushalt der Tiere. |
 
-### Schleswig-Holstein · Gymnasium (4)
+### Schleswig-Holstein · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5–9 | A2.8 | Der Mensch als Lebewesen › Ernährung und Suchtprävention | Gesunde Lebensweise, Ernährungsstörungen und Sucht. |
 | 5–9 | A4.4 | Lebewesen in ihrer Umwelt › Klimawandel und Nachhaltigkeit | Folgen des Klimawandels und nachhaltiges Handeln. |
-| 10 | B1 | Evolutionstheorien und andere Erklärungsansätze | Naturwissenschaftliche Evolutionstheorie von anderen Deutungen abgrenzen; Fossilien als Belege. |
 | 11 | E1 | Biochemische Grundlagen der Zellbiologie | Kohlenhydrate, Lipide, Proteine und Nukleinsäuren. |
 
 ### Thüringen · Gymnasium (4)

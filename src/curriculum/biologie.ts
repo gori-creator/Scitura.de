@@ -966,6 +966,22 @@ export const biologie: Subject = {
               ['human evolution', 'hominins', 'Australopithecus', 'Lucy', 'Homo erectus', 'Neanderthal', 'Homo sapiens', 'skull', 'brain volume', 'bipedalism', 'walking upright', 'fossils', 'chimpanzee', 'dispersal', 'out of Africa', 'Beringia', 'DNA comparison', 'cultural evolution', 'stone tools'],
             ),
           },
+          // Nr. 62
+          {
+            id: 'fossilien',
+            status: 'ready',
+            slug: L('fossilien', 'fossils'),
+            title: L('Fossilien und Belege der Evolution', 'Fossils and evidence for evolution'),
+            summary: L(
+              'Lass ein Fossil entstehen, vergleiche Gesteinsschichten, grenze ihr Alter ein und untersuche Übergangsformen und Rudimente. Mit Aufgaben.',
+              'Let a fossil form, compare rock layers, narrow down their age and examine transitional forms and vestigial structures. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Fossil', 'Fossilien', 'Versteinerung', 'Abdruck', 'Steinkern', 'Einschluss', 'Bernstein', 'Leitfossil', 'Stratigraphie', 'Gesteinsschichten', 'Erdzeitalter', 'Übergangsform', 'Brückentier', 'Mosaikform', 'Tiktaalik', 'Archaeopteryx', 'Rudiment', 'Quastenflosser', 'Belege der Evolution', 'Evolution'],
+              ['fossil', 'fossils', 'petrification', 'imprint', 'internal mould', 'inclusion', 'amber', 'index fossil', 'stratigraphy', 'rock layers', 'geological time', 'transitional form', 'missing link', 'mosaic form', 'Tiktaalik', 'Archaeopteryx', 'vestigial structure', 'coelacanth', 'evidence for evolution', 'evolution'],
+            ),
+          },
           // Nr. 26
           {
             id: 'artbildung',

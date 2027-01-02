@@ -316,7 +316,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.3.1.2.2",
               title: L("Belege für die Evolution", "Evidence for evolution"),
               summary: L("Fossilien, Mosaikformen, alte DNA, Homologie und Konvergenz.", "Fossils, mosaic forms, ancient DNA, homology and convergence."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "fossilien"],
             },
             {
               code: "2.3.1.2.3",

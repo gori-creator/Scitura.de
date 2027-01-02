@@ -378,7 +378,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.8.2",
               title: L("Indizien für die Evolution", "Evidence for evolution"),
               summary: L("Fossilien, Brückentiere, Rudimente, Homologie und Analogie, Verwandtschaft in Stammbäumen.", "Fossils, transitional forms, vestiges, homology and analogy, relationships in phylogenetic trees."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "fossilien"],
             },
             {
               code: "3.8.3",
@@ -540,7 +540,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.4.3",
               title: L("Belege der Evolution und Stammbäume", "Evidence for evolution and phylogenetic trees"),
               summary: L("Homologien und Analogien, molekularbiologische Homologien, ursprüngliche und abgeleitete Merkmale.", "Homologies and analogies, molecular homologies, ancestral and derived characters."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "fossilien"],
             },
             {
               code: "3.2.4.4",
