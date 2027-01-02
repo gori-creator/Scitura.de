@@ -204,6 +204,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B8 2.3",
               title: L("Hören und Lärmschutz", "Hearing and noise protection"),
               summary: L("Grundlagen des Hörens und Vermeidung von Hörschäden.", "Basics of hearing and preventing hearing damage."),
+              simulations: ["ohr"],
             },
             {
               code: "B8 2.4",

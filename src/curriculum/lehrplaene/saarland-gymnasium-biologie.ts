@@ -318,6 +318,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "N.1",
               title: L("Sinnesorgane und Ohr", "Sense organs and the ear"),
               summary: L("Umwandlung von Reizen und Hören mit den Haarzellen.", "Converting stimuli and hearing with hair cells."),
+              simulations: ["ohr"],
             },
             {
               code: "N.2",

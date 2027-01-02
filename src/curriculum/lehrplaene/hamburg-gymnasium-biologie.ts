@@ -67,6 +67,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "SI.1",
               title: L("Hören und das Ohr", "Hearing and the ear"),
               summary: L("Funktionsmodelle des Ohrs im Themenfeld Schall, Licht und Sinne.", "Working models of the ear in the topic sound, light and the senses."),
+              simulations: ["ohr"],
             },
             {
               code: "SI.2",

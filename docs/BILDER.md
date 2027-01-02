@@ -9277,6 +9277,23 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos
 | `wirbellose` | `seestern` | `src/assets/sims/wirbellose/seestern.webp` (aus `src/assets/sims/goldener-schnitt/seestern.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
 | `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
 | `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |
+
+## Biologie: Ohr und Hören (`ohr`, 02.01.2027)
+
+Fünf Fotos aus den Lieferungen P54 (`incoming/ohr/`), fünf Kopien vorhandener Bilder. Keine neuen Wünsche.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `ohr` | `modell` | `src/assets/sims/ohr/ohrmodell.webp` (aus `incoming/ohr/ohrmodell.webp`) | 512 × 384 | Aufbau (Modell aus dem Unterricht) | ohne Bild entfällt; die Zeichnung zeigt alle Teile; Prompt: Paket P54 |
+| `ohr` | `boxen` | `src/assets/sims/ohr/lautsprecherturm.webp` (aus `incoming/ohr/lautsprecherturm.webp`) | 384 × 512 | Hörschutz (Konzert), Aufgaben | gezeichnete Boxen; Prompt: Paket P54 |
+| `ohr` | `hammer` | `src/assets/sims/ohr/presslufthammer.webp` (aus `incoming/ohr/presslufthammer.webp`) | 384 × 512 | Hörschutz (Presslufthammer) | gezeichneter Hammer; Prompt: Paket P54 |
+| `ohr` | `kapsel` | `src/assets/sims/ohr/gehoerschutz.webp` (aus `incoming/ohr/gehoerschutz.webp`) | 384 × 384 | Hörschutz (getragen), Aufgaben | gezeichnete Hörer; Prompt: Paket P54 |
+| `ohr` | `stoepsel` | `src/assets/sims/ohr/ohrstoepsel.webp` (aus `incoming/ohr/ohrstoepsel.webp`) | 384 × 384 | Hörschutz (getragen) | ohne Bild entfällt; Schalter und Text bleiben; Prompt: Paket P54 |
+| `ohr` | `kopfhoerer` | `src/assets/sims/ohr/kopfhoerer.webp` (aus `src/assets/sims/abtasten/kopfhoerer.webp`) | 384 × 384 | Hörschutz (Kopfhörer) | gezeichneter Kopfhörer; Prompt dort |
+| `ohr` | `gabel` | `src/assets/sims/ohr/stimmgabel.webp` (aus `src/assets/sims/schall/stimmgabel.webp`) | 203 × 624 | Weg des Schalls | gezeichnete Stimmgabel; Prompt dort |
+| `ohr` | `hoergeraet` | `src/assets/sims/ohr/hoergeraet.webp` (aus `src/assets/sims/batterien-akkus/hoergeraet.webp`) | 512 × 512 | Aufbau (Ohrmuschel, Gehörgang) | ohne Bild entfällt; Prompt dort |
+| `ohr` | `glocke` | `src/assets/sims/ohr/kirchenglocke.webp` (aus `src/assets/sims/uneigentliche-integrale/kirchenglocke.webp`) | 512 × 512 | Richtung hören (Schallquelle) | gezeichnete Glocke; Prompt dort |
+| `ohr` | `src/assets/vorschau/ohr.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-G |
 | `wirbellose` | `src/assets/vorschau/wirbellose.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-A |
 
 ## Biologie: Ernährung und Energiebedarf (`ernaehrung`, 02.01.2027)

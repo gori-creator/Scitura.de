@@ -293,6 +293,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('sinne', L('Sinne', 'Senses'), [
+          // Nr. 46
+          {
+            id: 'ohr',
+            status: 'ready',
+            slug: L('ohr-und-hoeren', 'ear-and-hearing'),
+            title: L('Ohr und Hören', 'The ear and hearing'),
+            summary: L(
+              'Erkunde den Schnitt durch das Ohr, verfolge den Schall bis zum Hörnerv, finde in der Hörschnecke den Ort jeder Tonhöhe, prüfe Lärm und Hörschutz, höre Richtungen und verstehe das Gleichgewichtsorgan. Mit Aufgaben.',
+              'Explore a section through the ear, follow sound to the auditory nerve, find the place of each pitch in the cochlea, check noise and hearing protection, locate directions and understand the organ of balance. With tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Ohr', 'Hören', 'Ohrmuschel', 'Gehörgang', 'Trommelfell', 'Gehörknöchelchen', 'Hammer', 'Amboss', 'Steigbügel', 'ovales Fenster', 'Hörschnecke', 'Haarzellen', 'Hörnerv', 'Ohrtrompete', 'Lärm', 'Hörschutz', 'Hörschaden', 'Richtungshören', 'Gleichgewichtssinn', 'Bogengänge', 'Hörgerät', 'Cochlea-Implantat', 'Gebärdensprache'],
+              ['ear', 'hearing', 'auricle', 'ear canal', 'eardrum', 'ossicles', 'hammer', 'anvil', 'stirrup', 'oval window', 'cochlea', 'hair cells', 'auditory nerve', 'Eustachian tube', 'noise', 'hearing protection', 'hearing damage', 'sound localisation', 'sense of balance', 'semicircular canals', 'hearing aid', 'cochlear implant', 'sign language'],
+            ),
+          },
           // Nr. 20
           {
             id: 'auge',
