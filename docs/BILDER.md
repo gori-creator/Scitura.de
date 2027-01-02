@@ -9668,7 +9668,7 @@ Steckbrief: `docs/biologie/steckbriefe/sucht.md`. Drei Lieferfotos aus `incoming
 
 ## Biologie: Parasiten und ihre Wirte (`parasiten`, 02.01.2027)
 
-Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Ausnahme: sechs Lieferfotos aus `incoming/parasiten/`. Kreislauf, Ei, Finne, junge Zecken, Schuppenwurz, Nest und Schnitt durch den Ast sind gezeichnet. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 260.
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Ausnahme: sechs Lieferfotos aus `incoming/parasiten/`. Kreislauf, Ei, Finne, junge Zecken, Schuppenwurz, Nest und Schnitt durch den Ast sind gezeichnet. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 265.
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 |---|---|---|---|---|---|

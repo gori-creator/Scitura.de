@@ -49,4 +49,4 @@ Ekel nicht ausspielen, keine Bilder befallener Menschen. Läuse sind kein Zeiche
 
 ## Bilder
 
-Eingebaut: 20 Fotos in `src/assets/sims/parasiten` (Liste in `docs/BILDER.md`). Der Bandwurm im Kreislauf ist gezeichnet, weil die Glieder im Foto `bandwurm` überall gleich breit sind. Im Foto `kuckucksnest` ist das fremde Ei übertrieben groß, es steht nur bei einer Aufgabe; das Nest der Ansicht ist gezeichnet. Ersatz für beide ist in P63 bestellt, weitere Wünsche in Runde 260. Das Titelbild (P62) zeigt ein **Schwein** statt eines Rinds: vor dem Einbau ersetzen.
+Eingebaut: 20 Fotos in `src/assets/sims/parasiten` (Liste in `docs/BILDER.md`). Der Bandwurm im Kreislauf ist gezeichnet, weil die Glieder im Foto `bandwurm` überall gleich breit sind. Im Foto `kuckucksnest` ist das fremde Ei übertrieben groß, es steht nur bei einer Aufgabe; das Nest der Ansicht ist gezeichnet. Ersatz für beide ist in P63 bestellt, weitere Wünsche in Runde 265. Das Titelbild (P62) zeigt ein **Schwein** statt eines Rinds: vor dem Einbau ersetzen.
