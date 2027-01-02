@@ -4,9 +4,8 @@
  */
 import type { Rect } from '../../../sim-core';
 import { areas, euro, footer, panel, text, formulaBox, formulaHeight, legend, stack, titleRow, veilCard, type Message, type View } from './common';
-import { drawChart, ticks, niceStep } from './chart';
+import { drawChart, drawTable, niceStep, tableHeight, ticks } from '../../../sim-core/math-board';
 import { cent, loanFormula, loanLedger, loanYears, savingsFormula, savingsLedger, type YearRow } from './model';
-import { drawTable, tableHeight } from './table';
 import { drawTiles } from './tiles';
 
 export interface SavingState {

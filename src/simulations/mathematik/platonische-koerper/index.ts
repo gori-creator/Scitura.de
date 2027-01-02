@@ -1,7 +1,7 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, View3D, type KeyTarget, type Rect } from '../../../sim-core';
-import { L, type Lang, type View } from './common';
+import { UNITS, L, type Lang, type View } from './common';
 import { PLATONIC_IDS, type PlatonicId } from './model';
-import { plain } from './math';
+import { plain } from '../../../sim-core/math-board';
 import { NAMES } from './names';
 import { catalog } from './nets';
 import { PRESETS } from './presets';
@@ -407,6 +407,7 @@ export default defineSimulation({
           say,
           hit: (id, r, label) => hits.push({ id, r, label }),
           compact: surface.width < 560,
+          units: UNITS,
           veiled: veiled(),
           image: (k) => ctx.images.get(k) ?? null,
           three,

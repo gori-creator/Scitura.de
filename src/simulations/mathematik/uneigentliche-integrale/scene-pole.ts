@@ -5,9 +5,8 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { areas, column, footer, legend, paragraph, panel, titleRow, veilCard, type Key, type Message, type View } from './common';
-import { drawChart, pow10, sampleLog } from './chart';
+import { drawChart, drawTable, pow10, sampleLog, tableHeight } from '../../../sim-core/math-board';
 import { EPS_LIST, INNER, innerLimit, poleLimit, poleValue, round, roundedSum, type InnerId } from './model';
-import { drawTable, tableHeight } from './table';
 import { drawTiles } from './tiles';
 
 export interface PoleState {

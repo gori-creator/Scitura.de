@@ -4,7 +4,7 @@ import { BASIC, checkTask, makeTask, MAX_TASK, parseNumber, TASK_COUNT, VIEW_BOD
 import { roofMessage } from '../src/simulations/mathematik/bauzeichnungen/scene-roof';
 import { viewsMessage } from '../src/simulations/mathematik/bauzeichnungen/scene-views';
 import { PRESETS } from '../src/simulations/mathematik/bauzeichnungen/presets';
-import { plain } from '../src/simulations/mathematik/bauzeichnungen/math';
+import { plain } from '../src/sim-core/math-board';
 import { IMAGES, CAPTIONS } from '../src/simulations/mathematik/bauzeichnungen/tiles';
 import { DRAWINGS } from '../src/simulations/mathematik/bauzeichnungen/drawings';
 

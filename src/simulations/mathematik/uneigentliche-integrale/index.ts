@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import { L, type Lang, type View } from './common';
+import { UNITS, L, type Lang, type View } from './common';
 import { BODY_IDS, BOTH_IDS, B_LIST, EPS_LIST, GRENZE_IDS, HORN_B, INNER_IDS, type AppId, type BodyId, type BothId, type GrenzeId, type InnerId } from './model';
 import { PRESETS } from './presets';
 import { appLength, appMessage, appResult, BODY_NAMES, drawApp, type AppState } from './scene-app';
@@ -12,7 +12,7 @@ import { drawQuiz } from './scene-quiz';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, MAX_TASK, type Task, type Verdict } from './tasks';
 import { IMAGES } from './tiles';
-import { plain } from './math';
+import { plain } from '../../../sim-core/math-board';
 
 const MODES = ['grenze', 'potenz', 'pol', 'beide', 'horn', 'anwendung', 'ueben'] as const;
 type Mode = (typeof MODES)[number];
@@ -314,6 +314,7 @@ export default defineSimulation({
           say,
           hit: (id, r, label) => hits.push({ id, r, label }),
           compact: narrow,
+          units: UNITS,
           veiled: veiled(),
           image: (k) => ctx.images.get(k) ?? null,
         };

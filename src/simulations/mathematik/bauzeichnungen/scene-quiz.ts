@@ -3,7 +3,7 @@ import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, fitSize, paragraph, panel, text, type View } from './common';
 import type { Task, Verdict } from './tasks';
 import { drawTile } from './tiles';
-import { plain } from './math';
+import { plain } from '../../../sim-core/math-board';
 import { drawSketch } from './sketch';
 
 export interface QuizState {
