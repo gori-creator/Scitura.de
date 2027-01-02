@@ -4,7 +4,7 @@ description: "k-nearest neighbours (kNN): calculate distances, let the k nearest
 
 ## What is it about?
 
-A new piece of fruit is weighed and measured. Is it an apple, an orange or a lemon? The method **k-Nearest Neighbors** (kNN) looks for the **k** most similar **stored examples** and lets them vote. Every example has **features** (here mass and diameter) and a **label** (the class). Similar means: a small **distance** in feature space.
+A new piece of fruit is weighed and measured. Is it an apple, an orange or a lemon? The method **k-nearest neighbours** (kNN) looks for the **k** most similar **stored examples** and lets them vote. Every example has **features** (here mass and diameter) and a **label** (the class). Similar means: a small **distance** in feature space.
 
 All values are invented. Nothing is collected and nothing is stored.
 
