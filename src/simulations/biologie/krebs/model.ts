@@ -42,8 +42,8 @@ export function cycleState(t: number, damage: boolean, p53: boolean, severe: boo
   let damaged = damage && t >= DAMAGE_AT;
   let pos = t;
   if (damage && p53 && t >= CHECK_AT) {
-    if (t < CHECK_AT + HOLD) return { pos: CHECK_AT, phase: 's', status: 'halt', damaged: true };
-    if (severe) return { pos: CHECK_AT, phase: 's', status: 'tod', damaged: true };
+    if (t < CHECK_AT + HOLD) return { pos: CHECK_AT, phase: 'g1', status: 'halt', damaged: true };
+    if (severe) return { pos: CHECK_AT, phase: 'g1', status: 'tod', damaged: true };
     damaged = false;
     pos = t - HOLD;
   }

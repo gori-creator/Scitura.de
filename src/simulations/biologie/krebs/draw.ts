@@ -281,7 +281,7 @@ export function tissue(v: PanelView, r: Rect, n: number, t: number, labels = tru
     cell(v, cx + cw * 0.4, vy - vr - cw * 0.05, cw * 0.4, cw * 0.36, true, { seed: 5 });
     cell(v, cx + cw * 1.7, vy, vr * 0.7, vr * 0.62, true, { seed: 8 });
     cell(v, cx + cw * 2.8, vy + vr * 0.1, vr * 0.62, vr * 0.56, true, { seed: 12 });
-    arrow(v, cx + cw * 0.8, base + ch * 1.35, cx + cw * 0.45, vy - vr - cw * 0.6, odd(v), 2.5);
+    arrow(v, cx + cw * 0.95, vy - vr - cw * 0.35, cx + cw * 0.95, vy - vr * 0.1, odd(v), 2.5);
   }
   g.restore();
 
