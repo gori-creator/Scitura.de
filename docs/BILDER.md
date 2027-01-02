@@ -9594,3 +9594,18 @@ Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` s
 | `entstehung-leben` | `vulkankegel` | `src/assets/sims/entstehung-leben/vulkankegel.webp` (aus `funktionen-zwei-variablen/vulkankegel.webp`) | 512 × 384 | Schritte zur Zelle, Ort warmer Teich | gezeichneter Vulkan |
 | `entstehung-leben` | `blitz` | `src/assets/sims/entstehung-leben/blitz.webp` (aus `dynamische-systeme/blitz.webp`) | 512 × 384 | Funken im Versuch, Aufgaben | gezeichnete Zickzacklinie |
 | `entstehung-leben` | `src/assets/vorschau/entstehung-leben.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-B |
+
+## Biologie: Sukzession (`sukzession`, 02.01.2027)
+
+Fünf Fotos aus der Lieferung für diese Simulation, `buchenwald` und `wiese` sind Kopien vorhandener Bilder. Die Fotos zeigen verschiedene Orte, nicht eine Fläche im Lauf der Zeit (im Bild „So kann es aussehen“).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `sukzession` | `gletschervorfeld` | `src/assets/sims/sukzession/gletschervorfeld.webp` (Prompt: Paket P59-E) | 512 × 384 | Zeitreise Fels, Aufgaben | gezeichnete Landschaft |
+| `sukzession` | `flechten-fels` | `src/assets/sims/sukzession/flechten-fels.webp` (Prompt: Paket P59-D) | 512 × 384 | Zeitreise Fels, Artkarten, Aufgaben | gezeichnete Flechte |
+| `sukzession` | `kahlflaeche` | `src/assets/sims/sukzession/kahlflaeche.webp` (Prompt: Paket P59-E) | 512 × 384 | Zeitreise Kahlfläche, Aufgaben | gezeichnete Landschaft |
+| `sukzession` | `weidenroeschen` | `src/assets/sims/sukzession/weidenroeschen.webp` (Prompt: Paket P59-E) | 512 × 384 | Zeitreise Kahlfläche, Artkarten, Aufgaben | gezeichnete Pflanze |
+| `sukzession` | `vorwald-birken` | `src/assets/sims/sukzession/vorwald-birken.webp` (Prompt: Paket P59-E) | 512 × 384 | Zeitreise, Artkarten, Aufgaben | gezeichnete Birke |
+| `sukzession` | `buchenwald` | `src/assets/sims/sukzession/buchenwald.webp` (aus `src/assets/sims/oekologische-nische`) | 1024 × 768 | Zeitreise: später Wald | gezeichnete Buchen |
+| `sukzession` | `wiese` | `src/assets/sims/sukzession/wiese.webp` (aus `src/assets/sims/raeuber-beute`) | 900 × 900 | Pflege: Ausgangsfläche | gezeichnete Wiese |
+| `sukzession` | `src/assets/vorschau/sukzession.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-I |
