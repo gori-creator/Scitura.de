@@ -564,6 +564,22 @@ export const biologie: Subject = {
               ['vertebrates', 'classes of vertebrates', 'fish', 'amphibians', 'reptiles', 'birds', 'mammals', 'body covering', 'scales', 'feathers', 'fur', 'gills', 'lungs', 'skin breathing', 'warm-blooded', 'cold-blooded', 'spawn', 'tadpole', 'metamorphosis', 'common frog'],
             ),
           },
+          // Nr. 40
+          {
+            id: 'insekten',
+            status: 'ready',
+            slug: L('insekten', 'insects'),
+            title: L('Insekten', 'Insects'),
+            summary: L(
+              'Erkunde den Körper der Honigbiene, ordne zwölf Tiere, begleite Raupe und Grashüpfer beim Wachsen, vergleiche Mundwerkzeuge und Atmung, sieh eine Blüte durch Facettenaugen und folge einer Biene durch ihr Leben. Mit Aufgaben.',
+              'Explore the body of the honeybee, sort twelve animals, watch a caterpillar and a grasshopper grow, compare mouthparts and breathing, see a flower through compound eyes and follow a bee through its life. With tasks.',
+            ),
+            grades: [5, 9],
+            keywords: L(
+              ['Insekten', 'Körperbau', 'Kopf', 'Brust', 'Hinterleib', 'Außenskelett', 'Chitin', 'Honigbiene', 'Bienenstaat', 'Königin', 'Arbeiterin', 'Drohn', 'Schmetterling', 'Käfer', 'Hautflügler', 'Zweiflügler', 'Metamorphose', 'Verwandlung', 'Raupe', 'Puppe', 'Larve', 'Häutung', 'Mundwerkzeuge', 'Tracheen', 'offener Blutkreislauf', 'Strickleiternervensystem', 'Facettenauge'],
+              ['insects', 'body plan', 'head', 'thorax', 'abdomen', 'exoskeleton', 'chitin', 'honeybee', 'bee colony', 'queen', 'worker', 'drone', 'butterfly', 'beetle', 'hymenoptera', 'true flies', 'metamorphosis', 'caterpillar', 'pupa', 'larva', 'moulting', 'mouthparts', 'tracheae', 'open circulation', 'ladder-like nervous system', 'compound eye'],
+            ),
+          },
           // Nr. 50
           {
             id: 'wirbellose',
