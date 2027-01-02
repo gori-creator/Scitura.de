@@ -190,7 +190,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT1.2",
               title: L("Biomembranen und Stofftransport", "Biomembranes and transport"),
               summary: L("Fluid-Mosaik-Modell, Transportvorgänge, Endo- und Exozytose. Im Leistungsfach zusätzlich: neuere Membranmodelle, Zellkommunikation, sekundär aktiver Transport.", "Fluid mosaic model, transport processes, endo- and exocytosis. Advanced course also: recent membrane models, cell communication, secondary active transport."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "LT1.3",

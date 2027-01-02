@@ -212,7 +212,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "1.3.2",
               title: L("Biomembranen als Grenzen in Zellen", "Biomembranes as boundaries in cells"),
               summary: L("Flüssig-Mosaik-Modell, aktiver und passiver Transport, Diffusion und Osmose. Optional: Kohlenhydrate, Lipide, Proteine.", "Fluid mosaic model, active and passive transport, diffusion and osmosis. Optional: carbohydrates, lipids, proteins."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
           ],
         },

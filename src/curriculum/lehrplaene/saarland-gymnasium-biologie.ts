@@ -399,6 +399,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "I.4",
               title: L("NW-Zweig: Allergien und Autoimmunerkrankungen", "Science track: allergies and autoimmune diseases"),
               summary: L("Fehlreaktionen des Immunsystems gegen harmlose Stoffe oder eigenes Gewebe.", "Misguided immune reactions against harmless substances or the body’s own tissue."),
+              simulations: ["allergien"],
             },
           ],
         },
@@ -484,7 +485,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Z.2",
               title: L("Biomembranen", "Biomembranes"),
               summary: L("Dynamik, selektive Permeabilität und Transport.", "Dynamics, selective permeability and transport."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "Z.3",
