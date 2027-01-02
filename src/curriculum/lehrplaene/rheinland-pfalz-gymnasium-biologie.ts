@@ -253,7 +253,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT2.3",
               title: L("Vielfalt und Vererbung", "Diversity and inheritance"),
               summary: L("Meiose, Mutationen, Humangenetik, Stammbäume, Gentherapie und Beratung. Im Leistungsfach zusätzlich: Modifikation, polygene Vererbung, Stammzellen und Krebs.", "Meiosis, mutations, human genetics, pedigrees, gene therapy and counselling. Advanced course also: modification, polygenic inheritance, stem cells and cancer."),
-              simulations: ["meiose", "mendel", "humangenetik"],
+              simulations: ["meiose", "mendel", "humangenetik", "stammzellen"],
             },
             {
               code: "LT2.W",

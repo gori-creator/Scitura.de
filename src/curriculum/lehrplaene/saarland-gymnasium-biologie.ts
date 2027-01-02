@@ -493,6 +493,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Z.4",
               title: L("Stammzellen", "Stem cells"),
               summary: L("Möglichkeiten und ethische Fragen der Stammzellforschung.", "Potential and ethical questions of stem cell research."),
+              simulations: ["stammzellen"],
             },
           ],
         },

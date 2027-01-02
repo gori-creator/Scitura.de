@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **101 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **100 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (79)
+## Biologie (78)
 
 ### Baden-Württemberg · Gymnasium (4)
 
@@ -414,7 +414,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LT2.W | Leitthema 2: Genetische Grundlagen des Lebens › Wahlpflichtbausteine zur Genetik | Zwei werden gewählt: Meilensteine, Züchtung, Gene und Umwelt, Entwicklung, Altern, Geschlecht, Fortpflanzung, Reproduktionsmedizin, Immunbiologie, Allergien, Diagnostik. |
 | 12/13 | LT4.W | Leitthema 4: Lebewesen in ihrer Umwelt › Wahlpflichtbausteine zur Ökologie | Zwei werden gewählt, etwa extreme Standorte, Landwirtschaft, Neobiota, Rohstoffe, Ökosysteme, Kommunikation, Bionik, Mikrobiom, Waldschäden, Tierhaltung, Stadtökologie. |
 
-### Saarland · Gymnasium (15)
+### Saarland · Gymnasium (14)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -432,7 +432,6 @@ Alle Lernbereiche haben eine Simulation.
 | 9 | I.4 | Immunsystem – Unser Körper kann sich wehren › NW-Zweig: Allergien und Autoimmunerkrankungen | Fehlreaktionen des Immunsystems gegen harmlose Stoffe oder eigenes Gewebe. |
 | 10 | O.1 | Organspenden können Leben retten › Organ- und Gewebetransplantation | Voraussetzungen, Leben mit Spenderorgan und Entscheidung zum Spendeausweis. |
 | 10 | O.2 | Organspenden können Leben retten › Blutspende und Blutgruppen | Bedarf an Blutspenden und wer spenden kann. |
-| 11 | Z.4 | Zytologie – Lebewesen bestehen aus Zellen › Stammzellen | Möglichkeiten und ethische Fragen der Stammzellforschung. |
 
 ### Sachsen-Anhalt · Gymnasium (5)
 

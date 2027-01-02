@@ -602,6 +602,22 @@ export const biologie: Subject = {
               ['epigenetics', 'DNA methylation', 'methyl group', 'histone', 'histone acetylation', 'acetyl group', 'nucleosome', 'chromatin', 'transcription factors', 'enhancer', 'promoter', 'eukaryotic gene regulation', 'cell differentiation', 'X inactivation', 'Barr body', 'tortoiseshell cat', 'honeybee', 'royal jelly', 'agouti mouse', 'inheritance'],
             ),
           },
+          // Nr. 66
+          {
+            id: 'stammzellen',
+            status: 'ready',
+            slug: L('stammzellen-und-entwicklung', 'stem-cells-and-development'),
+            title: L('Stammzellen und Entwicklung', 'Stem cells and development'),
+            summary: L(
+              'Verfolge Zellen von der befruchteten Eizelle zur Blastozyste, lass eine Kugel durch die Potenzstufen rollen, schalte Gene, mache Hautzellen wieder vielseitig und wäge Argumente ab.',
+              'Follow cells from the fertilised egg to the blastocyst, roll a marble through the potency levels, switch genes, make skin cells versatile again and weigh up arguments.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Stammzellen', 'Zygote', 'Blastozyste', 'Morula', 'Keimblätter', 'totipotent', 'pluripotent', 'multipotent', 'unipotent', 'Zelldifferenzierung', 'embryonale Stammzellen', 'adulte Stammzellen', 'Blutstammzellen', 'iPS-Zellen', 'Yamanaka-Faktoren', 'Reprogrammierung', 'Regeneration', 'Planarie', 'Axolotl', 'Stammzellgesetz', 'Embryonenschutzgesetz', 'Bioethik'],
+              ['stem cells', 'zygote', 'blastocyst', 'morula', 'germ layers', 'totipotent', 'pluripotent', 'multipotent', 'unipotent', 'cell differentiation', 'embryonic stem cells', 'adult stem cells', 'blood stem cells', 'iPS cells', 'Yamanaka factors', 'reprogramming', 'regeneration', 'planarian', 'axolotl', 'Stem Cell Act', 'Embryo Protection Act', 'bioethics'],
+            ),
+          },
         ]),
       ],
     }),

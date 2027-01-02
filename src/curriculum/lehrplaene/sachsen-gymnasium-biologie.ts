@@ -684,6 +684,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.3",
               title: L("Gentherapie und Stammzellen", "Gene therapy and stem cells"),
               summary: L("Somatische Gentherapie, Vektoren, Stammzellen, Embryonenschutz und Präimplantationsdiagnostik.", "Somatic gene therapy, vectors, stem cells, embryo protection and preimplantation diagnosis."),
+              simulations: ["stammzellen"],
             },
             {
               code: "LB1.4",

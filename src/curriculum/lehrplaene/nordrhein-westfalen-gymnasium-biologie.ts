@@ -273,7 +273,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "EF.2",
               title: L("Genetik der Zelle", "Genetics of the cell"),
               summary: L("Zellzyklus und Mitose, Meiose, Rekombination, Karyogramm; Zytostatika und Stammzellen bewerten.", "Cell cycle and mitosis, meiosis, recombination, karyotype; judging cytostatics and stem cells."),
-              simulations: ["mitose", "meiose"],
+              simulations: ["mitose", "meiose", "stammzellen"],
             },
             {
               code: "EF.3",

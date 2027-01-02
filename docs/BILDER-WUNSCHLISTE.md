@@ -11993,3 +11993,15 @@ Zweig `bilder/r221-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verwandtschaft
 4. > A single European mole cricket (Gryllotalpa gryllotalpa) seen from the side, head facing right, velvety brown body, broad shovel-like digging forelegs clearly visible, long antennae, landscape format 4 : 3
 
 **Titelbild** `verwandtschaft.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic branching phylogenetic tree with rounded branches in friendly flat colours, a fish, a frog, a lizard, a blackbird and a mouse sitting at the branch tips which all end on the same vertical line, no people
+
+## Runde 262 · Biologie: Bild für `stammzellen` · offen (02.01.2027)
+
+Regeln wie Runde 134 (WebP, Qualität ca. 85, höchstens 300 KB, Ablage `incoming/biologie/<datei>`).
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `zellkulturflasche.webp` | 512 × 384 | transparent | Zurück auf Anfang: Wo Zellen wachsen | gezeichnete Kulturschale |
+
+**Prompts**
+
+1. > A single empty-labelled transparent plastic cell culture flask lying flat, filled with a thin layer of pink culture medium, screw cap, photorealistic, isolated on a fully transparent background, no text, no numbers, no logos, no hands

@@ -9499,3 +9499,16 @@ Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` s
 | `entstehung-leben` | `vulkankegel` | `src/assets/sims/entstehung-leben/vulkankegel.webp` (aus `funktionen-zwei-variablen/vulkankegel.webp`) | 512 × 384 | Schritte zur Zelle, Ort warmer Teich | gezeichneter Vulkan |
 | `entstehung-leben` | `blitz` | `src/assets/sims/entstehung-leben/blitz.webp` (aus `dynamische-systeme/blitz.webp`) | 512 × 384 | Funken im Versuch, Aufgaben | gezeichnete Zickzacklinie |
 | `entstehung-leben` | `src/assets/vorschau/entstehung-leben.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-B |
+
+## Biologie: Stammzellen und Entwicklung (`stammzellen`, 02.01.2027)
+
+Vier gelieferte Fotos, `stickstoffgefaess` ist eine Kopie. Zellen, Keim, Kulturschale, Haut und das Axolotl-Bein zeichnet die Simulation; bei der Planarie werden die Schnitte über das Foto gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `stammzellen` | `frosch` | `src/assets/sims/stammzellen/froschlaich.webp` (Prompt: Paket P58-G) | 384 × 384 | Von der Eizelle zum Gewebe | gezeichnete Gallertkugeln |
+| `stammzellen` | `nabel` | `src/assets/sims/stammzellen/nabelschnurblut.webp` (Prompt: Paket P58-C) | 384 × 384 | Potenz (Blutstammzelle), Aufgaben | gezeichneter Beutel |
+| `stammzellen` | `planarie` | `src/assets/sims/stammzellen/planarie.webp` (Prompt: Paket P58-B) | 384 × 384 | Nachwachsen, Aufgaben | gezeichnete Planarie |
+| `stammzellen` | `axolotl` | `src/assets/sims/stammzellen/axolotl.webp` (Prompt: Paket P58-C) | 512 × 384 | Nachwachsen, Aufgaben | gezeichneter Axolotl |
+| `stammzellen` | `stickstoff` | `src/assets/sims/stammzellen/stickstoffgefaess.webp` (aus `baendermodell/stickstoffgefaess.webp`) | 512 × 384 | Abwägen, Karte 4 | gezeichnetes Gefäß |
+| `stammzellen` | `src/assets/vorschau/stammzellen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-E |
