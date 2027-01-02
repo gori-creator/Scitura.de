@@ -425,7 +425,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q2.3",
               title: L("Beziehungen zwischen Arten und Populationen", "Relationships between species and populations"),
               summary: L("Konkurrenz, Parasitismus, Symbiose, Räuber und Beute, ökologische Nische, Populationswachstum. Im Leistungskurs zusätzlich: r- und K-Strategien.", "Competition, parasitism, symbiosis, predator and prey, ecological niche, population growth. Advanced course additionally: r and K strategies."),
-              simulations: ["raeuber-beute", "oekologische-nische"],
+              simulations: ["raeuber-beute", "oekologische-nische", "populationswachstum"],
             },
             {
               code: "Q2.4",

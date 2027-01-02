@@ -953,6 +953,22 @@ export const biologie: Subject = {
               ['predator', 'prey', 'predator-prey relationship', 'Lotka-Volterra', 'population', 'population dynamics', 'fox', 'hare', 'lynx', 'snowshoe hare', 'food chain', 'food web', 'ecosystem', 'carrying capacity', 'pest control', 'ecology'],
             ),
           },
+          // Nr. 57
+          {
+            id: 'populationswachstum',
+            status: 'ready',
+            slug: L('populationen-wachsen', 'populations-grow'),
+            title: L('Populationen wachsen', 'Populations grow'),
+            summary: L(
+              'Lass Wasserlinsen einen Teich bedecken, finde die Kapazität einer Kaninchenwiese, vergleiche Feldmaus und Elefant, fische 30 Jahre lang, ohne das Meer zu leeren, und folge den Rentieren auf eine Insel. Mit Aufgaben.',
+              'Let duckweed cover a pond, find the capacity of a rabbit meadow, compare vole and elephant, fish for 30 years without emptying the sea and follow the reindeer to an island. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Population', 'Populationswachstum', 'exponentielles Wachstum', 'logistisches Wachstum', 'begrenztes Wachstum', 'Kapazität', 'Umweltkapazität', 'Geburtenrate', 'Sterberate', 'dichteabhängig', 'dichteunabhängig', 'r-Strategie', 'K-Strategie', 'Fortpflanzungsstrategie', 'Überlebenskurve', 'Populationsdynamik', 'Nachhaltigkeit', 'Fischerei', 'Überfischung', 'Kabeljau', 'Rentier', 'Wasserlinse', 'Kaninchen', 'Feldmaus', 'Elefant'],
+              ['population', 'population growth', 'exponential growth', 'logistic growth', 'limited growth', 'carrying capacity', 'birth rate', 'death rate', 'density-dependent', 'density-independent', 'r strategy', 'K strategy', 'reproductive strategy', 'survivorship curve', 'population dynamics', 'sustainability', 'fishery', 'overfishing', 'cod', 'reindeer', 'duckweed', 'rabbit', 'vole', 'elephant'],
+            ),
+          },
         ]),
       ],
     }),

@@ -595,7 +595,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "O.3",
               title: L("Populationsökologie", "Population ecology"),
               summary: L("Populationswachstum und Räuber-Beute-Beziehung mit Lotka-Volterra-Regeln. Im Leistungskurs zusätzlich: Wachstumsmodelle, Vermehrungsstrategien und Dichteregulation.", "Population growth and predator–prey relationships with the Lotka–Volterra rules. Advanced course also: growth models, reproductive strategies and density regulation."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "O.4",

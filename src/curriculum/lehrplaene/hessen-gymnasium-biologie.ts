@@ -389,7 +389,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q3.1",
           title: L("Strukturen und Zusammenhänge in Ökosystemen", "Structures and relationships in ecosystems"),
           summary: L("Biotop, Biozönose, abiotische und biotische Faktoren, Nische, Kohlenstoffkreislauf, Energiefluss und Artenerfassung. Im Leistungskurs zusätzlich: Stickstoffkreislauf, Populationswachstum, r- und K-Strategien.", "Biotope, community, abiotic and biotic factors, niche, carbon cycle, energy flow and species surveys. Advanced course also: nitrogen cycle, population growth, r and K strategies."),
-          simulations: ["oekologische-nische", "nahrungsnetz", "raeuber-beute"],
+          simulations: ["oekologische-nische", "nahrungsnetz", "raeuber-beute", "populationswachstum"],
         },
         {
           code: "Q3.2",

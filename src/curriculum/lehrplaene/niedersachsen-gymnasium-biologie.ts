@@ -456,6 +456,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP3.2",
               title: L("Populationswachstum", "Population growth"),
               summary: L("Exponentielles und logistisches Wachstum, r- und K-Strategien.", "Exponential and logistic growth, r and K strategies."),
+              simulations: ["populationswachstum"],
             },
             {
               code: "QP3.3",
@@ -467,7 +468,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP3.4",
               title: L("Nutzung und Nachhaltigkeit", "Use and sustainability"),
               summary: L("Nachhaltige Nutzung von Ressourcen, Erhaltung und Renaturierung.", "Sustainable use of resources, conservation and restoration."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "populationswachstum"],
             },
           ],
         },

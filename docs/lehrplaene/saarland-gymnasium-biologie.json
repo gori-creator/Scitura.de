@@ -1367,7 +1367,8 @@
                 "en": "Advanced course also: growth and change of populations."
               },
               "simulations": [
-                "raeuber-beute"
+                "raeuber-beute",
+                "populationswachstum"
               ]
             },
             {

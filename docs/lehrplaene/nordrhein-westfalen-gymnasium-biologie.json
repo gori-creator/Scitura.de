@@ -822,7 +822,8 @@
                 "en": "Predator–prey relationships. Advanced course also: reproductive strategies, exponential and logistic growth."
               },
               "simulations": [
-                "raeuber-beute"
+                "raeuber-beute",
+                "populationswachstum"
               ]
             },
             {
