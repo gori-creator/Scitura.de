@@ -217,7 +217,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF7.2",
               title: L("Immunbiologie", "Immunology"),
               summary: L("Bakterien und Viren, Immunreaktion, Allergie, Impfung, Antibiotika und Transplantation.", "Bacteria and viruses, immune response, allergy, vaccination, antibiotics and transplants."),
-              simulations: ["immunsystem", "bakterien-viren"],
+              simulations: ["immunsystem", "bakterien-viren", "allergien"],
             },
             {
               code: "IF7.3",
@@ -291,7 +291,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "EF.5",
               title: L("Biomembranen und Stofftransport", "Biomembranes and transport"),
               summary: L("Aufbau, Transport, Diffusion und Osmose, Signalweitergabe und Zellerkennung.", "Structure, transport, diffusion and osmosis, signal transduction and cell recognition."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "EF.6",
