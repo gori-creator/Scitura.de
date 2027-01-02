@@ -9612,6 +9612,21 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Drei Fotos
 | `blut` | `blutroehrchen` | `src/assets/sims/blut/blutroehrchen.webp` (aus `uneigentliche-integrale`) | 512 × 384 | Blutgruppe bestimmen, Üben | Name als Text |
 | `blut` | `erythrozyt-rund` | `src/assets/sims/blut/erythrozyt-rund.webp` (aus `proteinbiosynthese`) | 384 × 384 | Blutgruppe bestimmen, Spenden, Üben | Name als Text |
 | `blut` | `pflaster` | `src/assets/sims/blut/pflaster.webp` (aus `immunsystem`) | 512 × 384 | Wunde, Üben | Name als Text |
+
+## Biologie: Niere und Haut (`niere`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Fünf Fotos kommen aus `incoming`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 247.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `niere` | `dialysegeraet` | `src/assets/sims/niere/dialysegeraet.webp` (aus `incoming/niere`) | 384 × 512 | Dialyse, Üben | Name als Text |
+| `niere` | `erythrozyt-rund` | `src/assets/sims/niere/erythrozyt-rund.webp` (aus `proteinbiosynthese`) | 384 × 384 | Filtern, Dialyse, Üben | Name als Text |
+| `niere` | `haut-schweiss` | `src/assets/sims/niere/haut-schweiss.webp` (aus `incoming/niere`) | 512 × 384 | Trinken und Schwitzen, Haut, Üben | Name als Text |
+| `niere` | `nierenmodell` | `src/assets/sims/niere/nierenmodell.webp` (aus `incoming/niere`) | 512 × 512 | Filtern (Nummern zum Antippen), Üben | Name als Text |
+| `niere` | `salz` | `src/assets/sims/niere/salz.webp` (aus `stoffumwandlung`) | 640 × 480 | Zurückholen | Name als Text |
+| `niere` | `urinprobe` | `src/assets/sims/niere/urinprobe.webp` (aus `incoming/niere`) | 384 × 384 | Zurückholen, Trinken und Schwitzen (Füllhöhe und Farbe ändern sich), Üben | Name als Text |
+| `niere` | `wasserglas` | `src/assets/sims/niere/wasserglas.webp` (aus `incoming/niere`) | 384 × 384 | Trinken und Schwitzen, Üben | Name als Text |
+| `niere` | `zuckerwuerfel` | `src/assets/sims/niere/zuckerwuerfel.webp` (aus `blutzucker`) | 400 × 400 | Zurückholen, Üben | Name als Text |
 ## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
 
 Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).
@@ -9627,6 +9642,17 @@ Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` s
 | `entstehung-leben` | `blitz` | `src/assets/sims/entstehung-leben/blitz.webp` (aus `dynamische-systeme/blitz.webp`) | 512 × 384 | Funken im Versuch, Aufgaben | gezeichnete Zickzacklinie |
 | `entstehung-leben` | `src/assets/vorschau/entstehung-leben.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-B |
 
+## Biologie: Vom Licht zum Nervensignal (`lichtsinneszelle`, 02.01.2027)
+
+Vier Kopien vorhandener Fotos; Zelle, Scheibchen und Moleküle sind gezeichnet. Das Foto steht für den Reiz, nicht für die Sinneszelle.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `lichtsinneszelle` | `karotten` | `src/assets/sims/lichtsinneszelle/karotten.webp` (aus `src/assets/sims/farbstoffe/karotten.webp`) | 384 × 384 | Üben, Aufgaben zu Vitamin A | gezeichnetes Stäbchen |
+| `lichtsinneszelle` | `flakon` | `src/assets/sims/lichtsinneszelle/parfuemflakon.webp` (aus `src/assets/sims/sinne/parfuemflakon.webp`) | 384 × 384 | Andere Sinneszellen: Riechen, Üben | gezeichnete Flasche |
+| `lichtsinneszelle` | `gabel` | `src/assets/sims/lichtsinneszelle/stimmgabel.webp` (aus `src/assets/sims/ohr/stimmgabel.webp`) | 203 × 624 | Andere Sinneszellen: Hören, Üben | gezeichnete Stimmgabel |
+| `lichtsinneszelle` | `feder` | `src/assets/sims/lichtsinneszelle/vogelfeder.webp` (aus `src/assets/sims/sinne/vogelfeder.webp`) | 360 × 135 | Andere Sinneszellen: Tasten, Üben | gezeichnete Feder |
+| `lichtsinneszelle` | `src/assets/vorschau/lichtsinneszelle.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-F |
 ## Biologie: Wie Sucht entsteht (`sucht`, 02.01.2027)
 
 Steckbrief: `docs/biologie/steckbriefe/sucht.md`. Drei Lieferfotos aus `incoming/sucht/`, zwei Kopien vorhandener Bilder. `e-zigarette` und `energydrink` bleiben in `incoming/` (wirken wie Werbung). Alles andere ist gezeichnet.
