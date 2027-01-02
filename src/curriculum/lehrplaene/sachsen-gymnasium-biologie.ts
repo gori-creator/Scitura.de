@@ -163,6 +163,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB4.1",
               title: L("Schichten, Pilze, Moose, Farne und Waldschutz", "Layers, fungi, mosses, ferns and forest protection"),
               summary: L("Stockwerke und Jahreszeiten im Mischwald, Sporenpflanzen und Pilze, Gefährdung und Erhalt.", "Layers and seasons of a mixed forest, spore plants and fungi, threats and conservation."),
+              simulations: ["wald"],
             },
             {
               code: "LB4.2",

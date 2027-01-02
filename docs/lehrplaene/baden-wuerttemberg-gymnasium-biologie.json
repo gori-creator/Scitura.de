@@ -282,7 +282,8 @@
             "en": "Identifying organisms of a habitat and explaining seasonal changes with environmental factors."
           },
           "simulations": [
-            "bestimmen"
+            "bestimmen",
+            "wald"
           ]
         }
       ],

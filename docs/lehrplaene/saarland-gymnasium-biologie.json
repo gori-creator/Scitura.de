@@ -483,7 +483,8 @@
                 "en": "Organisms in mixed forest, its layers and threats to it."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "wald"
               ]
             }
           ]

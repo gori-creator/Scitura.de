@@ -728,6 +728,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('oekosystem', L('Ökosystem', 'Ecosystem'), [
+          // Nr. 55
+          {
+            id: 'wald',
+            status: 'ready',
+            slug: L('wald-im-jahr', 'forest-through-the-year'),
+            title: L('Der Wald im Jahr', 'The forest through the year'),
+            summary: L(
+              'Ordne Tiere und Pflanzen in die Stockwerke ein, drehe das Jahr und miss das Licht am Boden, sieh zu, wie Laub zu Erde wird, verbinde Baum und Pilz und setze Borkenkäfer in Forst oder Mischwald aus. Mit Aufgaben.',
+              'Place animals and plants in the layers, move through the year and measure the light on the ground, watch leaves become soil, connect tree and fungus and release bark beetles in a plantation or a mixed forest. With tasks.',
+            ),
+            grades: [5, 8],
+            keywords: L(
+              ['Wald', 'Ökosystem Wald', 'Stockwerke', 'Baumschicht', 'Strauchschicht', 'Krautschicht', 'Moosschicht', 'Wurzelschicht', 'Frühblüher', 'Buschwindröschen', 'Laubwald', 'Buche', 'Fichte', 'Laubstreu', 'Zersetzung', 'Humus', 'Destruenten', 'Bodentiere', 'Regenwurm', 'Totholz', 'Mykorrhiza', 'Symbiose', 'Steinpilz', 'Borkenkäfer', 'Monokultur', 'Mischwald', 'Forst'],
+              ['forest', 'forest ecosystem', 'layers', 'tree layer', 'shrub layer', 'herb layer', 'moss layer', 'root layer', 'spring flowers', 'wood anemone', 'deciduous forest', 'beech', 'spruce', 'leaf litter', 'decomposition', 'humus', 'decomposers', 'soil animals', 'earthworm', 'dead wood', 'mycorrhiza', 'symbiosis', 'penny bun', 'bark beetle', 'monoculture', 'mixed forest', 'plantation'],
+            ),
+          },
           // Nr. 22
           {
             id: 'nahrungsnetz',

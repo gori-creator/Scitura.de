@@ -124,7 +124,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF5",
           title: L("Themenfeld 5: Ökosysteme im Wandel", "Topic field 5: changing ecosystems"),
           summary: L("Umweltfaktoren, Trophiestufen, Stoffkreisläufe, Nachhaltigkeit und Eingriffe des Menschen.", "Environmental factors, trophic levels, matter cycles, sustainability and human impact."),
-          simulations: ["nahrungsnetz", "oekologische-nische", "biodiversitaet", "klimawandel-lebewesen"],
+          simulations: ["nahrungsnetz", "oekologische-nische", "biodiversitaet", "klimawandel-lebewesen", "wald"],
         },
         {
           code: "TF6",

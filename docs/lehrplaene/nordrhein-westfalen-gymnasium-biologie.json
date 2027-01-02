@@ -239,7 +239,8 @@
               },
               "simulations": [
                 "bestimmen",
-                "wirbellose"
+                "wirbellose",
+                "wald"
               ]
             },
             {

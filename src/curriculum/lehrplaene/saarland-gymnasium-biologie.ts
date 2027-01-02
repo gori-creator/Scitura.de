@@ -227,7 +227,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Ö.2",
               title: L("Stockwerke und Gefährdung", "Forest layers and threats"),
               summary: L("Lebewesen im Mischwald, Stockwerke und Bedrohung des Waldes.", "Organisms in mixed forest, its layers and threats to it."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "wald"],
             },
           ],
         },

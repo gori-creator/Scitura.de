@@ -137,7 +137,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           code: "3.1.9",
           title: L("Ökologie", "Ecology"),
           summary: L("Organismen eines Lebensraums bestimmen und jahreszeitliche Veränderungen mit Umweltfaktoren erklären.", "Identifying organisms of a habitat and explaining seasonal changes with environmental factors."),
-          simulations: ["bestimmen"],
+          simulations: ["bestimmen", "wald"],
         },
       ],
     },

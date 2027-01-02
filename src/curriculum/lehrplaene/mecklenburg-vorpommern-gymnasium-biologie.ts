@@ -120,6 +120,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.2.1",
               title: L("Aufbau und Schutz des Waldes", "Structure and protection of forests"),
               summary: L("Waldarten, Stockwerke und ihre Bewohner, Monokultur und Waldumbau.", "Forest types, layers and their inhabitants, monocultures and forest conversion."),
+              simulations: ["wald"],
             },
             {
               code: "6.2.2",

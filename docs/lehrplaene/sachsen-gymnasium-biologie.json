@@ -345,8 +345,9 @@
                 "de": "Stockwerke und Jahreszeiten im Mischwald, Sporenpflanzen und Pilze, Gefährdung und Erhalt.",
                 "en": "Layers and seasons of a mixed forest, spore plants and fungi, threats and conservation."
               },
-              "simulations": [],
-              "luecke": "Ökosystem Wald"
+              "simulations": [
+                "wald"
+              ]
             },
             {
               "code": "LB4.2",

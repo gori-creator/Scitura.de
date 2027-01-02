@@ -170,7 +170,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A4.1",
               title: L("Umweltfaktoren und Wechselbeziehungen", "Environmental factors and interactions"),
               summary: L("Abiotische und biotische Faktoren in einem Ökosystem.", "Abiotic and biotic factors in an ecosystem."),
-              simulations: ["oekologische-nische", "raeuber-beute"],
+              simulations: ["oekologische-nische", "raeuber-beute", "wald"],
             },
             {
               code: "A4.2",
