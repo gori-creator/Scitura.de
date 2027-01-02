@@ -125,7 +125,7 @@ Phosphorsäure $\text{H}_3\text{PO}_4$ gibt ihre drei Protonen nacheinander ab (
 
 ## Aufgaben
 
-**1. Konzentration bestimmen.** 20 mL Salzsäure werden mit Natronlauge (c = 0,1 mol/L) titriert. Der Äquivalenzpunkt liegt bei 14,6 mL. Wie groß ist die Konzentration der Salzsäure? [Aufgabe laden](?mode=labor&s=hcl&cs=0.073&vs=20&ct=0.1&v=0&ind=bromothymol-blue&_hide=1)
+**1. Konzentration bestimmen.** 20 mL Salzsäure werden mit Natronlauge (c = 0,1 mol/L) titriert. Der Äquivalenzpunkt liegt bei 14,6 mL. Wie groß ist die Konzentration der Salzsäure? [Aufgabe laden](?mode=labor&s=hcl&uk=1&un=73&vs=20&ct=0.1&v=0&ind=bromothymol-blue&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -162,7 +162,7 @@ $\text{pOH} = \tfrac12\,(9{,}25 - \lg 0{,}05) = 5{,}28$, also $\text{pH} = 8{,}7
 
 <details><summary>Lösung anzeigen</summary>
 
-Am Äquivalenzpunkt liegen Ammonium-Ionen vor, der pH ist 5,3. **Methylrot** (Umschlag 4,2–6,2) liegt im Sprung. Phenolphthalein würde schon am Anfang umschlagen, solange noch viel Ammoniak übrig ist.
+Am Äquivalenzpunkt liegen Ammonium-Ionen vor, der pH ist 5,3. **Methylrot** (Umschlag 4,2–6,2) liegt im Sprung. Phenolphthalein würde schon lange vor dem Äquivalenzpunkt umschlagen (bei etwa 8 mL), solange noch viel Ammoniak übrig ist.
 
 </details>
 

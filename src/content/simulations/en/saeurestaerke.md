@@ -20,12 +20,12 @@ In **Proton transfer** mode you choose a reaction. The animation shows the proto
 
 | Reaction | Acid 1 | Base 2 | lg K | Equilibrium |
 |---|---|---|---|---|
-| Hydrogen chloride in water | HCl | H₂O | 6 | far right |
+| Hydrogen chloride in water | HCl | H₂O | 7 | far right |
 | Acetic acid in water | CH₃COOH | H₂O | −4.75 | left |
 | Ammonia in water | H₂O | NH₃ | −4.75 | left |
 | Autoprotolysis | H₂O | H₂O | −14 | very far left |
 | Hydrogen carbonate as a base | H₂O | HCO₃⁻ | −7.65 | left |
-| HCl and NH₃ as gases | HCl | NH₃ | 15.25 | right |
+| HCl and NH₃ as gases | HCl | NH₃ | 16.25 | right |
 
 Water acts as a base towards HCl and as an acid towards NH₃. Particles that can do both are called **ampholytes**. HCO₃⁻ is an ampholyte too. The last reaction shows that acid–base reactions do not need water: gaseous HCl and NH₃ form white smoke of solid ammonium chloride.
 

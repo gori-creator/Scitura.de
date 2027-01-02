@@ -67,7 +67,10 @@ export default defineSimulation({
       : v.mode === 'raetsel'
         ? L('Finde mit den Tests heraus, welcher Stoff in der Probe ist. Dann schalte „Lösung zeigen“ ein.', 'Use the tests to find out which substance is in the sample. Then switch on “Show answer”.')
         : L('Gib die Nummer der richtigen Antwort ein.', 'Enter the number of the right answer.'),
-  readouts: [{ key: 'erg', label: L('Ergebnis', 'Result') }],
+  readouts: [
+    { key: 'erg', label: L('Ergebnis', 'Result') },
+    { key: 'eq', label: L('Reaktionsgleichung', 'Equation'), spoiler: true },
+  ],
   presets: [
     { id: 'co2', label: L('Kalkwasser und CO₂', 'Limewater and CO₂'), values: { mode: 'labor', pr: 'co2', t: 'kalk' } },
     { id: 'o2', label: L('Glimmspan und Sauerstoff', 'Splint and oxygen'), values: { mode: 'labor', pr: 'o2', t: 'glimm' } },
@@ -196,7 +199,7 @@ export default defineSimulation({
         text(word, x + pw / 2, y0 + (narrow ? 10 : 15) + size * 0.9, { size, weight: 800, align: 'center', base: 'middle', color: t.bg });
         let y = y0 + (narrow ? 10 : 15) + size * 1.75 + fs * 1.55;
         y = para(r.text[lang()], x, y, bw, fs + (narrow ? 0 : 1), { weight: 600 });
-        if (r.eq && !secret) y = para(r.eq, x, y + 4, bw, fs + 2, { weight: 800, color: t.series[0] });
+        if (r.eq && !secret && !(r.eq.includes('→') && ctx.isHidden('eq'))) y = para(r.eq, x, y + 4, bw, fs + 2, { weight: 800, color: t.series[0] });
         const list = TESTS.filter((k2) => tried.has(k2) && k2 !== k);
         if (raetsel && (p.zg || !list.length))
           y = para(
@@ -289,10 +292,12 @@ export default defineSimulation({
     function updateReadouts(): void {
       if (mode() === 'ueben') {
         ctx.readout('erg', null);
+        ctx.readout('eq', null);
         return;
       }
       const r = result(test(), sample());
       ctx.readout('erg', r.positive ? tx('positiv', 'positive') : tx('negativ', 'negative'));
+      ctx.readout('eq', r.eq?.includes('→') && (mode() === 'labor' || p.zg) ? r.eq : null);
     }
 
     return {

@@ -41,7 +41,7 @@ Umgekehrt kann man aus der Gesamtladung die Oxidationszahl des Zentralions berec
 
 ### Namen von Komplexen
 
-1. Liganden **alphabetisch** nach ihrem Ligandnamen ordnen: aqua (H₂O), ammin (NH₃), chlorido (Cl⁻), cyanido (CN⁻), hydroxido (OH⁻), thiocyanato (SCN⁻), carbonyl (CO).
+1. Liganden **alphabetisch** nach ihrem Ligandnamen ordnen: ammin (NH₃), aqua (H₂O), carbonyl (CO), chlorido (Cl⁻), cyanido (CN⁻), hydroxido (OH⁻), thiocyanato (SCN⁻).
 2. Die Anzahl mit Zahlwörtern angeben: di-, tri-, tetra-, penta-, hexa-. Bei Liganden mit langem Namen: bis-, tris- (Tris(ethylendiamin)…).
 3. Dann das Zentralion, die Oxidationszahl als römische Zahl in Klammern.
 4. Bei **Anionen** endet das Metall auf **-at**: Kupfer → cuprat, Eisen → ferrat, Cobalt → cobaltat.

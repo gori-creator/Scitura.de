@@ -103,7 +103,7 @@ Vor dem Äquivalenzpunkt ersetzt jedes Na⁺ ein H₃O⁺. H₃O⁺ leitet etwa 
 
 </details>
 
-**2. Konzentration bestimmen.** 20 mL Salzsäure werden mit Natronlauge (c = 0,5 mol/L) titriert. Die Ausgleichsgeraden schneiden sich bei 3,6 mL. Berechne c(HCl). [Aufgabe laden](?mode=kurve&sys=hcl-naoh&cs=0.09&fit=1&_hide=1)
+**2. Konzentration bestimmen.** 20 mL Salzsäure werden mit Natronlauge (c = 0,5 mol/L) titriert. Die Ausgleichsgeraden schneiden sich bei 3,6 mL. Berechne c(HCl). [Aufgabe laden](?mode=labor&sys=hcl-naoh&uk=1&un=212&v=7&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -119,7 +119,7 @@ $\kappa = 0{,}005 \cdot (349{,}65 + 76{,}31) = 2{,}13\ \text{mS/cm}$
 
 </details>
 
-**4. Kurve zuordnen.** Skizziere die Kurven für (a) Salzsäure mit Ammoniak-Lösung und (b) Essigsäure mit Ammoniak-Lösung und begründe den Verlauf nach dem Äquivalenzpunkt. [Aufgabe laden](?mode=vergleich&cmp=nh3&_hide=1)
+**4. Kurve zuordnen.** Skizziere die Kurven für (a) Salzsäure mit Ammoniak-Lösung und (b) Essigsäure mit Ammoniak-Lösung und begründe den Verlauf nach dem Äquivalenzpunkt. [Danach vergleichen](?mode=vergleich&cmp=nh3)
 
 <details><summary>Lösung anzeigen</summary>
 

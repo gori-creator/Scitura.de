@@ -787,7 +787,8 @@ export function makeTask(n: number): TitrationTask {
     };
   }
   if (kind === 'indicator') {
-    const sample: SampleId = pick(['acetic', 'nh3', 'hcl', 'formic']);
+    // ohne Ameisensäure: Dort (ÄP bei pH 8,2) passen Bromthymolblau und Phenolphthalein gleich gut
+    const sample: SampleId = pick(['acetic', 'nh3', 'hcl', 'acetic']);
     const setup: TitrationParams = { sample, cs: 0.1, vs: 20, ct: 0.1 };
     // Auswahl: drei Indikatoren; richtig ist der mit dem kleinsten Titrationsfehler
     const options = ['methyl-red', 'bromothymol-blue', 'phenolphthalein'];
@@ -798,8 +799,8 @@ export function makeTask(n: number): TitrationTask {
       kind,
       level,
       text: {
-        de: `${nm.de.replace(/^./, (c) => c.toUpperCase())} (0,1 mol/L) wird mit ${titrantName(SAMPLES[sample]).de} (0,1 mol/L) titriert. Welcher Indikator passt am besten? 1 = Methylrot (4,4–6,2), 2 = Bromthymolblau (6,0–7,6), 3 = Phenolphthalein (8,2–10,0)`,
-        en: `${nm.en.replace(/^./, (c) => c.toUpperCase())} (0.1 mol/L) is titrated with ${titrantName(SAMPLES[sample]).en} (0.1 mol/L). Which indicator fits best? 1 = methyl red (4.4–6.2), 2 = bromothymol blue (6.0–7.6), 3 = phenolphthalein (8.2–10.0)`,
+        de: `${nm.de.replace(/^./, (c) => c.toUpperCase())} (0,1 mol/L) wird mit ${titrantName(SAMPLES[sample]).de} (0,1 mol/L) titriert. Welcher Indikator passt am besten? 1 = Methylrot (4,2–6,2), 2 = Bromthymolblau (6,0–7,6), 3 = Phenolphthalein (8,2–10,0)`,
+        en: `${nm.en.replace(/^./, (c) => c.toUpperCase())} (0.1 mol/L) is titrated with ${titrantName(SAMPLES[sample]).en} (0.1 mol/L). Which indicator fits best? 1 = methyl red (4.2–6.2), 2 = bromothymol blue (6.0–7.6), 3 = phenolphthalein (8.2–10.0)`,
       },
       answer: good,
       unit: '',
@@ -896,8 +897,8 @@ export function makeTask(n: number): TitrationTask {
       tol: 0,
       abs: 0.06,
       solution: {
-        de: `Am ÄP liegt Acetat (Base) vor, verdünnt auf das doppelte Volumen: c(A⁻) = ${de(cSalt, 3)} mol/L. pKb = 14 − 4,75 = 9,25; pOH = ½ (9,25 − lg ${de(cSalt, 3)}) = ${de(pOH)} → pH = ${de(pH)} (nicht 7!)`,
-        en: `At the EP there is acetate (a base), diluted to twice the volume: c(A⁻) = ${en(cSalt, 3)} mol/L. pKb = 14 − 4.75 = 9.25; pOH = ½ (9.25 − lg ${en(cSalt, 3)}) = ${en(pOH)} → pH = ${en(pH)} (not 7!)`,
+        de: `Am ÄP liegt Acetat (Base) vor, verdünnt auf das doppelte Volumen: c(A⁻) = ${de(cSalt, 3)} mol/L. pKb = 14 − 4,75 = 9,25; pOH = ½ (9,25 − lg ${de(cSalt, 3)}) ≈ ${de(14 - Number(pH.toFixed(2)))} → pH ≈ ${de(Number(pH.toFixed(2)))} (nicht 7!)`,
+        en: `At the EP there is acetate (a base), diluted to twice the volume: c(A⁻) = ${en(cSalt, 3)} mol/L. pKb = 14 − 4.75 = 9.25; pOH = ½ (9.25 − lg ${en(cSalt, 3)}) ≈ ${en(14 - Number(pH.toFixed(2)))} → pH ≈ ${en(Number(pH.toFixed(2)))} (not 7!)`,
       },
       setup: { sample: 'acetic', cs, vs, ct },
     };
