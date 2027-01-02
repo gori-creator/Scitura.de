@@ -629,7 +629,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB3.3",
               title: L("Populationswachstum (Leistungskurs)", "Population growth (advanced)"),
               summary: L("Nur im Leistungskurs: exponentielles und logistisches Wachstum, Fortpflanzungsstrategien, Lotka-Volterra-Regeln.", "Advanced course only: exponential and logistic growth, reproductive strategies, Lotka–Volterra rules."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "LB3.4",

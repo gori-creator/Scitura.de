@@ -1045,8 +1045,9 @@
                 "de": "Nur eA: exponentielles und logistisches Wachstum, K- und r-Strategen, Wärmehaushalt der Tiere.",
                 "en": "eA only: exponential and logistic growth, K and r strategists, animal heat balance."
               },
-              "simulations": [],
-              "luecke": "Populationsentwicklung"
+              "simulations": [
+                "populationswachstum"
+              ]
             }
           ]
         },

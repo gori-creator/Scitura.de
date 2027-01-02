@@ -304,7 +304,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.5.2",
               title: L("Immunsystem und Immunisierung", "Immune system and immunisation"),
               summary: L("Unspezifische und spezifische Abwehr, Antigen und Antikörper, aktive und passive Impfung, Allergien.", "Innate and adaptive defence, antigen and antibody, active and passive immunisation, allergies."),
-              simulations: ["immunsystem"],
+              simulations: ["immunsystem", "allergien"],
             },
           ],
         },
@@ -459,7 +459,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.3",
               title: L("Beziehungen zwischen Lebewesen und Populationen", "Relationships between organisms and populations"),
               summary: L("Konkurrenz, Parasitismus, Symbiose, Räuber-Beute-Beziehungen und Lotka-Volterra-Regeln. Im Leistungskurs zusätzlich: Wachstumsmodelle, K- und r-Strategie.", "Competition, parasitism, symbiosis, predator-prey relationships and Lotka-Volterra rules. Advanced course additionally: growth models, K and r strategies."),
-              simulations: ["raeuber-beute", "oekologische-nische"],
+              simulations: ["raeuber-beute", "oekologische-nische", "populationswachstum"],
             },
             {
               code: "3.2.2.4",

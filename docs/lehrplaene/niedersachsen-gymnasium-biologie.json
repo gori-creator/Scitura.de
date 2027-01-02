@@ -980,8 +980,9 @@
                 "de": "Exponentielles und logistisches Wachstum, r- und K-Strategien.",
                 "en": "Exponential and logistic growth, r and K strategies."
               },
-              "simulations": [],
-              "luecke": "Populationsentwicklung"
+              "simulations": [
+                "populationswachstum"
+              ]
             },
             {
               "code": "QP3.3",
@@ -1008,7 +1009,8 @@
                 "en": "Sustainable use of resources, conservation and restoration."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "populationswachstum"
               ]
             }
           ]

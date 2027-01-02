@@ -315,7 +315,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT4.1",
               title: L("Umweltfaktoren, Ressourcen und Populationen", "Environmental factors, resources and populations"),
               summary: L("Toleranzkurven, biotische Beziehungen, Konkurrenz, Nische und Räuber-Beute. Im Leistungsfach zusätzlich: Wachstumsmodelle und r-/K-Strategien.", "Tolerance curves, biotic relationships, competition, niche and predator-prey. Advanced course also: growth models and r/K strategies."),
-              simulations: ["oekologische-nische", "raeuber-beute"],
+              simulations: ["oekologische-nische", "raeuber-beute", "populationswachstum"],
             },
             {
               code: "LT4.2",

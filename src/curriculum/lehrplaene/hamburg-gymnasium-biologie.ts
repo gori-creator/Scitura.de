@@ -320,7 +320,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2",
               title: L("Wechselbeziehungen und Populationen", "Interactions and populations"),
               summary: L("Konkurrenz, Parasitismus, Symbiose, Räuber und Beute. Auf erhöhtem Niveau zusätzlich: Wachstumsmodelle, r- und K-Strategien.", "Competition, parasitism, symbiosis, predator and prey. Advanced level additionally: growth models, r and K strategies."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "3.3",

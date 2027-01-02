@@ -216,7 +216,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF7.2",
               title: L("Immunbiologie", "Immunology"),
               summary: L("Bakterien und Viren, Immunreaktion, Allergie, Impfung, Antibiotika und Transplantation.", "Bacteria and viruses, immune response, allergy, vaccination, antibiotics and transplants."),
-              simulations: ["immunsystem", "bakterien-viren"],
+              simulations: ["immunsystem", "bakterien-viren", "allergien"],
             },
             {
               code: "IF7.3",
@@ -379,7 +379,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.3.2",
               title: L("Populationen", "Populations"),
               summary: L("Räuber-Beute-Beziehungen. Im Leistungskurs zusätzlich: Fortpflanzungsstrategien, exponentielles und logistisches Wachstum.", "Predator–prey relationships. Advanced course also: reproductive strategies, exponential and logistic growth."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "Q.3.3",

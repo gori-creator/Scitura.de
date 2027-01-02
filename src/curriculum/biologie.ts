@@ -391,6 +391,22 @@ export const biologie: Subject = {
               ['immune system', 'vaccination', 'antigen', 'antibody', 'lock and key', 'phagocyte', 'T helper cell', 'T killer cell', 'B cell', 'plasma cell', 'memory cell', 'lymphocyte', 'innate immunity', 'adaptive immunity', 'clonal selection', 'primary response', 'secondary response', 'active immunisation', 'passive immunisation', 'herd immunity', 'antibiotics'],
             ),
           },
+          // Nr. 64
+          {
+            id: 'allergien',
+            status: 'ready',
+            slug: L('allergien', 'allergies'),
+            title: L('Allergien', 'Allergies'),
+            summary: L(
+              'Warum reagiert die Abwehr auf Pollen? Mit erstem und weiterem Kontakt, Mastzelle und Histamin, Pollenkalender, gezeichnetem Hauttest, Notfall mit 112 und Aufgaben.',
+              'Why does the immune system react to pollen? With first and later contact, mast cell and histamine, pollen calendar, drawn skin test, emergency with 112 and tasks.',
+            ),
+            grades: [8, 9],
+            keywords: L(
+              ['Allergie', 'Allergen', 'Heuschnupfen', 'IgE', 'Mastzelle', 'Histamin', 'Sensibilisierung', 'Pollen', 'Pollenkalender', 'Hausstaubmilbe', 'Hauttest', 'Prick-Test', 'Unverträglichkeit', 'anaphylaktischer Schock', 'Notfall-Pen', 'Notruf 112'],
+              ['allergy', 'allergen', 'hay fever', 'IgE', 'mast cell', 'histamine', 'sensitisation', 'pollen', 'pollen calendar', 'house dust mite', 'skin prick test', 'intolerance', 'anaphylactic shock', 'emergency pen', 'call 112'],
+            ),
+          },
         ]),
         topic('hormone', L('Hormone', 'Hormones'), [
           // Nr. 37
@@ -967,6 +983,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Räuber', 'Beute', 'Räuber-Beute-Beziehung', 'Lotka-Volterra', 'Population', 'Populationsdynamik', 'Fuchs', 'Hase', 'Luchs', 'Schneeschuhhase', 'Nahrungskette', 'Nahrungsnetz', 'Ökosystem', 'Kapazität', 'Schädlingsbekämpfung', 'Ökologie'],
               ['predator', 'prey', 'predator-prey relationship', 'Lotka-Volterra', 'population', 'population dynamics', 'fox', 'hare', 'lynx', 'snowshoe hare', 'food chain', 'food web', 'ecosystem', 'carrying capacity', 'pest control', 'ecology'],
+            ),
+          },
+          // Nr. 57
+          {
+            id: 'populationswachstum',
+            status: 'ready',
+            slug: L('populationen-wachsen', 'populations-grow'),
+            title: L('Populationen wachsen', 'Populations grow'),
+            summary: L(
+              'Lass Wasserlinsen einen Teich bedecken, finde die Kapazität einer Kaninchenwiese, vergleiche Feldmaus und Elefant, fische 30 Jahre lang, ohne das Meer zu leeren, und folge den Rentieren auf eine Insel. Mit Aufgaben.',
+              'Let duckweed cover a pond, find the capacity of a rabbit meadow, compare vole and elephant, fish for 30 years without emptying the sea and follow the reindeer to an island. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Population', 'Populationswachstum', 'exponentielles Wachstum', 'logistisches Wachstum', 'begrenztes Wachstum', 'Kapazität', 'Umweltkapazität', 'Geburtenrate', 'Sterberate', 'dichteabhängig', 'dichteunabhängig', 'r-Strategie', 'K-Strategie', 'Fortpflanzungsstrategie', 'Überlebenskurve', 'Populationsdynamik', 'Nachhaltigkeit', 'Fischerei', 'Überfischung', 'Kabeljau', 'Rentier', 'Wasserlinse', 'Kaninchen', 'Feldmaus', 'Elefant'],
+              ['population', 'population growth', 'exponential growth', 'logistic growth', 'limited growth', 'carrying capacity', 'birth rate', 'death rate', 'density-dependent', 'density-independent', 'r strategy', 'K strategy', 'reproductive strategy', 'survivorship curve', 'population dynamics', 'sustainability', 'fishery', 'overfishing', 'cod', 'reindeer', 'duckweed', 'rabbit', 'vole', 'elephant'],
             ),
           },
         ]),

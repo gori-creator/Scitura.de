@@ -1375,7 +1375,8 @@
                 "en": "Advanced course only: exponential and logistic growth, reproductive strategies, Lotka–Volterra rules."
               },
               "simulations": [
-                "raeuber-beute"
+                "raeuber-beute",
+                "populationswachstum"
               ]
             },
             {

@@ -397,6 +397,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "I.4",
               title: L("NW-Zweig: Allergien und Autoimmunerkrankungen", "Science track: allergies and autoimmune diseases"),
               summary: L("Fehlreaktionen des Immunsystems gegen harmlose Stoffe oder eigenes Gewebe.", "Misguided immune reactions against harmless substances or the body’s own tissue."),
+              simulations: ["allergien"],
             },
           ],
         },
@@ -637,7 +638,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Ö.3",
               title: L("Populationsdynamik", "Population dynamics"),
               summary: L("Im Leistungskurs zusätzlich: Wachstum und Veränderung von Populationen.", "Advanced course also: growth and change of populations."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "Ö.4",

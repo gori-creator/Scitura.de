@@ -9504,6 +9504,23 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos 
 | `biomembran` | `oel` | `src/assets/sims/biomembran/oel.webp` (aus `src/assets/sims/naehrstoffe`) | 384 × 384 | Von selbst geordnet, Umgebung Öl | Text; Kopie |
 | `biomembran` | `seife` | `src/assets/sims/biomembran/seifenblasen.webp` (aus `src/assets/sims/mach-zehnder`) | 384 × 384 | Von selbst geordnet, Vergleich Seifenblase | Text; Kopie |
 | `biomembran` | Titelbild | `src/assets/vorschau/biomembran.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-D |
+## Biologie: Allergien (`allergien`, 02.01.2027)
+
+Lieferfotos aus `incoming/allergien/` und Kopien vorhandener Bilder. Mastzelle, Antikörper, Hautfelder und Personen sind gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik; Prompt |
+|---|---|---|---|---|---|
+| `allergien` | `hazel` | `src/assets/sims/allergien/haselkaetzchen.webp` (aus `src/assets/sims/bluetenpflanzen`) | 512 × 640, transparent | Pollenkalender, Aufgaben | gezeichnete Kätzchen; Prompt beim ersten Eintrag (`bluetenpflanzen`) |
+| `allergien` | `birch` | `src/assets/sims/allergien/birkenkaetzchen.webp` (aus `incoming/allergien`) | 384 × 384, transparent | Pollenkalender, Testfeld Birke, Aufgaben | gezeichnete Kätzchen; Prompt: Paket P58-G |
+| `allergien` | `pollen` | `src/assets/sims/allergien/pollen-rem.webp` (aus `incoming/allergien`) | 512 × 384 | Erster und weiterer Kontakt (verschiedene Arten, nicht als Birke beschriftet), Aufgaben | gezeichnete Körner; Prompt: Paket P59-D |
+| `allergien` | `mite` | `src/assets/sims/allergien/hausstaubmilbe-rem.webp` (aus `incoming/allergien`) | 512 × 384 | Testfeld Milbe, Aufgaben | gezeichnete Milbe; Prompt: Paket P59-D |
+| `allergien` | `peanut` | `src/assets/sims/allergien/erdnuesse.webp` (aus `incoming/allergien`) | 384 × 384, transparent | Testfeld Erdnuss, Notfall: Auslöser, Aufgaben | gezeichnete Nüsse; Prompt: Paket P58-B |
+| `allergien` | `nuts` | `src/assets/sims/allergien/nuesse.webp` (aus `src/assets/sims/naehrstoffe`) | 384 × 384, transparent | Testfeld Walnuss, Notfall: Auslöser, Aufgaben | gezeichnete Kugeln; Prompt beim ersten Eintrag (`naehrstoffe`) |
+| `allergien` | `cat` | `src/assets/sims/allergien/katze.webp` (aus `src/assets/sims/haustiere`) | 384 × 384, transparent | Testfeld Katze | gezeichneter Katzenkopf; Prompt beim ersten Eintrag (`haustiere`) |
+| `allergien` | `wasp` | `src/assets/sims/allergien/wespe.webp` (aus `incoming/allergien`) | 384 × 384, transparent | Notfall: Bild und Auslöser, Aufgaben | gezeichnete Wespe; Prompt: Paket P54-A |
+| `allergien` | `pen` | `src/assets/sims/allergien/notfall-pen.webp` (aus `incoming/allergien`) | 512 × 384, transparent | Notfall: Pen am Oberschenkel, Aufgaben | gezeichneter Pen; Prompt: Paket P58-B |
+| `allergien` | `spray` | `src/assets/sims/allergien/nasenspray.webp` (aus `incoming/allergien`) | 384 × 384, transparent | An der Mastzelle: Beispiel ohne Empfehlung, Aufgaben | gezeichnete Flasche; Prompt: Paket P58-B |
+| `allergien` | `src/assets/vorschau/allergien.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-C |
 ## Biologie: Bach und See (`gewaesser`, 02.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder aus `incoming/gewaesser` stammen aus den Bilderpaketen (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 242.
@@ -9530,6 +9547,20 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder
 | `gewaesser` | `wasserfloh` | `src/assets/sims/gewaesser/wasserfloh.webp` (aus `src/assets/sims/nahrungsnetz/wasserfloh.webp`) | 384 × 384 | Bach, See oder Meer, Aufgaben | Name als Text |
 | `gewaesser` | `wasserlinsen` | `src/assets/sims/gewaesser/wasserlinsen.webp` (aus `incoming/gewaesser/wasserlinsen.webp`) | 512 × 384 | Aufgaben | Name als Text |
 | `gewaesser` | `zuckmueckenlarve` | `src/assets/sims/gewaesser/zuckmueckenlarve.webp` (aus `incoming/gewaesser/zuckmueckenlarve.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+
+## Biologie: Populationen wachsen (`populationswachstum`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder aus `incoming/populationswachstum` stammen aus den Bilderpaketen (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 243.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `populationswachstum` | `elefant` | `src/assets/sims/populationswachstum/elefant.webp` (aus `src/assets/sims/schall/elefant.webp`) | 384 × 384 | Viele oder wenige Junge, Aufgaben | Name als Text |
+| `populationswachstum` | `feldmaus` | `src/assets/sims/populationswachstum/feldmaus.webp` (aus `src/assets/sims/nahrungsnetz/feldmaus.webp`) | 384 × 384 | Viele oder wenige Junge, Aufgaben | Name als Text |
+| `populationswachstum` | `kabeljau` | `src/assets/sims/populationswachstum/kabeljau.webp` (aus `incoming/populationswachstum/kabeljau.webp`) | 512 × 384 | Fischen, Aufgaben | Name als Text |
+| `populationswachstum` | `kaninchen` | `src/assets/sims/populationswachstum/kaninchen.webp` (aus `src/assets/sims/systemdynamik/kaninchen.webp`) | 384 × 384 | Wiesen, Aufgaben | Name als Text |
+| `populationswachstum` | `pantoffeltierchen` | `src/assets/sims/populationswachstum/pantoffeltierchen.webp` (aus `incoming/populationswachstum/pantoffeltierchen.webp`) | 512 × 384 | Aufgaben | Name als Text |
+| `populationswachstum` | `rentier` | `src/assets/sims/populationswachstum/rentier.webp` (aus `incoming/populationswachstum/rentier.webp`) | 512 × 448 | Insel, Aufgaben | Name als Text |
+| `populationswachstum` | `wasserlinsen` | `src/assets/sims/populationswachstum/wasserlinsen.webp` (aus `incoming/populationswachstum/wasserlinsen.webp`) | 512 × 384 | Teich, Aufgaben | Name als Text |
 ## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
 
 Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).
