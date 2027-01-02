@@ -413,6 +413,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP2.4",
               title: L("Krebs", "Cancer"),
               summary: L("Fehlgesteuerter Zellzyklus, Krebsgene und personalisierte Medizin.", "A faulty cell cycle, cancer genes and personalised medicine."),
+              simulations: ["krebs"],
             },
             {
               code: "QP2.5",

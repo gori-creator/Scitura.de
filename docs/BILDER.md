@@ -9368,6 +9368,16 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fot
 | `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
 
+## Biologie: Krebs (`krebs`, 02.01.2027)
+
+Steckbrief: `docs/biologie/steckbriefe/krebs.md`. Prompts der beiden neuen Fotos in `docs/bilder-pakete/pakete.json` (Paket P55). Gewebe und Zellen sind gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `krebs` | `aschenbecher` | `src/assets/sims/krebs/aschenbecher.webp` (aus `incoming/krebs/aschenbecher.webp`) | 384 × 384 | Zufall und Alter bei zusätzlicher Belastung; Prompt: Paket P55-A | gezeichnete Schale |
+| `krebs` | `bestrahlungsgeraet` | `src/assets/sims/krebs/bestrahlungsgeraet.webp` (aus `incoming/krebs/bestrahlungsgeraet.webp`) | 512 × 384 | Therapien: Bestrahlung; Prompt: Paket P55-F | gezeichnetes Gerät mit Liege |
+| `krebs` | `sonnencreme` | `src/assets/sims/krebs/sonnencreme.webp` (aus `src/assets/sims/mutation/sonnencreme.webp`) | 270 × 556 | Zufall und Alter bei zusätzlicher Belastung; Kopie, Prompt dort | gezeichnete Tube |
+| `krebs` | `src/assets/vorschau/krebs.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-J |
 ## Biologie: Bakterien und Viren (`bakterien-viren`, 02.01.2027)
 
 Lieferfotos aus `incoming/bakterien-viren/` und Kopien vorhandener Bilder.
@@ -9405,6 +9415,21 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Mikros
 | `einzeller` | `pantoffeltierchen` | `src/assets/sims/einzeller/pantoffeltierchen.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
 | `einzeller` | `sonnenblume` | `src/assets/sims/einzeller/sonnenblume.webp` (aus `src/assets/sims/bestimmen`) | 384 × 768 | Von der Zelle zum Lebewesen: Spross und Pflanze | Name als Text |
 | `einzeller` | `volvox` | `src/assets/sims/einzeller/volvox.webp` (aus `incoming/einzeller`) | 512 × 384 | Allein überleben? und Aufgaben | Name als Text |
+
+## Biologie: Fossilien und Belege der Evolution (`fossilien`, 02.01.2027)
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+| --- | --- | --- | --- | --- | --- |
+| `fossilien` | `ammonit` | `src/assets/sims/fossilien/ammonit.webp` | 384 × 384 | Entstehung (Meer), Zeitfenster, Bohrkerne, Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `trilobit` | `src/assets/sims/fossilien/trilobit.webp` | 384 × 384 | Zeitfenster, Bohrkerne | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `archaeopteryx` | `src/assets/sims/fossilien/archaeopteryx.webp` | 512 × 512 | Zeitfenster, Übergangsformen (als nachgestellt beschriftet), Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `fischfossil` | `src/assets/sims/fossilien/fischfossil.webp` | 512 × 384 | Entstehung (Fluss), Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `bernstein-insekt` | `src/assets/sims/fossilien/bernstein-insekt.webp` | 384 × 384 | Entstehung (Harz), Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `quastenflosser` | `src/assets/sims/fossilien/quastenflosser.webp` | 512 × 384 | Zeitfenster, Aufgaben (wird noch durch ein besseres Foto ersetzt) | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `farnabdruck` | `src/assets/sims/fossilien/farnabdruck.webp` | 384 × 384 | Zeitfenster, Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-G |
+| `fossilien` | `saurierspur` | `src/assets/sims/fossilien/saurierspur.webp` | 512 × 384 | Entstehung (an Land), Zeitfenster, Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P59-C |
+| `fossilien` | `gesteinsschichten` | `src/assets/sims/fossilien/gesteinsschichten.webp` | 512 × 384 | Schichten lesen (breite Ansicht), Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P59-C |
+| `fossilien` | `src/assets/vorschau/fossilien.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-A |
 | `einzeller` | `src/assets/vorschau/einzeller.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-C |
 
 ## Biologie: Gentechnik: Anwendungen (`gentechnik-nutzen`, 02.01.2027)
@@ -9487,3 +9512,17 @@ Lieferfotos aus `incoming/allergien/` und Kopien vorhandener Bilder. Mastzelle, 
 | `allergien` | `pen` | `src/assets/sims/allergien/notfall-pen.webp` (aus `incoming/allergien`) | 512 × 384, transparent | Notfall: Pen am Oberschenkel, Aufgaben | gezeichneter Pen; Prompt: Paket P58-B |
 | `allergien` | `spray` | `src/assets/sims/allergien/nasenspray.webp` (aus `incoming/allergien`) | 384 × 384, transparent | An der Mastzelle: Beispiel ohne Empfehlung, Aufgaben | gezeichnete Flasche; Prompt: Paket P58-B |
 | `allergien` | `src/assets/vorschau/allergien.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-C |
+## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
+
+Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `entstehung-leben` | `meteorit` | `src/assets/sims/entstehung-leben/meteorit.webp` (Prompt: Paket P58-B) | 384 × 384 | Schritte zur Zelle, Ort Meteorit | gezeichneter Gesteinsbrocken |
+| `entstehung-leben` | `schwarzer-raucher` | `src/assets/sims/entstehung-leben/schwarzer-raucher.webp` (Prompt: Paket P59-C) | 512 × 384 | Schritte zur Zelle, Ort Tiefsee | gezeichneter Schlot |
+| `entstehung-leben` | `stromatolithen` | `src/assets/sims/entstehung-leben/stromatolithen.webp` (Prompt: Paket P59-C) | 512 × 384 | Zeitachse, Aufgaben | Kugeln auf Farbfläche |
+| `entstehung-leben` | `gesteinsschichten` | `src/assets/sims/entstehung-leben/gesteinsschichten.webp` (Prompt: Paket P59-C) | 512 × 384 | Zeitachse, Aufgaben | Kugeln auf Farbfläche |
+| `entstehung-leben` | `cyanobakterien` | `src/assets/sims/entstehung-leben/cyanobakterien.webp` (Prompt: Paket P59-D) | 512 × 384 | Zeitachse, Belege (Plastid), Aufgaben | Zeichnung bzw. Kugeln |
+| `entstehung-leben` | `vulkankegel` | `src/assets/sims/entstehung-leben/vulkankegel.webp` (aus `funktionen-zwei-variablen/vulkankegel.webp`) | 512 × 384 | Schritte zur Zelle, Ort warmer Teich | gezeichneter Vulkan |
+| `entstehung-leben` | `blitz` | `src/assets/sims/entstehung-leben/blitz.webp` (aus `dynamische-systeme/blitz.webp`) | 512 × 384 | Funken im Versuch, Aufgaben | gezeichnete Zickzacklinie |
+| `entstehung-leben` | `src/assets/vorschau/entstehung-leben.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-B |

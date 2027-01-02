@@ -267,7 +267,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "E.1.1",
               title: L("Zelltypen und Organellen", "Cell types and organelles"),
               summary: L("Kennzeichen des Lebens, pro- und eukaryotische Zellen unter dem Mikroskop, Organellen und Einzeller bis Vielzeller.", "Characteristics of life, prokaryotic and eukaryotic cells under the microscope, organelles, unicellular to multicellular."),
-              simulations: ["zelle-mikroskop"],
+              simulations: ["zelle-mikroskop", "entstehung-leben"],
             },
             {
               code: "E.1.2",
@@ -334,6 +334,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q1.5",
           title: L("Modelle zur Steuerung der Genaktivität (nicht verbindlich)", "Models of gene activity control (optional)"),
           summary: L("Krebs als unkontrollierte Zellteilung. Im Leistungskurs zusätzlich: Telomere, Alterung, Genaktivität in der Entwicklung und Homöobox-Gene.", "Cancer as uncontrolled cell division. Advanced course also: telomeres, ageing, gene activity during development, homeobox genes."),
+          simulations: ["krebs"],
         },
         {
           code: "Q2.1",

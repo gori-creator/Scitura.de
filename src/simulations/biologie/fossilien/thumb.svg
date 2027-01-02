@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <path d="M0 22C80 12 160 30 320 18V58C200 66 100 48 0 60Z" fill="currentColor" fill-opacity="0.25" />
+  <path d="M0 68C100 58 200 78 320 68V122C200 130 110 112 0 124Z" fill="currentColor" fill-opacity="0.45" />
+  <path d="M0 132C110 122 210 140 320 130V168H0Z" fill="currentColor" fill-opacity="0.25" />
+  <path d="M92 95C92 78 78 66 62 66C44 66 30 80 30 96C30 112 44 120 58 120C72 120 82 110 82 98C82 86 72 80 62 80C52 80 45 88 45 96C45 104 52 108 59 108C66 108 70 103 70 97C70 92 66 89 61 89C56 89 55 93 56 96" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+  <path d="M150 95C150 82 170 78 192 84L236 92L262 78L256 95L262 112L236 99L192 106C170 112 150 108 150 95Z" fill="currentColor" />
+  <ellipse cx="270" cy="148" rx="26" ry="13" fill="currentColor" />
+</svg>
