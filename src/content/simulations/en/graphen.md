@@ -94,7 +94,7 @@ The matrix has a cell for **every pair**, that is n · n cells. The list only ne
 | Nodes n | Edges m | Matrix (n · n) | List (2 · m) |
 |---|---|---|---|
 | 5 | 7 | 25 | 14 |
-| 1000 | 3000 | 1 000 000 | 6000 |
+| 1000 | 3000 | 1,000,000 | 6000 |
 
 Real networks usually have many nodes but only a few neighbours per node. Then the list is far more economical. The matrix pays off when almost all pairs are connected. It also answers at once whether the edge X–Y exists: one look at one cell is enough. With the list you have to go through the neighbours of X.
 
@@ -408,11 +408,11 @@ Chosen: **F–G (2), A–D (6), C–D (7), E–G (8), A–B (9), D–G (10), G�
 
 </details>
 
-**12. Transfer: memory.** A network has 10 000 people. Each has 100 friends. How many cells does the matrix have, how many entries the list? Which form do you choose?
+**12. Transfer: memory.** A network has 10,000 people. Each has 100 friends. How many cells does the matrix have, how many entries the list? Which form do you choose?
 
 <details><summary>Solution</summary>
 
-Matrix: 10 000 · 10 000 = **100 000 000** cells. Edges: 10 000 · 100 : 2 = 500 000. List: 2 · 500 000 = **1 000 000** entries. The **list** is a hundred times smaller.
+Matrix: 10,000 · 10,000 = **100,000,000** cells. Edges: 10,000 · 100 ÷ 2 = 500,000. List: 2 · 500,000 = **1,000,000** entries. The **list** is a hundred times smaller.
 
 </details>
 

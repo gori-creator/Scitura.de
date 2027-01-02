@@ -446,7 +446,7 @@ At the **18th character**, a `)`. On top of the stack is `[`. This is a **wrong 
 
 <details><summary>Solution</summary>
 
-A starts in minute 0, B in 5, C in 7, D in 12, E in 13. B waits 5 − 1 = **4**, D waits 12 − 5 = **7** minutes. Waiting times: 0, 4, 4, 7, 7. Average: 22 : 5 = **4.4** minutes.
+A starts in minute 0, B in 5, C in 7, D in 12, E in 13. B waits 5 − 1 = **4**, D waits 12 − 5 = **7** minutes. Waiting times: 0, 4, 4, 7, 7. Average: 22 ÷ 5 = **4.4** minutes.
 
 </details>
 

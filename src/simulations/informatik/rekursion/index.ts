@@ -304,7 +304,10 @@ export default defineSimulation({
         else picked = peg;
       } else if (picked === peg) picked = null;
       else {
-        if (legal(towers, picked, peg) && at < SELF_MOVES) {
+        if (at >= SELF_MOVES) {
+          note = 'limit';
+          picked = null;
+        } else if (legal(towers, picked, peg)) {
           const code = String(p.hz).slice(0, 2 * at) + PEGS[picked as 0] + PEGS[peg as 0];
           picked = null;
           ctx.set({ hz: code });
