@@ -214,7 +214,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "9.4.2",
               title: L("Erbgänge und Stammbäume", "Inheritance patterns and pedigrees"),
               summary: L("Dominant und rezessiv, Kreuzungen und Stammbäume, Erbkrankheiten.", "Dominant and recessive, crosses and pedigrees, hereditary diseases."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "9.4.3",
@@ -319,7 +319,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q1.3",
           title: L("Humangenetik", "Human genetics"),
           summary: L("Stammbäume, Gentest und Beratung, Gentherapie. Im Leistungskurs zusätzlich: Krebsgene und personalisierte Medizin.", "Pedigrees, genetic testing and counselling, gene therapy. Advanced course also: cancer genes and personalised medicine."),
-          simulations: ["mendel"],
+          simulations: ["mendel", "humangenetik"],
         },
         {
           code: "Q1.4",

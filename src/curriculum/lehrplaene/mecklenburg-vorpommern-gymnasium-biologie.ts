@@ -161,12 +161,13 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.4.2",
               title: L("Ringelwürmer", "Segmented worms"),
               summary: L("Bau, Lebensweise und ökologische Bedeutung des Regenwurms mit Versuchen.", "Structure, way of life and ecological role of the earthworm, with experiments."),
+              simulations: ["wirbellose"],
             },
             {
               code: "6.4.3",
               title: L("Gliederfüßer und Insekten", "Arthropods and insects"),
               summary: L("Krebs-, Spinnentiere und Insekten, Honigbiene, Metamorphose und Insektenschutz.", "Crustaceans, arachnids and insects, the honeybee, metamorphosis and insect protection."),
-              simulations: ["insekten"],
+              simulations: ["insekten", "wirbellose"],
             },
             {
               code: "6.4.4",
@@ -422,7 +423,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "10.2.3",
               title: L("Vererbung beim Menschen", "Human inheritance"),
               summary: L("Stammbäume, genetische Beratung und Missbrauch der Genetik im Nationalsozialismus.", "Pedigrees, genetic counselling and the abuse of genetics under National Socialism."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
           ],
         },

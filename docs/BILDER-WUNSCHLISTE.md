@@ -11858,6 +11858,21 @@ Zweig `bilder/r234-<lauf>`, Steckbrief `docs/biologie/steckbriefe/insekten.md`. 
 1. > A single male honeybee drone in exact side view facing right, stout body with blunt abdomen, very large eyes meeting on top of the head, four clear wings, six legs, no pollen
 2. > A single hoverfly in exact side view facing right, slender black and yellow banded body, only two clear wings, large eyes, very short antennae, six legs, square format
 3. > A honeybee landing on a yellow sunflower, a peacock butterfly on a flower to the right, blurred green meadow behind, bright morning light, wide format, photorealistic, no text
+## Runde 236 · Biologie: Bilder für `wirbellose` · offen (02.01.2027)
+
+Zweig `bilder/r236-<lauf>`, Steckbrief `docs/biologie/steckbriefe/wirbellose.md`. Baupläne, Schnitte, Wurm im Gang und Asseln von oben zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/wirbellose/<datei>`, Titelbild `incoming/vorschau/wirbellose.webp` (1280 × 720, deckend, Stil nach `docs/VORSCHAUBILDER.md`). **An den Prompt 1 anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `regenwurm-seite.webp` | 768 × 384 | transparent | Blick ins Innere | Regenwurm auf Erde (vorhanden) |
+| 2 | `wirbellose.webp` | 1280 × 720 | deckend | Titelbild | gezeichnetes Vorschaubild |
+
+**Prompts**
+
+1. > A single stretched-out common earthworm in exact side view, head to the right, clearly visible body rings, slightly paler saddle in the front third, moist reddish brown skin, no soil
+2. > A garden snail on a mossy stone in the foreground, an earthworm on dark soil and a garden spider in its web behind, fresh morning light, wide format, photorealistic, no text
 
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 

@@ -339,8 +339,9 @@
                 "de": "Bau, Lebensweise und ökologische Bedeutung des Regenwurms mit Versuchen.",
                 "en": "Structure, way of life and ecological role of the earthworm, with experiments."
               },
-              "simulations": [],
-              "luecke": "Wirbellose Tiere"
+              "simulations": [
+                "wirbellose"
+              ]
             },
             {
               "code": "6.4.3",
@@ -353,7 +354,8 @@
                 "en": "Crustaceans, arachnids and insects, the honeybee, metamorphosis and insect protection."
               },
               "simulations": [
-                "insekten"
+                "insekten",
+                "wirbellose"
               ]
             },
             {

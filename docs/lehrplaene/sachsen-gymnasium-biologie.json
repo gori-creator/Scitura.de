@@ -287,8 +287,9 @@
                 "de": "Überblick über Tiergruppen, Angepasstheit des Regenwurms und Gesundheitsrisiken durch Parasiten.",
                 "en": "Overview of animal groups, adaptations of the earthworm and health risks from parasites."
               },
-              "simulations": [],
-              "luecke": "Wirbellose Tiere"
+              "simulations": [
+                "wirbellose"
+              ]
             },
             {
               "code": "LB2.2",
@@ -318,7 +319,8 @@
           },
           "simulations": [
             "bestimmen",
-            "wirbeltiere"
+            "wirbeltiere",
+            "wirbellose"
           ]
         },
         {
@@ -385,8 +387,9 @@
             "de": "Wahlthemen zu weiteren Tiergruppen, Heilpflanzen und Mikroskopieren von Gewässerproben.",
             "en": "Options on further animal groups, medicinal plants and microscopy of water samples."
           },
-          "simulations": [],
-          "luecke": "Wahlthemen Artenvielfalt"
+          "simulations": [
+            "wirbellose"
+          ]
         }
       ]
     },
