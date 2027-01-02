@@ -78,7 +78,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "TF8.2",
               title: L("Verdauung und Ernährung", "Digestion and nutrition"),
               summary: L("Verdauungsorgane, Nährstoffe, Vitamine und Mineralstoffe und Folgen einseitiger Ernährung.", "Digestive organs, nutrients, vitamins and minerals, consequences of an unbalanced diet."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "TF8.3",

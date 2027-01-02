@@ -71,7 +71,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "5.6.3",
               title: L("Ernährung und Verdauung des Menschen", "Human nutrition and digestion"),
               summary: L("Nährstoffe und ihr Nachweis, Weg der Nahrung durch den Verdauungstrakt, gesunde Lebensweise.", "Nutrients and how to test for them, the path of food through the digestive tract, healthy living."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "5.6.4",
@@ -313,7 +313,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.3.2",
               title: L("Sinnesorgan nach Wahl", "A chosen sense organ"),
               summary: L("Auge, Nase, Ohr oder Haut: Bau, Funktion, Störungen und Schutz.", "Eye, nose, ear or skin: structure, function, disorders and protection."),
-              simulations: ["auge"],
+              simulations: ["auge", "ohr"],
             },
           ],
         },

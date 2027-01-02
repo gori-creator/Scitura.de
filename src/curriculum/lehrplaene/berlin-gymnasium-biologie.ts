@@ -120,7 +120,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.7.2",
               title: L("Verdauung und Ernährung", "Digestion and nutrition"),
               summary: L("Verdauungsorgane, Nährstoffe und ihr Nachweis, ausgewogene Ernährung, Energiebedarf der Zellen.", "Digestive organs, nutrients and how to test for them, a balanced diet, the energy needs of cells."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "3.7.3",
