@@ -291,7 +291,7 @@ function body(kind: number, rand: Rand, round: number): Body {
         answer: buffer.items.length,
         solution: both((l) =>
           l === 'de'
-            ? `Im Puffer liegen ${buffer.items.length} ${buffer.items.length === 1 ? 'Paket' : 'Pakete'}; frei = ${buffer.free}, belegt = ${buffer.used}. Der Puffer wird nie über- oder unterfüllt.`
+            ? `Im Puffer ${buffer.items.length === 1 ? 'liegt' : 'liegen'} ${buffer.items.length} ${buffer.items.length === 1 ? 'Paket' : 'Pakete'}; frei = ${buffer.free}, belegt = ${buffer.used}. Der Puffer wird nie über- oder unterfüllt.`
             : `${buffer.items.length} ${buffer.items.length === 1 ? 'packet is' : 'packets are'} in the buffer; free = ${buffer.free}, used = ${buffer.used}. The buffer never over- or underflows.`,
         ),
         photo: 'foerderband',
@@ -399,8 +399,8 @@ function body(kind: number, rand: Rand, round: number): Body {
       if (special === 0) {
         broken = 'entzug';
         question = txt(
-          'Ein Thread gibt seine erste Sperre wieder ab, wenn er die zweite nicht bekommt. Welche der vier Bedingungen wird aufgehoben?',
-          'A thread gives back its first lock if it cannot get the second one. Which of the four conditions is removed?',
+          'Das Betriebssystem nimmt einem wartenden Thread seine erste Sperre weg und gibt sie dem anderen. Welche der vier Bedingungen wird aufgehoben?',
+          'The operating system takes the first lock away from a waiting thread and gives it to the other one. Which of the four conditions is removed?',
         );
       } else if (special === 1) {
         broken = 'ausschluss';
