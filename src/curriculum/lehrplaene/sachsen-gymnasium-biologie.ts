@@ -237,6 +237,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB3.1",
               title: L("Nahrungsbestandteile und gesunde Ernährung", "Food components and healthy diet"),
               summary: L("Nährstoffe und Ergänzungsstoffe, Ernährungsformen und Essstörungen.", "Nutrients and supplementary substances, diets and eating disorders."),
+              simulations: ["ernaehrung"],
             },
             {
               code: "LB3.2",

@@ -61,12 +61,13 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.2",
               title: L("Ohr", "The ear"),
               summary: L("Bau des Ohrs und Aufgaben seiner Teile.", "Structure of the ear and the functions of its parts."),
+              simulations: ["ohr"],
             },
             {
               code: "2.1.3",
               title: L("Verdauungsorgane und Ernährung", "Digestive organs and nutrition"),
               summary: L("Lage und Aufgaben ausgewählter Verdauungsorgane; Mahlzeiten beurteilen.", "Position and functions of selected digestive organs; assessing meals."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
           ],
         },
@@ -224,6 +225,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "7.1",
               title: L("Nährstoffe und gesunde Ernährung", "Nutrients and healthy eating"),
               summary: L("Makromoleküle, Energiegehalt, Nachweise, Diäten, ernährungsbedingte Krankheiten und Nachhaltigkeit.", "Macromolecules, energy content, tests, diets, diet-related diseases and sustainability."),
+              simulations: ["ernaehrung"],
             },
             {
               code: "7.2",

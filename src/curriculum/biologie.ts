@@ -205,6 +205,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('verdauung', L('Ernährung und Verdauung', 'Nutrition and digestion'), [
+          // Nr. 45
+          {
+            id: 'ernaehrung',
+            status: 'ready',
+            slug: L('ernaehrung-und-energiebedarf', 'nutrition-and-energy-needs'),
+            title: L('Ernährung und Energiebedarf', 'Nutrition and energy needs'),
+            summary: L(
+              'Stelle eine Mahlzeit zusammen, lies Nährwerttabellen, finde heraus, wofür der Körper Nährstoffe braucht, vergleiche Grund- und Leistungsumsatz und mache Lebensmittel haltbar. Mit Aufgaben.',
+              'Put a meal together, read nutrition tables, find out what the body needs nutrients for, compare basal and activity energy use and preserve food. With tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Ernährung', 'Nährstoffe', 'Kohlenhydrate', 'Fette', 'Eiweiß', 'Proteine', 'Vitamine', 'Mineralstoffe', 'Ballaststoffe', 'Wasser', 'Nährwerttabelle', 'Brennwert', 'Kilojoule', 'Kilokalorien', 'Grundumsatz', 'Leistungsumsatz', 'Energiebedarf', 'Zuckerwürfel', 'Haltbarmachen', 'Konservierung', 'Hygiene', 'Keime', 'Kühlen', 'Trocknen'],
+              ['nutrition', 'nutrients', 'carbohydrates', 'fats', 'protein', 'vitamins', 'minerals', 'dietary fibre', 'water', 'nutrition table', 'energy content', 'kilojoules', 'kilocalories', 'basal metabolic rate', 'activity energy', 'energy needs', 'sugar cubes', 'preserving food', 'preservation', 'hygiene', 'germs', 'cooling', 'drying'],
+            ),
+          },
           // Nr. 15
           {
             id: 'verdauung',
@@ -277,6 +293,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('sinne', L('Sinne', 'Senses'), [
+          // Nr. 46
+          {
+            id: 'ohr',
+            status: 'ready',
+            slug: L('ohr-und-hoeren', 'ear-and-hearing'),
+            title: L('Ohr und Hören', 'The ear and hearing'),
+            summary: L(
+              'Erkunde den Schnitt durch das Ohr, verfolge den Schall bis zum Hörnerv, finde in der Hörschnecke den Ort jeder Tonhöhe, prüfe Lärm und Hörschutz, höre Richtungen und verstehe das Gleichgewichtsorgan. Mit Aufgaben.',
+              'Explore a section through the ear, follow sound to the auditory nerve, find the place of each pitch in the cochlea, check noise and hearing protection, locate directions and understand the organ of balance. With tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Ohr', 'Hören', 'Ohrmuschel', 'Gehörgang', 'Trommelfell', 'Gehörknöchelchen', 'Hammer', 'Amboss', 'Steigbügel', 'ovales Fenster', 'Hörschnecke', 'Haarzellen', 'Hörnerv', 'Ohrtrompete', 'Lärm', 'Hörschutz', 'Hörschaden', 'Richtungshören', 'Gleichgewichtssinn', 'Bogengänge', 'Hörgerät', 'Cochlea-Implantat', 'Gebärdensprache'],
+              ['ear', 'hearing', 'auricle', 'ear canal', 'eardrum', 'ossicles', 'hammer', 'anvil', 'stirrup', 'oval window', 'cochlea', 'hair cells', 'auditory nerve', 'Eustachian tube', 'noise', 'hearing protection', 'hearing damage', 'sound localisation', 'sense of balance', 'semicircular canals', 'hearing aid', 'cochlear implant', 'sign language'],
+            ),
+          },
           // Nr. 20
           {
             id: 'auge',
