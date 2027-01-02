@@ -98,15 +98,16 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
     case 'blase': {
       const leaves = pick(r, [3, 4, 6, 8]);
       const min = pick(r, [2, 3, 5]);
-      const speed = suction(leaves, 1, 50, 0);
-      const way = speed * min;
+      // verschieden trockene Luft, damit nicht immer dieselbe Zahl herauskommt
+      const humidity = pick(r, [25, 50, 75]);
+      const way = Math.round(suction(leaves, 1, humidity, 0) * min);
       return numeric(
         L(`An einem Zweig mit ${leaves} Blättern wandert die Luftblase in ${min} Minuten ${way} mm weit. Wie viele mm sind das je Blatt und Minute?`, `On a twig with ${leaves} leaves the air bubble moves ${way} mm in ${min} minutes. How many mm is that per leaf and minute?`),
         way / min / leaves,
         0.01,
         'mm',
         L(`${way} : ${min} : ${leaves} = ${num(way / min / leaves, 'de')}`, `${way} ÷ ${min} ÷ ${leaves} = ${num(way / min / leaves, 'en')}`),
-        { leaves, min },
+        { leaves, min, humidity },
         pics('blatt'),
       );
     }
