@@ -65,7 +65,7 @@ function strand(v: PanelView, r: Rect, glued: number, step: number): void {
     roundRect(g, x - pitch, y1 - 2, pitch * 2, bh + 4, 6);
     g.stroke();
     g.restore();
-    label(v, 'TT', x, y1 - 16, { size: 12, weight: 750, align: 'center', color: v.th.series[1] });
+    if (k > 0 || step === 0) label(v, 'TT', x, y1 - 16, { size: 12, weight: 750, align: 'center', color: v.th.series[1] });
   });
   if (cut >= 0 && step > 0) {
     const x = x0 + (cut - 1) * pitch;
@@ -161,6 +161,7 @@ export function drawUv(v: PanelView, r: Rect, dosis: number, lsf: number, rep: b
   const sw = (p.w - 20 - 3 * 4) / 4;
   const sy = p.y + p.h - stripH - 4;
   label(v, rep ? T(v, 'Reparatur:', 'Repair:') : T(v, 'Reparatur ausgeschaltet', 'Repair switched off'), p.x + 12, sy + 5, { size: 12.5, color: v.th.muted });
+  const numbered = STEPS.every((s, i) => fit(v, `${i + 1}. ${loc(v, s)}`, 12.5, sw - 6) > 11);
   STEPS.forEach((s, i) => {
     const z = { x: p.x + 10 + i * (sw + 4), y: sy + 15, w: sw, h: 26 };
     const on = rep && (step === i + 1 || (v.still && glued > 0));
@@ -170,9 +171,8 @@ export function drawUv(v: PanelView, r: Rect, dosis: number, lsf: number, rep: b
     g.strokeStyle = on ? v.th.series[5]! : withAlpha(v.th.text, 0.15);
     g.lineWidth = on ? 2 : 1;
     g.stroke();
-    const t = `${i + 1}. ${loc(v, s)}`;
-    const size = fit(v, t, 12.5, z.w - 6);
-    label(v, size <= 11 ? loc(v, s) : t, z.x + z.w / 2, z.y + z.h / 2, { size: fit(v, loc(v, s), size, z.w - 4), align: 'center' });
+    const t = numbered ? `${i + 1}. ${loc(v, s)}` : loc(v, s);
+    label(v, t, z.x + z.w / 2, z.y + z.h / 2, { size: fit(v, t, 12.5, z.w - 6), align: 'center' });
   });
 
   const max = Math.max(20, Math.ceil(damage(1, dosis, 1, false) / 20) * 20);
@@ -182,7 +182,7 @@ export function drawUv(v: PanelView, r: Rect, dosis: number, lsf: number, rep: b
     curve(v, ax, T_END, (t) => damage(t, dosis, lsf, rep), v.th.series[1]!, { fill: true });
     if (rep) curve(v, ax, T_END, (t) => damage(t, dosis, lsf, false), v.th.muted, { dash: [5, 5], width: 1.8 });
     if (lsf > 1) curve(v, ax, T_END, (t) => damage(t, dosis, 1, rep), v.th.series[3]!, { dash: [2, 4], width: 2 });
-    if (rep) label(v, T(v, 'ohne Reparatur', 'without repair'), ax.right - 2, ax.Y(damage(12, dosis, lsf, false)) - 9, { size: 11.5, align: 'right', color: v.th.muted, halo: true });
+    if (rep && ax.bottom - ax.Y(damage(12, dosis, lsf, false)) > 18) label(v, T(v, 'ohne Reparatur', 'without repair'), ax.right - 2, ax.Y(damage(12, dosis, lsf, false)) - 9, { size: 11.5, align: 'right', color: v.th.muted, halo: true });
     if (lsf > 1) label(v, T(v, 'ohne Schutz', 'no protection'), ax.X(3), ax.Y(damage(3, dosis, 1, rep)) - 9, { size: 11.5, color: v.th.series[3], halo: true });
   }
   handle(v, ax, std, v.hide ? null : n, v.th.series[1]!);
@@ -246,9 +246,8 @@ export function drawSickle(v: PanelView, r: Rect, ort: Place, gen: number, set: 
     label(v, v.hide ? T(v, 'Anteil ?', 'share ?') : pc, tx, mid + 18, { size: fit(v, pc, 12.5, tw), color: v.th.muted });
   });
 
-  card(v, q, acc);
-  chips(v, { x: q.x + 10, y: q.y + 10, w: q.w - 20, h: 30 }, [['mit', PLACE_NAME.mit], ['ohne', PLACE_NAME.ohne]], ort, 'ort', acc);
-  const ch: Rect = { x: q.x, y: q.y + 44, w: q.w, h: q.h - 44 - 4 };
+  chips(v, { x: q.x, y: q.y, w: q.w, h: 32 }, [['mit', PLACE_NAME.mit], ['ohne', PLACE_NAME.ohne]], ort, 'ort', acc);
+  const ch: Rect = { x: q.x, y: q.y + 40, w: q.w, h: q.h - 40 };
   const ax = chart(v, ch, { title: T(v, `Generation ${Math.round(gen)}`, `Generation ${Math.round(gen)}`), accent: acc, x1: GENS, y1: 20, xTicks: [0, 25, 50, 75, 100], yTicks: [0, 5, 10, 15, 20], xLabel: 'Generation', yLabel: T(v, 'Anteil Sichelallel (%)', 'share of sickle allele (%)'), extraTop: 20 });
   legend(
     v,
@@ -263,7 +262,10 @@ export function drawSickle(v: PanelView, r: Rect, ort: Place, gen: number, set: 
   if (v.hide) veil(v, { x: ax.left + 6, y: ax.top + 4, w: ax.right - ax.left - 12, h: ax.bottom - ax.top - 8 }, T(v, 'Skizziere beide Linien', 'Sketch both lines'));
   else
     (['mit', 'ohne'] as const).forEach((k, i) =>
-      curve(v, ax, GENS, (t) => lines[k][Math.round(t)]! * 100, v.th.series[i === 0 ? 1 : 0]!, { width: k === ort ? 3.2 : 1.8, dash: k === 'ohne' ? [6, 4] : [] }),
+      curve(v, ax, GENS, (t) => {
+        const n = Math.min(GENS - 1, Math.floor(t));
+        return (lines[k][n]! + (lines[k][n + 1]! - lines[k][n]!) * (t - n)) * 100;
+      }, v.th.series[i === 0 ? 1 : 0]!, { width: k === ort ? 3.2 : 1.8, dash: k === 'ohne' ? [6, 4] : [] }),
     );
   handle(v, ax, gen, v.hide ? null : qq * 100, v.th.series[ort === 'mit' ? 1 : 0]!);
   v.grab('gen', { x: ax.left - 8, y: ax.top - 8, w: ax.right - ax.left + 16, h: ax.bottom - ax.top + 26 }, (px) => set({ gen: Math.max(0, Math.min(GENS, ax.invX(px))) }));

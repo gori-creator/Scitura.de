@@ -27,7 +27,7 @@ const IMAGES = ['gartenerdbeere', 'walderdbeere', 'kulturbanane', 'wildbanane', 
  */
 export default defineSimulation({
   id: 'mutation',
-  layout: { aspect: 1.55, aspectNarrow: 0.54 },
+  layout: { aspect: 1.55, aspectNarrow: 0.5 },
   animated: true,
   animatedIf: (v) => v.mode === 'uv' || v.mode === 'chrom',
   images: Object.fromEntries(IMAGES.map((k) => [k, `${k}.webp`])),

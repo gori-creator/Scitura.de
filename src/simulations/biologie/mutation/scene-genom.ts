@@ -65,7 +65,7 @@ export function drawGenome(v: PanelView, r: Rect, bsp: Plant, form: 'wild' | 'ku
       label(v, T(v, `${sets} Sätze zu je ${G.x}`, `${sets} sets of ${G.x}`), box.x + box.w / 2, box.y + box.h - 10, { size: fit(v, T(v, `${sets} Sätze zu je ${G.x}`, `${sets} sets of ${G.x}`), 12.5, box.w - 10), align: 'center', color: v.th.muted });
     }
   });
-  scaleBar(v, x + 10, top + 32 + imgH + 2, px * (bsp === 'banane' ? 5 : 1), `${bsp === 'banane' ? 5 : 1} cm`);
+  scaleBar(v, x + 10, top + 42, px * (bsp === 'banane' ? 5 : 1), `${bsp === 'banane' ? 5 : 1} cm`);
 
   // Keimzellen: eine Sorte von Chromosomen auf zwei Zellen verteilen
   const box: Rect = { x, y: top + h + f.gap, w: W, h: meiH };
@@ -108,8 +108,8 @@ export function drawGenome(v: PanelView, r: Rect, bsp: Plant, form: 'wild' | 'ku
         : T(v, `${sets} Sätze: gleich verteilt (${parts[0]} und ${parts[1]}). Die Pflanze bildet Samen (die gelben Nüsschen).`, `${sets} sets: split evenly (${parts[0]} and ${parts[1]}). The plant forms seeds (the yellow nutlets).`)
       : T(
           v,
-          `3 Sätze: nicht gleich teilbar. Bei ${G.x} Sorten bekommen im Modell nur etwa 1 von ${Math.round(1 / balancedShare(G.x))} Zellen von jeder gleich viele. Kaum Samen.`,
-          `3 sets: no even split. With ${G.x} kinds, in the model only about 1 in ${Math.round(1 / balancedShare(G.x))} cells gets the same number of each. Hardly any seeds.`,
+          `3 Sätze: nicht gleich teilbar. Bei ${G.x} Sorten hat im Modell nur etwa 1 von ${Math.round(1 / balancedShare(G.x))} Keimzellen von jeder Sorte gleich viele. Kaum Samen.`,
+          `3 sets: no even split. With ${G.x} kinds, in the model only about 1 in ${Math.round(1 / balancedShare(G.x))} gametes has the same number of every kind. Hardly any seeds.`,
         );
   paragraph(v, text, textX, textY, tw, { size: 13.5, maxH: box.y + box.h - textY - 6 });
 }
@@ -219,7 +219,11 @@ export function drawModi(v: PanelView, r: Rect, which: Case, guess: string, zr: 
       if (which === 'braeune') arm(v, cx(z) - size * 0.46, base - size * 0.12, size * 0.92, 0.35, i);
       else if (which === 'muskeln') {
         arm(v, cx(z) - size * 0.46, base - size * 0.18, size * 0.92, i, 0.25, false);
-        if (i === 1) art(v, 'hantel', cx(z) + size * 0.3, base + 2, Math.min(size * 0.22, 46));
+        // Hantel in der Faust
+        if (i === 1) {
+          const d = Math.min(size * 0.26, 56);
+          art(v, 'hantel', cx(z) + size * 0.31, base - size * 0.81 + d / 2, d);
+        }
       } else if (which === 'albino') rabbit(v, cx(z) + size * 0.02, base, size * 0.92, i === 1);
       else hydrangea(v, cx(z), base, size, i === 1);
       plate(v, { x: z.x + 6, y: z.y + z.h - 27, w: z.w - 12, h: 23 }, loc(v, names[i]!), acc, 13);

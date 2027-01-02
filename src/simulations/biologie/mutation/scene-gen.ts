@@ -38,12 +38,12 @@ export function drawGene(v: PanelView, r: Rect, art: Kind, pos: number, b: DnaBa
   const rows = 9 / perRow;
   const oldC = codons(GENE);
   const newC = codons(res.dna);
-  const head = f.narrow ? 0 : 58;
+  const head = f.narrow ? 46 : 58;
   const rowH = (main.h - 12) / rows;
   const cw = (main.w - 20 - head) / perRow;
   const bw = Math.min(cw / 3.25, 30);
   const bh = Math.max(15, Math.min(bw * 1.1, rowH * (f.narrow ? 0.18 : 0.14)));
-  const rad = Math.max(10, Math.min(cw * 0.22, rowH * 0.15, 22));
+  const rad = Math.max(10, Math.min(cw * 0.22, rowH * (f.narrow ? 0.12 : 0.15), 22));
   const index = Math.min(GENE.length - 1, pos - 1);
   const stopColor = v.th.series[1]!;
   const aaColor = v.th.series[5]!;
@@ -57,16 +57,16 @@ export function drawGene(v: PanelView, r: Rect, art: Kind, pos: number, b: DnaBa
     const yb = ya + bh + 2 + rad;
     const yc = yb + rad + gapY * 2;
     const yd = yc + bh + 2 + rad;
-    if (head) {
-      label(v, T(v, 'vorher', 'before'), main.x + 12, ya + bh / 2, { size: 13, weight: 650 });
-      label(v, T(v, 'nachher', 'after'), main.x + 12, yc + bh / 2, { size: 13, weight: 650 });
-    } else if (row === 0) {
-      label(v, T(v, 'vorher', 'before'), main.x + 10, ya - 2, { size: 11, color: v.th.muted });
-      label(v, T(v, 'nachher', 'after'), main.x + 10, yc - 7, { size: 11, color: v.th.muted });
+    const small = f.narrow ? 11 : 13;
+    label(v, T(v, 'vorher', 'before'), main.x + (f.narrow ? 6 : 12), ya + bh / 2, { size: small, weight: 650 });
+    label(v, T(v, 'nachher', 'after'), main.x + (f.narrow ? 6 : 12), yc + bh / 2, { size: small, weight: 650 });
+    if (row > 0) {
+      g.fillStyle = withAlpha(v.th.text, 0.1);
+      g.fillRect(main.x + 10, y0 - 1, main.w - 20, 1);
     }
     for (let i = 0; i < perRow; i++) {
       const c = row * perRow + i;
-      const left = main.x + 10 + head + i * cw;
+      const left = main.x + 10 + head + i * cw - (f.narrow ? 4 : 0);
       const cx = left + cw / 2;
       const bx = (k: number) => cx + (k - 1) * (bw + 1) - bw / 2;
       // Klammer um das Codon
@@ -170,15 +170,16 @@ export function drawChrom(v: PanelView, r: Rect, typ: ChromType, schritt: number
     }
   }
   const stepH = f.narrow ? 70 : 38;
-  const textH = f.narrow ? 150 : 104;
+  const textH = f.narrow ? 112 : 92;
   const stage: Rect = { x, y, w: W, h: r.y + r.h - f.pad - textH - stepH - 2 * f.gap - y };
   card(v, stage, acc);
   cardTitle(v, stage, v.hide ? T(v, 'Was passiert mit dem Chromosom?', 'What happens to the chromosome?') : loc(v, CHROM[typ].name), acc);
   const p = places(typ);
   const unit = (stage.w - 24) / 10;
-  const sh = Math.max(18, Math.min(unit * 1.05, stage.h * 0.16, 52));
+  const sh = Math.max(18, Math.min(unit * (f.narrow ? 2 : 1.4), stage.h * 0.22, 72));
   const laneH = Math.max(sh + 8, (stage.h - 70) / 3.4);
-  const mid = stage.y + 40 + (stage.h - 40) * 0.5 - (typ === 'verlagerung' ? laneH * 0.35 : 0);
+  // unter dem Vergleichsstreifen muss Platz für das angehobene Stück bleiben
+  const mid = Math.max(stage.y + 86 + laneH + sh / 2, stage.y + 40 + (stage.h - 40) * 0.5 - (typ === 'verlagerung' ? laneH * 0.35 : 0));
   const s = Math.max(0, Math.min(3, shown));
   const i0 = Math.min(2, Math.floor(s));
   const t = s - i0;
@@ -190,14 +191,19 @@ export function drawChrom(v: PanelView, r: Rect, typ: ChromType, schritt: number
     g.save();
     g.globalAlpha = alpha;
     const gr = g.createLinearGradient(0, py - sh / 2, 0, py + sh / 2);
-    gr.addColorStop(0, withAlpha('#ffffff', 1));
-    gr.addColorStop(0.28, color);
+    gr.addColorStop(0, color);
+    gr.addColorStop(0.24, '#ffffff');
+    gr.addColorStop(0.42, color);
     gr.addColorStop(1, color);
-    g.fillStyle = gr;
+    g.fillStyle = color;
     roundRect(g, px + 1, py - sh / 2, unit - 2, sh, sh * 0.28);
     g.shadowColor = 'rgba(0,0,0,0.25)';
     g.shadowBlur = 5;
     g.shadowOffsetY = 2;
+    g.fill();
+    g.shadowColor = 'transparent';
+    g.globalAlpha = alpha * 0.35;
+    g.fillStyle = gr;
     g.fill();
     g.restore();
     g.save();
@@ -209,8 +215,8 @@ export function drawChrom(v: PanelView, r: Rect, typ: ChromType, schritt: number
   const ghostY = stage.y + 40;
   if (s > 0.05 && stage.h > 150) {
     label(v, T(v, 'vorher', 'before'), stage.x + 14, ghostY + 2, { size: 11.5, color: v.th.muted });
-    const gl = stage.x + 12 + unit;
-    const gw = unit * 8;
+    const gl = stage.x + Math.max(64, 12 + unit);
+    const gw = Math.min(unit * 8, stage.x + stage.w - 12 - gl);
     const gh = Math.max(9, sh * 0.35);
     SEGMENTS.forEach((sg, i) => {
       g.save();
@@ -227,13 +233,14 @@ export function drawChrom(v: PanelView, r: Rect, typ: ChromType, schritt: number
     const b = list[i0 + 1]!;
     const alpha = a.a + (b.a - a.a) * e;
     if (alpha <= 0.01) return;
-    const xx = a.x + (b.x - a.x) * e;
     const lane = a.lane + (b.lane - a.lane) * e;
     const name = id[0]!;
     const other = OTHER.indexOf(name);
     const color = other >= 0 ? mixGray(v, other) : v.th.series[SEG_COLORS[SEGMENTS.indexOf(name)]!]!;
-    const lx = other >= 0 ? stage.x + 12 + unit * 1.5 : left;
-    cell(lx + xx * unit, mid + lane * laneH, name, color, alpha);
+    // zweites Chromosom: fester Anfang, auch für das angehängte Stück
+    const second = stage.x + 12 + unit * 1.5;
+    const px = (q: Place) => (other >= 0 || q.lane === 1 ? second : left) + q.x * unit;
+    cell(px(a) + (px(b) - px(a)) * e, mid + lane * laneH, name, color, alpha);
   });
   // Bruchstellen
   if (s > 0.4 && s < 2.6) {
