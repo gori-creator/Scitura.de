@@ -297,6 +297,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.2.3",
               title: L("Allergie", "Allergy"),
               summary: L("Ablauf allergischer Reaktionen, Umgang im Alltag und Notfallmaßnahmen.", "How allergic reactions happen, everyday management and emergency measures."),
+              simulations: ["allergien"],
             },
           ],
         },
