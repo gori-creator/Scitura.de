@@ -228,7 +228,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Ö.2",
               title: L("Stockwerke und Gefährdung", "Forest layers and threats"),
               summary: L("Lebewesen im Mischwald, Stockwerke und Bedrohung des Waldes.", "Organisms in mixed forest, its layers and threats to it."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "wald"],
             },
           ],
         },
@@ -379,6 +379,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "I.1",
               title: L("Bakterien und Viren", "Bacteria and viruses"),
               summary: L("Krankheitserreger und Wirkung von Antibiotika.", "Pathogens and the effect of antibiotics."),
+              simulations: ["bakterien-viren"],
             },
             {
               code: "I.2",

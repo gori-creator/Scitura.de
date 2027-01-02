@@ -343,6 +343,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
+          // Nr. 48
+          {
+            id: 'bakterien-viren',
+            status: 'ready',
+            slug: L('bakterien-und-viren', 'bacteria-and-viruses'),
+            title: L('Bakterien und Viren', 'Bacteria and viruses'),
+            summary: L(
+              'Vergleiche Bau und Größe von Bakterium und Virus, lass Bakterien wachsen, verfolge die Vermehrung eines Virus und verschiebe die Anteile mit einem Antibiotikum. Mit Ausbreitung, nützlichen Bakterien und Aufgaben.',
+              'Compare the structure and size of a bacterium and a virus, let bacteria grow, follow how a virus replicates and watch the shares shift under an antibiotic. With spread of infections, useful bacteria and tasks.',
+            ),
+            grades: [7, 10],
+            keywords: L(
+              ['Bakterien', 'Viren', 'Bakterium', 'Virus', 'Zellwand', 'Plasmid', 'Kapsid', 'Zellteilung', 'Verdopplungszeit', 'Wachstumskurve', 'exponentielles Wachstum', 'Wirtszelle', 'Virusvermehrung', 'Antibiotikum', 'Antibiotika', 'Resistenz', 'Selektion', 'Ansteckung', 'R-Wert', 'Reproduktionszahl', 'Herdenschutz', 'Infektionskrankheiten', 'Mikroorganismen', 'Milchsäurebakterien', 'Darmbakterien', 'Knöllchenbakterien', 'Karies', 'Salmonellen'],
+              ['bacteria', 'viruses', 'bacterium', 'virus', 'cell wall', 'plasmid', 'capsid', 'cell division', 'doubling time', 'growth curve', 'exponential growth', 'host cell', 'virus replication', 'antibiotic', 'antibiotics', 'resistance', 'selection', 'infection', 'R value', 'reproduction number', 'herd immunity', 'infectious diseases', 'microorganisms', 'lactic acid bacteria', 'gut bacteria', 'rhizobia', 'tooth decay', 'Salmonella'],
+            ),
+          },
           // Nr. 17
           {
             id: 'immunsystem',
@@ -808,6 +824,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('oekosystem', L('Ökosystem', 'Ecosystem'), [
+          // Nr. 55
+          {
+            id: 'wald',
+            status: 'ready',
+            slug: L('wald-im-jahr', 'forest-through-the-year'),
+            title: L('Der Wald im Jahr', 'The forest through the year'),
+            summary: L(
+              'Ordne Tiere und Pflanzen in die Stockwerke ein, drehe das Jahr und miss das Licht am Boden, sieh zu, wie Laub zu Erde wird, verbinde Baum und Pilz und setze Borkenkäfer in Forst oder Mischwald aus. Mit Aufgaben.',
+              'Place animals and plants in the layers, move through the year and measure the light on the ground, watch leaves become soil, connect tree and fungus and release bark beetles in a plantation or a mixed forest. With tasks.',
+            ),
+            grades: [5, 8],
+            keywords: L(
+              ['Wald', 'Ökosystem Wald', 'Stockwerke', 'Baumschicht', 'Strauchschicht', 'Krautschicht', 'Moosschicht', 'Wurzelschicht', 'Frühblüher', 'Buschwindröschen', 'Laubwald', 'Buche', 'Fichte', 'Laubstreu', 'Zersetzung', 'Humus', 'Destruenten', 'Bodentiere', 'Regenwurm', 'Totholz', 'Mykorrhiza', 'Symbiose', 'Steinpilz', 'Borkenkäfer', 'Monokultur', 'Mischwald', 'Forst'],
+              ['forest', 'forest ecosystem', 'layers', 'tree layer', 'shrub layer', 'herb layer', 'moss layer', 'root layer', 'spring flowers', 'wood anemone', 'deciduous forest', 'beech', 'spruce', 'leaf litter', 'decomposition', 'humus', 'decomposers', 'soil animals', 'earthworm', 'dead wood', 'mycorrhiza', 'symbiosis', 'penny bun', 'bark beetle', 'monoculture', 'mixed forest', 'plantation'],
+            ),
+          },
           // Nr. 22
           {
             id: 'nahrungsnetz',

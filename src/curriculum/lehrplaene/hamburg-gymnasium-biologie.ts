@@ -138,7 +138,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.1.2",
               title: L("Struktur und Dynamik eines Ökosystems", "Structure and dynamics of an ecosystem"),
               summary: L("Wechselbeziehungen, Trophiestufen, Energiefluss und Umweltfaktoren an einem schulnahen Ökosystem.", "Interactions, trophic levels, energy flow and environmental factors in an ecosystem near the school."),
-              simulations: ["nahrungsnetz", "oekologische-nische"],
+              simulations: ["nahrungsnetz", "oekologische-nische", "wald"],
             },
             {
               code: "2.1.3",
@@ -157,7 +157,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "3.1.1",
               title: L("Immunsystem und Infektionskrankheiten", "Immune system and infectious diseases"),
               summary: L("Bakterien und Viren, Ausbreitung von Infektionen, Antigen-Antikörper-Reaktion, Impfungen; Schutz vor Geschlechtskrankheiten und Verhütung.", "Bacteria and viruses, spread of infections, antigen-antibody reaction, vaccination; protection against sexually transmitted diseases and contraception."),
-              simulations: ["immunsystem"],
+              simulations: ["immunsystem", "bakterien-viren"],
             },
             {
               code: "3.1.2",

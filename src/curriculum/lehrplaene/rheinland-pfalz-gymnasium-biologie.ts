@@ -125,7 +125,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF5",
           title: L("Themenfeld 5: Ökosysteme im Wandel", "Topic field 5: changing ecosystems"),
           summary: L("Umweltfaktoren, Trophiestufen, Stoffkreisläufe, Nachhaltigkeit und Eingriffe des Menschen.", "Environmental factors, trophic levels, matter cycles, sustainability and human impact."),
-          simulations: ["nahrungsnetz", "oekologische-nische", "biodiversitaet", "klimawandel-lebewesen"],
+          simulations: ["nahrungsnetz", "oekologische-nische", "biodiversitaet", "klimawandel-lebewesen", "wald"],
         },
         {
           code: "TF6",
@@ -149,7 +149,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF9",
           title: L("Themenfeld 9: Krankheitserreger erkennen und abwehren", "Topic field 9: recognising and fighting pathogens"),
           summary: L("Erregertypen, Immunreaktion, Impfung, Antibiotika und Resistenz.", "Types of pathogens, immune response, vaccination, antibiotics and resistance."),
-          simulations: ["immunsystem"],
+          simulations: ["immunsystem", "bakterien-viren"],
         },
         {
           code: "TF10",

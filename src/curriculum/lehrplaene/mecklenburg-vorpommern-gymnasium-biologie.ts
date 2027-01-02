@@ -120,6 +120,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.2.1",
               title: L("Aufbau und Schutz des Waldes", "Structure and protection of forests"),
               summary: L("Waldarten, Stockwerke und ihre Bewohner, Monokultur und Waldumbau.", "Forest types, layers and their inhabitants, monocultures and forest conversion."),
+              simulations: ["wald"],
             },
             {
               code: "6.2.2",
@@ -290,6 +291,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.2.2",
               title: L("Bakterien und Viren", "Bacteria and viruses"),
               summary: L("Bau und Lebensweise von Bakterien, Antibiotika und Resistenzen, Bau und Vermehrung von Viren.", "Structure and life of bacteria, antibiotics and resistance, structure and replication of viruses."),
+              simulations: ["bakterien-viren"],
             },
             {
               code: "8.2.3",

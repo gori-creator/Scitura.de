@@ -141,6 +141,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "7.3.1",
               title: L("Lebensraum und Arten erkunden", "Exploring habitat and species"),
               summary: L("Aufbau von Wald oder Gewässer, typische Arten, Exkursion und Überblick über die Reiche.", "Structure of forest or water body, typical species, field trip and overview of the kingdoms."),
+              simulations: ["wald"],
             },
             {
               code: "7.3.2",
@@ -246,7 +247,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "KC.3",
               title: L("Regulation, Hormone und Stoffkreisläufe", "Regulation, hormones and matter cycles"),
               summary: L("Regelkreise, Hormone als Botenstoffe, globale Kreisläufe wie der Kohlenstoffkreislauf und Bakterien und Viren.", "Control loops, hormones as messengers, global cycles such as the carbon cycle, bacteria and viruses."),
-              simulations: ["blutzucker", "nahrungsnetz", "stress-hormone"],
+              simulations: ["blutzucker", "nahrungsnetz", "stress-hormone", "bakterien-viren"],
             },
           ],
         },

@@ -197,7 +197,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1",
               title: L("Gliederung eines Ökosystems und Umweltfaktoren", "Structure of an ecosystem and environmental factors"),
               summary: L("Belebte und unbelebte Faktoren, Konkurrenz, Symbiose und Parasitismus; Arten bestimmen und im Gelände untersuchen.", "Living and non-living factors, competition, symbiosis and parasitism; identifying species and fieldwork."),
-              simulations: ["oekologische-nische", "bestimmen"],
+              simulations: ["oekologische-nische", "bestimmen", "wald"],
             },
             {
               code: "3.2.2",
@@ -298,6 +298,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.5.1",
               title: L("Bakterien, Viren und Infektionskrankheiten", "Bacteria, viruses and infectious diseases"),
               summary: L("Merkmale von Bakterien, Bau und Vermehrung von Viren, Antibiotika und Beispiele für Infektionen.", "Features of bacteria, structure and reproduction of viruses, antibiotics and examples of infections."),
+              simulations: ["bakterien-viren"],
             },
             {
               code: "3.5.2",
