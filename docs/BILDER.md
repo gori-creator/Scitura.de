@@ -9495,6 +9495,23 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos 
 | `wald` | `waldkauz` | `src/assets/sims/wald/waldkauz.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `src/assets/vorschau/gentechnik-nutzen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-D |
 
+## Biologie: Allergien (`allergien`, 02.01.2027)
+
+Lieferfotos aus `incoming/allergien/` und Kopien vorhandener Bilder. Mastzelle, Antikörper, Hautfelder und Personen sind gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik; Prompt |
+|---|---|---|---|---|---|
+| `allergien` | `hazel` | `src/assets/sims/allergien/haselkaetzchen.webp` (aus `src/assets/sims/bluetenpflanzen`) | 512 × 640, transparent | Pollenkalender, Aufgaben | gezeichnete Kätzchen; Prompt beim ersten Eintrag (`bluetenpflanzen`) |
+| `allergien` | `birch` | `src/assets/sims/allergien/birkenkaetzchen.webp` (aus `incoming/allergien`) | 384 × 384, transparent | Pollenkalender, Testfeld Birke, Aufgaben | gezeichnete Kätzchen; Prompt: Paket P58-G |
+| `allergien` | `pollen` | `src/assets/sims/allergien/pollen-rem.webp` (aus `incoming/allergien`) | 512 × 384 | Erster und weiterer Kontakt (verschiedene Arten, nicht als Birke beschriftet), Aufgaben | gezeichnete Körner; Prompt: Paket P59-D |
+| `allergien` | `mite` | `src/assets/sims/allergien/hausstaubmilbe-rem.webp` (aus `incoming/allergien`) | 512 × 384 | Testfeld Milbe, Aufgaben | gezeichnete Milbe; Prompt: Paket P59-D |
+| `allergien` | `peanut` | `src/assets/sims/allergien/erdnuesse.webp` (aus `incoming/allergien`) | 384 × 384, transparent | Testfeld Erdnuss, Notfall: Auslöser, Aufgaben | gezeichnete Nüsse; Prompt: Paket P58-B |
+| `allergien` | `nuts` | `src/assets/sims/allergien/nuesse.webp` (aus `src/assets/sims/naehrstoffe`) | 384 × 384, transparent | Testfeld Walnuss, Notfall: Auslöser, Aufgaben | gezeichnete Kugeln; Prompt beim ersten Eintrag (`naehrstoffe`) |
+| `allergien` | `cat` | `src/assets/sims/allergien/katze.webp` (aus `src/assets/sims/haustiere`) | 384 × 384, transparent | Testfeld Katze | gezeichneter Katzenkopf; Prompt beim ersten Eintrag (`haustiere`) |
+| `allergien` | `wasp` | `src/assets/sims/allergien/wespe.webp` (aus `incoming/allergien`) | 384 × 384, transparent | Notfall: Bild und Auslöser, Aufgaben | gezeichnete Wespe; Prompt: Paket P54-A |
+| `allergien` | `pen` | `src/assets/sims/allergien/notfall-pen.webp` (aus `incoming/allergien`) | 512 × 384, transparent | Notfall: Pen am Oberschenkel, Aufgaben | gezeichneter Pen; Prompt: Paket P58-B |
+| `allergien` | `spray` | `src/assets/sims/allergien/nasenspray.webp` (aus `incoming/allergien`) | 384 × 384, transparent | An der Mastzelle: Beispiel ohne Empfehlung, Aufgaben | gezeichnete Flasche; Prompt: Paket P58-B |
+| `allergien` | `src/assets/vorschau/allergien.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-C |
 ## Biologie: Bach und See (`gewaesser`, 02.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder aus `incoming/gewaesser` stammen aus den Bilderpaketen (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 242.

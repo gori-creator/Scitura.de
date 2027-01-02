@@ -375,6 +375,22 @@ export const biologie: Subject = {
               ['immune system', 'vaccination', 'antigen', 'antibody', 'lock and key', 'phagocyte', 'T helper cell', 'T killer cell', 'B cell', 'plasma cell', 'memory cell', 'lymphocyte', 'innate immunity', 'adaptive immunity', 'clonal selection', 'primary response', 'secondary response', 'active immunisation', 'passive immunisation', 'herd immunity', 'antibiotics'],
             ),
           },
+          // Nr. 64
+          {
+            id: 'allergien',
+            status: 'ready',
+            slug: L('allergien', 'allergies'),
+            title: L('Allergien', 'Allergies'),
+            summary: L(
+              'Warum reagiert die Abwehr auf Pollen? Mit erstem und weiterem Kontakt, Mastzelle und Histamin, Pollenkalender, gezeichnetem Hauttest, Notfall mit 112 und Aufgaben.',
+              'Why does the immune system react to pollen? With first and later contact, mast cell and histamine, pollen calendar, drawn skin test, emergency with 112 and tasks.',
+            ),
+            grades: [8, 9],
+            keywords: L(
+              ['Allergie', 'Allergen', 'Heuschnupfen', 'IgE', 'Mastzelle', 'Histamin', 'Sensibilisierung', 'Pollen', 'Pollenkalender', 'Hausstaubmilbe', 'Hauttest', 'Prick-Test', 'Unverträglichkeit', 'anaphylaktischer Schock', 'Notfall-Pen', 'Notruf 112'],
+              ['allergy', 'allergen', 'hay fever', 'IgE', 'mast cell', 'histamine', 'sensitisation', 'pollen', 'pollen calendar', 'house dust mite', 'skin prick test', 'intolerance', 'anaphylactic shock', 'emergency pen', 'call 112'],
+            ),
+          },
         ]),
         topic('hormone', L('Hormone', 'Hormones'), [
           // Nr. 37

@@ -304,7 +304,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.5.2",
               title: L("Immunsystem und Immunisierung", "Immune system and immunisation"),
               summary: L("Unspezifische und spezifische Abwehr, Antigen und Antikörper, aktive und passive Impfung, Allergien.", "Innate and adaptive defence, antigen and antibody, active and passive immunisation, allergies."),
-              simulations: ["immunsystem"],
+              simulations: ["immunsystem", "allergien"],
             },
           ],
         },
