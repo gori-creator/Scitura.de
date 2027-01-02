@@ -1,6 +1,6 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import { L, type Lang, type View } from './common';
-import { plain } from './math';
+import { UNITS, L, type Lang, type View } from './common';
+import { plain } from '../../../sim-core/math-board';
 import { RULER_STEPS, WINDOWS, type CoastId, type WindowId } from './model';
 import { PRESETS } from './presets';
 import { coastMessage, coastResult, COAST_NAMES, drawCoast, type CoastState } from './scene-coast';
@@ -369,6 +369,7 @@ export default defineSimulation({
           hit: (id, r, label) => hits.push({ id, r, label }),
           pick: (r, set) => picks.push({ r, set }),
           compact: narrow,
+          units: UNITS,
           veiled: veiled(),
           image: (k) => ctx.images.get(k) ?? null,
         };

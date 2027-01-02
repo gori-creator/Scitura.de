@@ -5,9 +5,8 @@
  */
 import type { Rect } from '../../../sim-core';
 import { areas, column, footer, legend, titleRow, veilCard, type Key, type Message, type View } from './common';
-import { drawChart, sample, sampleLog, niceStep } from './chart';
+import { drawChart, drawTable, niceStep, sample, sampleLog, tableHeight } from '../../../sim-core/math-board';
 import { B_LIST, grenzeValue, GRENZEN, round, TABLE_B, type GrenzeId } from './model';
-import { drawTable, tableHeight } from './table';
 import { drawTiles, type ImageKey } from './tiles';
 
 export interface LimitState {

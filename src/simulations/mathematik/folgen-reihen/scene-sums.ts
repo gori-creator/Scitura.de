@@ -5,7 +5,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { areas, fitSize, footer, formulaBox, formulaHeight, legend, panel, stack, text, titleRow, veilCard, type Message, type View } from './common';
 import { arithSum, arithTerm, geomSum, geomTerm, oddSum, qRatio, round, value, type QId } from './model';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles, type ImageKey } from './tiles';
 import { qMath, par } from './scene-compare';
 

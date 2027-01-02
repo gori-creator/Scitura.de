@@ -1,6 +1,6 @@
 import { defineSimulation, Plot, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import { eqs, L, type Lang, type View } from './common';
-import { plain } from './math';
+import { UNITS, eqs, L, type Lang, type View } from './common';
+import { plain } from '../../../sim-core/math-board';
 import { DIRECTIONS, halves, type Circle, type Pt } from './model';
 import type { Plane } from './plane';
 import { PRESETS } from './presets';
@@ -354,6 +354,7 @@ export default defineSimulation({
           say,
           hit: (id, r, label) => hits.push({ id, r, label }),
           compact: narrow,
+          units: UNITS,
           veiled: veiled(),
           image: (k) => ctx.images.get(k) ?? null,
         };

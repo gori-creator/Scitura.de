@@ -4,7 +4,7 @@ import { areas, footer, formulaBox, formulaHeight, legend, stack, titleRow, type
 import { drawChart, niceStep, type Pt, type Series } from './chart';
 import { diamond, dot, thin } from './scene-lv';
 import { lotkaVolterra, lvEquilibrium, lvParams, lvRate, type LvParams, type Orbit } from './model';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 
 export interface FieldState {

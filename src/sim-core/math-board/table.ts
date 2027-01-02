@@ -1,5 +1,5 @@
 /** Wertetabelle auf der Zeichenfläche (Zahlen rechtsbündig, Zeilen mit Brüchen höher). */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { roundRect, withAlpha, type Rect } from '../index';
 import { fitSize, text, type View } from './common';
 
 export interface TableSpec {
@@ -15,10 +15,10 @@ export interface TableSpec {
 }
 
 export const ROW_H = 19;
-/** Zusätzliche Höhe einer Zeile mit Bruch oder Summenzeichen. */
+/** Zusätzliche Höhe einer Zeile mit Bruch, Integral oder Summenzeichen. */
 export const TALL = 13;
 export const tableHeight = (rows: number, tall = 0): number => (rows + 1) * ROW_H + 6 + tall * TALL;
-const isTall = (cells: readonly string[]): boolean => cells.some((s) => /\\[fs]\{/.test(s));
+const isTall = (cells: readonly string[]): boolean => cells.some((s) => /\\[fis]\{/.test(s));
 
 /** Zeigt die Zeilen, die in die Höhe passen; bei mehr Zeilen die ersten, „⋮“ und die letzten. Die Zeile `active` bleibt immer sichtbar. */
 export function visibleRows(total: number, height: number, active?: number): number[] {

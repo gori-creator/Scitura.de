@@ -3,7 +3,7 @@
  * und Säulen; wahlweise logarithmische Achsen. Beschriftet wird an den Achsen
  * (Legende separat), damit keine Schrift auf den Linien liegt.
  */
-import { withAlpha, type Rect } from '../../../sim-core';
+import { withAlpha, type Rect } from '../index';
 import { measure, text, type View } from './common';
 
 export type Pt = readonly [number, number];
@@ -36,8 +36,14 @@ export interface ChartSpec {
   xLabel: string;
   yLabel: string;
   logX?: boolean;
+  /** Platz über dem Diagramm für den Achsennamen (px) */
+  head?: number;
+  /** Logarithmische y-Achse (Zehnerpotenzen) */
+  logY?: boolean;
   series: readonly Series[];
   fills?: readonly Fill[];
+  /** Waagerechte Streifen (ε-Umgebung) */
+  bands?: readonly { y0: number; y1: number; color: string }[];
   bars?: readonly Bar[];
   /** Waagerechte Linien */
   hlines?: readonly { y: number; color: string }[];
@@ -82,14 +88,18 @@ export function ticks(min: number, max: number, log: boolean, count: number): nu
 export function drawChart(v: View, r: Rect, c: ChartSpec): Scale {
   const g = v.g;
   const lx = c.logX ?? false;
-  const yt = ticks(c.y[0], c.y[1], false, Math.max(2, Math.round((r.h - 57) / 34)));
-  const left = Math.max(30, ...yt.map((t) => measure(v, v.fmt.num(t, 4), 11.5) + 10));
-  const plot: Rect = { x: r.x + left, y: r.y + 23, w: r.w - left - 10, h: Math.max(20, r.h - 23 - 34) };
+  const head = c.head ?? 23;
+  const ly = c.logY ?? false;
+  const yt = ticks(c.y[0], c.y[1], ly, Math.max(2, Math.round((r.h - 57) / 34)));
+  const yLab = (t: number) => (ly ? pow10(Math.round(Math.log10(t))) : v.fmt.num(t, 4));
+  const left = Math.max(30, ...yt.map((t) => measure(v, yLab(t), 11.5) + 10));
+  const plot: Rect = { x: r.x + left, y: r.y + head, w: r.w - left - 10, h: Math.max(20, r.h - head - 34) };
   const [x0, x1] = c.x;
   const [y0, y1] = c.y;
   const tr = (a: number) => (lx ? Math.log10(Math.max(a, 1e-30)) : a);
   const px = (x: number) => plot.x + ((tr(x) - tr(x0)) / (tr(x1) - tr(x0))) * plot.w;
-  const py = (y: number) => plot.y + plot.h - ((y - y0) / (y1 - y0)) * plot.h;
+  const ty = (a: number) => (ly ? Math.log10(Math.max(a, 1e-30)) : a);
+  const py = (y: number) => plot.y + plot.h - ((ty(y) - ty(y0)) / (ty(y1) - ty(y0))) * plot.h;
   g.save();
   g.lineWidth = 1;
   g.strokeStyle = v.th.grid;
@@ -106,14 +116,15 @@ export function drawChart(v: View, r: Rect, c: ChartSpec): Scale {
     g.moveTo(plot.x, py(t));
     g.lineTo(plot.x + plot.w, py(t));
     g.stroke();
-    text(v, v.fmt.num(t, 4), plot.x - 6, py(t), { size: 11.5, align: 'right', base: 'middle', color: v.th.muted });
+    text(v, yLab(t), plot.x - 6, py(t), { size: 11.5, align: 'right', base: 'middle', color: v.th.muted });
   }
   g.strokeStyle = v.th.axis;
   g.beginPath();
   g.moveTo(plot.x, plot.y);
   g.lineTo(plot.x, plot.y + plot.h);
-  g.moveTo(plot.x, py(Math.max(y0, Math.min(0, y1))));
-  g.lineTo(plot.x + plot.w, py(Math.max(y0, Math.min(0, y1))));
+  const base = ly ? y0 : Math.max(y0, Math.min(0, y1));
+  g.moveTo(plot.x, py(base));
+  g.lineTo(plot.x + plot.w, py(base));
   g.stroke();
   g.restore();
   text(v, c.yLabel, r.x + 2, r.y + 10, { size: 12, weight: 600 });
@@ -125,6 +136,11 @@ export function drawChart(v: View, r: Rect, c: ChartSpec): Scale {
   g.beginPath();
   g.rect(plot.x - 1, plot.y - 1, plot.w + 4, plot.h + 2);
   g.clip();
+  for (const b of c.bands ?? []) {
+    g.fillStyle = withAlpha(b.color, 0.2);
+    const top = clampY(b.y1);
+    g.fillRect(plot.x, top, plot.w, clampY(b.y0) - top);
+  }
   for (const f of c.fills ?? []) {
     if (f.pts.length < 2) continue;
     g.fillStyle = withAlpha(f.color, f.alpha ?? 0.3);
