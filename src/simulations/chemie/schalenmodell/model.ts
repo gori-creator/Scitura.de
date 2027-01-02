@@ -435,7 +435,8 @@ export type MistakeKind =
   | 'dip'
   | 'first-only'
   | 'too-many'
-  | 'core';
+  | 'core'
+  | 'nuclear-charge';
 
 export interface QuizOption {
   label: Localized;
@@ -462,6 +463,8 @@ const same = (s: string): Localized => ({ de: s, en: s });
 export const numText = (x: number, lang: Lang) => formatNumber(Math.round(x), lang, { decimals: 0 });
 const loc = (f: (lang: Lang) => string): Localized => ({ de: f('de'), en: f('en') });
 const nm = (z: number) => elementByZ(z)!.name;
+/** Englischer unbestimmter Artikel vor dem Namen: „an Argon“, „a Neon“ */
+const an = (name: string) => `${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name}`;
 
 /** Verteilung, wenn jede Schale 8 Elektronen fasst (typischer Fehler). */
 export function allEightShells(e: number): number[] {
@@ -515,7 +518,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       const right = groundShells(z);
       const n = nm(z);
       return {
-        text: L(`Wie sind die ${z} Elektronen eines ${n.de}-Atoms auf die Schalen verteilt?`, `How are the ${z} electrons of a ${n.en} atom distributed over the shells?`),
+        text: L(`Wie sind die ${z} Elektronen eines ${n.de}-Atoms auf die Schalen verteilt?`, `How are the ${z} electrons of ${an(n.en)} atom distributed over the shells?`),
         right: shellLabel(right),
         wrong: distinct(
           shellLabel(right),
@@ -578,7 +581,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       const n = nm(z);
       const lbl = (k: number) => L(`${k} Valenzelektron${k === 1 ? '' : 'en'}`, `${k} valence electron${k === 1 ? '' : 's'}`);
       return {
-        text: L(`Wie viele Valenzelektronen hat ein ${n.de}-Atom (Z = ${z})?`, `How many valence electrons does a ${n.en} atom (Z = ${z}) have?`),
+        text: L(`Wie viele Valenzelektronen hat ein ${n.de}-Atom (Z = ${z})?`, `How many valence electrons does ${an(n.en)} atom (Z = ${z}) have?`),
         right: lbl(v),
         wrong: distinct(
           lbl(v),
@@ -593,8 +596,8 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
           ],
         ),
         solution: L(
-          `${n.de}: ${shellText(groundShells(z))}. Auf der äußersten Schale sitzen ${v} Elektronen – das sind die Valenzelektronen (= Hauptgruppe ${roman(v)}).`,
-          `${n.en}: ${shellText(groundShells(z))}. The outer shell holds ${v} electrons – these are the valence electrons (= main group ${roman(v)}).`,
+          `${n.de}: ${shellText(groundShells(z))}. Auf der äußersten Schale ${v === 1 ? 'sitzt 1 Elektron' : `sitzen ${v} Elektronen`} – Zahl der Valenzelektronen: ${v} (= Hauptgruppe ${roman(v)}).`,
+          `${n.en}: ${shellText(groundShells(z))}. The outer shell holds ${v} electron${v === 1 ? '' : 's'} – number of valence electrons: ${v} (= main group ${roman(v)}).`,
         ),
       };
     },
@@ -630,11 +633,11 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
         solution:
           q > 0
             ? L(
-                `${n.de} hat ${v} Valenzelektron${v === 1 ? '' : 'en'}. Gibt es sie ab, bleibt die volle Schale darunter: ${shellText(groundShells(z - q))} wie ${noble.name.de}. Ladung ${signed(q)}: ${ionFormula(z, q)}.`,
-                `${n.en} has ${v} valence electron${v === 1 ? '' : 's'}. Giving them off leaves the full shell below: ${shellText(groundShells(z - q))} like ${noble.name.en}. Charge ${signed(q)}: ${ionFormula(z, q)}.`,
+                `${n.de} hat ${v} Valenzelektron${v === 1 ? '' : 'en'}. Nach dem Abgeben bleibt die volle Schale darunter: ${shellText(groundShells(z - q))} wie ${noble.name.de}. Ladung ${signed(q)}: ${ionFormula(z, q)}.`,
+                `${n.en} has ${v} valence electron${v === 1 ? '' : 's'}. After giving off, the full shell below is left: ${shellText(groundShells(z - q))} like ${noble.name.en}. Charge ${signed(q)}: ${ionFormula(z, q)}.`,
               )
             : L(
-                `${n.de} hat ${v} Valenzelektronen. Mit ${-q} weiteren ist die äußerste Schale voll: ${shellText(groundShells(z - q))} wie ${noble.name.de}. Ladung ${signed(q)}: ${ionFormula(z, q)}.`,
+                `${n.de} hat ${v} Valenzelektronen. Nimmt es ${-q} dazu auf, ist die äußerste Schale voll: ${shellText(groundShells(z - q))} wie ${noble.name.de}. Ladung ${signed(q)}: ${ionFormula(z, q)}.`,
                 `${n.en} has ${v} valence electrons. With ${-q} more the outer shell is full: ${shellText(groundShells(z - q))} like ${noble.name.en}. Charge ${signed(q)}: ${ionFormula(z, q)}.`,
               ),
       };
@@ -655,7 +658,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       return {
         text: L(
           `Welches Teilchen hat dieselbe Elektronenverteilung wie ein ${ng.name.de}-Atom (${shellText(groundShells(noble))})?`,
-          `Which particle has the same electron distribution as a ${ng.name.en} atom (${shellText(groundShells(noble))})?`,
+          `Which particle has the same electron distribution as ${an(ng.name.en)} atom (${shellText(groundShells(noble))})?`,
         ),
         right,
         wrong: distinct(
@@ -729,18 +732,26 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       const hi = ia > ib ? a : b;
       const lo = hi === a ? b : a;
       const dip = trendDips(20).includes(hi === a ? b : a) && Math.abs(a - b) === 1;
+      // Knick: Grund steht beim Element mit dem kleineren Wert; gleiche Gruppe: Zahl der Schalen
+      const reason =
+        Math.abs(a - b) >= 8
+          ? L(
+              `Beide stehen in derselben Gruppe. Bei ${nm(lo).de} sitzt das Außenelektron auf einer Schale weiter außen und lässt sich leichter abtrennen.`,
+              `Both are in the same group. In ${nm(lo).en} the outer electron sits on a shell further out and is easier to remove.`,
+            )
+          : loc((lang) => trendReason(dip ? lo : hi, lang));
       const lbl = (z: number) => L(`${nm(z).de} (${elementByZ(z)!.symbol})`, `${nm(z).en} (${elementByZ(z)!.symbol})`);
       return {
         text: L(`Welches Atom hat die größere erste Ionisierungsenergie: ${nm(a).de} oder ${nm(b).de}?`, `Which atom has the larger first ionisation energy: ${nm(a).en} or ${nm(b).en}?`),
         right: lbl(hi),
         wrong: [
           { label: lbl(lo), kind: dip ? 'dip' : 'trend' },
-          { label: L('Beide gleich groß', 'Both the same'), kind: 'trend' },
-          { label: L('Lässt sich nicht sagen', 'Cannot be said'), kind: 'trend' },
+          { label: L('Beide gleich groß', 'Both the same'), kind: dip ? 'dip' : 'trend' },
+          { label: L('Lässt sich nicht sagen', 'Cannot be said'), kind: dip ? 'dip' : 'trend' },
         ],
         solution: L(
-          `Erste Ionisierungsenergie: ${nm(a).de} ${numText(ia, 'de')} kJ/mol, ${nm(b).de} ${numText(ib, 'de')} kJ/mol. ${trendReason(hi, 'de')}`,
-          `First ionisation energy: ${nm(a).en} ${numText(ia, 'en')} kJ/mol, ${nm(b).en} ${numText(ib, 'en')} kJ/mol. ${trendReason(hi, 'en')}`,
+          `Erste Ionisierungsenergie: ${nm(a).de} ${numText(ia, 'de')} kJ/mol, ${nm(b).de} ${numText(ib, 'de')} kJ/mol. ${reason.de}`,
+          `First ionisation energy: ${nm(a).en} ${numText(ia, 'en')} kJ/mol, ${nm(b).en} ${numText(ib, 'en')} kJ/mol. ${reason.en}`,
         ),
       };
     },
@@ -754,10 +765,16 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       const sum = ionizationSum(z, q)!;
       const ie = successiveIonization(z);
       const kj = (x: number) => loc((lang) => `${numText(x, lang)} kJ/mol`);
+      const dec = (x: number, lang: Lang) => formatNumber(x, lang, { decimals: 1 });
+      const given = (lang: Lang) =>
+        ie
+          .slice(0, q + 1)
+          .map((x) => dec(x, lang))
+          .join('; ');
       return {
         text: L(
-          `Wie viel Energie ist nötig, um aus einem Mol ${nm(z).de}-Atomen (Gas) ${ionFormula(z, q)}-Ionen zu machen?`,
-          `How much energy is needed to turn one mole of ${nm(z).en} atoms (gas) into ${ionFormula(z, q)} ions?`,
+          `Wie viel Energie ist nötig, um aus einem Mol ${nm(z).de}-Atomen (Gas) ${ionFormula(z, q)}-Ionen zu machen? Ionisierungsenergien in kJ/mol: ${given('de')}.`,
+          `How much energy is needed to turn one mole of ${nm(z).en} atoms (gas) into ${ionFormula(z, q)} ions? Ionisation energies in kJ/mol: ${given('en')}.`,
         ),
         right: kj(sum),
         wrong: distinct(
@@ -773,14 +790,14 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
           ],
         ),
         solution: L(
-          `Die Ionisierungsenergien der ${q} äußeren Elektronen addieren: ${ie
+          `${q === 1 ? 'Nur das eine äußere Elektron wird entfernt' : `Die Ionisierungsenergien der ${q} äußeren Elektronen addieren`}: ${ie
             .slice(0, q)
-            .map((x) => numText(x, 'de'))
-            .join(' + ')} = ${numText(sum, 'de')} kJ/mol. Dass Ionenverbindungen trotzdem entstehen, liegt an der Anziehung der Ionen im Gitter (Ionenbindung).`,
-          `Add the ionisation energies of the ${q} outer electrons: ${ie
+            .map((x) => dec(x, 'de'))
+            .join(' + ')}${q === 1 ? '' : ` = ${dec(sum, 'de')}`} ≈ ${numText(sum, 'de')} kJ/mol. Dass Ionenverbindungen trotzdem entstehen, liegt an der Anziehung der Ionen im Gitter (Ionenbindung).`,
+          `${q === 1 ? 'Only the single outer electron is removed' : `Add the ionisation energies of the ${q} outer electrons`}: ${ie
             .slice(0, q)
-            .map((x) => numText(x, 'en'))
-            .join(' + ')} = ${numText(sum, 'en')} kJ/mol. Ionic compounds still form because the ions attract each other in the lattice (ionic bonding).`,
+            .map((x) => dec(x, 'en'))
+            .join(' + ')}${q === 1 ? '' : ` = ${dec(sum, 'en')}`} ≈ ${numText(sum, 'en')} kJ/mol. Ionic compounds still form because the ions attract each other in the lattice (ionic bonding).`,
         ),
       };
     },
@@ -834,9 +851,9 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
         ),
         right: lbl(smallest),
         wrong: [
-          { label: lbl(parts[0]!), kind: 'atom-ion' },
-          { label: lbl(parts[1]!), kind: 'atom-ion' },
-          { label: lbl(parts[2]!), kind: 'trend' },
+          { label: lbl(parts[0]!), kind: 'nuclear-charge' },
+          { label: lbl(parts[1]!), kind: 'nuclear-charge' },
+          { label: lbl(parts[2]!), kind: 'nuclear-charge' },
         ],
         solution: L(
           `Gleiche Elektronenverteilung (${shellText(groundShells(noble))}), aber die Kernladung steigt von ${set[0]} auf ${set[3]}. Der Kern mit der größten Ladung zieht die Schalen am stärksten an: ${ionFormula(smallest.z, smallest.q)} ist am kleinsten.`,
@@ -890,5 +907,9 @@ export const MISTAKE_TEXT: Record<MistakeKind, Localized> = {
   dip: L('Hier liegt ein Knick im Trend: Der Nachfolger hat ausnahmsweise den kleineren Wert.', 'There is a dip in the trend here: the next element has the smaller value for once.'),
   'first-only': L('Für mehrere Elektronen alle nötigen Ionisierungsenergien addieren.', 'For several electrons add all the ionisation energies needed.'),
   'too-many': L('Zu viele oder zu wenige Elektronen: nur bis zur vollen Schale.', 'Too many or too few electrons: only up to a full shell.'),
+  'nuclear-charge': L(
+    'Alle haben gleich viele Elektronen. Dann entscheidet die Kernladung: Mehr Protonen ziehen die Hülle stärker zusammen.',
+    'All have the same number of electrons. Then the nuclear charge decides: more protons pull the shell in more strongly.',
+  ),
   core: L('Das nächste Elektron käme aus einer inneren Schale – das passiert nicht.', 'The next electron would come from an inner shell – that does not happen.'),
 };

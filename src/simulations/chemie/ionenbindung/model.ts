@@ -539,8 +539,8 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
           ],
         ),
         solution: L(
-          `${s.na} Anion${s.na === 1 ? '' : 'en'} · (${signed(s.qa)}) = ${signed(s.na * s.qa)}. Das gleichen ${s.nc} Kation${s.nc === 1 ? '' : 'en'} aus: Ladung je Kation ${signed(s.qc)} → ${ionText(s.metal.symbol, s.qc)}.`,
-          `${s.na} anion${s.na === 1 ? '' : 's'} · (${signed(s.qa)}) = ${signed(s.na * s.qa)}. ${s.nc} cation${s.nc === 1 ? '' : 's'} balance this: charge per cation ${signed(s.qc)} → ${ionText(s.metal.symbol, s.qc)}.`,
+          `${s.na} Anion${s.na === 1 ? '' : 'en'} · (${signed(s.qa)}) = ${signed(s.na * s.qa)}. Das gleich${s.nc === 1 ? 't' : 'en'} ${s.nc} Kation${s.nc === 1 ? '' : 'en'} aus: Ladung je Kation ${signed(s.qc)} → ${ionText(s.metal.symbol, s.qc)}.`,
+          `${s.na} anion${s.na === 1 ? '' : 's'} · (${signed(s.qa)}) = ${signed(s.na * s.qa)}. ${s.nc} cation${s.nc === 1 ? ' balances' : 's balance'} this: charge per cation ${signed(s.qc)} → ${ionText(s.metal.symbol, s.qc)}.`,
         ),
       };
     },
@@ -558,7 +558,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       return {
         text: L(
           `Bei der Bildung einer Formeleinheit ${subscript(s.formula)} aus Atomen: Wie viele Elektronen gehen insgesamt vom ${s.metal.name.de} zum ${s.nonmetal.name.de} über?`,
-          `When one formula unit of ${subscript(s.formula)} forms from atoms: how many electrons pass in total from ${s.metal.name.en} to ${s.nonmetal.name.en}?`,
+          `When one formula unit of ${subscript(s.formula)} forms from atoms: how many electrons pass in total from ${s.metal.name.en.toLowerCase()} to ${s.nonmetal.name.en.toLowerCase()}?`,
         ),
         right: e(t),
         wrong: distinct(
@@ -576,8 +576,8 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
           ],
         ),
         solution: L(
-          `${s.nc} ${s.metal.name.de}-Atom${s.nc === 1 ? '' : 'e'} geben je ${s.qc} Elektron${s.qc === 1 ? '' : 'en'} ab: ${t}. Die ${s.na} ${s.nonmetal.name.de}-Atom${s.na === 1 ? '' : 'e'} nehmen je ${-s.qa} auf: ebenfalls ${t}.`,
-          `${s.nc} ${s.metal.name.en} atom${s.nc === 1 ? '' : 's'} each give off ${s.qc} electron${s.qc === 1 ? '' : 's'}: ${t}. The ${s.na} ${s.nonmetal.name.en} atom${s.na === 1 ? '' : 's'} each take up ${-s.qa}: also ${t}.`,
+          `${s.nc} ${s.metal.name.de}-Atom${s.nc === 1 ? ' gibt' : 'e geben je'} ${s.qc} Elektron${s.qc === 1 ? '' : 'en'} ab: ${t}. ${s.na === 1 ? 'Das' : `Die ${s.na}`} ${s.nonmetal.name.de}-Atom${s.na === 1 ? ' nimmt' : 'e nehmen je'} ${-s.qa} auf: ebenfalls ${t}.`,
+          `${s.nc} ${s.metal.name.en.toLowerCase()} atom${s.nc === 1 ? ' gives' : 's each give'} off ${s.qc} electron${s.qc === 1 ? '' : 's'}: ${t}. The ${s.na === 1 ? '' : `${s.na} `}${s.nonmetal.name.en.toLowerCase()} atom${s.na === 1 ? ' takes' : 's each take'} up ${-s.qa}: also ${t}.`,
         ),
       };
     },
@@ -648,7 +648,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
         ['NaF', 'NaI'],
         ['KCl', 'CaO'],
         ['LiF', 'KI'],
-        ['NaCl', 'CaF2'],
+        ['NaBr', 'CaF2'],
         ['KF', 'KI'],
       ];
       const [a, b] = pick(rnd, pairsQ);
@@ -685,7 +685,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       );
       const c = checkFormula(cat, an, 1, 1);
       const noBracket =
-        (cat.poly && c.counts.cations > 1 ? cat.formula + c.counts.cations : saltFormula(cat.formula, c.counts.cations, '', 0)) + (an.formula + (c.counts.anions > 1 ? c.counts.anions : ''));
+        cat.formula + (c.counts.cations > 1 ? c.counts.cations : '') + (an.formula + (c.counts.anions > 1 ? c.counts.anions : ''));
       return {
         text: L(
           `Welche Formel hat das Salz aus ${ionText(cat.formula, cat.charge)} und ${ionText(an.formula, an.charge)}?`,
@@ -702,6 +702,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
           [
             { label: fml(crossUnreduced(cat, an)), kind: 'unreduced' },
             { label: fml(saltFormula(cat.formula, c.counts.cations + 1, an.formula, c.counts.anions)), kind: 'charge' },
+            { label: fml(saltFormula(cat.formula, c.counts.cations, an.formula, c.counts.anions + 1)), kind: 'charge' },
           ],
         ),
         solution: L(
@@ -775,6 +776,9 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       );
       const c = saltEnergy(s)!;
       const ions = ionFormationEnergy(c);
+      // gerundete Zahlen im Text ergeben manchmal 1 kJ/mol Unterschied
+      const r0 = (x: number) => Math.sign(x) * Math.round(Math.abs(x));
+      const eq = r0(c.steps[c.steps.length - 1]!.level) - r0(ions) === r0(c.lattice) ? '=' : '≈';
       const kj = (x: number) => ({ de: `${x > 0 ? '+' : '−'}${numText(Math.abs(x), 'de')} kJ/mol`, en: `${x > 0 ? '+' : '−'}${numText(Math.abs(x), 'en')} kJ/mol` });
       return {
         text: L(
@@ -792,8 +796,8 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
           [{ label: kj(c.lattice / 2), kind: 'energy' }],
         ),
         solution: L(
-          `Gitterenthalpie = Bildungsenthalpie − Energie der Ionenbildung = ${kj(c.steps[c.steps.length - 1]!.level).de} − (${kj(ions).de}) = ${kj(c.lattice).de}. Die Ionenbildung allein kostet Energie; erst das Gitter macht die Reaktion insgesamt exotherm.`,
-          `Lattice enthalpy = enthalpy of formation − energy of ion formation = ${kj(c.steps[c.steps.length - 1]!.level).en} − (${kj(ions).en}) = ${kj(c.lattice).en}. Ion formation alone costs energy; only the lattice makes the reaction exothermic overall.`,
+          `Gitterenthalpie = Bildungsenthalpie − Energie der Ionenbildung = ${kj(c.steps[c.steps.length - 1]!.level).de} − (${kj(ions).de}) ${eq} ${kj(c.lattice).de}. Die Ionenbildung allein kostet Energie; erst das Gitter macht die Reaktion insgesamt exotherm.`,
+          `Lattice enthalpy = enthalpy of formation − energy of ion formation = ${kj(c.steps[c.steps.length - 1]!.level).en} − (${kj(ions).en}) ${eq} ${kj(c.lattice).en}. Ion formation alone costs energy; only the lattice makes the reaction exothermic overall.`,
         ),
       };
     },

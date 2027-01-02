@@ -61,7 +61,7 @@ A lone pair is held by only **one** nucleus. It is wider than a bonding pair and
 
 ## Try it
 
-1. **3D model view:** [Methane](?mode=modell&mol=ch4&ep=1&wk=1). Drag the model to rotate it. Can you find an orientation where all four H atoms look equally far apart?
+1. **3D model view:** [Methane](?mode=modell&mol=ch4&ep=1&wk=1). Drag the model to rotate it. Can you find an orientation where the four H atoms look like the corners of a square?
 2. Switch on "Show polyhedron": [methane with tetrahedron](?mode=modell&mol=ch4&pol=1). The C atom sits in the centre of the tetrahedron.
 3. [Ammonia](?mode=modell&mol=nh3&ep=1&wk=1): Where is the lone pair? Switch it off and on again. With the polyhedron you see the pyramid: the N atom sits above the triangle of H atoms.
 4. [Water](?mode=modell&mol=h2o&ep=1&wk=1): Compare with [water without lone pairs](?mode=modell&mol=h2o&ep=0&wk=1). Why is the molecule still bent?
