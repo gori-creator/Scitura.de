@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **147 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **142 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (125)
+## Biologie (120)
 
 ### Baden-Württemberg · Gymnasium (6)
 
@@ -391,7 +391,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Q2.2 | Spannungsfeld Evolutionstheorie (nicht verbindlich) | Ethische Fragen und Verhältnis von Wissenschaft und Religion. Im Leistungskurs zusätzlich: Missbrauch der Evolutionstheorie. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
-### Mecklenburg-Vorpommern · Gymnasium (14)
+### Mecklenburg-Vorpommern · Gymnasium (13)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -404,7 +404,6 @@ Alle Lernbereiche haben eine Simulation.
 | 8 | 8.2.2 | Mechanismen der Immunabwehr › Bakterien und Viren | Bau und Lebensweise von Bakterien, Antibiotika und Resistenzen, Bau und Vermehrung von Viren. |
 | 8 | 8.2.3 | Mechanismen der Immunabwehr › Allergie | Ablauf allergischer Reaktionen, Umgang im Alltag und Notfallmaßnahmen. |
 | 11/12 | Z.2 | Zytologie › Biomembran | Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide. |
-| 11/12 | S.2 | Stoffwechselphysiologie › Fotosynthese | Chloroplast, lichtabhängige Reaktion und Calvin-Zyklus. Im Leistungskurs zusätzlich: Pigmente, Absorptionsspektren und C4-Pflanzen. |
 | 11/12 | N.1 | Neurophysiologie › Grundlagen der Neurophysiologie | Reiz, Sinneszelle und Bau der Nervenzelle. Im Leistungskurs zusätzlich: Reizarten, Myelin und Codierung. |
 | 11/12 | G.4 | Genetik › Krebs | Im Leistungskurs zusätzlich: Entstehung von Krebs, Onkogene und Therapieansätze. |
 | 11/12 | G.8 | Genetik › CRISPR-Cas | Im Leistungskurs zusätzlich: Grundprinzip, Chancen und Risiken der Genschere. |
@@ -427,13 +426,12 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | QP2.4 | Vielfalt des Lebens › Krebs | Fehlgesteuerter Zellzyklus, Krebsgene und personalisierte Medizin. |
 | 12/13 | QP3.2 | Lebewesen in ihrer Umwelt › Populationswachstum | Exponentielles und logistisches Wachstum, r- und K-Strategien. |
 
-### Nordrhein-Westfalen · Gymnasium (4)
+### Nordrhein-Westfalen · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | IF1.4 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Bau der Samenpflanzen und Fotosynthese | Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung. |
 | 11 | EF.4 | Inhaltsfeld Zellbiologie › Stoffgruppen | Kohlenhydrate, Lipide und Proteine. |
-| 12/13 | Q.2.3 | Inhaltsfeld Stoffwechselphysiologie › Primär- und Sekundärreaktionen | Zusammenhang der Reaktionen und Calvin-Zyklus. Im Leistungskurs zusätzlich: Modell der Lichtreaktionen und C4-Pflanzen. |
 | 12/13 | Q.4.4 | Inhaltsfeld Genetik und Evolution › Krebs | Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin. |
 
 ### Rheinland-Pfalz · Gymnasium (6)
@@ -447,7 +445,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LT3.W | Leitthema 3: Entstehung und Entwicklung des Lebens › Wahlpflichtbausteine zur Evolution | Zwei werden gewählt: Entstehung des Lebens, Erdgeschichte, Landgang, Fossilien, Evo-Devo, Phylogenetik, Experimente, angewandte Evolution, Theoriegeschichte, Tarnen und Warnen. |
 | 12/13 | LT4.W | Leitthema 4: Lebewesen in ihrer Umwelt › Wahlpflichtbausteine zur Ökologie | Zwei werden gewählt, etwa extreme Standorte, Landwirtschaft, Neobiota, Rohstoffe, Ökosysteme, Kommunikation, Bionik, Mikrobiom, Waldschäden, Tierhaltung, Stadtökologie. |
 
-### Saarland · Gymnasium (20)
+### Saarland · Gymnasium (19)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -470,9 +468,8 @@ Alle Lernbereiche haben eine Simulation.
 | 10 | O.1 | Organspenden können Leben retten › Organ- und Gewebetransplantation | Voraussetzungen, Leben mit Spenderorgan und Entscheidung zum Spendeausweis. |
 | 10 | O.2 | Organspenden können Leben retten › Blutspende und Blutgruppen | Bedarf an Blutspenden und wer spenden kann. |
 | 11 | Z.4 | Zytologie – Lebewesen bestehen aus Zellen › Stammzellen | Möglichkeiten und ethische Fragen der Stammzellforschung. |
-| 12 | S.4 | Stoffwechsel › Fotosynthese: Blatt und Reaktionen | Blatt und Chloroplast, Pigmente, Primär- und Sekundärreaktionen. Im Leistungskurs zusätzlich: räumlich getrennte CO₂-Fixierung. |
 
-### Sachsen-Anhalt · Gymnasium (9)
+### Sachsen-Anhalt · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -483,10 +480,9 @@ Alle Lernbereiche haben eine Simulation.
 | 10 | K1.6 | Vererbungsvorgänge darstellen und deren Gesetzmäßigkeiten anwenden › Gentechnik: Chancen und Risiken | Prinzip gentechnisch veränderter Organismen und ihre Bewertung. |
 | 11/12 | K1.1 | Von der Zelle zum Organismus I (eA) und Zellbiologie › Tierische Zelle und Biomembran | Elektronenmikroskopisches Zellbild, Flüssig-Mosaik-Modell, Membranfluss und Transport. |
 | 11/12 | K3.3 | Von der DNA zum Merkmal – Konstanz und Variabilität der genetischen Information › Genregulation und Zelldifferenzierung | Epigenom, Transkriptionsfaktoren, Stammzellen. Auf erhöhtem Niveau zusätzlich: Histon-Acetylierung, RNA-Interferenz, adulte Stammzellen. |
-| 11/12 | K4.2 | Von der Zelle zum Organismus II: Pflanze, Wasserhaushalt und Fotosynthese › Fotosynthese: Reaktionen | Chloroplast, Absorptions- und Wirkungsspektrum, Calvin-Zyklus, Blattfarbstoffe. Auf erhöhtem Niveau zusätzlich: Lichtsammelkomplex, Energiemodell, C4-Pflanzen. |
 | 11/12 | K5.3 | Vom Umweltfaktor zum Ökosystem – Variabilität und Angepasstheit › Populationsentwicklung (eA) | Nur eA: exponentielles und logistisches Wachstum, K- und r-Strategen, Wärmehaushalt der Tiere. |
 
-### Schleswig-Holstein · Gymnasium (6)
+### Schleswig-Holstein · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -495,7 +491,6 @@ Alle Lernbereiche haben eine Simulation.
 | 10 | B1 | Evolutionstheorien und andere Erklärungsansätze | Naturwissenschaftliche Evolutionstheorie von anderen Deutungen abgrenzen; Fossilien als Belege. |
 | 10 | B2.3 | Vererbung: Meiose, Stammbäume und Gentechnik › Gentechnologie und Züchtung | Verfahren, Züchtung bei Tier und Pflanze sowie Bewertung. |
 | 11 | E1 | Biochemische Grundlagen der Zellbiologie | Kohlenhydrate, Lipide, Proteine und Nukleinsäuren. |
-| 12/13 | IB1.3 | Inhaltsbereich 1: Leben und Energie › Lichtreaktionen und Calvin-Zyklus | Chloroplast, Pigmentspektren, Primär- und Sekundärreaktion, C4-Pflanzen, Chromatografie. |
 
 ### Thüringen · Gymnasium (5)
 

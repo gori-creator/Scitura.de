@@ -354,6 +354,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.2.3",
               title: L("Primär- und Sekundärreaktionen", "Light-dependent and light-independent reactions"),
               summary: L("Zusammenhang der Reaktionen und Calvin-Zyklus. Im Leistungskurs zusätzlich: Modell der Lichtreaktionen und C4-Pflanzen.", "How the reactions are linked and the Calvin cycle. Advanced course also: model of the light reactions and C4 plants."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "Q.2.4",
