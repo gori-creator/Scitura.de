@@ -5,7 +5,7 @@ import { centroid, dihedral, platonic, PLATONIC_IDS, type PlatonicId, type V3 } 
 import { NAMES } from './names';
 import { catalog, check, fold, NET_TOTAL, type Net } from './nets';
 import { fillFace, line } from './render';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 
 export interface NetState {

@@ -5,7 +5,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { areas, footer, formulaBox, formulaHeight, panel, stack, text, titleRow, type Message, type View } from './common';
 import { CIRCLE_ANGLES, PATTERN_MAX, patternTerm, patternTerms, type PatternId } from './model';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles, type ImageKey } from './tiles';
 
 export interface DiscoverState {

@@ -9,7 +9,7 @@ import { circleEq, lineEq, term } from './formulas';
 import { lineCircle, type Circle, type Line as Straight, type LineCircle, type LineKind } from './model';
 import { boundsOf, dot, drawPlane, ring, type Plane } from './plane';
 import { drawTiles, type ImageKey } from './tiles';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 
 export interface LineState {
   c: Circle;

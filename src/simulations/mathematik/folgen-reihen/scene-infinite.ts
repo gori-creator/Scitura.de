@@ -4,9 +4,8 @@
  */
 import { type Rect } from '../../../sim-core';
 import { areas, footer, formulaBox, formulaHeight, legend, stack, titleRow, veilCard, type Message, type View } from './common';
-import { drawChart, ticks, type Pt } from './chart';
+import { drawChart, drawTable, tableHeight, ticks, type Pt } from '../../../sim-core/math-board';
 import { geomLimit, harmonic, harmonicBlock, qRatio, round, seriesPartial, seriesTerm, seriesValue, teleSum, value, type QId, type SeriesId } from './model';
-import { drawTable, tableHeight } from './table';
 import { drawTiles, type ImageKey } from './tiles';
 import { par, qMath } from './scene-compare';
 
