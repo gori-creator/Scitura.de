@@ -133,9 +133,11 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
     case 'reihenfolge': {
       const i = round % 4;
       const next = EMERGENCY[i + 1]!;
-      const wrong = mix(r, EMERGENCY.filter((_, k) => k !== i && k !== i + 1)).slice(0, 3);
-      // Anruf und Pen gehören zusammen: der Pen ist bei „Zeichen erkennen“ keine falsche Wahl
-      const options = i === 0 ? wrong.filter((x) => x !== EMERGENCY[2]).map((x) => x.title).concat(L('Abwarten', 'Wait and see')) : wrong.map((x) => x.title);
+      // Anruf und Pen dürfen getauscht sein: was dann folgen könnte, ist keine falsche Wahl
+      const also = [2, 3, 1][i];
+      const wrong = mix(r, EMERGENCY.filter((_, k) => k !== i && k !== i + 1 && k !== also)).slice(0, 3);
+      const options = wrong.map((x) => x.title);
+      if (options.length < 3) options.push(L('Abwarten', 'Wait and see'));
       return choice(
         L(`Notfall: Was folgt nach „${EMERGENCY[i]!.title.de}“?`, `Emergency: what follows “${EMERGENCY[i]!.title.en}”?`),
         next.title,

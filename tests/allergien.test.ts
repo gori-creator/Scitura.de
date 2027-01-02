@@ -115,4 +115,22 @@ describe('allergien: Aufgaben', () => {
       }
     expect(kinds.size).toBe(14);
   });
+  it('Reihenfolge: Anruf und Pen sind getauscht erlaubt, also nie als falsche Antwort', () => {
+    // nach Schritt i (ab 0) darf bei getauschtem Anruf und Pen auch dieser Schritt folgen
+    const partner = [2, 3, 1];
+    const seen = new Set<number>();
+    for (let n = 5; n <= 700; n += 7) {
+      const t = makeTask(n, 'erhoeht');
+      expect(t.kind).toBe('reihenfolge');
+      const i = EMERGENCY.findIndex((e) => t.question.de.includes(`„${e.title.de}“`));
+      seen.add(i);
+      const texts = t.choices!.map((c) => c.de);
+      expect(texts).toContain(EMERGENCY[i + 1]!.title.de);
+      if (i < 3) {
+        expect(texts).not.toContain(EMERGENCY[partner[i]!]!.title.de);
+        expect(texts).toContain('Abwarten');
+      }
+    }
+    expect([...seen].sort()).toEqual([0, 1, 2, 3]);
+  });
 });

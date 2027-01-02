@@ -90,6 +90,16 @@ function calendar(v: PanelView, r: Rect, s: PollenState): void {
   for (let m = 1; m <= 12; m++) v.hit(`m-${m}`, { x: x0 + (m - 1) * cw, y: head - 10, w: cw, h: 22 }, MONTH[m - 1]![v.lang]);
 }
 
+function halton(i: number, base: number): number {
+  let f = 1;
+  let x = 0;
+  for (let n = i; n > 0; n = Math.floor(n / base)) {
+    f /= base;
+    x += f * (n % base);
+  }
+  return x;
+}
+
 function air(v: PanelView, r: Rect, s: PollenState): void {
   const g = v.g;
   const p = palette(v);
@@ -119,8 +129,9 @@ function air(v: PanelView, r: Rect, s: PollenState): void {
     g.strokeStyle = withAlpha(v.th.series[0]!, 0.65);
     g.lineWidth = 1.6;
     for (let i = 0; i < 44; i++) {
-      const rx = box.x + ((i * 0.618) % 1) * box.w;
-      const ry = box.y + (((i * 0.379 + t * 0.9) % 1) * (box.h + 20) - 10);
+      // Halton-Folge (Basis 2 und 3): verteilt die Striche über die ganze Fläche
+      const rx = box.x + halton(i + 1, 2) * box.w;
+      const ry = box.y + (((halton(i + 1, 3) + t * 0.9) % 1) * (box.h + 20) - 10);
       g.beginPath();
       g.moveTo(rx, ry);
       g.lineTo(rx - 3, ry + 11);
