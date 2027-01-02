@@ -23,7 +23,7 @@ Whatever is encrypted with the public key can be decrypted with the private one.
 | **e** | public exponent, coprime to φ(n) | public |
 | **d** | private exponent with e · d ≡ 1 (mod φ(n)) | secret |
 | **m** | the message as a number, with 0 ≤ m < n | secret |
-| **c** | the secret number | Eve may see it |
+| **c** | the cipher number | Eve may see it |
 
 ## Making keys
 
@@ -62,7 +62,7 @@ The message has to be **smaller than n**. Otherwise only the remainder comes bac
 
 ### Text letter by letter?
 
-The simulation can encrypt a short word letter by letter (A = 1 to Z = 26). This is **for illustration only**. Never encrypt like this: equal letters give equal secret numbers, and frequency analysis would be easy. [Encrypt ANNA](?mode=verschluesseln&wy=text&tx=ANNA)
+The simulation can encrypt a short word letter by letter (A = 1 to Z = 26). This is **for illustration only**. Never encrypt like this: equal letters give equal cipher numbers, and frequency analysis would be easy. [Encrypt ANNA](?mode=verschluesseln&wy=text&tx=ANNA)
 
 ## Fast exponentiation
 
@@ -217,7 +217,7 @@ Yes. 3⁷ = 2187 and 2187 mod 143 = 42. That equals m.
 
 ## Ideas for lessons
 
-- **With a calculator:** each group makes a key pair with two small primes, publishes (n, e) on the board and receives secret numbers from other groups.
+- **With a calculator:** each group makes a key pair with two small primes, publishes (n, e) on the board and receives cipher numbers from other groups.
 - **Race:** one group multiplies two three-digit primes, another has to factorise the product. The times show the difference.
 - **Discussion:** how does Alice know that the public key really belongs to Bob? Without that check someone can get in between.
 - **Prior knowledge:** divisibility, greatest common divisor, arithmetic with remainders and binary numbers.

@@ -172,7 +172,7 @@ describe('Erweiterter euklidischer Algorithmus', () => {
     for (let step = 1; step <= keysLength(c); step++) {
       expect(rowsShown(c, step)).toBeLessThanOrEqual(euclidTable(17, 3120).rows.length);
       expect(rowsShown(c, step)).toBeGreaterThanOrEqual(rowsShown(c, step - 1));
-      for (const v of [de, en]) expect(keysMessage(v, { check: c, step, hidden: false }).text).not.toMatch(/undefined|NaN|[{}]/);
+      for (const v of [de, en]) expect(keysMessage(v, { check: c, step, hidden: false }).text).not.toMatch(/undefined|NaN|[{}]|-\d/);
     }
   });
 });

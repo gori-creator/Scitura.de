@@ -82,8 +82,8 @@ In 1949 Claude Shannon described two goals:
 
 A message is usually longer than one block. The **mode of operation** defines how many blocks are encrypted.
 
-- **ECB** (Electronic Codebook): each block is encrypted on its own. Equal plain blocks give equal secret blocks. In a picture the outlines stay visible.
-- **CBC** (Cipher Block Chaining): before encryption each plain block is XOR-ed with the previous secret block. For the first block a **start value** is used. It need not be secret but should be chosen anew for every message.
+- **ECB** (Electronic Codebook): each block is encrypted on its own. Equal plain blocks give equal cipher blocks. In a picture the outlines stay visible.
+- **CBC** (Cipher Block Chaining): before encryption each plain block is XOR-ed with the previous cipher block. For the first block a **start value** is used. It need not be secret but should be chosen anew for every message.
 - **Counter mode** (CTR): in short, a key stream is made from the start value and the block number and XOR-ed onto the plaintext. A start value must never be used twice with the same key.
 
 [ECB on the padlock](?mode=betrieb&bild=schloss&bm=ecb) · [CBC on the padlock](?mode=betrieb&bild=schloss&bm=cbc) · [Change a house in counter mode](?mode=betrieb&bild=haus&bm=ctr&bk=41)
@@ -133,7 +133,7 @@ The security of a method may only depend on the **key** staying secret, not the 
 
 ## For teachers
 
-**Unplugged start:** each group gets the substitution table, four cards with 4 bits each and a key. One group encrypts, another decrypts. The permutation becomes visible by turning the card grid: rows become columns.
+**Unplugged start:** each group gets the substitution table, four cards with 4 bits each and a key. One group encrypts, another decrypts. The permutation becomes visible when copying the grid: the first row goes into the first column, and so on. (Just turning the card grid gives a different order.)
 
 **Possible order:** revise XOR, one round by hand, view “One round”, avalanche effect, without substitution and without permutation, modes of operation, key length.
 
@@ -177,15 +177,15 @@ At most 4: in one round the change stays in one group before the permutation spr
 
 <details><summary>Show solution</summary>
 
-It is linear. The secret blocks for a, b and c give the secret block for a ⊕ b ⊕ c without knowing the key.
+It is linear. The cipher blocks for a, b and c give the cipher block for a ⊕ b ⊕ c without knowing the key.
 
 </details>
 
-**6.** A picture is encrypted with [ECB](?mode=betrieb&bild=haus&bm=ecb&_hide=1). What do you see in the secret picture? Explain.
+**6.** A picture is encrypted with [ECB](?mode=betrieb&bild=haus&bm=ecb&_hide=1). What do you see in the encrypted picture? Explain.
 
 <details><summary>Show solution</summary>
 
-The outlines stay visible because equal tiles become equal secret tiles.
+The outlines stay visible because equal tiles become equal encrypted tiles.
 
 </details>
 
@@ -197,7 +197,7 @@ The outlines stay visible because equal tiles become equal secret tiles.
 
 </details>
 
-**8.** (advanced) With CBC one bit of secret block C3 is flipped. Which plain blocks are wrong after decryption?
+**8.** (advanced) With CBC one bit of cipher block C3 is flipped. Which plain blocks are wrong after decryption?
 
 <details><summary>Show solution</summary>
 

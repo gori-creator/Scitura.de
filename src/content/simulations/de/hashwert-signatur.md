@@ -36,7 +36,7 @@ Eine **Hashfunktion** macht aus beliebig langen Daten eine kurze Zahl mit **fest
 
 Es gibt unendlich viele Texte, aber bei k Bit nur 2^k Werte. Also **muss** es Texte mit gleichem Wert geben (Schubfachprinzip).
 
-Zufällig findet man eine Kollision viel früher, als man denkt. Schon nach etwa $1{,}25 \cdot \sqrt{2^k}$ Texten haben oft zwei denselben Wert. Das ist wie beim **Geburtstagsproblem**: Ab 23 Personen haben mit mehr als 50 % zwei am selben Tag Geburtstag. [Kollision bei 8 Bit](?mode=kollision&ar=paar&kb=8&se=1&st=45)
+Zufällig findet man eine Kollision viel früher, als man denkt. Schon nach etwa $1{,}25 \cdot \sqrt{2^k}$ Texten haben oft zwei denselben Wert. Das ist wie beim **Geburtstagsproblem**: Ab 23 Personen haben mit einer Wahrscheinlichkeit von mehr als 50 % mindestens zwei am selben Tag Geburtstag. [Kollision bei 8 Bit](?mode=kollision&ar=paar&kb=8&se=1&st=45)
 
 | Bit | Werte | Versuche bis zu irgendeiner Kollision (ungefähr) |
 |---|---|---|

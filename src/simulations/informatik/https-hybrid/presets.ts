@@ -19,7 +19,7 @@ export const PRESETS = [
   { id: 'cert-expired', label: L('Abgelaufenes Zertifikat: Warnung', 'Expired certificate: warning'), values: val({ mode: 'zertifikat', nm: true, vl: false, ie: true, bt: false }) },
   { id: 'cert-fraud', label: L('Betrugsseite mit gültigem Schloss', 'Fraudulent site with a valid padlock'), values: val({ mode: 'zertifikat', nm: true, vl: true, ie: true, bt: true }) },
   { id: 'see-http', label: L('http: alles offen wie eine Postkarte', 'http: everything open like a postcard'), values: val({ mode: 'sicht', pr: 'http', ob: 'wlan' }) },
-  { id: 'see-https', label: L('https: was das WLAN noch sieht', 'https: what the WLAN still sees'), values: val({ mode: 'sicht', pr: 'https', ob: 'wlan' }) },
+  { id: 'see-https', label: L('https: was das WLAN noch sieht', 'https: what the Wi-Fi network still sees'), values: val({ mode: 'sicht', pr: 'https', ob: 'wlan' }) },
   { id: 'transport', label: L('Transportverschlüsselung: Server liest mit', 'Transport encryption: the server reads along'), values: val({ mode: 'e2e', en: 'transport', st: '3' }) },
   { id: 'e2e', label: L('Ende-zu-Ende: Server liest nichts', 'End-to-end: the server reads nothing'), values: val({ mode: 'e2e', en: 'e2e', st: '5' }) },
   { id: 'myth', label: L('Irrtum: Schloss heißt ehrlich', 'Myth: padlock means honest'), values: val({ mode: 'irrtum', ir: 1 }) },

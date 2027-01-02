@@ -133,7 +133,7 @@ export function makeTask(n: number): TransTask {
           const t = rows(a(l), w[l]);
           return l === 'de'
             ? `Längs des Stabs stehen die Zeilen ${t}${kind === 2 ? `, also der Klartext ${w.de}` : ''}. Das Band liest Windung für Windung, also spaltenweise: ${cipher.de}.`
-            : `Along the stick the rows are ${t}${kind === 2 ? `, so the plaintext is ${w.en}` : ''}. The band reads turn by turn, that is column by column: ${cipher.en}.`;
+            : `Along the stick the rows are ${t}${kind === 2 ? `, so the plaintext is ${w.en}` : ''}. The strip reads turn by turn, that is column by column: ${cipher.en}.`;
         }),
       };
     }

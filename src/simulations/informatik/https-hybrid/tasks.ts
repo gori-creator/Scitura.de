@@ -93,21 +93,21 @@ const CERT_ANSWER: Record<CertReason, Txt> = {
 
 const Q5: Question[] = [
   {
-    q: txt('Du surfst mit https in einem offenen WLAN. Was kann das Funknetz NICHT erkennen?', 'You browse with https in an open WLAN. What can the wireless network NOT see?'),
+    q: txt('Du surfst mit https in einem offenen WLAN. Was kann das Funknetz NICHT erkennen?', 'You browse with https on an open Wi-Fi network. What can the wireless network NOT see?'),
     right: txt('den Seitenpfad und den Inhalt', 'the page path and the content'),
     wrong: [txt('die IP-Adresse des Servers', 'the server’s IP address'), txt('den Zeitpunkt der Anfrage', 'the time of the request'), txt('die ungefähre Datenmenge', 'the approximate amount of data')],
     why: txt('Pfad und Inhalt sind verschlüsselt. Adressen, Zeit und Menge bleiben sichtbar.', 'Path and content are encrypted. Addresses, time and amount stay visible.'),
   },
   {
     q: txt('Jemand schickt bei http ein Formular ab. Wer kann den Inhalt unterwegs lesen?', 'Someone submits a form over http. Who can read the content on the way?'),
-    right: txt('jede Stelle auf dem Weg, z. B. WLAN und Anbieter', 'every point on the way, e.g. WLAN and provider'),
+    right: txt('jede Stelle auf dem Weg, z. B. WLAN und Anbieter', 'every point on the way, e.g. Wi-Fi and provider'),
     wrong: [txt('nur der Server', 'only the server'), txt('niemand, weil es unterwegs ist', 'nobody, because it is on the way'), txt('nur der eigene Laptop', 'only your own laptop')],
     why: txt('http schickt alles offen, wie eine Postkarte.', 'http sends everything in the open, like a postcard.'),
   },
   {
     q: txt('Was schützt https NICHT?', 'What does https NOT protect against?'),
     right: txt('vor einer Seite, die selbst betrügt', 'against a site that is itself fraudulent'),
-    wrong: [txt('vor dem Mitlesen des Inhalts im WLAN', 'against reading the content in the WLAN'), txt('vor dem Verändern der Daten unterwegs', 'against changing data on the way'), txt('vor dem Mitlesen beim Anbieter', 'against reading by the provider')],
+    wrong: [txt('vor dem Mitlesen des Inhalts im WLAN', 'against reading the content on the Wi-Fi'), txt('vor dem Verändern der Daten unterwegs', 'against changing data on the way'), txt('vor dem Mitlesen beim Anbieter', 'against reading by the provider')],
     why: txt('https schützt den Weg zum Server, nicht vor den Absichten der Betreiber.', 'https protects the way to the server, not against the operators’ intentions.'),
   },
 ];
@@ -141,7 +141,7 @@ const Q12: Question[] = [
     why: txt('Ein bekannter Sitzungsschlüssel öffnet nur seine eigene Sitzung.', 'A leaked session key opens only its own session.'),
   },
   {
-    q: txt('Der private Schlüssel eines Servers wird Monate später bekannt. Gespeicherte Gespräche, deren Schlüssel mit Diffie-Hellman vereinbart wurde, sind …', 'A server’s private key becomes known months later. Stored conversations whose key was agreed with Diffie-Hellman are …'),
+    q: txt('Der private Schlüssel eines Servers wird Monate später bekannt. Gespeicherte Gespräche, deren Schlüssel mit Diffie-Hellman und jedes Mal neuen Zufallszahlen vereinbart wurde, sind …', 'A server’s private key becomes known months later. Stored conversations whose key was agreed with Diffie-Hellman and fresh random numbers each time are …'),
     right: txt('weiterhin geschützt', 'still protected'),
     wrong: [txt('alle lesbar', 'all readable'), txt('nur noch teilweise verschlüsselt', 'only partly encrypted'), txt('gelöscht', 'deleted')],
     why: txt('Der private Schlüssel dient hier nur zum Unterschreiben, nicht zum Verpacken des Sitzungsschlüssels.', 'Here the private key is only used for signing, not for wrapping the session key.'),

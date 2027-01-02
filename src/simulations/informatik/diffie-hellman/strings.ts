@@ -156,7 +156,7 @@ export const STRINGS = {
     paint5: 'Each side pours its own secret colour into the other side’s mixture.',
     paint6: 'Both recipes read 1 G, 1 A, 1 B: Alice and Bob have the same colour. It was never sent.',
     paint6same: 'All three colours are the same. Then Eve has the final colour too. Pick different colours.',
-    paintCaveat: 'The picture limps: real paint could be analysed in a lab, and the maths does not mix, it raises to a power.',
+    paintCaveat: 'The picture is not perfect: real paint could be analysed in a lab, and the maths does not mix, it raises to a power.',
 
     cardPublic: 'Public (Eve)',
     secretNum: 'secret',

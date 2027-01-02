@@ -89,7 +89,7 @@ export const FACTS: readonly Fact[] = [
   },
   {
     q: txt('Ein Bild wird mit ECB verschlüsselt. Was passiert mit zwei gleichen Blöcken?', 'A picture is encrypted with ECB. What happens to two equal blocks?'),
-    items: [txt('Sie werden zu zwei gleichen Geheimblöcken.', 'They become two equal secret blocks.'), txt('Sie werden immer verschieden.', 'They always become different.'), txt('Der zweite wird nicht verschlüsselt.', 'The second one is not encrypted.')],
+    items: [txt('Sie werden zu zwei gleichen Geheimblöcken.', 'They become two equal cipher blocks.'), txt('Sie werden immer verschieden.', 'They always become different.'), txt('Der zweite wird nicht verschlüsselt.', 'The second one is not encrypted.')],
     why: txt('Gleicher Block und gleicher Schlüssel ergeben das gleiche Ergebnis. So bleibt das Muster sichtbar.', 'Same block and same key give the same result. So the pattern stays visible.'),
   },
   {
@@ -224,8 +224,8 @@ const KINDS: readonly ((rand: Rand, round: number) => Body)[] = [
     return {
       ...typed('hex4', p ^ prev),
       figure: { kind: 'table', head: [txt('Wert', 'value'), txt('Hex', 'hex'), txt('Bits', 'bits')], rows: [['P₂', hex4(p), bits16(p)], ['C₁', hex4(prev), bits16(prev)]] },
-      question: txt('CBC: Welcher Wert wird verschlüsselt, um den zweiten Geheimblock zu erhalten?', 'CBC: which value is encrypted to get the second secret block?'),
-      solution: txt(`Der Klarblock wird zuerst mit dem vorigen Geheimblock verknüpft: ${hex4(p)} ⊕ ${hex4(prev)} = ${hex4(p ^ prev)}.`, `The plain block is first combined with the previous secret block: ${hex4(p)} ⊕ ${hex4(prev)} = ${hex4(p ^ prev)}.`),
+      question: txt('CBC: Welcher Wert wird verschlüsselt, um den zweiten Geheimblock zu erhalten?', 'CBC: which value is encrypted to get the second cipher block?'),
+      solution: txt(`Der Klarblock wird zuerst mit dem vorigen Geheimblock verknüpft: ${hex4(p)} ⊕ ${hex4(prev)} = ${hex4(p ^ prev)}.`, `The plain block is first combined with the previous cipher block: ${hex4(p)} ⊕ ${hex4(prev)} = ${hex4(p ^ prev)}.`),
       photo: 'siegel',
     };
   },
@@ -235,7 +235,7 @@ const KINDS: readonly ((rand: Rand, round: number) => Body)[] = [
     const d = 2 + (round % 9);
     return {
       ...typed('int', 2 ** d),
-      question: txt(`Ein Schlüssel wird von ${a} auf ${a + d} Bit verlängert. Wie viel mal so viele Schlüssel gibt es dann?`, `A key is extended from ${a} to ${a + d} bits. How many times as many keys are there then?`),
+      question: txt(`Ein Schlüssel wird von ${a} auf ${a + d} Bit verlängert. Wievielmal so viele Schlüssel gibt es dann?`, `A key is extended from ${a} to ${a + d} bits. How many times as many keys are there then?`),
       solution: txt(`Jedes Bit verdoppelt: 2 hoch ${d} = ${2 ** d}.`, `Each bit doubles: 2 to the power of ${d} = ${2 ** d}.`),
       photo: 'tresor',
     };
@@ -248,8 +248,8 @@ const KINDS: readonly ((rand: Rand, round: number) => Body)[] = [
     const d = a ^ b ^ c;
     return {
       ...typed('hex4', ea ^ eb ^ ec),
-      figure: { kind: 'table', head: [txt('Klartext', 'plaintext'), txt('Geheimblock', 'secret block')], rows: [[`a = ${hex4(a)}`, hex4(ea)], [`b = ${hex4(b)}`, hex4(eb)], [`c = ${hex4(c)}`, hex4(ec)], [`d = a⊕b⊕c = ${hex4(d)}`, '?']] },
-      question: txt('Bei diesem Lernmodell wurde das Ersetzen weggelassen. Welcher Geheimblock gehört zu d?', 'In this learning model the substitution has been left out. Which secret block belongs to d?'),
+      figure: { kind: 'table', head: [txt('Klartext', 'plaintext'), txt('Geheimblock', 'cipher block')], rows: [[`a = ${hex4(a)}`, hex4(ea)], [`b = ${hex4(b)}`, hex4(eb)], [`c = ${hex4(c)}`, hex4(ec)], [`d = a⊕b⊕c = ${hex4(d)}`, '?']] },
+      question: txt('Bei diesem Lernmodell wurde das Ersetzen weggelassen. Welcher Geheimblock gehört zu d?', 'In this learning model the substitution has been left out. Which cipher block belongs to d?'),
       solution: txt(`Ohne Ersetzen gilt E(d) = E(a) ⊕ E(b) ⊕ E(c) = ${hex4(ea ^ eb ^ ec)}. Deshalb braucht man das Ersetzen.`, `Without substitution E(d) = E(a) ⊕ E(b) ⊕ E(c) = ${hex4(ea ^ eb ^ ec)}. That is why substitution is needed.`),
       photo: 'uhr',
     };

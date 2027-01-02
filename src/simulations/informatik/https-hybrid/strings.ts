@@ -382,7 +382,7 @@ export const STRINGS = {
 
     sTitle: 'Who sees what?',
     laptop: 'Your laptop',
-    wlan: 'WLAN',
+    wlan: 'Wi-Fi',
     isp: 'Provider',
     server: 'Server',
     obs_wlan: 'Wireless network',
@@ -434,7 +434,7 @@ export const STRINGS = {
     e2transport: 'On line 1 the message is encrypted.',
     e3transport: 'The server decrypts: here it is readable! Then it encrypts again for Bob.',
     e4transport: 'On line 2 it is encrypted again.',
-    e5transport: 'Bob reads it. Only the way was protected, not against the server.',
+    e5transport: 'Bob reads it. Only the way was protected: the server could read along.',
     e1e2e: 'Alice writes. Her device encrypts with a key that only Bob can open.',
     e2e2e: 'On line 1 it is encrypted, usually also by transport encryption.',
     e3e2e: 'The server passes it on but cannot read the content.',

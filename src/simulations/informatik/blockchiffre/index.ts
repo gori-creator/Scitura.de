@@ -68,7 +68,7 @@ export default defineSimulation({
         { value: 'dec', label: L('entschlüsseln', 'decrypt') },
       ],
       default: 'enc',
-      help: L('Beim Entschlüsseln ist der Klartext-Eintrag der Geheimblock.', 'When decrypting, the plaintext field is the secret block.'),
+      help: L('Beim Entschlüsseln ist der Klartext-Eintrag der Geheimblock.', 'When decrypting, the plaintext field is the cipher block.'),
       visibleIf: is('runde'),
     },
     { key: 'st', type: 'text', label: L('Schritt', 'Step'), default: '0', maxLength: 3, control: false },
@@ -113,7 +113,7 @@ export default defineSimulation({
       visibleIf: is('betrieb'),
     },
     { key: 'iv', type: 'text', label: L('Startwert', 'Start value'), default: '5C1B', maxLength: 9, help: L('Für CBC und Zählerbetrieb. Er muss nicht geheim sein, aber je Nachricht neu.', 'For CBC and counter mode. It need not be secret but new for each message.'), visibleIf: (v) => is('betrieb')(v) && v.bm !== 'ecb' },
-    { key: 'bk', type: 'number', label: L('Veränderter Geheimblock', 'Changed secret block'), min: 0, max: PIC_BLOCKS, step: 1, default: 0, help: L('0 = nichts verändern.', '0 = change nothing.'), visibleIf: is('betrieb') },
+    { key: 'bk', type: 'number', label: L('Veränderter Geheimblock', 'Changed cipher block'), min: 0, max: PIC_BLOCKS, step: 1, default: 0, help: L('0 = nichts verändern.', '0 = change nothing.'), visibleIf: is('betrieb') },
     { key: 'n', type: 'choice', label: L('Schlüssellänge in Bit', 'Key length in bits'), options: KEY_LENGTHS.map((b) => ({ value: String(b), label: L(`${b} Bit`, `${b} bits`) })), default: '16', visibleIf: is('laenge') },
     { key: 'sp', type: 'number', label: L('Versuche je Sekunde: 10 hoch', 'Tries per second: 10 to the'), min: 3, max: 18, step: 1, default: 9, help: L('Angenommene Prüfgeschwindigkeit. 9 bedeutet eine Milliarde je Sekunde.', 'Assumed testing speed. 9 means a billion per second.'), visibleIf: is('laenge') },
     { key: 'ir', type: 'number', label: L('Behauptung Nr.', 'Claim no.'), min: 1, max: MYTHS, step: 1, default: 1, visibleIf: is('irrtum') },
@@ -137,7 +137,7 @@ export default defineSimulation({
         : is('wirrung')(v)
           ? L('Lass einen Schritt weg und sieh, was dann verloren geht.', 'Leave out one step and see what gets lost.')
           : is('betrieb')(v)
-            ? L('Kann man im Geheimbild noch etwas erkennen? Tippe einen Block an.', 'Can you still see something in the secret picture? Tap a block.')
+            ? L('Kann man im Geheimbild noch etwas erkennen? Tippe einen Block an.', 'Can you still see something in the encrypted picture? Tap a block.')
             : is('laenge')(v)
               ? L('Schätze zuerst die Zeit. Tippe dann eine Zeile an.', 'Estimate the time first. Then tap a row.')
               : is('irrtum')(v)
