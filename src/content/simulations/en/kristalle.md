@@ -65,6 +65,7 @@ Solubility in g per 100 g of water (rounded table values):
 - Real solutions often stay **supersaturated** for a while when cooling: crystals only start when there is a seed crystal or a speck of dust. In the simulation they grow straight away.
 - The **time-lapse** is strongly shortened. Evaporating takes days, a large alum crystal grows over weeks.
 - When **sugar solution evaporates**, a thick syrup forms first; crystals grow in it only very slowly.
+- For **alum** the numbers count only the substance without its water of crystallisation. Real alum crystals take up water and are therefore almost twice as heavy.
 - In the **particle model** the particles are drawn far too large, far too few and flat. What exactly the particles are made of, you will learn later.
 - Real crystals are rarely perfect: edges grow at different speeds, crystals grow together.
 
@@ -137,7 +138,7 @@ No. The particles stay the same size. A large crystal just has more particles �
 
 ### Task 6: Cooling table salt (higher level)
 
-100 g of water are saturated with table salt at 60 °C. The solution cools to 20 °C. How many grams of salt crystallise? Why so little? [Load task](?mode=wachsen&st=salz&wm=abkuehlen&lvl=vertieft&ask=0&tw=6)
+100 g of water are saturated with table salt at 60 °C. The solution cools to 20 °C. How many grams of salt crystallise? Why so little? [Load task](?mode=wachsen&st=salz&wm=abkuehlen&lvl=vertieft&ask=0&tw=0)
 
 <details>
 <summary>Show solution</summary>
@@ -148,7 +149,7 @@ $37.1 - 35.9 = 1.2$ g. Table salt dissolves almost equally well in warm and cold
 
 ### Task 7: Cooling alum (higher level)
 
-100 g of water are saturated with alum at 60 °C (24.8 g dissolved). The solution cools to 20 °C, where only 5.9 g dissolve. How many grams of alum crystallise? [Load task](?mode=wachsen&st=alaun&wm=abkuehlen&lvl=vertieft&ask=0&tw=6)
+100 g of water are saturated with alum at 60 °C (24.8 g dissolved). The solution cools to 20 °C, where only 5.9 g dissolve. How many grams of alum crystallise? [Load task](?mode=wachsen&st=alaun&wm=abkuehlen&lvl=vertieft&ask=0&tw=0)
 
 <details>
 <summary>Show solution</summary>

@@ -608,8 +608,8 @@ export const PROBES: Record<ProbeId, Probe> = {
     elements: ['Na', 'Li', 'Cs', 'Rb'],
     candidates: ['Li', 'Na', 'K', 'Rb', 'Cs', 'Ca', 'Sr'],
     text: L(
-      'Bunsen und Kirchhoff dampften 40 000 Liter Mineralwasser ein. Im Spektrum des Rückstands fanden sie zwei blaue und zwei rote Linien, die zu keinem bekannten Element passten. Welche Elemente siehst du?',
-      'Bunsen and Kirchhoff evaporated 40,000 litres of mineral water. In the spectrum of the residue they found two blue and two red lines that matched no known element. Which elements do you see?',
+      'Bunsen und Kirchhoff dampften 40 000 Liter Mineralwasser ein. Im Spektrum des Rückstands fanden sie zwei blaue und zwei violette Linien, die zu keinem bekannten Element passten. Welche Elemente siehst du?',
+      'Bunsen and Kirchhoff evaporated 40,000 litres of mineral water. In the spectrum of the residue they found two blue and two violet lines that matched no known element. Which elements do you see?',
     ),
   },
   roehre: {
@@ -633,12 +633,21 @@ export const PROBES: Record<ProbeId, Probe> = {
   },
 };
 
+/**
+ * Vergleichslinien eines Elements zu einer Probe. Im Sonnenlicht (Absorption)
+ * ohne die Banden: Moleküle wie CaOH gibt es nur in der Brennerflamme.
+ */
+export function referenceLines(id: ProbeId, el: ElementId): SpecLine[] {
+  const lines = SPECTRA[el].lines;
+  return PROBES[id].kind === 'absorption' ? lines.filter((l) => !l.band) : lines;
+}
+
 /** Linien einer Probe (Summe der Elemente) */
 export function probeLines(id: ProbeId): SpecLine[] {
   const pr = PROBES[id];
   const w: Partial<Record<ElementId, number>> = { Na: 1, Li: 0.8, Sr: 0.9, K: 1, Ca: 0.9, Ba: 0.9, Cs: 0.7, Rb: 0.7, Hg: 1, H: 0.6, Mg: 0.8, Fe: 0.8 };
   const out: SpecLine[] = [];
-  for (const el of pr.elements) for (const l of SPECTRA[el].lines) out.push({ ...l, i: l.i * (w[el] ?? 1) });
+  for (const el of pr.elements) for (const l of referenceLines(id, el)) out.push({ ...l, i: l.i * (w[el] ?? 1) });
   return out;
 }
 
@@ -685,7 +694,7 @@ export function checkAnalysis(id: ProbeId, selection: string): AnalysisResult {
  */
 export function matchScore(id: ProbeId, el: ElementId, tol = 1.5): number {
   const lines = probeLines(id);
-  const ref = SPECTRA[el].lines.filter((l) => isVisible(l.nm) && l.i >= 0.3);
+  const ref = referenceLines(id, el).filter((l) => isVisible(l.nm) && l.i >= 0.3);
   if (ref.length === 0) return 0;
   const found = ref.filter((r) => lines.some((l) => Math.abs(l.nm - r.nm) <= tol + (r.band ?? 0) / 2));
   return found.length / ref.length;
@@ -697,7 +706,7 @@ export function matchScore(id: ProbeId, el: ElementId, tol = 1.5): number {
  */
 export function unexplainedLines(id: ProbeId, selection: string, tol = 1.5): SpecLine[] {
   const sel = parseSelection(selection);
-  const refs = sel.flatMap((el) => SPECTRA[el].lines);
+  const refs = sel.flatMap((el) => referenceLines(id, el));
   return probeLines(id)
     .filter((l) => isVisible(l.nm) && l.i >= 0.15)
     .filter((l) => !refs.some((r) => Math.abs(r.nm - l.nm) <= tol + Math.max(r.band ?? 0, l.band ?? 0) / 2))
@@ -706,7 +715,7 @@ export function unexplainedLines(id: ProbeId, selection: string, tol = 1.5): Spe
 
 /** Elemente zur Auswahl, die eine bestimmte Linie erklären würden */
 export function elementsForLine(id: ProbeId, nm: number, tol = 1.5): ElementId[] {
-  return PROBES[id].candidates.filter((el) => SPECTRA[el].lines.some((r) => Math.abs(r.nm - nm) <= tol + (r.band ?? 0) / 2));
+  return PROBES[id].candidates.filter((el) => referenceLines(id, el).some((r) => Math.abs(r.nm - nm) <= tol + (r.band ?? 0) / 2));
 }
 
 /* ------------------------------------------------------------------ */

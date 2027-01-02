@@ -375,3 +375,14 @@ describe('Aufgaben', () => {
     for (let i = 0; i < 100; i++) expect(a()).toBe(b());
   });
 });
+
+describe('Aufgabentexte', () => {
+  it('„knapp unter 7“ steht nie neben 7,00; pOH und pH ergänzen sich zu 14', () => {
+    for (let n = 1; n <= 400; n++) {
+      const t = makeTask(n);
+      for (const c of t.choices ?? []) if (/knapp unter 7/.test(c.de)) expect(c.de).not.toMatch(/7,00/);
+      const m = /= (\d+,\d\d)\. pH = 14 − pOH = (\d+,\d\d)\./.exec(t.solution.de);
+      if (m) expect(Number(m[1]!.replace(',', '.')) + Number(m[2]!.replace(',', '.'))).toBeCloseTo(14, 6);
+    }
+  });
+});

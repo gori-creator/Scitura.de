@@ -710,7 +710,7 @@ export function makeTask(n: number): ImfTask {
       };
     }
     case 'stateroom': {
-      const s = SUBSTANCES[pickOf(r, ['br2', 'i2', 'cl2', 'c5h12', 'c4h10', 'hf'] as const)];
+      const s = SUBSTANCES[pickOf(r, ['br2', 'i2', 'cl2', 'c5h12', 'c4h10', 'nh3'] as const)];
       const order: ('s' | 'l' | 'g')[] = ['s', 'l', 'g'];
       const st = stateAt(s, ROOM);
       return {
@@ -718,7 +718,7 @@ export function makeTask(n: number): ImfTask {
         level,
         text: L(
           `${s.name.de} schmilzt bei ${deg(s.mp, 'de')} und siedet bei ${deg(s.bp, 'de')}. Welchen Aggregatzustand hat es bei 20 °C?`,
-          `${s.name.en} melts at ${deg(s.mp, 'en')} and boils at ${deg(s.bp, 'en')}. What is its state at 20 °C?`,
+          `${s.name.en[0]!.toUpperCase()}${s.name.en.slice(1)} melts at ${deg(s.mp, 'en')} and boils at ${deg(s.bp, 'en')}. What is its state at 20 °C?`,
         ),
         choices: order.map((x) => STATE_NAMES[x]),
         answer: order.indexOf(st) + 1,

@@ -428,7 +428,7 @@ export interface Substance {
 export const SUBSTANCES: readonly Substance[] = [
   { id: "h2", mol: "h2", mp: -259, bp: -253 },
   { id: "n2", mol: "n2", mp: -210, bp: -196 },
-  { id: "o2", mol: "o2", mp: -218, bp: -183 },
+  { id: "o2", mol: "o2", mp: -219, bp: -183 },
   { id: "ch4", mol: "ch4", mp: -182, bp: -162 },
   { id: "cl2", mol: "cl2", mp: -101, bp: -34 },
   { id: "h2o", mol: "h2o", mp: 0, bp: 100 },
@@ -601,7 +601,7 @@ export function makeTask(kind: TaskKind, r: () => number): BondTask {
         kind,
         text: L(
           `Wie viele Elektronenpaarbindungen bildet ein ${el}-Atom normalerweise?`,
-          `How many covalent bonds does a ${el} atom normally form?`,
+          `How many covalent bonds does ${/^[HNOF]$/.test(el) ? "an" : "a"} ${el} atom normally form?`,
         ),
         answer: n,
         solution: L(
@@ -675,8 +675,8 @@ export function makeTask(kind: TaskKind, r: () => number): BondTask {
         ),
         answer: c.n,
         solution: L(
-          `${mm.atoms[0]!.el}: ${VALENCE[mm.atoms[0]!.el]} Valenzelektronen, ${bondCount(mm, 0)} davon in Bindungen → ${c.n} freie Paare.`,
-          `${mm.atoms[0]!.el}: ${VALENCE[mm.atoms[0]!.el]} valence electrons, ${bondCount(mm, 0)} of them in bonds → ${c.n} lone pairs.`,
+          `${mm.atoms[0]!.el}: ${VALENCE[mm.atoms[0]!.el]} Valenzelektronen, ${bondCount(mm, 0)} davon in Bindungen → ${c.n} ${c.n === 1 ? "freies Paar" : "freie Paare"}.`,
+          `${mm.atoms[0]!.el}: ${VALENCE[mm.atoms[0]!.el]} valence electrons, ${bondCount(mm, 0)} of them in bonds → ${c.n} lone ${c.n === 1 ? "pair" : "pairs"}.`,
         ),
       };
     }

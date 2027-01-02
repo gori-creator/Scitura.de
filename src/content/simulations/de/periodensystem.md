@@ -56,7 +56,7 @@ Hauptgruppenelemente bilden Ionen mit der Elektronenhülle eines Edelgases (**Ok
 
 - Das **Schalenmodell** ist anschaulich, aber Elektronen kreisen nicht auf festen Bahnen. Das Orbitalmodell beschreibt Aufenthaltswahrscheinlichkeiten.
 - Der **Atomradius** ist keine scharfe Größe. Gezeigt werden Kovalenzradien.
-- Ab **Rutherfordium (104)** wurden nur einzelne Atome hergestellt, die nach Sekunden zerfallen. Ihre Eigenschaften sind nur vorhergesagt und werden nicht als Zahlen gezeigt.
+- Ab **Rutherfordium (104)** wurden nur einzelne Atome hergestellt, die nach Sekunden bis Stunden zerfallen. Ihre Eigenschaften sind nur vorhergesagt und werden nicht als Zahlen gezeigt.
 
 ## Ausprobieren
 
@@ -76,7 +76,7 @@ Hauptgruppenelemente bilden Ionen mit der Elektronenhülle eines Edelgases (**Ok
 
 ## Aufgaben
 
-**1. Stellung ablesen.** Schwefel hat die Ordnungszahl 16. Gib die Schalenbesetzung an und begründe, in welcher Periode und Hauptgruppe Schwefel steht. [Aufgabe laden](?mode=aufbau&e=16&box=0&_hide=1)
+**1. Stellung ablesen.** Schwefel hat die Ordnungszahl 16. Gib die Schalenbesetzung an und begründe, in welcher Periode und Hauptgruppe Schwefel steht. Die Simulation startet mit Natrium; stelle zur Kontrolle Schwefel ein. [Aufgabe laden](?mode=aufbau&e=11&box=0&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -84,7 +84,7 @@ Hauptgruppenelemente bilden Ionen mit der Elektronenhülle eines Edelgases (**Ok
 
 </details>
 
-**2. Ionen und Salze.** Welche Ionen bilden Magnesium und Stickstoff? Stelle die Formel von Magnesiumnitrid auf. [Aufgabe laden](?mode=tipps&tip=salz&sm=Mg&sn=N&_hide=1)
+**2. Ionen und Salze.** Welche Ionen bilden Magnesium und Stickstoff? Stelle die Formel von Magnesiumnitrid auf. Die Simulation startet mit Aluminiumoxid als Beispiel; stelle zur Kontrolle Magnesium und Stickstoff ein. [Aufgabe laden](?mode=tipps&tip=salz&sm=Al&sn=O&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -108,7 +108,7 @@ Stickstoff hat drei einzelne Elektronen in den drei 2p-Orbitalen (halb besetzt).
 
 </details>
 
-**5. Energiestufen (erhöhtes Niveau).** Ein Element der 3. Periode hat die Ionisierungsenergien 578, 1817, 2745, 11 577 kJ/mol. Um welches Element handelt es sich? [Aufgabe laden](?mode=aufbau&e=13&ies=1&_hide=1)
+**5. Energiestufen (erhöhtes Niveau).** Ein Element der 3. Periode hat die Ionisierungsenergien 578, 1817, 2745, 11 577 kJ/mol. Um welches Element handelt es sich? Die Simulation startet mit Natrium; vergleiche die Elemente der 3. Periode. [Aufgabe laden](?mode=aufbau&e=11&ies=1&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 

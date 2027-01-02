@@ -795,6 +795,22 @@ export const biologie: Subject = {
               ['nerve cell', 'neuron', 'axon', 'resting potential', 'action potential', 'sodium channel', 'potassium channel', 'sodium-potassium pump', 'depolarisation', 'repolarisation', 'hyperpolarisation', 'threshold', 'all or nothing', 'refractory period', 'myelin', 'node of Ranvier', 'saltatory', 'conduction', 'Goldman', 'Hodgkin-Huxley'],
             ),
           },
+          // Nr. 67
+          {
+            id: 'lichtsinneszelle',
+            status: 'ready',
+            slug: L('vom-licht-zum-nervensignal', 'from-light-to-nerve-signal'),
+            title: L('Vom Licht zum Nervensignal', 'From light to nerve signal'),
+            summary: L(
+              'Beobachte ein Stäbchen im Dunkeln und im Licht, ordne die Signalkette vom Rhodopsin bis zum Ionenkanal, zähle die Verstärkung, nimm eine Spannungskurve auf und vergleiche mit Riechen, Hören und Tasten. Mit Aufgaben.',
+              'Watch a rod cell in the dark and in light, order the signal chain from rhodopsin to the ion channel, count the amplification, record a voltage curve and compare with smell, hearing and touch. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Lichtsinneszelle', 'Fotorezeptor', 'Stäbchen', 'Rhodopsin', 'Retinal', 'Transducin', 'G-Protein', 'Phosphodiesterase', 'cGMP', 'Second Messenger', 'Dunkelstrom', 'Rezeptorpotenzial', 'Hyperpolarisation', 'Glutamat', 'Signaltransduktion', 'Signalverstärkung', 'Dunkeladaptation', 'Kohlrausch-Knick', 'Sinneszelle', 'Transduktion'],
+              ['photoreceptor', 'rod cell', 'rhodopsin', 'retinal', 'transducin', 'G protein', 'phosphodiesterase', 'cGMP', 'second messenger', 'dark current', 'receptor potential', 'hyperpolarisation', 'glutamate', 'signal transduction', 'amplification', 'dark adaptation', 'Kohlrausch kink', 'sensory cell', 'transduction'],
+            ),
+          },
         ]),
       ],
     }),

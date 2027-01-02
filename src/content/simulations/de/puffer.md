@@ -110,7 +110,7 @@ NH₄⁺ + OH⁻ → NH₃ + H₂O: 7 mmol NH₄⁺, 13 mmol NH₃. pH = 9,25 + 
 
 </details>
 
-**4. Puffer herstellen.** Du sollst einen Phosphatpuffer mit pH 7,5 herstellen (pK_S = 7,21). In welchem Verhältnis müssen HPO₄²⁻ und H₂PO₄⁻ stehen? [Aufgabe laden](?mode=verhaeltnis&buf=phosphate&ca=0.05&cb=0.1&_hide=1)
+**4. Puffer herstellen.** Du sollst einen Phosphatpuffer mit pH 7,5 herstellen (pK_S = 7,21). In welchem Verhältnis müssen HPO₄²⁻ und H₂PO₄⁻ stehen? [Aufgabe laden](?mode=verhaeltnis&buf=phosphate&ca=0.1&cb=0.1&_hide=1)
 
 <details>
 <summary>Lösung</summary>

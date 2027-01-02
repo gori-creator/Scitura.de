@@ -33,7 +33,7 @@ Metall-Ionen färben die Brennerflamme: Lithium karminrot, Natrium gelb, Kalium 
 
 Ein einzelner Test zeigt oft nur ein Ion. Natriumchlorid und Lithiumchlorid geben beide mit Silbernitrat weißes Silberchlorid – erst die Flammenfarbe unterscheidet sie.
 
-**Sicherheit:** Silbernitrat und Bariumchlorid sind giftig bzw. ätzend; die Knallgasprobe nur mit kleinen Mengen und Schutzbrille.
+**Sicherheit:** Silbernitrat und Bariumchlorid sind ätzend bzw. giftig; die Knallgasprobe nur mit kleinen Mengen und Schutzbrille.
 
 ## So benutzt du die Simulation
 
@@ -48,7 +48,7 @@ Ein einzelner Test zeigt oft nur ein Ion. Natriumchlorid und Lithiumchlorid gebe
 <details>
 <summary>Lösung</summary>
 
-Nur in reinem Sauerstoff flammt der Span auf. In Luft (21 % O₂) glimmt er weiter, in CO₂ erlischt er.
+Nur in reinem Sauerstoff flammt der Span auf. In Luft (21 % O₂) glimmt er weiter, in CO₂ erlischt er. In Wasserstoff flammt er nicht auf; das Gas kann sich aber an der Glut entzünden.
 
 </details>
 

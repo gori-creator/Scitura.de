@@ -368,7 +368,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "Q2.3.3",
               title: L("Hormone, Lernen und Störungen (Leistungskurs)", "Hormones, learning and disorders (advanced course)"),
               summary: L("Rezeptorpotenzial und Sinneszellen, Hormonwirkung, Lernen, neurologische Erkrankungen und bildgebende Verfahren.", "Receptor potential and sensory cells, hormone action, learning, neurological diseases and imaging methods."),
-              simulations: ["gehirn-lernen", "stress-hormone"],
+              simulations: ["gehirn-lernen", "stress-hormone", "lichtsinneszelle"],
             },
           ],
         },
