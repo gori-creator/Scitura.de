@@ -162,13 +162,15 @@ export function drawLight(v: PanelView, r: Rect, month: number, tree: Tree, set:
     ? T(v, 'Ziehe durch das Jahr. Beobachte Blätter und Blüten.', 'Drag through the year. Watch leaves and flowers.')
     : tree === 'fichte'
       ? T(v, 'Fichten behalten ihre Nadeln. Im dichten Forst bleibt es das ganze Jahr dunkel, Kräuter fehlen fast ganz.', 'Spruces keep their needles. In a dense plantation it stays dark all year and herbs are almost missing.')
-      : fl > 0.3
+      : fl > 0.3 && light > 0.1
         ? T(v, 'Die Bäume haben noch wenig Laub. Buschwindröschen nutzen das Licht und blühen jetzt.', 'The trees still have few leaves. Wood anemones use the light and flower now.')
-        : light < 0.1 && month < 10
-          ? T(v, 'Das dichte Laub fängt fast alles Licht ab. Die Frühblüher haben ihre Blätter schon eingezogen.', 'The dense leaves catch almost all light. The spring flowers have already drawn in their leaves.')
-          : month >= 9
-            ? T(v, 'Das Laub fällt. Am Boden wird es wieder heller, aber auch kälter.', 'The leaves fall. The ground gets brighter again, but also colder.')
-            : T(v, 'Ohne Laub ist es am Boden recht hell, aber zu kalt zum Wachsen.', 'Without leaves the ground is quite bright, but too cold for growth.');
+        : fl > 0.3
+          ? T(v, 'Das Laub ist jetzt ausgetrieben, am Boden wird es dunkel. Die letzten Buschwindröschen verblühen.', 'The leaves have opened now and the ground gets dark. The last wood anemones fade.')
+          : light < 0.1 && month < 10
+            ? T(v, 'Das dichte Laub fängt fast alles Licht ab. Die Frühblüher haben ihre Blätter schon eingezogen.', 'The dense leaves catch almost all light. The spring flowers have already drawn in their leaves.')
+            : month >= 9 && month < 12
+              ? T(v, 'Das Laub fällt. Am Boden wird es wieder heller, aber auch kälter.', 'The leaves fall. The ground gets brighter again, but also colder.')
+              : T(v, 'Ohne Laub ist es am Boden recht hell, aber zu kalt zum Wachsen.', 'Without leaves the ground is quite bright, but too cold for growth.');
   paragraph(v, say, b.x + 14, ax.bottom + 30, b.w - 28, { size: 14.5, maxH: ex + 6 });
 }
 

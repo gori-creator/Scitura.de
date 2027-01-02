@@ -65,6 +65,7 @@ A **pyramid of energy** is never upside down. Pyramids of **biomass** and of **n
 - The drawings are not to scale.
 - No animal is “useful” or “harmful”. Every species has its place in the web.
 - The thought experiment without decomposers is simplified.
+- Plants and decomposers respire too and release carbon dioxide. This is not drawn in the cycle.
 
 ## Try it out
 
