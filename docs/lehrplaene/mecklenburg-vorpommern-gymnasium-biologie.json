@@ -1292,7 +1292,8 @@
                 "en": "Forest ecosystem, trophic levels, flow of matter and energy, carbon cycle. Advanced course also: nitrogen cycle, succession and other ecosystems."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stickstoffkreislauf"
               ]
             },
             {

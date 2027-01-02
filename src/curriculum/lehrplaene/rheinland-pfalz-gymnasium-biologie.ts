@@ -321,7 +321,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT4.2",
               title: L("Dynamik von Ökosystemen", "Ecosystem dynamics"),
               summary: L("Biotop, Biozönose, Trophieebenen, Kohlenstoffkreislauf und Energiefluss. Im Leistungsfach zusätzlich: Nahrungspyramiden, Stickstoffkreislauf und Sukzession.", "Biotope, community, trophic levels, carbon cycle and energy flow. Advanced course also: food pyramids, nitrogen cycle and succession."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "LT4.3",

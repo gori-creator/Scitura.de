@@ -604,7 +604,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "O.4",
               title: L("Systemökologie", "Systems ecology"),
               summary: L("Ökosystem Wald, Trophieebenen, Stoff- und Energiestrom, Kohlenstoffkreislauf. Im Leistungskurs zusätzlich: Stickstoffkreislauf, Sukzession und weitere Ökosysteme.", "Forest ecosystem, trophic levels, flow of matter and energy, carbon cycle. Advanced course also: nitrogen cycle, succession and other ecosystems."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "O.5",

@@ -984,6 +984,22 @@ export const biologie: Subject = {
               ['climate change', 'warming', 'phenology', 'apple blossom', 'late frost', 'pied flycatcher', 'migratory birds', 'caterpillars', 'food web', 'phenological mismatch', 'rock ptarmigan', 'altitudinal zones', 'range shift', 'coral bleaching', 'coral reef', 'degree heating weeks', 'symbiosis', 'bark beetle', 'spruce', 'drought', 'forest dieback', 'extinction', 'biodiversity'],
             ),
           },
+          // Nr. 59
+          {
+            id: 'stickstoffkreislauf',
+            status: 'ready',
+            slug: L('stickstoffkreislauf', 'nitrogen-cycle'),
+            title: L('Stickstoffkreislauf', 'Nitrogen cycle'),
+            summary: L(
+              'Begleite ein Stickstoffatom durch Luft, Boden, Klee, Kuh und See, gib Bodenbakterien Luft oder Wasser, sage im Topfversuch voraus, welche Pflanzen klein bleiben, plane vier Jahre Acker ohne zu viel Nitrat und schätze den Anteil des Menschen. Mit Aufgaben.',
+              'Follow a nitrogen atom through air, soil, clover, cow and lake, give soil bacteria air or water, predict which plants stay small in a pot experiment, plan four years of farming without too much nitrate and estimate the human share. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Stickstoffkreislauf', 'Stickstoff', 'Stoffkreislauf', 'Stickstoff-Fixierung', 'Nitrifikation', 'Denitrifikation', 'Ammonifikation', 'Ammonium', 'Nitrat', 'Nitrit', 'Lachgas', 'Knöllchenbakterien', 'Symbiose', 'Klee', 'Nitrosomonas', 'Nitrobacter', 'Bodenbakterien', 'Destruenten', 'Dünger', 'Gülle', 'Fruchtfolge', 'Zwischenfrucht', 'Auswaschung', 'Grundwasser', 'Algenblüte', 'Eutrophierung'],
+              ['nitrogen cycle', 'nitrogen', 'nutrient cycle', 'nitrogen fixation', 'nitrification', 'denitrification', 'ammonification', 'ammonium', 'nitrate', 'nitrite', 'nitrous oxide', 'root nodule bacteria', 'symbiosis', 'clover', 'Nitrosomonas', 'Nitrobacter', 'soil bacteria', 'decomposers', 'fertiliser', 'slurry', 'crop rotation', 'cover crop', 'leaching', 'groundwater', 'algal bloom', 'eutrophication'],
+            ),
+          },
         ]),
         topic('populationen', L('Populationen', 'Populations'), [
           {

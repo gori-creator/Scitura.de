@@ -517,7 +517,8 @@
                 "en": "Biotope and community, layering, cycles, energy flow, self-regulation."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stickstoffkreislauf"
               ]
             },
             {
@@ -889,7 +890,8 @@
                 "en": "Layering, succession, trophic levels, food web, carbon and nitrogen cycle."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stickstoffkreislauf"
               ]
             },
             {

@@ -305,7 +305,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.3.3.2",
               title: L("Nahrungsbeziehungen, Energie und Stoffkreisläufe", "Food relationships, energy and matter cycles"),
               summary: L("Nahrungsnetze, Biomassepyramide, Energiefluss sowie Kohlenstoff- oder Stickstoffkreislauf.", "Food webs, biomass pyramid, energy flow, carbon or nitrogen cycle."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "3.3.3.3",

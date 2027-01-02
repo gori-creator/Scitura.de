@@ -1308,7 +1308,8 @@
                 "en": "Advanced course only: nitrifying bacteria, lactic and alcoholic fermentation compared with respiration."
               },
               "simulations": [
-                "zellatmung"
+                "zellatmung",
+                "stickstoffkreislauf"
               ]
             },
             {
@@ -1393,7 +1394,8 @@
                 "en": "Trophic levels, energy loss and carbon cycle. Advanced course also: nitrogen cycle."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stickstoffkreislauf"
               ]
             },
             {
