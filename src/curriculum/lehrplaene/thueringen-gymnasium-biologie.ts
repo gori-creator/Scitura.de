@@ -92,7 +92,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT4.2",
               title: L("Ernährung und Verdauung", "Nutrition and digestion"),
               summary: L("Nahrungsbestandteile, Weg der Nährstoffe und ausgewogene Ernährung.", "Food components, path of nutrients and a balanced diet."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "MNT4.3",

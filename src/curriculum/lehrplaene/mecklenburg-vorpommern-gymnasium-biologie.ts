@@ -71,7 +71,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "5.6.3",
               title: L("Ernährung und Verdauung des Menschen", "Human nutrition and digestion"),
               summary: L("Nährstoffe und ihr Nachweis, Weg der Nahrung durch den Verdauungstrakt, gesunde Lebensweise.", "Nutrients and how to test for them, the path of food through the digestive tract, healthy living."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "5.6.4",

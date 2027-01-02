@@ -60,7 +60,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "5.3.2",
               title: L("Ernährung und Verdauung", "Nutrition and digestion"),
               summary: L("Nährstoffe und einfache Nachweise, ausgewogene Ernährung, Verdauungsweg und Aufnahme ins Blut.", "Nutrients and simple tests, balanced diet, the digestive tract and absorption into the blood."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "5.3.3",

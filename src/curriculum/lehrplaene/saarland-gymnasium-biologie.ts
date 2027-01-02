@@ -54,6 +54,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "NW5.2.2",
               title: L("Nährstoffe und gesunde Ernährung", "Nutrients and healthy eating"),
               summary: L("Energie und Baustoffe, Nährstoffnachweise und Krankheiten vorbeugen.", "Energy and building materials, nutrient tests and preventing disease."),
+              simulations: ["ernaehrung"],
             },
             {
               code: "NW5.2.3",
@@ -251,6 +252,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "F.2",
               title: L("Ernährung und Fitness", "Nutrition and fitness"),
               summary: L("Zusammenhang von Sport, Ernährung und Gesundheit.", "Links between sport, nutrition and health."),
+              simulations: ["ernaehrung"],
             },
             {
               code: "F.3",

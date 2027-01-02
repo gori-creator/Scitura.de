@@ -85,7 +85,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "KE.1",
               title: L("Nahrung liefert Baustoffe und Energie", "Food supplies building materials and energy"),
               summary: L("Nahrungsbestandteile, Bau der Verdauungsorgane und enzymatische Verdauung; gesunde und nachhaltige Ernährung.", "Components of food, structure of the digestive organs and digestion by enzymes; healthy and sustainable eating."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "KE.2",
