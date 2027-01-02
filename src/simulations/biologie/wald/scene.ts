@@ -215,7 +215,10 @@ export function drawLitter(v: PanelView, r: Rect, leaf: Leaf, years: number, set
     const s = Math.min((w - 10) / 3, f.narrow ? 36 : 54);
     pics.forEach((p, j) => centred(v, p, { x: x + w / 2 - (pics.length * s) / 2 + j * s, y: ly, w: s - 3, h: s - 3 }));
     if (!pics.length) label(v, '–', x + w / 2, ly + s / 2, { size: 22, align: 'center', color: v.th.muted });
-    label(v, loc(v, BAG_WHO[k]), x + w / 2, a.y + a.h - 24, { size: fit(v, loc(v, BAG_WHO[k]), 12.5, w - 8), align: 'center', color: v.th.muted });
+    // auf dem Handy passt „Tiere, Pilze, Bakterien“ nur in zwei Zeilen
+    const who = loc(v, BAG_WHO[k]);
+    const cut = f.narrow && who.split(' ').length > 2 ? who.lastIndexOf(' ') : who.length;
+    [who.slice(0, cut), who.slice(cut + 1)].filter(Boolean).forEach((t, j) => label(v, t, x + w / 2, a.y + a.h - 24 + j * 14, { size: fit(v, t, 12.5, w - 12), align: 'center', color: v.th.muted }));
   });
 
   const lh = f.narrow ? 76 : 84;

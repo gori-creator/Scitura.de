@@ -1,4 +1,5 @@
 /** Übungsaufgaben „Der Wald im Jahr“: sechs Arten je Niveau. */
+import { groupThousands } from '../../../sim-core';
 import { L, num, pick, taskMaker, type BiText, type Level } from '../../../sim-core/bio';
 import { LAYERS, spread } from './model';
 import { DWELLERS, LAYER_NAMES } from './names';
@@ -95,9 +96,8 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
       const top = pick(r, [20000, 40000, 50000, 80000]);
       const p = pick(r, [2, 3, 5]);
       const x = (top * p) / 100;
-      const t = [top.toLocaleString('de-DE'), top.toLocaleString('en-GB')];
-      const xx = [x.toLocaleString('de-DE'), x.toLocaleString('en-GB')];
-      return numeric(L(`Über dem Wald misst du ${t[0]} Lux. Am Boden kommen ${p} % an. Wie viel Lux sind das?`, `Above the forest you measure ${t[1]} lux. ${p} % reach the ground. How many lux is this?`), x, x * 0.005, 'lx', L(`${t[0]} · ${both(p / 100, 2)[0]} = ${xx[0]} Lux`, `${t[1]} × ${both(p / 100, 2)[1]} = ${xx[1]} lux`), { top, p }, { pics: ['wald-sommer'] });
+      const t = groupThousands(String(top)); // beide Sprachen gleich
+      return numeric(L(`Über dem Wald misst du ${t} Lux. Am Boden kommen ${p} % an. Wie viel Lux sind das?`, `Above the forest you measure ${t} lux. ${p} % reach the ground. How many lux is this?`), x, x * 0.005, 'lx', L(`${t} · ${both(p / 100, 2)[0]} = ${x} Lux`, `${t} × ${both(p / 100, 2)[1]} = ${x} lux`), { top, p }, { pics: ['wald-sommer'] });
     }
     case 'nachbarn': {
       const size = 5;
