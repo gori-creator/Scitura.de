@@ -382,6 +382,13 @@ describe('Bindungsenthalpien: Spalten minus Bilden', () => {
     expect(text).toContain('−802,5');
     expect(text).toMatch(/Mittelwert|Durchschnitt/);
   });
+
+  it('Wasser ist nicht zweiatomig: eigener Hinweis zur guten Übereinstimmung', () => {
+    const r = bondReaction('h2o');
+    const text = all(bondLines(C, r, bondResult(r), MEAN_BOND_ENTHALPY));
+    expect(text).toContain('Wassermolekül');
+    expect(text).not.toContain('zweiatomig');
+  });
 });
 
 describe('Born-Haber-Kreisprozess', () => {
@@ -422,7 +429,10 @@ describe('Born-Haber-Kreisprozess', () => {
     const s = salt('nacl');
     expect(stateAfter('start', s).label).toBe('Na(s) + ½ Cl₂(g)');
     expect(stateAfter('atomize-nonmetal', s).label).toBe('Na(g) + Cl(g)');
-    expect(stateAfter('ionize-1', s).glyph).toBe('ions');
+    // nach dem Ionisieren ist nur das Metall geladen, erst nach der Elektronenaffinität auch Chlor
+    expect(stateAfter('ionize-1', s).glyph).toBe('cation');
+    expect(stateAfter('ionize-2', salt('mgo')).glyph).toBe('cation');
+    expect(stateAfter('affinity-1', s).glyph).toBe('ions');
     expect(stateAfter('lattice', s).glyph).toBe('lattice');
     expect(stateAfter('start', salt('cacl2')).label).toBe('Ca(s) + Cl₂(g)');
   });

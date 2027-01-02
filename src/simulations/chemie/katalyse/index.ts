@@ -216,7 +216,8 @@ export default defineSimulation({
     let time = 0;
 
     const simple = () => p.lvl === 'einfach';
-    const numbers = () => !simple() && p.nums;
+    // Aufgabenmodus: berechnete Zahlen erst nach dem Aufdecken
+    const numbers = () => !simple() && p.nums && !ctx.hidden;
     const still = () => prefersReducedMotion();
     const play = () => {
       if (!still()) ctx.clock.play();
@@ -267,7 +268,7 @@ export default defineSimulation({
       if (mode === 'versuch') {
         const a = setupA();
         const t = shownT();
-        ctx.readout('info', tr('rdExp', { t: fmt.num(t, 0), v: fmt.num(oxygenAt(a, t), 1), e: fmt.num(oxygenFinal(a.vol), 1) }));
+        ctx.readout('info', tr('rdExp', { t: fmt.num(t, 0), v: ctx.hidden ? '?' : fmt.num(oxygenAt(a, t), 1), e: ctx.hidden ? '?' : fmt.num(oxygenFinal(a.vol), 1) }));
         if (a.cat === 'none') key = tr('rdNone');
         else {
           const h = peroxideHalfLife(a);
@@ -314,6 +315,7 @@ export default defineSimulation({
     };
 
     return {
+      hiddenChange: () => updateReadouts(),
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
         if (fresh || changed.has('qn')) {
@@ -397,21 +399,21 @@ export default defineSimulation({
         switch (p.mode as Mode) {
           case 'versuch': {
             const a = setupA();
-            drawExperiment(v, r, { a, b: setupB(), second: p.sec && a.cat !== 'none', t: shownT(), window: windowS(), numbers: numbers(), simple: simple() });
+            drawExperiment(v, r, { a, b: setupB(), second: p.sec && a.cat !== 'none', t: shownT(), window: windowS(), numbers: numbers(), simple: simple(), hide: ctx.hidden });
             break;
           }
           case 'energie':
-            drawEnergy(v, r, { path: path(), T: p.Te + K0, numbers: numbers(), simple: simple() });
+            drawEnergy(v, r, { path: path(), T: p.Te + K0, numbers: numbers(), simple: simple(), hide: ctx.hidden });
             break;
           case 'oberflaeche':
             drawSurface(v, r, { T: p.Ts + K0, poison: p.poi / 100, sites: sites(), numbers: numbers(), simple: simple() });
             break;
           case 'enzym':
-            drawEnzyme(v, r, { S: p.S, T: p.Tz + K0, pH: p.ph, inhibitor: p.inh && !simple(), numbers: numbers(), simple: simple() });
+            drawEnzyme(v, r, { S: p.S, T: p.Tz + K0, pH: p.ph, inhibitor: p.inh && !simple(), numbers: numbers(), simple: simple(), hide: ctx.hidden });
             break;
           case 'gleichgewicht': {
             const rr = esterRuns();
-            drawEquilibrium(v, r, { alcohol: p.alc, t: p.tq, uncat: rr.uncat, cat: rr.cat, numbers: numbers(), simple: simple() });
+            drawEquilibrium(v, r, { alcohol: p.alc, t: p.tq, uncat: rr.uncat, cat: rr.cat, numbers: numbers(), simple: simple(), hide: ctx.hidden });
             break;
           }
           case 'ueben':

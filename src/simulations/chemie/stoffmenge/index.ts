@@ -94,9 +94,9 @@ export default defineSimulation({
           ? L('Tippe eine Summenformel ein, z. B. CO2, Ca(OH)2 oder C6H12O6.', 'Type a molecular formula, e.g. CO2, Ca(OH)2 or C6H12O6.')
           : L('Rechne mit gerundeten Atommassen (eine Nachkommastelle). Bei Auswahlaufgaben gibst du die Nummer ein.', 'Use rounded atomic masses (one decimal place). For choice tasks, enter the number.'),
   readouts: [
-    { key: 'M', label: L('Molare Masse M', 'Molar mass M') },
-    { key: 'n', label: L('Stoffmenge n', 'Amount n') },
-    { key: 'N', label: L('Teilchenzahl N', 'Number of particles N') },
+    { key: 'M', label: L('Molare Masse M', 'Molar mass M'), spoiler: true },
+    { key: 'n', label: L('Stoffmenge n', 'Amount n'), spoiler: true },
+    { key: 'N', label: L('Teilchenzahl N', 'Number of particles N'), spoiler: true },
   ],
   presets: [
     { id: 'fe', label: L('10 g Eisen', '10 g of iron'), values: { mode: 'zaehlen', stoff: 'eisen', m: 10 } },
@@ -457,17 +457,21 @@ export default defineSimulation({
       let y = card.y + pad + fs;
       const pn = PARTICLE_NAME[s.kind][lang()];
       const f = fText(s.formula);
+      // Aufgabenmodus: Ergebnisse erst nach dem Aufdecken
+      const M = ctx.isHidden('M') ? '?' : num(lang(), a.M, 2);
+      const n = ctx.isHidden('n') ? '?' : smart(lang(), a.n);
+      const N = ctx.isHidden('N') ? '?' : sci(lang(), a.N, 2);
       const rows: { head: string; body: string; color: string }[] = [
         { head: tx('1  Wiegen', '1  Weigh'), body: `m = ${num(lang(), p.m, 2)} g`, color: t.series[0]! },
-        { head: tx('2  Molare Masse ablesen', '2  Read the molar mass'), body: `M(${f}) = ${num(lang(), a.M, 2)} g/mol`, color: t.series[1]! },
+        { head: tx('2  Molare Masse ablesen', '2  Read the molar mass'), body: `M(${f}) = ${M} g/mol`, color: t.series[1]! },
         {
           head: tx('3  Stoffmenge berechnen', '3  Calculate the amount'),
-          body: `n = m / M = ${num(lang(), p.m, 2)} g : ${num(lang(), a.M, 2)} g/mol = ${smart(lang(), a.n)} mol`,
+          body: `n = m / M = ${num(lang(), p.m, 2)} g : ${M} g/mol = ${n} mol`,
           color: t.series[2]!,
         },
         {
           head: tx(`4  Teilchen zählen (${pn})`, `4  Count the particles (${pn})`),
-          body: `N = n · N_A = ${smart(lang(), a.n)} mol · ${sci(lang(), 6.022e23, 3)} /mol = ${sci(lang(), a.N, 2)}`,
+          body: `N = n · N_A = ${n} mol · ${sci(lang(), 6.022e23, 3)} /mol = ${N}`,
           color: t.series[4]!,
         },
       ];
@@ -479,6 +483,7 @@ export default defineSimulation({
         subText(g, r.body, card.x + pad, y, { size, family: t.font, weight: 600, color: t.text, align: 'left' });
         y += lh * 1.25;
       }
+      if (ctx.hidden) return;
       // Einordnung
       g.save();
       g.strokeStyle = withAlpha(t.muted, 0.3);
@@ -642,6 +647,7 @@ export default defineSimulation({
         return;
       }
       const f = fText(p.f.trim());
+      const hide = ctx.isHidden('M');
       const gap = 10;
       const barCard: Rect = { x: 8, y: H - 8 - 92, w: W - 16, h: 92 };
       const stage: Rect = narrow ? { x: 8, y: 8, w: W - 16, h: Math.round(H * 0.4) } : { x: 8, y: 8, w: Math.round(W * 0.42), h: barCard.y - gap - 8 };
@@ -649,7 +655,7 @@ export default defineSimulation({
 
       // Bühne: alle Atome eines Teilchens (einer Formeleinheit) als große Kugeln, nach Element sortiert
       drawModelStage(g, stage, t, t.series[0]!);
-      const head = `M(${f}) = ${num(lang(), b.M, 2)} g/mol`;
+      const head = `M(${f}) = ${hide ? '?' : num(lang(), b.M, 2)} g/mol`;
       text(head, stage.x + stage.w / 2, stage.y + 34, { align: 'center', size: fitSize(head, narrow ? 21 : 23, 800, stage.w - 28), weight: 800, color: t.series[0] });
       const total = b.rows.reduce((q, r) => q + r.count, 0);
       const list: { sym: string; k: number }[] = [];
@@ -712,7 +718,7 @@ export default defineSimulation({
         text(nm, colX[0]! + br * 2 + 6, y, { size: fitSize(nm, fs, 700, colX[1]! - colX[0]! - br * 2 - 10), weight: 700 });
         text(`${r.count}`, colX[1]!, y, { size: fs });
         text(`${num(lang(), r.M, 2)} u`, colX[2]!, y, { size: fs });
-        const prod = `${r.count} · ${num(lang(), r.M, 2)} = ${num(lang(), r.total, 2)}`;
+        const prod = `${r.count} · ${num(lang(), r.M, 2)} = ${hide ? '?' : num(lang(), r.total, 2)}`;
         text(prod, pad + tw, y, { align: 'right', size: fitSize(prod, fs, 600, pad + tw - colX[2]! - 62) });
         y += lh;
       }
@@ -721,7 +727,7 @@ export default defineSimulation({
         y += lh;
       }
       rule(pad + tw * 0.45, y - lh * 0.6, 0.5);
-      const sum = `${tx('Summe', 'Sum')}: ${num(lang(), b.M, 2)} g/mol`;
+      const sum = `${tx('Summe', 'Sum')}: ${hide ? '?' : num(lang(), b.M, 2)} g/mol`;
       text(sum, pad + tw, y + 2, { align: 'right', size: fitSize(sum, fs + 1, 800, tw * 0.8), weight: 800 });
 
       // Massenanteile als Balken
@@ -751,7 +757,7 @@ export default defineSimulation({
           g.fillStyle = t.dark ? '#141b26' : '#ffffff';
           g.fillRect(x - 1, by, 2, barH);
         }
-        const pct = `${r.symbol} ${num(lang(), (100 * r.total) / b.M, 1)} %`;
+        const pct = `${r.symbol} ${hide ? '?' : num(lang(), (100 * r.total) / b.M, 1)} %`;
         if (w > 72) text(pct, x + w / 2, by + barH / 2 + 1, { align: 'center', base: 'middle', size: 13.5, weight: 750, color: labelColorOn(c, t) });
         else if (w > 2) small.push({ x: x + w / 2, t: pct });
         x += w;

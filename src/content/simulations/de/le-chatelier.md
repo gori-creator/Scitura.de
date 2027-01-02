@@ -163,7 +163,7 @@ Zuerst wird das Gas dunkler: Dieselbe Menge NO₂ ist in halb so viel Raum (Konz
 <details>
 <summary>Lösung</summary>
 
-Es reagieren noch x mol: (⅔ + x)² / ((4/3 − x)(⅓ − x)) = 4. Umgeformt: 3x² − 8x + 4/3 = 0, also x = (8 − √48) / 6 = 0,179 mol. Ester: 0,667 + 0,179 = 0,846 mol. Vom Alkohol sind nur noch 0,155 mol übrig.
+Es reagieren noch x mol: (⅔ + x)² / ((4/3 − x)(⅓ − x)) = 4. Umgeformt: 3x² − 8x + 4/3 = 0, also x = (8 − √48) / 6 = 0,179 mol. Ester: ⅔ + 0,179 = 0,845 mol. Vom Alkohol sind nur noch 0,155 mol übrig.
 
 </details>
 

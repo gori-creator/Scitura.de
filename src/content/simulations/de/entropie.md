@@ -75,7 +75,7 @@ $$\Delta S_\text{Umgebung} = -\frac{\Delta_r H}{T}$$
 
 Eine exotherme Reaktion (ΔH < 0) erhöht also die Entropie der Umgebung. Das erklärt drei Beobachtungen:
 
-- **Wasser gefriert unter 0 °C**, obwohl seine Entropie sinkt (−22,0 J/(mol·K)): Die abgegebene Schmelzwärme erhöht die Entropie der Umgebung stärker. Bei 263 K: +22,8 − 22,0 = +0,8 J/(mol·K).
+- **Wasser gefriert unter 0 °C**, obwohl seine Entropie sinkt (−22,0 J/(mol·K)): Die abgegebene Schmelzwärme erhöht die Entropie der Umgebung stärker. Bei 263 K: +22,9 − 22,0 = +0,9 J/(mol·K).
 - **Ammoniumnitrat löst sich endotherm** (Kältepack): ΔS(Umgebung) = −86,2 J/(mol·K), aber ΔS(System) = +108,7 J/(mol·K). Zusammen +22,5 → freiwillig.
 - **Kalk wird erst ab etwa 1119 K gebrannt**: Bei niedriger Temperatur wiegt −ΔH/T schwerer als ΔS(System). Die Grenztemperatur ist T = ΔH / ΔS.
 

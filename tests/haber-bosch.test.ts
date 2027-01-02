@@ -615,4 +615,9 @@ describe('Technisches Verfahren: Energiebilanz und Ausbeute', () => {
     const c = makeTask(13);
     expect(c.choices?.length).toBe(3);
   });
+
+  it('Aufgaben-Links im Lernmaterial laden die Zahlen aus dem Aufgabentext', () => {
+    expect(makeTask(144).text.de).toContain('für 1 t Ammoniak');
+    expect(makeTask(29).text.de).toContain('kommen 12 mol NH₃');
+  });
 });

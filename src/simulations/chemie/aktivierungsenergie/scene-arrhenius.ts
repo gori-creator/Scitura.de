@@ -78,10 +78,13 @@ function drawData(v: View, r: Rect, s: ArrView, phone: boolean): number {
     y += paragraph(v, v.tr('twoPoint'), x0, y, w, { size: 12, weight: 650 }) + 2;
     label(v, 'E_A = R · ln(k₂/k₁) / (1/T₁ − 1/T₂)', x0, y + 8, { size: 12.5 });
     y += 22;
-    if (!s.simple && r.w >= 420) {
+    // zweimal derselbe Punkt: 0/0, keine Rechnung möglich
+    const same = s.i === s.j;
+    if (!same && !s.simple && r.w >= 420) {
       y += paragraph(v, `= 8,314 J/(mol·K) · ln(${v.fmt.num(k2 / k1, 1)}) / (${v.fmt.num(1 / T1, 6)} − ${v.fmt.num(1 / T2, 6)}) K⁻¹`.replace('8,314', v.fmt.num(8.314, 3)), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true }) + 2;
     }
-    label(v, `E_A = ${v.fmt.num(ea, 1)} kJ/mol`, x0, y + 9, { size: 14, weight: 700, color: v.th.series[4] });
+    if (same) paragraph(v, v.tr('samePoint'), x0, y, w, { size: 12, color: v.th.muted, maxLines: 1 });
+    else label(v, `E_A = ${v.fmt.num(ea, 1)} kJ/mol`, x0, y + 9, { size: 14, weight: 700, color: v.th.series[4] });
     y += 26;
     const ref = eaFromSlope(linearFit(arrheniusPoints(d)).b);
     y += paragraph(v, v.tr('rgtLine', { e: v.fmt.num(ref, 0), f: v.fmt.num(rgtFactor(ref), 2) }), x0, y, w, { size: 12 }) + 4;

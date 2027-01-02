@@ -172,7 +172,7 @@ Nach jedem Durchgang bleiben 80 % übrig: nach 5 Durchgängen 0,8⁵ = 0,328. Um
 
 </details>
 
-**6. Stoffmengen und Wärme (erhöhtes Niveau).** a) Wie viel Wasserstoff braucht man mindestens für 1 t Ammoniak? b) Wie viel Wärme wird dabei frei? [Aufgabe laden](?mode=ueben&qn=9&_hide=1)
+**6. Stoffmengen und Wärme (erhöhtes Niveau).** a) Wie viel Wasserstoff braucht man mindestens für 1 t Ammoniak? b) Wie viel Wärme wird dabei frei? [Aufgabe laden](?mode=ueben&qn=144&_hide=1)
 
 <details>
 <summary>Lösung</summary>
@@ -191,7 +191,7 @@ Im Gegenstrom trifft das kalte Gas am Ausgang auf das heißeste Gas aus dem Reak
 
 </details>
 
-**8. Ausbeute.** In den Reaktor strömen 25 mol N₂ und 75 mol H₂. Heraus kommen 12 mol NH₃. Berechne die Ausbeute je Durchgang. [Aufgabe laden](?mode=ueben&qn=14&_hide=1)
+**8. Ausbeute.** In den Reaktor strömen 25 mol N₂ und 75 mol H₂. Heraus kommen 12 mol NH₃. Berechne die Ausbeute je Durchgang. [Aufgabe laden](?mode=ueben&qn=29&_hide=1)
 
 <details>
 <summary>Lösung</summary>

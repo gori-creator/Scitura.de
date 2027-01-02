@@ -75,7 +75,7 @@ $$\Delta S_\text{surroundings} = -\frac{\Delta_r H}{T}$$
 
 An exothermic reaction (ΔH < 0) therefore raises the entropy of the surroundings. This explains three observations:
 
-- **Water freezes below 0 °C** although its entropy falls (−22.0 J/(mol·K)): the heat released raises the entropy of the surroundings by more. At 263 K: +22.8 − 22.0 = +0.8 J/(mol·K).
+- **Water freezes below 0 °C** although its entropy falls (−22.0 J/(mol·K)): the heat released raises the entropy of the surroundings by more. At 263 K: +22.9 − 22.0 = +0.9 J/(mol·K).
 - **Ammonium nitrate dissolves endothermically** (cold pack): ΔS(surroundings) = −86.2 J/(mol·K), but ΔS(system) = +108.7 J/(mol·K). Together +22.5 → spontaneous.
 - **Lime is only burnt above about 1119 K**: at low temperature −ΔH/T weighs more than ΔS(system). The limiting temperature is T = ΔH / ΔS.
 

@@ -371,7 +371,8 @@ export default defineSimulation({
     let time = 0;
 
     const simple = () => p.lvl === 'einfach';
-    const numbers = () => !simple() && p.nums;
+    // Aufgabenmodus: berechnete Zahlen erst nach dem Aufdecken
+    const numbers = () => !simple() && p.nums && !ctx.hidden;
     const still = () => prefersReducedMotion();
     const play = () => {
       if (!still()) ctx.clock.play();
@@ -470,7 +471,7 @@ export default defineSimulation({
         } else {
           const x = sampleAt(curveA, t, (q) => q.x);
           const unit = a.exp === 'mg' ? 'mL' : 'g';
-          ctx.readout('info', tr('rdExp', { x: fmt.num(x, a.exp === 'mg' ? 1 : 3), u: unit, t: fmt.num(t, 0), f: fmt.num(finalValue(a), a.exp === 'mg' ? 1 : 3) }));
+          ctx.readout('info', tr('rdExp', { x: fmt.num(x, a.exp === 'mg' ? 1 : 3), u: unit, t: fmt.num(t, 0), f: ctx.hidden ? '?' : fmt.num(finalValue(a), a.exp === 'mg' ? 1 : 3) }));
           key = tr('rdInit', { v: fmt.num(initialRate(a), a.exp === 'mg' ? 2 : 4), u: a.exp === 'mg' ? 'mL/s' : 'g/s' });
         }
       } else if (mode === 'rate') {
@@ -481,14 +482,15 @@ export default defineSimulation({
         const t2 = Math.min(p.t2, w);
         const r = p.how === 'mittel' ? meanRate(rateCurve, i, t1, t2) : instantRate(rx, rateCurve, i, t1);
         const f = equationText(rx.species[i]!.f);
-        ctx.readout('info', p.how === 'mittel' ? tr('rdMean', { f, v: rateText(fmt, Math.abs(r)), a: fmt.num(t1, 1), b: fmt.num(t2, 1) }) : tr('rdInst', { f, v: rateText(fmt, Math.abs(r)), a: fmt.num(t1, 1) }));
+        const shown = ctx.hidden ? '?' : rateText(fmt, Math.abs(r));
+        ctx.readout('info', p.how === 'mittel' ? tr('rdMean', { f, v: shown, a: fmt.num(t1, 1), b: fmt.num(t2, 1) }) : tr('rdInst', { f, v: shown, a: fmt.num(t1, 1) }));
         key = tr('rdReaction', { v: rateText(fmt, r / rx.species[i]!.nu) });
       } else if (mode === 'teilchen') {
         ctx.readout('info', tr('rdPart', { a: left.effective, b: right.effective, t: fmt.num(left.time, 1) }));
         key = tr('rdPartKey', { a: left.collisions, b: right.collisions });
       } else if (mode === 'gesetz') {
         const s = lawState();
-        ctx.readout('info', `${s.rx.name[l]} · k = ${fmt.num(s.k, 4)}`);
+        ctx.readout('info', `${s.rx.name[l]} · k = ${ctx.hidden ? '?' : fmt.num(s.k, 4)}`);
         const orders = ordersFromRuns(initialRuns(s.rx, s.c0, s.k)).map((o) => fmt.num(Math.round(o), 0));
         key = tr('rdOrders', { o: orders.join(' / ') });
       } else {
@@ -503,6 +505,7 @@ export default defineSimulation({
     };
 
     return {
+      hiddenChange: () => updateReadouts(),
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
         if (fresh || changed.has('qn')) {
@@ -622,7 +625,7 @@ export default defineSimulation({
         rateAxes = null;
         switch (p.mode as Mode) {
           case 'versuch':
-            drawExperiment(v, r, { a: setupA(), b: setupB(), curveA, curveB, window, t: shownT(), running, factor: p.vary as Factor, series: p.ser === 'T' ? 'T' : 'c', seriesPts: series(), numbers: numbers(), simple: simple() });
+            drawExperiment(v, r, { a: setupA(), b: setupB(), curveA, curveB, window, t: shownT(), running, factor: p.vary as Factor, series: p.ser === 'T' ? 'T' : 'c', seriesPts: series(), numbers: numbers(), simple: simple(), hide: ctx.hidden });
             break;
           case 'rate': {
             const w = rateWindow();
@@ -634,7 +637,7 @@ export default defineSimulation({
             break;
           case 'gesetz': {
             const s = lawState();
-            drawLaw(v, r, { rx: s.rx, c0: s.c0, k: s.k, dT: p.dT, curve: lawCurveNow, window: s.window, plot: (PLOTS as readonly string[]).includes(p.plot) ? (p.plot as PlotKind) : 'c', show: p.show, halfLife: p.hl, numbers: numbers(), simple: simple() });
+            drawLaw(v, r, { rx: s.rx, c0: s.c0, k: s.k, dT: p.dT, curve: lawCurveNow, window: s.window, plot: (PLOTS as readonly string[]).includes(p.plot) ? (p.plot as PlotKind) : 'c', show: p.show, halfLife: p.hl && !ctx.hidden, numbers: numbers(), simple: simple() });
             break;
           }
           case 'ueben':

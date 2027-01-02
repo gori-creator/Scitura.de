@@ -891,8 +891,8 @@ export function makeTask(n: number): EntropyTask {
         unit: 'J/(mol·K)',
         tol: 0.01,
         solution: {
-          de: `Am Siedepunkt ist ΔS(gesamt) = 0, also ΔS = ΔH / T = ${de(l.dHvap * 1000, 0)} / ${de(l.Tb)} = ${de(s)} J/(mol·K).${l.hbond ? ' Deutlich über der Trouton-Regel (≈ 88): Wasserstoffbrücken ordnen die Flüssigkeit.' : ' Nahe der Trouton-Regel (≈ 88).'}`,
-          en: `At the boiling point ΔS(total) = 0, so ΔS = ΔH / T = ${en(l.dHvap * 1000, 0)} / ${en(l.Tb)} = ${en(s)} J/(mol·K).${l.hbond ? ' Well above Trouton’s rule (≈ 88): hydrogen bonds order the liquid.' : ' Close to Trouton’s rule (≈ 88).'}`,
+          de: `Am Siedepunkt ist ΔS(gesamt) = 0, also ΔS = ΔH / T = ${de(l.dHvap * 1000, 0)} / ${de(l.Tb)} = ${de(s)} J/(mol·K).${l.hbond ? ' Deutlich über der Trouton-Regel (≈ 88): Wasserstoffbrücken ordnen die Flüssigkeit.' : s < 80 ? ' Unter dem Wert der Trouton-Regel (≈ 88).' : ' Nahe der Trouton-Regel (≈ 88).'}`,
+          en: `At the boiling point ΔS(total) = 0, so ΔS = ΔH / T = ${en(l.dHvap * 1000, 0)} / ${en(l.Tb)} = ${en(s)} J/(mol·K).${l.hbond ? ' Well above Trouton’s rule (≈ 88): hydrogen bonds order the liquid.' : s < 80 ? ' Below the value of Trouton’s rule (≈ 88).' : ' Close to Trouton’s rule (≈ 88).'}`,
         },
       };
     }

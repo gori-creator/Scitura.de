@@ -104,7 +104,7 @@ export const REACTIONS: Record<ReactionId, ReactionDef> = {
   glucose: {
     name: L('Glucose veratmen', 'Respiration of glucose'),
     equation: 'C6H12O6(s) + 6 O2(g) -> 6 CO2(g) + 6 H2O(l)',
-    note: L('ΔG ist sogar größer als ΔH, weil ΔS > 0. Die Zelle nutzt einen Teil dieser freien Enthalpie, um ATP herzustellen.', 'ΔG is even larger than ΔH because ΔS > 0. The cell uses part of this free energy to make ATP.'),
+    note: L('Der Betrag von ΔG ist sogar größer als der von ΔH, weil ΔS > 0. Die Zelle nutzt einen Teil dieser freien Enthalpie, um ATP herzustellen.', 'The magnitude of ΔG is even larger than that of ΔH because ΔS > 0. The cell uses part of this free energy to make ATP.'),
   },
   nh4no3: {
     name: L('Ammoniumnitrat lösen', 'Dissolving ammonium nitrate'),
@@ -554,7 +554,8 @@ function sci(x: number, lang: 'de' | 'en'): string {
   const e = Math.floor(Math.log10(Math.abs(x)));
   const m = x / 10 ** e;
   const ms = lang === 'de' ? de(m, 2) : en(m, 2);
-  return e === 0 ? ms : `${ms} · 10^${e}`;
+  const sup = String(e).replace(/./g, (c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]!));
+  return e === 0 ? ms : `${ms} · 10${sup}`;
 }
 
 const CASE_TEXT: Record<Case, Loc> = {
@@ -583,7 +584,8 @@ export function makeTask(n: number): GibbsTask {
     case 'dg': {
       const id = pick<ReactionId>(['nh3', 'caco3', 'so3', 'boudouard', 'nh4no3', 'glucose', 'hochofen']);
       const d = reactionData(id);
-      const T = pick([298, 400, 500, 800, 1000]);
+      // Lösung und Stoffwechsel: nur Temperaturen, bei denen es flüssiges Wasser gibt
+      const T = pick(id === 'nh4no3' || id === 'glucose' ? [298, 280, 310, 330, 350] : [298, 400, 500, 800, 1000]);
       const g = deltaG(d, T);
       return {
         kind,
@@ -606,7 +608,7 @@ export function makeTask(n: number): GibbsTask {
     case 'sign': {
       const id = pick<ReactionId>(['nh3', 'caco3', 'so3', 'boudouard', 'agcl', 'h2o', 'vap']);
       const d = reactionData(id);
-      const T = pick([298, 600, 1200]);
+      const T = pick(id === 'vap' ? [298, 350, 400] : id === 'agcl' || id === 'h2o' ? [298, 320, 350] : [298, 600, 1200]);
       const g = deltaG(d, T);
       const answer = g < 0 ? 1 : 2;
       return {
