@@ -85,7 +85,7 @@ With a good spectroscope you can see that the sodium line is **double** (589.0 a
 
 ### Spectral analysis
 
-Because every element has its own line pattern, you can read from a spectrum which elements a sample contains. Robert Bunsen and Gustav Kirchhoff discovered two new elements this way in 1860: **caesium** (Latin caesius, sky blue) and **rubidium** (rubidus, dark red) – named after the colour of their lines.
+Because every element has its own line pattern, you can read from a spectrum which elements a sample contains. Robert Bunsen and Gustav Kirchhoff discovered two new elements this way in 1860 and 1861: **caesium** (Latin caesius, sky blue) and **rubidium** (rubidus, dark red) – named after the colour of their lines.
 
 **Absorption:** If white light passes through a cool gas, the gas absorbs exactly the colours it would emit when glowing. Sunlight therefore lacks narrow stripes, the **Fraunhofer lines**. From them we know which elements exist in the Sun.
 
@@ -97,7 +97,7 @@ Because every element has its own line pattern, you can read from a spectrum whi
 4. **Hydrogen view:** [Hα](?mode=wasserstoff&n1=2&n2=3). Tap levels 4, 5 and 6 one after the other. How do colour and spacing of the lines change?
 5. Set [n₂ = 7](?mode=wasserstoff&n1=2&n2=7). Where is the line? Can you still see it?
 6. Switch to the [Lyman series](?mode=wasserstoff&n1=1&n2=2). Why can none of these lines be seen?
-7. **Term diagram view:** [Sodium](?mode=stufen&el=na&tr=1&lu=1). Look through the magnifier. How far apart are the two lines?
+7. **Energy levels view:** [Sodium](?mode=stufen&el=na&tr=1&lu=1). Look through the magnifier. How far apart are the two lines?
 8. Step through the transitions of [potassium](?mode=stufen&el=k&tr=1&lu=0). Which are visible, which are not?
 9. **Spectral analysis view:** [Salt mixture A](?mode=analyse&pr=gemisch1). Select elements until every line is explained. Then check your choice.
 10. Examine the [mineral water](?mode=analyse&pr=quelle) like Bunsen and Kirchhoff. Which lines match neither of the known elements lithium and sodium?

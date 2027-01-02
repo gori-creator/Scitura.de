@@ -41,7 +41,7 @@ Conversely, the oxidation number of the central ion can be calculated from the t
 
 ### Naming complexes
 
-1. Order the ligands **alphabetically** by their ligand name: ammine (NH₃), aqua (H₂O), chlorido (Cl⁻), cyanido (CN⁻), hydroxido (OH⁻), thiocyanato (SCN⁻), carbonyl (CO).
+1. Order the ligands **alphabetically** by their ligand name: ammine (NH₃), aqua (H₂O), carbonyl (CO), chlorido (Cl⁻), cyanido (CN⁻), hydroxido (OH⁻), thiocyanato (SCN⁻).
 2. Give the number with prefixes: di-, tri-, tetra-, penta-, hexa-. For ligands with long names: bis-, tris- (tris(ethylenediamine)…).
 3. Then the central ion, with its oxidation number as a Roman numeral in brackets.
 4. In **anions** the metal ends in **-ate**: copper → cuprate, iron → ferrate, cobalt → cobaltate.

@@ -384,6 +384,26 @@ describe('Übung', () => {
     expect(QUIZ_TEMPLATE_COUNT).toEqual({ basic: 5, all: 10 });
   });
 
+  it('Trendaufgaben begründen passend: Knick beim kleineren Wert, Gruppe über die Schalen', () => {
+    let dips = 0;
+    let groups = 0;
+    for (let n = 1; n <= 400; n++) {
+      const q = quizTask(n, 'adv');
+      if (!q.text.de.startsWith('Welches Atom hat die größere')) continue;
+      if (q.text.de.includes('Stickstoff oder Sauerstoff')) {
+        dips++;
+        expect(q.solution.de).toContain('Sauerstoff: etwas kleiner');
+      }
+      if (q.text.de.includes('Fluor oder Chlor')) {
+        groups++;
+        expect(q.solution.de).toContain('derselben Gruppe');
+        expect(q.solution.de).toContain('Bei Chlor sitzt das Außenelektron');
+      }
+    }
+    expect(dips).toBeGreaterThan(0);
+    expect(groups).toBeGreaterThan(0);
+  });
+
   it('typische Fehler werden richtig gebildet', () => {
     expect(shellText(allEightShells(11))).toBe('8 · 3');
     expect(shellText(mFirstShells(19))).toBe('2 · 8 · 9');

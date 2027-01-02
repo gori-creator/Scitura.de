@@ -154,7 +154,7 @@ Why are household cables made of copper and not of iron or silver? Use the condu
 <details>
 <summary>Show solution</summary>
 
-At 58.1 MS/m copper conducts almost as well as silver (62.5 MS/m) but is much cheaper. Iron conducts only about one sixth as well (10.0 MS/m); an iron cable would have to be six times as thick or would become warm. [Show in the simulation](?mode=eigenschaften&pr=el&em=Fe)
+At 58.1 MS/m copper conducts almost as well as silver (62.5 MS/m) but is much cheaper. Iron conducts only about one sixth as well (10.0 MS/m); an iron cable would need six times the cross-sectional area or would become warm. [Show in the simulation](?mode=eigenschaften&pr=el&em=Fe)
 
 </details>
 

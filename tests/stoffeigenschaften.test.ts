@@ -91,3 +91,16 @@ describe('Aufgaben', () => {
     }
   });
 });
+
+describe('Aufgabe Dichte: Rundung', () => {
+  it('auf eine Nachkommastelle gerundete Dichten gelten', () => {
+    let count = 0;
+    for (let n = 1; n <= 600; n++) {
+      const t = makeTask(n);
+      if (t.kind !== 'rho') continue;
+      count++;
+      expect(checkTask(t, t.answer.toFixed(1).replace('.', ',')), `${n}`).toBe(true);
+    }
+    expect(count).toBeGreaterThan(0);
+  });
+});

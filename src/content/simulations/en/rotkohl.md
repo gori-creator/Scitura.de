@@ -35,7 +35,7 @@ What happens if you **mix** something acidic with something alkaline? If you dri
 
 - Choose a **view**: Test, Make the juice, Order, Test strip, Drip in, Detective or Practice.
 - **Test:** tap a bottle at the top. With **“Predict first”** you first choose: acidic, neutral or alkaline? Then **“Add drops”** – red cabbage juice drips into the tube and the colour appears. The colour scale below shows where the colour lies.
-- **Make the juice:** five steps from red cabbage to juice. Before step 3 you predict the colour of the juice. Each step has a safety note.
+- **Make the juice:** five steps from red cabbage to juice. Before step 4 you predict the colour of the juice. Each step has a safety note.
 - **Order:** six tubes of red cabbage juice are mixed up. Tap two tubes one after the other and they swap places. Order them from acidic (left) to alkaline (right) and tap **“Check”**.
 - **Test strip:** red cabbage juice on the left, a test strip with the same liquid on the right. **“Test”** starts the experiment. Under **“Dilution”** you can dilute the sample 1 : 10 or 1 : 100 with water.
 - **Drip in:** with **“Add drop by drop”** or **“+ 2 mL vinegar”** you add vinegar to the blue baking soda solution. Watch the colour and the bubbles.
@@ -59,7 +59,7 @@ What happens if you **mix** something acidic with something alkaline? If you dri
 - **Tap water** is slightly alkaline in some areas. Then the juice turns a little bluish instead of violet.
 - **Sparkling water** loses its gas when it stands and then becomes less acidic.
 - The model simplifies **dilution**. Very strongly diluted samples stay just below or above 7 in the simulation.
-- For **dripping**, the model uses 2 g of baking soda and a typical household vinegar. Part of the carbon dioxide stays dissolved in the solution and makes it slightly acidic. That is why it already turns violet shortly before the end.
+- For **dripping**, the model uses 2 g of baking soda and a typical household vinegar. Part of the carbon dioxide stays dissolved in the solution and makes it slightly acidic. That is why it already turns violet after a few mL of vinegar.
 - Red cabbage juice goes off after a few days. It keeps longer in the fridge.
 
 ## Try it

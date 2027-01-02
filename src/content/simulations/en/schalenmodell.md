@@ -129,7 +129,7 @@ From the inside out: K at most 2, L at most 8, the rest on M. Magnesium: 2 · 8 
 
 ### Task 2: Where is aluminium? (basic level)
 
-Aluminium has the atomic number 13. Give the electron distribution and determine the period and main group. [Load task](?mode=schalen&z=13&num=0)
+Aluminium has the atomic number 13. Give the electron distribution and determine the period and main group. [Load task](?mode=schalen&z=13&fr=1&k=0&l=0&m=0&n=0&num=0)
 
 <details>
 <summary>Show solution</summary>
@@ -173,7 +173,7 @@ The first electron is easy to remove; the second costs about nine times as much 
 
 ### Task 6: An unknown element (higher level)
 
-An element of period 3 has the ionisation energies 738, 1451, 7733 and 10,543 kJ/mol. Which element is it? Give reasons. [Load task](?mode=ionisierung&lvl=adv&z=12&r=0&num=0)
+An element of period 3 has the ionisation energies 738, 1451, 7733 and 10,543 kJ/mol. Which element is it? Give reasons. (The simulation starts with sodium for comparison.) [Load task](?mode=ionisierung&lvl=adv&z=11&r=0&num=0)
 
 <details>
 <summary>Show solution</summary>

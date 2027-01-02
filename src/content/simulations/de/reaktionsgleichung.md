@@ -42,7 +42,7 @@ Probe: links 4 H und 2 O, rechts 4 H und 2 O. Der Koeffizient 1 wird nicht gesch
 So gehst du vor:
 
 1. **Wortgleichung** aufschreiben.
-2. **Formeln** einsetzen. Elementare Gase stehen als Moleküle (H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂), Metalle und Kohlenstoff nur mit dem Symbol (Fe, Mg, C). Bei Salzen gleichen sich die Ladungen der Ionen aus (Al³⁺ und O²⁻ ergeben Al₂O₃).
+2. **Formeln** einsetzen. Elementare Gase und die Halogene stehen als Moleküle (H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂), Metalle und Kohlenstoff nur mit dem Symbol (Fe, Mg, C). Bei Salzen gleichen sich die Ladungen der Ionen aus (Al³⁺ und O²⁻ ergeben Al₂O₃).
 3. **Atome zählen** – Element für Element, links und rechts.
 4. **Ausgleichen** mit Koeffizienten. Am besten mit dem Element beginnen, das links und rechts in nur einem Stoff vorkommt; Sauerstoff und Wasserstoff oft zuletzt. Hilfreich: das **kleinste gemeinsame Vielfache** (kgV) der Atomzahlen. Geht eine Zahl nicht auf, hilft **gerade machen**: einen Koeffizienten verdoppeln.
 5. **Probe** machen und am Ende auf die **kleinsten ganzen Zahlen kürzen**.

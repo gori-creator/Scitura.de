@@ -1156,7 +1156,7 @@ export default defineSimulation({
             tx('Merke', 'Remember'),
             [
               {
-                text: tx('Elementare Gase stehen als Moleküle: H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂.', 'Elemental gases are written as molecules: H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂.'),
+                text: tx('Elementare Gase und die Halogene stehen als Moleküle: H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂.', 'Elemental gases and the halogens are written as molecules: H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂.'),
               },
               {
                 text: tx('Metalle und Kohlenstoff: nur das Symbol (Fe, Mg, C).', 'Metals and carbon: just the symbol (Fe, Mg, C).'),
