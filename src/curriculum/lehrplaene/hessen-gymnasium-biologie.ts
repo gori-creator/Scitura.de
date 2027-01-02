@@ -334,6 +334,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q1.5",
           title: L("Modelle zur Steuerung der Genaktivität (nicht verbindlich)", "Models of gene activity control (optional)"),
           summary: L("Krebs als unkontrollierte Zellteilung. Im Leistungskurs zusätzlich: Telomere, Alterung, Genaktivität in der Entwicklung und Homöobox-Gene.", "Cancer as uncontrolled cell division. Advanced course also: telomeres, ageing, gene activity during development, homeobox genes."),
+          simulations: ["krebs"],
         },
         {
           code: "Q2.1",

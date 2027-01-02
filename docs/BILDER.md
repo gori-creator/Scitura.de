@@ -9368,6 +9368,16 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fot
 | `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
 
+## Biologie: Krebs (`krebs`, 02.01.2027)
+
+Steckbrief: `docs/biologie/steckbriefe/krebs.md`. Prompts der beiden neuen Fotos in `docs/bilder-pakete/pakete.json` (Paket P55). Gewebe und Zellen sind gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `krebs` | `aschenbecher` | `src/assets/sims/krebs/aschenbecher.webp` (aus `incoming/krebs/aschenbecher.webp`) | 384 × 384 | Zufall und Alter bei zusätzlicher Belastung; Prompt: Paket P55-A | gezeichnete Schale |
+| `krebs` | `bestrahlungsgeraet` | `src/assets/sims/krebs/bestrahlungsgeraet.webp` (aus `incoming/krebs/bestrahlungsgeraet.webp`) | 512 × 384 | Therapien: Bestrahlung; Prompt: Paket P55-F | gezeichnetes Gerät mit Liege |
+| `krebs` | `sonnencreme` | `src/assets/sims/krebs/sonnencreme.webp` (aus `src/assets/sims/mutation/sonnencreme.webp`) | 270 × 556 | Zufall und Alter bei zusätzlicher Belastung; Kopie, Prompt dort | gezeichnete Tube |
+| `krebs` | `src/assets/vorschau/krebs.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-J |
 ## Biologie: Bakterien und Viren (`bakterien-viren`, 02.01.2027)
 
 Lieferfotos aus `incoming/bakterien-viren/` und Kopien vorhandener Bilder.
