@@ -997,7 +997,8 @@
                 "en": "Food webs, biomass and energy, carbon and nitrogen cycles, greenhouse effect."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stickstoffkreislauf"
               ]
             },
             {

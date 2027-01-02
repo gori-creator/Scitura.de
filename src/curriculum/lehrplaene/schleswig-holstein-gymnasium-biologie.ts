@@ -370,7 +370,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB3.3",
               title: L("Stoffkreisläufe und Energiefluss", "Nutrient cycles and energy flow"),
               summary: L("Nahrungsnetz, Kohlenstoff- und Stickstoffkreislauf.", "Food web, carbon and nitrogen cycle."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "IB3.4",

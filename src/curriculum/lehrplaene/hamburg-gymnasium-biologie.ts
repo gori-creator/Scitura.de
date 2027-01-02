@@ -327,7 +327,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "3.3",
               title: L("Stoffkreisläufe, Energiefluss und Arterfassung", "Material cycles, energy flow and species surveys"),
               summary: L("Kohlenstoffkreislauf, Trophiestufen, Nahrungsnetz, Erfassung im Freiland. Auf erhöhtem Niveau zusätzlich: Stickstoffkreislauf, quantitative Erfassung.", "Carbon cycle, trophic levels, food web, field surveys. Advanced level additionally: nitrogen cycle, quantitative surveys."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "3.4",

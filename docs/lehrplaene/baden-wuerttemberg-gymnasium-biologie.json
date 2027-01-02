@@ -653,7 +653,8 @@
                 "en": "Food webs, biomass pyramid, energy flow, carbon or nitrogen cycle."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stickstoffkreislauf"
               ]
             },
             {

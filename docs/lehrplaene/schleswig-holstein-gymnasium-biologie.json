@@ -804,7 +804,8 @@
                 "en": "Food web, carbon and nitrogen cycle."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stickstoffkreislauf"
               ]
             },
             {

@@ -599,7 +599,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.4",
               title: L("Chemosynthese und Gärung (Leistungskurs)", "Chemosynthesis and fermentation (advanced)"),
               summary: L("Nur im Leistungskurs: Stickstoffbakterien, Milchsäure- und alkoholische Gärung im Vergleich zur Atmung.", "Advanced course only: nitrifying bacteria, lactic and alcoholic fermentation compared with respiration."),
-              simulations: ["zellatmung"],
+              simulations: ["zellatmung", "stickstoffkreislauf"],
             },
             {
               code: "LB2.5",
@@ -636,7 +636,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB3.4",
               title: L("Nahrungsnetz, Energiefluss und Stoffkreisläufe", "Food web, energy flow and nutrient cycles"),
               summary: L("Trophiestufen, Energieentwertung und Kohlenstoffkreislauf. Im Leistungskurs zusätzlich: Stickstoffkreislauf.", "Trophic levels, energy loss and carbon cycle. Advanced course also: nitrogen cycle."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "LB3.5",

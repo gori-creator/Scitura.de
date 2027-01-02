@@ -432,7 +432,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q2.4",
               title: L("Stoffkreisläufe und Freilandarbeit", "Material cycles and fieldwork"),
               summary: L("Kohlenstoffkreislauf, Energiefluss, Nahrungsnetz und Arterfassung. Im Leistungskurs zusätzlich: Stickstoffkreislauf, quantitative Erfassung.", "Carbon cycle, energy flow, food web and species surveys. Advanced course additionally: nitrogen cycle, quantitative surveys."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "Q2.5",

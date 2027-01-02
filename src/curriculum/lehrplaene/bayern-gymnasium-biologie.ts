@@ -535,7 +535,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B13 4.1",
               title: L("Dynamische Prozesse in Ökosystemen", "Dynamic processes in ecosystems"),
               summary: L("Abiotische und biotische Faktoren, Toleranzkurven, Nische, Nahrungsnetz, Kreisläufe und Populationsentwicklung. Auf erhöhtem Niveau zusätzlich: Stickstoffkreislauf, r- und K-Strategie, Lotka-Volterra und Populationsschätzung.", "Abiotic and biotic factors, tolerance curves, niche, food web, cycles and population development. Advanced level also: nitrogen cycle, r and K strategies, Lotka-Volterra and population estimates."),
-              simulations: ["oekologische-nische", "nahrungsnetz", "raeuber-beute", "populationswachstum"],
+              simulations: ["oekologische-nische", "nahrungsnetz", "raeuber-beute", "populationswachstum", "stickstoffkreislauf"],
             },
             {
               code: "B13 4.2",
