@@ -26451,6 +26451,191 @@
      "prompt": "Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a white sheep and an identical white lamb on the right, on the left an egg cell held by a pipette while a fine needle inserts a nucleus, no people, no text, no letters, no digits, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, one clear subject centred with generous white space, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, 16:9 landscape, the subject is large and fills about 80 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism"
     }
    ]
+  },
+  {
+   "teil": 1,
+   "id": "P63",
+   "title": "Biologie: Nachbestellung",
+   "sheets": [
+    {
+     "kind": "objekt",
+     "key": "magenta",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "wirbelsaeule",
+       "sim": "skelett",
+       "prompt": "A complete human spine model in side view, all vertebrae visible from the neck down to the sacrum and tailbone, clear double S-curve, no pelvis, no stand",
+       "targets": [
+        {
+         "file": "incoming/skelett/wirbelsaeule.webp",
+         "final": "src/assets/sims/skelett/wirbelsaeule.webp",
+         "w": 384,
+         "h": 640
+        }
+       ]
+      },
+      {
+       "name": "kuckucksnest",
+       "sim": "parasiten",
+       "prompt": "A small cup-shaped bird nest made of reed seen from above with four small speckled eggs and one cuckoo egg of the same colour and pattern that is only slightly larger than the others",
+       "targets": [
+        {
+         "file": "incoming/parasiten/kuckucksnest.webp",
+         "final": "src/assets/sims/parasiten/kuckucksnest.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "geckofuss",
+       "sim": "bionik",
+       "prompt": "The underside of a single gecko foot with exactly five wide toes spread out like a star, fine cross-wise lamellae on each toe pad, pale skin",
+       "targets": [
+        {
+         "file": "incoming/bionik/geckofuss.webp",
+         "final": "src/assets/sims/bionik/geckofuss.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "wurzelknoellchen",
+       "sim": "stickstoffkreislauf",
+       "prompt": "A whole small white clover plant taken out of the soil, every leaf with exactly three leaflets, washed roots with many small round pinkish nodules",
+       "targets": [
+        {
+         "file": "incoming/stickstoffkreislauf/wurzelknoellchen.webp",
+         "final": "src/assets/sims/stickstoffkreislauf/wurzelknoellchen.webp",
+         "w": 384,
+         "h": 512
+        }
+       ]
+      },
+      {
+       "name": "mimose-offen",
+       "sim": "pflanzenbewegung",
+       "prompt": "A single twig of Mimosa pudica with two stalked feathery leaves, all small green leaflets spread wide open, stalks upright",
+       "targets": [
+        {
+         "file": "incoming/pflanzenbewegung/mimose-offen.webp",
+         "final": "src/assets/sims/pflanzenbewegung/mimose-offen.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "mimose-zu",
+       "sim": "pflanzenbewegung",
+       "prompt": "The same kind of twig of Mimosa pudica with two stalked feathery leaves, all small green leaflets folded tightly together in pairs, stalks drooping",
+       "targets": [
+        {
+         "file": "incoming/pflanzenbewegung/mimose-zu.webp",
+         "final": "src/assets/sims/pflanzenbewegung/mimose-zu.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P63-A",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #FF00FF colour without shadows, gradients, floor or grid lines, and #FF00FF appears nowhere in the objects. Cell 1 (top left): A complete human spine model in side view, all vertebrae visible from the neck down to the sacrum and tailbone, clear double S-curve, no pelvis, no stand. Cell 2 (top centre): A small cup-shaped bird nest made of reed seen from above with four small speckled eggs and one cuckoo egg of the same colour and pattern that is only slightly larger than the others. Cell 3 (top right): The underside of a single gecko foot with exactly five wide toes spread out like a star, fine cross-wise lamellae on each toe pad, pale skin. Cell 4 (bottom left): A whole small white clover plant taken out of the soil, every leaf with exactly three leaflets, washed roots with many small round pinkish nodules. Cell 5 (bottom centre): A single twig of Mimosa pudica with two stalked feathery leaves, all small green leaflets spread wide open, stalks upright. Cell 6 (bottom right): The same kind of twig of Mimosa pudica with two stalked feathery leaves, all small green leaflets folded tightly together in pairs, stalks drooping. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    },
+    {
+     "kind": "objekt",
+     "key": "green",
+     "cols": 3,
+     "rows": 2,
+     "cells": [
+      {
+       "name": "drohn",
+       "sim": "insekten",
+       "prompt": "A single male honeybee drone in exact side view facing right, stout body with blunt abdomen, very large eyes meeting on top of the head, four clear wings, six legs, no pollen",
+       "targets": [
+        {
+         "file": "incoming/insekten/drohn.webp",
+         "final": "src/assets/sims/insekten/drohn.webp",
+         "w": 768,
+         "h": 512
+        }
+       ]
+      },
+      {
+       "name": "schwebfliege",
+       "sim": "insekten",
+       "prompt": "A single hoverfly in exact side view facing right, slender black and yellow banded body, only two clear wings, large eyes, very short antennae, six legs",
+       "targets": [
+        {
+         "file": "incoming/insekten/schwebfliege.webp",
+         "final": "src/assets/sims/insekten/schwebfliege.webp",
+         "w": 384,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "regenwurm-seite",
+       "sim": "wirbellose",
+       "prompt": "A single stretched-out common earthworm in exact side view, head to the right, clearly visible body rings, slightly paler saddle in the front third, moist reddish brown skin",
+       "targets": [
+        {
+         "file": "incoming/wirbellose/regenwurm-seite.webp",
+         "final": "src/assets/sims/wirbellose/regenwurm-seite.webp",
+         "w": 768,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "bandwurm",
+       "sim": "parasiten",
+       "prompt": "A single flat pale tapeworm in loose loops, very thin at the tiny head and getting clearly wider towards the other end, made of many separate flat segments",
+       "targets": [
+        {
+         "file": "incoming/parasiten/bandwurm.webp",
+         "final": "src/assets/sims/parasiten/bandwurm.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "quastenflosser",
+       "sim": "fossilien",
+       "prompt": "A single living coelacanth fish in exact side view facing left, blue-grey scales with white spots, fleshy lobed fins, tail fin with three parts and a small extra lobe in the middle",
+       "targets": [
+        {
+         "file": "incoming/fossilien/quastenflosser.webp",
+         "final": "src/assets/sims/fossilien/quastenflosser.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      },
+      {
+       "name": "knochen-laengsschnitt",
+       "sim": "skelett",
+       "prompt": "A realistic anatomical specimen of a human thigh bone cut lengthwise, spongy bone in both ends, thick compact wall in the shaft, hollow marrow cavity, natural ivory colour",
+       "targets": [
+        {
+         "file": "incoming/skelett/knochen-laengsschnitt.webp",
+         "final": "src/assets/sims/skelett/knochen-laengsschnitt.webp",
+         "w": 512,
+         "h": 384
+        }
+       ]
+      }
+     ],
+     "id": "P63-B",
+     "size": "1536 × 1024",
+     "prompt": "A sheet of 6 separate photorealistic objects in a strict invisible grid of 3 columns × 2 rows with equal cells. Each object is complete, centred in its own cell, fills about 80 % of the cell, never touches the cell border or another object. The whole background is one perfectly flat uniform #00FF00 colour without shadows, gradients, floor or grid lines, and #00FF00 appears nowhere in the objects. Cell 1 (top left): A single male honeybee drone in exact side view facing right, stout body with blunt abdomen, very large eyes meeting on top of the head, four clear wings, six legs, no pollen. Cell 2 (top centre): A single hoverfly in exact side view facing right, slender black and yellow banded body, only two clear wings, large eyes, very short antennae, six legs. Cell 3 (top right): A single stretched-out common earthworm in exact side view, head to the right, clearly visible body rings, slightly paler saddle in the front third, moist reddish brown skin. Cell 4 (bottom left): A single flat pale tapeworm in loose loops, very thin at the tiny head and getting clearly wider towards the other end, made of many separate flat segments. Cell 5 (bottom centre): A single living coelacanth fish in exact side view facing left, blue-grey scales with white spots, fleshy lobed fins, tail fin with three parts and a small extra lobe in the middle. Cell 6 (bottom right): A realistic anatomical specimen of a human thigh bone cut lengthwise, spongy bone in both ends, thick compact wall in the shaft, hollow marrow cavity, natural ivory colour. Soft even studio light, sharp edges, photorealistic, no text, no numbers, no logos, no brand marks, no labels."
+    }
+   ]
   }
  ]
 }

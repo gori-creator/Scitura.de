@@ -46,7 +46,7 @@ Nachgeschlagen (Suchergebnisse, 02.01.2027):
 
 ## Grenzen und Ton
 
-Ethische Fragen offen stellen, keine Mehrheit vorgeben, Rechtslage mit Datum zeigen. Keine Heilversprechen, keine Werbung für das Einlagern von Nabelschnurblut. Embryonen schlicht zeichnen. Keine Versuche mit Tieren im Unterricht nahelegen.
+Vor Veröffentlichung fachlich gegenlesen lassen. Ethische Fragen offen stellen, keine Mehrheit vorgeben, Rechtslage mit Datum zeigen. Keine Heilversprechen, keine Werbung für das Einlagern von Nabelschnurblut. Embryonen schlicht zeichnen. Keine Versuche mit Tieren im Unterricht nahelegen.
 
 ## Bilder
 
