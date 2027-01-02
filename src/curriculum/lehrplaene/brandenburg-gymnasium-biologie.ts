@@ -329,6 +329,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.6.3",
               title: L("Sucht und Suchtprävention", "Addiction and prevention"),
               summary: L("Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung.", "Legal and illegal drugs, routes into dependency and prevention."),
+              simulations: ["sucht"],
             },
           ],
         },

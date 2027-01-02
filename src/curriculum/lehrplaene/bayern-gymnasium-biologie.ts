@@ -232,6 +232,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B8 5",
           title: L("Suchtgefahren und Gesundheit", "Risks of addiction and health"),
           summary: L("Genuss und Sucht unterscheiden, Suchtformen und Ursachen, Lebenskompetenzen.", "Distinguishing enjoyment from addiction, forms and causes of addiction, life skills."),
+          simulations: ["sucht"],
         },
         {
           code: "B8 6",

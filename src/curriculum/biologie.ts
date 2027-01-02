@@ -695,6 +695,22 @@ export const biologie: Subject = {
               ['brain', 'cerebrum', 'cerebellum', 'brain stem', 'frontal lobe', 'parietal lobe', 'temporal lobe', 'occipital lobe', 'reflex', 'knee-jerk reflex', 'reflex arc', 'spinal cord', 'stimulus and response', 'reaction time', 'learning', 'memory', 'working memory', 'forgetting curve', 'Ebbinghaus', 'spaced repetition', 'neuronal plasticity'],
             ),
           },
+          // Nr. 68
+          {
+            id: 'sucht',
+            status: 'ready',
+            slug: L('wie-sucht-entsteht', 'how-addiction-develops'),
+            title: L('Wie Sucht entsteht', 'How addiction develops'),
+            summary: L(
+              'Verstehe, wie Lernen, Erwartung und Auslöser zu einer Sucht beitragen können. Mit Gewöhnung, der Schleife einer Gewohnheit, einem Modell zum Glücksspiel, Wegen heraus, Hilfsangeboten und Aufgaben.',
+              'Understand how learning, expectation and cues can contribute to addiction. With habituation, the loop of a habit, a model of gambling, ways out, places to get help and tasks.',
+            ),
+            grades: [7, 10],
+            keywords: L(
+              ['Sucht', 'Suchtprävention', 'Abhängigkeit', 'Belohnungssystem', 'Dopamin', 'Erwartung', 'Gewöhnung', 'Habituation', 'Auslöser', 'Verlangen', 'Gewohnheit', 'Glücksspiel', 'Verhaltenssucht', 'Rückfall', 'Beratung', 'Hilfsangebote'],
+              ['addiction', 'addiction prevention', 'dependence', 'reward system', 'dopamine', 'expectation', 'habituation', 'cue', 'craving', 'habit', 'gambling', 'behavioural addiction', 'relapse', 'counselling', 'helpline'],
+            ),
+          },
         ]),
         topic('erregungsleitung', L('Erregung und Übertragung', 'Excitation and transmission'), [
           // Nr. 12
