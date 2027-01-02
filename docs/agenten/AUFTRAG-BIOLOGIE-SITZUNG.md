@@ -140,7 +140,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 56 ✓ abgenommen | `gewaesser` | Bach und See | 7–9 | 2 | Zeigertiere und Wassergüte, Schichtung des Sees im Jahr, Nährstoffe und Algenblüte, Selbstreinigung, Meer als Vergleich | forelle, hecht, karpfen, seerose, schilf, wasserfloh, graureiher, wasserpest |
 | 57 ✓ abgenommen | `populationswachstum` | Populationen wachsen | 10–13 | 3 | Exponentiell und begrenzt, Kapazität, r- und K-Strategie, dichteabhängige Faktoren, nachhaltiger Fang (Räuber und Beute in `raeuber-beute`) | kaninchen, elefant, feldmaus |
 | 58 ✓ abgenommen | `pflanzenorgane` | Wurzel, Spross, Blatt: Wasser in der Pflanze | 5–9 | 3 | Aufgaben der Organe, Versuch mit gefärbtem Wasser, Transpirationssog, Gewebe im Querschnitt, abgewandelte Organe | karotten, kartoffel, kuechenzwiebel, blatt, wurzelwerk |
-| 59 ✓ | `stickstoffkreislauf` | Stickstoffkreislauf | 9–13 | 4 | Stationen und Umwandlungen durch Bakterien, Knöllchen, Düngung und Auswaschung (Kohlenstoff steht in `kohlenstoffkreislauf`) | klee, kuh, duengersack, gewitter, boden |
+| 59 ✓ abgenommen | `stickstoffkreislauf` | Stickstoffkreislauf | 9–13 | 4 | Stationen und Umwandlungen durch Bakterien, Knöllchen, Düngung und Auswaschung (Kohlenstoff steht in `kohlenstoffkreislauf`) | klee, kuh, duengersack, gewitter, boden |
 | 60 | `blut` | Blut und Blutgruppen | 7–10 | 2 | Bestandteile trennen, Gerinnung, AB0 und Rhesus, Verträglichkeit bei Blutspenden | blutroehrchen, erythrozyt-rund, pflaster |
 | 61 | `niere` | Niere und Haut | 7–8 | 2 | Filtern und Zurückholen im Nephron, Harn und Trinkmenge, Dialyse, Haut als Organ | wasser, salz |
 
