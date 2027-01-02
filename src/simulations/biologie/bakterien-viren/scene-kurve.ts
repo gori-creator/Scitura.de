@@ -145,7 +145,7 @@ function graph(v: PanelView, r: Rect, t: number, temp: number, setT: (t: number)
       g.fillRect(X(from), yTop, X(to) - X(from), bottom - yTop);
       const name = loc(v, PHASE[k]);
       const size = fit(v, name, 11.5, X(to) - X(from) - 4);
-      if (X(to) - X(from) > name.length * 5.6) label(v, name, (X(from) + X(to)) / 2, yTop + 8, { size, align: 'center', color: v.th.muted });
+      if (X(to) - X(from) > name.length * 5.6) label(v, name, (X(from) + X(to)) / 2, bottom - 9, { size, align: 'center', color: v.th.muted, halo: true });
       from = to;
     });
   }
