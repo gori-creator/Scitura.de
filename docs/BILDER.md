@@ -9277,8 +9277,54 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos
 | `wirbellose` | `seestern` | `src/assets/sims/wirbellose/seestern.webp` (aus `src/assets/sims/goldener-schnitt/seestern.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
 | `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
 | `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |
+
+## Biologie: Ohr und Hören (`ohr`, 02.01.2027)
+
+Fünf Fotos aus den Lieferungen P54 (`incoming/ohr/`), fünf Kopien vorhandener Bilder. Keine neuen Wünsche.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `ohr` | `modell` | `src/assets/sims/ohr/ohrmodell.webp` (aus `incoming/ohr/ohrmodell.webp`) | 512 × 384 | Aufbau (Modell aus dem Unterricht) | ohne Bild entfällt; die Zeichnung zeigt alle Teile; Prompt: Paket P54 |
+| `ohr` | `boxen` | `src/assets/sims/ohr/lautsprecherturm.webp` (aus `incoming/ohr/lautsprecherturm.webp`) | 384 × 512 | Hörschutz (Konzert), Aufgaben | gezeichnete Boxen; Prompt: Paket P54 |
+| `ohr` | `hammer` | `src/assets/sims/ohr/presslufthammer.webp` (aus `incoming/ohr/presslufthammer.webp`) | 384 × 512 | Hörschutz (Presslufthammer) | gezeichneter Hammer; Prompt: Paket P54 |
+| `ohr` | `kapsel` | `src/assets/sims/ohr/gehoerschutz.webp` (aus `incoming/ohr/gehoerschutz.webp`) | 384 × 384 | Hörschutz (getragen), Aufgaben | gezeichnete Hörer; Prompt: Paket P54 |
+| `ohr` | `stoepsel` | `src/assets/sims/ohr/ohrstoepsel.webp` (aus `incoming/ohr/ohrstoepsel.webp`) | 384 × 384 | Hörschutz (getragen) | ohne Bild entfällt; Schalter und Text bleiben; Prompt: Paket P54 |
+| `ohr` | `kopfhoerer` | `src/assets/sims/ohr/kopfhoerer.webp` (aus `src/assets/sims/abtasten/kopfhoerer.webp`) | 384 × 384 | Hörschutz (Kopfhörer) | gezeichneter Kopfhörer; Prompt dort |
+| `ohr` | `gabel` | `src/assets/sims/ohr/stimmgabel.webp` (aus `src/assets/sims/schall/stimmgabel.webp`) | 203 × 624 | Weg des Schalls | gezeichnete Stimmgabel; Prompt dort |
+| `ohr` | `hoergeraet` | `src/assets/sims/ohr/hoergeraet.webp` (aus `src/assets/sims/batterien-akkus/hoergeraet.webp`) | 512 × 512 | Aufbau (Ohrmuschel, Gehörgang) | ohne Bild entfällt; Prompt dort |
+| `ohr` | `glocke` | `src/assets/sims/ohr/kirchenglocke.webp` (aus `src/assets/sims/uneigentliche-integrale/kirchenglocke.webp`) | 512 × 512 | Richtung hören (Schallquelle) | gezeichnete Glocke; Prompt dort |
+| `ohr` | `src/assets/vorschau/ohr.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-G |
 | `wirbellose` | `src/assets/vorschau/wirbellose.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-A |
 
+## Biologie: Ernährung und Energiebedarf (`ernaehrung`, 02.01.2027)
+
+Neue Fotos aus den Bilder-Paketen P54 und P55 sowie Kopien vorhandener Bilder (Prompts bei der jeweils ersten Verwendung).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `ernaehrung` | `vollkornbrot` | `src/assets/sims/ernaehrung/vollkornbrot.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `linsen` | `src/assets/sims/ernaehrung/linsen.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `reis` | `src/assets/sims/ernaehrung/reis-gekocht.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `pommes` | `src/assets/sims/ernaehrung/pommes.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `tofu` | `src/assets/sims/ernaehrung/tofu.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `haehnchen` | `src/assets/sims/ernaehrung/haehnchenfilet.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `muesli` | `src/assets/sims/ernaehrung/muesli.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `schokoriegel` | `src/assets/sims/ernaehrung/schokoriegel.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `wasser` | `src/assets/sims/ernaehrung/wasserglas.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `hamburger` | `src/assets/sims/ernaehrung/hamburger.webp` (Prompt: Paket P55) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `brokkoli` | `src/assets/sims/ernaehrung/brokkoli.webp` (Prompt: Paket P55) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `tomate` | `src/assets/sims/ernaehrung/tomate.webp` (Prompt: Paket P55) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `apfel` | `src/assets/sims/ernaehrung/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `banane` | `src/assets/sims/ernaehrung/banane.webp` (aus `naehrstoffe/banane.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `kaese` | `src/assets/sims/ernaehrung/kaese.webp` (aus `naehrstoffe/kaese.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `nuesse` | `src/assets/sims/ernaehrung/nuesse.webp` (aus `naehrstoffe/nuesse.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `nudeln` | `src/assets/sims/ernaehrung/nudeln.webp` (aus `naehrstoffe/nudeln.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `kartoffel` | `src/assets/sims/ernaehrung/kartoffel.webp` (aus `naehrstoffe/kartoffel.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `joghurt` | `src/assets/sims/ernaehrung/joghurt.webp` (aus `zellatmung/joghurt.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `ei` | `src/assets/sims/ernaehrung/spiegelei.webp` (aus `enzyme/spiegelei.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `cola` | `src/assets/sims/ernaehrung/cola.webp` (aus `ph-wert/cola.webp`) | 384 × 640 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `koerper` | `src/assets/sims/ernaehrung/koerper.webp` (aus `stress-hormone/koerper.webp`) | 432 × 630 | Aufgaben der Nährstoffe, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `vorschau` | `src/assets/vorschau/ernaehrung.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-F |
 ## Biologie: Lebewesen im Klimawandel (`klimawandel-lebewesen`, 02.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 237.
