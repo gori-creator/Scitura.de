@@ -9340,3 +9340,18 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Mikros
 | `einzeller` | `pantoffeltierchen` | `src/assets/sims/einzeller/pantoffeltierchen.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
 | `einzeller` | `sonnenblume` | `src/assets/sims/einzeller/sonnenblume.webp` (aus `src/assets/sims/bestimmen`) | 384 × 768 | Von der Zelle zum Lebewesen: Spross und Pflanze | Name als Text |
 | `einzeller` | `volvox` | `src/assets/sims/einzeller/volvox.webp` (aus `incoming/einzeller`) | 512 × 384 | Allein überleben? und Aufgaben | Name als Text |
+
+## Biologie: Fossilien und Belege der Evolution (`fossilien`, 02.01.2027)
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+| --- | --- | --- | --- | --- | --- |
+| `fossilien` | `ammonit` | `src/assets/sims/fossilien/ammonit.webp` | 384 × 384 | Entstehung (Meer), Zeitfenster, Bohrkerne, Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `trilobit` | `src/assets/sims/fossilien/trilobit.webp` | 384 × 384 | Zeitfenster, Bohrkerne | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `archaeopteryx` | `src/assets/sims/fossilien/archaeopteryx.webp` | 512 × 512 | Zeitfenster, Übergangsformen (als nachgestellt beschriftet), Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `fischfossil` | `src/assets/sims/fossilien/fischfossil.webp` | 512 × 384 | Entstehung (Fluss), Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `bernstein-insekt` | `src/assets/sims/fossilien/bernstein-insekt.webp` | 384 × 384 | Entstehung (Harz), Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `quastenflosser` | `src/assets/sims/fossilien/quastenflosser.webp` | 512 × 384 | Zeitfenster, Aufgaben (wird noch durch ein besseres Foto ersetzt) | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-A |
+| `fossilien` | `farnabdruck` | `src/assets/sims/fossilien/farnabdruck.webp` | 384 × 384 | Zeitfenster, Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P58-G |
+| `fossilien` | `saurierspur` | `src/assets/sims/fossilien/saurierspur.webp` | 512 × 384 | Entstehung (an Land), Zeitfenster, Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P59-C |
+| `fossilien` | `gesteinsschichten` | `src/assets/sims/fossilien/gesteinsschichten.webp` | 512 × 384 | Schichten lesen (breite Ansicht), Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P59-C |
+| `fossilien` | `src/assets/vorschau/fossilien.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-A |

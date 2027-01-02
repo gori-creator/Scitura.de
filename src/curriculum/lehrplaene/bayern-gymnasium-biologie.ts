@@ -284,7 +284,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B9 4",
           title: L("Evolution", "Evolution"),
           summary: L("Fossilreihen und Brückentiere, erweiterte Evolutionstheorie mit Variabilität, Selektion und Isolation.", "Fossil series and transitional forms, extended theory of evolution with variation, selection and isolation."),
-          simulations: ["selektion", "artbildung"],
+          simulations: ["selektion", "artbildung", "fossilien"],
         },
         {
           code: "B9 5",

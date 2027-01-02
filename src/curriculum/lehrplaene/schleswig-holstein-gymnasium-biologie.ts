@@ -202,6 +202,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
           code: "B1",
           title: L("Evolutionstheorien und andere Erklärungsansätze", "Theories of evolution and other explanations"),
           summary: L("Naturwissenschaftliche Evolutionstheorie von anderen Deutungen abgrenzen; Fossilien als Belege.", "Distinguishing the scientific theory of evolution from other accounts; fossils as evidence."),
+          simulations: ["fossilien"],
         },
         {
           code: "B2",

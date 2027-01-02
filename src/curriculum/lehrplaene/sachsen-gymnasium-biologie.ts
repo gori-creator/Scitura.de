@@ -502,7 +502,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.4",
               title: L("Belege für die Evolution", "Evidence for evolution"),
               summary: L("Fossilien, Zwischenformen und homologe Merkmale.", "Fossils, transitional forms and homologous features."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "fossilien"],
             },
           ],
         },
