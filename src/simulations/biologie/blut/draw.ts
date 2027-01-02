@@ -20,7 +20,7 @@ export function disc(g: Ctx, x: number, y: number, r: number, color: string): vo
 }
 
 /** Lage der Schichten im Foto des Röhrchens, als Anteil der Bildhöhe */
-const TUBE = { x0: 0.408, x1: 0.612, top: 0.316, buffy: 0.578, red: 0.616, bottom: 0.955 } as const;
+const TUBE = { x0: 0.396, x1: 0.612, top: 0.316, buffy: 0.578, red: 0.616, bottom: 0.955 } as const;
 /** Röhrchen aus dem Foto; die Schichten werden passend gestreckt. Rückgabe: Grenzen für die Beschriftung */
 export function tube(v: PanelView, r: Rect, part: { plasma: number; buffy: number; red: number }, sep: number): { x: number; w: number; y0: number; y1: number; y2: number; y3: number } {
   const g = v.g;
