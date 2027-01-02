@@ -11,9 +11,9 @@ description: Explore insects – body plan, orders, metamorphosis, mouthparts, f
 | | Stages | Examples |
 |---|---|---|
 | **Complete metamorphosis** | egg, larva, pupa, adult | butterflies, beetles, bees, flies |
-| **Incomplete metamorphosis** | egg, larva, adult | grasshoppers, dragonflies |
+| **Incomplete metamorphosis** | egg, nymph (larva), adult | grasshoppers, dragonflies |
 
-The firm skin does not grow with the animal. Larvae therefore have to **moult** several times. Adult insects no longer grow.
+The firm skin does not grow with the animal. Larvae and nymphs therefore have to **moult** several times. Adult insects no longer grow.
 
 ### Mouthparts and food
 
@@ -61,7 +61,7 @@ A honeybee colony has one **queen**, up to about 50,000 **workers** in summer an
 
 1. Pull the three sections of the bee apart. [Load example](?mode=koerper&teil=brust&zug=100)
 2. Sort all twelve animals into their groups. [Load example](?mode=ordnen&tier=1)
-3. Compare the larva of the grasshopper with the caterpillar. [Load example](?mode=wandel&art=schrecke&tag=30)
+3. Compare the nymph of the grasshopper with the caterpillar. [Load example](?mode=wandel&art=schrecke&tag=30)
 4. Watch a mosquito sucking blood. [Load example](?mode=mund&mund=stechmuecke)
 5. Double the distance for oxygen. How does the time change? [Load example](?mode=luft&weg=5)
 6. Look at a flower through the eyes of a dragonfly. [Load example](?mode=auge&auge=libelle&d=30)
