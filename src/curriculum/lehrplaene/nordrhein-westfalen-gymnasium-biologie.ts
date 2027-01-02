@@ -160,7 +160,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF5.2",
               title: L("Entwicklung des Lebens auf der Erde", "History of life on Earth"),
               summary: L("Erdzeitalter, Fossilien, Artbegriff und Verwandtschaft der Wirbeltiere.", "Geological eras, fossils, species concept and relatedness of vertebrates."),
-              simulations: ["artbildung", "verwandtschaft"],
+              simulations: ["artbildung", "verwandtschaft", "fossilien"],
             },
             {
               code: "IF5.3",
@@ -267,7 +267,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "EF.1",
               title: L("Aufbau der Zelle", "Structure of the cell"),
               summary: L("Pro- und Eukaryoten, Organellen, Kompartimentierung, Endosymbiose und Zelldifferenzierung.", "Prokaryotes and eukaryotes, organelles, compartments, endosymbiosis and cell differentiation."),
-              simulations: ["zelle-mikroskop"],
+              simulations: ["zelle-mikroskop", "entstehung-leben"],
             },
             {
               code: "EF.2",
@@ -422,6 +422,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.4.4",
               title: L("Krebs", "Cancer"),
               summary: L("Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin.", "Advanced course also: cancer cells, oncogenes, tumour suppressor genes and personalised medicine."),
+              simulations: ["krebs"],
             },
             {
               code: "Q.4.5",
