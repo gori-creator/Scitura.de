@@ -96,6 +96,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.1.1",
               title: L("Bau der Sprosspflanze", "Structure of flowering plants"),
               summary: L("Wurzel, Sprossachse, Laubblatt und Blüte mit ihren Aufgaben.", "Root, stem, leaf and flower and their functions."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "6.1.2",

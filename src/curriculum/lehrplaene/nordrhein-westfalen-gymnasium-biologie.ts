@@ -48,6 +48,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF1.4",
               title: L("Bau der Samenpflanzen und Fotosynthese", "Structure of seed plants and photosynthesis"),
               summary: L("Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung.", "How plant organs work together, photosynthesis as a word equation and why it matters."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "IF1.5",

@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **112 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **106 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (90)
+## Biologie (84)
 
 ### Baden-Württemberg · Gymnasium (4)
 
@@ -375,11 +375,10 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Q2.2 | Spannungsfeld Evolutionstheorie (nicht verbindlich) | Ethische Fragen und Verhältnis von Wissenschaft und Religion. Im Leistungskurs zusätzlich: Missbrauch der Evolutionstheorie. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
-### Mecklenburg-Vorpommern · Gymnasium (11)
+### Mecklenburg-Vorpommern · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 6 | 6.1.1 | Samenpflanzen › Bau der Sprosspflanze | Wurzel, Sprossachse, Laubblatt und Blüte mit ihren Aufgaben. |
 | 6 | 6.4.1 | Wirbellose › Hohltiere | Polypen, Quallen, Korallen und Schwämme: Bau, Beutefang und Nervensystem. |
 | 6 | 6.4.4 | Wirbellose › Plattwürmer | Parasitische Würmer wie der Schweinefinnenbandwurm und Hygienemaßnahmen. |
 | 7 | 7.3.1 | Herz-Kreislauf-System › Blut | Aufgaben der Blutbestandteile und AB0-Blutgruppen. |
@@ -391,14 +390,12 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | G.4 | Genetik › Krebs | Im Leistungskurs zusätzlich: Entstehung von Krebs, Onkogene und Therapieansätze. |
 | 11/12 | E.1 | Evolution › Entstehung von Leben | Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen. |
 
-### Niedersachsen · Gymnasium (10)
+### Niedersachsen · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | FW1 | Struktur und Funktion | Einfache sichtbare Strukturen von Organen mit ihrer Funktion verbinden, Oberflächenvergrößerung etwa an Wurzelhaaren. |
 | 5/6 | FW2 | Kompartimentierung | Arbeitsteilung im Körper am Beispiel ausgewählter Organe. |
 | 5/6 | FW3 | Steuerung und Regelung | Tiere als gleichwarm oder wechselwarm einordnen. |
-| 5/6 | FW4.1 | Stoff- und Energieumwandlung › Bedürfnisse der Pflanzen | Licht, Mineralstoffe und Wasser als wichtige Faktoren für Pflanzen. |
 | 5/6 | FW5.1 | Information und Kommunikation › Verständigung bei Tieren | Artgenossen verständigen sich mit arttypischen Signalen. |
 | 5/6 | FW5.2 | Information und Kommunikation › Wahrnehmungswelten | Unterschiedliche Sinnesleistungen bei Mensch und Tieren. |
 | 5/6 | FW7.3 | Variabilität und Angepasstheit › Anpassung durch Beanspruchung | Organe wie Muskeln verändern sich durch Beanspruchung oder Nichtbenutzung. |
@@ -406,11 +403,10 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | QP1.1 | Leben und Energie › Energie für Lebensprozesse | Kopplung über ATP/ADP und Wärmeabgabe als Energieentwertung. |
 | 12/13 | QP2.4 | Vielfalt des Lebens › Krebs | Fehlgesteuerter Zellzyklus, Krebsgene und personalisierte Medizin. |
 
-### Nordrhein-Westfalen · Gymnasium (3)
+### Nordrhein-Westfalen · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | IF1.4 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Bau der Samenpflanzen und Fotosynthese | Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung. |
 | 11 | EF.4 | Inhaltsfeld Zellbiologie › Stoffgruppen | Kohlenhydrate, Lipide und Proteine. |
 | 12/13 | Q.4.4 | Inhaltsfeld Genetik und Evolution › Krebs | Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin. |
 
@@ -425,15 +421,13 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LT3.W | Leitthema 3: Entstehung und Entwicklung des Lebens › Wahlpflichtbausteine zur Evolution | Zwei werden gewählt: Entstehung des Lebens, Erdgeschichte, Landgang, Fossilien, Evo-Devo, Phylogenetik, Experimente, angewandte Evolution, Theoriegeschichte, Tarnen und Warnen. |
 | 12/13 | LT4.W | Leitthema 4: Lebewesen in ihrer Umwelt › Wahlpflichtbausteine zur Ökologie | Zwei werden gewählt, etwa extreme Standorte, Landwirtschaft, Neobiota, Rohstoffe, Ökosysteme, Kommunikation, Bionik, Mikrobiom, Waldschäden, Tierhaltung, Stadtökologie. |
 
-### Saarland · Gymnasium (15)
+### Saarland · Gymnasium (13)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5 | NW5.3.3 | NaWi 5: Säugetiere in ihrem Lebensraum › Lebensräume der Säugetiere | Fledermaus und Blauwal, Überleben in der Kälte, Artenschutz. |
 | 6 | NW6.3 | NaWi 6: Wiederbelebung | Herzstillstand erkennen und Wiederbelebung durch Ersthelfer üben (5 %). |
 | 7 | W | Wiederbelebung – Wiederholung aus Klassenstufe 6 | Maßnahmen der Wiederbelebung wiederholen und üben (5 %). |
-| 7 | B.1 | Samenpflanzen: Bau und Fortpflanzung › Bau der Samenpflanzen | Grundorgane und ihre Aufgaben. |
-| 7 | B.4 | Samenpflanzen: Bau und Fortpflanzung › Wasseraufnahme und Stofftransport | Aufnahme durch die Wurzel und Leitung in der Sprossachse. |
 | 8 | F.1 | Fitness und Gesundheit › Fitnesstraining aus biologischer Sicht | Ausdauer- und Krafttraining, Sauerstoffversorgung der Muskeln, Muskelsucht und Doping. |
 | 8 | M.1 | Das Meer beginnt hier › Bedeutung der Meere | Verbindung des Menschen zum Meer und das größte zusammenhängende Ökosystem. |
 | 8 | M.3 | Das Meer beginnt hier › Meere in Gefahr | Belastungen der Meere und Schutzmöglichkeiten. |

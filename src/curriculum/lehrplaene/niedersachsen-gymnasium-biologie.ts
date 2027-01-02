@@ -25,6 +25,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
           code: "FW1",
           title: L("Struktur und Funktion", "Structure and function"),
           summary: L("Einfache sichtbare Strukturen von Organen mit ihrer Funktion verbinden, Oberflächenvergrößerung etwa an Wurzelhaaren.", "Linking simple visible structures of organs to their function, surface enlargement for example in root hairs."),
+          simulations: ["pflanzenorgane"],
         },
         {
           code: "FW2",
@@ -45,6 +46,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW4.1",
               title: L("Bedürfnisse der Pflanzen", "What plants need"),
               summary: L("Licht, Mineralstoffe und Wasser als wichtige Faktoren für Pflanzen.", "Light, minerals and water as important factors for plants."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "FW4.2",

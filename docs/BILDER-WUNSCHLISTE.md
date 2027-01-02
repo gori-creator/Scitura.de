@@ -11988,6 +11988,24 @@ Zweig `bilder/r243-<lauf>`, Steckbrief `docs/biologie/steckbriefe/populationswac
 2. > One African elephant calf standing, seen from the side facing right, short trunk, no tusks, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 3. > A cushion of pale grey-green reindeer lichen (Cladonia), finely branched, seen from diagonally above, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 
+## Runde 244 · Biologie: Bilder für `pflanzenorgane` · offen (02.01.2027)
+
+Zweig `bilder/r244-<lauf>`, Steckbrief `docs/biologie/steckbriefe/pflanzenorgane.md`. Messrohr, Spaltöffnung und Gewebe zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/pflanzenorgane/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `raps-welk.webp` | 384 × 512 | transparent | Was fehlt der Pflanze? | gebogenes und gefärbtes Foto |
+| 2 | `ingwer.webp` | 384 × 384 | transparent | Verkleidete Organe | ohne Bild kein neues Ding |
+| 3 | `radieschen.webp` | 384 × 384 | transparent | Verkleidete Organe | ohne Bild kein neues Ding |
+
+**Prompts**
+
+1. > One whole rapeseed plant without roots, badly wilted, drooping soft leaves and a bent stem with a hanging yellow flower head, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+2. > One fresh piece of ginger rhizome with several knobs, ring-shaped leaf scars and a small green shoot tip, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > One single radish with green leaves and its thin root tail, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

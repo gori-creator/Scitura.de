@@ -61,7 +61,8 @@
                 "en": "Root and shoot, transport and photosynthesis with simple experiments."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "pflanzenorgane"
               ]
             },
             {
@@ -431,7 +432,8 @@
                 "en": "Organs, diffusion, osmosis, transpiration pull and leaf structure."
               },
               "simulations": [
-                "osmose"
+                "osmose",
+                "pflanzenorgane"
               ]
             },
             {

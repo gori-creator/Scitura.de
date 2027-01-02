@@ -89,8 +89,9 @@
                 "de": "Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung.",
                 "en": "How plant organs work together, photosynthesis as a word equation and why it matters."
               },
-              "simulations": [],
-              "luecke": "Fotosynthese Grundlagen"
+              "simulations": [
+                "pflanzenorgane"
+              ]
             },
             {
               "code": "IF1.5",
