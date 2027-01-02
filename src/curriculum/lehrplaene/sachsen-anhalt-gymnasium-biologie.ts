@@ -303,6 +303,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K1.5",
               title: L("Mutation, Erbkrankheiten und Beratung", "Mutation, genetic disorders and counselling"),
               summary: L("Mutagene, Genom- und Punktmutationen, Modifikation, Krebs, humangenetische Beratung.", "Mutagens, genome and point mutations, modification, cancer, genetic counselling."),
+              simulations: ["mutation"],
             },
             {
               code: "K1.6",

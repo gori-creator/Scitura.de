@@ -440,6 +440,22 @@ export const biologie: Subject = {
               ['protein synthesis', 'transcription', 'translation', 'mRNA', 'tRNA', 'ribosome', 'codon', 'anticodon', 'codon wheel', 'genetic code', 'mutation', 'frameshift', 'sickle cell', 'splicing', 'intron', 'exon', 'template strand', 'RNA polymerase'],
             ),
           },
+          // Nr. 42
+          {
+            id: 'mutation',
+            status: 'ready',
+            slug: L('mutationen', 'mutations'),
+            title: L('Mutationen und ihre Folgen', 'Mutations and their effects'),
+            summary: L(
+              'Ändere eine Base, brich ein Chromosom und zähle Chromosomensätze. Mit UV-Schäden und Reparatur, Mutation oder Modifikation und Sichelzellen und Malaria. Mit Aufgaben.',
+              'Change one base, break a chromosome and count sets of chromosomes. Plus UV damage and repair, mutation or modification, sickle cells and malaria. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Mutation', 'Genmutation', 'Punktmutation', 'Chromosomenmutation', 'Genommutation', 'Polyploidie', 'Modifikation', 'UV-Strahlung', 'DNA-Reparatur', 'Thymindimer', 'Lichtschutzfaktor', 'Sichelzellanämie', 'Malaria', 'Rastermutation', 'Missense', 'Nonsense', 'stille Mutation'],
+              ['mutation', 'gene mutation', 'point mutation', 'chromosome mutation', 'genome mutation', 'polyploidy', 'modification', 'UV light', 'DNA repair', 'thymine dimer', 'sun protection factor', 'sickle cell disease', 'malaria', 'frameshift', 'missense', 'nonsense', 'silent mutation'],
+            ),
+          },
         ]),
         topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
           // Nr. 53
