@@ -260,7 +260,9 @@
                 "en": "Identifying species; structure, reproduction and importance of insects. Optional: other invertebrates, parasites and symbionts."
               },
               "simulations": [
-                "bestimmen"
+                "bestimmen",
+                "insekten",
+                "wirbellose"
               ]
             },
             {

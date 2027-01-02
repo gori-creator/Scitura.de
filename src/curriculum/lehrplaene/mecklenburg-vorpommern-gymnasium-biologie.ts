@@ -161,11 +161,13 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.4.2",
               title: L("Ringelwürmer", "Segmented worms"),
               summary: L("Bau, Lebensweise und ökologische Bedeutung des Regenwurms mit Versuchen.", "Structure, way of life and ecological role of the earthworm, with experiments."),
+              simulations: ["wirbellose"],
             },
             {
               code: "6.4.3",
               title: L("Gliederfüßer und Insekten", "Arthropods and insects"),
               summary: L("Krebs-, Spinnentiere und Insekten, Honigbiene, Metamorphose und Insektenschutz.", "Crustaceans, arachnids and insects, the honeybee, metamorphosis and insect protection."),
+              simulations: ["insekten", "wirbellose"],
             },
             {
               code: "6.4.4",

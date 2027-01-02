@@ -274,7 +274,8 @@
                 "en": "Annelids, spiders, crustaceans, molluscs, biodiversity and introduced species."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "wirbellose"
               ]
             },
             {
@@ -287,8 +288,9 @@
                 "de": "Fortbewegung, Ernährung, Metamorphose, Honigbiene, Massenvermehrung.",
                 "en": "Movement, feeding, metamorphosis, honeybee, mass outbreaks."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             }
           ]
         },

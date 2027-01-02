@@ -1,8 +1,8 @@
 /** Kleine Bauteile vieler Biologie-Ansichten: Fotos einpassen, Schilder auf Fotos, Karten nebeneinander, Balken mit Wert. */
 import { roundRect, withAlpha } from '../draw';
 import type { Rect } from '../surface';
-import { fit, type Frame, type PanelView } from './panel';
-import { label } from './view';
+import { chip, fit, type Frame, type PanelView } from './panel';
+import { label, loc, type BiText } from './view';
 
 /** deckender Kartengrund, auch unter Schrift auf Fotos */
 export const ink = (v: PanelView): string => (v.th.dark ? '#10161f' : '#ffffff');
@@ -72,4 +72,30 @@ export function meter(v: PanelView, x: number, y: number, w: number, name: strin
   roundRect(g, x, y + 17, Math.max(5, w * Math.min(1, share)), 9, 4.5);
   g.fillStyle = color;
   g.fill();
+}
+
+/** Knöpfe in Reihen; gibt die Höhe zurück (`draw: false` misst nur) */
+export function chipRow(v: PanelView, x: number, y: number, w: number, items: readonly { id: string; name: BiText; on: boolean; color: string }[], cols: number, draw = true): number {
+  const rows = Math.ceil(items.length / cols);
+  if (draw)
+    items.forEach((it, i) => {
+      const row = Math.floor(i / cols);
+      const n = row === rows - 1 ? items.length - row * cols : cols;
+      const bw = (w - (n - 1) * 7) / n;
+      const q: Rect = { x: x + (i % cols) * (bw + 7), y: y + row * 40, w: bw, h: 33 };
+      const name = loc(v, it.name);
+      chip(v, q, name, it.on, it.color, 14);
+      v.hit(it.id, q, name);
+    });
+  return rows * 40 - 7;
+}
+
+/** Fotos zu einer Aufgabe: nebeneinander, in hohen Flächen zu zweit */
+export function photoRow(v: PanelView, r: Rect, pics: readonly string[]): void {
+  const n = pics.length;
+  const cols = n === 1 ? 1 : r.w > r.h * 1.6 ? n : 2;
+  const rows = Math.ceil(n / cols);
+  const w = (r.w - 16) / cols;
+  const h = (r.h - 16) / rows;
+  pics.forEach((p, i) => photo(v, p, { x: r.x + 8 + (i % cols) * w + 5, y: r.y + 8 + Math.floor(i / cols) * h + 4, w: w - 10, h: h - 8 }));
 }
