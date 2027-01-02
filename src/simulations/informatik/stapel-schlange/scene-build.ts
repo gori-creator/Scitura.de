@@ -2,7 +2,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { chip, heading, paragraph, text, type View } from './common';
 import { badColor, codeBox, deepColor, footer, mainColor, okColor, stats, titleRow, warmColor, type Message, type Tv } from './parts';
-import { BUILD_CODE, chainOf, codeIn, inUse, isFull, isLinked, isStack, putAt, putsFront, SLOTS, takeAt, type BuildState } from './queue';
+import { BUILD_CODE, chainOf, codeIn, inUse, isFull, isLinked, isStack, MAX_BUILD, putAt, putsFront, SLOTS, takeAt, type BuildState } from './queue';
 import { cellRow, curve, line, marker, nodeBox, type CellLook } from './shapes';
 import { drawTile, type ImageKey } from './tiles';
 
@@ -30,6 +30,7 @@ export function buildMessage(v: Tv, s: BuildView): Message {
     const key = isLinked(b.id) ? `iNoL_${b.id}_${op}` : wrong >= 0 && op === 'take' && !inUse(b, wrong) ? 'iNoOld' : op === 'put' && inUse(b, wrong) ? 'iNoUsed' : `iNo_${b.id}_${op}`;
     return { text: v.tr(key, { i: wrong, a: b.a, n: b.n, p: putAt(b) }), tone: 'no' };
   }
+  if (b.moves.length >= MAX_BUILD) return { text: v.tr('limit', { k: MAX_BUILD }), tone: 'info' };
   const last = b.moves.at(-1);
   if (last === 't') return { text: v.tr(b.id === 'ruecken' && b.shifts > 0 ? 'iTookShift' : b.id === 'ring' ? 'iTookRing' : 'iTook', { x: b.taken!, k: b.shifts, a: b.a }), tone: 'ok' };
   if (op === 'put' && isFull(b)) return { text: v.tr(isLinked(b.id) ? 'iFullList' : 'iFull'), tone: 'info' };

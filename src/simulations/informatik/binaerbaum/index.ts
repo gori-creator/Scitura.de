@@ -328,7 +328,10 @@ export default defineSimulation({
       else if (m === 'vergleich') {
         const s = compareView();
         ctx.set({ vg: encodeGuesses({ ...s.guesses, [s.work]: rest as Structure }) });
-      } else if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
+      } else if (id.startsWith('opt')) {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
+      }
       if (m !== 'ueben') ctx.announce(message());
       refresh();
     }

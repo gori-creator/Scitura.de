@@ -455,11 +455,11 @@ The root is `·`, on the left `−` with 8 and 3, on the right `+` with 2 and 4.
 
 </details>
 
-**10. Effort.** How many nodes at most does a search look at in a balanced tree with 1 048 575 values? How many in a chain? What is the smallest possible height of a tree with 5000 values? [To the comparison](?mode=vergleich&vw=suchen&vn=1048575&_hide=1)
+**10. Effort.** How many nodes at most does a search look at in a balanced tree with 1,048,575 values? How many in a chain? What is the smallest possible height of a tree with 5000 values? [To the comparison](?mode=vergleich&vw=suchen&vn=1048575&_hide=1)
 
 <details><summary>Solution</summary>
 
-Balanced at most **20**, in the chain **1 048 575**. With 5000 values the height is at least **13**, because 2^12 − 1 = 4095 is not enough, 2^13 − 1 = 8191 is.
+Balanced at most **20**, in the chain **1,048,575**. With 5000 values the height is at least **13**, because 2^12 − 1 = 4095 is not enough, 2^13 − 1 = 8191 is.
 
 </details>
 
