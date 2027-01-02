@@ -237,7 +237,7 @@ function axolotl(v: PanelView, r: Rect, s: RegenState): void {
     const y = r.y + ph + 24 + i * Math.min(34, (2 * zr - 10) / 5);
     const on = !v.hide && key === now;
     blob(v, r.x + 10, y, on ? 7 : 4.5, on ? 7 : 4.5, on ? v.th.series[1]! : mixColor(v.th.muted, palette(v).base, 0.5));
-    const text = loc(v, PHASE[key]);
+    const text = v.hide && i > 0 ? '?' : loc(v, PHASE[key]);
     label(v, text, r.x + 24, y + 0.5, { size: fit(v, text, on ? 14 : 13, room - 14, on ? 700 : 400), weight: on ? 700 : 400, color: on ? v.th.text : v.th.muted });
   });
 }

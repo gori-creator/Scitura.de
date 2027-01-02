@@ -45,7 +45,7 @@ export function geneCell(v: PanelView, cx: number, cy: number, rx: number, ry: n
   const ky = ry * 0.52;
   blob(v, cx, cy, kx, ky, mixColor(p.nucleus, p.base, 0.72));
   const gw = kx * 0.56;
-  const gh = Math.min(34, ky * 0.46);
+  const gh = Math.max(20, Math.min(34, ky * 0.46));
   const gene = (side: -1 | 1, name: string, act: number, on: boolean, color: string) => {
     const gx = cx + side * kx * 0.46;
     if (on && act > 0.1) {
@@ -157,7 +157,7 @@ function plane(v: PanelView, r: Rect, s: SchalterState, line: readonly Genes[], 
 
 export function drawSwitch(v: PanelView, r: Rect, s: SchalterState): void {
   const f = frame(r);
-  const [main, side] = split(r, f, 0.56, 0.62);
+  const [main, side] = split(r, f, 0.56, 0.66);
   const line = course(startOf(s.sig), s.onA, s.onB);
   // die ersten Zeiteinheiten entscheiden: die Zeit läuft quadratisch, damit man den Start sieht
   const k = Math.round(s.run * s.run * (line.length - 1));

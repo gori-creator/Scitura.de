@@ -143,7 +143,7 @@ export function drawReprogramming(v: PanelView, r: Rect, s: IpsState): void {
     sx, y, sw, end, { size: 13 },
   );
   const warn = T(v, 'Vorsicht: c-Myc ist ein Onkogen, ein Gen, das Krebs fördern kann.', 'Caution: c-Myc is an oncogene, a gene that can promote cancer.');
-  if (end - y > 40) {
+  if (!v.hide && end - y > 40) {
     const hh = Math.min(end - y, height(v, warn, sw, 13) + 12);
     roundRect(v.g, side.x + 8, y - 2, side.w - 16, hh, 9);
     v.g.fillStyle = withAlpha(v.th.series[1]!, 0.12);
