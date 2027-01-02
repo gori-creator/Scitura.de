@@ -156,8 +156,8 @@ function kindLookup(rand: Rand, round: number): Draft {
     answer: n,
     solution:
       n === 1
-        ? txt(`Hinter dem Wort steht nur die Seitennummer ${m.pages[k]![0]}. Das ist 1 Seite.`, `Behind the word is only the page number ${m.pages[k]![0]}. That makes 1 page.`)
-        : txt(`Hinter dem Wort stehen die Seitennummern ${m.pages[k]!.join(', ')}. Das sind ${n}.`, `Behind the word are the page numbers ${m.pages[k]!.join(', ')}. That makes ${n}.`),
+        ? txt(`Hinter dem Wort steht nur die Seitennummer ${m.pages[k]![0]}. Das ist 1 Seite.`, `After the word there is only the page number ${m.pages[k]![0]}. That makes 1 page.`)
+        : txt(`Hinter dem Wort stehen die Seitennummern ${m.pages[k]!.join(', ')}. Das sind ${n}.`, `After the word come the page numbers ${m.pages[k]!.join(', ')}. That makes ${n}.`),
   };
 }
 function pickTwo(m: MiniIndex, rand: Rand): [number, number] {

@@ -119,12 +119,12 @@ Three fields with two states each give 2³ = 8 neighbourhoods. For each you deci
 
 The ring road has 30 fields. Each is empty (0) or holds a car (1). In one tick a car moves one field to the right if the field ahead is free. Written as a table this gives exactly rule 184. The **density** is the share of occupied fields. At the start the cars are spread at random. This is what it looks like after 30 ticks:
 
-| Density | 10 % | 20 % | 30 % | 40 % | 50 % | 60 % | 70 % | 80 % | 90 % |
+| Density | 10% | 20% | 30% | 40% | 50% | 60% | 70% | 80% | 90% |
 |---|---|---|---|---|---|---|---|---|---|
 | Cars | 3 | 6 | 9 | 12 | 15 | 18 | 21 | 24 | 27 |
 | cars driving in the end | 3 | 6 | 9 | 12 | 15 | 12 | 9 | 6 | 3 |
 
-Up to half density all cars drive in the end. Above that, free fields are missing. Every driving car needs one ahead of it, so at most as many cars can drive as there are free fields. At 70 % only 30 − 21 = 9 fields are free.
+Up to half density all cars drive in the end. Above that, free fields are missing. Every driving car needs one ahead of it, so at most as many cars can drive as there are free fields. At 70% only 30 − 21 = 9 fields are free.
 
 **Why does the jam move backwards?** A small ring road with 8 fields and 6 cars:
 

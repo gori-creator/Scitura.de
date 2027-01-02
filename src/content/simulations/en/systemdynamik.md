@@ -99,7 +99,7 @@ With 10 minutes the tea is colder than the room. With 15 minutes it is hotter th
 
 Smaller steps are more exact but need more calculations. For 60 minutes there are 120 steps with Δt = 0.5, but only 4 with Δt = 15.
 
-In this view you can also choose bacteria. They grow by 5% per minute. After 30 minutes there are exactly 448. With Δt = 15 minutes the computer only gets 306.
+In this view you can also choose bacteria. They grow by 5% per minute. The exact value after 30 minutes is about 448. With Δt = 15 minutes the computer only gets 306.
 
 [Δt = 1](?mode=schritt&es=tee&dt=1) · [Δt = 5](?mode=schritt&es=tee&dt=5) · [Δt = 15](?mode=schritt&es=tee&dt=15) · [Bacteria](?mode=schritt&es=bakterien&dt=15)
 
