@@ -2,7 +2,7 @@
  * Übungsaufgaben „Herz und Blutkreislauf“: sechs Arten je Niveau, zusammen zwölf.
  * Zahlen, Bilder und falsche Antworten wechseln mit der Aufgabennummer.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { PHASES, phaseStarts, STATIONS, type Phase, type StationId, type VesselId } from './model';
 import { STRINGS, type TextKey } from './strings';
 
@@ -314,9 +314,9 @@ export function makeTask(n: number, level: Level): HeartTask {
   }
 }
 
-/** Prüft eine Eingabe; null = keine Zahl. Leerzeichen als Tausendertrennung sind erlaubt. */
+/** Prüft eine Eingabe; null = keine Zahl. Tausendertrennung ist erlaubt. */
 export function checkTask(t: HeartTask, raw: string): boolean | null {
-  const s = raw
+  const s = joinThousands(raw, t.answer)
     .trim()
     .replace(/\s*(%|L\/min|L|mL|s)$/i, '')
     .replace(/\s+/g, '')

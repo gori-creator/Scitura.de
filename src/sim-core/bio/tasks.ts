@@ -3,6 +3,7 @@
  * Zahlenaufgaben, Prüfen der Eingabe und die Regler, Knöpfe und Texte der Übungsansicht.
  */
 import { seededRandom } from '../anim';
+import { joinThousands } from '../answer';
 import type { BiText } from './view';
 
 export type Level = 'grund' | 'erhoeht';
@@ -75,9 +76,9 @@ export function taskMaker<K extends string, F = never>(kinds: Record<Level, read
   };
 }
 
-/** Prüft eine Eingabe (Komma oder Punkt, Einheit darf dahinter stehen); null = keine Zahl */
+/** Prüft eine Eingabe (Komma oder Punkt, Einheit darf dahinter stehen, Tausendertrennung ist erlaubt); null = keine Zahl */
 export function checkAnswer(t: Pick<BioTask, 'choices' | 'answer' | 'tol'>, raw: string): boolean | null {
-  const m = /^(-?\d+(?:\.\d+)?)\s*([^\d\s.,].*)?$/.exec(raw.trim().replace(/−/g, '-').replace(',', '.'));
+  const m = /^(-?\d+(?:\.\d+)?)\s*([^\d\s.,].*)?$/.exec(joinThousands(raw, t.answer).trim().replace(/−/g, '-').replace(',', '.'));
   if (!m || (t.choices && m[2])) return null;
   const x = Number(m[1]);
   return t.choices ? x === t.answer : Math.abs(x - t.answer) <= t.tol + 1e-9;

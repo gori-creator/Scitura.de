@@ -102,8 +102,10 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
       const n = pick(r, [6, 8, 9, 10]);
       const min = g * n;
       const x = start * 2 ** n;
-      const h = min / 60;
-      return numeric(L(`Zu Beginn sind ${start} Bakterien da, die Verdopplungszeit ist ${g} Minuten. Wie viele sind es nach ${num(h, 'de', 2)} Stunden (ohne Grenze)?`, `At the start there are ${start} bacteria, the doubling time is ${g} minutes. How many are there after ${num(h, 'en', 2)} hours (without limit)?`), x, 0, '', L(`${min} min : ${g} min = ${n} Teilungen. ${start} · 2^${n} = ${x}`, `${min} min ÷ ${g} min = ${n} divisions. ${start} × 2^${n} = ${x}`), { start, g, n }, { pic: 'dish' });
+      // krumme Stunden (2,67 h) ergäben gerundet keine ganze Zahl von Teilungen
+      const inHours = min % 30 === 0;
+      const time = (lang: 'de' | 'en'): string => (inHours ? `${num(min / 60, lang)} ${lang === 'de' ? 'Stunden' : 'hours'}` : `${min} ${lang === 'de' ? 'Minuten' : 'minutes'}`);
+      return numeric(L(`Zu Beginn sind ${start} Bakterien da, die Verdopplungszeit ist ${g} Minuten. Wie viele sind es nach ${time('de')} (ohne Grenze)?`, `At the start there are ${start} bacteria, the doubling time is ${g} minutes. How many are there after ${time('en')} (without limit)?`), x, 0, '', L(`${min} min : ${g} min = ${n} Teilungen. ${start} · 2^${n} = ${x}`, `${min} min ÷ ${g} min = ${n} divisions. ${start} × 2^${n} = ${x}`), { start, g, n }, { pic: 'dish' });
     }
     case 'verhaeltnis': {
       const b = pick(r, [1, 2, 3]);

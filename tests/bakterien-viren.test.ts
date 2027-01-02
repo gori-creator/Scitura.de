@@ -106,7 +106,13 @@ describe('bakterien-viren: Aufgaben', () => {
         }
         if (t.kind === 'teilung') expect(t.answer).toBe(2 ** d.n!);
         if (t.kind === 'nebeneinander') expect(t.answer * d.len!).toBe(d.cell!);
-        if (t.kind === 'generationen') expect(t.answer).toBe(d.start! * 2 ** d.n!);
+        if (t.kind === 'generationen') {
+          expect(t.answer).toBe(d.start! * 2 ** d.n!);
+          // die Zeit im Text ergibt genau n Verdopplungen
+          const [, x, unit] = /nach ([\d,]+) (Stunden|Minuten)/.exec(t.question.de)!;
+          expect((Number(x!.replace(',', '.')) * (unit === 'Stunden' ? 60 : 1)) / d.g!).toBeCloseTo(d.n!, 9);
+          if (t.answer >= 1000) for (const sep of ['.', ',', ' ']) expect(checkAnswer(t, String(t.answer).replace(/(\d{3})$/, `${sep}$1`))).toBe(true);
+        }
         if (t.kind === 'verhaeltnis') expect(t.answer).toBeCloseTo(d.b! / d.vir!, 9);
         if (t.kind === 'schwelle') expect(t.answer).toBeCloseTo(100 * threshold(d.r0!), 9);
         if (t.kind === 'reffektiv') expect(t.answer).toBeCloseTo(effective(d.r0!, d.p!), 9);

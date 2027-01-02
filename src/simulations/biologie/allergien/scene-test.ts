@@ -197,7 +197,7 @@ function info(v: PanelView, r: Rect, s: TestState): void {
   y += paragraph(v, PERSON_TEXT[s.person - 1]![v.lang], x, y, w, { size: 14, weight: 650, maxH: 60 }) + 8;
   if (!complete(s.d)) {
     const left = FIELDS.filter((_, i) => !dropped(s.d, i)).length;
-    const task = T(v, `Setze auf jedes Feld einen Tropfen. Noch ${left} Felder.`, `Put a drop on every field. ${left} fields to go.`);
+    const task = T(v, `Setze auf jedes Feld einen Tropfen. Noch ${left} ${left === 1 ? 'Feld' : 'Felder'}.`, `Put a drop on every field. ${left} ${left === 1 ? 'field' : 'fields'} to go.`);
     y += paragraph(v, task, x, y, w, { size: 13.5, maxH: 44 }) + 8;
     const hint = T(v, 'Kochsalz darf nichts auslösen, Histamin muss eine Quaddel machen. So prüft man den Test.', 'Saline must cause nothing, histamine must raise a wheal. This checks the test.');
     if (r.y + r.h - y > 60) y += paragraph(v, hint, x, y, w, { size: 13, color: v.th.muted, maxH: r.y + r.h - y - 26 }) + 8;
