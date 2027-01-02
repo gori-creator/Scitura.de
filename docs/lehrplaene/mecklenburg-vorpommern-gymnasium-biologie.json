@@ -787,7 +787,8 @@
                 "en": "Biodiversity, nature conservation, sustainability and effects of climate change."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "klimawandel-lebewesen"
               ]
             }
           ]

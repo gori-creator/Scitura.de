@@ -368,7 +368,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "9.2.3",
               title: L("Schutz von Ökosystemen", "Protecting ecosystems"),
               summary: L("Biodiversität, Naturschutz, Nachhaltigkeit und Folgen des Klimawandels.", "Biodiversity, nature conservation, sustainability and effects of climate change."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "klimawandel-lebewesen"],
             },
           ],
         },
@@ -519,6 +519,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "S.2",
               title: L("Fotosynthese", "Photosynthesis"),
               summary: L("Chloroplast, lichtabhängige Reaktion und Calvin-Zyklus. Im Leistungskurs zusätzlich: Pigmente, Absorptionsspektren und C4-Pflanzen.", "Chloroplast, light-dependent reactions and Calvin cycle. Advanced course also: pigments, absorption spectra and C4 plants."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "S.3",

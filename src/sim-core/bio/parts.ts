@@ -90,10 +90,10 @@ export function chipRow(v: PanelView, x: number, y: number, w: number, items: re
   return rows * 40 - 7;
 }
 
-/** Fotos zu einer Aufgabe: nebeneinander, in hohen Flächen zu zweit */
+/** Fotos zu einer Aufgabe: nebeneinander, in hohen Flächen zu zweit oder (zwei Fotos) übereinander */
 export function photoRow(v: PanelView, r: Rect, pics: readonly string[]): void {
   const n = pics.length;
-  const cols = n === 1 ? 1 : r.w > r.h * 1.6 ? n : 2;
+  const cols = n === 1 || (n === 2 && r.h > r.w * 1.15) ? 1 : r.w > r.h * 1.6 ? n : 2;
   const rows = Math.ceil(n / cols);
   const w = (r.w - 16) / cols;
   const h = (r.h - 16) / rows;

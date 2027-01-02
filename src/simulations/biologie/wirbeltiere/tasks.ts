@@ -91,7 +91,7 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
   const byClass = (q: (n: BiText) => BiText, t: Record<Cls, BiText>, shift: number) => {
     const c = CLASSES[(round + shift) % 5]!;
     const n = CLASS_NAMES[c];
-    return choice(q(n), t[c], others(c).map((x) => t[x]), L(`${n.de}: ${t[c].de}`, `${n.en}: ${t[c].en}`), { c }, { pics: [rep[c][round % rep[c].length]!] });
+    return choice(q(n), t[c], others(c).map((x) => t[x]), L(`${n.de}: ${t[c].de}`, `${n.en}: ${t[c].en}`), { c }, { pics: [rep[c][t === BIRTH || (t === COVER && c === 'f') ? 0 : round % rep[c].length]!] });
   };
   switch (kind) {
     case 'klasse': {

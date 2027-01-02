@@ -143,7 +143,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.1.3",
               title: L("Ökosysteme im Wandel (optional)", "Changing ecosystems (optional)"),
               summary: L("Ernährung, Umwelt und Klima, ökologischer Fußabdruck, Folgen des Klimawandels und Schutz der Artenvielfalt.", "Diet, environment and climate, ecological footprint, effects of climate change and protecting biodiversity."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "klimawandel-lebewesen"],
             },
           ],
         },
