@@ -147,7 +147,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "7.3.2",
               title: L("Beziehungen, Nahrungsnetze und Stoffkreisläufe", "Relationships, food webs and matter cycles"),
               summary: L("Räuber und Beute, Parasitismus, Symbiose, Nahrungsketten, Kreisläufe und abiotische Faktoren.", "Predators and prey, parasitism, symbiosis, food chains, cycles and abiotic factors."),
-              simulations: ["nahrungsnetz", "raeuber-beute"],
+              simulations: ["nahrungsnetz", "raeuber-beute", "parasiten"],
             },
             {
               code: "7.3.3",

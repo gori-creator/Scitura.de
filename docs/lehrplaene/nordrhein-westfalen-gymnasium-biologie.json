@@ -257,7 +257,8 @@
               },
               "simulations": [
                 "oekologische-nische",
-                "angepasstheit"
+                "angepasstheit",
+                "parasiten"
               ]
             },
             {

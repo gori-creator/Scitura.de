@@ -312,7 +312,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.3.3.3",
               title: L("Beziehungen zwischen Lebewesen", "Relationships between organisms"),
               summary: L("Konkurrenz, Räuber-Beute-Beziehung, Parasitismus und Symbiose.", "Competition, predator-prey relationships, parasitism and symbiosis."),
-              simulations: ["raeuber-beute", "oekologische-nische"],
+              simulations: ["raeuber-beute", "oekologische-nische", "parasiten"],
             },
             {
               code: "3.3.3.4",

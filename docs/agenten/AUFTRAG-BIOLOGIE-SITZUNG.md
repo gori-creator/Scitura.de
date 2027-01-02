@@ -159,7 +159,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 70 | `sukzession` | Sukzession: wie Lebensräume sich wandeln | 7–13 | 1 | Vom kahlen Boden zum Wald, Pionierarten, Artenzahl im Verlauf, Störungen | wiese, buchenwald |
 | 71 | `erste-hilfe` | Erste Hilfe und Wiederbelebung | 6–9 | 2 | Prüfen, Rufen, Drücken; Takt und Drucktiefe üben, Defibrillator, stabile Seitenlage; nur nach geltender Leitlinie | rettungsdecke, handy, pflaster |
 | 72 | `bionik` | Bionik: von der Natur abgeschaut | 5–6 | 1 | Vorbild und Technik zuordnen, Klette, Lotusblatt, Haihaut, Ahornfrucht; Versuch am Modell | lotusblatt, klette, hai, loewenzahn, fallschirm |
-| 73 | `parasiten` | Parasiten und ihre Wirte | 6–8 | 1 | Entwicklungskreis des Bandwurms, Zecke, Mistel, Kuckuck; Parasitismus und Symbiose unterscheiden, Hygiene | erreger |
+| 73 ✓ | `parasiten` | Parasiten und ihre Wirte | 6–8 | 1 | Entwicklungskreis des Bandwurms, Zecke, Mistel, Kuckuck; Parasitismus und Symbiose unterscheiden, Hygiene | erreger |
 | 74 | `skelett` | Skelett und Haltung | 5–6 | 1 | Knochen benennen, Aufbau und Festigkeit, Wirbelsäule als Feder, Heben und Tragen, Tierskelette vergleichen (Gelenke in `bewegung`) | roentgenbild-hand, rucksack |
 | 75 | `klonen` | Klonen und Fortpflanzung im Labor | 9–13 | 2 | Ungeschlechtliche Vermehrung bei Pflanzen, Klonschaf, künstliche Befruchtung, Chancen und Grenzen abwägen ohne Vorgabe | petrischale, kartoffel |
 

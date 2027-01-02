@@ -248,7 +248,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K2.2",
               title: L("Beziehungen zwischen Lebewesen", "Relationships between organisms"),
               summary: L("Population, Konkurrenz, Tierstaat, Symbiose, Parasitismus, Räuber und Beute.", "Population, competition, animal societies, symbiosis, parasitism, predation."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "parasiten"],
             },
             {
               code: "K2.3",

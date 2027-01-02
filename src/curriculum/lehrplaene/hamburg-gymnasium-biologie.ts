@@ -132,7 +132,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1",
               title: L("Pflanzen und Tiere eines Ökosystems", "Plants and animals of an ecosystem"),
               summary: L("Arten bestimmen; Bau, Fortpflanzung und Bedeutung der Insekten. Optional: weitere Wirbellose, Parasiten und Symbionten.", "Identifying species; structure, reproduction and importance of insects. Optional: other invertebrates, parasites and symbionts."),
-              simulations: ["bestimmen", "insekten", "wirbellose"],
+              simulations: ["bestimmen", "insekten", "wirbellose", "parasiten"],
             },
             {
               code: "2.1.2",

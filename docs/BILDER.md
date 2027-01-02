@@ -9655,3 +9655,29 @@ Steckbrief: `docs/biologie/steckbriefe/sucht.md`. Drei Lieferfotos aus `incoming
 | `sucht` | `cup` | `src/assets/sims/sucht/kaffeetasse.webp` | 384 × 384 | Auslöser-Schleife (Gewohnheit Erwachsener); Kopie aus `src/assets/sims/chiralitaet/kaffeetasse.webp`, Prompt dort | gezeichnete Tasse |
 | `sucht` | `src/assets/vorschau/sucht.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-G |
 
+## Biologie: Parasiten und ihre Wirte (`parasiten`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Ausnahme: sechs Lieferfotos aus `incoming/parasiten/`. Kreislauf, Ei, Finne, junge Zecken, Schuppenwurz, Nest und Schnitt durch den Ast sind gezeichnet. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 260.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `parasiten` | `ameise` | `src/assets/sims/parasiten/ameise.webp` (aus `src/assets/sims/bestimmen/ameise.webp`) | 256 × 221 | Wem nützt es? | Name als Text |
+| `parasiten` | `amsel` | `src/assets/sims/parasiten/amsel.webp` (aus `src/assets/sims/bestimmen/amsel.webp`) | 384 × 384 | Zecke | Name als Text |
+| `parasiten` | `bandwurm` | `src/assets/sims/parasiten/bandwurm.webp` (aus `incoming/parasiten/bandwurm.webp`) | 512 × 384 | Wem nützt es?, Aufgaben; Prompt: Paket P58 | Name als Text |
+| `parasiten` | `floh` | `src/assets/sims/parasiten/floh.webp` (aus `incoming/parasiten/floh.webp`) | 384 × 384 | Wem nützt es?, Aufgaben; Prompt: Paket P58 | Name als Text |
+| `parasiten` | `hecht` | `src/assets/sims/parasiten/hecht.webp` (aus `src/assets/sims/dynamische-systeme/hecht.webp`) | 512 × 384 | Wem nützt es? | Name als Text |
+| `parasiten` | `honigbiene` | `src/assets/sims/parasiten/honigbiene.webp` (aus `src/assets/sims/insekten/honigbiene.webp`) | 768 × 512 | Wem nützt es? | Name als Text |
+| `parasiten` | `hund` | `src/assets/sims/parasiten/hund.webp` (aus `src/assets/sims/bestimmen/hund.webp`) | 384 × 384 | Zecke, Aufgaben | Name als Text |
+| `parasiten` | `kopflaus` | `src/assets/sims/parasiten/kopflaus.webp` (aus `incoming/parasiten/kopflaus.webp`) | 384 × 384 | Wem nützt es?, Aufgaben; Prompt: Paket P58 | Name als Text |
+| `parasiten` | `kuckucksnest` | `src/assets/sims/parasiten/kuckucksnest.webp` (aus `incoming/parasiten/kuckucksnest.webp`) | 512 × 384 | Aufgabe „Stimmt das?“; Prompt: Paket P59 | Name als Text |
+| `parasiten` | `luchs` | `src/assets/sims/parasiten/luchs.webp` (aus `src/assets/sims/dynamische-systeme/luchs.webp`) | 512 × 384 | Wem nützt es? | Name als Text |
+| `parasiten` | `marienkaefer` | `src/assets/sims/parasiten/marienkaefer.webp` (aus `src/assets/sims/bestimmen/marienkaefer.webp`) | 640 × 341 | Wem nützt es? | Name als Text |
+| `parasiten` | `mistel` | `src/assets/sims/parasiten/mistel.webp` (aus `incoming/parasiten/mistel.webp`) | 384 × 384 | Mistel, Wem nützt es?, Aufgaben; Prompt: Paket P59 | Name als Text |
+| `parasiten` | `person-vorne` | `src/assets/sims/parasiten/person-vorne.webp` (aus `src/assets/sims/leistung/person-vorne.webp`) | 384 × 1024 | Bandwurm | Name als Text |
+| `parasiten` | `reh` | `src/assets/sims/parasiten/reh.webp` (aus `src/assets/sims/angepasstheit/reh.webp`) | 384 × 384 | Zecke, Aufgaben | Name als Text |
+| `parasiten` | `rind` | `src/assets/sims/parasiten/rind.webp` (aus `src/assets/sims/haustiere/rind.webp`) | 384 × 384 | Bandwurm, Aufgaben | Name als Text |
+| `parasiten` | `steinpilz` | `src/assets/sims/parasiten/steinpilz.webp` (aus `src/assets/sims/wald/steinpilz.webp`) | 384 × 384 | Wem nützt es? | Name als Text |
+| `parasiten` | `waldkauz` | `src/assets/sims/parasiten/waldkauz.webp` (aus `src/assets/sims/biodiversitaet/waldkauz.webp`) | 384 × 384 | Wem nützt es? | Name als Text |
+| `parasiten` | `waldmaus` | `src/assets/sims/parasiten/waldmaus.webp` (aus `src/assets/sims/nahrungsnetz/waldmaus.webp`) | 384 × 384 | Zecke | Name als Text |
+| `parasiten` | `wurzelknoellchen` | `src/assets/sims/parasiten/wurzelknoellchen.webp` (aus `src/assets/sims/stickstoffkreislauf/wurzelknoellchen.webp`) | 384 × 512 | Wem nützt es? | Name als Text |
+| `parasiten` | `zecke` | `src/assets/sims/parasiten/zecke.webp` (aus `incoming/parasiten/zecke.webp`) | 384 × 384 | Zecke, Aufgaben; Prompt: Paket P58 | Name als Text |

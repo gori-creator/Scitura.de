@@ -236,7 +236,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.2.1.2.1",
               title: L("Wechselwirkungen zwischen Organismen und Umwelt", "Interactions of organisms and environment"),
               summary: L("Toleranzbereich, Licht- und Schattenblätter, Räuber-Beute, Symbiose, Parasitismus, Konkurrenz.", "Tolerance range, sun and shade leaves, predation, symbiosis, parasitism, competition."),
-              simulations: ["oekologische-nische", "raeuber-beute"],
+              simulations: ["oekologische-nische", "raeuber-beute", "parasiten"],
             },
             {
               code: "2.2.1.2.2",

@@ -505,7 +505,8 @@
               },
               "simulations": [
                 "oekologische-nische",
-                "raeuber-beute"
+                "raeuber-beute",
+                "parasiten"
               ]
             },
             {
