@@ -382,7 +382,7 @@ export const STRINGS = {
 
     sTitle: 'Who sees what?',
     laptop: 'Your laptop',
-    wlan: 'WLAN',
+    wlan: 'Wi-Fi',
     isp: 'Provider',
     server: 'Server',
     obs_wlan: 'Wireless network',

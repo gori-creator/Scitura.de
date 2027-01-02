@@ -79,7 +79,7 @@ Do not simply click a warning away. Conversely, a padlock is no seal of quality:
 
 ## Who sees what?
 
-| with https | WLAN | provider | server |
+| with https | Wi-Fi | provider | server |
 |---|---|---|---|
 | IP addresses, time, amount of data | yes | yes | yes |
 | server name | mostly | mostly | yes |
@@ -87,7 +87,7 @@ Do not simply click a warning away. Conversely, a padlock is no seal of quality:
 
 With **http** everything is open, as on a postcard. The server name is often recognisable even with https, because it can appear unencrypted during name resolution or connection setup.
 
-[http in the WLAN](?mode=sicht&pr=http&ob=wlan) or [https in the WLAN](?mode=sicht&pr=https&ob=wlan)
+[http on the Wi-Fi](?mode=sicht&pr=http&ob=wlan) or [https on the Wi-Fi](?mode=sicht&pr=https&ob=wlan)
 
 ## Transport or end-to-end
 
