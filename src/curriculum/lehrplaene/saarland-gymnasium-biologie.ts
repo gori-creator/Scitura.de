@@ -481,7 +481,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Z.2",
               title: L("Biomembranen", "Biomembranes"),
               summary: L("Dynamik, selektive Permeabilität und Transport.", "Dynamics, selective permeability and transport."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "Z.3",

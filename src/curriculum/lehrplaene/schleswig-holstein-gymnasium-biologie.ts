@@ -275,7 +275,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
           code: "E3",
           title: L("Biomembranen und Stofftransport", "Biomembranes and transport"),
           summary: L("Flüssig-Mosaik-Modell, Diffusion, Osmose und Transportvorgänge.", "Fluid mosaic model, diffusion, osmosis and transport."),
-          simulations: ["osmose"],
+          simulations: ["osmose", "biomembran"],
         },
         {
           code: "E4",

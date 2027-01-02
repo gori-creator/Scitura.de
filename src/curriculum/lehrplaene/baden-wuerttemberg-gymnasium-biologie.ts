@@ -344,7 +344,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.4.1.2",
               title: L("Biomembran und Stofftransport", "Biomembrane and transport"),
               summary: L("Membranmodell, Osmose und Plasmolyse, aktiver und passiver Transport, Membranfluss. Im Leistungsfach zusätzlich: Membranmodelle anhand von Versuchsbefunden beurteilen.", "Membrane model, osmosis and plasmolysis, active and passive transport, membrane flow. Advanced course also: evaluating membrane models against experimental evidence."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
           ],
         },

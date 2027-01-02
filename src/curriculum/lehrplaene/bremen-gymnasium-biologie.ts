@@ -342,7 +342,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "EF.3",
               title: L("Biomembran und Stofftransport", "Biomembrane and transport"),
               summary: L("Kompartimentierung, Membranmodelle, Transportarten, Plasmolyse, ATP.", "Compartments, membrane models, types of transport, plasmolysis, ATP."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "EF.4",

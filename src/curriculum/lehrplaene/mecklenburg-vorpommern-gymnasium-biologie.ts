@@ -498,6 +498,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "Z.2",
               title: L("Biomembran", "Biomembrane"),
               summary: L("Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide.", "Structure, fluid mosaic model and functions. Advanced course also: history of membrane models, glycoproteins and glycolipids."),
+              simulations: ["biomembran"],
             },
             {
               code: "Z.3",

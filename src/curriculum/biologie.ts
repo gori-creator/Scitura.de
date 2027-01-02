@@ -97,6 +97,22 @@ export const biologie: Subject = {
             ),
             grades: [8, 12],
           },
+          // Nr. 65
+          {
+            id: 'biomembran',
+            status: 'ready',
+            slug: L('bau-der-biomembran', 'structure-of-the-biomembrane'),
+            title: L('Bau der Biomembran', 'Structure of the biomembrane'),
+            summary: L(
+              'Lass Lipide sich von selbst ordnen, erkunde das Flüssig-Mosaik-Modell, prüfe, was durch die Membran kommt, und teste Temperatur, Rote Bete und alte Membranmodelle. Mit Natrium-Kalium-Pumpe und Aufgaben.',
+              'Watch lipids arrange themselves, explore the fluid mosaic model, check what passes the membrane and test temperature, beetroot and older membrane models. With the sodium-potassium pump and tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Biomembran', 'Zellmembran', 'Phospholipid', 'Lipiddoppelschicht', 'Flüssig-Mosaik-Modell', 'hydrophil', 'hydrophob', 'Mizelle', 'Vesikel', 'Cholesterin', 'Membranprotein', 'Kanalprotein', 'Carrier', 'Rezeptor', 'Glykoprotein', 'Diffusion', 'erleichterte Diffusion', 'aktiver Transport', 'Natrium-Kalium-Pumpe', 'ATP', 'Fluidität', 'Rote Bete', 'Membranmodelle', 'Davson-Danielli', 'Singer-Nicolson'],
+              ['biomembrane', 'cell membrane', 'phospholipid', 'lipid bilayer', 'fluid mosaic model', 'hydrophilic', 'hydrophobic', 'micelle', 'vesicle', 'cholesterol', 'membrane protein', 'channel protein', 'carrier', 'receptor', 'glycoprotein', 'diffusion', 'facilitated diffusion', 'active transport', 'sodium-potassium pump', 'ATP', 'fluidity', 'beetroot', 'membrane models', 'Davson-Danielli', 'Singer-Nicolson'],
+            ),
+          },
         ]),
       ],
     }),

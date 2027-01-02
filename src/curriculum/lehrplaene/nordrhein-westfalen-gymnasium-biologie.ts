@@ -290,7 +290,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "EF.5",
               title: L("Biomembranen und Stofftransport", "Biomembranes and transport"),
               summary: L("Aufbau, Transport, Diffusion und Osmose, Signalweitergabe und Zellerkennung.", "Structure, transport, diffusion and osmosis, signal transduction and cell recognition."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "EF.6",
