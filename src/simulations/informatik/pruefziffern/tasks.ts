@@ -334,7 +334,7 @@ const kindExpert = fact([
   {
     q: txt('Warum erkennt die ISBN-10 jeden Zahlendreher zweier Nachbarn?', 'Why does the ISBN-10 detect every swap of two neighbours?'),
     o: [
-      txt('Die Summe ändert sich um 1 bis 9 und das ist nie ein Vielfaches von 11.', 'The sum changes by 1 to 9 and that is never a multiple of 11.'),
+      txt('Die Summe ändert sich um 1 bis 10 und das ist nie ein Vielfaches von 11.', 'The sum changes by 1 to 10 and that is never a multiple of 11.'),
       txt('Sie hat zwei Prüfziffern.', 'It has two check digits.'),
       txt('Sie enthält keine doppelten Ziffern.', 'It contains no repeated digits.'),
       txt('Buchhandlungen prüfen von Hand.', 'Bookshops check by hand.'),
