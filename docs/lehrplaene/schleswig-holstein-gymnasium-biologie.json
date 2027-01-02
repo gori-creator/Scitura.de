@@ -369,7 +369,8 @@
               },
               "simulations": [
                 "oekologische-nische",
-                "raeuber-beute"
+                "raeuber-beute",
+                "wald"
               ]
             },
             {

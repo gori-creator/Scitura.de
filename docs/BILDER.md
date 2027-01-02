@@ -9440,4 +9440,32 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos 
 | `vogelflug` | `taube-flug` | `src/assets/sims/vogelflug/taube-flug.webp` (aus `incoming/vogelflug`) | 512 × 384 | Flugarten, Flügelformen | Name als Text |
 | `vogelflug` | `vogelknochen` | `src/assets/sims/vogelflug/vogelknochen.webp` (aus `incoming/vogelflug`) | 512 × 384 | Skelett und Knochen, Aufgaben | Name als Text |
 | `vogelflug` | `vogelskelett` | `src/assets/sims/vogelflug/vogelskelett.webp` (aus `incoming/vogelflug`) | 384 × 512 | Skelett und Knochen, Aufgaben | Name als Text |
+
+## Biologie: Der Wald im Jahr (`wald`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos stammen aus der Lieferung in `incoming/wald/`, Prompts in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 241.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `wald` | `borkenkaefer` | `src/assets/sims/wald/borkenkaefer.webp` (aus `incoming/wald`) | 384 × 384 | Forst oder Mischwald, Aufgaben | Name als Text |
+| `wald` | `buchenblaetter` | `src/assets/sims/wald/buchenblaetter.webp` (aus `incoming/wald`) | 384 × 384 | Aufgaben | Name als Text |
+| `wald` | `buchenwald` | `src/assets/sims/wald/buchenwald.webp` (aus `src/assets/sims/oekologische-nische`) | 1024 × 768 | Forst oder Mischwald, Aufgaben | Name als Text |
+| `wald` | `buntspecht` | `src/assets/sims/wald/buntspecht.webp` (aus `incoming/wald`) | 384 × 512 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `buschwindroeschen` | `src/assets/sims/wald/buschwindroeschen.webp` (aus `incoming/wald`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `eichelhaeher` | `src/assets/sims/wald/eichelhaeher.webp` (aus `incoming/wald`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `eichhoernchen` | `src/assets/sims/wald/eichhoernchen.webp` (aus `src/assets/sims/angepasstheit`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `farn` | `src/assets/sims/wald/farn.webp` (aus `src/assets/sims/dynamische-systeme`) | 512 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `fichten-tot` | `src/assets/sims/wald/fichten-tot.webp` (aus `incoming/wald`) | 512 × 384 | Forst oder Mischwald, Aufgaben | Name als Text |
+| `wald` | `fichtenforst` | `src/assets/sims/wald/fichtenforst.webp` (aus `incoming/wald`) | 512 × 384 | Licht am Boden, Forst oder Mischwald, Aufgaben | Name als Text |
+| `wald` | `fuchs` | `src/assets/sims/wald/fuchs.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `kellerassel` | `src/assets/sims/wald/kellerassel.webp` (aus `src/assets/sims/wirbellose`) | 384 × 384 | Stockwerke, Laub wird Erde, Aufgaben | Name als Text |
+| `wald` | `moospolster` | `src/assets/sims/wald/moospolster.webp` (aus `incoming/wald`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `pilze` | `src/assets/sims/wald/pilze.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke, Laub wird Erde, Aufgaben | Name als Text |
+| `wald` | `regenwurm` | `src/assets/sims/wald/regenwurm.webp` (aus `src/assets/sims/wirbellose`) | 384 × 384 | Stockwerke, Laub wird Erde, Aufgaben | Name als Text |
+| `wald` | `reh` | `src/assets/sims/wald/reh.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `steinpilz` | `src/assets/sims/wald/steinpilz.webp` (aus `incoming/wald`) | 384 × 384 | Baum und Pilz, Aufgaben | Name als Text |
+| `wald` | `totholz` | `src/assets/sims/wald/totholz.webp` (aus `incoming/wald`) | 512 × 384 | Aufgaben | Name als Text |
+| `wald` | `wald-fruehling` | `src/assets/sims/wald/wald-fruehling.webp` (aus `incoming/wald`) | 512 × 384 | Licht am Boden, Aufgaben | Name als Text |
+| `wald` | `wald-sommer` | `src/assets/sims/wald/wald-sommer.webp` (aus `incoming/wald`) | 512 × 384 | Licht am Boden, Aufgaben | Name als Text |
+| `wald` | `waldkauz` | `src/assets/sims/wald/waldkauz.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `src/assets/vorschau/gentechnik-nutzen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-D |
