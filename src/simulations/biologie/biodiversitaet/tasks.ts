@@ -169,7 +169,7 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
     }
     case 'aussage': {
       const right = RIGHT[(round + Math.floor(r() * 2)) % RIGHT.length]!;
-      return choice(L('Welche Aussage stimmt?', 'Which statement is true?'), right, mix(r, WRONG).slice(0, 3), L(`Richtig ist: ${right.de}`, `True is: ${right.en}`));
+      return choice(L('Welche Aussage stimmt?', 'Which statement is true?'), right, mix(r, WRONG).slice(0, 3), L(`Richtig ist: ${right.de}`, `The correct statement is: ${right.en}`));
     }
     case 'fremd':
     case 'trennung':

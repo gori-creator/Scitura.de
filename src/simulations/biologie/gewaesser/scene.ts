@@ -1,7 +1,7 @@
 /** Ansichten: Kescherprobe, See im Jahr, Nährstoffe, Selbstreinigung, Süß oder salzig. */
 import { mixColor, roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, chart, chipRow, cover, curve, fit, frame, handle, label, loc, meter, paragraph, photo, photoRow, plate, row, slider, split, T, type PanelView } from '../../../sim-core/bio';
-import { algae, ANIMALS, CATCH, CLASSES, classOf, counts, DAYS, DEPTH, groundO2, ice, index, lake, light, LIMITS, mixDepth, NEED, river, saltDensity, SAPROBIC, sight, WATERS } from './model';
+import { algae, ANIMALS, CATCH, CLASSES, classOf, counts, DAYS, DEPTH, even, groundO2, ice, index, lake, light, LIMITS, mixDepth, NEED, river, saltDensity, SAPROBIC, sight, WATERS } from './model';
 import { ANIMAL_MARKS, ANIMAL_NAMES, MONTHS, SITES, WATER_NAMES } from './names';
 
 const TAU = Math.PI * 2;
@@ -175,7 +175,7 @@ export function drawLake(v: PanelView, r: Rect, month: number, wind: number, z: 
   const m = mixDepth(month, wind);
   const full = m >= DEPTH;
   card(v, a, blue);
-  const state = frozen ? T(v, 'Eis', 'ice') : full ? T(v, 'alles mischt sich', 'everything mixes') : T(v, 'geschichtet', 'layered');
+  const state = frozen ? T(v, 'Eis', 'ice') : full ? T(v, 'alles mischt sich', 'everything mixes') : even(month) ? T(v, 'kaum Wind', 'hardly any wind') : T(v, 'geschichtet', 'layered');
   const y = cardTitle(v, a, `${loc(v, MONTHS[month - 1]!)}${v.hide ? '' : `: ${state}`}`, blue);
   const sh = f.narrow ? 90 : 52;
   const q: Rect = { x: a.x + 8, y, w: a.w - 16, h: a.y + a.h - sh - y - 4 };
@@ -364,7 +364,9 @@ export function drawLake(v: PanelView, r: Rect, month: number, wind: number, z: 
       ? T(v, 'Wasser mit 4 °C ist am dichtesten und liegt unten. Der See friert von oben zu, unten überleben die Fische.', 'Water at 4 °C is densest and lies at the bottom. The lake freezes from above, fish survive below.')
       : full
         ? T(v, 'Alles Wasser ist fast gleich dicht. Der Wind mischt bis zum Grund und bringt Sauerstoff hinab.', 'All the water has almost the same density. The wind mixes down to the bottom and brings oxygen down.')
-        : T(v, 'Warmes Wasser ist leichter und schwimmt oben. Der Wind mischt nur diese Schicht. Unten wird Sauerstoff knapp.', 'Warm water is lighter and floats on top. The wind only mixes this layer. Oxygen gets scarce below.');
+        : even(month)
+          ? T(v, 'Oben und unten ist das Wasser fast gleich warm. Ohne Wind mischt es sich aber kaum.', 'The water is almost equally warm at the top and bottom. But without wind it hardly mixes.')
+          : T(v, 'Warmes Wasser ist leichter und schwimmt oben. Der Wind mischt nur diese Schicht. Unten wird Sauerstoff knapp.', 'Warm water is lighter and floats on top. The wind only mixes this layer. Oxygen gets scarce below.');
   if (!f.narrow) paragraph(v, say, b.x + 14, ry + 38, b.w - 28, { size: 14.5, maxH: low - 50 });
 }
 

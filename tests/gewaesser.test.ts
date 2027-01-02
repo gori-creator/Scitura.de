@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { checkAnswer } from '../src/sim-core/bio';
-import { CATCH, CLASSES, classOf, counts, density, groundO2, index, lake, light, mixed, river, SAPROBIC, saturation, sight } from '../src/simulations/biologie/gewaesser/model';
+import { CATCH, CLASSES, classOf, counts, density, even, groundO2, index, lake, light, mixed, river, SAPROBIC, saturation, sight } from '../src/simulations/biologie/gewaesser/model';
 import { KINDS, makeTask } from '../src/simulations/biologie/gewaesser/tasks';
 
 describe('Bach und See', () => {
@@ -60,4 +60,9 @@ describe('Bach und See', () => {
       expect([...seen].sort()).toEqual([...KINDS[level]].sort());
     }
   });
+});
+
+it('fast gleich warm ist der See nur im März, November und Dezember', () => {
+  expect([3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(even)).toEqual([3, 11, 12]);
+  for (const m of [3, 11, 12]) expect(Math.abs(lake(m, 0, 0).t - lake(m, 0, 20).t)).toBeLessThanOrEqual(1);
 });
