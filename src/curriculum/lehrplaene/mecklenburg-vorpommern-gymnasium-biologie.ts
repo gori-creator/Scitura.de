@@ -674,6 +674,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "E.1",
               title: L("Entstehung von Leben", "Origin of life"),
               summary: L("Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen.", "Early atmosphere, Miller–Urey experiment, endosymbiosis and multicellularity. Advanced course also: archaea."),
+              simulations: ["entstehung-leben"],
             },
             {
               code: "E.2",

@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **102 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **101 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (80)
+## Biologie (79)
 
 ### Baden-Württemberg · Gymnasium (4)
 
@@ -368,7 +368,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Q2.2 | Spannungsfeld Evolutionstheorie (nicht verbindlich) | Ethische Fragen und Verhältnis von Wissenschaft und Religion. Im Leistungskurs zusätzlich: Missbrauch der Evolutionstheorie. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
-### Mecklenburg-Vorpommern · Gymnasium (10)
+### Mecklenburg-Vorpommern · Gymnasium (9)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -381,7 +381,6 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | Z.2 | Zytologie › Biomembran | Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide. |
 | 11/12 | N.1 | Neurophysiologie › Grundlagen der Neurophysiologie | Reiz, Sinneszelle und Bau der Nervenzelle. Im Leistungskurs zusätzlich: Reizarten, Myelin und Codierung. |
 | 11/12 | G.4 | Genetik › Krebs | Im Leistungskurs zusätzlich: Entstehung von Krebs, Onkogene und Therapieansätze. |
-| 11/12 | E.1 | Evolution › Entstehung von Leben | Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen. |
 
 ### Niedersachsen · Gymnasium (10)
 

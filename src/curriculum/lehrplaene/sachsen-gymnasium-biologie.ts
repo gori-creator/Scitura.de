@@ -519,7 +519,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "WB",
           title: L("Wahlbereiche: Transgene Organismen, Entstehung des Lebens, Lernen", "Electives: transgenic organisms, origin of life, learning"),
           summary: L("Wahlthemen zu Gentechnikanwendungen, Hypothesen zur Lebensentstehung und Gedächtnis.", "Options on uses of genetic engineering, hypotheses on the origin of life and memory."),
-          simulations: ["gehirn-lernen", "gentechnik-nutzen"],
+          simulations: ["gehirn-lernen", "gentechnik-nutzen", "entstehung-leben"],
         },
       ],
     },

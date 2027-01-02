@@ -262,7 +262,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "E2.1",
               title: L("Procyte, Eucyte und Endosymbiose", "Prokaryotic and eukaryotic cells, endosymbiosis"),
               summary: L("Kompartimente, Organellen, Vermehrung bei Bakterien und Endosymbiontentheorie.", "Compartments, organelles, bacterial reproduction and endosymbiotic theory."),
-              simulations: ["zelle-mikroskop"],
+              simulations: ["zelle-mikroskop", "entstehung-leben"],
             },
             {
               code: "E2.2",

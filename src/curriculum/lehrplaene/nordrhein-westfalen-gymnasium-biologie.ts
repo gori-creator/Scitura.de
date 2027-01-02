@@ -267,7 +267,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "EF.1",
               title: L("Aufbau der Zelle", "Structure of the cell"),
               summary: L("Pro- und Eukaryoten, Organellen, Kompartimentierung, Endosymbiose und Zelldifferenzierung.", "Prokaryotes and eukaryotes, organelles, compartments, endosymbiosis and cell differentiation."),
-              simulations: ["zelle-mikroskop"],
+              simulations: ["zelle-mikroskop", "entstehung-leben"],
             },
             {
               code: "EF.2",
