@@ -9188,6 +9188,16 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Boh
 | `kennzeichen-lebendiges` | `pilze` | `src/assets/sims/kennzeichen-lebendiges/pilze.webp` (aus `biodiversitaet/pilze.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
 | `kennzeichen-lebendiges` | `schneckenhaus` | `src/assets/sims/kennzeichen-lebendiges/schneckenhaus.webp` (aus `goldener-schnitt/schneckenhaus.webp`) | 512 × 384 | Lebt das?, Aufgaben | Name als Text |
 
+## Biologie: Epigenetik: Gene an und aus (`epigenetik`, 02.01.2027)
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `epigenetik` | `schildpattkatze` | `src/assets/sims/epigenetik/schildpattkatze.webp` (Prompt: Paket P54) | 512 × 448 | Schildpattkatze, Gesichert?, Aufgaben | gezeichnete Katze mit Flecken |
+| `epigenetik` | `bienenkoenigin` | `src/assets/sims/epigenetik/bienenkoenigin.webp` (Prompt: Paket P54) | 384 × 384 | Königin oder Arbeiterin?, Gesichert?, Aufgaben | gezeichnete Biene |
+| `epigenetik` | `honigbiene` | `src/assets/sims/epigenetik/honigbiene.webp` (aus `biodiversitaet/honigbiene.webp`) | 768 × 512 | Königin oder Arbeiterin?, Gesichert?, Aufgaben | gezeichnete Biene |
+| `epigenetik` | `maus-gelb` | `src/assets/sims/epigenetik/maus-gelb.webp` (Prompt: Paket P54) | 384 × 384 | Gesichert? | gezeichnete Maus |
+| `epigenetik` | `maus-braun` | `src/assets/sims/epigenetik/maus-braun.webp` (Prompt: Paket P60) | 384 × 384 | Gesichert? | gezeichnete Maus |
+| `epigenetik` | – | `src/assets/vorschau/epigenetik.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-E |
 ## Biologie: Die Reaktionen der Fotosynthese (`fotosynthese-reaktionen`, 02.01.2027)
 
 Ablage `src/assets/sims/fotosynthese-reaktionen/`. Jede Stelle hat eine gezeichnete Ersatzgrafik. Membranen, Moleküle, Kreislauf, Diagramme, Chromatogramm und Blattbau zeichnet die Simulation selbst.

@@ -556,7 +556,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.5",
               title: L("Genregulation und Epigenetik", "Gene regulation and epigenetics"),
               summary: L("Steuerung der Genaktivität bei Eukaryoten durch Transkriptionsfaktoren und DNA-Methylierung. Im Leistungskurs zusätzlich: Operonmodell, Histonmodifikation, RNA-Interferenz.", "Control of gene activity in eukaryotes by transcription factors and DNA methylation. Advanced course also: operon model, histone modification, RNA interference."),
-              simulations: ["genregulation"],
+              simulations: ["genregulation", "epigenetik"],
             },
             {
               code: "LB1.6",

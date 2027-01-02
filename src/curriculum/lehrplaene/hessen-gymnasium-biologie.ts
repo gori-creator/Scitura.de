@@ -313,7 +313,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q1.2",
           title: L("Gene und Gentechnik", "Genes and genetic engineering"),
           summary: L("Transkriptionsfaktoren, DNA-Methylierung, PCR und Gelelektrophorese. Im Leistungskurs zusätzlich: Histonmodifikation, Bakterien, Plasmide, Klonierung, GVO und RNA-Interferenz.", "Transcription factors, DNA methylation, PCR and gel electrophoresis. Advanced course also: histone modification, bacteria, plasmids, cloning, GMOs and RNA interference."),
-          simulations: ["gentechnik"],
+          simulations: ["gentechnik", "epigenetik"],
         },
         {
           code: "Q1.3",
