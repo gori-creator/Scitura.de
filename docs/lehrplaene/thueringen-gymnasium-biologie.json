@@ -281,7 +281,8 @@
             "en": "Plant, animal and bacterial cells, single-celled organisms and viruses; microscopy."
           },
           "simulations": [
-            "zelle-mikroskop"
+            "zelle-mikroskop",
+            "einzeller"
           ]
         },
         {
@@ -633,8 +634,9 @@
                 "de": "Modellorganismen, Gentransfer (Insulin, Mais) und Bewertung.",
                 "en": "Model organisms, gene transfer (insulin, maize) and assessment."
               },
-              "simulations": [],
-              "luecke": "Gentechnik"
+              "simulations": [
+                "gentechnik-nutzen"
+              ]
             }
           ]
         },

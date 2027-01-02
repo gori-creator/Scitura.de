@@ -224,6 +224,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "B2.3",
               title: L("Gentechnologie und Züchtung", "Gene technology and breeding"),
               summary: L("Verfahren, Züchtung bei Tier und Pflanze sowie Bewertung.", "Methods, breeding of animals and plants and their assessment."),
+              simulations: ["gentechnik-nutzen"],
             },
           ],
         },
@@ -311,6 +312,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB1.3",
               title: L("Lichtreaktionen und Calvin-Zyklus", "Light reactions and Calvin cycle"),
               summary: L("Chloroplast, Pigmentspektren, Primär- und Sekundärreaktion, C4-Pflanzen, Chromatografie.", "Chloroplast, pigment spectra, light and dark reactions, C4 plants, chromatography."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "IB1.4",
@@ -391,7 +393,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB4a.2",
               title: L("Genregulation und Epigenetik", "Gene regulation and epigenetics"),
               summary: L("Transkriptionsfaktoren, Methylierung, Histonmodifikation, RNA-Interferenz; Operonmodell als Beispiel.", "Transcription factors, methylation, histone modification, RNA interference; operon model as an example."),
-              simulations: ["genregulation"],
+              simulations: ["genregulation", "epigenetik"],
             },
             {
               code: "IB4a.3",
@@ -403,7 +405,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB4a.4",
               title: L("Gentechnik und ihre Verfahren", "Genetic engineering and its methods"),
               summary: L("PCR, Gelelektrophorese, gentechnisch veränderte Organismen und Gentherapie.", "PCR, gel electrophoresis, genetically modified organisms and gene therapy."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
           ],
         },
