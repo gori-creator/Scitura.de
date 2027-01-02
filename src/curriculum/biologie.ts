@@ -97,6 +97,22 @@ export const biologie: Subject = {
             ),
             grades: [8, 12],
           },
+          // Nr. 65
+          {
+            id: 'biomembran',
+            status: 'ready',
+            slug: L('bau-der-biomembran', 'structure-of-the-biomembrane'),
+            title: L('Bau der Biomembran', 'Structure of the biomembrane'),
+            summary: L(
+              'Lass Lipide sich von selbst ordnen, erkunde das Flüssig-Mosaik-Modell, prüfe, was durch die Membran kommt, und teste Temperatur, Rote Bete und alte Membranmodelle. Mit Natrium-Kalium-Pumpe und Aufgaben.',
+              'Watch lipids arrange themselves, explore the fluid mosaic model, check what passes the membrane and test temperature, beetroot and older membrane models. With the sodium-potassium pump and tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Biomembran', 'Zellmembran', 'Phospholipid', 'Lipiddoppelschicht', 'Flüssig-Mosaik-Modell', 'hydrophil', 'hydrophob', 'Mizelle', 'Vesikel', 'Cholesterin', 'Membranprotein', 'Kanalprotein', 'Carrier', 'Rezeptor', 'Glykoprotein', 'Diffusion', 'erleichterte Diffusion', 'aktiver Transport', 'Natrium-Kalium-Pumpe', 'ATP', 'Fluidität', 'Rote Bete', 'Membranmodelle', 'Davson-Danielli', 'Singer-Nicolson'],
+              ['biomembrane', 'cell membrane', 'phospholipid', 'lipid bilayer', 'fluid mosaic model', 'hydrophilic', 'hydrophobic', 'micelle', 'vesicle', 'cholesterol', 'membrane protein', 'channel protein', 'carrier', 'receptor', 'glycoprotein', 'diffusion', 'facilitated diffusion', 'active transport', 'sodium-potassium pump', 'ATP', 'fluidity', 'beetroot', 'membrane models', 'Davson-Danielli', 'Singer-Nicolson'],
+            ),
+          },
         ]),
       ],
     }),
@@ -375,6 +391,22 @@ export const biologie: Subject = {
               ['immune system', 'vaccination', 'antigen', 'antibody', 'lock and key', 'phagocyte', 'T helper cell', 'T killer cell', 'B cell', 'plasma cell', 'memory cell', 'lymphocyte', 'innate immunity', 'adaptive immunity', 'clonal selection', 'primary response', 'secondary response', 'active immunisation', 'passive immunisation', 'herd immunity', 'antibiotics'],
             ),
           },
+          // Nr. 64
+          {
+            id: 'allergien',
+            status: 'ready',
+            slug: L('allergien', 'allergies'),
+            title: L('Allergien', 'Allergies'),
+            summary: L(
+              'Warum reagiert die Abwehr auf Pollen? Mit erstem und weiterem Kontakt, Mastzelle und Histamin, Pollenkalender, gezeichnetem Hauttest, Notfall mit 112 und Aufgaben.',
+              'Why does the immune system react to pollen? With first and later contact, mast cell and histamine, pollen calendar, drawn skin test, emergency with 112 and tasks.',
+            ),
+            grades: [8, 9],
+            keywords: L(
+              ['Allergie', 'Allergen', 'Heuschnupfen', 'IgE', 'Mastzelle', 'Histamin', 'Sensibilisierung', 'Pollen', 'Pollenkalender', 'Hausstaubmilbe', 'Hauttest', 'Prick-Test', 'Unverträglichkeit', 'anaphylaktischer Schock', 'Notfall-Pen', 'Notruf 112'],
+              ['allergy', 'allergen', 'hay fever', 'IgE', 'mast cell', 'histamine', 'sensitisation', 'pollen', 'pollen calendar', 'house dust mite', 'skin prick test', 'intolerance', 'anaphylactic shock', 'emergency pen', 'call 112'],
+            ),
+          },
         ]),
         topic('hormone', L('Hormone', 'Hormones'), [
           // Nr. 37
@@ -534,6 +566,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Mutation', 'Genmutation', 'Punktmutation', 'Chromosomenmutation', 'Genommutation', 'Polyploidie', 'Modifikation', 'UV-Strahlung', 'DNA-Reparatur', 'Thymindimer', 'Lichtschutzfaktor', 'Sichelzellanämie', 'Malaria', 'Rastermutation', 'Missense', 'Nonsense', 'stille Mutation'],
               ['mutation', 'gene mutation', 'point mutation', 'chromosome mutation', 'genome mutation', 'polyploidy', 'modification', 'UV light', 'DNA repair', 'thymine dimer', 'sun protection factor', 'sickle cell disease', 'malaria', 'frameshift', 'missense', 'nonsense', 'silent mutation'],
+            ),
+          },
+          // Nr. 49
+          {
+            id: 'krebs',
+            status: 'ready',
+            slug: L('krebs-und-zellteilung', 'cancer-and-cell-division'),
+            title: L('Krebs: wenn die Zellteilung entgleist', 'Cancer: when cell division goes wrong'),
+            summary: L(
+              'Beobachte Kontrollpunkte im Zellzyklus, betätige Gas und Bremse der Teilung, sieh Veränderungen im Gewebe, Zufall und Alter und vergleiche Behandlungen. Mit Aufgaben.',
+              'Watch checkpoints in the cell cycle, work the accelerator and brake of division, see changes in tissue, chance and age, and compare treatments. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Krebs', 'Tumor', 'Zellzyklus', 'Kontrollpunkt', 'p53', 'Proto-Onkogen', 'Onkogen', 'Tumorsuppressorgen', 'Apoptose', 'Metastase', 'gutartig', 'bösartig', 'Chemotherapie', 'Bestrahlung', 'Immuntherapie', 'zielgerichtete Therapie'],
+              ['cancer', 'tumour', 'cell cycle', 'checkpoint', 'p53', 'proto-oncogene', 'oncogene', 'tumour suppressor gene', 'apoptosis', 'metastasis', 'benign', 'malignant', 'chemotherapy', 'radiotherapy', 'immunotherapy', 'targeted therapy'],
             ),
           },
         ]),
@@ -822,6 +870,22 @@ export const biologie: Subject = {
               ['flowering plants', 'flower', 'cherry blossom', 'pollination', 'fertilisation', 'pollen', 'pollen tube', 'stamen', 'carpel', 'stigma', 'style', 'ovary', 'ovule', 'fruit', 'seed', 'germination', 'germination experiment', 'bean', 'cress', 'honeybee', 'hazel', 'wind pollination', 'seed dispersal', 'floral diagram'],
             ),
           },
+          // Nr. 58
+          {
+            id: 'pflanzenorgane',
+            status: 'ready',
+            slug: L('wurzel-spross-blatt', 'root-stem-leaf'),
+            title: L('Wurzel, Spross, Blatt: Wasser in der Pflanze', 'Root, stem, leaf: water in the plant'),
+            summary: L(
+              'Nimm einer Rapspflanze ein Organ weg und vergleiche sie mit einer gesunden. Lass Wurzelhaare wachsen, schneide eine blau gefärbte Selleriestange durch, miss den Sog der Blätter mit einer Luftblase, enttarne Kartoffel und Kaktusdorn und tippe Gewebe im Querschnitt an. Mit Aufgaben.',
+              'Take an organ away from a rapeseed plant and compare it with a healthy one. Grow root hairs, cut a celery stick dyed blue, measure the pull of the leaves with an air bubble, unmask potato and cactus spine and tap tissues in cross section. With tasks.',
+            ),
+            grades: [5, 9],
+            keywords: L(
+              ['Pflanzenorgane', 'Wurzel', 'Spross', 'Sprossachse', 'Stängel', 'Blatt', 'Wurzelhaare', 'Oberflächenvergrößerung', 'Leitungsbahnen', 'Leitbündel', 'Wassertransport', 'Transpiration', 'Verdunstung', 'Transpirationssog', 'Spaltöffnung', 'Schließzellen', 'Potometer', 'Sellerie', 'Raps', 'Metamorphosen', 'Kartoffel', 'Zwiebel', 'Kohlrabi', 'Ranke', 'Dorn', 'Holzteil', 'Siebteil', 'Xylem', 'Phloem', 'Kambium', 'Jahresringe', 'Blattquerschnitt'],
+              ['plant organs', 'root', 'shoot', 'stem', 'leaf', 'root hairs', 'surface area', 'vascular bundles', 'water transport', 'transpiration', 'evaporation', 'transpiration pull', 'stoma', 'guard cells', 'potometer', 'celery', 'rapeseed', 'modified organs', 'potato', 'onion', 'kohlrabi', 'tendril', 'spine', 'xylem', 'phloem', 'cambium', 'annual rings', 'leaf section'],
+            ),
+          },
         ]),
         topic('oekosystem', L('Ökosystem', 'Ecosystem'), [
           // Nr. 55
@@ -888,6 +952,22 @@ export const biologie: Subject = {
               ['biodiversity', 'species richness', 'conservation', 'species protection', 'habitat corridor', 'Shannon index', 'evenness', 'sample plot', 'quadrat', 'species-area relationship', 'extinction', 'alien species', 'neophytes', 'neozoa', 'invasive species', 'raccoon', 'Himalayan balsam', 'flower strip', 'hedge', 'sustainability', 'ecosystem management'],
             ),
           },
+          // Nr. 56
+          {
+            id: 'gewaesser',
+            status: 'ready',
+            slug: L('bach-und-see', 'stream-and-lake'),
+            title: L('Bach und See', 'Stream and lake'),
+            summary: L(
+              'Zähle Tiere aus dem Kescher und berechne die Gewässergüte, lass den Wind einen See mischen, versenke die Sichtscheibe, miss mit dem Boot unterhalb eines Abflusses und vergleiche Süßwasser mit dem Meer. Mit Aufgaben.',
+              'Count animals from the net and calculate the water quality, let the wind mix a lake, lower the visibility disc, measure by boat below an outflow and compare fresh water with the sea. With tasks.',
+            ),
+            grades: [6, 9],
+            keywords: L(
+              ['Gewässer', 'Bach', 'See', 'Fluss', 'Ökosystem See', 'Gewässergüte', 'Zeigertiere', 'Saprobienindex', 'Steinfliegenlarve', 'Köcherfliegenlarve', 'Bachflohkrebs', 'Schlammröhrenwurm', 'Sprungschicht', 'Sommerstagnation', 'Herbstzirkulation', 'Dichteanomalie', 'Eutrophierung', 'Algenblüte', 'Phosphat', 'Sichttiefe', 'Secchi-Scheibe', 'Sauerstoff', 'Selbstreinigung', 'Abwasser', 'Salzgehalt', 'Meer', 'Ostsee'],
+              ['water bodies', 'stream', 'lake', 'river', 'lake ecosystem', 'water quality', 'indicator animals', 'saprobic index', 'stonefly larva', 'caddisfly larva', 'freshwater shrimp', 'sludge worm', 'thermocline', 'summer stratification', 'autumn turnover', 'density anomaly', 'eutrophication', 'algal bloom', 'phosphate', 'visibility', 'Secchi disc', 'oxygen', 'self-purification', 'waste water', 'salinity', 'sea', 'Baltic Sea'],
+            ),
+          },
           // Nr. 23
           {
             id: 'oekologische-nische',
@@ -935,6 +1015,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Räuber', 'Beute', 'Räuber-Beute-Beziehung', 'Lotka-Volterra', 'Population', 'Populationsdynamik', 'Fuchs', 'Hase', 'Luchs', 'Schneeschuhhase', 'Nahrungskette', 'Nahrungsnetz', 'Ökosystem', 'Kapazität', 'Schädlingsbekämpfung', 'Ökologie'],
               ['predator', 'prey', 'predator-prey relationship', 'Lotka-Volterra', 'population', 'population dynamics', 'fox', 'hare', 'lynx', 'snowshoe hare', 'food chain', 'food web', 'ecosystem', 'carrying capacity', 'pest control', 'ecology'],
+            ),
+          },
+          // Nr. 57
+          {
+            id: 'populationswachstum',
+            status: 'ready',
+            slug: L('populationen-wachsen', 'populations-grow'),
+            title: L('Populationen wachsen', 'Populations grow'),
+            summary: L(
+              'Lass Wasserlinsen einen Teich bedecken, finde die Kapazität einer Kaninchenwiese, vergleiche Feldmaus und Elefant, fische 30 Jahre lang, ohne das Meer zu leeren, und folge den Rentieren auf eine Insel. Mit Aufgaben.',
+              'Let duckweed cover a pond, find the capacity of a rabbit meadow, compare vole and elephant, fish for 30 years without emptying the sea and follow the reindeer to an island. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Population', 'Populationswachstum', 'exponentielles Wachstum', 'logistisches Wachstum', 'begrenztes Wachstum', 'Kapazität', 'Umweltkapazität', 'Geburtenrate', 'Sterberate', 'dichteabhängig', 'dichteunabhängig', 'r-Strategie', 'K-Strategie', 'Fortpflanzungsstrategie', 'Überlebenskurve', 'Populationsdynamik', 'Nachhaltigkeit', 'Fischerei', 'Überfischung', 'Kabeljau', 'Rentier', 'Wasserlinse', 'Kaninchen', 'Feldmaus', 'Elefant'],
+              ['population', 'population growth', 'exponential growth', 'logistic growth', 'limited growth', 'carrying capacity', 'birth rate', 'death rate', 'density-dependent', 'density-independent', 'r strategy', 'K strategy', 'reproductive strategy', 'survivorship curve', 'population dynamics', 'sustainability', 'fishery', 'overfishing', 'cod', 'reindeer', 'duckweed', 'rabbit', 'vole', 'elephant'],
             ),
           },
         ]),

@@ -145,7 +145,8 @@
           },
           "simulations": [
             "bluetenpflanzen",
-            "bestimmen"
+            "bestimmen",
+            "pflanzenorgane"
           ]
         }
       ],
@@ -291,7 +292,8 @@
                 "en": "Structure of forest or water body, typical species, field trip and overview of the kingdoms."
               },
               "simulations": [
-                "wald"
+                "wald",
+                "gewaesser"
               ]
             },
             {
@@ -842,7 +844,8 @@
           "simulations": [
             "oekologische-nische",
             "nahrungsnetz",
-            "raeuber-beute"
+            "raeuber-beute",
+            "populationswachstum"
           ]
         },
         {

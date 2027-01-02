@@ -9368,6 +9368,16 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fot
 | `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
 
+## Biologie: Krebs (`krebs`, 02.01.2027)
+
+Steckbrief: `docs/biologie/steckbriefe/krebs.md`. Prompts der beiden neuen Fotos in `docs/bilder-pakete/pakete.json` (Paket P55). Gewebe und Zellen sind gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `krebs` | `aschenbecher` | `src/assets/sims/krebs/aschenbecher.webp` (aus `incoming/krebs/aschenbecher.webp`) | 384 × 384 | Zufall und Alter bei zusätzlicher Belastung; Prompt: Paket P55-A | gezeichnete Schale |
+| `krebs` | `bestrahlungsgeraet` | `src/assets/sims/krebs/bestrahlungsgeraet.webp` (aus `incoming/krebs/bestrahlungsgeraet.webp`) | 512 × 384 | Therapien: Bestrahlung; Prompt: Paket P55-F | gezeichnetes Gerät mit Liege |
+| `krebs` | `sonnencreme` | `src/assets/sims/krebs/sonnencreme.webp` (aus `src/assets/sims/mutation/sonnencreme.webp`) | 270 × 556 | Zufall und Alter bei zusätzlicher Belastung; Kopie, Prompt dort | gezeichnete Tube |
+| `krebs` | `src/assets/vorschau/krebs.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-J |
 ## Biologie: Bakterien und Viren (`bakterien-viren`, 02.01.2027)
 
 Lieferfotos aus `incoming/bakterien-viren/` und Kopien vorhandener Bilder.
@@ -9485,6 +9495,91 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos 
 | `wald` | `waldkauz` | `src/assets/sims/wald/waldkauz.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `src/assets/vorschau/gentechnik-nutzen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-D |
 
+## Biomembran (`biomembran`)
+
+| Sim | Kennung | Datei | Größe | Wo | Ersatzgrafik / Prompt |
+|---|---|---|---|---|---|
+| `biomembran` | `versuch` | `src/assets/sims/biomembran/rote-bete-versuch.webp` (aus `incoming/biomembran`) | 512 × 384, transparent | Rote Bete und Aufgaben | gezeichnete Röhrchen in vier Rottönen; Prompt: Paket P58-B, Feld 5 |
+| `biomembran` | `rote` | `src/assets/sims/biomembran/rote-bete.webp` (aus `src/assets/sims/farbstoffe`) | 384 × 384 | Rote Bete neben dem Wasserbad, Aufgaben | gezeichneter Würfel im Glas; Kopie |
+| `biomembran` | `oel` | `src/assets/sims/biomembran/oel.webp` (aus `src/assets/sims/naehrstoffe`) | 384 × 384 | Von selbst geordnet, Umgebung Öl | Text; Kopie |
+| `biomembran` | `seife` | `src/assets/sims/biomembran/seifenblasen.webp` (aus `src/assets/sims/mach-zehnder`) | 384 × 384 | Von selbst geordnet, Vergleich Seifenblase | Text; Kopie |
+| `biomembran` | Titelbild | `src/assets/vorschau/biomembran.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-D |
+## Biologie: Allergien (`allergien`, 02.01.2027)
+
+Lieferfotos aus `incoming/allergien/` und Kopien vorhandener Bilder. Mastzelle, Antikörper, Hautfelder und Personen sind gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik; Prompt |
+|---|---|---|---|---|---|
+| `allergien` | `hazel` | `src/assets/sims/allergien/haselkaetzchen.webp` (aus `src/assets/sims/bluetenpflanzen`) | 512 × 640, transparent | Pollenkalender, Aufgaben | gezeichnete Kätzchen; Prompt beim ersten Eintrag (`bluetenpflanzen`) |
+| `allergien` | `birch` | `src/assets/sims/allergien/birkenkaetzchen.webp` (aus `incoming/allergien`) | 384 × 384, transparent | Pollenkalender, Testfeld Birke, Aufgaben | gezeichnete Kätzchen; Prompt: Paket P58-G |
+| `allergien` | `pollen` | `src/assets/sims/allergien/pollen-rem.webp` (aus `incoming/allergien`) | 512 × 384 | Erster und weiterer Kontakt (verschiedene Arten, nicht als Birke beschriftet), Aufgaben | gezeichnete Körner; Prompt: Paket P59-D |
+| `allergien` | `mite` | `src/assets/sims/allergien/hausstaubmilbe-rem.webp` (aus `incoming/allergien`) | 512 × 384 | Testfeld Milbe, Aufgaben | gezeichnete Milbe; Prompt: Paket P59-D |
+| `allergien` | `peanut` | `src/assets/sims/allergien/erdnuesse.webp` (aus `incoming/allergien`) | 384 × 384, transparent | Testfeld Erdnuss, Notfall: Auslöser, Aufgaben | gezeichnete Nüsse; Prompt: Paket P58-B |
+| `allergien` | `nuts` | `src/assets/sims/allergien/nuesse.webp` (aus `src/assets/sims/naehrstoffe`) | 384 × 384, transparent | Testfeld Walnuss, Notfall: Auslöser, Aufgaben | gezeichnete Kugeln; Prompt beim ersten Eintrag (`naehrstoffe`) |
+| `allergien` | `cat` | `src/assets/sims/allergien/katze.webp` (aus `src/assets/sims/haustiere`) | 384 × 384, transparent | Testfeld Katze | gezeichneter Katzenkopf; Prompt beim ersten Eintrag (`haustiere`) |
+| `allergien` | `wasp` | `src/assets/sims/allergien/wespe.webp` (aus `incoming/allergien`) | 384 × 384, transparent | Notfall: Bild und Auslöser, Aufgaben | gezeichnete Wespe; Prompt: Paket P54-A |
+| `allergien` | `pen` | `src/assets/sims/allergien/notfall-pen.webp` (aus `incoming/allergien`) | 512 × 384, transparent | Notfall: Pen am Oberschenkel, Aufgaben | gezeichneter Pen; Prompt: Paket P58-B |
+| `allergien` | `spray` | `src/assets/sims/allergien/nasenspray.webp` (aus `incoming/allergien`) | 384 × 384, transparent | An der Mastzelle: Beispiel ohne Empfehlung, Aufgaben | gezeichnete Flasche; Prompt: Paket P58-B |
+| `allergien` | `src/assets/vorschau/allergien.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-C |
+## Biologie: Bach und See (`gewaesser`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder aus `incoming/gewaesser` stammen aus den Bilderpaketen (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 242.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `gewaesser` | `algenbluete` | `src/assets/sims/gewaesser/algenbluete.webp` (aus `incoming/gewaesser/algenbluete.webp`) | 512 × 384 | Nährstoffe und Sicht, Aufgaben | Name als Text |
+| `gewaesser` | `bachflohkrebs` | `src/assets/sims/gewaesser/bachflohkrebs.webp` (aus `incoming/gewaesser/bachflohkrebs.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `eintagsfliegenlarve` | `src/assets/sims/gewaesser/eintagsfliegenlarve.webp` (aus `incoming/gewaesser/eintagsfliegenlarve.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `forelle` | `src/assets/sims/gewaesser/forelle.webp` (aus `src/assets/sims/bestimmen/forelle.webp`) | 384 × 384 | Nährstoffe, Selbstreinigung, Zuordnung, Aufgaben | Name als Text |
+| `gewaesser` | `hecht` | `src/assets/sims/gewaesser/hecht.webp` (aus `src/assets/sims/nahrungsnetz/hecht.webp`) | 384 × 384 | See im Jahr, Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `karpfen` | `src/assets/sims/gewaesser/karpfen.webp` (aus `src/assets/sims/oekologische-nische/karpfen.webp`) | 800 × 400 | Nährstoffe, Selbstreinigung, Zuordnung, Aufgaben | Name als Text |
+| `gewaesser` | `kescher` | `src/assets/sims/gewaesser/kescher.webp` (aus `incoming/gewaesser/kescher.webp`) | 512 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `kieselalgen` | `src/assets/sims/gewaesser/kieselalgen.webp` (aus `incoming/gewaesser/kieselalgen.webp`) | 512 × 384 | Nährstoffe und Sicht | Name als Text |
+| `gewaesser` | `koecherfliegenlarve` | `src/assets/sims/gewaesser/koecherfliegenlarve.webp` (aus `incoming/gewaesser/koecherfliegenlarve.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `miesmuschel` | `src/assets/sims/gewaesser/miesmuschel.webp` (aus `src/assets/sims/wirbellose/miesmuschel.webp`) | 384 × 384 | Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `qualle` | `src/assets/sims/gewaesser/qualle.webp` (aus `src/assets/sims/wirbellose/qualle.webp`) | 384 × 384 | Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `schilf` | `src/assets/sims/gewaesser/schilf.webp` (aus `src/assets/sims/nahrungsnetz/schilf.webp`) | 384 × 384 | See im Jahr, Aufgaben | Name als Text |
+| `gewaesser` | `schlammroehrenwurm` | `src/assets/sims/gewaesser/schlammroehrenwurm.webp` (aus `incoming/gewaesser/schlammroehrenwurm.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `secchi-scheibe` | `src/assets/sims/gewaesser/secchi-scheibe.webp` (aus `incoming/gewaesser/secchi-scheibe.webp`) | 384 × 384 | Nährstoffe und Sicht, Aufgaben | Name als Text |
+| `gewaesser` | `seerose` | `src/assets/sims/gewaesser/seerose.webp` (aus `src/assets/sims/systemdynamik/seerose.webp`) | 256 × 256 | Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `seestern` | `src/assets/sims/gewaesser/seestern.webp` (aus `src/assets/sims/wirbellose/seestern.webp`) | 512 × 384 | Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `steinfliegenlarve` | `src/assets/sims/gewaesser/steinfliegenlarve.webp` (aus `incoming/gewaesser/steinfliegenlarve.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `wasserfloh` | `src/assets/sims/gewaesser/wasserfloh.webp` (aus `src/assets/sims/nahrungsnetz/wasserfloh.webp`) | 384 × 384 | Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `wasserlinsen` | `src/assets/sims/gewaesser/wasserlinsen.webp` (aus `incoming/gewaesser/wasserlinsen.webp`) | 512 × 384 | Aufgaben | Name als Text |
+| `gewaesser` | `zuckmueckenlarve` | `src/assets/sims/gewaesser/zuckmueckenlarve.webp` (aus `incoming/gewaesser/zuckmueckenlarve.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+
+## Biologie: Populationen wachsen (`populationswachstum`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder aus `incoming/populationswachstum` stammen aus den Bilderpaketen (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 243.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `populationswachstum` | `elefant` | `src/assets/sims/populationswachstum/elefant.webp` (aus `src/assets/sims/schall/elefant.webp`) | 384 × 384 | Viele oder wenige Junge, Aufgaben | Name als Text |
+| `populationswachstum` | `feldmaus` | `src/assets/sims/populationswachstum/feldmaus.webp` (aus `src/assets/sims/nahrungsnetz/feldmaus.webp`) | 384 × 384 | Viele oder wenige Junge, Aufgaben | Name als Text |
+| `populationswachstum` | `kabeljau` | `src/assets/sims/populationswachstum/kabeljau.webp` (aus `incoming/populationswachstum/kabeljau.webp`) | 512 × 384 | Fischen, Aufgaben | Name als Text |
+| `populationswachstum` | `kaninchen` | `src/assets/sims/populationswachstum/kaninchen.webp` (aus `src/assets/sims/systemdynamik/kaninchen.webp`) | 384 × 384 | Wiesen, Aufgaben | Name als Text |
+| `populationswachstum` | `pantoffeltierchen` | `src/assets/sims/populationswachstum/pantoffeltierchen.webp` (aus `incoming/populationswachstum/pantoffeltierchen.webp`) | 512 × 384 | Aufgaben | Name als Text |
+| `populationswachstum` | `rentier` | `src/assets/sims/populationswachstum/rentier.webp` (aus `incoming/populationswachstum/rentier.webp`) | 512 × 448 | Insel, Aufgaben | Name als Text |
+| `populationswachstum` | `wasserlinsen` | `src/assets/sims/populationswachstum/wasserlinsen.webp` (aus `incoming/populationswachstum/wasserlinsen.webp`) | 512 × 384 | Teich, Aufgaben | Name als Text |
+
+## Biologie: Wurzel, Spross, Blatt: Wasser in der Pflanze (`pflanzenorgane`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder aus `incoming/pflanzenorgane` stammen aus den Bilderpaketen (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 244.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `pflanzenorgane` | `baumscheibe` | `src/assets/sims/pflanzenorgane/baumscheibe.webp` (aus `incoming/pflanzenorgane/baumscheibe.webp`) | 384 × 384 | Gewebe im Schnitt, Aufgaben | Name als Text |
+| `pflanzenorgane` | `blatt` | `src/assets/sims/pflanzenorgane/blatt.webp` (aus `src/assets/sims/fotosynthese-faktoren/blatt.webp`) | 384 × 384 | Sog in den Blättern, Aufgaben | Name als Text |
+| `pflanzenorgane` | `erbsenranke` | `src/assets/sims/pflanzenorgane/erbsenranke.webp` (aus `incoming/pflanzenorgane/erbsenranke.webp`) | 384 × 384 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `kaktus-kugel` | `src/assets/sims/pflanzenorgane/kaktus-kugel.webp` (aus `incoming/pflanzenorgane/kaktus-kugel.webp`) | 384 × 384 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `karotten` | `src/assets/sims/pflanzenorgane/karotten.webp` (aus `src/assets/sims/farbstoffe/karotten.webp`) | 384 × 384 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `kartoffel` | `src/assets/sims/pflanzenorgane/kartoffel.webp` (aus `src/assets/sims/naehrstoffe/kartoffel.webp`) | 384 × 384 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `kohlrabi` | `src/assets/sims/pflanzenorgane/kohlrabi.webp` (aus `incoming/pflanzenorgane/kohlrabi.webp`) | 384 × 384 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `kressekeimling-wurzelhaare` | `src/assets/sims/pflanzenorgane/kressekeimling-wurzelhaare.webp` (aus `incoming/pflanzenorgane/kressekeimling-wurzelhaare.webp`) | 384 × 384 | Wurzelhaare, Aufgaben | Name als Text |
+| `pflanzenorgane` | `kuechenzwiebel` | `src/assets/sims/pflanzenorgane/kuechenzwiebel.webp` (aus `src/assets/sims/zelle-mikroskop/kuechenzwiebel.webp`) | 512 × 512 | Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `raps-ganz` | `src/assets/sims/pflanzenorgane/raps-ganz.webp` (aus `incoming/pflanzenorgane/raps-ganz.webp`) | 384 × 512 | Was fehlt der Pflanze?, Aufgaben | Name als Text |
+| `pflanzenorgane` | `sellerie-gefaerbt` | `src/assets/sims/pflanzenorgane/sellerie-gefaerbt.webp` (aus `incoming/pflanzenorgane/sellerie-gefaerbt.webp`) | 384 × 512 | Gefärbtes Wasser, Verkleidete Organe, Aufgaben | Name als Text |
+| `pflanzenorgane` | `sellerie-querschnitt` | `src/assets/sims/pflanzenorgane/sellerie-querschnitt.webp` (aus `incoming/pflanzenorgane/sellerie-querschnitt.webp`) | 384 × 384 | Gefärbtes Wasser, Aufgaben | Name als Text |
 ## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
 
 Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).

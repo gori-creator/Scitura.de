@@ -68,7 +68,8 @@
                 "en": "Plants convert light energy (a first idea of photosynthesis); plants and animals exchange oxygen and carbon dioxide."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "pflanzenorgane"
               ]
             },
             {
@@ -455,7 +456,8 @@
                 "en": "Seasonal and long-term changes, the importance of ecosystems for people, environmental protection."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "gewaesser"
               ]
             }
           ]
@@ -988,7 +990,8 @@
               },
               "simulations": [
                 "raeuber-beute",
-                "oekologische-nische"
+                "oekologische-nische",
+                "populationswachstum"
               ]
             },
             {

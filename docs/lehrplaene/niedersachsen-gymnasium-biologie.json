@@ -30,8 +30,9 @@
             "de": "Einfache sichtbare Strukturen von Organen mit ihrer Funktion verbinden, Oberflächenvergrößerung etwa an Wurzelhaaren.",
             "en": "Linking simple visible structures of organs to their function, surface enlargement for example in root hairs."
           },
-          "simulations": [],
-          "luecke": "Organe und Oberflächen"
+          "simulations": [
+            "pflanzenorgane"
+          ]
         },
         {
           "code": "FW2",
@@ -80,8 +81,9 @@
                 "de": "Licht, Mineralstoffe und Wasser als wichtige Faktoren für Pflanzen.",
                 "en": "Light, minerals and water as important factors for plants."
               },
-              "simulations": [],
-              "luecke": "Pflanzenwachstum"
+              "simulations": [
+                "pflanzenorgane"
+              ]
             },
             {
               "code": "FW4.2",
@@ -980,8 +982,9 @@
                 "de": "Exponentielles und logistisches Wachstum, r- und K-Strategien.",
                 "en": "Exponential and logistic growth, r and K strategies."
               },
-              "simulations": [],
-              "luecke": "Populationsentwicklung"
+              "simulations": [
+                "populationswachstum"
+              ]
             },
             {
               "code": "QP3.3",
@@ -1008,7 +1011,8 @@
                 "en": "Sustainable use of resources, conservation and restoration."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "populationswachstum"
               ]
             }
           ]

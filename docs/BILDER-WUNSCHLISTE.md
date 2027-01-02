@@ -11952,6 +11952,60 @@ Zweig `bilder/r241-<lauf>`, Steckbrief `docs/biologie/steckbriefe/wald.md`. Wald
 2. > Interior of a beech forest in winter without snow, bare branches, brown leaf litter covering the ground, grey smooth trunks, pale daylight, eye level, photorealistic, natural colours, sharp, no text, no people
 3. > A small heap of decomposing beech leaves, some whole and brown, some reduced to skeleton veins, dark crumbly humus below, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no hands, no shadow
 
+## Runde 242 · Biologie: Bilder für `gewaesser` · offen (02.01.2027)
+
+Zweig `bilder/r242-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gewaesser.md`. See, Fluss, Messboot und Messspindel zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/gewaesser/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `wasserlaeufer.webp` (ersetzt) | 512 × 384 | transparent | Bach, See oder Meer | ohne dieses Tier |
+| 2 | `libellenlarve.webp` | 512 × 384 | transparent | Bach, See oder Meer, Aufgaben | ohne dieses Tier |
+| 3 | `see-klar.webp` | 512 × 384 | Foto | Nährstoffe, klarer See | Foto der Kieselalgen |
+
+**Prompts**
+
+1. > A pond skater (Gerris) standing on water seen from diagonally above, slender dark brown body, exactly six legs: two short front legs held forward near the head, two long middle legs and two long hind legs, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+2. > A dragonfly larva seen from the side and slightly above, brown stocky body, exactly six legs, large eyes, small wing sheaths on the back, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > A clear nutrient-poor mountain foothill lake in summer, blue transparent water, stones visible on the lake bed near the shore, forest in the background, eye level, photorealistic, natural colours, sharp, no text, no people, no boats
+
+## Runde 243 · Biologie: Bilder für `populationswachstum` · offen (02.01.2027)
+
+Zweig `bilder/r243-<lauf>`, Steckbrief `docs/biologie/steckbriefe/populationswachstum.md`. Teich, Wiese, Meer und Insel zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/populationswachstum/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `kaninchen-einzeln.webp` | 384 × 384 | transparent | Wiese, Was trifft wen? | Foto der Kaninchenfamilie |
+| 2 | `elefantenkalb.webp` | 384 × 384 | transparent | Viele oder wenige Junge | kleineres Foto des Elefanten |
+| 3 | `rentierflechte.webp` | 512 × 384 | transparent | Rentiere auf der Insel, Aufgaben | gezeichnete Polster |
+
+**Prompts**
+
+1. > One wild European rabbit sitting, seen from the side, grey-brown fur, both ears upright, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no grass, no text, no shadow
+2. > One African elephant calf standing, seen from the side facing right, short trunk, no tusks, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > A cushion of pale grey-green reindeer lichen (Cladonia), finely branched, seen from diagonally above, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+
+## Runde 244 · Biologie: Bilder für `pflanzenorgane` · offen (02.01.2027)
+
+Zweig `bilder/r244-<lauf>`, Steckbrief `docs/biologie/steckbriefe/pflanzenorgane.md`. Messrohr, Spaltöffnung und Gewebe zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/pflanzenorgane/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `raps-welk.webp` | 384 × 512 | transparent | Was fehlt der Pflanze? | gebogenes und gefärbtes Foto |
+| 2 | `ingwer.webp` | 384 × 384 | transparent | Verkleidete Organe | ohne Bild kein neues Ding |
+| 3 | `radieschen.webp` | 384 × 384 | transparent | Verkleidete Organe | ohne Bild kein neues Ding |
+
+**Prompts**
+
+1. > One whole rapeseed plant without roots, badly wilted, drooping soft leaves and a bent stem with a hanging yellow flower head, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+2. > One fresh piece of ginger rhizome with several knobs, ring-shaped leaf scars and a small green shoot tip, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > One single radish with green leaves and its thin root tail, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.
@@ -11993,3 +12047,21 @@ Zweig `bilder/r221-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verwandtschaft
 4. > A single European mole cricket (Gryllotalpa gryllotalpa) seen from the side, head facing right, velvety brown body, broad shovel-like digging forelegs clearly visible, long antennae, landscape format 4 : 3
 
 **Titelbild** `verwandtschaft.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic branching phylogenetic tree with rounded branches in friendly flat colours, a fish, a frog, a lizard, a blackbird and a mouse sitting at the branch tips which all end on the same vertical line, no people
+
+## Runde 260 · Biologie: Bilder für `allergien` · offen (02.01.2027)
+
+Zweig `bilder/r260-<lauf>`, Steckbrief `docs/biologie/steckbriefe/allergien.md`. Mastzelle, Antikörper, Unterarm und Notfallbilder zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/allergien/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `graeserbluete.webp` | 384 × 384 | transparent | Pollenkalender und Testfeld Gräser | gezeichnete Grasrispen |
+| 2 | `beifuss.webp` | 384 × 384 | transparent | Pollenkalender | gezeichnete Staude |
+| 3 | `erlenkaetzchen.webp` | 384 × 384 | transparent | Pollenkalender, neben der Hasel | Foto der Haselkätzchen |
+
+**Prompts**
+
+1. > A few flowering meadow grass stalks (Dactylis glomerata) with visible pale anthers, isolated on a transparent background, photorealistic, sharp, no text
+2. > A flowering shoot of common mugwort (Artemisia vulgaris) with deeply divided leaves and many tiny yellowish flower heads, isolated on a transparent background, photorealistic, sharp, no text
+3. > A black alder twig in early spring with long hanging male catkins and small woody cones, isolated on a transparent background, photorealistic, sharp, no text

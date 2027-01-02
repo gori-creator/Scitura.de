@@ -41,7 +41,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.3.1",
               title: L("Pflanzenwachstum und Gasaustausch", "Plant growth and gas exchange"),
               summary: L("Pflanzen wandeln Lichtenergie um (erste Vorstellung von der Fotosynthese); Pflanzen und Tiere tauschen Sauerstoff und Kohlenstoffdioxid aus.", "Plants convert light energy (a first idea of photosynthesis); plants and animals exchange oxygen and carbon dioxide."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "pflanzenorgane"],
             },
             {
               code: "3.3.2",
@@ -215,7 +215,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.4",
               title: L("Eingriffe des Menschen und Nachhaltigkeit", "Human impact and sustainability"),
               summary: L("Jahreszeitliche und langfristige Veränderungen, Bedeutung der Ökosysteme für den Menschen, Umweltschutz.", "Seasonal and long-term changes, the importance of ecosystems for people, environmental protection."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "gewaesser"],
             },
           ],
         },
@@ -304,7 +304,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.5.2",
               title: L("Immunsystem und Immunisierung", "Immune system and immunisation"),
               summary: L("Unspezifische und spezifische Abwehr, Antigen und Antikörper, aktive und passive Impfung, Allergien.", "Innate and adaptive defence, antigen and antibody, active and passive immunisation, allergies."),
-              simulations: ["immunsystem"],
+              simulations: ["immunsystem", "allergien"],
             },
           ],
         },
@@ -404,7 +404,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1.1",
               title: L("Biomembran und Stofftransport", "Biomembrane and transport"),
               summary: L("Kompartimentierung, Diffusion, Osmose und Plasmolyse, aktiver und passiver Transport, Endo- und Exocytose.", "Compartments, diffusion, osmosis and plasmolysis, active and passive transport, endocytosis and exocytosis."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "3.2.1.2",
@@ -459,7 +459,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.3",
               title: L("Beziehungen zwischen Lebewesen und Populationen", "Relationships between organisms and populations"),
               summary: L("Konkurrenz, Parasitismus, Symbiose, Räuber-Beute-Beziehungen und Lotka-Volterra-Regeln. Im Leistungskurs zusätzlich: Wachstumsmodelle, K- und r-Strategie.", "Competition, parasitism, symbiosis, predator-prey relationships and Lotka-Volterra rules. Advanced course additionally: growth models, K and r strategies."),
-              simulations: ["raeuber-beute", "oekologische-nische"],
+              simulations: ["raeuber-beute", "oekologische-nische", "populationswachstum"],
             },
             {
               code: "3.2.2.4",
@@ -503,7 +503,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.3.3",
               title: L("Regulation der Genaktivität, Epigenetik und Krebs", "Gene regulation, epigenetics and cancer"),
               summary: L("Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene.", "Transcription factors and methylation in eukaryotes. Advanced course additionally: RNA interference, histone modification, cancer cells and oncogenes."),
-              simulations: ["epigenetik"],
+              simulations: ["krebs", "epigenetik"],
             },
             {
               code: "3.2.3.4",

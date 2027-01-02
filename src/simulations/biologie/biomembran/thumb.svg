@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="currentColor">
+    <circle cx="30" cy="48" r="12" /><circle cx="62" cy="48" r="12" /><circle cx="94" cy="48" r="12" /><circle cx="226" cy="48" r="12" /><circle cx="258" cy="48" r="12" /><circle cx="290" cy="48" r="12" />
+    <circle cx="30" cy="134" r="12" /><circle cx="62" cy="134" r="12" /><circle cx="94" cy="134" r="12" /><circle cx="226" cy="134" r="12" /><circle cx="258" cy="134" r="12" /><circle cx="290" cy="134" r="12" />
+  </g>
+  <path d="M25 60v25M36 60v25M57 60v25M68 60v25M89 60v25M100 60v25M221 60v25M232 60v25M253 60v25M264 60v25M285 60v25M296 60v25M25 122V97M36 122V97M57 122V97M68 122V97M89 122V97M100 122V97M221 122V97M232 122V97M253 122V97M264 122V97M285 122V97M296 122V97" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+  <path d="M122 36C142 24 152 40 148 60C142 82 142 100 148 122C152 148 130 150 120 138C110 124 118 104 120 90C122 74 106 46 122 36ZM198 36C178 24 168 40 172 60C178 82 178 100 172 122C168 148 190 150 200 138C210 124 202 104 200 90C198 74 214 46 198 36Z" fill="currentColor" fill-opacity="0.45" stroke="currentColor" stroke-width="5" />
+  <circle cx="160" cy="18" r="9" fill="currentColor" />
+  <circle cx="160" cy="92" r="9" fill="currentColor" />
+  <circle cx="160" cy="164" r="9" fill="currentColor" />
+</svg>

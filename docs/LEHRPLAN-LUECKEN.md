@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **99 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **81 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (77)
+## Biologie (59)
 
 ### Baden-Württemberg · Gymnasium (3)
 
@@ -357,51 +357,40 @@ Alle Lernbereiche haben eine Simulation.
 | --- | --- | --- | --- |
 | 7–9 | 3.2.2 | Systeme mehrzelliger Organismen › Drogen und Suchtprävention | Wirkung von Drogen und Vorbeugung gegen Sucht. |
 
-### Hessen · Gymnasium (5)
+### Hessen · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 11 | E.4 | Entwicklungsbiologie A – Tierentwicklung (nicht verbindlich) | Zellteilung, Differenzierung und Gestaltbildung an Beispielen und Modellorganismen. |
 | 11 | E.5 | Entwicklungsbiologie B – Pflanzenentwicklung (nicht verbindlich) | Wachstum und Differenzierung bei Pflanzen, Meristeme und Signale zwischen Zellen. |
-| 12 | Q1.5 | Modelle zur Steuerung der Genaktivität (nicht verbindlich) | Krebs als unkontrollierte Zellteilung. Im Leistungskurs zusätzlich: Telomere, Alterung, Genaktivität in der Entwicklung und Homöobox-Gene. |
 | 12 | Q2.2 | Spannungsfeld Evolutionstheorie (nicht verbindlich) | Ethische Fragen und Verhältnis von Wissenschaft und Religion. Im Leistungskurs zusätzlich: Missbrauch der Evolutionstheorie. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
-### Mecklenburg-Vorpommern · Gymnasium (8)
+### Mecklenburg-Vorpommern · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 6 | 6.1.1 | Samenpflanzen › Bau der Sprosspflanze | Wurzel, Sprossachse, Laubblatt und Blüte mit ihren Aufgaben. |
 | 6 | 6.4.1 | Wirbellose › Hohltiere | Polypen, Quallen, Korallen und Schwämme: Bau, Beutefang und Nervensystem. |
 | 6 | 6.4.4 | Wirbellose › Plattwürmer | Parasitische Würmer wie der Schweinefinnenbandwurm und Hygienemaßnahmen. |
 | 7 | 7.3.1 | Herz-Kreislauf-System › Blut | Aufgaben der Blutbestandteile und AB0-Blutgruppen. |
 | 7 | 7.4 | Grundlagenwissen der Ersten Hilfe | Prüfen, Rufen, Drücken, Wiederbelebung am Modell, stabile Seitenlage und Verbände (ca. 4 Std.). |
-| 8 | 8.2.3 | Mechanismen der Immunabwehr › Allergie | Ablauf allergischer Reaktionen, Umgang im Alltag und Notfallmaßnahmen. |
-| 11/12 | Z.2 | Zytologie › Biomembran | Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide. |
-| 11/12 | G.4 | Genetik › Krebs | Im Leistungskurs zusätzlich: Entstehung von Krebs, Onkogene und Therapieansätze. |
 
-### Niedersachsen · Gymnasium (10)
+### Niedersachsen · Gymnasium (6)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | FW1 | Struktur und Funktion | Einfache sichtbare Strukturen von Organen mit ihrer Funktion verbinden, Oberflächenvergrößerung etwa an Wurzelhaaren. |
 | 5/6 | FW2 | Kompartimentierung | Arbeitsteilung im Körper am Beispiel ausgewählter Organe. |
 | 5/6 | FW3 | Steuerung und Regelung | Tiere als gleichwarm oder wechselwarm einordnen. |
-| 5/6 | FW4.1 | Stoff- und Energieumwandlung › Bedürfnisse der Pflanzen | Licht, Mineralstoffe und Wasser als wichtige Faktoren für Pflanzen. |
 | 5/6 | FW5.1 | Information und Kommunikation › Verständigung bei Tieren | Artgenossen verständigen sich mit arttypischen Signalen. |
 | 5/6 | FW7.3 | Variabilität und Angepasstheit › Anpassung durch Beanspruchung | Organe wie Muskeln verändern sich durch Beanspruchung oder Nichtbenutzung. |
 | 9/10 | FW6.4 | Reproduktion › Gene, Merkmale und Umwelt | Gene als Chromosomenabschnitte mit Bauanleitungen; Gene und Umwelt prägen den Phänotyp. |
 | 12/13 | QP1.1 | Leben und Energie › Energie für Lebensprozesse | Kopplung über ATP/ADP und Wärmeabgabe als Energieentwertung. |
-| 12/13 | QP2.4 | Vielfalt des Lebens › Krebs | Fehlgesteuerter Zellzyklus, Krebsgene und personalisierte Medizin. |
-| 12/13 | QP3.2 | Lebewesen in ihrer Umwelt › Populationswachstum | Exponentielles und logistisches Wachstum, r- und K-Strategien. |
 
-### Nordrhein-Westfalen · Gymnasium (3)
+### Nordrhein-Westfalen · Gymnasium (1)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | IF1.4 | Inhaltsfeld 1: Vielfalt und Angepasstheiten von Lebewesen › Bau der Samenpflanzen und Fotosynthese | Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung. |
 | 11 | EF.4 | Inhaltsfeld Zellbiologie › Stoffgruppen | Kohlenhydrate, Lipide und Proteine. |
-| 12/13 | Q.4.4 | Inhaltsfeld Genetik und Evolution › Krebs | Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin. |
 
 ### Rheinland-Pfalz · Gymnasium (4)
 
@@ -412,35 +401,29 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LT2.W | Leitthema 2: Genetische Grundlagen des Lebens › Wahlpflichtbausteine zur Genetik | Zwei werden gewählt: Meilensteine, Züchtung, Gene und Umwelt, Entwicklung, Altern, Geschlecht, Fortpflanzung, Reproduktionsmedizin, Immunbiologie, Allergien, Diagnostik. |
 | 12/13 | LT4.W | Leitthema 4: Lebewesen in ihrer Umwelt › Wahlpflichtbausteine zur Ökologie | Zwei werden gewählt, etwa extreme Standorte, Landwirtschaft, Neobiota, Rohstoffe, Ökosysteme, Kommunikation, Bionik, Mikrobiom, Waldschäden, Tierhaltung, Stadtökologie. |
 
-### Saarland · Gymnasium (15)
+### Saarland · Gymnasium (11)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5 | NW5.3.3 | NaWi 5: Säugetiere in ihrem Lebensraum › Lebensräume der Säugetiere | Fledermaus und Blauwal, Überleben in der Kälte, Artenschutz. |
 | 6 | NW6.3 | NaWi 6: Wiederbelebung | Herzstillstand erkennen und Wiederbelebung durch Ersthelfer üben (5 %). |
 | 7 | W | Wiederbelebung – Wiederholung aus Klassenstufe 6 | Maßnahmen der Wiederbelebung wiederholen und üben (5 %). |
-| 7 | B.1 | Samenpflanzen: Bau und Fortpflanzung › Bau der Samenpflanzen | Grundorgane und ihre Aufgaben. |
-| 7 | B.4 | Samenpflanzen: Bau und Fortpflanzung › Wasseraufnahme und Stofftransport | Aufnahme durch die Wurzel und Leitung in der Sprossachse. |
 | 8 | F.1 | Fitness und Gesundheit › Fitnesstraining aus biologischer Sicht | Ausdauer- und Krafttraining, Sauerstoffversorgung der Muskeln, Muskelsucht und Doping. |
 | 8 | M.1 | Das Meer beginnt hier › Bedeutung der Meere | Verbindung des Menschen zum Meer und das größte zusammenhängende Ökosystem. |
-| 8 | M.2 | Das Meer beginnt hier › Marine Ökosysteme | Vielfalt und Vernetzung mariner Lebensräume an Beispielen. |
 | 8 | M.3 | Das Meer beginnt hier › Meere in Gefahr | Belastungen der Meere und Schutzmöglichkeiten. |
 | 9 | N.4 | Nervensystem – Unser Körper verarbeitet Informationen › NW-Zweig: Drogen und Sucht | Legale und illegale Drogen und Formen der Sucht. |
 | 9 | I.3 | Immunsystem – Unser Körper kann sich wehren › NW-Zweig: Seuchen und HIV | Verlauf und Ausbreitung von Infektionen; wie HIV das Immunsystem schwächt. |
-| 9 | I.4 | Immunsystem – Unser Körper kann sich wehren › NW-Zweig: Allergien und Autoimmunerkrankungen | Fehlreaktionen des Immunsystems gegen harmlose Stoffe oder eigenes Gewebe. |
 | 10 | O.1 | Organspenden können Leben retten › Organ- und Gewebetransplantation | Voraussetzungen, Leben mit Spenderorgan und Entscheidung zum Spendeausweis. |
 | 10 | O.2 | Organspenden können Leben retten › Blutspende und Blutgruppen | Bedarf an Blutspenden und wer spenden kann. |
 | 11 | Z.4 | Zytologie – Lebewesen bestehen aus Zellen › Stammzellen | Möglichkeiten und ethische Fragen der Stammzellforschung. |
 
-### Sachsen-Anhalt · Gymnasium (5)
+### Sachsen-Anhalt · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | K2.1 | Angepasstheit der Wirbeltiere an Lebensweise und Lebensraum erläutern › Merkmale, Fortpflanzung und Verwandtschaft | Körperbau, Bedeckung, Atmung, Körpertemperatur, Entwicklung und stammesgeschichtliche Verwandtschaft. |
 | 5/6 | K4.2 | Samenpflanzen und ihre Entwicklung beschreiben › Speicherstoffe von Kulturpflanzen | Stärke und Fett nachweisen und Versuche protokollieren. |
 | 7/8 | K1.2 | Zelluläre Strukturen und Prozesse beobachten und darstellen › Zellteilung und Differenzierung | Bedeutung der Zellteilung für Wachstum und Fortpflanzung, autotrophe und heterotrophe Zellen, Differenzierung. |
-| 11/12 | K1.1 | Von der Zelle zum Organismus I (eA) und Zellbiologie › Tierische Zelle und Biomembran | Elektronenmikroskopisches Zellbild, Flüssig-Mosaik-Modell, Membranfluss und Transport. |
-| 11/12 | K5.3 | Vom Umweltfaktor zum Ökosystem – Variabilität und Angepasstheit › Populationsentwicklung (eA) | Nur eA: exponentielles und logistisches Wachstum, K- und r-Strategen, Wärmehaushalt der Tiere. |
 
 ### Schleswig-Holstein · Gymnasium (3)
 
@@ -450,12 +433,11 @@ Alle Lernbereiche haben eine Simulation.
 | 5–9 | A4.4 | Lebewesen in ihrer Umwelt › Klimawandel und Nachhaltigkeit | Folgen des Klimawandels und nachhaltiges Handeln. |
 | 11 | E1 | Biochemische Grundlagen der Zellbiologie | Kohlenhydrate, Lipide, Proteine und Nukleinsäuren. |
 
-### Thüringen · Gymnasium (4)
+### Thüringen · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | MNT5 | MNT 5/6: Bionik – vom Entdecken zum Erfinden | Natürliche Vorbilder wie Klettfrucht oder Lotusblatt auf technische Lösungen übertragen. |
 | 7/8 | 2.1.1.3.5 | Biologie des Menschen › Ausscheidung | Niere, Haut und Lunge als Ausscheidungsorgane. |
-| 11/12 | 4.1.3.2 | Inhaltsbereich Lebewesen in ihrer Umwelt › Populationsökologie (eA) | Nur erhöhtes Niveau: Regulationsfaktoren, Wachstumsmodelle, r- und K-Strategie. |
 | 11/12 | 4.1.3.4 | Inhaltsbereich Lebewesen in ihrer Umwelt › Einfluss des Menschen und Exkursion | Ökosystemmanagement, Treibhauseffekt, Arterfassung. Im erhöhten Niveau zusätzlich: Stadtökologie, hormonartige Stoffe, ökologischer Fußabdruck. |
 

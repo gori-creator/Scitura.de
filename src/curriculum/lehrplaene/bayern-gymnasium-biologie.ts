@@ -109,7 +109,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT6 1.2.2",
               title: L("Fotosynthese und Zellatmung", "Photosynthesis and respiration"),
               summary: L("Aufgaben von Wurzel, Spross und Blatt, beide Prozesse auf Teilchenebene und ihre Bedeutung.", "Functions of root, stem and leaf, both processes at particle level and their importance."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "pflanzenorgane"],
             },
             {
               code: "NT6 1.2.3",
@@ -170,7 +170,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "NT6 1.5",
           title: L("Ökosystem Gewässer", "Aquatic ecosystem"),
           summary: L("Abiotische Faktoren messen, Arten bestimmen, Nahrungsnetz und Einflüsse des Menschen.", "Measuring abiotic factors, identifying species, the food web and human influences."),
-          simulations: ["nahrungsnetz", "bestimmen"],
+          simulations: ["nahrungsnetz", "bestimmen", "gewaesser"],
         },
       ],
     },
@@ -484,7 +484,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B13 2.1",
               title: L("Nervenzelle, Membran und Potenziale", "Neuron, membrane and potentials"),
               summary: L("Biomembran und Transport, Ruhe- und Aktionspotenzial, Erregungsleitung.", "Biomembrane and transport, resting and action potential, conduction of impulses."),
-              simulations: ["aktionspotenzial"],
+              simulations: ["aktionspotenzial", "biomembran"],
             },
             {
               code: "B13 2.2",
@@ -534,7 +534,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B13 4.1",
               title: L("Dynamische Prozesse in Ökosystemen", "Dynamic processes in ecosystems"),
               summary: L("Abiotische und biotische Faktoren, Toleranzkurven, Nische, Nahrungsnetz, Kreisläufe und Populationsentwicklung. Auf erhöhtem Niveau zusätzlich: Stickstoffkreislauf, r- und K-Strategie, Lotka-Volterra und Populationsschätzung.", "Abiotic and biotic factors, tolerance curves, niche, food web, cycles and population development. Advanced level also: nitrogen cycle, r and K strategies, Lotka-Volterra and population estimates."),
-              simulations: ["oekologische-nische", "nahrungsnetz", "raeuber-beute"],
+              simulations: ["oekologische-nische", "nahrungsnetz", "raeuber-beute", "populationswachstum"],
             },
             {
               code: "B13 4.2",

@@ -123,7 +123,7 @@ Fertig gebaut: Nummern mit ✓.
 | 46 ✓ abgenommen | `ohr` | Ohr und Hören | 5–10 | 5 | Weg des Schalls bis zur Hörschnecke, Tonhöhe und Ort auf der Basilarmembran, Lautstärke und Hörschutz, Gleichgewicht (Schallwellen stehen in `schall`) | hoergeraet, kopfhoerer, stimmgabel, kirchenglocke |
 | 47 ✓ abgenommen | `sinne` | Sinne und Wahrnehmung | 5–9 | 5 | Reiz, Sinneszelle, Wahrnehmung; Warm-kalt-Versuch, Tastpunkte, Täuschungen, Sinne der Tiere | fledermaus, hai, waldkauz, zitrone, eiswuerfel, feder |
 | 48 ✓ abgenommen | `bakterien-viren` | Bakterien und Viren | 7–10 | 5 | Bau im Vergleich, Vermehrung als Kurve, Virus in der Wirtszelle, Antibiotika und Resistenz, Ausbreitung (Abwehr steht in `immunsystem`) | petrischale-kolonien, virusmodell, tabletten |
-| 49 | `krebs` | Krebs: wenn die Zellteilung entgleist | 10–13 | 5 | Kontrollpunkte im Zellzyklus, Onkogene und Tumorsuppressorgene, Mutationen sammeln sich an, Wirkung von Therapien | sonnencreme |
+| 49 ✓ abgenommen | `krebs` | Krebs: wenn die Zellteilung entgleist | 10–13 | 5 | Kontrollpunkte im Zellzyklus, Onkogene und Tumorsuppressorgene, Mutationen sammeln sich an, Wirkung von Therapien | sonnencreme |
 
 ### Welle 5
 
@@ -137,9 +137,9 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 53 ✓ abgenommen | `gentechnik-nutzen` | Gentechnik: Anwendungen | 9–13 | 7 | Insulin aus Bakterien, veränderte Pflanzen, Genschere CRISPR/Cas, Nutzen und Risiken abwägen ohne Vorgabe (Verfahren stehen in `gentechnik`) | reagenzglasstaender, mikropipette |
 | 54 ✓ abgenommen | `vogelflug` | Vögel und Fliegen | 5–6 | 3 | Auftrieb am Flügel, Gleiten und Schlagen, leichte Knochen, Federn, Flügelformen | feder, strauss, pinguin, storch, bussard |
 | 55 ✓ abgenommen | `wald` | Der Wald im Jahr | 5–8 | 3 | Stockwerke, Licht am Boden im Jahreslauf, Tiere und Pflanzen, Zersetzung, Monokultur und Mischwald | buchenwald, kiefernwald, farn, reh, fuchs, eichhoernchen, waldkauz, pilze |
-| 56 | `gewaesser` | Bach und See | 7–9 | 2 | Zeigertiere und Wassergüte, Schichtung des Sees im Jahr, Nährstoffe und Algenblüte, Selbstreinigung, Meer als Vergleich | forelle, hecht, karpfen, seerose, schilf, wasserfloh, graureiher, wasserpest |
-| 57 | `populationswachstum` | Populationen wachsen | 10–13 | 3 | Exponentiell und begrenzt, Kapazität, r- und K-Strategie, dichteabhängige Faktoren, nachhaltiger Fang (Räuber und Beute in `raeuber-beute`) | kaninchen, elefant, feldmaus |
-| 58 | `pflanzenorgane` | Wurzel, Spross, Blatt: Wasser in der Pflanze | 5–9 | 3 | Aufgaben der Organe, Versuch mit gefärbtem Wasser, Transpirationssog, Gewebe im Querschnitt, abgewandelte Organe | karotten, kartoffel, kuechenzwiebel, blatt, wurzelwerk |
+| 56 ✓ abgenommen | `gewaesser` | Bach und See | 7–9 | 2 | Zeigertiere und Wassergüte, Schichtung des Sees im Jahr, Nährstoffe und Algenblüte, Selbstreinigung, Meer als Vergleich | forelle, hecht, karpfen, seerose, schilf, wasserfloh, graureiher, wasserpest |
+| 57 ✓ abgenommen | `populationswachstum` | Populationen wachsen | 10–13 | 3 | Exponentiell und begrenzt, Kapazität, r- und K-Strategie, dichteabhängige Faktoren, nachhaltiger Fang (Räuber und Beute in `raeuber-beute`) | kaninchen, elefant, feldmaus |
+| 58 ✓ abgenommen | `pflanzenorgane` | Wurzel, Spross, Blatt: Wasser in der Pflanze | 5–9 | 3 | Aufgaben der Organe, Versuch mit gefärbtem Wasser, Transpirationssog, Gewebe im Querschnitt, abgewandelte Organe | karotten, kartoffel, kuechenzwiebel, blatt, wurzelwerk |
 | 59 | `stickstoffkreislauf` | Stickstoffkreislauf | 9–13 | 4 | Stationen und Umwandlungen durch Bakterien, Knöllchen, Düngung und Auswaschung (Kohlenstoff steht in `kohlenstoffkreislauf`) | klee, kuh, duengersack, gewitter, boden |
 | 60 | `blut` | Blut und Blutgruppen | 7–10 | 2 | Bestandteile trennen, Gerinnung, AB0 und Rhesus, Verträglichkeit bei Blutspenden | blutroehrchen, erythrozyt-rund, pflaster |
 | 61 | `niere` | Niere und Haut | 7–8 | 2 | Filtern und Zurückholen im Nephron, Harn und Trinkmenge, Dialyse, Haut als Organ | wasser, salz |
@@ -150,8 +150,8 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 |---|---|---|---|---|---|---|
 | 62 ✓ abgenommen | `fossilien` | Fossilien und Belege der Evolution | 7–13 | 2 | Entstehung eines Fossils, Schichten und Alter, Übergangsformen, Rudimente (Altersbestimmung mit ¹⁴C steht in `radioaktivitaet`) | - |
 | 63 ✓ abgenommen | `entstehung-leben` | Entstehung des Lebens | 10–13 | 1 | Miller-Urey-Versuch, Schritte zur Zelle als Hypothesen, Endosymbiose, Zeitachse der Erde | vulkankegel, blitz |
-| 64 | `allergien` | Allergien | 8–9 | 2 | Erster und zweiter Kontakt, Mastzellen und Histamin, Pollenkalender, Hilfe im Notfall nur nach Leitlinie | haselkaetzchen, nuesse, katze |
-| 65 | `biomembran` | Bau der Biomembran | 11–13 | 2 | Doppelschicht baut sich selbst, Flüssig-Mosaik-Modell, Temperatur und Beweglichkeit, Membranmodelle im Lauf der Zeit (Osmose steht in `osmose`) | oel, seifenblasen, rote-bete |
+| 64 ✓ abgenommen | `allergien` | Allergien | 8–9 | 2 | Erster und zweiter Kontakt, Mastzellen und Histamin, Pollenkalender, Hilfe im Notfall nur nach Leitlinie | haselkaetzchen, nuesse, katze |
+| 65 ✓ abgenommen | `biomembran` | Bau der Biomembran | 11–13 | 2 | Doppelschicht baut sich selbst, Flüssig-Mosaik-Modell, Temperatur und Beweglichkeit, Membranmodelle im Lauf der Zeit (Osmose steht in `osmose`) | oel, seifenblasen, rote-bete |
 | 66 | `stammzellen` | Stammzellen und Entwicklung | 11–13 | 2 | Von der Eizelle zum Gewebe, Potenz der Zellen, Gene als Schalter, Regeneration; ethische Fragen offen stellen | stickstoffgefaess |
 | 67 | `lichtsinneszelle` | Vom Licht zum Nervensignal | 11–13 | 3 | Stäbchen im Dunkeln und im Licht, Signalkette mit Verstärkung, Membranspannung, Vergleich mit anderen Sinneszellen | karotten |
 | 68 | `sucht` | Wie Sucht entsteht | 7–10 | 8 | Belohnungssystem als Modell, Gewöhnung, Auslöser und Ausstieg, Hilfsangebote; keine Mengen- oder Wirkungsanleitungen | handy, kaffeetasse |

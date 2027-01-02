@@ -74,7 +74,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "5.4",
           title: L("Der Lebenszyklus einer Blütenpflanze (16 Std.)", "Life cycle of a flowering plant (16 h)"),
           summary: L("Keimung, Organe, Fotosynthese als Wortgleichung, Blüte, Bestäubung, Früchte und Bestimmen.", "Germination, organs, photosynthesis as a word equation, flowers, pollination, fruits and identification."),
-          simulations: ["bluetenpflanzen", "bestimmen"],
+          simulations: ["bluetenpflanzen", "bestimmen", "pflanzenorgane"],
         },
       ],
     },
@@ -141,7 +141,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "7.3.1",
               title: L("Lebensraum und Arten erkunden", "Exploring habitat and species"),
               summary: L("Aufbau von Wald oder Gewässer, typische Arten, Exkursion und Überblick über die Reiche.", "Structure of forest or water body, typical species, field trip and overview of the kingdoms."),
-              simulations: ["wald"],
+              simulations: ["wald", "gewaesser"],
             },
             {
               code: "7.3.2",
@@ -273,7 +273,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "E.1.2",
               title: L("Biomembran, Osmose und Transport", "Biomembrane, osmosis and transport"),
               summary: L("Lipide und Kohlenhydrate, Membranmodelle, Diffusion, Osmose, Plasmolyse, aktiver und passiver Transport, Endo- und Exozytose.", "Lipids and carbohydrates, membrane models, diffusion, osmosis, plasmolysis, active and passive transport, endo- and exocytosis."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
           ],
         },
@@ -334,6 +334,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q1.5",
           title: L("Modelle zur Steuerung der Genaktivität (nicht verbindlich)", "Models of gene activity control (optional)"),
           summary: L("Krebs als unkontrollierte Zellteilung. Im Leistungskurs zusätzlich: Telomere, Alterung, Genaktivität in der Entwicklung und Homöobox-Gene.", "Cancer as uncontrolled cell division. Advanced course also: telomeres, ageing, gene activity during development, homeobox genes."),
+          simulations: ["krebs"],
         },
         {
           code: "Q2.1",
@@ -388,7 +389,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q3.1",
           title: L("Strukturen und Zusammenhänge in Ökosystemen", "Structures and relationships in ecosystems"),
           summary: L("Biotop, Biozönose, abiotische und biotische Faktoren, Nische, Kohlenstoffkreislauf, Energiefluss und Artenerfassung. Im Leistungskurs zusätzlich: Stickstoffkreislauf, Populationswachstum, r- und K-Strategien.", "Biotope, community, abiotic and biotic factors, niche, carbon cycle, energy flow and species surveys. Advanced course also: nitrogen cycle, population growth, r and K strategies."),
-          simulations: ["oekologische-nische", "nahrungsnetz", "raeuber-beute"],
+          simulations: ["oekologische-nische", "nahrungsnetz", "raeuber-beute", "populationswachstum"],
         },
         {
           code: "Q3.2",

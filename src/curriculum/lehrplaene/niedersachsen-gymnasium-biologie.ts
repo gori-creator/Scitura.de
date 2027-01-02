@@ -25,6 +25,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
           code: "FW1",
           title: L("Struktur und Funktion", "Structure and function"),
           summary: L("Einfache sichtbare Strukturen von Organen mit ihrer Funktion verbinden, Oberflächenvergrößerung etwa an Wurzelhaaren.", "Linking simple visible structures of organs to their function, surface enlargement for example in root hairs."),
+          simulations: ["pflanzenorgane"],
         },
         {
           code: "FW2",
@@ -45,6 +46,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW4.1",
               title: L("Bedürfnisse der Pflanzen", "What plants need"),
               summary: L("Licht, Mineralstoffe und Wasser als wichtige Faktoren für Pflanzen.", "Light, minerals and water as important factors for plants."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "FW4.2",
@@ -313,7 +315,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "EP1.1",
               title: L("Biomembranen und Stofftransport", "Biomembranes and transport"),
               summary: L("Pflanzliche Zelle und Gewebe mikroskopieren, Diffusion, Osmose, Plasmolyse, Bau der Membran, aktiver und passiver Transport.", "Microscopy of plant cells and tissues, diffusion, osmosis, plasmolysis, membrane structure, active and passive transport."),
-              simulations: ["osmose", "zelle-mikroskop"],
+              simulations: ["osmose", "zelle-mikroskop", "biomembran"],
             },
             {
               code: "EP1.2",
@@ -413,6 +415,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP2.4",
               title: L("Krebs", "Cancer"),
               summary: L("Fehlgesteuerter Zellzyklus, Krebsgene und personalisierte Medizin.", "A faulty cell cycle, cancer genes and personalised medicine."),
+              simulations: ["krebs"],
             },
             {
               code: "QP2.5",
@@ -455,6 +458,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP3.2",
               title: L("Populationswachstum", "Population growth"),
               summary: L("Exponentielles und logistisches Wachstum, r- und K-Strategien.", "Exponential and logistic growth, r and K strategies."),
+              simulations: ["populationswachstum"],
             },
             {
               code: "QP3.3",
@@ -466,7 +470,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP3.4",
               title: L("Nutzung und Nachhaltigkeit", "Use and sustainability"),
               summary: L("Nachhaltige Nutzung von Ressourcen, Erhaltung und Renaturierung.", "Sustainable use of resources, conservation and restoration."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "populationswachstum"],
             },
           ],
         },

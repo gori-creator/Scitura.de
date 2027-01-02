@@ -61,7 +61,8 @@
                 "en": "Root and shoot, transport and photosynthesis with simple experiments."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "pflanzenorgane"
               ]
             },
             {
@@ -431,7 +432,8 @@
                 "en": "Organs, diffusion, osmosis, transpiration pull and leaf structure."
               },
               "simulations": [
-                "osmose"
+                "osmose",
+                "pflanzenorgane"
               ]
             },
             {
@@ -872,8 +874,9 @@
                 "de": "Nur erhöhtes Niveau: Regulationsfaktoren, Wachstumsmodelle, r- und K-Strategie.",
                 "en": "Advanced only: regulating factors, growth models, r and K strategies."
               },
-              "simulations": [],
-              "luecke": "Populationsentwicklung"
+              "simulations": [
+                "populationswachstum"
+              ]
             },
             {
               "code": "4.1.3.3",

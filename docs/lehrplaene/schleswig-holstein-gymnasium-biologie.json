@@ -130,7 +130,8 @@
                 "en": "Flower, leaf, stem, root, germination and growth."
               },
               "simulations": [
-                "bluetenpflanzen"
+                "bluetenpflanzen",
+                "pflanzenorgane"
               ]
             }
           ]
@@ -370,7 +371,8 @@
               "simulations": [
                 "oekologische-nische",
                 "raeuber-beute",
-                "wald"
+                "wald",
+                "gewaesser"
               ]
             },
             {
@@ -787,7 +789,8 @@
                 "en": "Competition, parasitism, symbiosis, predation, growth models, r and K strategists."
               },
               "simulations": [
-                "raeuber-beute"
+                "raeuber-beute",
+                "populationswachstum"
               ]
             },
             {

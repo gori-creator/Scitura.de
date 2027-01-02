@@ -123,7 +123,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.8.1",
               title: L("Blütenpflanzen: Organe, Keimung und Fortpflanzung", "Flowering plants: organs, germination and reproduction"),
               summary: L("Organe und Blütenbau, Keimungsversuche, Bestäubung, Befruchtung, Fruchtbildung, Samenausbreitung und ungeschlechtliche Vermehrung.", "Organs and flower structure, germination experiments, pollination, fertilisation, fruit formation, seed dispersal and asexual reproduction."),
-              simulations: ["bluetenpflanzen"],
+              simulations: ["bluetenpflanzen", "pflanzenorgane"],
             },
             {
               code: "3.1.8.2",
@@ -344,7 +344,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.4.1.2",
               title: L("Biomembran und Stofftransport", "Biomembrane and transport"),
               summary: L("Membranmodell, Osmose und Plasmolyse, aktiver und passiver Transport, Membranfluss. Im Leistungsfach zusätzlich: Membranmodelle anhand von Versuchsbefunden beurteilen.", "Membrane model, osmosis and plasmolysis, active and passive transport, membrane flow. Advanced course also: evaluating membrane models against experimental evidence."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
           ],
         },
