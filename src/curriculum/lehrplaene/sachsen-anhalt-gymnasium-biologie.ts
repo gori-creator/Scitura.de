@@ -124,6 +124,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
           code: "K2",
           title: L("Mikroorganismen und ihre Bedeutung für den Menschen darstellen", "Presenting microorganisms and their importance for humans"),
           summary: L("Bakterien und Hefen, Biotechnologie, Gärung und Infektionsschutz.", "Bacteria and yeasts, biotechnology, fermentation and infection control."),
+          simulations: ["bakterien-viren"],
         },
         {
           code: "K3",

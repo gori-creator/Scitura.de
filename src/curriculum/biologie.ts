@@ -293,6 +293,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('sinne', L('Sinne', 'Senses'), [
+          // Nr. 47
+          {
+            id: 'sinne',
+            status: 'ready',
+            slug: L('sinne-und-wahrnehmung', 'senses-and-perception'),
+            title: L('Sinne und Wahrnehmung', 'Senses and perception'),
+            summary: L(
+              'Verfolge den Weg vom Reiz zur Wahrnehmung, erlebe den Warm-kalt-Versuch, vergleiche Tastpunkte, schmecke und rieche, prüfe Täuschungen mit dem Lineal und sieh die Welt mit Sinnen von Tieren. Mit Aufgaben.',
+              'Follow the path from stimulus to perception, try the warm-cold experiment, compare touch points, taste and smell, check illusions with a ruler and see the world through animal senses. With tasks.',
+            ),
+            grades: [5, 9],
+            keywords: L(
+              ['Sinne', 'Sinnesorgane', 'Reiz', 'Sinneszelle', 'Nerv', 'Gehirn', 'Wahrnehmung', 'Reiz-Reaktions-Kette', 'Tastsinn', 'Tastkörperchen', 'Zweipunktschwelle', 'Temperatursinn', 'Anpassung', 'Geschmack', 'Geruch', 'Zunge', 'Nase', 'umami', 'Sinnestäuschung', 'Müller-Lyer', 'Echoortung', 'Ultraschall', 'UV-Sehen', 'elektrischer Sinn', 'Wärmesinn'],
+              ['senses', 'sense organs', 'stimulus', 'sensory cell', 'nerve', 'brain', 'perception', 'sense of touch', 'touch receptors', 'two-point threshold', 'temperature sense', 'adaptation', 'taste', 'smell', 'tongue', 'nose', 'umami', 'illusion', 'Müller-Lyer', 'echolocation', 'ultrasound', 'UV vision', 'electric sense', 'heat sense'],
+            ),
+          },
           // Nr. 46
           {
             id: 'ohr',
@@ -327,6 +343,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
+          // Nr. 48
+          {
+            id: 'bakterien-viren',
+            status: 'ready',
+            slug: L('bakterien-und-viren', 'bacteria-and-viruses'),
+            title: L('Bakterien und Viren', 'Bacteria and viruses'),
+            summary: L(
+              'Vergleiche Bau und Größe von Bakterium und Virus, lass Bakterien wachsen, verfolge die Vermehrung eines Virus und verschiebe die Anteile mit einem Antibiotikum. Mit Ausbreitung, nützlichen Bakterien und Aufgaben.',
+              'Compare the structure and size of a bacterium and a virus, let bacteria grow, follow how a virus replicates and watch the shares shift under an antibiotic. With spread of infections, useful bacteria and tasks.',
+            ),
+            grades: [7, 10],
+            keywords: L(
+              ['Bakterien', 'Viren', 'Bakterium', 'Virus', 'Zellwand', 'Plasmid', 'Kapsid', 'Zellteilung', 'Verdopplungszeit', 'Wachstumskurve', 'exponentielles Wachstum', 'Wirtszelle', 'Virusvermehrung', 'Antibiotikum', 'Antibiotika', 'Resistenz', 'Selektion', 'Ansteckung', 'R-Wert', 'Reproduktionszahl', 'Herdenschutz', 'Infektionskrankheiten', 'Mikroorganismen', 'Milchsäurebakterien', 'Darmbakterien', 'Knöllchenbakterien', 'Karies', 'Salmonellen'],
+              ['bacteria', 'viruses', 'bacterium', 'virus', 'cell wall', 'plasmid', 'capsid', 'cell division', 'doubling time', 'growth curve', 'exponential growth', 'host cell', 'virus replication', 'antibiotic', 'antibiotics', 'resistance', 'selection', 'infection', 'R value', 'reproduction number', 'herd immunity', 'infectious diseases', 'microorganisms', 'lactic acid bacteria', 'gut bacteria', 'rhizobia', 'tooth decay', 'Salmonella'],
+            ),
+          },
           // Nr. 17
           {
             id: 'immunsystem',

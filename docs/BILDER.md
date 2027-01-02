@@ -2,6 +2,33 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Sinne und Wahrnehmung (`sinne`, Biologie Nr. 47)
+
+Steckbrief: `docs/biologie/steckbriefe/sinne.md`. Fehlt ein Foto, zeichnet die Simulation eine Ersatzdarstellung; Körperteile, Szenen und Täuschungen sind immer gezeichnet.
+
+| Simulation | Datei | Größe | Stelle | Ersatz / Herkunft |
+|---|---|---|---|---|
+| `sinne` | `src/assets/sims/sinne/chili.webp` (Prompt: Paket P55-D) | 384 × 384 | Schmecken und riechen | gezeichnet: Probe ohne Foto (nur Duftteilchen und Text) |
+| `sinne` | `src/assets/sims/sinne/minze.webp` (Prompt: Paket P55-D) | 384 × 384 | Schmecken und riechen | Text und Taste |
+| `sinne` | `src/assets/sims/sinne/parfuemflakon.webp` (Prompt: Paket P54-E) | 384 × 384 | Reizweg (Riechen), Üben | farbiger Punkt |
+| `sinne` | `src/assets/sims/sinne/sandpapier.webp` (Prompt: Paket P54-E) | 384 × 384 | Reizweg (Tasten) | farbiger Punkt |
+| `sinne` | `src/assets/sims/sinne/klapperschlange.webp` (Prompt: Paket P54-E) | 512 × 384 | Sinne der Tiere, Üben | farbiger Punkt; Szene ohne Schlange |
+| `sinne` | `src/assets/sims/sinne/facettenauge.webp` (Prompt: Paket P55-E) | 512 × 384 | Sinne der Tiere (Biene; zeigt eine Fliege) | entfällt |
+| `sinne` | `src/assets/sims/sinne/hundenase.webp` (Prompt: Paket P55-E) | 384 × 384 | Sinne der Tiere (Hund), Üben | entfällt |
+| `sinne` | `src/assets/sims/sinne/fledermaus.webp` | 384 × 384 | Sinne der Tiere, Üben | gezeichnete Fledermaus; Kopie aus `src/assets/sims/wirbeltiere/fledermaus.webp` |
+| `sinne` | `src/assets/sims/sinne/hai.webp` | 800 × 400 | Sinne der Tiere, Üben | Szene ohne Hai; Kopie aus `src/assets/sims/wirbeltiere/hai.webp` |
+| `sinne` | `src/assets/sims/sinne/waldkauz.webp` | 384 × 384 | Sinne der Tiere, Üben | Szene ohne Kauz; Kopie aus `src/assets/sims/biodiversitaet/waldkauz.webp` |
+| `sinne` | `src/assets/sims/sinne/hund.webp` | 384 × 384 | Reizweg (Hören), Sinne der Tiere | farbiger Punkt; Szene ohne Hund; Kopie aus `src/assets/sims/haustiere/hund.webp` |
+| `sinne` | `src/assets/sims/sinne/honigbiene.webp` | 768 × 512 | Sinne der Tiere, Üben | farbiger Punkt; Kopie aus `src/assets/sims/insekten/honigbiene.webp` |
+| `sinne` | `src/assets/sims/sinne/zitrone.webp` | 512 × 384 | Reizweg, Schmecken, Üben | farbiger Punkt; Kopie aus `src/assets/sims/naechste-nachbarn/zitrone.webp` |
+| `sinne` | `src/assets/sims/sinne/eiswuerfel.webp` | 512 × 512 | Reizweg (Temperatur), Üben | farbiger Punkt; Kopie aus `src/assets/sims/aggregatzustaende/eiswuerfel.webp` |
+| `sinne` | `src/assets/sims/sinne/vogelfeder.webp` | 360 × 135 | Üben | entfällt; Kopie aus `src/assets/sims/gehirn-lernen/vogelfeder.webp` |
+| `sinne` | `src/assets/sims/sinne/zucker.webp` | 384 × 384 | Reizweg (Schmecken), Proben, Üben | Text und Taste; Kopie aus `src/assets/sims/naehrstoffe/zucker.webp` |
+| `sinne` | `src/assets/sims/sinne/kochsalz.webp` | 400 × 300 | Proben, Üben | Text und Taste; Kopie aus `src/assets/sims/neutralisation/kochsalz.webp` |
+| `sinne` | `src/assets/sims/sinne/kaffee.webp` | 384 × 384 | Proben, Üben | Text und Taste; Kopie aus `src/assets/sims/ph-wert/kaffee.webp` |
+| `sinne` | `src/assets/sims/sinne/kaese.webp` | 384 × 384 | Proben, Üben | Text und Taste; Kopie aus `src/assets/sims/naehrstoffe/kaese.webp` |
+| `sinne` | `src/assets/vorschau/sinne.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-H |
+
 ## Wärmeausdehnung, Ausbau (`waermeausdehnung`, Runde 177, 25.12.2026)
 
 Steckbrief: `docs/steckbriefe/waermeausdehnung.md`. Die älteren Fotos stehen in den Abschnitten weiter unten. 12 Fotos sind als Kopie aus anderen Simulationen übernommen (Prompts dort), 9 sind noch nicht geliefert (Runde 177). Ersatzgrafiken: `src/simulations/physik/waermeausdehnung/tiles.ts`.
@@ -9340,6 +9367,26 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fot
 | `klimawandel-lebewesen` | `korallen-gesund` | `src/assets/sims/klimawandel-lebewesen/korallen-gesund.webp` (aus `incoming/klimawandel-lebewesen/korallen-gesund.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
+
+## Biologie: Bakterien und Viren (`bakterien-viren`, 02.01.2027)
+
+Lieferfotos aus `incoming/bakterien-viren/` und Kopien vorhandener Bilder.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik; Prompt |
+|---|---|---|---|---|---|
+| `bakterien-viren` | `rods` | `src/assets/sims/bakterien-viren/staebchen-rem.webp` | 512 × 384 | Bau: Aufnahme im Elektronenmikroskop, Aufgaben | gezeichnete Stäbchen; Prompt: Paket P55-F |
+| `bakterien-viren` | `cocci` | `src/assets/sims/bakterien-viren/kokken-rem.webp` | 512 × 384 | Bau: Aufnahme im Elektronenmikroskop | gezeichnete Kugeln; Prompt: Paket P55-F |
+| `bakterien-viren` | `virus` | `src/assets/sims/bakterien-viren/virusmodell.webp` | 512 × 384 | Bau: Kapsid-Modell, Aufgaben | gezeichnetes Kapsid; Kopie von `platonische-koerper` |
+| `bakterien-viren` | `dish` | `src/assets/sims/bakterien-viren/petrischale-kolonien.webp` | 512 × 384 | Aufgaben zum Wachstum | gezeichnetes Stäbchen; Kopie von `zelle-mikroskop` |
+| `bakterien-viren` | `pills` | `src/assets/sims/bakterien-viren/tabletten.webp` | 487 × 297, transparent | Antibiotikum: Einnahme, Aufgaben | gezeichnete Tabletten; Kopie von `immunsystem` |
+| `bakterien-viren` | `hemm` | `src/assets/sims/bakterien-viren/hemmhof.webp` | 512 × 512, transparent | Antibiotikum: Hemmhof-Test, Aufgaben | gezeichnete Schale; Prompt: Paket P55-A |
+| `bakterien-viren` | `mold` | `src/assets/sims/bakterien-viren/schimmel-penicillium.webp` | 512 × 512, transparent | Antibiotikum: Herkunft des Penicillins | gezeichnete Schale; Prompt: Paket P55-D |
+| `bakterien-viren` | `mask` | `src/assets/sims/bakterien-viren/mund-nasen-schutz.webp` | 384 × 384, transparent | Ausbreitung: Übertragung durch die Luft | gezeichnetes Zeichen; Prompt: Paket P55-A |
+| `bakterien-viren` | `soap` | `src/assets/sims/bakterien-viren/fluessigseife-spender.webp` | 384 × 512, transparent | Ausbreitung: Hände | gezeichnetes Zeichen; Prompt: Paket P55-A |
+| `bakterien-viren` | `tick` | `src/assets/sims/bakterien-viren/zecke.webp` | 384 × 384, transparent | Ausbreitung: Zecke | gezeichnetes Zeichen; Prompt: Paket P58-E |
+| `bakterien-viren` | `mosq` | `src/assets/sims/bakterien-viren/stechmuecke.webp` | 384 × 384, transparent | Ausbreitung: Stechmücke | gezeichnetes Zeichen; Prompt: Paket P54-B |
+| `bakterien-viren` | `yog` | `src/assets/sims/bakterien-viren/joghurt.webp` | 384 × 384 | Nützlich oder nicht: Joghurt, Aufgaben | gezeichnetes Glas; Kopie von `zellatmung` |
+| `bakterien-viren` | `src/assets/vorschau/bakterien-viren.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-I |
 | `klimawandel-lebewesen` | `src/assets/vorschau/klimawandel-lebewesen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-B |
 
 ## Biologie: Vom Einzeller zum Vielzeller (`einzeller`, 02.01.2027)
