@@ -39,6 +39,7 @@ const TEXTS = {
   cDarkNow: ['Nach dem Wechsel sind beide Werte vertauscht: Dunkle Falter überleben jetzt häufiger, ihr Anteil steigt.', 'After the change both values are swapped: dark moths now survive more often and their share rises.'],
   cSame: ['Beide Farben überleben gleich häufig. Ohne Unterschied im Überleben gibt es hier keine Selektion.', 'Both colours survive equally often. Without a difference in survival there is no selection here.'],
   cNone: ['Es gibt keine dunkle Variante. Dann bleiben alle Falter hell, auch wenn dunkle im Vorteil wären. Selektion wählt nur unter dem aus, was da ist.', 'There is no dark variant. Then all moths stay light, even if dark ones would have an advantage. Selection only acts on what is there.'],
+  cAll: ['Alle Falter tragen nur das dunkle Allel. Dann bleiben alle dunkel, auch wenn helle im Vorteil wären. Selektion wählt nur unter dem aus, was da ist.', 'All moths carry only the dark allele. Then all of them stay dark, even if light ones would have an advantage. Selection only acts on what is there.'],
   courseAsk: ['Welche Farbe wird häufiger, und warum? Vergleiche, wie oft helle und dunkle Falter überleben.', 'Which colour becomes more common, and why? Compare how often light and dark moths survive.'],
 
   // Antibiotikum
@@ -52,7 +53,7 @@ const TEXTS = {
   phS_3: ['Danach', 'After'],
   drugOn: ['mit Mittel', 'with drug'],
   drugOff: ['ohne Mittel', 'without drug'],
-  dt_1: ['{n} von 160 Zellen sind schon jetzt resistent. Die Veränderung im Erbgut entstand zufällig, vor jedem Kontakt mit dem Mittel.', '{n} of 160 cells are already resistant. The change in their DNA arose by chance, before any contact with the drug.'],
+  dt_1: ['Schon jetzt resistent: {n} von 160 Zellen. Die Veränderung im Erbgut entstand zufällig, vor jedem Kontakt mit dem Mittel.', 'Already resistant: {n} of 160 cells. The change in their DNA arose by chance, before any contact with the drug.'],
   dt_1x: ['Keine Zelle ist resistent.', 'No cell is resistant.'],
   dt_2: ['Das Mittel tötet die empfindlichen Zellen. Die resistenten bleiben übrig. Es macht keine Zelle resistent.', 'The drug kills the sensitive cells. The resistant ones remain. It does not make any cell resistant.'],
   dt_2x: ['Alle Zellen sind empfindlich und sterben. Das Mittel erzeugt keine Resistenz.', 'All cells are sensitive and die. The drug does not create resistance.'],
