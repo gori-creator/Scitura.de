@@ -25,6 +25,8 @@ export interface ReactionCardOptions {
   part?: { name: string; text: string } | null;
   /** Gas abgestellt. */
   gasOff?: boolean;
+  /** Aufgabenmodus: Gleichungen, Oxidationszahlen und Ionenwanderung verdecken. */
+  hideEq?: boolean;
 }
 
 /** Reaktionskarte: Halbgleichungen, Gesamtgleichung, Ionenwanderung. */
@@ -32,24 +34,25 @@ export function drawReactionCard(g: CanvasRenderingContext2D, t: Theme, r: Box, 
   const de = o.lang === 'de';
   const rc = roleColors(t);
   const set: ReactionSet = o.electrolysis ? ELECTROLYSIS : REACTIONS[o.id];
+  const half = (eq: string, k: number) => (o.hideEq ? '?' : eqText(eq, o.states) + times(k));
   const lines: CardLine[] = [];
   if (o.electrolysis) {
     lines.push({ text: o.roles ? (de ? 'Pluspol (Anode, Oxidation)' : 'positive pole (anode, oxidation)') : de ? 'Pluspol' : 'positive pole', head: true });
-    lines.push({ text: eqText(set.anode, o.states) + times(set.factors[0]), color: rc.ox });
+    lines.push({ text: half(set.anode, set.factors[0]), color: rc.ox });
     lines.push({ text: o.roles ? (de ? 'Minuspol (Kathode, Reduktion)' : 'negative pole (cathode, reduction)') : de ? 'Minuspol' : 'negative pole', head: true });
-    lines.push({ text: eqText(set.cathode, o.states) + times(set.factors[1]), color: rc.red });
+    lines.push({ text: half(set.cathode, set.factors[1]), color: rc.red });
   } else {
     lines.push({ text: o.roles ? (de ? 'Minuspol (Anode, Oxidation)' : 'negative pole (anode, oxidation)') : de ? 'Minuspol' : 'negative pole', head: true });
-    lines.push({ text: eqText(set.anode, o.states) + times(set.factors[0]), color: rc.ox });
-    if (o.ox) lines.push({ text: oxText(o.id, 'anode', o.lang) });
+    lines.push({ text: half(set.anode, set.factors[0]), color: rc.ox });
+    if (o.ox && !o.hideEq) lines.push({ text: oxText(o.id, 'anode', o.lang) });
     lines.push({ text: o.roles ? (de ? 'Pluspol (Kathode, Reduktion)' : 'positive pole (cathode, reduction)') : de ? 'Pluspol' : 'positive pole', head: true });
-    lines.push({ text: eqText(set.cathode, o.states) + times(set.factors[1]), color: rc.red });
-    if (o.ox) lines.push({ text: oxText(o.id, 'cathode', o.lang) });
+    lines.push({ text: half(set.cathode, set.factors[1]), color: rc.red });
+    if (o.ox && !o.hideEq) lines.push({ text: oxText(o.id, 'cathode', o.lang) });
   }
   lines.push({ text: de ? 'Gesamtreaktion' : 'Overall reaction', head: true });
-  lines.push({ text: eqText(set.overall, o.states), bold: true });
+  lines.push({ text: half(set.overall, 1), bold: true });
   lines.push({ text: de ? 'Im Elektrolyten' : 'In the electrolyte', head: true });
-  lines.push({ text: o.electrolysis ? (de ? 'H⁺ wandert durch die Membran zum Minuspol.' : 'H⁺ moves through the membrane to the negative pole.') : ionNote(o.id, o.lang) });
+  lines.push({ text: o.hideEq ? '?' : o.electrolysis ? (de ? 'H⁺ wandert durch die Membran zum Minuspol.' : 'H⁺ moves through the membrane to the negative pole.') : ionNote(o.id, o.lang) });
   if (o.gasOff)
     lines.push({
       text: de ? 'Gas abgestellt: Die Teilchen in der Zelle sind bald verbraucht, der Strom bricht ab.' : 'Gas turned off: the particles in the cell are soon used up and the current stops.',
@@ -162,6 +165,8 @@ export function drawEnergyView(g: CanvasRenderingContext2D, t: Theme, r: Box, o:
   const x1 = r.x + 24;
   const scale = (bottom - top) / eb.dH;
   const k = (v: number) => `${o.fmt(v, 1)}\u00a0kJ`;
+  /** Verdeckt: |ΔG|, T·|ΔS| und der größte Wirkungsgrad sind in den Aufgaben gesucht. */
+  const q = (s: string) => (o.hide ? '?' : s);
   // Säule 1: ΔH = ΔG + TΔS
   const hG = eb.dG * scale;
   g.fillStyle = withAlpha(rc.power, 0.55);
@@ -185,9 +190,9 @@ export function drawEnergyView(g: CanvasRenderingContext2D, t: Theme, r: Box, o:
     );
   };
   subText(g, `|ΔH| = ${k(eb.dH)}`, x1, top - 8, { size: sz, family: t.font, weight: 700, color: t.text, align: 'left' });
-  colLabel(`|ΔG| = ${k(eb.dG)}`, de ? 'höchstens elektrisch' : 'at most electrical', bottom - hG / 2, rc.power);
+  colLabel(`|ΔG| = ${q(k(eb.dG))}`, de ? 'höchstens elektrisch' : 'at most electrical', bottom - hG / 2, rc.power);
   const hS = bottom - hG - top;
-  colLabel(`T·|ΔS| = ${k(eb.TdS)}`, de ? 'Wärme, auch ideal' : 'heat, even ideally', top + hS / 2, rc.heat);
+  colLabel(`T·|ΔS| = ${q(k(eb.TdS))}`, de ? 'Wärme, auch ideal' : 'heat, even ideally', top + hS / 2, rc.heat);
   // Sankey: Eingang |ΔH| → elektrisch (U) und Wärme
   const sw = r.x + r.w - 20 - sx;
   if (sw < 120) return;
@@ -243,7 +248,7 @@ export function drawEnergyView(g: CanvasRenderingContext2D, t: Theme, r: Box, o:
   const hy = inside ? (cy + yEnd) / 2 - ((heatLines.length - 1) * (sz + 3)) / 2 : cy + sz / 2 + 2;
   for (const [i, line] of heatLines.entries())
     subText(g, line, inside ? cx + r0 + hH / 2 : cx + r0 - 6, hy + i * (sz + 3), { size: sz, family: t.font, weight: 700, color: t.text, align: inside ? 'center' : 'right', halo: t.bg, haloWidth: 3 });
-  subText(g, `max. ${pct(eb.etaMax)} = |ΔG|/|ΔH|`, sx, yIn - 14 - sz, { size: sz - 1, family: t.font, weight: 600, color: t.muted, align: 'left' });
+  subText(g, `max. ${q(pct(eb.etaMax))} = |ΔG|/|ΔH|`, sx, yIn - 14 - sz, { size: sz - 1, family: t.font, weight: 600, color: t.muted, align: 'left' });
 }
 
 /** Kleines Feld mit einem Wert, das oben rechts über einem Diagramm liegt. */

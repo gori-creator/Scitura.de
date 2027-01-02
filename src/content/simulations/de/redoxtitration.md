@@ -172,7 +172,7 @@ Jedes zugetropfte Iodmolekül wird von Ascorbinsäure sofort zu farblosem Iodid 
 
 ### Aufgabe 7: Potenzial am Äquivalenzpunkt (erhöhtes Niveau)
 
-Berechne das Potenzial am Äquivalenzpunkt für Eisen mit Cer(IV) (E° = 1,44 V) und mit Permanganat (E° = 1,51 V) bei pH 0. Wie ändert sich der Wert bei Permanganat, wenn der pH-Wert auf 1 steigt? [Aufgabe laden](?mode=kurve&lvl=adv&ks=fe-mno4&v=20&num=0)
+Berechne das Potenzial am Äquivalenzpunkt für Eisen mit Cer(IV) (E° = 1,44 V) und mit Permanganat (E° = 1,51 V) bei pH 0. Wie ändert sich der Wert bei Permanganat, wenn der pH-Wert auf 1 steigt? [Aufgabe laden](?mode=kurve&lvl=adv&ks=fe-mno4&v=10&num=0)
 
 <details>
 <summary>Lösung anzeigen</summary>

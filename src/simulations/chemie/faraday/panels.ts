@@ -172,7 +172,7 @@ export function law1Lines(pc: PanelContext, p: Product, slope: number | null, nP
 /* Zweites Gesetz                                                      */
 /* ------------------------------------------------------------------ */
 
-export function law2Lines(pc: PanelContext, res: readonly SeriesResult[], Q: number, hideResult: boolean): PanelLine[] {
+export function law2Lines(pc: PanelContext, res: readonly SeriesResult[], Q: number, hideResult: boolean, hideTask = false): PanelLine[] {
   const de = pc.lang === 'de';
   const L = pc.lang;
   const lines: PanelLine[] = [];
@@ -190,6 +190,7 @@ export function law2Lines(pc: PanelContext, res: readonly SeriesResult[], Q: num
       ? 'Gleiche Ladung: Stoffmengen im Verhältnis 1/z, n · z überall gleich, Massen im Verhältnis M/z.'
       : 'Same charge: amounts in the ratio 1/z, n · z the same everywhere, masses in the ratio M/z.',
     bold: true,
+    hidden: hideTask,
   });
   return lines;
 }
@@ -206,15 +207,15 @@ export interface CalcResult {
   n: number;
 }
 
-/** Rechenweg Schritt für Schritt. */
-export function calcLines(pc: PanelContext, unknown: Unknown, x: CalcInput, r: CalcResult, hideResult: boolean): PanelLine[] {
+/** Rechenweg Schritt für Schritt; `hideTask`: Aufgabenmodus, Teilgleichung und z bleiben verdeckt. */
+export function calcLines(pc: PanelContext, unknown: Unknown, x: CalcInput, r: CalcResult, hideResult: boolean, hideTask = false): PanelLine[] {
   const de = pc.lang === 'de';
   const L = pc.lang;
   const p = x.p;
   const perMol = p.gas ? `V_m = ${num(gasMolarVolume(), L, 2)} L/mol` : `M = ${num(p.M, L, 2)} g/mol`;
   const eff = x.efficiency < 0.9995 ? ` · η` : '';
   const lines: PanelLine[] = [];
-  lines.push({ label: de ? 'Reaktion' : 'Reaction', text: `${p.equation} (z = ${p.z}; ${perMol})` });
+  lines.push({ label: de ? 'Reaktion' : 'Reaction', text: hideTask ? `? (z = ?; ${perMol})` : `${p.equation} (z = ${p.z}; ${perMol})` });
   if (unknown === 'amount') {
     lines.push({ label: de ? 'Gegeben' : 'Given', text: `I = ${sig(x.I, L)} A, t = ${timeText(x.t, L)}${x.efficiency < 0.9995 ? `, η = ${num(x.efficiency * 100, L, 0)} %` : ''}` });
     lines.push({ label: de ? '1. Ladung' : '1. Charge', text: `Q = I · t = ${sig(r.Q, L, 4)} C` });
@@ -263,7 +264,7 @@ export function platingLines(pc: PanelContext, p: Product, area: number, thickne
 /* Technik                                                             */
 /* ------------------------------------------------------------------ */
 
-export function techLines(pc: PanelContext, proc: Process, U: number, efficiency: number, hideResult: boolean): PanelLine[] {
+export function techLines(pc: PanelContext, proc: Process, U: number, efficiency: number, hideResult: boolean, hideTask = false): PanelLine[] {
   const de = pc.lang === 'de';
   const L = pc.lang;
   const p = product(proc.product);
@@ -310,6 +311,7 @@ export function techLines(pc: PanelContext, proc: Process, U: number, efficiency
       label: de ? 'Recycling' : 'Recycling',
       text: de ? 'Umschmelzen braucht nur etwa 5 % dieser Energie – deshalb lohnt sich Aluminium-Recycling besonders.' : 'Remelting needs only about 5 % of this energy – which is why recycling aluminium pays off so well.',
       color: pc.theme.muted,
+      hidden: hideTask,
     });
   }
   return lines;

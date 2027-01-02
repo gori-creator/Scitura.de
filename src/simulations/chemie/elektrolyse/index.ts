@@ -595,7 +595,7 @@ export default defineSimulation({
       if (pred) drawPrediction(g, t, b.top);
       else if (p.lens) {
         const e = currentElectrolyte();
-        drawElectrolysisLens(g, b.top, { theme: t, lang, pal: palette, cation: e.cation.text, anion: e.anion.text, atCathode: res.atCathode, atAnode: res.atAnode, flow: disconnected ? 0 : Math.min(1, I / 0.6), time, hideProducts: false, progress: charge > 0 ? Math.max(0.2, Math.min(1, charge / Q_VISIBLE)) : 0 });
+        drawElectrolysisLens(g, b.top, { theme: t, lang, pal: palette, cation: e.cation.text, anion: e.anion.text, atCathode: res.atCathode, atAnode: res.atAnode, flow: disconnected ? 0 : Math.min(1, I / 0.6), time, hideProducts: false, hideNote: ctx.isHiddenByTask('prod'), progress: charge > 0 ? Math.max(0.2, Math.min(1, charge / Q_VISIBLE)) : 0 });
       }
       const lines = experimentLines(panelContext(t), currentElectrolyte(), res, pH(), { U: supplyVoltage(), I, Q: charge, running: ctx.clock.playing, disconnected }, pred || ctx.isHidden('prod'), ctx.isHidden('amount'));
       const fb = predictionFeedback(t, res);
@@ -691,7 +691,7 @@ export default defineSimulation({
         drawGasTest(g, { x, y: hl.top - hl.tube * 1.1, minLabelY: b.scene.y + 16, size: hl.tube * 2.2, kind: test.kind, progress: enough ? prog : 1, theme: t, pal: palette, text });
         if (prog >= 1 && time - test.start > 4) test = null;
       }
-      card(g, t, { x: b.top.x, y: b.top.y, w: b.top.w, h: b.card.y + b.card.h - b.top.y }, de ? 'Wasserzerlegung (Hofmann-Apparat)' : 'Splitting water (Hofmann apparatus)', waterLines(panelContext(t), e, res, vH2, vO2, I, ctx.isHidden('amount')));
+      card(g, t, { x: b.top.x, y: b.top.y, w: b.top.w, h: b.card.y + b.card.h - b.top.y }, de ? 'Wasserzerlegung (Hofmann-Apparat)' : 'Splitting water (Hofmann apparatus)', waterLines(panelContext(t), e, res, vH2, vO2, I, ctx.isHidden('amount'), ctx.isHiddenByTask('prod')));
     }
 
     /* -------------------------------------------------------------- */
@@ -746,7 +746,7 @@ export default defineSimulation({
           ...(!ctx.isHidden('Urev') ? [{ value: res.Urev, color: t.muted, dash: [3, 3], label: de ? 'Gegenspannung' : 'Back voltage' }] : []),
         ],
       });
-      card(g, t, b.card, de ? 'Zersetzungsspannung' : 'Decomposition voltage', curveLines(panelContext(t), res, pH(), fit, hideFit));
+      card(g, t, b.card, de ? 'Zersetzungsspannung' : 'Decomposition voltage', curveLines(panelContext(t), res, pH(), fit, hideFit, ctx.isHiddenByTask('Uz')));
     }
 
     /* -------------------------------------------------------------- */
@@ -794,10 +794,10 @@ export default defineSimulation({
       // Beschriftung neben den Platten (die Kabel kommen von oben links)
       poleName(g, t, de ? '+ Rohkupfer' : '+ crude copper', k.anodeX - 10, k.plateTop + 16, roles.ox, -1);
       poleName(g, t, de ? '− Reinkupfer' : '− pure copper', k.cathodeX + 10, k.plateTop + 16, roles.red, 1, b.scene.x + b.scene.w - 4);
-      if (slimeMass > 0) deviceName(g, t, de ? 'Anodenschlamm' : 'Anode slime', k.anodeX, Math.min(k.y + k.h + 14, places.base + 32));
+      if (slimeMass > 0 && !ctx.isHiddenByTask('prod')) deviceName(g, t, de ? 'Anodenschlamm' : 'Anode slime', k.anodeX, Math.min(k.y + k.h + 14, places.base + 32));
       const Ecu = REFINE_METALS.find((m) => m.key === 'cu')!.E0;
       drawRefineLadder(g, b.top, { theme: t, lang, metals: REFINE_METALS, Eanode: Ecu + REFINE_SHIFT, Ecathode: Ecu - REFINE_SHIFT, hide: ctx.isHidden('prod') });
-      card(g, t, b.card, de ? 'Kupferraffination' : 'Copper refining', refineLines(panelContext(t), raw, refine, ctx.isHidden('amount')));
+      card(g, t, b.card, de ? 'Kupferraffination' : 'Copper refining', refineLines(panelContext(t), raw, refine, ctx.isHidden('amount'), ctx.isHiddenByTask('prod')));
     }
 
     /* -------------------------------------------------------------- */

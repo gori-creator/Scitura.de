@@ -168,8 +168,8 @@ export function drawLadderScene(g: CanvasRenderingContext2D, o: LadderSceneOptio
   // Rollen oben und unten
   const roleTop = de ? 'nur Oxidationsmittel' : 'oxidising agent only';
   const roleBottom = de ? 'nur Reduktionsmittel' : 'reducing agent only';
-  subText(g, roleTop, main.x + main.w - 14, main.y + 40, { size: 11, family: t.font, weight: 600, color: rc.ox, align: 'right' });
-  subText(g, roleBottom, main.x + main.w - 14, main.y + main.h - 8, { size: 11, family: t.font, weight: 600, color: rc.red, align: 'right' });
+  if (!o.hide) subText(g, roleTop, main.x + main.w - 14, main.y + 40, { size: 11, family: t.font, weight: 600, color: rc.ox, align: 'right' });
+  if (!o.hide) subText(g, roleBottom, main.x + main.w - 14, main.y + main.h - 8, { size: 11, family: t.font, weight: 600, color: rc.red, align: 'right' });
 
   drawLadderSide(g, o, side, from, to);
   return hits;
@@ -253,8 +253,9 @@ function drawLadderSide(g: CanvasRenderingContext2D, o: LadderSceneOptions, side
   const role = levelRole(l, from);
   lines.push({ text: de ? 'Rolle der Ausgangsstufe' : 'Role of the starting level', head: true });
   lines.push({
-    text:
-      role === 'oxidant'
+    text: o.hide
+      ? '?'
+      : role === 'oxidant'
         ? de
           ? 'Höchste Stufe: Das Teilchen kann nur noch Elektronen aufnehmen – nur Oxidationsmittel.'
           : 'Highest level: the particle can only take up electrons – oxidising agent only.'

@@ -474,15 +474,18 @@ export default defineSimulation({
       if (woolOn()) {
         drawWoolTube(g, { box: main, theme: t, lang, days, hide, fmt });
         const rust = rustFromIron(1);
+        const hideTask = ctx.isHiddenByTask('eq');
         const lines: CardLine[] = [
           { text: de ? 'Gesamtreaktion' : 'Overall reaction', head: true },
-          { text: equationText(parseEquation(OXYGEN_CORROSION.overall)), bold: true },
+          { text: hideTask ? '?' : equationText(parseEquation(OXYGEN_CORROSION.overall)), bold: true },
           { text: de ? 'Für 1 g Eisen' : 'For 1 g of iron', head: true },
-          { text: de ? `${fmt(rust.oxygenL * 1000, 0)} mL Sauerstoff, das sind ${fmt(rust.airL, 2)} L Luft` : `${fmt(rust.oxygenL * 1000, 0)} mL of oxygen, that is ${fmt(rust.airL, 2)} L of air` },
-          { text: de ? `${fmt(rust.rust, 2)} g Rost, ${fmt(rust.volumeRatio, 1)}-faches Volumen` : `${fmt(rust.rust, 2)} g of rust, ${fmt(rust.volumeRatio, 1)} times the volume` },
+          { text: hide ? '?' : de ? `${fmt(rust.oxygenL * 1000, 0)} mL Sauerstoff, das sind ${fmt(rust.airL, 2)} L Luft` : `${fmt(rust.oxygenL * 1000, 0)} mL of oxygen, that is ${fmt(rust.airL, 2)} L of air` },
+          { text: hide ? '?' : de ? `${fmt(rust.rust, 2)} g Rost, ${fmt(rust.volumeRatio, 1)}-faches Volumen` : `${fmt(rust.rust, 2)} g of rust, ${fmt(rust.volumeRatio, 1)} times the volume` },
           { text: de ? 'Beobachtung' : 'Observation', head: true },
           {
-            text: de
+            text: hideTask
+              ? '?'
+              : de
               ? 'Die Eisenwolle wird braun, das Wasser steigt. Es hört bei etwa einem Fünftel auf: Dann ist der Sauerstoff verbraucht, Stickstoff bleibt übrig.'
               : 'The iron wool turns brown and the water rises. It stops at about one fifth: then the oxygen is used up and nitrogen is left.',
           },
@@ -538,7 +541,9 @@ export default defineSimulation({
       // Gleichungen mit aktuellem Schritt
       const step = dropStep(env, s);
       const R = env === 'acid' ? ACID_CORROSION : OXYGEN_CORROSION;
-      const eq = (x: string) => equationText(parseEquation(x));
+      // Aufgabenmodus: Die Teilgleichungen sind gesucht.
+      const hideEq = ctx.isHiddenByTask('eq');
+      const eq = (x: string) => (hideEq ? '?' : equationText(parseEquation(x)));
       const rows: { head: string; text: string; color: string }[] =
         env === 'acid'
           ? [
@@ -547,7 +552,7 @@ export default defineSimulation({
               { head: de ? 'Gesamt' : 'overall', text: eq(R.overall), color: t.text },
             ]
           : [
-              { head: de ? '1  Oxidation (Anode)' : '1  oxidation (anode)', text: `${eq(R.anode)}  | ·2`, color: rc.ox },
+              { head: de ? '1  Oxidation (Anode)' : '1  oxidation (anode)', text: hideEq ? '?' : `${eq(R.anode)}  | ·2`, color: rc.ox },
               { head: de ? '2  Reduktion (Kathode)' : '2  reduction (cathode)', text: eq(R.cathode), color: rc.red },
               { head: de ? '3  Fällung' : '3  precipitation', text: eq(R.follow[0]!), color: t.text },
               { head: de ? '4  Oxidation an der Luft' : '4  oxidation by air', text: eq(R.follow[1]!), color: t.text },
@@ -599,7 +604,8 @@ export default defineSimulation({
         const anodeHidden = ctx.isHidden('anode');
         lines.push({ text: de ? 'Anode (löst sich)' : 'Anode (dissolves)', head: true });
         lines.push({ text: anodeHidden ? '?' : dissolveEquation(st.anode.id), color: rc.ox });
-        lines.push({ text: de ? `Kathode: ${st.cathode.name.de}` : `Cathode: ${st.cathode.name.en}`, head: true });
+        const cathode = anodeHidden ? '?' : st.cathode.name[lang];
+        lines.push({ text: de ? `Kathode: ${cathode}` : `Cathode: ${cathode}`, head: true });
         lines.push({ text: equationText(parseEquation(OXYGEN_CORROSION.cathode)), color: rc.red });
         if (!hide) {
           lines.push({ text: de ? 'Strom und Abtrag (Modell)' : 'Current and loss (model)', head: true });
@@ -613,7 +619,7 @@ export default defineSimulation({
             });
           }
         }
-        if (st.passiveAnode)
+        if (st.passiveAnode && !ctx.isHiddenByTask('eq'))
           lines.push({
             text: de
               ? 'Sonst schützt Aluminium seine Oxidschicht; in Salzwasser mit Kupfer wird es angegriffen.'
@@ -681,7 +687,7 @@ export default defineSimulation({
       if (st.energyPerYear > 0 && !ctx.isHidden('I')) extra.push(de ? `Energie: ${fmt(st.energyPerYear, 1)} kWh pro Jahr` : `Energy: ${fmt(st.energyPerYear, 1)} kWh per year`);
       if (st.invalid) extra.push(de ? 'Nur im Wasser oder im Boden möglich.' : 'Only possible in water or in the ground.');
       const key = EXAMPLE_IMAGE[id];
-      drawExampleCard(g, { box: cardBox, theme: t, lang, id, img: key ? img(key) : null, extra });
+      drawExampleCard(g, { box: cardBox, theme: t, lang, id, img: key ? img(key) : null, extra, hideHow: ctx.isHiddenByTask('anode') });
     }
 
     function renderAnode(g: CanvasRenderingContext2D, W: number, H: number, narrow: boolean) {

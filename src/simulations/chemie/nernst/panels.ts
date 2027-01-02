@@ -365,7 +365,7 @@ export function kspLines(pc: PanelContext, salt: SaltOption, cSilver: number, cA
   const k = slopeText(pc.T, lang);
   const lines: PanelLine[] = [];
   lines.push({ label: de ? 'Gemessen' : 'Measured', text: `U = ${plainVolt(Umeter, lang, 3)}`, bold: true, hidden: hide });
-  lines.push({ label: de ? '1. Silberionen rechts' : '1. Silver ions on the right', text: `U = ${k} · lg (c${de ? '(links)' : '(left)'}/c${de ? '(rechts)' : '(right)'})` });
+  lines.push({ label: de ? '1. Silberionen links' : '1. Silver ions on the left', text: `U = ${k} · lg (c${de ? '(rechts)' : '(right)'}/c${de ? '(links)' : '(left)'})` });
   lines.push({ text: `c(Ag⁺) = ${formatSci(cSilver, lang, 2)} mol/L · 10^(−U/${k}) = ${concText(back.cAg, lang)}`, hidden: hide });
   lines.push({ label: de ? '2. Löslichkeitsprodukt' : '2. Solubility product', text: `K_L = c(Ag⁺) · c(${salt.anion.text}) = ${formatSci(back.cAg, lang, 2)} · ${formatSci(cAnion, lang, 2)} = ${formatSci(back.Ksp, lang, 2)} mol²/L²`, bold: true, hidden: hide });
   lines.push({ label: de ? 'Tabellenwert' : 'Table value', text: `K_L(${salt.formula}) = ${formatSci(salt.Ksp, lang, 2)} mol²/L²`, hidden: hide });

@@ -206,7 +206,7 @@ export function drawPackView(g: CanvasRenderingContext2D, o: PackViewOptions): v
   // Rechenweg
   const f = o.fmt;
   const lines: CardLine[] = [
-    { label: de ? 'Eine Zelle' : 'One cell', text: `${f(b.nominal, 2)} V · ${f(b.capacity, b.capacity < 10 ? 1 : 0)} Ah · ${f(b.nominal * b.capacity, 2)} Wh` },
+    { label: de ? 'Eine Zelle' : 'One cell', text: `${f(b.nominal, 2)} V · ${f(b.capacity, b.capacity < 10 ? 1 : 0)} Ah${o.hide ? '' : ` · ${f(b.nominal * b.capacity, 2)} Wh`}` },
     { label: de ? 'Spannung (Reihe)' : 'Voltage (series)', text: `U = ${ns} · ${f(b.nominal, 2)} V = ${f(p.voltage, 2)} V`, hidden: o.hide, color: rc.ox, bold: true },
     { label: de ? 'Kapazität (parallel)' : 'Capacity (parallel)', text: `Q = ${np} · ${f(b.capacity, 1)} Ah = ${f(p.capacity, 1)} Ah`, hidden: o.hide, color: rc.red, bold: true },
     { label: de ? 'Energie' : 'Energy', text: `W = U · Q = ${f(p.voltage, 2)} V · ${f(p.capacity, 1)} Ah = ${f(p.energy, p.energy < 100 ? 1 : 0)} Wh`, hidden: o.hide, bold: true },

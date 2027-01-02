@@ -299,6 +299,8 @@ export default defineSimulation({
 
     /** Ohne Salzbrücke: Wie wenig Ladung reicht, bis die Gegenspannung die Zellspannung erreicht (Kugel mit r = 5 cm). */
     const noBridgeText = (): string => {
+      // Im Aufgabenmodus ist die Erklärung die Lösung
+      if (ctx.isHiddenByTask('poles')) return de ? 'Ohne Salzbrücke fließt kein Strom. Warum?' : 'No current flows without the salt bridge. Why?';
       const U = voltageAt(cell, run.ne);
       const n = sci(chargeWithoutBridge(U), lang, 1);
       return de
@@ -716,6 +718,7 @@ export default defineSimulation({
             bridge: p.bridge,
             stopReason: flowing() ? null : !p.bridge ? noBridgeText() : stopReason(),
             showCounters: true,
+            showRoles: !rolesHidden(),
           });
           keyTargets();
           return;

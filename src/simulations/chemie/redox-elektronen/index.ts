@@ -186,9 +186,9 @@ export default defineSimulation({
             ? L('Zwei Reaktionen desselben Metalls: Ist beides eine Oxidation?', 'Two reactions of the same metal: are both oxidations?')
             : L('Gib die Zahl bzw. die Nummer der richtigen Antwort ein.', 'Enter the number or the number of the right answer.'),
   readouts: [
-    { key: 'ox', label: L('Oxidation', 'Oxidation') },
-    { key: 'red', label: L('Reduktion', 'Reduction') },
-    { key: 'ges', label: L('Redoxreaktion', 'Redox reaction') },
+    { key: 'ox', label: L('Oxidation', 'Oxidation'), spoiler: true },
+    { key: 'red', label: L('Reduktion', 'Reduction'), spoiler: true },
+    { key: 'ges', label: L('Redoxreaktion', 'Redox reaction'), spoiler: true },
     { key: 'eu', label: L('Elektronen übertragen', 'Electrons transferred') },
     { key: 'bil', label: L('abgegeben / aufgenommen', 'given off / taken up') },
     { key: 'zeit', label: L('Zeit', 'Time') },
@@ -561,18 +561,18 @@ export default defineSimulation({
       y = eqRow(x, y, w, {
         tag: tx('Oxidation', 'Oxidation'),
         color: ro.ox,
-        eq: eqText(halfOx(re)),
-        factor: f.fo > 1 ? f.fo : null,
-        note: tx(`Elektronenabgabe · ${mn} ist das Reduktionsmittel (Elektronendonator)`, `Loss of electrons · ${mn} is the reducing agent (electron donor)`),
+        eq: ctx.isHidden('ox') ? '?' : eqText(halfOx(re)),
+        factor: f.fo > 1 && !ctx.isHidden('ox') ? f.fo : null,
+        note: ctx.isHidden('ox') ? undefined : tx(`Elektronenabgabe · ${mn} ist das Reduktionsmittel (Elektronendonator)`, `Loss of electrons · ${mn} is the reducing agent (electron donor)`),
         size,
         tagW,
       });
       y = eqRow(x, y, w, {
         tag: tx('Reduktion', 'Reduction'),
         color: ro.red,
-        eq: eqText(halfRed(re)),
-        factor: f.fr > 1 ? f.fr : null,
-        note: tx(`Elektronenaufnahme · ${nn} ist das Oxidationsmittel (Elektronenakzeptor)`, `Gain of electrons · ${nn} is the oxidising agent (electron acceptor)`),
+        eq: ctx.isHidden('red') ? '?' : eqText(halfRed(re)),
+        factor: f.fr > 1 && !ctx.isHidden('red') ? f.fr : null,
+        note: ctx.isHidden('red') ? undefined : tx(`Elektronenaufnahme · ${nn} ist das Oxidationsmittel (Elektronenakzeptor)`, `Gain of electrons · ${nn} is the oxidising agent (electron acceptor)`),
         size,
         tagW,
       });
@@ -587,8 +587,10 @@ export default defineSimulation({
       eqRow(x, y + 6, w, {
         tag: tx('Redoxreaktion', 'Redox reaction'),
         color: mixColor(t.text, t.bg, 0.3),
-        eq: eqText(totalEq(re)),
-        note: active
+        eq: ctx.isHidden('ges') ? '?' : eqText(totalEq(re)),
+        note: ctx.isHidden('ges')
+          ? undefined
+          : active
           ? tx(
               `${f.n} Elektron${f.n > 1 ? 'en' : ''} abgegeben = ${f.n} aufgenommen: Oxidation und Reduktion laufen gleichzeitig ab.`,
               `${f.n} electron${f.n > 1 ? 's' : ''} given off = ${f.n} taken up: oxidation and reduction happen at the same time.`,
@@ -865,13 +867,13 @@ export default defineSimulation({
         const eq = totalEqWith(re, p.fo, p.fr);
         title = tx('Ausgeglichen', 'Balanced');
         accent = t.series[2]!;
-        lines.push({ text: eq ? eqText(eq) : '', bold: true });
+        lines.push({ text: ctx.isHidden('ges') ? '?' : eq ? eqText(eq) : '', bold: true });
         lines.push({ text: tx(`${bal.given} Elektronen abgegeben = ${bal.taken} aufgenommen`, `${bal.given} electrons given off = ${bal.taken} taken up`) });
         if (!bal.smallest)
           lines.push({
             text: tx(
-              `Stimmt, lässt sich aber kürzen: kleinste Faktoren ${f.fo} und ${f.fr} → ${eqText(totalEq(re))}`,
-              `Correct, but can be reduced: smallest factors ${f.fo} and ${f.fr} → ${eqText(totalEq(re))}`,
+              `Stimmt, lässt sich aber kürzen: kleinste Faktoren ${f.fo} und ${f.fr}${ctx.isHidden('ges') ? '' : ` → ${eqText(totalEq(re))}`}`,
+              `Correct, but can be reduced: smallest factors ${f.fo} and ${f.fr}${ctx.isHidden('ges') ? '' : ` → ${eqText(totalEq(re))}`}`,
             ),
             color: t.muted,
           });
@@ -975,7 +977,7 @@ export default defineSimulation({
       label(`t = ${ctx.fmt.fixed(minutes, 0)} min`, beakR.x + 10, ty + 2, { size: 11.5 });
       const bh = Math.min(beakR.h - (narrow ? 84 : 70), beakR.w * (narrow ? 1.2 : 1.05));
       // breit: Beobachtung (Stoffebene) im freien Platz über dem Becherglas
-      if (!narrow) {
+      if (!narrow && !ctx.isHidden('ges')) {
         const room = Math.floor((beakR.y + beakR.h - 26 - bh * 1.18 - (ty + 22)) / 15);
         if (room >= 2) wrap(x.observation[lang()], beakR.x + 10, ty + 26, beakR.w - 20, { size: 11.5, color: t.text, maxLines: Math.min(8, room) });
       }
@@ -1018,7 +1020,9 @@ export default defineSimulation({
       label(narrow ? tx('Ausschnitt', 'Close-up') : tx('Ausschnitt der Oberfläche', 'Close-up of the surface'), zoomR.x + 4, zoomR.y + 16, { color: t.text, size: 12.5, weight: 700 });
       drawZoom(zr, id, minutes);
       const z = zoomAt(x, minutes);
-      const zl = x.reacts
+      const zl = ctx.isHidden('ges')
+        ? ''
+        : x.reacts
         ? narrow
           ? tx(`${z.done} von ${ZOOM_EVENTS} Cu²⁺ abgeschieden`, `${z.done} of ${ZOOM_EVENTS} Cu²⁺ deposited`)
           : tx(
@@ -1034,7 +1038,9 @@ export default defineSimulation({
       let y = cardR.y + 22;
       const w = cardR.w - 2 * pad;
       const size = narrow ? 13 : 13.5;
-      if (eqs && !narrow) {
+      if (ctx.isHidden('ges')) {
+        y = wrap(tx('Gleichungen: erst selbst aufstellen, dann aufdecken.', 'Equations: write them yourself first, then reveal them.'), cardR.x + pad, y, w, { size: 12.5, color: t.muted });
+      } else if (eqs && !narrow) {
         const cw = (w - 16) / 2;
         const x2 = cardR.x + pad + cw + 16;
         let y1 = eqRow(cardR.x + pad, y, cw, {
@@ -1080,7 +1086,7 @@ export default defineSimulation({
       }
       // schmal: Beobachtung in der Karte, so viele Zeilen, wie passen
       const room = Math.floor((cardR.y + cardR.h - y - 16) / 15);
-      if (narrow && room >= 1) wrap(x.observation[lang()], cardR.x + pad, y + 10, w, { size: 11.5, color: t.text, maxLines: Math.min(6, room) });
+      if (narrow && room >= 1 && !ctx.isHidden('ges')) wrap(x.observation[lang()], cardR.x + pad, y + 10, w, { size: 11.5, color: t.text, maxLines: Math.min(6, room) });
     }
 
     /* -------------------------------------------------------------- */
@@ -1116,6 +1122,7 @@ export default defineSimulation({
           [tx('Red.', 'Red.'), ro.red, eqText(halfRed(re))],
           [tx('Gesamt', 'Total'), mixColor(t.text, t.bg, 0.3), eqText(totalEq(re))],
         ];
+        if (ctx.isHidden('ox')) return;
         for (const [tag, col, eq] of eqs) y = eqRow(x, y, w, { tag, color: col, eq, size, tagW: 52 }) - (narrow ? 3 : 4);
         // alter und erweiterter Begriff
         y += 4;
@@ -1145,6 +1152,7 @@ export default defineSimulation({
       const b: Rect = { x: 8, y: H - bannerH - 8, w: W - 16, h: bannerH };
       const a = REACTIONS[pair[0]];
       const c = REACTIONS[pair[1]];
+      if (ctx.isHidden('ox')) return;
       const same = a.a === c.a;
       drawCard(surface.g, b, t, ro.ox);
       const msg = same
@@ -1304,6 +1312,7 @@ export default defineSimulation({
       const m = mode();
       if (m === 'reaktion') {
         const re = rx();
+        if (ctx.isHidden('ges')) return `${re.name[lang()]}. ${stageName(prog)[lang()]}.`;
         return `${re.name[lang()]}: ${eqText(totalEq(re))}. ${tx('Oxidation', 'Oxidation')}: ${eqText(halfOx(re))}. ${tx('Reduktion', 'Reduction')}: ${eqText(halfRed(re))}. ${stageName(prog)[lang()]}.`;
       }
       if (m === 'ausgleich') {
@@ -1316,10 +1325,11 @@ export default defineSimulation({
       }
       if (m === 'loesung') {
         const x = SALTS[p.sl as SaltId];
-        return `${x.name[lang()]}, ${ctx.fmt.fixed(minutes, 0)} min. ${x.observation[lang()]}`;
+        return `${x.name[lang()]}, ${ctx.fmt.fixed(minutes, 0)} min.${ctx.isHidden('ges') ? '' : ` ${x.observation[lang()]}`}`;
       }
       if (m === 'vergleich') {
         const [a, b] = PAIRS[p.vp as PairId];
+        if (ctx.isHidden('ox')) return `${REACTIONS[a].name[lang()]}; ${REACTIONS[b].name[lang()]}.`;
         return `${eqText(totalEq(REACTIONS[a]))}; ${eqText(totalEq(REACTIONS[b]))}. ${tx('Beides ist eine Oxidation des Metalls.', 'Both are oxidations of the metal.')}`;
       }
       return task.text[lang()];

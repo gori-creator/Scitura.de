@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { aqueousColor, drawBeaker, drawDigitalBalance, mixColor, redoxRoleColors } from '../../../sim-core/chem';
-import { bench, card, cardTitle, plate, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
+import { HIDDEN_NOTE, bench, card, cardTitle, plate, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
 import { AL_DELAY, hash, METAL, reacts, saltBalance, saltEquations, saltProgress, SALT_T_MAX, type MetalId } from './model';
 import { atom, atomCol, cap, electron, equations, facts, ion, ladder, nameOf, tx, zoomCircle } from './parts';
 
@@ -170,7 +170,7 @@ function drawStage(v: View, r: Rect, s: BlechView): void {
     const bw = Math.min(150, r.x + r.w - (cx + bh * 0.39) - 22);
     if (bw > 70) {
       const bx = r.x + r.w - 12 - bw;
-      const bal = drawDigitalBalance(g, { x: bx, y: bottom - bw * 0.5, w: bw, h: bw * 0.5, theme: v.th, value: `${v.fmt.fixed(b.plate, 3)} g` });
+      const bal = drawDigitalBalance(g, { x: bx, y: bottom - bw * 0.5, w: bw, h: bw * 0.5, theme: v.th, value: v.hide ? '? g' : `${v.fmt.fixed(b.plate, 3)} g` });
       // kleines Blech auf der Waage
       g.save();
       g.fillStyle = atomCol(v, s.m);
@@ -267,6 +267,10 @@ function drawSymbols(v: View, r: Rect, s: BlechView): void {
   const ok = reacts(s.m, s.n);
   const M = METAL[s.m];
   const N = METAL[s.n];
+  if (v.hide) {
+    paragraph(v, loc(v, HIDDEN_NOTE), x0, y, w, { size: 13, color: v.th.muted });
+    return;
+  }
   if (!ok) {
     paragraph(
       v,

@@ -299,7 +299,7 @@ export function predictionFeedback(pred: 'yes' | 'no', reacts: boolean, lang: La
         ? 'Nicht ganz: Es reagiert. Die oxidierte Form oben links reagiert mit der reduzierten Form unten rechts.'
         : 'Not quite: it reacts. The oxidised form upper left reacts with the reduced form lower right.'
       : de
-        ? 'Nicht ganz: Es reagiert nicht. Das Oxidationsmittel steht in der Reihe tiefer als das Paar des Metalls.'
+        ? 'Nicht ganz: Es reagiert nicht. Das Oxidationsmittel steht in der Reihe tiefer als das Paar des Reduktionsmittels.'
         : 'Not quite: no reaction. The oxidising agent is lower in the series than the couple of the reducing agent.',
   };
 }

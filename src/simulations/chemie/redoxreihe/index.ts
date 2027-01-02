@@ -356,6 +356,7 @@ export default defineSimulation({
           image: (key) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null,
           time,
           still: still(),
+          hide: ctx.isHidden('key'),
           dpr: surfaceEl.dpr * k,
         };
         switch (p.mode as Mode) {

@@ -607,7 +607,7 @@ export default defineSimulation({
         from: { x: c.plusZone.x + c.plusZone.w / 2, y: c.plusZone.y + c.plusZone.h / 2 },
       });
       if (note) banner(g, t, sceneBox, note.text, note.color);
-      drawReactionCard(g, t, panel, { id, dir, lang, hideRoles: hideRoles(), ox: p.ox || isAdv(p), part: highlight });
+      drawReactionCard(g, t, panel, { id, dir, lang, hideRoles: hideRoles(), hideEq: ctx.isHiddenByTask('eq'), ox: p.ox || isAdv(p), part: highlight });
     }
 
     function renderEntladen(g: CanvasRenderingContext2D, t: ChemTheme, W: number, H: number, narrow: boolean) {
@@ -702,7 +702,7 @@ export default defineSimulation({
           charger: { text: de ? 'Fehler' : 'Error', led: 'warn', image: ctx.images.get('charger') },
         });
         banner(g, t, sceneBox, warn, t.series[1]!);
-        drawReactionCard(g, t, panel, { id, dir: 'charge', lang, hideRoles: hideRoles(), ox: isAdv(p), part: null });
+        drawReactionCard(g, t, panel, { id, dir: 'charge', lang, hideRoles: hideRoles(), hideEq: ctx.isHiddenByTask('eq'), ox: isAdv(p), part: null });
         return;
       }
       const s = chgState;
@@ -734,7 +734,7 @@ export default defineSimulation({
       });
       if (s.phase === 'gas') banner(g, t, sceneBox, gasText, t.series[1]!);
       const top = narrow ? 0 : Math.min(130, panel.h * 0.27);
-      if (top > 0) drawReactionCard(g, t, { x: panel.x, y: panel.y, w: panel.w, h: top }, { id, dir: 'charge', lang, hideRoles: hideRoles(), ox: false, part: null, compact: true });
+      if (top > 0) drawReactionCard(g, t, { x: panel.x, y: panel.y, w: panel.w, h: top }, { id, dir: 'charge', lang, hideRoles: hideRoles(), hideEq: ctx.isHiddenByTask('eq'), ox: false, part: null, compact: true });
       drawChargeChart(
         g,
         t,

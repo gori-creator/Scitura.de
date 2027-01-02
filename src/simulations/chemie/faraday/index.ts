@@ -718,7 +718,7 @@ export default defineSimulation({
         buttons = drawButtonRow(g, t, cardBox.x + 14, cardBox.y + h + 10, cardBox.w - 28, metals.map((k) => ({ id: `pred:${k}`, label: product(k).name[lang] })), null, t.series[3]!);
         return;
       }
-      const lines = law2Lines(panelContext(t), res, p.Qs, ctx.isHidden('amount'));
+      const lines = law2Lines(panelContext(t), res, p.Qs, ctx.isHidden('amount'), ctx.isHiddenByTask('amount'));
       if (p.ask && p.pred !== 'none') {
         const metals = res.filter((r) => !r.p.gas);
         const best = metals.reduce((a, r) => (r.amount > a.amount ? r : a), metals[0]!);
@@ -817,7 +817,7 @@ export default defineSimulation({
       const chain = chainSteps(hide);
       drawChain(g, b.top, { theme: t, steps: chain.steps, ops: chain.ops, backward: chain.backward, accent: t.series[3]! });
       const title = p.unk === 'amount' ? (q.gas ? (de ? `Wie viel ${q.formula} (Volumen)?` : `How much ${q.formula} (volume)?`) : de ? `Wie viel ${q.formula} (Masse)?` : `How much ${q.formula} (mass)?`) : p.unk === 'time' ? (de ? 'Wie lange?' : 'How long?') : de ? 'Welche Stromstärke?' : 'Which current?';
-      card(g, t, b.card, title, calcLines(panelContext(t), p.unk as Unknown, x, r, hide));
+      card(g, t, b.card, title, calcLines(panelContext(t), p.unk as Unknown, x, r, hide, ctx.isHiddenByTask('amount')));
     }
 
     /* -------------------------------------------------------------- */
@@ -853,7 +853,7 @@ export default defineSimulation({
         const tw = Math.min(120, cardBox.w * 0.22);
         if (drawPhotoRow(g, [{ img: img(prodKey.key), caption: prodKey.cap[lang] }], { x: cardBox.x + cardBox.w - tw, y: cardBox.y, w: tw, h: Math.min(cardBox.h, tw * 1.1) }, { theme: t, maxTile: tw })) techBox = { ...cardBox, w: cardBox.w - tw - 8 };
       }
-      card(g, t, techBox, de ? 'Energiebedarf aus den Faraday-Gesetzen' : 'Energy demand from Faraday’s laws', techLines(panelContext(t), active, p.U, efficiency(), hide));
+      card(g, t, techBox, de ? 'Energiebedarf aus den Faraday-Gesetzen' : 'Energy demand from Faraday’s laws', techLines(panelContext(t), active, p.U, efficiency(), hide, ctx.isHiddenByTask('E')));
     }
 
     /* -------------------------------------------------------------- */

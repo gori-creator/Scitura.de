@@ -413,6 +413,24 @@ describe('Texte der Anzeigen', () => {
     expect(t).toContain('Zn²⁺');
     expect(allText(refineLines(pc('en', true), rawCopper(0.05), st, false))).toContain('Anode slime');
   });
+
+  it('Aufgabenmodus: Gleichungen und Erklärungen bleiben verdeckt', () => {
+    const open = (lines: PanelLine[]) => lines.filter((l) => !l.hidden).map((l) => l.text).join(' ');
+    const water = cellProducts(cell('na2so4', 0.5, 'pt-black', 'pt-black'));
+    const w = open(waterLines(pc('de'), electrolyte('na2so4'), water, 0, 0, 0.5, true, true));
+    expect(w).not.toContain('→');
+    expect(w).not.toContain('Knallgas');
+    const r = open(refineLines(pc('de', true), rawCopper(0.05), initialRefine(), true, true));
+    expect(r).not.toContain('gelöst');
+    expect(r).not.toContain('unedler');
+    expect(open(curveLines(pc('de'), cellProducts(cell('hcl')), 0, null, true, true))).not.toContain('Überspannung');
+  });
+
+  it('Kupferanode: Gesamtgleichung in beiden Sprachen', () => {
+    const r = cellProducts(cell('cuso4', 1, 'cu', 'cu'));
+    expect(overallEquation(r.atCathode, r.atAnode, 7)).toBe('Cu (Anode) → Cu (Kathode)');
+    expect(overallEquation(r.atCathode, r.atAnode, 7, 'en')).toBe('Cu (anode) → Cu (cathode)');
+  });
 });
 
 describe('Definition und Lernmaterial', () => {

@@ -297,7 +297,7 @@ export function makeTask(n: number): QuizTask {
         q.b,
         0,
         '',
-        L(`${q.a} ${M.symbol} geben ${q.e} e⁻ ab; jedes ${N.ion} nimmt ${N.z} e⁻ auf, also ${q.e} : ${N.z} = ${q.b}. ${saltEquations(c[0], c[1], true).redox}`, `${q.a} ${M.symbol} give up ${q.e} e⁻; each ${N.ion} takes up ${N.z} e⁻, so ${q.e} : ${N.z} = ${q.b}. ${saltEquations(c[0], c[1], true).redox}`),
+        L(`${q.a} ${M.symbol} ${q.a === 1 ? 'gibt' : 'geben'} ${q.e} e⁻ ab; jedes ${N.ion} nimmt ${N.z} e⁻ auf, also ${q.e} : ${N.z} = ${q.b}. ${saltEquations(c[0], c[1], true).redox}`, `${q.a} ${M.symbol} ${q.a === 1 ? 'gives' : 'give'} up ${q.e} e⁻; each ${N.ion} takes up ${N.z} e⁻, so ${q.e} : ${N.z} = ${q.b}. ${saltEquations(c[0], c[1], true).redox}`),
       );
     }
   }

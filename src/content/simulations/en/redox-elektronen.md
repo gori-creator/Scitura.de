@@ -110,7 +110,7 @@ Al → Al³⁺ + 3 e⁻ and O₂ + 4 e⁻ → 2 O²⁻. The lowest common multip
 
 </details>
 
-**3. Iron and chlorine.** How many electrons are transferred in total when 2 iron atoms react with chlorine? [Load task](?mode=ausgleich&r=fe-cl&fo=2&fr=3&_hide=1)
+**3. Iron and chlorine.** How many electrons are transferred in total when 2 iron atoms react with chlorine? [Load task](?mode=ausgleich&r=fe-cl&fo=1&fr=1&_hide=1)
 
 <details>
 <summary>Solution</summary>
@@ -165,6 +165,7 @@ Zn + CuSO₄ → ZnSO₄ + Cu; as an ionic equation Zn + Cu²⁺ → Zn²⁺ + C
 - The distances in the starting position are enlarged so that the shells fit side by side. The particle radii are to scale relative to each other.
 - The electrons **do not fly individually** through space. The transfer happens when the particles collide; the paths only show where the electrons go.
 - For iron, copper and zinc only the electrons given off are drawn, not a complete outer shell.
+- When sodium burns in air, mainly sodium peroxide Na₂O₂ forms in reality. The simulation shows the oxide Na₂O as a simplification.
 - Sulfur is drawn as single atoms; in reality it forms S₈ rings. The formula S is enough for the equation.
 - In the salt experiment the time course is **illustrative**, not measured. In the close-up, water molecules are left out, and ions pass each other in the plane where in reality they move around each other in space.
 

@@ -213,13 +213,18 @@ function drawParticleSide(g: CanvasRenderingContext2D, o: ParticleSceneOptions, 
     g.restore();
     subText(g, String(n), r1.x + r1.w - 18, y + rowH * 0.6, { size: 12.5, family: t.font, weight: 700, color: t.text, align: 'right' });
   });
-  eLines.forEach((line, k) => subText(g, line, r1.x + 18, r1.y + r1.h - 12 - (eLines.length - 1 - k) * 14, { size: 11.5, family: t.font, weight: 700, color: rc.electron, align: 'left' }));
+  // Das Elektronenverhältnis ist in der Aufgabe die gesuchte Lösung
+  if (!o.hide) eLines.forEach((line, k) => subText(g, line, r1.x + 18, r1.y + r1.h - 12 - (eLines.length - 1 - k) * 14, { size: 11.5, family: t.font, weight: 700, color: rc.electron, align: 'left' }));
 
   // Teilgleichungen und Deutung
   const lines: CardLine[] = [];
   const half = HALF[s.id];
-  lines.push({ text: 'Oxidation', head: true }, { text: half.ox, color: rc.red });
-  lines.push({ text: de ? 'Reduktion' : 'Reduction', head: true }, { text: half.red, color: rc.ox });
+  if (o.hide) {
+    lines.push({ text: de ? 'Teilgleichungen verdeckt – erst selbst aufstellen.' : 'Half-equations hidden – write them yourself first.', head: true });
+  } else {
+    lines.push({ text: 'Oxidation', head: true }, { text: half.ox, color: rc.red });
+    lines.push({ text: de ? 'Reduktion' : 'Reduction', head: true }, { text: half.red, color: rc.ox });
+  }
   const vEq = equivalenceVolume(s);
   const where =
     o.v < vEq * 0.98

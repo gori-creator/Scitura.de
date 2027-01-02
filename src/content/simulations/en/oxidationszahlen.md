@@ -86,7 +86,7 @@ The medium also decides the products. In alkaline solution permanganate is only 
 5. [Sodium hydride](?mode=regeln&sp=nah) – Which oxidation number does hydrogen have here, and why?
 6. [Methane](?mode=struktur&mol=methane&split=1) – To whom are the bonding electrons assigned? Tap through the series below up to carbon dioxide.
 7. [Ethanol](?mode=struktur&mol=ethanol&split=1) – Tap both C atoms. Why do they have different oxidation numbers?
-8. [Hydrogen peroxide as a structure](?mode=struktur&mol=hydrogen-peroxide&split=0) – Switch on “Assign electrons”. What happens to the pair between the two O atoms?
+8. [Hydrogen peroxide as a structure](?mode=struktur&mol=hydrogen-peroxide&split=0) – Switch on “Assign bonding electrons”. What happens to the pair between the two O atoms?
 9. [Nitrogen ladder](?mode=leiter&el=n&from=m3&to=p5) – How many electrons does an N atom give off when ammonia becomes nitrate?
 10. [Manganese](?mode=leiter&el=mn&from=p7&to=p2) – Compare the colours of the levels. Choose +IV instead of +II as the target.
 11. [Zinc and copper](?mode=gleichung&rx=zn-cu&st=1) – Go through step by step. Where is oxygen involved here?
@@ -97,9 +97,9 @@ The medium also decides the products. In alkaline solution permanganate is only 
 ## Controls
 
 - **View:** Rules (choose a formula or type your own, the rules run one after another), Structure (Lewis formula with electrons), Ladder (oxidation levels of an element), Equation (redox equation in seven steps) and Practice.
-- **Level “Advanced”:** more particles, formal charge for comparison in the structure, further reactions (disproportionation, comproportionation, alkaline solution) and harder practice tasks.
+- **Level “Advanced”:** more particles in the bar below the structure, formal charge for comparison, electrons per formula turnover in the equation and harder practice tasks.
 - **Rules:** “Next step” reveals one rule after another; “Play” runs through all of them. Under “Your own formula” you can type formulas, charges with ^ at the end, for example SO4^2- or Fe^3+.
-- **Structure:** tapping an atom shows its calculation. The switch “Assign electrons” moves the bonding electrons to the more electronegative partner. The bar at the bottom switches within a series (C₁, C₂, nitrogen, oxygen).
+- **Structure:** tapping an atom shows its calculation. The switch “Assign bonding electrons” moves the bonding electrons to the more electronegative partner. The bar at the bottom switches within a series (C₁, C₂, nitrogen, oxygen).
 - **Ladder:** tap two levels or choose them in the menus. An arrow upwards means oxidation, downwards reduction; the half-equation is shown next to it.
 - **Equation:** choose the reaction and, where available, acidic or alkaline solution. The steps can be tapped, stepped through with “Next step” and “Step back”, or played.
 - **Practice:** tap the oxidation number of the marked element. After a mistake the feedback shows the calculation and recognises common errors (sign, not divided by the number of atoms, charge forgotten).
@@ -218,7 +218,7 @@ The rules give the oxidation number +8/3 for iron in Fe₃O₄. Interpret this r
 <details>
 <summary>Show solution</summary>
 
-3x + 4 · (−2) = 0 gives x = +8/3. This is a mean over three iron atoms with different charges. With a Fe²⁺ and b Fe³⁺: a + b = 3 and 2a + 3b = 8, so a = 1 and b = 2. Fe₃O₄ can be written as FeO · Fe₂O₃. Fractional oxidation numbers always show that an element is present on different levels in one particle. [Show in the simulation](?mode=regeln&sp=fe3o4&num=1)
+3x + 4 · (−2) = 0 gives x = +8/3. This is a mean over three iron atoms with different charges. With a Fe²⁺ and b Fe³⁺: a + b = 3 and 2a + 3b = 8, so a = 1 and b = 2. Fe₃O₄ can be written as FeO · Fe₂O₃. Fractional oxidation numbers are always mean values. Usually the element is present on different levels, as here; in the superoxide ion O₂⁻, however, two equivalent atoms share one charge (−1/2). [Show in the simulation](?mode=regeln&sp=fe3o4&num=1)
 
 </details>
 

@@ -183,12 +183,12 @@ Zink ist unedler als Eisen und wird zur Anode; der Stahl wird zur Kathode und is
 
 ### Aufgabe 7: Ferroxylindikator (erhöhtes Niveau)
 
-Auf ein Eisenblech kommt ein Tropfen Salzwasser mit Ferroxylindikator. Nach kurzer Zeit ist die Mitte blau, der Rand rosa, und dazwischen bildet sich ein brauner Ring. Ordne Anode und Kathode zu und erkläre den Ring. [Aufgabe laden](?mode=tropfen&drop=neutral&ind=1&roles=0&_hide=1)
+Auf ein Eisenblech kommt ein Tropfen Salzwasser mit Ferroxylindikator. Nach kurzer Zeit ist die Mitte blau, der Rand rosa, und dazwischen bildet sich ein brauner Ring. Ordne Anode und Kathode zu und erkläre den Ring. [Aufgabe laden](?mode=tropfen&drop=salt&ind=1&roles=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
 
-Blau zeigt Fe²⁺: In der Mitte löst sich Eisen, dort ist die Anode. Rosa zeigt OH⁻: Am Rand wird Sauerstoff reduziert, dort ist die Kathode. In der Mitte kommt weniger Sauerstoff an, weil der Weg durch das Wasser länger ist. Fe²⁺ wandert nach außen, OH⁻ nach innen; wo sie sich treffen, fällt Fe(OH)₂ aus und wird zu Rost oxidiert. [In der Simulation zeigen](?mode=tropfen&drop=neutral&ind=1&roles=1)
+Blau zeigt Fe²⁺: In der Mitte löst sich Eisen, dort ist die Anode. Rosa zeigt OH⁻: Am Rand wird Sauerstoff reduziert, dort ist die Kathode. In der Mitte kommt weniger Sauerstoff an, weil der Weg durch das Wasser länger ist. Fe²⁺ wandert nach außen, OH⁻ nach innen; wo sie sich treffen, fällt Fe(OH)₂ aus und wird zu Rost oxidiert. [In der Simulation zeigen](?mode=tropfen&drop=salt&ind=1&roles=1)
 
 </details>
 

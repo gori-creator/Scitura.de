@@ -6,7 +6,7 @@
  */
 import { drawLabStand, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGasBurner, drawSphere, drawSphereShadow, drawTestTube, mixColor, redoxRoleColors } from '../../../sim-core/chem';
-import { bench, card, cardTitle, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
+import { HIDDEN_NOTE, bench, card, cardTitle, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
 import { superscript } from './format';
 import { coef, electrons, hash, METAL, OXIDE, oxideBalance, oxideEquation, oxideProgress, oxideReaction, OX_END, OX_IGNITE, OX_T_MAX, sub, type MetalId, type OxideId, type OxMetalId } from './model';
 import { atom, atomCol, cap, equations, facts, ladder, nameOf, tx, zoomCircle } from './parts';
@@ -188,6 +188,10 @@ function drawSymbols(v: View, r: Rect, s: OxideView): void {
   if (s.n !== s.m) mark[s.n] = rc.red;
   const lh = ladder(v, lx, y + 4, r.x + r.w - 14 - lx, { mark, order: ['mg', 'al', 'zn', 'fe', 'cu'] });
   y += Math.max(2 * zr + 10, lh + 14);
+  if (v.hide) {
+    paragraph(v, loc(v, HIDDEN_NOTE), x0, y, w, { size: 13, color: v.th.muted });
+    return;
+  }
   if (!x.ok) {
     paragraph(v, s.m === s.n ? tx(v, 'Metall und Oxid desselben Metalls: Der Sauerstoff hat keinen Grund zu wechseln.', 'Metal and oxide of the same metal: the oxygen has no reason to move.') : tx(v, `${METAL[s.m].symbol} ist edler als ${METAL[s.n].symbol}: Es kann dem Oxid den Sauerstoff nicht entreißen. Umgekehrt klappt es: ${METAL[s.n].symbol} + ${sub(OXIDE[s.m].formula)}.`, `${METAL[s.m].symbol} is nobler than ${METAL[s.n].symbol}: it cannot take the oxygen from the oxide. The reverse works: ${METAL[s.n].symbol} + ${sub(OXIDE[s.m].formula)}.`), x0, y, w, { size: 13 });
     return;

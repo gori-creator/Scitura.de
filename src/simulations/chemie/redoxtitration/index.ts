@@ -288,14 +288,14 @@ export default defineSimulation({
         const st = flaskState(s, vNow());
         ctx.readout('vol', `V = ${fmt(st.v, 2)} mL`);
         if (st.E !== null) ctx.readout('E', `E = ${fmt(st.E * 1000, 0)} mV`);
-        ctx.readout('veq', `V(ÄP) = ${fmt(equivalenceVolume(s), 2)} mL`);
+        ctx.readout('veq', `${de ? 'V(ÄP)' : 'V(EP)'} = ${fmt(equivalenceVolume(s), 2)} mL`);
         ctx.readout('res', `n(${fmtFormula(s.analyte.formula)}) = ${fmt(sampleAmount(s), 2)} mmol`);
       } else if (p.mode === 'kurve') {
         const s = curveSys();
         const st = flaskState(s, vNow(), curveOpts());
         ctx.readout('vol', `V = ${fmt(st.v, 2)} mL`);
         if (st.E !== null) ctx.readout('E', `E = ${fmt(st.E, 3)} V`);
-        ctx.readout('veq', `V(ÄP) = ${fmt(equivalenceVolume(s), 2)} mL`);
+        ctx.readout('veq', `${de ? 'V(ÄP)' : 'V(EP)'} = ${fmt(equivalenceVolume(s), 2)} mL`);
       } else if (p.mode === 'rechnung') {
         const a = application(p.app);
         const e = evaluate(a);

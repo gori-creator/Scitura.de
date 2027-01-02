@@ -74,7 +74,7 @@ For couples with hydrogen ions in the equation (permanganate, dichromate, nitrat
 4. Predict whether zinc reacts with copper sulfate solution, then play the experiment. Compare with copper in zinc sulfate solution. [Zinc in CuSO₄](?mode=metalle&metal=zn&sol=cuso4) · [Copper in ZnSO₄](?mode=metalle&metal=cu&sol=znso4)
 5. Fill in the table of experiments: which metals react with hydrochloric acid? [Metals in hydrochloric acid](?mode=metalle&sol=hcl&ask=0)
 6. Add chlorine water to potassium bromide and potassium iodide solution and shake with heptane. [Chlorine and bromide](?mode=halogene&hal=cl2&halide=br2&hep=1)
-7. Look at the non-metals. Why is fluorine at the very top, but the fluoride ion at the lower right as the weakest reducing agent? [Non-metals](?set=nonmetals&a=f2&b=cl2)
+7. Look at the non-metals. Why is fluorine at the very top, but the fluoride ion at the upper right as the weakest reducing agent? [Non-metals](?set=nonmetals&a=f2&b=cl2)
 8. Advanced: calculate $\Delta_r G°$ and $K$ for permanganate and iron(II). [Mixed table](?lvl=adv&set=all&a=mno4&b=fe3-fe2)
 
 ## Exercises

@@ -74,7 +74,7 @@ Bei Paaren mit Wasserstoff-Ionen in der Gleichung (Permanganat, Dichromat, Nitra
 4. Sage vorher, ob Zink mit Kupfersulfatlösung reagiert, und spiele den Versuch ab. Vergleiche mit Kupfer in Zinksulfatlösung. [Zink in CuSO₄](?mode=metalle&metal=zn&sol=cuso4) · [Kupfer in ZnSO₄](?mode=metalle&metal=cu&sol=znso4)
 5. Fülle die Versuchsmatrix: Welche Metalle reagieren mit Salzsäure? [Metalle in Salzsäure](?mode=metalle&sol=hcl&ask=0)
 6. Gib Chlorwasser zu Kaliumbromid- und Kaliumiodidlösung und schüttle mit Heptan aus. [Chlor und Bromid](?mode=halogene&hal=cl2&halide=br2&hep=1)
-7. Schau dir die Nichtmetalle an. Warum steht Fluor ganz oben, das Fluorid-Ion aber ganz rechts unten als schwächstes Reduktionsmittel? [Nichtmetalle](?set=nonmetals&a=f2&b=cl2)
+7. Schau dir die Nichtmetalle an. Warum steht Fluor ganz oben, das Fluorid-Ion aber ganz rechts oben als schwächstes Reduktionsmittel? [Nichtmetalle](?set=nonmetals&a=f2&b=cl2)
 8. Vertieft: Berechne $\Delta_r G°$ und $K$ für Permanganat und Eisen(II). [Gemischte Tabelle](?lvl=adv&set=all&a=mno4&b=fe3-fe2)
 
 ## Aufgaben
