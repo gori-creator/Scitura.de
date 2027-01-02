@@ -379,6 +379,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "I.1",
               title: L("Bakterien und Viren", "Bacteria and viruses"),
               summary: L("Krankheitserreger und Wirkung von Antibiotika.", "Pathogens and the effect of antibiotics."),
+              simulations: ["bakterien-viren"],
             },
             {
               code: "I.2",

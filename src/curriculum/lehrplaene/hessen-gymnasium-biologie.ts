@@ -246,7 +246,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "KC.3",
               title: L("Regulation, Hormone und Stoffkreisläufe", "Regulation, hormones and matter cycles"),
               summary: L("Regelkreise, Hormone als Botenstoffe, globale Kreisläufe wie der Kohlenstoffkreislauf und Bakterien und Viren.", "Control loops, hormones as messengers, global cycles such as the carbon cycle, bacteria and viruses."),
-              simulations: ["blutzucker", "nahrungsnetz", "stress-hormone"],
+              simulations: ["blutzucker", "nahrungsnetz", "stress-hormone", "bakterien-viren"],
             },
           ],
         },
