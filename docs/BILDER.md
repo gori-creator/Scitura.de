@@ -9267,6 +9267,7 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fot
 | `klimawandel-lebewesen` | `korallen-gesund` | `src/assets/sims/klimawandel-lebewesen/korallen-gesund.webp` (aus `incoming/klimawandel-lebewesen/korallen-gesund.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `src/assets/vorschau/klimawandel-lebewesen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-B |
 
 ## Biologie: Vom Einzeller zum Vielzeller (`einzeller`, 02.01.2027)
 
@@ -9284,6 +9285,7 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Mikros
 | `einzeller` | `pantoffeltierchen` | `src/assets/sims/einzeller/pantoffeltierchen.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
 | `einzeller` | `sonnenblume` | `src/assets/sims/einzeller/sonnenblume.webp` (aus `src/assets/sims/bestimmen`) | 384 × 768 | Von der Zelle zum Lebewesen: Spross und Pflanze | Name als Text |
 | `einzeller` | `volvox` | `src/assets/sims/einzeller/volvox.webp` (aus `incoming/einzeller`) | 512 × 384 | Allein überleben? und Aufgaben | Name als Text |
+| `einzeller` | `src/assets/vorschau/einzeller.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-C |
 
 ## Biologie: Gentechnik: Anwendungen (`gentechnik-nutzen`, 02.01.2027)
 
@@ -9299,3 +9301,4 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos 
 | `gentechnik-nutzen` | `reis-golden` | `src/assets/sims/gentechnik-nutzen/reis-golden.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Goldener Reis, Abwägen, Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `reis-weiss` | `src/assets/sims/gentechnik-nutzen/reis-weiss.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Goldener Reis, Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `sojabohnen` | `src/assets/sims/gentechnik-nutzen/sojabohnen.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Abwägen | Name als Text |
+| `gentechnik-nutzen` | `src/assets/vorschau/gentechnik-nutzen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-D |
