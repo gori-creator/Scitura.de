@@ -628,6 +628,22 @@ export const biologie: Subject = {
               ['insects', 'body plan', 'head', 'thorax', 'abdomen', 'exoskeleton', 'chitin', 'honeybee', 'bee colony', 'queen', 'worker', 'drone', 'butterfly', 'beetle', 'hymenoptera', 'true flies', 'metamorphosis', 'caterpillar', 'pupa', 'larva', 'moulting', 'mouthparts', 'tracheae', 'open circulation', 'ladder-like nervous system', 'compound eye'],
             ),
           },
+          // Nr. 54
+          {
+            id: 'vogelflug',
+            status: 'ready',
+            slug: L('voegel-und-fliegen', 'birds-and-flight'),
+            title: L('Vögel und Fliegen', 'Birds and flight'),
+            summary: L(
+              'Reiße eine Feder auf und streiche sie wieder glatt, lass einen Bussard im Wind abheben, im Aufwind kreisen und weit gleiten, vergleiche Flugarten, hohle Knochen und Flügelformen. Mit Aufgaben.',
+              'Tear a feather open and stroke it smooth again, let a buzzard lift off in the wind, circle in rising air and glide far, compare ways of flying, hollow bones and wing shapes. With tasks.',
+            ),
+            grades: [5, 6],
+            keywords: L(
+              ['Vögel', 'Vogelflug', 'Fliegen', 'Feder', 'Schwungfeder', 'Daune', 'Haken', 'Auftrieb', 'Anstellwinkel', 'Gleitflug', 'Segelflug', 'Aufwind', 'Thermik', 'Schlagflug', 'Schwirrflug', 'hohle Knochen', 'Brustbeinkamm', 'Flugmuskeln', 'Bussard', 'Mauersegler', 'Albatros', 'Kolibri', 'Taube', 'Pinguin', 'Strauß', 'Angepasstheit', 'Leichtbau'],
+              ['birds', 'bird flight', 'flying', 'feather', 'flight feather', 'down feather', 'hooks', 'lift', 'angle of attack', 'gliding', 'soaring', 'rising air', 'thermal', 'flapping flight', 'hovering', 'hollow bones', 'keel', 'flight muscles', 'buzzard', 'swift', 'albatross', 'hummingbird', 'pigeon', 'penguin', 'ostrich', 'adaptation', 'lightweight construction'],
+            ),
+          },
           // Nr. 50
           {
             id: 'wirbellose',

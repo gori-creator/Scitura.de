@@ -67,7 +67,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT3.2",
               title: L("Angepasstheit an Lebensraum und Lebensweise", "Adaptation to habitat and way of life"),
               summary: L("Säugetiere, Fische, Lurche, Kriechtiere und Vögel am Beispiel, mit Modellversuchen.", "Mammals, fish, amphibians, reptiles and birds by example, with model experiments."),
-              simulations: ["wirbeltiere", "angepasstheit"],
+              simulations: ["wirbeltiere", "angepasstheit", "vogelflug"],
             },
             {
               code: "MNT3.3",
