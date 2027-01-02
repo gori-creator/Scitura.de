@@ -134,7 +134,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K3.1",
               title: L("Gruppen der Wirbellosen und Naturschutz", "Invertebrate groups and conservation"),
               summary: L("Ringelwürmer, Spinnen, Krebse, Weichtiere, Biodiversität und Neozoen.", "Annelids, spiders, crustaceans, molluscs, biodiversity and introduced species."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "wirbellose"],
             },
             {
               code: "K3.2",

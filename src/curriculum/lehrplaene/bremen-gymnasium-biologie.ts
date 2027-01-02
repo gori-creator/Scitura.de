@@ -131,7 +131,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.1",
               title: L("Artenkenntnis und Biodiversität", "Species knowledge and biodiversity"),
               summary: L("Wirbellose, Wirbeltiere und Blütenpflanzen vergleichen; Aufbau eines Bestimmungsschlüssels.", "Comparing invertebrates, vertebrates and flowering plants; how an identification key is built."),
-              simulations: ["biodiversitaet", "bestimmen"],
+              simulations: ["biodiversitaet", "bestimmen", "wirbellose"],
             },
             {
               code: "2.2",

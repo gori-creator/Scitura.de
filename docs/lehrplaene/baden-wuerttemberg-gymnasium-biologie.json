@@ -32,7 +32,8 @@
           },
           "method": true,
           "simulations": [
-            "bestimmen"
+            "bestimmen",
+            "wirbellose"
           ]
         },
         {
@@ -208,7 +209,8 @@
                 "en": "Naming native invertebrates and assigning them to groups with reasons."
               },
               "simulations": [
-                "bestimmen"
+                "bestimmen",
+                "wirbellose"
               ]
             },
             {

@@ -548,6 +548,22 @@ export const biologie: Subject = {
               ['vertebrates', 'classes of vertebrates', 'fish', 'amphibians', 'reptiles', 'birds', 'mammals', 'body covering', 'scales', 'feathers', 'fur', 'gills', 'lungs', 'skin breathing', 'warm-blooded', 'cold-blooded', 'spawn', 'tadpole', 'metamorphosis', 'common frog'],
             ),
           },
+          // Nr. 50
+          {
+            id: 'wirbellose',
+            status: 'ready',
+            slug: L('wirbellose-tiere', 'invertebrates'),
+            title: L('Wirbellose Tiere', 'Invertebrates'),
+            summary: L(
+              'Ordne zwölf wirbellose Tiere ihren Gruppen zu, zähle Beine, blicke in Regenwurm, Schnecke, Spinne und Krebs, lass einen Regenwurm kriechen und Böden durchmischen und mache einen Wahlversuch mit Kellerasseln. Mit Aufgaben.',
+              'Sort twelve invertebrates into their groups, count legs, look inside earthworm, snail, spider and crayfish, let an earthworm creep and mix the soil and run a choice experiment with woodlice. With tasks.',
+            ),
+            grades: [5, 9],
+            keywords: L(
+              ['Wirbellose', 'Regenwurm', 'Ringelwürmer', 'Weichtiere', 'Schnecke', 'Muschel', 'Kalmar', 'Spinnentiere', 'Kreuzspinne', 'Krebstiere', 'Flusskrebs', 'Kellerassel', 'Gliederfüßer', 'Tausendfüßer', 'Nesseltiere', 'Qualle', 'Koralle', 'Stachelhäuter', 'Seestern', 'Seeigel', 'Außenskelett', 'Hautatmung', 'Kiemen', 'offener Blutkreislauf', 'Bauchmark', 'Ringmuskeln', 'Längsmuskeln', 'Boden', 'Wahlversuch'],
+              ['invertebrates', 'earthworm', 'ringed worms', 'annelids', 'molluscs', 'snail', 'mussel', 'squid', 'arachnids', 'garden spider', 'crustaceans', 'crayfish', 'woodlouse', 'arthropods', 'myriapods', 'centipede', 'cnidarians', 'jellyfish', 'coral', 'echinoderms', 'starfish', 'sea urchin', 'exoskeleton', 'skin breathing', 'gills', 'open circulation', 'ventral nerve cord', 'circular muscles', 'longitudinal muscles', 'soil', 'choice experiment'],
+            ),
+          },
           // Nr. 38
           {
             id: 'haustiere',

@@ -124,6 +124,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.1.1",
               title: L("Wirbellose als vielfältige Tiergruppe", "Invertebrates as a diverse group"),
               summary: L("Weichtiere, Ringelwürmer und Gliederfüßer, Bedeutung in der Natur und Schutz.", "Molluscs, annelids and arthropods, their role in nature and protection."),
+              simulations: ["wirbellose"],
             },
             {
               code: "2.1.1.1.2",

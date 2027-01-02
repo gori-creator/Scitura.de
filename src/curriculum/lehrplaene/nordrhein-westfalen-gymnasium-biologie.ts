@@ -117,7 +117,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF4.1",
               title: L("Merkmale eines Ökosystems", "Features of an ecosystem"),
               summary: L("Biotop und Biozönose erkunden, Arten bestimmen, Jahreslauf, Wirbellose und Pilze.", "Exploring habitat and community, identifying species, seasons, invertebrates and fungi."),
-              simulations: ["bestimmen"],
+              simulations: ["bestimmen", "wirbellose"],
             },
             {
               code: "IF4.2",
