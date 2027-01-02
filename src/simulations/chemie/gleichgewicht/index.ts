@@ -537,7 +537,9 @@ export default defineSimulation({
       g.fillStyle = t.muted;
       const settled = parts.time > 15 && Math.abs(rates.f - rates.r) <= 0.25 * Math.max(rates.f, rates.r, 1);
       wrapText(
-        settled
+        ctx.hidden
+          ? tx('Beobachte die beiden Balken: Was ändert sich mit der Zeit, was nicht?', 'Watch the two bars: what changes over time, what does not?')
+          : settled
           ? tx(
               'Hin- und Rückreaktion laufen gleich oft ab: Die Zahlen schwanken nur noch um einen festen Wert. Das ist ein dynamisches Gleichgewicht – es reagiert ständig etwas.',
               'Forward and back reactions happen equally often: the numbers only fluctuate around a fixed value. That is a dynamic equilibrium – something is reacting all the time.',
@@ -622,7 +624,7 @@ export default defineSimulation({
         g.fillStyle = t.text;
         g.textAlign = 'center';
         g.textBaseline = 'top';
-        g.fillText(`${name}: ${num(vols[i]!, 1)}\u00a0mL`, cx, base + 10);
+        g.fillText(`${name}: ${ctx.hidden ? '?' : num(vols[i]!, 1)}\u00a0mL`, cx, base + 10);
       });
       // Umfüllpfeile der letzten Runde
       if (siphon.round > 0) {
@@ -649,8 +651,10 @@ export default defineSimulation({
       const eq = siphonEquilibrium(V_TOTAL, fA(), fB());
       plotA.begin();
       plotA.grid();
-      plotA.hline(eq.vA, { color: withAlpha(t.series[1]!, 0.6), width: 1.2, dash: [5, 5] });
-      plotA.hline(eq.vB, { color: withAlpha(t.series[2]!, 0.6), width: 1.2, dash: [5, 5] });
+      if (!ctx.hidden) {
+        plotA.hline(eq.vA, { color: withAlpha(t.series[1]!, 0.6), width: 1.2, dash: [5, 5] });
+        plotA.hline(eq.vB, { color: withAlpha(t.series[2]!, 0.6), width: 1.2, dash: [5, 5] });
+      }
       const h = siphon.history;
       plotA.polyline(
         h.map((e) => [e.round, e.vA] as [number, number]),
@@ -684,6 +688,12 @@ export default defineSimulation({
       const last = siphon.history[siphon.history.length - 1]!;
       const eq = siphonEquilibrium(V_TOTAL, fA(), fB());
       const w = card(r, t.series[0]!);
+      // Aufgabenmodus: nur die Angaben, Rechnung und Ergebnis erst nach dem Aufdecken
+      if (ctx.hidden) {
+        w.line(tx(`Zylinder: Innen-⌀ ${CYL_D} mm, zusammen ${V_TOTAL} mL Wasser. Rohr A: ${num(p.da, 0)} mm, Rohr B: ${num(p.db, 0)} mm.`, `Cylinders: inner ⌀ ${CYL_D} mm, ${V_TOTAL} mL of water in total. Tube A: ${num(p.da, 0)} mm, tube B: ${num(p.db, 0)} mm.`), t.text, 600, 12);
+        w.done();
+        return;
+      }
       w.line(
         tx(
           `Rohr A nimmt ${num(fA() * 100, 1)} % des Wassers in A mit, Rohr B ${num(fB() * 100, 1)} % des Wassers in B (Querschnitt Rohr / Zylinder).`,
@@ -986,7 +996,7 @@ export default defineSimulation({
         const cx = area.x + gw * (i + 0.5);
         const col = speciesColor(i);
         const h0 = (st.c0[i]! / top) * area.h;
-        const h1 = (st.c[i]! / top) * area.h;
+        const h1 = ctx.hidden ? 0 : (st.c[i]! / top) * area.h;
         g.fillStyle = withAlpha(col, 0.28);
         roundRect(g, cx - bw - 2, area.y + area.h - h0, bw, Math.max(1, h0), 3);
         g.fill();
@@ -997,7 +1007,7 @@ export default defineSimulation({
         g.fillStyle = col;
         g.textAlign = 'center';
         g.textBaseline = 'bottom';
-        g.fillText(sig(st.c[i]!, 3), cx + 2 + bw / 2, area.y + area.h - h1 - 3);
+        g.fillText(ctx.hidden ? '?' : sig(st.c[i]!, 3), cx + 2 + bw / 2, area.y + area.h - h1 - 3);
         g.font = `700 ${gw < 70 ? 10 : 11.5}px ${t.font}`;
         g.fillStyle = t.text;
         g.textBaseline = 'top';
@@ -1017,13 +1027,13 @@ export default defineSimulation({
         const amount0 = st.c0[def.colored]! / (def.cmax || 1);
         const amount1 = st.c[def.colored]! / (def.cmax || 1);
         drawFlask(r.x + r.w - 92, r.y + 96, 44, Math.min(1, amount0 * 1.6), def.tint, false);
-        drawFlask(r.x + r.w - 36, r.y + 96, 44, Math.min(1, amount1 * 1.6), def.tint, false);
+        if (!ctx.hidden) drawFlask(r.x + r.w - 36, r.y + 96, 44, Math.min(1, amount1 * 1.6), def.tint, false);
         g.font = `600 10px ${t.font}`;
         g.fillStyle = t.muted;
         g.textAlign = 'center';
         g.textBaseline = 'top';
         g.fillText(tx('Start', 'start'), r.x + r.w - 92, r.y + 100);
-        g.fillText(tx('GG', 'eq.'), r.x + r.w - 36, r.y + 100);
+        if (!ctx.hidden) g.fillText(tx('GG', 'eq.'), r.x + r.w - 36, r.y + 100);
       }
       g.restore();
     }
@@ -1068,7 +1078,7 @@ export default defineSimulation({
       g.font = `700 13px ${t.font}`;
       g.textAlign = 'center';
       g.textBaseline = 'top';
-      put(`K_c = ${sig(k, 3)}`, X(lk), y + 13);
+      put(`K_c = ${ctx.hidden ? '?' : sig(k, 3)}`, X(lk), y + 13);
       // Q
       const qLabel = Number.isFinite(st.Q) ? (st.Q === 0 ? 'Q = 0' : `Q = ${sig(st.Q, 3)}`) : 'Q = ∞';
       g.fillStyle = t.series[4]!;
@@ -1117,6 +1127,13 @@ export default defineSimulation({
       const st = mwgState();
       const w = card(r, t.series[0]!);
       w.line(reactionInfo(id).text, t.text, 700, 12);
+      // Aufgabenmodus: Term, Gleichgewichtswerte und Ausbeute erst nach dem Aufdecken
+      if (ctx.hidden) {
+        w.line('K_c = ?', t.series[0]!, 700, 12);
+        w.line(tx(`Regler: 100 % = ${sig(REACTIONS[id].cmax, 2)} mol/L`, `Sliders: 100 % = ${sig(REACTIONS[id].cmax, 2)} mol/L`), t.muted, 500, 10.5);
+        w.done();
+        return;
+      }
       const term = (s: (typeof sp)[number]) => `c${Math.abs(s.nu) === 2 ? '²' : ''}(${s.label})`;
       const numTerm = sp.filter((s) => s.nu > 0).map(term).join(' · ');
       const denTerm = sp.filter((s) => s.nu < 0).map(term).join(' · ');

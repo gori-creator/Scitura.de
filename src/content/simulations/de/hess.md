@@ -108,7 +108,7 @@ $\Delta_f H°(\text{CO}) = -393{,}5\,\tfrac{\text{kJ}}{\text{mol}} + 283{,}0\,\t
 
 ### Aufgabe 2: Wasser flüssig oder als Dampf (Grundniveau)
 
-Wasserstoff verbrennt zu Wasserdampf ($-241{,}8\,\tfrac{\text{kJ}}{\text{mol}}$), der Dampf kondensiert ($-44{,}0\,\tfrac{\text{kJ}}{\text{mol}}$). Wie groß ist $\Delta H$ für die Bildung von flüssigem Wasser? Warum ist der Wert größer als für Dampf? [Aufgabe laden](?cy=h2o&path=ab&_hide=1)
+Wasserstoff verbrennt zu Wasserdampf ($-241{,}8\,\tfrac{\text{kJ}}{\text{mol}}$), der Dampf kondensiert ($-44{,}0\,\tfrac{\text{kJ}}{\text{mol}}$). Wie groß ist $\Delta H$ für die Bildung von flüssigem Wasser? Warum ist der Betrag größer als für Dampf? [Aufgabe laden](?cy=h2o&path=ab&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -128,7 +128,7 @@ Faktoren: (1) einmal, (2) zweimal, (3) umgekehrt.
 
 $\Delta_f H°(\text{CH}_4) = -393{,}5 + 2 \cdot (-285{,}8) - (-890{,}5) = -393{,}5 - 571{,}6 + 890{,}5 = -74{,}6\,\tfrac{\text{kJ}}{\text{mol}}$.
 
-Die umgekehrte Methanverbrennung liefert ein $\text{CO}_2$, zwei $\text{H}_2\text{O}$ und zwei $\text{O}_2$ auf der rechten Seite. Die Gleichungen (1) und (2·2) haben genau diese Teilchen auf der anderen Seite. [In der Simulation zeigen](?mode=kombinieren&pz=ch4&f1=1&f2=2&f3=-1)
+Bei der umgekehrten Methanverbrennung stehen ein $\text{CO}_2$ und zwei $\text{H}_2\text{O}$ links und zwei $\text{O}_2$ rechts. In den Gleichungen (1) und (2·2) stehen zusammen genau diese Teilchen auf der jeweils anderen Seite. [In der Simulation zeigen](?mode=kombinieren&pz=ch4&f1=1&f2=2&f3=-1)
 
 </details>
 

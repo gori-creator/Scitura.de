@@ -40,7 +40,7 @@ Salts such as table salt have no molecules. You use the **formula unit** NaCl (o
 ## Try it
 
 - [10 g of iron](?mode=zaehlen&stoff=eisen&m=10): How many atoms is that? How long would you have to count?
-- [A sip of water](?mode=zaehlen&stoff=wasser&m=18): Why is it exactly 1 mol?
+- [A sip of water](?mode=zaehlen&stoff=wasser&m=18): Why is it almost exactly 1 mol?
 - [A gold ring](?mode=zaehlen&stoff=gold&m=5): More or fewer atoms than in 5 g of aluminium?
 - [1 mol compared](?mode=einmol&stoff=wasser): Which cube is largest, which is heaviest?
 - [Sulfuric acid](?mode=formel&f=H2SO4) and [glucose](?mode=formel&f=C6H12O6): Which element contributes most to the mass?

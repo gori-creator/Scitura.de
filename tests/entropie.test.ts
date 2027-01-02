@@ -402,6 +402,13 @@ describe('Aufgaben', () => {
     }
   });
 
+  it('Verdampfungsentropie: Methan (73) liegt unter dem Trouton-Wert, nicht „nahe“', () => {
+    const t = Array.from({ length: 999 }, (_, i) => makeTask(i + 1)).find((x) => x.kind === 'vap' && x.text.de.startsWith('Methan'))!;
+    expect(t.answer).toBeCloseTo(73.3, 1);
+    expect(t.solution.de).toContain('Unter dem Wert');
+    expect(t.solution.en).toContain('Below the value');
+  });
+
   it('gleiche Nummer → gleiche Aufgabe', () => {
     expect(makeTask(17)).toEqual(makeTask(17));
   });

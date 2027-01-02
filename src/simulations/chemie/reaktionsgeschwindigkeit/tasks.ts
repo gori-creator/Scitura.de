@@ -47,8 +47,8 @@ const pick = <T,>(items: readonly T[], rand: () => number): T => items[Math.floo
 
 const de = (v: number, d = 0) => v.toFixed(d).replace('.', ',').replace('-', '−');
 const en = (v: number, d = 0) => v.toFixed(d).replace('-', '−');
-/** Zahl in beiden Sprachen */
-const num = (v: number, d = 0): Localized => ({ de: de(v, d), en: en(v, d) });
+/** Hochgestellte Ziffern für Exponenten */
+const sup = (n: number) => String(Math.round(n)).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]!);
 /** Text mit Zahlen in beiden Sprachen */
 const T = (deText: (n: (v: number, d?: number) => string) => string, enText: (n: (v: number, d?: number) => string) => string): Localized => ({ de: deText(de), en: enText(en) });
 
@@ -122,7 +122,7 @@ export function makeTask(n: number): RgTask {
         ans,
         Math.max(0.5, ans * 0.02),
         's',
-        T((f) => `${f(dT)} K sind ${f(dT / 10)} Schritte von 10 K: Geschwindigkeit · 2^${f(dT / 10)} = · ${f(Math.pow(2, dT / 10))}; Zeit ${f(t0)} s / ${f(Math.pow(2, dT / 10))} = ${f(ans, 1)} s.`, (f) => `${f(dT)} K are ${f(dT / 10)} steps of 10 K: rate · 2^${f(dT / 10)} = · ${f(Math.pow(2, dT / 10))}; time ${f(t0)} s / ${f(Math.pow(2, dT / 10))} = ${f(ans, 1)} s.`),
+        T((f) => `${f(dT)} K sind ${f(dT / 10)} ${dT === 10 ? 'Schritt' : 'Schritte'} von 10 K: Geschwindigkeit · 2${sup(dT / 10)} = · ${f(Math.pow(2, dT / 10))}; Zeit ${f(t0)} s / ${f(Math.pow(2, dT / 10))} = ${f(ans, 1)} s.`, (f) => `${f(dT)} K ${dT === 10 ? 'is' : 'are'} ${f(dT / 10)} ${dT === 10 ? 'step' : 'steps'} of 10 K: rate · 2${sup(dT / 10)} = · ${f(Math.pow(2, dT / 10))}; time ${f(t0)} s / ${f(Math.pow(2, dT / 10))} = ${f(ans, 1)} s.`),
       );
     }
     case 6:
@@ -157,7 +157,7 @@ export function makeTask(n: number): RgTask {
       return numeric(
         T((n) => `2 N₂O₅ → 4 NO₂ + O₂. In einem Zeitabschnitt nimmt c(N₂O₅) um ${n(x, 3)} mol/(L·min) ab. Wie schnell nimmt c(${f}) zu (in mol/(L·min))?`, (n) => `2 N₂O₅ → 4 NO₂ + O₂. In an interval c(N₂O₅) falls by ${n(x, 3)} mol/(L·min). How fast does c(${f}) rise (in mol/(L·min))?`),
         ans,
-        ans * 0.02,
+        Math.max(0.0005, ans * 0.02),
         'mol/(L·min)',
         T((n) => `Je 2 mol N₂O₅ entstehen 4 mol NO₂ und 1 mol O₂. Δc(${f})/Δt = ${target === 'NO2' ? '4/2' : '1/2'} · ${n(x, 3)} = ${n(ans, 4)} mol/(L·min). Die Reaktionsgeschwindigkeit (1/ν)·Δc/Δt = ${n(x / 2, 4)} mol/(L·min) ist für alle Stoffe gleich.`, (n) => `For every 2 mol N₂O₅, 4 mol NO₂ and 1 mol O₂ form. Δc(${f})/Δt = ${target === 'NO2' ? '4/2' : '1/2'} · ${n(x, 3)} = ${n(ans, 4)} mol/(L·min). The rate of reaction (1/ν)·Δc/Δt = ${n(x / 2, 4)} mol/(L·min) is the same for all species.`),
       );
@@ -168,7 +168,7 @@ export function makeTask(n: number): RgTask {
       const fv = Math.pow(fc, order);
       return choice(
         T((n) => `Anfangsgeschwindigkeitsmethode: Wird c(A) auf das ${n(fc)}-Fache erhöht (alles andere gleich), ändert sich v₀ um den Faktor ${n(fv)}. Welche Ordnung hat die Reaktion bezüglich A?`, (n) => `Method of initial rates: when c(A) is multiplied by ${n(fc)} (everything else the same), v₀ changes by a factor of ${n(fv)}. What is the order with respect to A?`),
-        [num(0), num(1), num(2), num(3)],
+        [0, 1, 2, 3].map((o) => L(`Ordnung ${o}`, `order ${o}`)),
         order,
         T((n) => `${n(fc)}^a = ${n(fv)} → a = ${n(order)}.`, (n) => `${n(fc)}^a = ${n(fv)} → a = ${n(order)}.`),
       );
@@ -207,7 +207,7 @@ export function makeTask(n: number): RgTask {
         ans,
         Math.max(0.002, ans * 0.02),
         'mol/L',
-        T((n) => `${n(h * th)} min sind ${n(h)} Halbwertszeiten: c = ${n(c0, 1)} / 2^${n(h)} = ${n(ans, 3)} mol/L.`, (n) => `${n(h * th)} min are ${n(h)} half-lives: c = ${n(c0, 1)} / 2^${n(h)} = ${n(ans, 3)} mol/L.`),
+        T((n) => `${n(h * th)} min sind ${n(h)} Halbwertszeiten: c = ${n(c0, 1)} / 2${sup(h)} = ${n(ans, 3)} mol/L.`, (n) => `${n(h * th)} min are ${n(h)} half-lives: c = ${n(c0, 1)} / 2${sup(h)} = ${n(ans, 3)} mol/L.`),
       );
     }
     case 13: {
@@ -229,7 +229,7 @@ export function makeTask(n: number): RgTask {
         ans,
         0.01,
         '',
-        T((n) => `Faktor = 2^${n(a)} · 2^${n(b)} = 2^${n(a + b)} = ${n(ans)}.`, (n) => `Factor = 2^${n(a)} · 2^${n(b)} = 2^${n(a + b)} = ${n(ans)}.`),
+        T((n) => `Faktor = 2${sup(a)} · 2${sup(b)} = 2${sup(a + b)} = ${n(ans)}.`, (n) => `Factor = 2${sup(a)} · 2${sup(b)} = 2${sup(a + b)} = ${n(ans)}.`),
       );
     }
   }

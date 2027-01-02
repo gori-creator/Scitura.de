@@ -23,6 +23,8 @@ export interface ExpView {
   window: number;
   numbers: boolean;
   simple: boolean;
+  /** Aufgabenmodus: Lösungen (Zahlen, Einordnung) noch nicht zeigen */
+  hide: boolean;
 }
 
 export function drawExperiment(v: View, r: Rect, s: ExpView): void {
@@ -111,7 +113,7 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
     if (bw > 80) {
       const by = floor - bw * 0.5;
       drawDigitalBalance(g, { x: bx, y: by, w: bw, h: bw * 0.5, theme: v.th, image: (v.image('balance') as HTMLImageElement | null) ?? undefined, value: `${v.fmt.fixed(c.mass * s.a.amount, 2)} g` });
-      label(v, v.tr('massSame'), bx + bw / 2, by - 10, { size: 10.5, color: v.th.muted, align: 'center' });
+      if (!s.hide) label(v, v.tr('massSame'), bx + bw / 2, by - 10, { size: 10.5, color: v.th.muted, align: 'center' });
     }
   }
 }
@@ -364,7 +366,7 @@ function drawData(v: View, r: Rect, s: ExpView): void {
   const w = r.w - 32;
   let ty = r.y + r.h - infoH + 10;
   const vol = oxygenAt(s.a, s.t);
-  label(v, v.tr('nowLine', { t: v.fmt.num(s.t, 0), v: v.fmt.num(vol, 1) }), x0, ty + 4, { size: 13, weight: 650 });
+  label(v, v.tr('nowLine', { t: v.fmt.num(s.t, 0), v: s.hide ? '?' : v.fmt.num(vol, 1) }), x0, ty + 4, { size: 13, weight: 650 });
   ty += 20;
   if (s.numbers && s.a.cat !== 'none') {
     const th = peroxideHalfLife(s.a);
@@ -373,5 +375,5 @@ function drawData(v: View, r: Rect, s: ExpView): void {
   } else if (s.a.cat === 'none') {
     ty += paragraph(v, v.tr('noneLine'), x0, ty - 4, w, { size: 12, maxLines: 2 }) + 2;
   }
-  if (!s.simple) paragraph(v, equationText(H2O2_EQUATION.replace(/\((l|g)\)/g, '')) + ' · ' + v.tr(`catRole_${CATALYST[s.a.cat].kind}`), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 2 });
+  if (!s.simple) paragraph(v, equationText(H2O2_EQUATION.replace(/\((l|g)\)/g, '')) + (s.hide ? '' : ' · ' + v.tr(`catRole_${CATALYST[s.a.cat].kind}`)), x0, ty - 2, w, { size: 11.5, color: v.th.muted, maxLines: 2 });
 }

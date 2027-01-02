@@ -74,9 +74,9 @@ export default defineSimulation({
           ? L('Beide Kästen haben gleiches Volumen, gleiche Temperatur und gleichen Druck. Zähle die Teilchen!', 'Both boxes have the same volume, temperature and pressure. Count the particles!')
           : L('Rechne mit Vₘ = 24 L/mol, wenn nichts anderes steht. Bei Auswahlaufgaben gibst du die Nummer ein.', 'Use Vₘ = 24 L/mol unless stated otherwise. For choice tasks, enter the number.'),
   readouts: [
-    { key: 'Vm', label: L('Molares Volumen Vₘ', 'Molar volume Vₘ') },
-    { key: 'n', label: L('Stoffmenge n', 'Amount n') },
-    { key: 'm', label: L('Masse m', 'Mass m') },
+    { key: 'Vm', label: L('Molares Volumen Vₘ', 'Molar volume Vₘ'), spoiler: true },
+    { key: 'n', label: L('Stoffmenge n', 'Amount n'), spoiler: true },
+    { key: 'm', label: L('Masse m', 'Mass m'), spoiler: true },
   ],
   presets: [
     { id: 'b20', label: L('Ballons bei 20 °C', 'Balloons at 20 °C'), values: { mode: 'ballons', t: 20, p: 1013 } },
@@ -469,7 +469,7 @@ export default defineSimulation({
         h: bh,
         theme: t,
         image: ctx.images.get('balance'),
-        value: `${num(lang(), a.m, a.m < 1 ? 3 : 2)} g`,
+        value: ctx.isHidden('m') ? '? g' : `${num(lang(), a.m, a.m < 1 ? 3 : 2)} g`,
       });
       const R = Math.min(bal.panWidth * 0.36, (floor - bh - sy - sw * 0.1 - (narrow ? 14 : 40)) / 2, 62);
       const kx = bal.pan.x;
@@ -525,6 +525,11 @@ export default defineSimulation({
         { head: tx('4  Masse', '4  Mass'), body: `m = n · M = ${smart(lang(), a.n)} mol · ${num(lang(), a.M, 2)} g/mol = ${smart(lang(), a.m * 1000)} mg`, color: t.series[2]! },
         { head: tx('5  Dichte', '5  Density'), body: `ρ = M / V_m = ${num(lang(), a.M, 2)} g/mol : ${num(lang(), a.Vm, 2)} L/mol = ${smart(lang(), a.rho)} g/L`, color: t.series[3]! },
       ];
+      // Aufgabenmodus: Zeilen mit verdeckten Ergebnissen enden nach dem ersten „=“
+      const hide = [ctx.isHidden('Vm'), ctx.isHidden('n'), ctx.isHidden('n'), ctx.isHidden('m'), ctx.isHidden('Vm')];
+      rows.forEach((r, i) => {
+        if (hide[i]) r.body = `${r.body.slice(0, r.body.indexOf(' = ', r.body.indexOf(' = ') + 3))} = ?`;
+      });
       for (const r of rows) {
         text(r.head, card.x + pad, y, { size: fs - 1, weight: 700, color: r.color });
         y += lh * 0.95;
@@ -537,7 +542,7 @@ export default defineSimulation({
       g.fillStyle = t.muted;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
-      if (gas.id !== 'luft')
+      if (gas.id !== 'luft' && !ctx.hidden)
         wrapText(
           tx(
             `Zum Vergleich: ${num('de', p.V, 0)} mL Luft wiegen ${smart('de', air.m * 1000)} mg. ${gas.name.de} ist ${smart('de', a.M / air.M)}-mal so schwer wie Luft.`,
@@ -559,7 +564,7 @@ export default defineSimulation({
       const t = th();
       const narrow = W < 600;
       const gases = [gasById(p.gas), gasById(p.gas2)];
-      const title = tx('Gleiches Volumen → gleich viele Teilchen', 'Same volume → same number of particles');
+      const title = ctx.hidden ? tx('Gleiches Volumen: Vergleiche Teilchenzahl und Masse', 'Same volume: compare number of particles and mass') : tx('Gleiches Volumen → gleich viele Teilchen', 'Same volume → same number of particles');
       drawCard(g, { x: 8, y: 8, w: W - 16, h: H - 16 }, t, t.series[0]);
       text(title, W / 2, narrow ? 32 : 36, { align: 'center', size: fitSize(title, narrow ? 17 : 20, 700, W - 40), weight: 700 });
       const sub = tx(`gleiche Temperatur (${num('de', p.t, 0)} °C) und gleicher Druck`, `same temperature (${num('en', p.t, 0)} °C) and same pressure`);
@@ -595,7 +600,7 @@ export default defineSimulation({
         const M = molarMassOf(gas);
         const l1 = `${gas.name[lang()]} (${fText(gas)})`;
         text(l1, bx + bw / 2, by + bh + 22, { align: 'center', size: fitSize(l1, 15, 700, bw), weight: 700 });
-        const l2 = tx(`${COUNT} Teilchen · je ${num('de', M, 1)} u · zusammen ${num('de', COUNT * M, 0)} u`, `${COUNT} particles · ${num('en', M, 1)} u each · ${num('en', COUNT * M, 0)} u in total`);
+        const l2 = ctx.hidden ? tx(`je Teilchen ${num('de', M, 1)} u`, `${num('en', M, 1)} u per particle`) : tx(`${COUNT} Teilchen · je ${num('de', M, 1)} u · zusammen ${num('de', COUNT * M, 0)} u`, `${COUNT} particles · ${num('en', M, 1)} u each · ${num('en', COUNT * M, 0)} u in total`);
         text(l2, bx + bw / 2, by + bh + 40, { align: 'center', size: fitSize(l2, 13, 500, bw), weight: 500, color: t.muted });
       });
     }

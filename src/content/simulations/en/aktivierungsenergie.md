@@ -115,7 +115,7 @@ The conversion stops at just under 20 % as soon as the burner is gone. The react
 
 ### Task 4: Too little energy or wrong orientation?
 
-NO₂ and CO collide (a) with $100\,\tfrac{\text{kJ}}{\text{mol}}$ in a suitable orientation, (b) with $180\,\tfrac{\text{kJ}}{\text{mol}}$ with the N atom first. Predict whether the collisions are effective and check in the simulation. [Load task](?mode=stoss&rxc=no2co&e=100&ori=gut)
+NO₂ and CO collide (a) with $100\,\tfrac{\text{kJ}}{\text{mol}}$ in a suitable orientation, (b) with $180\,\tfrac{\text{kJ}}{\text{mol}}$ with the N atom first. Predict whether the collisions are effective and check in the simulation. [Load task](?mode=stoss&rxc=no2co&e=100&ori=gut&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -137,7 +137,7 @@ $\mu = \tfrac{46.01 \cdot 28.01}{74.02} = 17.41\,\tfrac{\text{g}}{\text{mol}}$. 
 
 ### Task 6: Energy distribution at 25 °C and 35 °C
 
-Set $E_A = 50\,\tfrac{\text{kJ}}{\text{mol}}$, 25 °C and 35 °C. How do the curve, the mean energy and the fraction above $E_A$ change? [Load task](?mode=verteilung&lvl=vertieft&T1=25&two=1&T2=35&ea=50&nums=0)
+Set $E_A = 50\,\tfrac{\text{kJ}}{\text{mol}}$, 25 °C and 35 °C. How do the curve, the mean energy and the fraction above $E_A$ change? [Load task](?mode=verteilung&lvl=vertieft&T1=25&two=1&T2=35&ea=50&nums=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -148,7 +148,7 @@ The curve becomes a little flatter and wider; the mean energy rises only from $3
 
 ### Task 7: Two-point calculation (advanced level)
 
-N₂O₅ decomposes in solution with $k_1 = 3.46 \cdot 10^{-5}\,\text{s}^{-1}$ at 25 °C and $k_2 = 4.87 \cdot 10^{-3}\,\text{s}^{-1}$ at 65 °C. Calculate $E_A$. [Load task](?mode=arrhenius&lvl=vertieft&ds=n2o5&p1=1&p2=5&fit=0&nums=0)
+N₂O₅ decomposes in solution with $k_1 = 3.46 \cdot 10^{-5}\,\text{s}^{-1}$ at 25 °C and $k_2 = 4.87 \cdot 10^{-3}\,\text{s}^{-1}$ at 65 °C. Calculate $E_A$. [Load task](?mode=arrhenius&lvl=vertieft&ds=n2o5&p1=1&p2=5&fit=0&nums=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -159,7 +159,7 @@ $\ln(k_2/k_1) = \ln 140.8 = 4.947$; $\tfrac{1}{298.15\,\text{K}} - \tfrac{1}{338
 
 ### Task 8: Arrhenius line (advanced level)
 
-Use the line of best fit through all five data points to find the activation energy for the decomposition of hydrogen iodide. [Load task](?mode=arrhenius&lvl=vertieft&ds=hi&p1=1&p2=5&fit=1&nums=0)
+Use the line of best fit through all five data points to find the activation energy for the decomposition of hydrogen iodide. [Load task](?mode=arrhenius&lvl=vertieft&ds=hi&p1=1&p2=5&fit=1&nums=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>

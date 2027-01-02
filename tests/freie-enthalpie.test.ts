@@ -503,3 +503,18 @@ describe('Gekoppelte Reaktionen', () => {
     }
   });
 });
+
+describe('Aufgaben: sinnvolle Temperaturen und Schreibweise', () => {
+  const tasks = Array.from({ length: 600 }, (_, i) => makeTask(i + 1));
+
+  it('Vorgänge mit flüssigem Wasser nur bei Temperaturen, bei denen Wasser flüssig ist (Verdampfen: knapp darüber)', () => {
+    for (const t of tasks) {
+      if ((t.kind !== 'dg' && t.kind !== 'sign') || !/H₂O\(l\)|\(aq\)|Ammoniumnitrat|Silberchlorid|Glucose/.test(t.text.de)) continue;
+      for (const m of t.text.de.matchAll(/(\d[\d\u202f ]*) K(?![\w·)])/g)) expect(Number(m[1]!.replace(/\D/g, '')), t.text.de).toBeLessThan(t.reaction === 'vap' ? 401 : 373);
+    }
+  });
+
+  it('Zehnerpotenzen im Lösungstext hochgestellt', () => {
+    for (const t of tasks) expect(t.solution.de + t.solution.en).not.toContain('10^');
+  });
+});

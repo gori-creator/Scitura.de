@@ -40,7 +40,7 @@ Bei Salzen wie Kochsalz gibt es keine Moleküle. Man rechnet mit der **Formelein
 ## Ausprobieren
 
 - [10 g Eisen](?mode=zaehlen&stoff=eisen&m=10): Wie viele Atome sind das? Wie lange müsstest du zählen?
-- [Ein Schluck Wasser](?mode=zaehlen&stoff=wasser&m=18): Warum kommt genau 1 mol heraus?
+- [Ein Schluck Wasser](?mode=zaehlen&stoff=wasser&m=18): Warum kommt fast genau 1 mol heraus?
 - [Ein Goldring](?mode=zaehlen&stoff=gold&m=5): Mehr oder weniger Atome als in 5 g Aluminium?
 - [1 mol im Vergleich](?mode=einmol&stoff=wasser): Welcher Würfel ist am größten, welcher am schwersten?
 - [Schwefelsäure](?mode=formel&f=H2SO4) und [Traubenzucker](?mode=formel&f=C6H12O6): Welches Element trägt am meisten zur Masse bei?

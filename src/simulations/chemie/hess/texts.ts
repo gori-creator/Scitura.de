@@ -258,7 +258,11 @@ export function bondLines(c: TextContext, r: BondReaction, res: BondResult, valu
   lines.push({
     text:
       a < 3
-        ? de(c)
+        ? r.key === 'h2o'
+          ? de(c)
+            ? 'Fast gleich: Der Mittelwert für O–H ist aus den beiden Bindungen im Wassermolekül gebildet.'
+            : 'Almost equal: the mean value for O–H comes from the two bonds in the water molecule.'
+        : de(c)
           ? 'Fast gleich: In zweiatomigen Molekülen sind die Mittelwerte zugleich die echten Bindungsenthalpien.'
           : 'Almost equal: for diatomic molecules the mean values are the actual bond enthalpies.'
         : de(c)

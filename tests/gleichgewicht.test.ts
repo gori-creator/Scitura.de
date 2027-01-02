@@ -444,4 +444,18 @@ describe('Aufgaben', () => {
   it('gleiche Nummer gibt gleiche Aufgabe', () => {
     expect(makeTask(5)).toEqual(makeTask(5));
   });
+
+  it('Zahl in der Lösung gilt selbst als richtige Antwort (genug Stellen)', () => {
+    for (let n = 1; n <= 300; n++) {
+      const t = makeTask(n);
+      if (!['qcalc', 'eqc'].includes(t.kind)) continue;
+      const read = (s: string, de: boolean) =>
+        (s.match(/\d[\d.,]*(?: · 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/g) ?? []).map((z) => {
+          const plain = z.replace(/[.,]$/, '').replace(/ · 10(.+)/, (_, e: string) => 'e' + [...e].map((c) => (c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))).join(''));
+          return Number(de ? plain.replace(',', '.') : plain.replace(/,/g, ''));
+        });
+      expect(read(t.solution.de, true).some((x) => checkTask(t, String(x)) === true), t.solution.de).toBe(true);
+      expect(read(t.solution.en, false).some((x) => checkTask(t, String(x)) === true), t.solution.en).toBe(true);
+    }
+  });
 });

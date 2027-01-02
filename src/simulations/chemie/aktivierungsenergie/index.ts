@@ -300,7 +300,8 @@ export default defineSimulation({
       } else if (mode === 'verteilung') {
         const f1 = aboveEa(p.ea, p.T1 + K0);
         ctx.readout('info', tr('rdDist', { t: fmt.num(p.T1, 0), f: sci(f1) }));
-        key = p.two ? tr('rdRatio', { r: fmt.num(aboveEa(p.ea, p.T2 + K0) / f1, 2) }) : '–';
+        const ratio = aboveEa(p.ea, p.T2 + K0) / f1;
+        key = p.two ? tr('rdRatio', { r: ratio >= 1e5 || ratio < 0.01 ? sci(ratio) : fmt.num(ratio, 2) }) : '–';
       } else if (mode === 'arrhenius') {
         const d = data();
         const fit = linearFit(arrheniusPoints(d));
@@ -316,7 +317,7 @@ export default defineSimulation({
     const sci = (x: number) => {
       if (x <= 0) return '0';
       const e = Math.floor(Math.log10(x));
-      if (e >= -2) return fmt.num(x, 4);
+      if (e >= -2 && e < 5) return fmt.num(x, 4);
       const sup = String(e).replace('-', '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]!);
       return `${fmt.num(x / Math.pow(10, e), 2)} · 10${sup}`;
     };

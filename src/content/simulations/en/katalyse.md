@@ -111,7 +111,7 @@ $$
 
 ### Task 1: Is the catalyst used up?
 
-After the decomposition, add a second portion of hydrogen peroxide to the same manganese dioxide. What do you expect for the curve, and what does the balance show? [Load task](?mode=versuch&cat=mno2&amt=1&T=20&vol=5&cmp=aus&sec=0)
+After the decomposition, add a second portion of hydrogen peroxide to the same manganese dioxide. What do you expect for the curve, and what does the balance show? [Load task](?mode=versuch&cat=mno2&amt=1&T=20&vol=5&cmp=aus&sec=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -122,7 +122,7 @@ The second portion decomposes just as fast (half-life 23 s); the curves lie on t
 
 ### Task 2: Volume of oxygen
 
-Calculate the volume of oxygen from 5 mL of hydrogen peroxide solution ($w = 3\,\%$, $\rho = 1.0\,\tfrac{\text{g}}{\text{mL}}$) at 20 °C ($V_m = 24.06\,\tfrac{\text{L}}{\text{mol}}$). Does another catalyst change the result? [Load task](?mode=versuch&lvl=vertieft&cat=ki&amt=1&T=20&vol=5&cmp=aus&nums=0)
+Calculate the volume of oxygen from 5 mL of hydrogen peroxide solution ($w = 3\,\%$, $\rho = 1.0\,\tfrac{\text{g}}{\text{mL}}$) at 20 °C ($V_m = 24.06\,\tfrac{\text{L}}{\text{mol}}$). Does another catalyst change the result? [Load task](?mode=versuch&lvl=vertieft&cat=ki&amt=1&T=20&vol=5&cmp=aus&nums=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -133,7 +133,7 @@ $m(\text{H}_2\text{O}_2) = 5\,\text{g} \cdot 0.03 = 0.15\,\text{g}$; $n = 0.15 /
 
 ### Task 3: Reading the energy diagram
 
-Read off $E_A$ with and without catalyst and $\Delta_r H$ in the energy diagram with iodide. Which quantity does the catalyst not change? [Load task](?mode=energie&lvl=einfach&pa=iodid&Te=20)
+Read off $E_A$ with and without catalyst and $\Delta_r H$ in the energy diagram with iodide. Which quantity does the catalyst not change? [Load task](?mode=energie&lvl=vertieft&pa=iodid&Te=20&nums=1)
 
 <details>
 <summary>Show solution</summary>
@@ -144,7 +144,7 @@ $E_A = 75\,\tfrac{\text{kJ}}{\text{mol}}$ without, $56\,\tfrac{\text{kJ}}{\text{
 
 ### Task 4: Homogeneous or heterogeneous?
 
-Classify: manganese dioxide in H₂O₂ solution, iodide ions in H₂O₂ solution, platinum in exhaust gas, sulfuric acid in esterification, catalase. [Load task](?mode=versuch&cat=ki&amt=1&T=20&vol=5&cmp=mno2)
+Classify: manganese dioxide in H₂O₂ solution, iodide ions in H₂O₂ solution, platinum in exhaust gas, sulfuric acid in esterification, catalase. [Load task](?mode=versuch&cat=ki&amt=1&T=20&vol=5&cmp=mno2&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -166,7 +166,7 @@ Wrong. Up to about 44 °C the rate rises; above that the enzymes are denatured. 
 
 ### Task 6: Catalytic converter
 
-At what temperature does the catalytic converter reach 50 % conversion, and how does this change if lead blocks 90 % of the sites? [Load task](?mode=oberflaeche&lvl=vertieft&Ts=250&poi=0&sit=mittel&nums=0)
+At what temperature does the catalytic converter reach 50 % conversion, and how does this change if lead blocks 90 % of the sites? [Load task](?mode=oberflaeche&lvl=vertieft&Ts=250&poi=0&sit=mittel&nums=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -177,7 +177,7 @@ Without lead it lights off at about 252 °C; without catalyst only at about 625 
 
 ### Task 7: Speed-up factor (advanced)
 
-By what factor does iodide speed up the decomposition at 20 °C ($E_A$ falls from 75 to $56\,\tfrac{\text{kJ}}{\text{mol}}$) if the pre-exponential factor stays the same? How large is the factor at 60 °C? [Load task](?mode=energie&lvl=vertieft&pa=iodid&Te=20&nums=0)
+By what factor does iodide speed up the decomposition at 20 °C ($E_A$ falls from 75 to $56\,\tfrac{\text{kJ}}{\text{mol}}$) if the pre-exponential factor stays the same? How large is the factor at 60 °C? [Load task](?mode=energie&lvl=vertieft&pa=iodid&Te=20&nums=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -188,7 +188,7 @@ By what factor does iodide speed up the decomposition at 20 °C ($E_A$ falls fro
 
 ### Task 8: Michaelis–Menten (advanced)
 
-For catalase in the model, $K_M = 25\,\tfrac{\text{mmol}}{\text{L}}$. What fraction of $v_{\max}$ does the enzyme reach at $75\,\tfrac{\text{mmol}}{\text{L}}$? What does a competitive inhibitor with $[\text{I}]/K_i = 2$ change? [Load task](?mode=enzym&lvl=vertieft&S=75&Tz=20&ph=7&inh=0&nums=0)
+For catalase in the model, $K_M = 25\,\tfrac{\text{mmol}}{\text{L}}$. What fraction of $v_{\max}$ does the enzyme reach at $75\,\tfrac{\text{mmol}}{\text{L}}$? What does a competitive inhibitor with $[\text{I}]/K_i = 2$ change? [Load task](?mode=enzym&lvl=vertieft&S=75&Tz=20&ph=7&inh=0&nums=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -199,7 +199,7 @@ $v / v_{\max} = 75 / (25 + 75) = 0.75$. With inhibitor, $K_M$ acts three times a
 
 ### Task 9: Catalyst and equilibrium (advanced)
 
-1 mol of acetic acid and 1 mol of ethanol react ($K = 4$). Calculate the amount of ester at equilibrium. How do sulfuric acid and an excess of 2 mol of ethanol change the result? [Load task](?mode=gleichgewicht&lvl=vertieft&alc=1&tq=120&nums=0)
+1 mol of acetic acid and 1 mol of ethanol react ($K = 4$). Calculate the amount of ester at equilibrium. How do sulfuric acid and an excess of 2 mol of ethanol change the result? [Load task](?mode=gleichgewicht&lvl=vertieft&alc=1&tq=120&nums=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -210,7 +210,7 @@ $x^2 / (1 - x)^2 = 4 \Rightarrow x = 2/3\,\text{mol} \approx 0.67\,\text{mol}$, 
 
 ### Task 10: Steps (advanced)
 
-Add the two steps of iodide catalysis. Which particles cancel? Which is the catalyst, which the intermediate? [Load task](?mode=energie&lvl=vertieft&pa=iodid&Te=20&nums=1)
+Add the two steps of iodide catalysis. Which particles cancel? Which is the catalyst, which the intermediate? [Load task](?mode=energie&lvl=vertieft&pa=iodid&Te=20&nums=1&_hide=1)
 
 <details>
 <summary>Show solution</summary>

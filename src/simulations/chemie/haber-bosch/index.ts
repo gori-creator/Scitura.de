@@ -492,7 +492,7 @@ export default defineSimulation({
       const eq = equilibrium(T(), p.pb, p.ra, p.ig / 100);
       w.line('N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g)', t.text, 700, 12);
       w.line(tx('ΔH = −91,8 kJ/mol (exotherm), 4 → 2 Gasteilchen', 'ΔH = −91.8 kJ/mol (exothermic), 4 → 2 gas particles'), t.muted, 600, 11);
-      w.line(`ϑ = ${num(p.tc, 0)} °C · p = ${num(p.pb, 0)} bar · K_p = ${sig(kp(T()), 3)} bar⁻²`, t.series[0]!, 700, 11.5);
+      w.line(`ϑ = ${num(p.tc, 0)} °C · p = ${num(p.pb, 0)} bar · K_p = ${ctx.hidden ? '?' : sig(kp(T()), 3)} bar⁻²`, t.series[0]!, 700, 11.5);
       w.line(tx(`NH₃ im Gleichgewicht: ${num(eq.x[2] * 100, 1)} % · Umsatz N₂: ${num(eq.conversionN2 * 100, 1)} %`, `NH₃ at equilibrium: ${num(eq.x[2] * 100, 1)} % · N₂ conversion: ${num(eq.conversionN2 * 100, 1)} %`), t.series[4]!, 700, 11.5);
       w.y += 4;
       // gestapelter Balken
@@ -525,7 +525,8 @@ export default defineSimulation({
         w.line(tx('40 Teilchen im Verhältnis der Gleichgewichtsmischung', '40 particles in the ratio of the equilibrium mixture'), t.muted, 500, 10.5);
       }
       const ref = crossover() - 273.15;
-      w.line(tx(`ΔG = ${num(deltaG(T()), 1)} kJ/mol; unter ${num(ref, 0)} °C wäre ΔG < 0 (K_p > 1).`, `ΔG = ${num(deltaG(T()), 1)} kJ/mol; below ${num(ref, 0)} °C ΔG < 0 (K_p > 1).`), t.muted, 500, 10.5);
+      // Aufgabenmodus: ΔG und K_p sind dort gesucht
+      if (!ctx.hidden) w.line(tx(`ΔG = ${num(deltaG(T()), 1)} kJ/mol; unter ${num(ref, 0)} °C wäre ΔG < 0 (K_p > 1).`, `ΔG = ${num(deltaG(T()), 1)} kJ/mol; below ${num(ref, 0)} °C ΔG < 0 (K_p > 1).`), t.muted, 500, 10.5);
       w.done();
     }
 
@@ -574,6 +575,13 @@ export default defineSimulation({
       w.y += 2;
       if (p.cat) {
         w.line(tx(`Beste Temperatur: ${num(opt.T - 273.15, 0)} °C mit ${num(opt.x * 100, 1)} % NH₃`, `Best temperature: ${num(opt.T - 273.15, 0)} °C with ${num(opt.x * 100, 1)} % NH₃`), t.series[4]!, 700, 12);
+      }
+      // Aufgabenmodus: Die Erklärungen wären die Lösung
+      if (ctx.hidden) {
+        w.done();
+        return;
+      }
+      if (p.cat) {
         const cold = 300 + 273.15;
         w.line(
           tx(
@@ -1214,7 +1222,7 @@ export default defineSimulation({
         700,
         fs,
       );
-      if (pr.tOut > T_CAT_MAX) write(tx(`Achtung: ${deg(pr.tOut)} schädigen den Katalysator. Echte Reaktoren kühlen zwischen mehreren Schichten.`, `Careful: ${deg(pr.tOut)} damage the catalyst. Real reactors cool between several beds.`), t.series[1]!, 600, fs - 0.5);
+      if (pr.tOut > T_CAT_MAX && !ctx.hidden) write(tx(`Achtung: ${deg(pr.tOut)} schädigen den Katalysator. Echte Reaktoren kühlen zwischen mehreren Schichten.`, `Careful: ${deg(pr.tOut)} damage the catalyst. Real reactors cool between several beds.`), t.series[1]!, 600, fs - 0.5);
       y += 2;
       write(
         tx(`Ausbeute je Durchgang ${num(pr.yieldPass * 100, 1)} % (Gleichgewicht ${num(pr.yieldEq * 100, 1)} %), mit Rückführung ${num(pr.yieldTotal * 100, 1)} %.`, `Yield per pass ${num(pr.yieldPass * 100, 1)} % (equilibrium ${num(pr.yieldEq * 100, 1)} %), with recycling ${num(pr.yieldTotal * 100, 1)} %.`),
@@ -1266,7 +1274,7 @@ export default defineSimulation({
       const m = mode();
       if (m === 'lage') {
         ctx.readout('x', `${num(100 * nh3Fraction(T(), p.pb, p.ra, p.ig / 100), 1)} %`);
-        ctx.readout('k', `${sig(kp(T()), 3)} bar⁻²`);
+        ctx.readout('k', ctx.hidden ? '?' : `${sig(kp(T()), 3)} bar⁻²`);
       } else if (m === 'kompromiss') {
         if (p.cat) ctx.readout('opt', `${num(optimumTemperature(p.pb, p.vt, p.cat).T - 273.15, 0)} °C`);
       } else if (m === 'anlage') {
@@ -1292,6 +1300,7 @@ export default defineSimulation({
     }
 
     return {
+      hiddenChange: () => updateReadouts(),
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
         if (fresh || changed.has('qn')) {

@@ -163,7 +163,7 @@ First the gas gets darker: the same amount of NO₂ is in half the space (concen
 <details>
 <summary>Solution</summary>
 
-x more mol react: (⅔ + x)² / ((4/3 − x)(⅓ − x)) = 4. Rearranged: 3x² − 8x + 4/3 = 0, so x = (8 − √48) / 6 = 0.179 mol. Ester: 0.667 + 0.179 = 0.846 mol. Only 0.155 mol of alcohol is left.
+x more mol react: (⅔ + x)² / ((4/3 − x)(⅓ − x)) = 4. Rearranged: 3x² − 8x + 4/3 = 0, so x = (8 − √48) / 6 = 0.179 mol. Ester: ⅔ + 0.179 = 0.845 mol. Only 0.155 mol of alcohol is left.
 
 </details>
 

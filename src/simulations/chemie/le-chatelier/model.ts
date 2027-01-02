@@ -552,8 +552,8 @@ export function makeTask(n: number): LcTask {
         tol: 0,
         choices: SHIFT,
         solution: L(
-          `(${ans}): Gasteilchen zählen (Feststoffe nicht): Δν(Gas) = ${g.dn > 0 ? '+' : ''}${g.dn}. ${s === 0 ? 'Links und rechts gleich viele Gasteilchen – Druck ändert die Lage nicht.' : `Das System weicht zur Seite mit weniger Gasteilchen aus: nach ${s === 1 ? 'rechts' : 'links'}.`}`,
-          `(${ans}): Count gas particles (not solids): Δν(gas) = ${g.dn > 0 ? '+' : ''}${g.dn}. ${s === 0 ? 'Same number of gas particles on both sides – pressure does not change the position.' : `The system shifts to the side with fewer gas particles: to the ${s === 1 ? 'right' : 'left'}.`}`,
+          `(${ans}): Gasteilchen zählen (Feststoffe nicht): Δν(Gas) = ${g.dn > 0 ? '+' : ''}${de(g.dn, 0)}. ${s === 0 ? 'Links und rechts gleich viele Gasteilchen – Druck ändert die Lage nicht.' : `Das System weicht zur Seite mit weniger Gasteilchen aus: nach ${s === 1 ? 'rechts' : 'links'}.`}`,
+          `(${ans}): Count gas particles (not solids): Δν(gas) = ${g.dn > 0 ? '+' : ''}${en(g.dn, 0)}. ${s === 0 ? 'Same number of gas particles on both sides – pressure does not change the position.' : `The system shifts to the side with fewer gas particles: to the ${s === 1 ? 'right' : 'left'}.`}`,
         ),
       };
     }
@@ -672,8 +672,8 @@ export function makeTask(n: number): LcTask {
         unit: 'mol/L',
         tol: 0.03,
         solution: L(
-          `ln(K₂/K₁) = −ΔH/R · (1/T₂ − 1/T₁) = −57 200/8,314 · (1/${T2} − 1/298) = ${de(Math.log(K2 / 4.6e-3), 3)}. K₂ = ${de(K2, 2)} mol/L. Endotherm: Erwärmen vergrößert K.`,
-          `ln(K₂/K₁) = −ΔH/R · (1/T₂ − 1/T₁) = −57,200/8.314 · (1/${T2} − 1/298) = ${en(Math.log(K2 / 4.6e-3), 3)}. K₂ = ${en(K2, 2)} mol/L. Endothermic: heating increases K.`,
+          `ln(K₂/K₁) = −ΔH/R · (1/T₂ − 1/T₁) = −57 200/8,314 · (1/${T2} − 1/298) = ${de(Math.log(K2 / 4.6e-3), 3)}. K₂ = ${de(K2, 4)} mol/L. Endotherm: Erwärmen vergrößert K.`,
+          `ln(K₂/K₁) = −ΔH/R · (1/T₂ − 1/T₁) = −57,200/8.314 · (1/${T2} − 1/298) = ${en(Math.log(K2 / 4.6e-3), 3)}. K₂ = ${en(K2, 4)} mol/L. Endothermic: heating increases K.`,
         ),
       };
     }

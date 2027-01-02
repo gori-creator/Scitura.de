@@ -213,7 +213,7 @@ export default defineSimulation({
   readouts: [
     { key: 'dg', label: L('ΔG', 'ΔG'), spoiler: true },
     { key: 'k', label: L('K', 'K'), spoiler: true },
-    { key: 'e', label: L('ΔE', 'ΔE') },
+    { key: 'e', label: L('ΔE', 'ΔE'), spoiler: true },
     { key: 'tl', label: L('Grenztemperatur', 'Limiting temperature'), spoiler: true },
   ],
   presets: [
@@ -286,13 +286,16 @@ export default defineSimulation({
       color: () => ctx.theme.series[4]!,
     });
 
+    /** Gerade verdeckt: „Erst vermuten“ bis zum Aufdecken, sonst der Aufgabenmodus. */
+    const lineHidden = () => (p.gs ? !revealed : ctx.isHidden('dg'));
+
     /** Höhe der ziehbaren Temperaturmarke im Diagramm. */
     function markY(): number {
       const m = mode();
-      if (m === 'diagramm') return p.gs && !revealed ? 0 : deltaG(rx(), p.t);
-      if (m === 'gleichgewicht') return Math.max(rng1.y[0], Math.min(rng1.y[1], log10K(rx(), p.t)));
+      if (m === 'diagramm') return lineHidden() ? 0 : deltaG(rx(), p.t);
+      if (m === 'gleichgewicht') return ctx.isHidden('k') ? 0 : Math.max(rng1.y[0], Math.min(rng1.y[1], log10K(rx(), p.t)));
       if (m === 'kopplung') return couplingData(p.kp as CouplingId).total.dG(p.t);
-      if (m === 'zelle') return cellVoltage(reactionData(p.cx as ReactionId), REACTIONS[p.cx as ReactionId].z!, p.t);
+      if (m === 'zelle') return ctx.isHidden('e') ? 0 : cellVoltage(reactionData(p.cx as ReactionId), REACTIONS[p.cx as ReactionId].z!, p.t);
       return oxideG(p.me as OxideId, p.t);
     }
 
@@ -531,7 +534,9 @@ export default defineSimulation({
         const hi = Math.max(...es);
         const span = Math.max(0.1, hi - lo);
         plot.setAxes({ x: { label: 'T in K', minStep: 25 }, y: { label: 'ΔE in V', format: (v) => num(v, 2) } });
-        range1([xmin, xmax], [Math.max(0, lo - span * 0.4), hi + span * 0.4]);
+        // Aufgabenmodus: fester Bereich, sonst verrät schon die Achse die Spannung
+        if (ctx.isHidden('e')) range1([xmin, xmax], [0, 3]);
+        else range1([xmin, xmax], [Math.max(0, lo - span * 0.4), hi + span * 0.4]);
       } else if (m === 'kopplung') {
         const c = COUPLINGS[p.kp as CouplingId];
         const cd = couplingData(p.kp as CouplingId);
@@ -634,11 +639,9 @@ export default defineSimulation({
     function drawDiagramBars(r: Rect): void {
       const t = th();
       const d = rx();
-      const hidden = p.gs && !revealed;
-      const bars: [number, string, string][] = [
-        [d.dH, t.series[3]!, 'ΔH'],
-        [-boundEnergy(d, p.t), t.series[5]!, '−T·ΔS'],
-      ];
+      const hidden = lineHidden();
+      const bars: [number, string, string][] = [[d.dH, t.series[3]!, 'ΔH']];
+      if (!ctx.isHidden('dg')) bars.push([-boundEnergy(d, p.t), t.series[5]!, '−T·ΔS']);
       if (!hidden) bars.push([deltaG(d, p.t), deltaG(d, p.t) < 0 ? t.series[2]! : t.series[1]!, 'ΔG']);
       drawBars(r, tx(`Bei T = ${num(p.t, 0)} K in kJ/mol`, `At T = ${num(p.t, 0)} K in kJ/mol`), bars);
     }
@@ -646,7 +649,7 @@ export default defineSimulation({
     function drawDiagramCard(r: Rect): void {
       const t = th();
       const d = rx();
-      const hidden = p.gs && !revealed;
+      const hidden = lineHidden();
       const g = deltaG(d, p.t);
       const w = card(r, hidden ? t.series[4]! : g < 0 ? t.series[2]! : t.series[1]!);
       w.line(d.text, t.text, 700, 12);
@@ -700,9 +703,10 @@ export default defineSimulation({
         const y = log10K(d, T);
         if (y >= ylo - 1 && y <= yhi + 1) pts.push([T, y]);
       }
-      plot.polyline(pts, { color: t.series[0], width: 3 });
+      const hide = ctx.isHidden('k');
+      if (!hide) plot.polyline(pts, { color: t.series[0], width: 3 });
       const tc = limitTemperature(d);
-      if (tc !== null && tc < xmax) {
+      if (!hide && tc !== null && tc < xmax) {
         // steigt die Kurve, steht die Schrift links vom Punkt, fällt sie, rechts
         const rises = log10K(d, xmax) > log10K(d, Math.max(x0, 100));
         const kLeft = tc > x0 + (rises ? 0.25 : 0.65) * (xmax - x0);
@@ -711,7 +715,7 @@ export default defineSimulation({
       }
       const y = log10K(d, p.t);
       plot.vline(p.t, { color: withAlpha(t.series[4]!, 0.8), width: 1.5, dash: [5, 4] });
-      if (y >= ylo && y <= yhi) plot.point(p.t, y, { color: t.series[4], radius: 6 });
+      if (!hide && y >= ylo && y <= yhi) plot.point(p.t, y, { color: t.series[4], radius: 6 });
       // Schilder zuletzt, damit keine Linie durch die Schrift läuft
       // fällt die Kurve, sind oben rechts und unten links frei
       const falls = log10K(d, xmax) < log10K(d, Math.max(x0, 100));
@@ -730,6 +734,13 @@ export default defineSimulation({
       plot2.begin();
       plot2.grid();
       plot2.segment([0, 0], [1, deltaG(rx(), p.t)], { color: withAlpha(t.muted, 0.8), width: 1.5, dash: [5, 4] });
+      if (ctx.isHidden('k')) {
+        // Aufgabenmodus: die Lage des Gleichgewichts nicht verraten
+        plot2.axes();
+        plot2.end();
+        legend(plot2, [[t.muted, tx('ohne Mischen: ξ · ΔG°', 'without mixing: ξ · ΔG°')]]);
+        return;
+      }
       plot2.polyline(c, { color: t.series[0], width: 3 });
       const gMin = c.reduce((a, b) => (b[1] < a[1] ? b : a));
       plot2.vline(xi, { color: withAlpha(t.series[2]!, 0.7), width: 1.2, dash: [4, 4] });
@@ -752,6 +763,11 @@ export default defineSimulation({
       w.line(d.text, t.text, 700, 12);
       w.y += 2;
       w.line(`ΔG°(${num(p.t, 0)} K) = ${num(g, 2)} kJ/mol`, g < 0 ? t.series[2]! : t.series[1]!, 700, 13);
+      if (ctx.isHidden('k')) {
+        w.line('K = e^(−ΔG°/(R·T)) = ?', t.series[0]!, 700, 13);
+        w.done();
+        return;
+      }
       w.line(`K = e^(−ΔG°/(R·T)) = ${kText(lg)}`, t.series[0]!, 700, 13);
       w.line(`lg K = ${num(lg, 2)}`, t.muted, 600, 11);
       w.y += 3;
@@ -796,7 +812,7 @@ export default defineSimulation({
       drawBars(r, tx(`Energie je Formelumsatz in kJ/mol (${num(p.t, 0)} K)`, `Energy per formula conversion in kJ/mol (${num(p.t, 0)} K)`), [
         [d.dH, t.series[3]!, 'ΔH'],
         [-e.work, t.series[0]!, tx('ΔG', 'ΔG')],
-        [e.heat, t.series[5]!, 'T·ΔS'],
+        ...(ctx.isHidden('e') ? [] : ([[e.heat, t.series[5]!, 'T·ΔS']] as [number, string, string][])),
       ]);
     }
 
@@ -808,11 +824,12 @@ export default defineSimulation({
       const [x0, x1] = rng1.x;
       plot.begin();
       plot.grid();
-      plot.segment([x0, cellVoltage(d, z, x0)], [x1, cellVoltage(d, z, x1)], { color: t.series[0], width: 3 });
+      const hide = ctx.isHidden('e');
+      if (!hide) plot.segment([x0, cellVoltage(d, z, x0)], [x1, cellVoltage(d, z, x1)], { color: t.series[0], width: 3 });
       plot.vline(298.15, { color: withAlpha(t.muted, 0.6), width: 1, dash: [3, 4] });
       plot.vline(p.t, { color: withAlpha(t.series[4]!, 0.8), width: 1.5, dash: [5, 4] });
-      plot.point(p.t, cellVoltage(d, z, p.t), { color: t.series[4], radius: 6 });
-      plot.text(p.t, cellVoltage(d, z, p.t), `${num(cellVoltage(d, z, p.t), 3)} V`, { color: t.series[4], size: 12, weight: 'bold', align: 'left', baseline: 'bottom', offset: [8, -6] });
+      if (!hide) plot.point(p.t, cellVoltage(d, z, p.t), { color: t.series[4], radius: 6 });
+      if (!hide) plot.text(p.t, cellVoltage(d, z, p.t), `${num(cellVoltage(d, z, p.t), 3)} V`, { color: t.series[4], size: 12, weight: 'bold', align: 'left', baseline: 'bottom', offset: [8, -6] });
       plot.axes();
       plot.end();
       legend(plot, [
@@ -832,6 +849,11 @@ export default defineSimulation({
       w.line(d.text, t.text, 700, 12);
       w.line(`z = ${z}`, t.muted, 600, 11);
       w.y += 2;
+      if (ctx.isHidden('e')) {
+        w.line('ΔE = −ΔG / (z · F) = ?', t.series[0]!, 700, 12);
+        w.done();
+        return;
+      }
       w.line(`ΔE = −ΔG / (z · F) = ${num(-g * 1000, 0)} J/mol / (${z} · ${num(FARADAY, 0)} C/mol) = ${num(E, 3)} V`, t.series[0]!, 700, 12);
       w.y += 2;
       const eff = (g / d.dH) * 100;
@@ -908,6 +930,15 @@ export default defineSimulation({
       g.lineWidth = 1.5;
       roundRect(g, box.x, box.y, box.w, box.h, 8);
       g.stroke();
+      if (ctx.isHidden('k')) {
+        g.font = `700 28px ${t.font}`;
+        g.fillStyle = t.muted;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('?', box.x + box.w / 2, box.y + box.h / 2);
+        g.restore();
+        return;
+      }
       // Legende rechts oben im Kasten
       g.font = `700 11px ${t.font}`;
       g.textAlign = 'right';
@@ -1073,12 +1104,12 @@ export default defineSimulation({
       const dg = reductionG(me, re, p.t);
       const tr = reductionTemperature(me, re);
       const ok = dg < 0;
-      const w = card(r, ok ? t.series[2]! : t.series[1]!);
+      const w = card(r, ctx.isHidden('dg') ? t.series[0]! : ok ? t.series[2]! : t.series[1]!);
       w.head(tx('Je mol O₂', 'Per mol O₂'));
       w.line(`${OXIDES[me].label}: ΔG° = ${num(oxideG(me, p.t), 0)} kJ`, oxideColor(me), 700, 12);
       w.line(`${OXIDES[re].label}: ΔG° = ${num(oxideG(re, p.t), 0)} kJ`, oxideColor(re), 700, 12);
       w.y += 3;
-      w.line(
+      if (!ctx.isHidden('dg')) w.line(
         ok
           ? tx(
               `Bei ${num(p.t, 0)} K kann ${OXIDES[re].name.de} das Oxid von ${OXIDES[me].name.de} reduzieren: ΔG = ${num(dg, 0)} kJ je mol O₂.`,
@@ -1092,7 +1123,7 @@ export default defineSimulation({
         700,
         12,
       );
-      if (tr !== null && tr < 2500) w.line(tx(`Die Linien schneiden sich bei ${num(tr, 0)} K (${num(tr - 273.15, 0)} °C).`, `The lines cross at ${num(tr, 0)} K (${num(tr - 273.15, 0)} °C).`));
+      if (tr !== null && tr < 2500 && !ctx.isHidden('tl')) w.line(tx(`Die Linien schneiden sich bei ${num(tr, 0)} K (${num(tr - 273.15, 0)} °C).`, `The lines cross at ${num(tr, 0)} K (${num(tr - 273.15, 0)} °C).`));
       w.y += 3;
       w.line(
         tx(
@@ -1185,7 +1216,7 @@ export default defineSimulation({
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'diagramm') {
-          drawLine(rx(), p.t, p.gs && !revealed);
+          drawLine(rx(), p.t, lineHidden());
           if (lo.bars) drawDiagramBars(lo.bars);
           if (lo.card) drawDiagramCard(lo.card);
         } else if (m === 'gleichgewicht') {
@@ -1206,6 +1237,8 @@ export default defineSimulation({
           if (lo.card) drawEllinghamCard(lo.card);
         }
       },
+      // Achsenbereich der Zellspannung hängt vom Aufgabenmodus ab
+      hiddenChange: setupPlots,
       destroy: () => surface.destroy(),
     };
   },

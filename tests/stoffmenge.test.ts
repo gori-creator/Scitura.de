@@ -31,6 +31,11 @@ describe('Stoffmenge: Grundwerte', () => {
 });
 
 describe('Stoffmenge: Formeln', () => {
+  it('Aufgaben: nur Indizes tiefgestellt, nicht der Faktor vor dem Kristallwasser', () => {
+    const texts = Array.from({ length: 400 }, (_, i) => makeTask(i + 1)).map((t) => t.text.de + t.solution.de).join('\n');
+    expect(texts).toContain('CuSO₄·5H₂O');
+    expect(texts).not.toMatch(/·[₀-₉]/);
+  });
   it('Aufschlüsselung in Reihenfolge der Formel', () => {
     const b = breakdown('H2SO4');
     expect(b.ok).toBe(true);

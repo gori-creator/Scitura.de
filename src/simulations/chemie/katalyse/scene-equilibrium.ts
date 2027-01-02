@@ -19,6 +19,8 @@ export interface EquilibriumView {
   cat: Run;
   numbers: boolean;
   simple: boolean;
+  /** Aufgabenmodus: Lösungen (Zahlen, Einordnung) noch nicht zeigen */
+  hide: boolean;
 }
 
 /** Hin- und Rückgeschwindigkeit (mol/(L·min)) und Q zu den Konzentrationen c */
@@ -56,7 +58,7 @@ function drawCurves(v: View, r: Rect, s: EquilibriumView): void {
   g.lineTo(ax.right, ax.Y(xEq));
   g.stroke();
   g.restore();
-  label(v, v.tr('eqLine', { x: v.fmt.fixed(xEq, 2) }), ax.right - 4, ax.Y(xEq) - 9, { size: 11.5, align: 'right', color: v.th.muted, halo: true });
+  label(v, v.tr('eqLine', { x: s.hide ? '?' : v.fmt.fixed(xEq, 2) }), ax.right - 4, ax.Y(xEq) - 9, { size: 11.5, align: 'right', color: v.th.muted, halo: true });
   const cCat = v.th.series[2]!;
   const cUn = v.th.series[1]!;
   polyline(v, ax, s.uncat.map((p) => [p.t, p.c[2]!] as [number, number]), cUn, { width: 2.6 });

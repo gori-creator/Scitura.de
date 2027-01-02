@@ -65,8 +65,8 @@ export const REACTIONS: Record<ReactionId, ReactionDef> = {
     cmax: 2,
     short: [L('Säure', 'acid'), L('Alkohol', 'alcohol'), L('Ester', 'ester'), L('Wasser', 'water')],
     note: L(
-      'Klassischer Versuch von Berthelot und Péan de Saint-Gilles (1862): Aus 1 mol Säure und 1 mol Alkohol entstehen höchstens etwa ⅔ mol Ester – egal ob man von links oder von rechts startet. Kein Gas, alle Stoffe flüssig: K_c hat keine Einheit.',
-      'Classic experiment by Berthelot and Péan de Saint-Gilles (1862): 1 mol of acid and 1 mol of alcohol give at most about ⅔ mol of ester – whether you start from the left or from the right. No gas, all liquids: K_c has no unit.',
+      'Klassischer Versuch von Berthelot und Péan de Saint-Gilles (1862): Aus 1 mol Säure und 1 mol Alkohol entstehen höchstens etwa ⅔ mol Ester – egal ob man von links oder von rechts startet. Auf beiden Seiten stehen gleich viele Teilchen (Δν = 0): K_c hat keine Einheit.',
+      'Classic experiment by Berthelot and Péan de Saint-Gilles (1862): 1 mol of acid and 1 mol of alcohol give at most about ⅔ mol of ester – whether you start from the left or from the right. The same number of particles on both sides (Δν = 0): K_c has no unit.',
     ),
   },
   hi: {
@@ -586,8 +586,8 @@ export function makeTask(n: number): EqTask {
         tol: 0,
         choices: [L('nach rechts (mehr Ester)', 'to the right (more ester)'), L('nach links (mehr Säure und Alkohol)', 'to the left (more acid and alcohol)'), L('gar nicht, es ist im Gleichgewicht', 'not at all, it is at equilibrium')],
         solution: L(
-          `Q = ${de(c[2]!, 1)} · ${de(c[3]!, 1)} / (${de(c[0]!, 1)} · ${de(c[1]!, 1)}) = ${de(Q)}. ${Q < 4 ? 'Q < K: Es bildet sich mehr Produkt (nach rechts).' : Q > 4 ? 'Q > K: Die Rückreaktion überwiegt (nach links).' : 'Q = K: Gleichgewicht.'}`,
-          `Q = ${en(c[2]!, 1)} · ${en(c[3]!, 1)} / (${en(c[0]!, 1)} · ${en(c[1]!, 1)}) = ${en(Q)}. ${Q < 4 ? 'Q < K: more product forms (to the right).' : Q > 4 ? 'Q > K: the back reaction predominates (to the left).' : 'Q = K: equilibrium.'}`,
+          `Q = ${de(c[2]!, 1)} · ${de(c[3]!, 1)} / (${de(c[0]!, 1)} · ${de(c[1]!, 1)}) = ${de(Q)}. ${ans === 1 ? 'Q < K: Es bildet sich mehr Produkt (nach rechts).' : ans === 2 ? 'Q > K: Die Rückreaktion überwiegt (nach links).' : 'Q = K: Gleichgewicht.'}`,
+          `Q = ${en(c[2]!, 1)} · ${en(c[3]!, 1)} / (${en(c[0]!, 1)} · ${en(c[1]!, 1)}) = ${en(Q)}. ${ans === 1 ? 'Q < K: more product forms (to the right).' : ans === 2 ? 'Q > K: the back reaction predominates (to the left).' : 'Q = K: equilibrium.'}`,
         ),
         show: { rx: 'ester', c0: c },
       };
@@ -630,8 +630,8 @@ export function makeTask(n: number): EqTask {
         unit: 'mol/L',
         tol: 0.02,
         solution: L(
-          `Q = c²(NO₂) / c(N₂O₄) = ${de(b, 3)}² / ${de(a, 3)} = ${de(Q, 2)} mol/L. Vergleich mit K_c = 4,6 · 10⁻³ mol/L: ${Q < 4.6e-3 ? 'Q < K, es zerfällt weiteres N₂O₄.' : 'Q > K, NO₂ dimerisiert zu N₂O₄.'}`,
-          `Q = c²(NO₂) / c(N₂O₄) = ${en(b, 3)}² / ${en(a, 3)} = ${en(Q, 2)} mol/L. Compared with K_c = 4.6 · 10⁻³ mol/L: ${Q < 4.6e-3 ? 'Q < K, more N₂O₄ dissociates.' : 'Q > K, NO₂ dimerises to N₂O₄.'}`,
+          `Q = c²(NO₂) / c(N₂O₄) = ${de(b, 3)}² / ${de(a, 3)} = ${de(Q, Q >= 0.01 ? 4 : 2)} mol/L. Vergleich mit K_c = 4,6 · 10⁻³ mol/L: ${Q < 4.6e-3 ? 'Q < K, es zerfällt weiteres N₂O₄.' : 'Q > K, NO₂ dimerisiert zu N₂O₄.'}`,
+          `Q = c²(NO₂) / c(N₂O₄) = ${en(b, 3)}² / ${en(a, 3)} = ${en(Q, Q >= 0.01 ? 4 : 2)} mol/L. Compared with K_c = 4.6 · 10⁻³ mol/L: ${Q < 4.6e-3 ? 'Q < K, more N₂O₄ dissociates.' : 'Q > K, NO₂ dimerises to N₂O₄.'}`,
         ),
         show: { rx: 'no2', c0: [a, b] },
       };
@@ -691,8 +691,8 @@ export function makeTask(n: number): EqTask {
         unit: 'mol/L',
         tol: 0.02,
         solution: L(
-          `Mit x = umgesetztes N₂O₄: (2x)² / (${de(c0, 2)} − x) = 4,6 · 10⁻³ → 4x² + 4,6 · 10⁻³ x − ${de(4.6e-3 * c0, 2)} = 0 → x = ${de(c[1]! / 2, 2)} mol/L, c(NO₂) = 2x = ${de(c[1]!, 2)} mol/L.`,
-          `With x = N₂O₄ converted: (2x)² / (${en(c0, 2)} − x) = 4.6 · 10⁻³ → 4x² + 4.6 · 10⁻³ x − ${en(4.6e-3 * c0, 2)} = 0 → x = ${en(c[1]! / 2, 2)} mol/L, c(NO₂) = 2x = ${en(c[1]!, 2)} mol/L.`,
+          `Mit x = umgesetztes N₂O₄: (2x)² / (${de(c0, 2)} − x) = 4,6 · 10⁻³ → 4x² + 4,6 · 10⁻³ x − ${de(4.6e-3 * c0, 2)} = 0 → x = ${de(c[1]! / 2, 5)} mol/L, c(NO₂) = 2x = ${de(c[1]!, 4)} mol/L.`,
+          `With x = N₂O₄ converted: (2x)² / (${en(c0, 2)} − x) = 4.6 · 10⁻³ → 4x² + 4.6 · 10⁻³ x − ${en(4.6e-3 * c0, 2)} = 0 → x = ${en(c[1]! / 2, 5)} mol/L, c(NO₂) = 2x = ${en(c[1]!, 4)} mol/L.`,
         ),
         show: { rx: 'no2', c0: [c0, 0] },
       };

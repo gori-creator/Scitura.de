@@ -115,7 +115,7 @@ Der Umsatz bleibt bei knapp 20 % stehen, sobald der Brenner weg ist. Die Reaktio
 
 ### Aufgabe 4: Zu wenig Energie oder falsche Ausrichtung?
 
-NO₂ und CO stoßen (a) mit $100\,\tfrac{\text{kJ}}{\text{mol}}$ in passender Ausrichtung, (b) mit $180\,\tfrac{\text{kJ}}{\text{mol}}$ mit dem N-Atom voran zusammen. Sage vorher, ob die Stöße wirksam sind, und prüfe in der Simulation. [Aufgabe laden](?mode=stoss&rxc=no2co&e=100&ori=gut)
+NO₂ und CO stoßen (a) mit $100\,\tfrac{\text{kJ}}{\text{mol}}$ in passender Ausrichtung, (b) mit $180\,\tfrac{\text{kJ}}{\text{mol}}$ mit dem N-Atom voran zusammen. Sage vorher, ob die Stöße wirksam sind, und prüfe in der Simulation. [Aufgabe laden](?mode=stoss&rxc=no2co&e=100&ori=gut&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -137,7 +137,7 @@ $\mu = \tfrac{46{,}01 \cdot 28{,}01}{74{,}02} = 17{,}41\,\tfrac{\text{g}}{\text{
 
 ### Aufgabe 6: Energieverteilung bei 25 °C und 35 °C
 
-Stelle $E_A = 50\,\tfrac{\text{kJ}}{\text{mol}}$, 25 °C und 35 °C ein. Wie ändern sich die Kurve, die mittlere Energie und der Anteil über $E_A$? [Aufgabe laden](?mode=verteilung&lvl=vertieft&T1=25&two=1&T2=35&ea=50&nums=0)
+Stelle $E_A = 50\,\tfrac{\text{kJ}}{\text{mol}}$, 25 °C und 35 °C ein. Wie ändern sich die Kurve, die mittlere Energie und der Anteil über $E_A$? [Aufgabe laden](?mode=verteilung&lvl=vertieft&T1=25&two=1&T2=35&ea=50&nums=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -148,7 +148,7 @@ Die Kurve wird etwas flacher und breiter, die mittlere Energie steigt nur von $3
 
 ### Aufgabe 7: Zwei-Punkte-Rechnung (erhöhtes Niveau)
 
-N₂O₅ zerfällt in Lösung bei 25 °C mit $k_1 = 3{,}46 \cdot 10^{-5}\,\text{s}^{-1}$, bei 65 °C mit $k_2 = 4{,}87 \cdot 10^{-3}\,\text{s}^{-1}$. Berechne $E_A$. [Aufgabe laden](?mode=arrhenius&lvl=vertieft&ds=n2o5&p1=1&p2=5&fit=0&nums=0)
+N₂O₅ zerfällt in Lösung bei 25 °C mit $k_1 = 3{,}46 \cdot 10^{-5}\,\text{s}^{-1}$, bei 65 °C mit $k_2 = 4{,}87 \cdot 10^{-3}\,\text{s}^{-1}$. Berechne $E_A$. [Aufgabe laden](?mode=arrhenius&lvl=vertieft&ds=n2o5&p1=1&p2=5&fit=0&nums=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -159,7 +159,7 @@ $\ln(k_2/k_1) = \ln 140{,}8 = 4{,}947$; $\tfrac{1}{298{,}15\,\text{K}} - \tfrac{
 
 ### Aufgabe 8: Arrhenius-Gerade (erhöhtes Niveau)
 
-Bestimme mit der Ausgleichsgeraden durch alle fünf Messwerte die Aktivierungsenergie für den Zerfall von Iodwasserstoff. [Aufgabe laden](?mode=arrhenius&lvl=vertieft&ds=hi&p1=1&p2=5&fit=1&nums=0)
+Bestimme mit der Ausgleichsgeraden durch alle fünf Messwerte die Aktivierungsenergie für den Zerfall von Iodwasserstoff. [Aufgabe laden](?mode=arrhenius&lvl=vertieft&ds=hi&p1=1&p2=5&fit=1&nums=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>

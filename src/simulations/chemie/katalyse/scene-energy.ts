@@ -17,6 +17,8 @@ export interface EnergyView {
   T: number;
   numbers: boolean;
   simple: boolean;
+  /** Aufgabenmodus: Lösungen (Zahlen, Einordnung) noch nicht zeigen */
+  hide: boolean;
 }
 
 export function drawEnergy(v: View, r: Rect, s: EnergyView): void {
@@ -58,7 +60,8 @@ function drawSide(v: View, r: Rect, s: EnergyView): void {
     label(v, `${i + 1}.  ${equationText(eq)}`, x0 + 4, y + 6, { size: 12.5 });
     y += 19;
   });
-  y += paragraph(v, `${v.tr('catIs')} ${loc(v, s.path.catalyst)} · ${v.tr('interIs')} ${loc(v, s.path.intermediate)}`, x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 3 }) + 6;
+  // Aufgabenmodus: Katalysator und Zwischenstufe selbst finden
+  if (!s.hide) y += paragraph(v, `${v.tr('catIs')} ${loc(v, s.path.catalyst)} · ${v.tr('interIs')} ${loc(v, s.path.intermediate)}`, x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 3 }) + 6;
   if (s.simple) {
     paragraph(v, v.tr('simpleEnergy'), x0, y, w, { size: 12.5, maxLines: 8 });
     return;

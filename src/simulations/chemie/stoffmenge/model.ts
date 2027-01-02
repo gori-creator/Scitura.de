@@ -169,7 +169,8 @@ export interface MolTask {
 }
 
 const pick = <T>(r: () => number, a: readonly T[]): T => a[Math.floor(r() * a.length)]!;
-const ft = (s: string) => s.replace(/(\d+)/g, (d) => d.split('').map((c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]).join(''));
+/** Formel mit tiefgestellten Zahlen; Faktoren wie die 5 in „·5H2O“ bleiben normal groß */
+const ft = (s: string) => s.replace(/([A-Za-z)])(\d+)/g, (_, pre: string, d: string) => pre + d.split('').map((c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]).join(''));
 
 function shuffle(r: () => number, right: Loc, wrong: Loc[]): { choices: Loc[]; answer: number } {
   const all = [right, ...wrong.slice(0, 3)];

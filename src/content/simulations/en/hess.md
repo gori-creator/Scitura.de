@@ -108,7 +108,7 @@ $\Delta_f H°(\text{CO}) = -393.5\,\tfrac{\text{kJ}}{\text{mol}} + 283.0\,\tfrac
 
 ### Exercise 2: Water as liquid or steam (basic level)
 
-Hydrogen burns to steam ($-241.8\,\tfrac{\text{kJ}}{\text{mol}}$), and the steam condenses ($-44.0\,\tfrac{\text{kJ}}{\text{mol}}$). What is $\Delta H$ for the formation of liquid water? Why is the value larger than for steam? [Load exercise](?cy=h2o&path=ab&_hide=1)
+Hydrogen burns to steam ($-241.8\,\tfrac{\text{kJ}}{\text{mol}}$), and the steam condenses ($-44.0\,\tfrac{\text{kJ}}{\text{mol}}$). What is $\Delta H$ for the formation of liquid water? Why is its magnitude larger than for steam? [Load exercise](?cy=h2o&path=ab&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -128,7 +128,7 @@ Factors: (1) once, (2) twice, (3) reversed.
 
 $\Delta_f H°(\text{CH}_4) = -393.5 + 2 \cdot (-285.8) - (-890.5) = -393.5 - 571.6 + 890.5 = -74.6\,\tfrac{\text{kJ}}{\text{mol}}$.
 
-The reversed combustion of methane has one $\text{CO}_2$, two $\text{H}_2\text{O}$ and two $\text{O}_2$ on the left. Equations (1) and (2·2) have exactly these particles on the other side. [Show in the simulation](?mode=kombinieren&pz=ch4&f1=1&f2=2&f3=-1)
+In the reversed combustion of methane, one $\text{CO}_2$ and two $\text{H}_2\text{O}$ are on the left and two $\text{O}_2$ on the right. Together, equations (1) and (2·2) have exactly these particles on the opposite sides. [Show in the simulation](?mode=kombinieren&pz=ch4&f1=1&f2=2&f3=-1)
 
 </details>
 

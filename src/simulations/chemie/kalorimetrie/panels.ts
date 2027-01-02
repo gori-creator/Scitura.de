@@ -46,7 +46,6 @@ export function deviationText(dev: number, lang: Lang): string {
 
 /** Stoffmenge des begrenzenden Stoffs als Rechnung. */
 export function amountLine(r: Reaction, x: SolutionInput, b: Batch, lang: Lang): string {
-  const de = lang === 'de';
   const n = sig(b.n, lang, 3);
   switch (r.kind) {
     case 'mix':
@@ -54,8 +53,12 @@ export function amountLine(r: Reaction, x: SolutionInput, b: Batch, lang: Lang):
     case 'solid':
       return `n(${formulaText(r.solid ?? '')}) = m/M = ${fixed(x.ms, 2, lang)} g / ${fixed(solidMolarMass(r), 2, lang)} g/mol = ${n} mol`;
     case 'excess':
-      return de ? `n(Cu²⁺) = c · V = ${fixed(x.c, 2, lang)} mol/L · ${fixed(x.V / 1000, 3, lang)} L = ${n} mol` : `n(Cu²⁺) = c · V = ${fixed(x.c, 2, lang)} mol/L · ${fixed(x.V / 1000, 3, lang)} L = ${n} mol`;
+      // Zink begrenzt, wenn es nicht für alle Kupfer-Ionen reicht
+      if (b.limiting.de === 'Zink') return `n(Zn) = m/M = ${fixed(x.ms, 2, lang)} g / ${fixed(solidMolarMass(r), 2, lang)} g/mol = ${n} mol`;
+      return `n(Cu²⁺) = c · V = ${fixed(x.c, 2, lang)} mol/L · ${fixed(x.V / 1000, 3, lang)} L = ${n} mol`;
     case 'metal':
+      // Säure begrenzt: 2 H⁺ je Mg
+      if (b.limiting.de === 'Säure') return `n = n(H⁺)/2 = ${fixed(x.c, 2, lang)} mol/L · ${fixed(x.V / 1000, 3, lang)} L / 2 = ${n} mol`;
       return `n(Mg) = m/M = ${fixed(x.ms, 3, lang)} g / ${fixed(solidMolarMass(r), 2, lang)} g/mol = ${n} mol`;
   }
 }
@@ -98,6 +101,7 @@ export function runSteps(
     text: `ΔT = ϑ_${extreme ? 'max' : 'min'} − ϑ₀ = ${fixed(o.Text, 1, lang)} °C − ${fixed(o.T0, 1, lang)} °C = ${fixed(o.Text - o.T0, 1, lang, true)} K`,
     hidden: o.hide,
   });
+  if (o.Text > 100) steps.push({ text: de ? 'In Wirklichkeit würde die Lösung sieden; das Modell rechnet ohne Sieden weiter.' : 'In reality the solution would boil; the model carries on without boiling.', color: t.muted, hidden: o.hide });
   if (!o.ev) return steps;
   const CK = o.useCK ? o.vessel.CK : 0;
   steps.push({ head: de ? `Wärme an Lösung${CK ? ' und Kalorimeter' : ''}` : `Heat to the solution${CK ? ' and calorimeter' : ''}`, text: heatLine(o.batch.mass, CK, o.ev.dT, o.ev.Q, lang), hidden: o.hide });

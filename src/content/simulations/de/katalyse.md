@@ -111,7 +111,7 @@ $$
 
 ### Aufgabe 1: Wird der Katalysator verbraucht?
 
-Gib nach der Zersetzung eine zweite Portion Wasserstoffperoxid auf denselben Braunstein. Was erwartest du für die Kurve, und was zeigt die Waage? [Aufgabe laden](?mode=versuch&cat=mno2&amt=1&T=20&vol=5&cmp=aus&sec=0)
+Gib nach der Zersetzung eine zweite Portion Wasserstoffperoxid auf denselben Braunstein. Was erwartest du für die Kurve, und was zeigt die Waage? [Aufgabe laden](?mode=versuch&cat=mno2&amt=1&T=20&vol=5&cmp=aus&sec=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -122,7 +122,7 @@ Die zweite Portion zersetzt sich genauso schnell (Halbwertszeit 23 s), die Kurve
 
 ### Aufgabe 2: Sauerstoffvolumen
 
-Berechne das Sauerstoffvolumen aus 5 mL Wasserstoffperoxid-Lösung ($w = 3\,\%$, $\rho = 1{,}0\,\tfrac{\text{g}}{\text{mL}}$) bei 20 °C ($V_m = 24{,}06\,\tfrac{\text{L}}{\text{mol}}$). Ändert ein anderer Katalysator das Ergebnis? [Aufgabe laden](?mode=versuch&lvl=vertieft&cat=ki&amt=1&T=20&vol=5&cmp=aus&nums=0)
+Berechne das Sauerstoffvolumen aus 5 mL Wasserstoffperoxid-Lösung ($w = 3\,\%$, $\rho = 1{,}0\,\tfrac{\text{g}}{\text{mL}}$) bei 20 °C ($V_m = 24{,}06\,\tfrac{\text{L}}{\text{mol}}$). Ändert ein anderer Katalysator das Ergebnis? [Aufgabe laden](?mode=versuch&lvl=vertieft&cat=ki&amt=1&T=20&vol=5&cmp=aus&nums=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -133,7 +133,7 @@ $m(\text{H}_2\text{O}_2) = 5\,\text{g} \cdot 0{,}03 = 0{,}15\,\text{g}$; $n = 0{
 
 ### Aufgabe 3: Energiediagramm lesen
 
-Lies im Energiediagramm mit Iodid $E_A$ mit und ohne Katalysator sowie $\Delta_r H$ ab. Welche Größe ändert der Katalysator nicht? [Aufgabe laden](?mode=energie&lvl=einfach&pa=iodid&Te=20)
+Lies im Energiediagramm mit Iodid $E_A$ mit und ohne Katalysator sowie $\Delta_r H$ ab. Welche Größe ändert der Katalysator nicht? [Aufgabe laden](?mode=energie&lvl=vertieft&pa=iodid&Te=20&nums=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -144,7 +144,7 @@ $E_A = 75\,\tfrac{\text{kJ}}{\text{mol}}$ ohne, $56\,\tfrac{\text{kJ}}{\text{mol
 
 ### Aufgabe 4: Homogen oder heterogen?
 
-Ordne zu: Braunstein in H₂O₂-Lösung, Iodid-Ionen in H₂O₂-Lösung, Platin im Abgas, Schwefelsäure bei der Veresterung, Katalase. [Aufgabe laden](?mode=versuch&cat=ki&amt=1&T=20&vol=5&cmp=mno2)
+Ordne zu: Braunstein in H₂O₂-Lösung, Iodid-Ionen in H₂O₂-Lösung, Platin im Abgas, Schwefelsäure bei der Veresterung, Katalase. [Aufgabe laden](?mode=versuch&cat=ki&amt=1&T=20&vol=5&cmp=mno2&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -166,7 +166,7 @@ Falsch. Bis etwa 44 °C steigt die Geschwindigkeit, darüber werden die Enzyme d
 
 ### Aufgabe 6: Abgaskatalysator
 
-Bei welcher Temperatur erreicht der Abgaskatalysator 50 % Umsatz, und wie ändert sich das, wenn Blei 90 % der Stellen blockiert? [Aufgabe laden](?mode=oberflaeche&lvl=vertieft&Ts=250&poi=0&sit=mittel&nums=0)
+Bei welcher Temperatur erreicht der Abgaskatalysator 50 % Umsatz, und wie ändert sich das, wenn Blei 90 % der Stellen blockiert? [Aufgabe laden](?mode=oberflaeche&lvl=vertieft&Ts=250&poi=0&sit=mittel&nums=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -177,7 +177,7 @@ Ohne Blei springt er bei etwa 252 °C an, ohne Katalysator erst bei etwa 625 °C
 
 ### Aufgabe 7: Beschleunigungsfaktor (erhöhtes Niveau)
 
-Um welchen Faktor beschleunigt Iodid die Zersetzung bei 20 °C ($E_A$ sinkt von 75 auf $56\,\tfrac{\text{kJ}}{\text{mol}}$), wenn der Vorfaktor gleich bleibt? Wie groß ist der Faktor bei 60 °C? [Aufgabe laden](?mode=energie&lvl=vertieft&pa=iodid&Te=20&nums=0)
+Um welchen Faktor beschleunigt Iodid die Zersetzung bei 20 °C ($E_A$ sinkt von 75 auf $56\,\tfrac{\text{kJ}}{\text{mol}}$), wenn der Vorfaktor gleich bleibt? Wie groß ist der Faktor bei 60 °C? [Aufgabe laden](?mode=energie&lvl=vertieft&pa=iodid&Te=20&nums=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -188,7 +188,7 @@ Um welchen Faktor beschleunigt Iodid die Zersetzung bei 20 °C ($E_A$ sinkt von 
 
 ### Aufgabe 8: Michaelis-Menten (erhöhtes Niveau)
 
-Für die Katalase im Modell ist $K_M = 25\,\tfrac{\text{mmol}}{\text{L}}$. Welchen Bruchteil von $v_{\max}$ erreicht das Enzym bei $75\,\tfrac{\text{mmol}}{\text{L}}$? Was ändert ein kompetitiver Hemmstoff mit $[\text{I}]/K_i = 2$? [Aufgabe laden](?mode=enzym&lvl=vertieft&S=75&Tz=20&ph=7&inh=0&nums=0)
+Für die Katalase im Modell ist $K_M = 25\,\tfrac{\text{mmol}}{\text{L}}$. Welchen Bruchteil von $v_{\max}$ erreicht das Enzym bei $75\,\tfrac{\text{mmol}}{\text{L}}$? Was ändert ein kompetitiver Hemmstoff mit $[\text{I}]/K_i = 2$? [Aufgabe laden](?mode=enzym&lvl=vertieft&S=75&Tz=20&ph=7&inh=0&nums=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -199,7 +199,7 @@ $v / v_{\max} = 75 / (25 + 75) = 0{,}75$. Mit Hemmstoff wirkt $K_M$ dreimal so g
 
 ### Aufgabe 9: Katalysator und Gleichgewicht (erhöhtes Niveau)
 
-1 mol Essigsäure und 1 mol Ethanol reagieren ($K = 4$). Berechne die Estermenge im Gleichgewicht. Wie ändern Schwefelsäure und ein Überschuss von 2 mol Ethanol das Ergebnis? [Aufgabe laden](?mode=gleichgewicht&lvl=vertieft&alc=1&tq=120&nums=0)
+1 mol Essigsäure und 1 mol Ethanol reagieren ($K = 4$). Berechne die Estermenge im Gleichgewicht. Wie ändern Schwefelsäure und ein Überschuss von 2 mol Ethanol das Ergebnis? [Aufgabe laden](?mode=gleichgewicht&lvl=vertieft&alc=1&tq=120&nums=0&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -210,7 +210,7 @@ $x^2 / (1 - x)^2 = 4 \Rightarrow x = 2/3\,\text{mol} \approx 0{,}67\,\text{mol}$
 
 ### Aufgabe 10: Teilschritte (erhöhtes Niveau)
 
-Addiere die beiden Teilschritte der Iodid-Katalyse. Welche Teilchen fallen heraus? Welches ist der Katalysator, welches die Zwischenstufe? [Aufgabe laden](?mode=energie&lvl=vertieft&pa=iodid&Te=20&nums=1)
+Addiere die beiden Teilschritte der Iodid-Katalyse. Welche Teilchen fallen heraus? Welches ist der Katalysator, welches die Zwischenstufe? [Aufgabe laden](?mode=energie&lvl=vertieft&pa=iodid&Te=20&nums=1&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>

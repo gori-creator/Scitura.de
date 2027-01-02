@@ -200,6 +200,11 @@ function inset(v: View, b: Rect, s: DistView, zoom: number, xMax: number): void 
 
 /* ---------------- Teilchenbild und Zahlen ---------------- */
 
+/** Faktor als Zahl, sehr große oder sehr kleine Werte mit Zehnerpotenz */
+function factorText(v: View, f: number): string {
+  return f >= 1e5 || f < 0.01 ? sciText(v, f) : v.fmt.num(f, f < 10 ? 2 : f < 100 ? 1 : 0);
+}
+
 function drawSide(v: View, r: Rect, s: DistView): void {
   card(v, r, v.th.series[3]);
   let y = cardTitle(v, r, v.tr('partTitle'), v.th.series[3]);
@@ -220,8 +225,8 @@ function drawSide(v: View, r: Rect, s: DistView): void {
     if (s.two) {
       const ratio = aboveEa(s.ea, s.T2) / aboveEa(s.ea, s.T1);
       const arrFac = arrheniusFactor(s.ea, s.T1, s.T2);
-      items.push({ t: v.tr('ratio', { r: v.fmt.num(ratio, ratio < 10 ? 2 : ratio < 100 ? 1 : 0) }), size: 13, weight: 700 });
-      if (!s.simple) items.push({ t: v.tr('ratioArr', { r: v.fmt.num(arrFac, arrFac < 10 ? 2 : arrFac < 100 ? 1 : 0) }), size: 11.5, color: v.th.muted });
+      items.push({ t: v.tr('ratio', { r: factorText(v, ratio) }), size: 13, weight: 700 });
+      if (!s.simple) items.push({ t: v.tr('ratioArr', { r: factorText(v, arrFac) }), size: 11.5, color: v.th.muted });
     }
   }
   items.push({ t: v.tr(s.two ? 'distExplain2' : 'distExplain1'), size: 11.5, color: v.th.muted });

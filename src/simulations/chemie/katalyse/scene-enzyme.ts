@@ -18,6 +18,8 @@ export interface EnzymeView {
   inhibitor: boolean;
   numbers: boolean;
   simple: boolean;
+  /** Aufgabenmodus: Lösungen (Zahlen, Einordnung) noch nicht zeigen */
+  hide: boolean;
 }
 
 const S_MAX = 200;
@@ -282,7 +284,7 @@ function drawPlots(v: View, r: Rect, s: EnzymeView): void {
   const x0 = r.x + 16;
   let ty = r.y + r.h - infoH + 4;
   const vNow = enzymeRate(s.S, s.T, s.pH, s.inhibitor);
-  ty += paragraph(v, v.tr('vNow', { v: v.fmt.num(vNow, 2), b: v.fmt.num(boundFraction(s.S, s.inhibitor) * 100, 0) }), x0, ty, r.w - 32, { size: 12.5, weight: 650, maxLines: 2 }) + 2;
+  ty += paragraph(v, v.tr('vNow', { v: v.fmt.num(vNow, 2), b: s.hide ? '?' : v.fmt.num(boundFraction(s.S, s.inhibitor) * 100, 0) }), x0, ty, r.w - 32, { size: 12.5, weight: 650, maxLines: 2 }) + 2;
   if (!s.simple) paragraph(v, v.tr('optLine', { t: v.fmt.num(optimumTemperature() - K0, 0) }), x0, ty, r.w - 32, { size: 11.5, color: v.th.muted, maxLines: Math.min(2, Math.floor((r.y + r.h - ty - 4) / 16)), whole: true });
 }
 

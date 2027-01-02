@@ -172,7 +172,7 @@ After each pass 80 % is left: after 5 passes 0.8⁵ = 0.328. Converted: 1 − 0.
 
 </details>
 
-**6. Amounts and heat (advanced level).** a) At least how much hydrogen is needed for 1 t of ammonia? b) How much heat is released? [Load task](?mode=ueben&qn=9&_hide=1)
+**6. Amounts and heat (advanced level).** a) At least how much hydrogen is needed for 1 t of ammonia? b) How much heat is released? [Load task](?mode=ueben&qn=144&_hide=1)
 
 <details>
 <summary>Solution</summary>
@@ -191,7 +191,7 @@ In countercurrent the cold gas meets the hottest gas from the reactor at its out
 
 </details>
 
-**8. Yield.** 25 mol N₂ and 75 mol H₂ flow into the reactor. 12 mol NH₃ come out. Calculate the yield per pass. [Load task](?mode=ueben&qn=14&_hide=1)
+**8. Yield.** 25 mol N₂ and 75 mol H₂ flow into the reactor. 12 mol NH₃ come out. Calculate the yield per pass. [Load task](?mode=ueben&qn=29&_hide=1)
 
 <details>
 <summary>Solution</summary>

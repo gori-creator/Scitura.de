@@ -365,6 +365,13 @@ describe('Texte und Rechenwege', () => {
   it('Rechenzeilen für Stoffmenge, Masse und Wärme', () => {
     expect(amountLine(reaction('neut'), input(), batch(reaction('neut'), input()), 'de')).toContain('= 0,05 mol');
     expect(amountLine(reaction('naoh'), input(), batch(reaction('naoh'), input()), 'de')).toContain('40,00 g/mol');
+    // begrenzender Stoff wechselt: die Rechnung muss zu n passen
+    const zn = input({ V: 100, c: 1, ms: 0.25 });
+    expect(amountLine(reaction('zncu'), zn, batch(reaction('zncu'), zn), 'de')).toBe('n(Zn) = m/M = 0,25 g / 65,38 g/mol = 0,00382 mol');
+    const cu = input({ V: 100, c: 0.1, ms: 5 });
+    expect(amountLine(reaction('zncu'), cu, batch(reaction('zncu'), cu), 'de')).toContain('n(Cu²⁺) = c · V = 0,10 mol/L · 0,100 L = 0,01');
+    const acid = input({ V: 50, c: 0.1, ms: 0.5 });
+    expect(amountLine(reaction('mghcl'), acid, batch(reaction('mghcl'), acid), 'de')).toBe('n = n(H⁺)/2 = 0,10 mol/L · 0,050 L / 2 = 0,0025 mol');
     expect(massLine(reaction('neut'), input(), batch(reaction('neut'), input()), 'de')).toContain('= 100 g');
     expect(massLine(reaction('zncu'), input(), batch(reaction('zncu'), input()), 'en')).toContain('metal not counted');
     expect(heatLine(100, 23, 6.3, 2.78, 'de')).toBe('Q = (100 g · 4,18 J/(g·K) + 23 J/K) · +6,30 K = +2,78 kJ');

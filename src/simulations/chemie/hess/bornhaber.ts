@@ -22,7 +22,7 @@ export interface BornHaberState {
 }
 
 /** Teilchenbild eines Zustands im Kreisprozess. */
-export type Glyph = 'elements' | 'atoms' | 'ions' | 'lattice';
+export type Glyph = 'elements' | 'atoms' | 'cation' | 'ions' | 'lattice';
 
 /** Zustand nach einer Stufe: Beschriftung und Teilchenbild. */
 export function stateAfter(id: BornHaberStepId | 'start', s: Salt): { label: string; glyph: Glyph } {
@@ -44,9 +44,9 @@ export function stateAfter(id: BornHaberStepId | 'start', s: Salt): { label: str
     case 'atomize-nonmetal':
       return { label: `${M}(g) + ${nX}${X}(g)`, glyph: 'atoms' };
     case 'ionize-1':
-      return { label: `${cat1}(g) + ${nX}${X}(g) + ${e(1)}`, glyph: 'ions' };
+      return { label: `${cat1}(g) + ${nX}${X}(g) + ${e(1)}`, glyph: 'cation' };
     case 'ionize-2':
-      return { label: `${cat}(g) + ${nX}${X}(g) + ${e(2)}`, glyph: 'ions' };
+      return { label: `${cat}(g) + ${nX}${X}(g) + ${e(2)}`, glyph: 'cation' };
     case 'affinity-1':
       return {
         label: s.anionCharge === 2 ? `${cat}(g) + ${an1}(g) + e⁻` : `${cat}(g) + ${nX}${an1}(g)`,
@@ -169,10 +169,12 @@ function drawGlyph(v: View, kind: Glyph, x: number, y: number, s: Salt): void {
     dot(x + 2, y - 8, metal);
     dot(x + 16, y - 10, nonmetal);
     if (s.anions === 2) dot(x + 26, y - 6, nonmetal);
-  } else if (kind === 'ions') {
+  } else if (kind === 'cation' || kind === 'ions') {
+    // erst nur das Metall geladen, nach der Elektronenaffinität auch das Nichtmetall
+    const sign = kind === 'ions' ? '−' : '';
     dot(x + 2, y - 8, metal, '+');
-    dot(x + 16, y - 10, nonmetal, '−');
-    if (s.anions === 2) dot(x + 26, y - 6, nonmetal, '−');
+    dot(x + 16, y - 10, nonmetal, sign);
+    if (s.anions === 2) dot(x + 26, y - 6, nonmetal, sign);
   } else {
     // Ionengitter 3×2 abwechselnd
     for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) dot(x + i * 8, y - 14 + j * 8, (i + j) % 2 ? nonmetal : metal);

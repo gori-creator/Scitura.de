@@ -42,6 +42,8 @@ export interface ExpView {
   seriesPts: SeriesPoint[];
   numbers: boolean;
   simple: boolean;
+  /** Aufgabenmodus, noch nicht aufgedeckt: Endwert, Variablenkontrolle und Deutung verdecken */
+  hide: boolean;
 }
 
 /** Bild als Gerätebild (Kern erwartet HTMLImageElement) */
@@ -505,10 +507,13 @@ function curveInfo(v: View, cardW: number, s: ExpView): { notes: { t: string; co
     notes.push({ t: v.tr('finalVal', { a: v.fmt.num(finals[0]!, q.digits), u: q.unit }) + (s.b ? ` ${v.tr(Math.abs(finals[0]! - finals[1]!) < 1e-9 ? 'finalSame' : 'finalDiff', { b: v.fmt.num(finals[1]!, q.digits), u: q.unit })}` : '') });
     notes.push({ t: v.tr('initRate', { a: rate(s.a), u: unitRate }) + (s.b ? ` ${v.tr('initRateB', { b: rate(s.b), u: unitRate, f: v.fmt.num(initialRate(s.b) / initialRate(s.a), 2) })}` : '') });
   }
-  if (s.b) {
-    const same = controlledFactors(s.a, s.b).map((k) => v.tr(`fac_${k}`)).join(', ');
-    notes.push({ t: v.tr('controlled', { changed: v.tr(`fac_${s.factor}`), same }), color: v.th.series[2], weight: 600 });
-    if (s.factor === 'T' && s.numbers) notes.push({ t: v.tr('rgtLine', { f: v.fmt.num(rgtFactor(EXP[s.a.exp].ea, s.a.T), 2), ea: v.fmt.num(EXP[s.a.exp].ea, 0) }), color: v.th.muted });
+  if (s.b && !s.hide) {
+    const kept = controlledFactors(s.a, s.b);
+    const same = kept.map((k) => v.tr(`fac_${k}`)).join(', ');
+    // B mit demselben Wert wie A: nichts geändert
+    const changed = (kept as string[]).includes(s.factor) ? 'none' : s.factor;
+    notes.push({ t: v.tr('controlled', { changed: v.tr(`fac_${changed}`), same }), color: v.th.series[2], weight: 600 });
+    if (s.factor === 'T' && s.numbers) notes.push({ t: v.tr('rgtLine', { T: v.fmt.num(s.a.T, 0), f: v.fmt.num(rgtFactor(EXP[s.a.exp].ea, s.a.T), 2), ea: v.fmt.num(EXP[s.a.exp].ea, 0) }), color: v.th.muted });
   }
   const noteText = v.tr(`note_${s.a.exp}`);
   const narrowTable = cardW < 340;
@@ -558,7 +563,7 @@ function drawCurveData(v: View, r: Rect, s: ExpView): void {
     }
   }
   // Endwert als gestrichelte Linie
-  if (!s.simple) {
+  if (!s.simple && !s.hide) {
     const g = v.g;
     g.save();
     g.strokeStyle = withAlpha(v.th.text, 0.4);
@@ -675,5 +680,5 @@ function drawSeriesData(v: View, r: Rect, s: ExpView): void {
   label(v, `${eq}  ${equationBalanced(EXP.thio.equation) ? '✓' : ''}`, x0, y + 8, { size: sz, weight: 600 });
   y += 22;
   const text = s.series === 'c' ? v.tr('seriesInterpC') : v.tr('seriesInterpT', { f: v.fmt.num(rgtFactor(EXP.thio.ea, 20), 2) });
-  if (y < r.y + r.h - 24) paragraph(v, text, x0, y, w, { size: 12, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 8) / 17), whole: true });
+  if (!s.hide && y < r.y + r.h - 24) paragraph(v, text, x0, y, w, { size: 12, color: v.th.muted, maxLines: Math.floor((r.y + r.h - y - 8) / 17), whole: true });
 }

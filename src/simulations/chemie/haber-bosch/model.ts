@@ -577,8 +577,8 @@ export function makeTask(n: number): HbTask {
         unit: 'GJ',
         tol: 0.02,
         solution: L(
-          `Je mol NH₃ werden 45,9 kJ frei. n = ${t} · 10⁶ g / 17,03 g/mol = ${de((t * 1e6) / M_NH3, 0)} mol. Q = ${de(q, 1)} GJ. Diese Wärme heizt das einströmende Gas vor.`,
-          `45.9 kJ are released per mol NH₃. n = ${t} · 10⁶ g / 17.03 g/mol = ${en((t * 1e6) / M_NH3, 0)} mol. Q = ${en(q, 1)} GJ. This heat preheats the incoming gas.`,
+          `Je mol NH₃ werden 45,9 kJ frei. n = ${t} · 10⁶ g / 17,03 g/mol = ${de((t * 1e6) / M_NH3, t > 1 ? 2 : 0)} mol. Q = ${de(q, 1)} GJ. Diese Wärme heizt das einströmende Gas vor.`,
+          `45.9 kJ are released per mol NH₃. n = ${t} · 10⁶ g / 17.03 g/mol = ${en((t * 1e6) / M_NH3, t > 1 ? 2 : 0)} mol. Q = ${en(q, 1)} GJ. This heat preheats the incoming gas.`,
         ),
       };
     }

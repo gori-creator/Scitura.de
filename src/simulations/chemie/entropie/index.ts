@@ -242,8 +242,8 @@ export default defineSimulation({
                   )
                 : L('Rechne und gib die Zahl ein. Komma oder Punkt sind beide in Ordnung.', 'Work it out and enter the number. A comma or a point are both fine.'),
   readouts: [
-    { key: 'w', label: L('Möglichkeiten W', 'Ways W') },
-    { key: 's', label: L('Entropie', 'Entropy') },
+    { key: 'w', label: L('Möglichkeiten W', 'Ways W'), spoiler: true },
+    { key: 's', label: L('Entropie', 'Entropy'), spoiler: true },
     { key: 'ds', label: L('Entropieänderung', 'Entropy change'), spoiler: true },
     { key: 'verdict', label: L('Freiwillig?', 'Spontaneous?'), spoiler: true },
   ],
@@ -691,7 +691,9 @@ export default defineSimulation({
       const n = countLeft(gas);
       plot.begin();
       plot.grid();
-      dist.forEach((pr, k) => {
+      // Aufgabenmodus: nur die beobachteten Häufigkeiten, keine berechneten Balken
+      const hide = ctx.hidden;
+      if (!hide) dist.forEach((pr, k) => {
         const cur = k === n;
         plot.polygon(
           [
@@ -718,7 +720,7 @@ export default defineSimulation({
       g.textAlign = 'right';
       g.textBaseline = 'top';
       g.fillStyle = t.series[0]!;
-      g.fillText(tx('Balken: berechnet', 'Bars: calculated'), r.x + r.w - 4, r.y + 2);
+      if (!hide) g.fillText(tx('Balken: berechnet', 'Bars: calculated'), r.x + r.w - 4, r.y + 2);
       if (gasSamples >= 20) {
         g.fillStyle = t.series[3]!;
         g.fillText(tx('Punkte: beobachtet', 'Dots: observed'), r.x + r.w - 4, r.y + 16);
@@ -733,6 +735,12 @@ export default defineSimulation({
       const lnW = lnBinomial(p.n, n);
       const lnMax = lnBinomial(p.n, Math.floor(p.n / 2));
       w.head(tx('Zahl der Möglichkeiten', 'Number of ways'));
+      if (ctx.hidden) {
+        w.line(`W = N! / (n! · (N − n)!) = ?`, t.text, 700, 13);
+        w.line(tx(`N = ${p.n} Teilchen, n davon links. Rechne selbst, dann decke die Ergebnisse auf.`, `N = ${p.n} particles, n of them on the left. Work it out yourself, then reveal the results.`));
+        surface.g.restore();
+        return;
+      }
       w.line(`W = ${p.n}! / (${n}! · ${p.n - n}!) = ${bigText(lnW)}`, t.text, 700, 13);
       w.line(`S = k · ln W = ${sciText(boltzmannEntropy(lnW))} J/K`, t.series[1]!, 700, 13);
       w.y += 4;
@@ -1287,10 +1295,13 @@ export default defineSimulation({
       g.restore();
     }
 
+    /** Werte verdeckt: „Erst vermuten“ bis zum Aufdecken, sonst der Aufgabenmodus */
+    const reactionHidden = () => (p.gs ? !revealed : ctx.isHidden('ds'));
+
     function drawReactionCard(r: Rect): void {
       const t = th();
       const d = reactionData(p.rx as ReactionId);
-      const hidden = p.gs && !revealed;
+      const hidden = reactionHidden();
       const w = card(r, t.series[2]!);
       w.head(REACTIONS[d.id].name[ctx.lang]);
       const gasR = d.reactants.filter((x) => x.state === 'g').reduce((s, x) => s + x.coef, 0);
@@ -1415,7 +1426,7 @@ export default defineSimulation({
       const t = th();
       const d = reactionData(p.pr as ReactionId);
       const v = totalEntropy(d.dH, d.dS, p.t);
-      const top = niceCeil(Math.max(Math.abs(v.sys), Math.abs(v.surr), Math.abs(v.total), 1) * 1.15);
+      const top = niceCeil((ctx.hidden ? Math.abs(v.sys) : Math.max(Math.abs(v.sys), Math.abs(v.surr), Math.abs(v.total), 1)) * 1.15);
       const fs = r.w < 300 ? 11 : 12;
       g.save();
       g.font = `700 13px ${t.font}`;
@@ -1444,6 +1455,11 @@ export default defineSimulation({
       g.restore();
       bars.forEach(([val, col, label], i) => {
         const x = area.x + gap + i * (bw + gap);
+        if (i > 0 && ctx.hidden) {
+          // Aufgabenmodus: nur ΔS(System) ist gegeben
+          drawVBar(g, t, x, bw, zeroY, zeroY, t.muted, label, '?', fs);
+          return;
+        }
         drawVBar(g, t, x, bw, zeroY, zeroY - val * k, col, label, num(val), fs);
       });
     }
@@ -1472,20 +1488,23 @@ export default defineSimulation({
           ],
           { fill: withAlpha(t.series[2]!, t.dark ? 0.1 : 0.07) },
         );
-      if (sp === 'always') shade(x0, x1);
+      const hide = ctx.hidden;
+      if (hide) {
+        // Aufgabenmodus: Umgebung, Summe und Grenztemperatur erst nach dem Aufdecken
+      } else if (sp === 'always') shade(x0, x1);
       else if (sp === 'below' && tc !== null) shade(x0, Math.min(tc, x1));
       else if (sp === 'above' && tc !== null && tc < x1) shade(tc, x1);
       plot.hline(0, { color: t.axis, width: 1.2 });
       plot.polyline(xs.map((x) => [x, d.dS] as [number, number]), { color: t.series[0], width: 2.5 });
-      plot.polyline(inside((x) => (-d.dH * 1000) / x), { color: t.series[3], width: 2.5 });
-      plot.polyline(inside((x) => d.dS - (d.dH * 1000) / x), { color: t.series[2], width: 3.5 });
-      if (tc !== null && tc < x1) {
+      if (!hide) plot.polyline(inside((x) => (-d.dH * 1000) / x), { color: t.series[3], width: 2.5 });
+      if (!hide) plot.polyline(inside((x) => d.dS - (d.dH * 1000) / x), { color: t.series[2], width: 3.5 });
+      if (!hide && tc !== null && tc < x1) {
         plot.point(tc, 0, { color: t.text, radius: 5 });
         plot.text(tc, 0, `${num(tc, 0)} K`, { color: t.text, size: 12, weight: 'bold', align: 'right', baseline: 'bottom', offset: [-6, -6] });
       }
       const v = totalEntropy(d.dH, d.dS, p.t);
       plot.vline(p.t, { color: withAlpha(t.series[4]!, 0.8), width: 1.5, dash: [5, 4] });
-      plot.point(p.t, clamp(v.total), { color: t.series[2], radius: 5.5 });
+      if (!hide) plot.point(p.t, clamp(v.total), { color: t.series[2], radius: 5.5 });
       plot.axes();
       plot.end();
       const g = surface.g;
@@ -1510,9 +1529,16 @@ export default defineSimulation({
       const t = th();
       const d = reactionData(p.pr as ReactionId);
       const v = totalEntropy(d.dH, d.dS, p.t);
-      const w = card(r, v.total > 0 ? t.series[2]! : t.series[1]!);
+      const hide = ctx.hidden;
+      const w = card(r, hide ? t.series[0]! : v.total > 0 ? t.series[2]! : t.series[1]!);
       w.line(d.text, t.text, 700, 12);
       w.line(`ΔrH = ${num(d.dH, 2)} kJ/mol · ΔrS = ${num(d.dS)} J/(mol·K)`, t.muted, 600, 11);
+      if (hide) {
+        w.y += 2;
+        w.line(tx(`Läuft der Vorgang bei ${num(p.t, 0)} K freiwillig ab? ΔS(gesamt) = ΔS(System) − ΔrH / T`, `Is the process spontaneous at ${num(p.t, 0)} K? ΔS(total) = ΔS(system) − ΔrH / T`), t.text, 700, 13);
+        surface.g.restore();
+        return;
+      }
       w.y += 2;
       w.line(
         v.total > 0
@@ -1691,7 +1717,7 @@ export default defineSimulation({
           if (lo.card) drawTableCard(lo.card);
         } else if (m === 'reaktion') {
           drawBeforeAfter(lo.main!, reactionData(p.rx as ReactionId));
-          drawStacks(lo.chart, reactionData(p.rx as ReactionId), p.gs && !revealed);
+          drawStacks(lo.chart, reactionData(p.rx as ReactionId), reactionHidden());
           if (lo.card) drawReactionCard(lo.card);
         } else {
           drawSurroundings(lo.scene!, reactionData(p.pr as ReactionId));

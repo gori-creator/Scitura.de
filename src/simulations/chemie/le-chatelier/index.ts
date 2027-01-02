@@ -246,6 +246,8 @@ export default defineSimulation({
     interface Step {
       t: number;
       d: Disturbance;
+      /** Menge der Störung (0 … 1) */
+      amount: number;
       before: number[];
       after: number[];
     }
@@ -500,7 +502,7 @@ export default defineSimulation({
       timeline.push(now);
       const d = p.st as Disturbance;
       const after = disturb(s, now.c, d, p.amt / 100);
-      steps.push({ t: now.t, d, before: now.c, after });
+      steps.push({ t: now.t, d, amount: p.amt / 100, before: now.c, after });
       const dur = Math.max(unit, relaxTime(s, after));
       const seg = relax(s, after, now.t, dur);
       timeline.push(...seg);
@@ -737,17 +739,17 @@ export default defineSimulation({
         w.line(tx('Das System ist im Gleichgewicht (Q = K). Wähle eine Störung und tippe auf „Stören“.', 'The system is at equilibrium (Q = K). Choose a disturbance and tap “Disturb”.'), t.muted, 500, 11.5);
       } else {
         const k = steps.length - 1;
-        const amount = last.d === 'dil' ? 1 : p.amt / 100;
-        w.line(`${'①②③④⑤'[k]} ${disturbanceText(s, last.d, amount)}`, t.text, 700, 11.5);
+        w.line(`${'①②③④⑤'[k]} ${disturbanceText(s, last.d, last.amount)}`, t.text, 700, 11.5);
         const Q1 = quotient(s.species, last.after);
         const dir = direction(Q1, s.K, 1e-3);
         const shift = dir === 0 ? tx('Q bleibt gleich K: keine Verschiebung.', 'Q stays equal to K: no shift.') : `${tx('Zwang', 'Constraint')}: Q = ${sig(Q1, 3)} ${dir === 1 ? '<' : '>'} K → ${tx('Ausweichen', 'response')} ${shiftText(dir)}`;
-        w.line(shift, dir === 0 ? t.muted : t.series[4]!, 600, 11.5);
+        // Aufgabenmodus: Vergleich mit K und Richtung sind gesucht
+        if (!ctx.hidden) w.line(shift, dir === 0 ? t.muted : t.series[4]!, 600, 11.5);
         const done = shownT >= concEnd() - 1e-9;
         w.line(done ? tx('Neues Gleichgewicht erreicht. K ist gleich geblieben.', 'New equilibrium reached. K has stayed the same.') : tx('Das System reagiert …', 'The system is reacting …'), done ? t.series[2]! : t.muted, 600, 11.5);
       }
       w.y += 2;
-      w.line(s.note[ctx.lang], t.muted, 500, 11.5);
+      if (!ctx.hidden) w.line(s.note[ctx.lang], t.muted, 500, 11.5);
       w.done();
     }
 
@@ -947,7 +949,8 @@ export default defineSimulation({
       plotA.grid();
       const pts: [number, number][] = [];
       for (let V = 20; V <= 100; V += 2) pts.push([V, 100 * conversion(sysG, gasEquilibrium(sysG, V))]);
-      plotA.polyline(pts, { color: t.series[0], width: 2.6 });
+      // Aufgabenmodus: nur der Punkt „jetzt“, der Verlauf erst nach dem Aufdecken
+      if (!ctx.hidden) plotA.polyline(pts, { color: t.series[0], width: 2.6 });
       const cNow = 100 * conversion(sysG, gasNow());
       plotA.vline(p.vol, { color: withAlpha(t.muted, 0.5), width: 1, dash: [4, 4] });
       plotA.point(p.vol, cNow, { color: t.series[4], radius: 6 });
@@ -991,8 +994,9 @@ export default defineSimulation({
         const pOld = gasPressure(sysG, gasAmounts(sysG, xiFrom), volFrom);
         const pJump = gasPressure(sysG, nOld, V);
         w.line(tx(`Druck: ${sig(pOld, 3)} bar → sofort ${sig(pJump, 3)} bar → nach Einstellung ${sig(gasPressure(sysG, gasAmounts(sysG, xiTo), V), 3)} bar`, `Pressure: ${sig(pOld, 3)} bar → at once ${sig(pJump, 3)} bar → after adjusting ${sig(gasPressure(sysG, gasAmounts(sysG, xiTo), V), 3)} bar`), t.text, 600, 11.5);
-        w.line(`${what}: Q = ${sig(Q0, 3)} ${dir === 1 ? '<' : dir === -1 ? '>' : '='} K_c = ${sig(sysG.K, 3)}`, t.series[4]!, 600, 11.5);
-        w.line(
+        w.line(ctx.hidden ? what : `${what}: Q = ${sig(Q0, 3)} ${dir === 1 ? '<' : dir === -1 ? '>' : '='} K_c = ${sig(sysG.K, 3)}`, t.series[4]!, 600, 11.5);
+        // Aufgabenmodus: Die Erklärung wäre die Lösung
+        if (!ctx.hidden) w.line(
           dir === 0
             ? tx('Links und rechts gleich viele Gasteilchen: Das Gleichgewicht verschiebt sich nicht. Nur die Konzentrationen steigen oder fallen alle im selben Verhältnis.', 'Same number of gas particles on both sides: the equilibrium does not shift. All concentrations just rise or fall in the same ratio.')
             : dn !== 0 && (dir === 1) === dn > 0
@@ -1005,9 +1009,10 @@ export default defineSimulation({
       } else {
         w.line(tx('Im Gleichgewicht. Verändere das Volumen.', 'At equilibrium. Change the volume.'), t.muted, 500, 11.5);
       }
-      w.line(moving ? tx('Das Gleichgewicht stellt sich ein …', 'Equilibrium is being established …') : tx('K_c bleibt gleich – nur die Lage hat sich verändert.', 'K_c stays the same – only the position has changed.'), moving ? t.muted : t.series[2]!, 600, 11.5);
+      if (moving) w.line(tx('Das Gleichgewicht stellt sich ein …', 'Equilibrium is being established …'), t.muted, 600, 11.5);
+      else if (Math.abs(volFrom - V) > 1e-9) w.line(dn === 0 ? tx('K_c und die Lage sind gleich geblieben.', 'K_c and the position have stayed the same.') : tx('K_c bleibt gleich – nur die Lage hat sich verändert.', 'K_c stays the same – only the position has changed.'), t.series[2]!, 600, 11.5);
       w.y += 2;
-      w.line(sysG.note[ctx.lang], t.muted, 500, 11.5);
+      if (!ctx.hidden) w.line(sysG.note[ctx.lang], t.muted, 500, 11.5);
       w.done();
     }
 
@@ -1048,7 +1053,8 @@ export default defineSimulation({
       const cNow = T - 273.15;
       plotA.begin();
       plotA.grid();
-      plotA.polyline(pts, { color: t.series[0], width: 2.6 });
+      // Aufgabenmodus: Kurven und K erst nach dem Aufdecken
+      if (!ctx.hidden) plotA.polyline(pts, { color: t.series[0], width: 2.6 });
       plotA.vline(cNow, { color: withAlpha(t.muted, 0.5), width: 1, dash: [4, 4] });
       plotA.point(cNow, 100 * tempFraction(tId(), T, p.dh, p.pb), { color: t.series[4], radius: 6 });
       plotA.axes();
@@ -1065,8 +1071,10 @@ export default defineSimulation({
       if (!wide) return;
       plotB.begin();
       plotB.grid();
-      plotB.polyline(lg, { color: t.series[5], width: 2.4 });
-      plotB.point(cNow, Math.log10(tempK(tId(), T, p.dh)), { color: t.series[4], radius: 5 });
+      if (!ctx.hidden) {
+        plotB.polyline(lg, { color: t.series[5], width: 2.4 });
+        plotB.point(cNow, Math.log10(tempK(tId(), T, p.dh)), { color: t.series[4], radius: 5 });
+      }
       plotB.axes();
       plotB.end();
       const rb = plotB.rect;
@@ -1343,9 +1351,14 @@ export default defineSimulation({
       const w = card(r, t.series[0]!);
       w.line(id === 'no2' ? 'N₂O₄(g) ⇌ 2 NO₂(g)' : id === 'nh3' ? 'N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g)' : 'A ⇌ B', t.text, 700, 12);
       w.line(`ΔH = ${dH > 0 ? '+' : ''}${num(dH, 1)} kJ/mol (${dH > 0 ? tx('Hinreaktion endotherm', 'forward reaction endothermic') : dH < 0 ? tx('Hinreaktion exotherm', 'forward reaction exothermic') : tx('thermoneutral', 'thermoneutral')})`, dH > 0 ? t.series[1]! : t.series[0]!, 600, 11.5);
-      const kText = id === 'no2' ? `K_c = ${sig(K, 3)} mol/L` : id === 'nh3' ? `K_p = ${sig(K, 3)} bar⁻²` : `K = ${sig(K, 3)}`;
+      const kNum = ctx.hidden ? '?' : sig(K, 3);
+      const kText = id === 'no2' ? `K_c = ${kNum} mol/L` : id === 'nh3' ? `K_p = ${kNum} bar⁻²` : `K = ${kNum}`;
       w.line(`ϑ = ${num(c, 0)} °C · ${kText}`, t.series[0]!, 700, 12);
       w.line(tx(`Produktanteil: ${num(frac * 100, 1)} %`, `Product fraction: ${num(frac * 100, 1)} %`), t.series[4]!, 700, 12);
+      if (ctx.hidden) {
+        w.done();
+        return;
+      }
       const ref = id === 'nh3' ? 450 : 25;
       const s = Math.sign(c - ref) * Math.sign(dH);
       w.line(
@@ -1411,7 +1424,7 @@ export default defineSimulation({
         ctx.readout('k', sig(gas().K, 3));
         ctx.readout('q', sig(quotient(gas().species, n.map((x) => x / (p.vol / 1000))), 3));
       } else if (m === 'temp') {
-        ctx.readout('k', sig(tempK(tId(), tempK0(), p.dh), 3));
+        ctx.readout('k', ctx.hidden ? '?' : sig(tempK(tId(), tempK0(), p.dh), 3));
         ctx.readout('f', `${num(100 * tempFraction(tId(), tempK0(), p.dh, p.pb), 1)} %`);
         if (tId() === 'nh3') ctx.readout('p', `${num(p.pb, 0)} bar`);
       }
@@ -1425,6 +1438,7 @@ export default defineSimulation({
     let uiClock = 0;
 
     return {
+      hiddenChange: () => updateReadouts(),
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
         if (fresh || changed.has('qn')) {
