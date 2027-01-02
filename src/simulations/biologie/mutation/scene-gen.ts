@@ -179,7 +179,11 @@ export function drawChrom(v: PanelView, r: Rect, typ: ChromType, schritt: number
   const sh = Math.max(18, Math.min(unit * (f.narrow ? 2 : 1.4), stage.h * 0.22, 72));
   const laneH = Math.max(sh + 8, (stage.h - 70) / 3.4);
   // unter dem Vergleichsstreifen muss Platz für das angehobene Stück bleiben
-  const mid = Math.max(stage.y + 86 + laneH + sh / 2, stage.y + 40 + (stage.h - 40) * 0.5 - (typ === 'verlagerung' ? laneH * 0.35 : 0));
+  // (bei der Verlagerung hebt sich nichts an, dafür liegt unten ein zweites Chromosom)
+  const mid =
+    typ === 'verlagerung'
+      ? Math.min(stage.y + stage.h - 12 - sh / 2 - laneH, stage.y + 86 + sh / 2 + Math.max(0, (stage.h - 98 - sh - laneH) / 2))
+      : Math.max(stage.y + 86 + laneH + sh / 2, stage.y + 40 + (stage.h - 40) * 0.5);
   const s = Math.max(0, Math.min(3, shown));
   const i0 = Math.min(2, Math.floor(s));
   const t = s - i0;

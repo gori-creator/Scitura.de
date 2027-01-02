@@ -9198,3 +9198,4 @@ Neue Fotos aus P54 (Abschnitt P54-A) und P55 (Abschnitte P55-B und P55-C), Promp
 | `mutation` | `erythrozyt-sichel` | `src/assets/sims/mutation/erythrozyt-sichel.webp` (aus `proteinbiosynthese/erythrozyt-sichel.webp`) | 384 × 384 | Sichelzellen, Üben | gezeichnete Sichelzelle |
 | `mutation` | `sonnencreme` | `src/assets/sims/mutation/sonnencreme.webp` (aus `em-spektrum/sonnencreme.webp`) | 270 × 556 | UV mit Lichtschutz, Üben | gezeichnete Tube |
 | `mutation` | `hantel` | `src/assets/sims/mutation/hantel.webp` (aus `bewegung/hantel.webp`) | 512 × 384 | Muskeln | gezeichnete Hantel |
+| `mutation` | `src/assets/vorschau/mutation.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-C |

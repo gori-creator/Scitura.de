@@ -219,7 +219,8 @@ export function drawSickle(v: PanelView, r: Rect, ort: Place, gen: number, set: 
   label(v, '→', x1 + w1 + 20, y + cu / 2 + 1, { size: 20, align: 'center' });
   draw(x1 + w1 + 40, 'GTG', 'Val', v.th.series[3]!, true);
   y += cu + 14;
-  label(v, T(v, 'Codon 6 der Beta-Kette', 'codon 6 of the beta chain'), p.x + p.w / 2, y, { size: 12, color: v.th.muted, align: 'center' });
+  const sub = T(v, 'Codon 6 der Beta-Kette · unten: eine Zelle je Allel', 'codon 6 of the beta chain · below: one cell per allele');
+  label(v, sub, p.x + p.w / 2, y, { size: fit(v, sub, 12, p.w - 16), color: v.th.muted, align: 'center' });
   y += 12;
   const freq = genotypes(qq);
   const rowH = (p.y + p.h - y - 8) / 3;
