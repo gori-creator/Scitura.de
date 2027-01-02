@@ -118,7 +118,7 @@ Fertig gebaut: Nummern mit ✓.
 | 41 ✓ abgenommen | `humangenetik` | Stammbäume beim Menschen | 9–13 | 7 | Stammbaum lesen, Erbgang durch Ausschluss finden, Wahrscheinlichkeit für Kinder, Chromosomenbild; sachlich und ohne Wertung | blutroehrchen |
 | 42 ✓ abgenommen | `mutation` | Mutationen und ihre Folgen | 9–13 | 6 | Gen-, Chromosomen- und Genommutation, Reparatur, Mutation und Modifikation unterscheiden (Basentausch im Gen steht in `proteinbiosynthese`) | erythrozyt-rund, erythrozyt-sichel, sonnencreme |
 | 43 ✓ abgenommen | `fotosynthese-reaktionen` | Die Reaktionen der Fotosynthese | 9–13 | 6 | Chloroplast, Lichtreaktionen und Calvin-Zyklus mit Bilanz, Blattfarbstoffe und Spektrum, C4-Pflanzen als Vertiefung | blatt |
-| 44 | `epigenetik` | Epigenetik: Gene an und aus | 11–13 | 6 | Methylierung, Histone, Transkriptionsfaktoren, X-Inaktivierung; was gesichert ist und was nicht | honigbiene |
+| 44 ✓ abgenommen | `epigenetik` | Epigenetik: Gene an und aus | 11–13 | 6 | Methylierung, Histone, Transkriptionsfaktoren, X-Inaktivierung; was gesichert ist und was nicht | honigbiene |
 | 45 | `ernaehrung` | Ernährung und Energiebedarf | 5–10 | 6 | Mahlzeit zusammenstellen, Nährstoffe und Energie ablesen, Bedarf bei Ruhe und Sport; keine Diät- oder Gewichtsratschläge (Nachweise stehen in `naehrstoffe`) | apfel, banane, kaese, nuesse, lachs, joghurt, spiegelei, nudeln, kartoffel, cola |
 | 46 | `ohr` | Ohr und Hören | 5–10 | 5 | Weg des Schalls bis zur Hörschnecke, Tonhöhe und Ort auf der Basilarmembran, Lautstärke und Hörschutz, Gleichgewicht (Schallwellen stehen in `schall`) | hoergeraet, kopfhoerer, stimmgabel, kirchenglocke |
 | 47 | `sinne` | Sinne und Wahrnehmung | 5–9 | 5 | Reiz, Sinneszelle, Wahrnehmung; Warm-kalt-Versuch, Tastpunkte, Täuschungen, Sinne der Tiere | fledermaus, hai, waldkauz, zitrone, eiswuerfel, feder |
@@ -133,7 +133,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 |---|---|---|---|---|---|---|
 | 50 ✓ abgenommen | `wirbellose` | Wirbellose Tiere | 5–8 | 4 | Tiergruppen erkennen, Regenwurm und Boden, Schnecke, Spinne und Krebs vergleichen (Insekten in `insekten`) | regenwurm, schnecke, spinne, kalmar, seestern, koralle |
 | 51 ✓ abgenommen | `klimawandel-lebewesen` | Lebewesen im Klimawandel | 7–13 | 4 | Verschobene Jahreszeiten (Küken und Raupen, Apfelblüte), Verbreitungsgebiet am Berg, Korallenbleiche, Borkenkäfer, betroffene Arten; nur belegte Zahlen (Treibhauseffekt steht in Physik) | raupe, biene |
-| 52 ✓ | `einzeller` | Vom Einzeller zum Vielzeller | 5–8 | 4 | Pantoffeltierchen und Amöbe beobachten, Zellkolonie, Arbeitsteilung, Zelle bis Organismus | - |
+| 52 ✓ abgenommen | `einzeller` | Vom Einzeller zum Vielzeller | 5–8 | 4 | Pantoffeltierchen und Amöbe beobachten, Zellkolonie, Arbeitsteilung, Zelle bis Organismus | - |
 | 53 ✓ | `gentechnik-nutzen` | Gentechnik: Anwendungen | 9–13 | 7 | Insulin aus Bakterien, veränderte Pflanzen, Genschere CRISPR/Cas, Nutzen und Risiken abwägen ohne Vorgabe (Verfahren stehen in `gentechnik`) | reagenzglasstaender, mikropipette |
 | 54 ✓ | `vogelflug` | Vögel und Fliegen | 5–6 | 3 | Auftrieb am Flügel, Gleiten und Schlagen, leichte Knochen, Federn, Flügelformen | feder, strauss, pinguin, storch, bussard |
 | 55 ✓ | `wald` | Der Wald im Jahr | 5–8 | 3 | Stockwerke, Licht am Boden im Jahreslauf, Tiere und Pflanzen, Zersetzung, Monokultur und Mischwald | buchenwald, kiefernwald, farn, reh, fuchs, eichhoernchen, waldkauz, pilze |

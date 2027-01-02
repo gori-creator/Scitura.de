@@ -393,7 +393,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB4a.2",
               title: L("Genregulation und Epigenetik", "Gene regulation and epigenetics"),
               summary: L("Transkriptionsfaktoren, Methylierung, Histonmodifikation, RNA-Interferenz; Operonmodell als Beispiel.", "Transcription factors, methylation, histone modification, RNA interference; operon model as an example."),
-              simulations: ["genregulation"],
+              simulations: ["genregulation", "epigenetik"],
             },
             {
               code: "IB4a.3",

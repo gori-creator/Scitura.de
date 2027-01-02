@@ -501,6 +501,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.3.3",
               title: L("Regulation der Genaktivität, Epigenetik und Krebs", "Gene regulation, epigenetics and cancer"),
               summary: L("Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene.", "Transcription factors and methylation in eukaryotes. Advanced course additionally: RNA interference, histone modification, cancer cells and oncogenes."),
+              simulations: ["epigenetik"],
             },
             {
               code: "3.2.3.4",
