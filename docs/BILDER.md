@@ -9164,6 +9164,12 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 | `haustiere` | `wolf` | `src/assets/sims/haustiere/wolf.webp` (Prompt: Paket P53-K) | 512 × 384 | Wildtier und Haustier | Name als Text |
 | `haustiere` | `ziege` | `src/assets/sims/haustiere/ziege.webp` (aus `ziegenproblem/ziege.webp`) | 500 × 500 | Wildtier und Haustier | Name als Text |
 
+## Biologie: Stammbäume beim Menschen (`humangenetik`, 01.01.2027)
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatz |
+|---|---|---|---|---|
+| `blutroehrchen` | `src/assets/sims/humangenetik/blutroehrchen.webp` | 512 × 384 | Ansicht „Chromosomenbild“, Herkunft der Zellen | gezeichnetes Röhrchen (`draw.ts`); Kopie von `uneigentliche-integrale/blutroehrchen.webp` (Prompt Runde 147 Nr. 12) |
+| `speichelprobe` | `src/assets/sims/humangenetik/speichelprobe.webp` | 384 × 384 | Ansicht „Stammbaum lesen“, Karte zur Person | gezeichnetes Probengefäß (`draw.ts`); Prompt `docs/bilder-pakete/P54.md`, P54-B Feld 3 |
 ## Biologie: Was lebt? Kennzeichen des Lebendigen (`kennzeichen-lebendiges`, 01.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Bohnen, Keimling, Topfpflanze, Kieselsteine und Gläser sind gezeichnet. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 233.

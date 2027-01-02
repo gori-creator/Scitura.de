@@ -426,7 +426,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "V.1",
               title: L("Gene und Stammbäume", "Genes and pedigrees"),
               summary: L("Vererbung von Genen in Stammbäumen darstellen.", "Showing inheritance of genes in family trees."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "V.2",
@@ -438,7 +438,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "V.3",
               title: L("Mendel, Erbgänge und Blutgruppen", "Mendel, inheritance and blood groups"),
               summary: L("Vorhersagen mit Mendels Regeln, Stammbaumanalyse und Blutgruppenvererbung.", "Predictions with Mendel’s laws, pedigree analysis and blood group inheritance."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "V.4",
@@ -512,7 +512,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "G.3",
               title: L("Stammbäume und Erbkrankheiten", "Pedigrees and inherited diseases"),
               summary: L("Erbgänge aus Stammbäumen ableiten, Folgen genetisch bedingter Krankheiten.", "Deducing inheritance from pedigrees and consequences of genetic diseases."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "G.4",
