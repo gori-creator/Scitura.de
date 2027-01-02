@@ -128,7 +128,8 @@ export interface TissueGeo {
 export function tissue(v: PanelView, r: Rect, n: number, t: number, labels = true): TissueGeo {
   const g = v.g;
   const dark = v.th.dark;
-  const cols = Math.max(8, Math.min(15, Math.round(r.w / 40)));
+  // ungerade, damit der Haufen mittig sitzt; bei flachen Bildern kleinere Zellen, damit er ganz hineinpasst
+  const cols = Math.max(9, Math.min(17, Math.ceil(Math.max(r.w / 42, r.w / (r.h * 0.125))))) | 1;
   const cw = r.w / cols;
   const ch = Math.min(r.h * 0.17, cw * 1.7);
   const base = r.y + r.h * 0.5;
