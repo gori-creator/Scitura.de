@@ -208,7 +208,8 @@ export function drawOffspring(v: PanelView, r: Rect, care: number, young: number
   const ax = chart(v, b, { title: T(v, 'Von 100 Neugeborenen leben noch', 'Of 100 newborns still alive'), accent: blue, x1: 100, y1: 100, xTicks: [0, 25, 50, 75, 100], yTicks: [0, 25, 50, 75, 100], xLabel: '', yLabel: T(v, 'Überlebende', 'survivors'), extraBottom: ex });
   axisText(v, ax, T(v, '% der möglichen Lebenszeit', '% of the possible lifetime'));
   dashed(v, withAlpha(v.th.muted, 0.9), [ax.X(ADULT * 100), ax.top], [ax.X(ADULT * 100), ax.bottom]);
-  label(v, T(v, 'erwachsen', 'adult'), ax.X(ADULT * 100) + 6, ax.bottom - 12, { size: 12.5, color: v.th.muted });
+  label(v, T(v, 'erwachsen', 'adult'), ax.X(ADULT * 100) + 6, ax.Y(62), // zwischen beiden Kurven frei
+    { size: 12.5, color: v.th.muted });
   if (!v.hide) {
     curve(v, ax, 100, (x) => survivors(x / 100, 2), withAlpha(orange, 0.35), { width: 2, dash: [5, 4] });
     curve(v, ax, 100, (x) => survivors(x / 100, 10), withAlpha(orange, 0.35), { width: 2, dash: [5, 4] });
@@ -335,7 +336,7 @@ export function drawReindeer(v: PanelView, r: Rect, year: number, tip: number, o
 
   const ex = f.narrow ? 62 : 84;
   const title = shown ? T(v, '1966 lebten noch 42 Tiere', 'In 1966 only 42 animals were left') : T(v, 'Wie viele sind es 1966?', 'How many will there be in 1966?');
-  const ax = chart(v, b, { title, accent: shown ? red : tone, x0: 1944, x1: 1967, y1: 12000, xTicks: [1945, 1950, 1955, 1960, 1965], yTicks: [0, 3000, 6000, 9000, 12000], xLabel: '', yLabel: T(v, 'Rentiere', 'reindeer'), extraBottom: ex });
+  const ax = chart(v, b, { title, accent: shown ? red : tone, x0: 1944, x1: 1967, y1: 12000, xTicks: [1945, 1950, 1955, 1960, 1965], yTicks: [0, 3000, 6000, 9000], xLabel: '', yLabel: T(v, 'Rentiere', 'reindeer'), extraBottom: ex });
   axisText(v, ax, T(v, 'Jahr', 'year'));
   curve(v, ax, Math.min(yr, 1963), herd, withAlpha(blue, 0.6), { x0: 1944, width: 2.6, dash: [6, 4] });
   if (shown && yr > 1963) {
