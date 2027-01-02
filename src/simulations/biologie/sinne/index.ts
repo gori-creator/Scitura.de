@@ -95,7 +95,7 @@ export default defineSimulation({
   presets: [
     { id: 'sehen', label: L('Eine Zitrone sehen', 'Seeing a lemon'), values: { mode: 'weg', s: 'sehen', st: 5 } },
     { id: 'hoeren', label: L('Ein Bellen hören', 'Hearing a bark'), values: { mode: 'weg', s: 'hoeren', st: 3 } },
-    { id: 'kalt', label: L('Feder oder Eis auf der Haut', 'Cold on the skin'), values: { mode: 'weg', s: 'temperatur', st: 2 } },
+    { id: 'kalt', label: L('Eis auf der Haut', 'Ice on the skin'), values: { mode: 'weg', s: 'temperatur', st: 2 } },
     { id: 'vorher', label: L('Hände in kalt und warm', 'Hands in cold and warm'), values: { mode: 'warm', l: 10, r: 40, t: 20 } },
     { id: 'nachher', label: L('Beide lauwarm', 'Both lukewarm'), values: { mode: 'warm', l: 10, r: 40, t: 130 } },
     { id: 'finger', label: L('Fingerkuppe: 3 mm', 'Fingertip: 3 mm'), values: { mode: 'tast', ort: 'finger', d: 3 } },

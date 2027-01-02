@@ -98,7 +98,8 @@ function greys(v: PanelView, r: Rect, help: boolean): void {
 
 function circles(v: PanelView, r: Rect, help: boolean): void {
   const g = v.g;
-  const R = Math.min(r.w * SAME.kreise, r.h * 0.11);
+  // großer Ring (9,4 R hoch) samt Buchstaben und Hinweis passt in die Fläche
+  const R = Math.min(r.w * SAME.kreise, (r.h - 64) / 9.4);
   const y = r.y + r.h * 0.5;
   const xs = [r.x + r.w * 0.27, r.x + r.w * 0.74];
   const draw = (x: number, yy: number, rad: number, col: string) => {
