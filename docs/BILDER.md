@@ -9223,3 +9223,20 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fot
 | `klimawandel-lebewesen` | `korallen-gesund` | `src/assets/sims/klimawandel-lebewesen/korallen-gesund.webp` (aus `incoming/klimawandel-lebewesen/korallen-gesund.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
+
+## Biologie: Vom Einzeller zum Vielzeller (`einzeller`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Mikroskopbilder stammen aus der Lieferung in `incoming/einzeller/`, Prompts in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 238.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `einzeller` | `amoebe` | `src/assets/sims/einzeller/amoebe.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `blatt` | `src/assets/sims/einzeller/blatt.webp` (aus `src/assets/sims/farbstoffe`) | 384 × 384 | Von der Zelle zum Lebewesen: Organ | Name als Text |
+| `einzeller` | `eiskunstlaeuferin` | `src/assets/sims/einzeller/eiskunstlaeuferin.webp` (aus `src/assets/sims/drehimpuls`) | 512 × 384 | Von der Zelle zum Lebewesen: Lebewesen | Name als Text |
+| `einzeller` | `euglena` | `src/assets/sims/einzeller/euglena.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `heuaufguss` | `src/assets/sims/einzeller/heuaufguss.webp` (aus `incoming/einzeller`) | 384 × 512 | Aufgabe zum Heuaufguss | Name als Text |
+| `einzeller` | `kieselalgen` | `src/assets/sims/einzeller/kieselalgen.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `koerper` | `src/assets/sims/einzeller/koerper.webp` (aus `src/assets/sims/herz-kreislauf`) | 512 × 1024 | Von der Zelle zum Lebewesen: Organsystem | Name als Text |
+| `einzeller` | `pantoffeltierchen` | `src/assets/sims/einzeller/pantoffeltierchen.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `sonnenblume` | `src/assets/sims/einzeller/sonnenblume.webp` (aus `src/assets/sims/bestimmen`) | 384 × 768 | Von der Zelle zum Lebewesen: Spross und Pflanze | Name als Text |
+| `einzeller` | `volvox` | `src/assets/sims/einzeller/volvox.webp` (aus `incoming/einzeller`) | 512 × 384 | Allein überleben? und Aufgaben | Name als Text |

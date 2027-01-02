@@ -1,5 +1,5 @@
 import { defineSimulation } from '../../../sim-core';
-import { bioStage, L, photoRow, QUIZ_ACTIONS, QUIZ_HINT, QUIZ_PARAMS, QUIZ_READOUT, sortAnswer, withSortAnswer } from '../../../sim-core/bio';
+import { bioStage, L, photo, QUIZ_ACTIONS, QUIZ_HINT, QUIZ_PARAMS, QUIZ_READOUT, sortAnswer, withSortAnswer } from '../../../sim-core/bio';
 import { beatTime, COLONIES, DAYS, DROP, EDGE_MAX, EXAMPLES, KEY, PHASES, present, ratio, rightSteps, SWIMMERS, tapLevel, type Colony, type Day, type Example, type Phase } from './model';
 import { COLONY_NAMES, DAY_NAMES, EXAMPLE_NAMES } from './names';
 import { drawAmoeba, drawColony, drawCube, drawDrop, drawLevels, drawPart, drawSize, drawSlipper } from './scene';
@@ -52,7 +52,7 @@ export default defineSimulation({
     { key: 'fy', type: 'number', label: L('Futter senkrecht', 'food vertical'), min: 18, max: 84, step: 1, default: 40, control: false },
     { key: 'art', type: 'choice', label: L('Grünalge', 'Green alga'), options: COLONIES.map((k) => ({ value: k, label: COLONY_NAMES[k] })), default: 'volvox', visibleIf: is('kolonie') },
     { key: 'los', type: 'boolean', label: L('Eine Zelle herauslösen', 'Take one cell out'), default: false, visibleIf: is('kolonie') },
-    { key: 'k', type: 'number', label: L('Kantenlänge (Kästchen)', 'Edge length (units)'), min: 1, max: EDGE_MAX, step: 1, default: 4, visibleIf: is('gross') },
+    { key: 'k', type: 'number', label: L('Kantenlänge (Kästchen)', 'Edge length (units)'), min: 1, max: EDGE_MAX, step: 1, default: 6, visibleIf: is('gross') },
     { key: 'teil', type: 'boolean', label: L('In kleine Zellen teilen', 'Divide into small cells'), default: false, visibleIf: is('gross') },
     { key: 'bsp', type: 'choice', label: L('Beispiel', 'Example'), options: EXAMPLES.map((k) => ({ value: k, label: EXAMPLE_NAMES[k] })), default: 'mensch', visibleIf: is('stufen') },
     { key: 'o', type: 'text', label: L('Reihenfolge', 'order'), default: '', maxLength: 5, control: false },
@@ -116,7 +116,10 @@ export default defineSimulation({
           const s = Math.min(r.w - 20, r.h - 20, 260);
           drawPart(v, f.part[0], f.part[1], { x: r.x + (r.w - s) / 2, y: r.y + (r.h - s) / 2, w: s, h: s });
         } else if (f.cube) drawCube(v, r, f.cube[0], f.cube[1]);
-        else photoRow(v, r, f.pics ?? []);
+        else if (f.pic) {
+          const h = Math.min(r.h - 16, (r.w - 24) * 0.8);
+          photo(v, f.pic, { x: r.x + 12, y: r.y + (r.h - h) / 2, w: r.w - 24, h });
+        }
       },
       moving: (mode) => mode !== 'gross' && mode !== 'stufen',
       tick(dt) {

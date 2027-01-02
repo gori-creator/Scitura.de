@@ -34,7 +34,7 @@ export function drawDrop(v: PanelView, r: Rect, x: number, y: number, day: numbe
   g.fillRect(cx - rad, cy - rad, 2 * rad, 2 * rad);
   // Halme und Bakterien liegen fest im Tropfen und wandern beim Schieben mit
   const q = seededRandom(5);
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 22; i++) {
     const hx = cx + (q() * DROP.w - x) * k;
     const hy = cy + (q() * DROP.h - y) * k;
     const w = q() * 3.1;
@@ -88,7 +88,9 @@ export function drawDrop(v: PanelView, r: Rect, x: number, y: number, day: numbe
   const ok = kind !== null && got === KEY[kind];
   const text =
     there === 0
-      ? T(v, 'Nur winzige Punkte: Bakterien. Sie vermehren sich zuerst und sind später das Futter für andere.', 'Only tiny dots: bacteria. They multiply first and later become food for others.')
+      ? v.hide
+        ? T(v, 'Nur winzige Punkte sind zu sehen. Was ist das? Warum fehlen die anderen noch?', 'Only tiny dots can be seen. What are they? Why are the others still missing?')
+        : T(v, 'Nur winzige Punkte: Bakterien. Sie vermehren sich zuerst und sind später das Futter für andere.', 'Only tiny dots: bacteria. They multiply first and later become food for others.')
       : kind === null
         ? T(v, 'Schiebe den Tropfen, bis ein Lebewesen in der Mitte liegt.', 'Move the drop until a living thing is in the middle.')
         : got === null
@@ -101,13 +103,13 @@ export function drawDrop(v: PanelView, r: Rect, x: number, y: number, day: numbe
   paragraph(v, text, a.x + 14, a.y + a.h - th + 4, a.w - 28, { size: 15, maxH: th - 8, color: !v.hide && got !== null && !ok ? v.th.series[1]! : v.th.text });
 
   card(v, b, v.th.series[2]!);
-  const y1 = cardTitle(v, b, v.hide ? T(v, `${named} von ${there} benannt`, `${named} of ${there} named`) : T(v, `${right} von ${there} bestimmt`, `${right} of ${there} identified`), v.th.series[2]!);
-  const nc = f.narrow ? 4 : 2;
+  const y1 = cardTitle(v, b, there === 0 ? T(v, 'Vier Einzeller zum Suchen', 'Four protozoa to look for') : v.hide ? T(v, `${named} von ${there} benannt`, `${named} of ${there} named`) : T(v, `${right} von ${there} bestimmt`, `${right} of ${there} identified`), v.th.series[2]!);
+  const nc = 2;
   const pad = 12;
   const gap = 7;
   const w = (b.w - 2 * pad - (nc - 1) * gap) / nc;
   const rest = b.y + b.h - 12 - y1;
-  const h = f.narrow ? Math.min(88, rest * 0.5) : rest * 0.3;
+  const h = f.narrow ? rest * 0.25 : rest * 0.3;
   CREATURES.forEach((c, i) => {
     const z: Rect = { x: b.x + pad + (i % nc) * (w + gap), y: y1 + Math.floor(i / nc) * (h + gap), w, h };
     const on = got === KEY[c];
@@ -117,9 +119,15 @@ export function drawDrop(v: PanelView, r: Rect, x: number, y: number, day: numbe
     g.strokeStyle = on ? v.th.series[0]! : withAlpha(v.th.text, 0.2);
     g.lineWidth = on ? 2.5 : 1.2;
     g.stroke();
-    photo(v, c, { x: z.x + 5, y: z.y + 5, w: z.w - 10, h: z.h - 27 });
     const n = loc(v, CREATURE_NAMES[c]);
-    label(v, n, z.x + z.w / 2, z.y + z.h - 11, { size: fit(v, n, 13.5, z.w - 6, 650), weight: 650, align: 'center' });
+    if (f.narrow) {
+      // flache Karte: Foto links, Name rechts
+      photo(v, c, { x: z.x + 3, y: z.y + 4, w: 48, h: z.h - 8 });
+      label(v, n, z.x + 54, z.y + z.h / 2, { size: fit(v, n, 13.5, z.w - 58, 650), weight: 650 });
+    } else {
+      photo(v, c, { x: z.x + 5, y: z.y + 5, w: z.w - 10, h: z.h - 27 });
+      label(v, n, z.x + z.w / 2, z.y + z.h - 11, { size: fit(v, n, 13.5, z.w - 6, 650), weight: 650, align: 'center' });
+    }
     v.hit(`art-${KEY[c]}`, z, n);
   });
   // Übersicht über den ganzen Tropfen
@@ -187,17 +195,18 @@ export function drawSlipper(v: PanelView, r: Rect, salt: number, stone: boolean,
   const ty2 = u.y + u.h - 14;
   tag('Großkern', 'macronucleus', cx - len * 0.12, ty1, -0.07, -0.05);
   tag('Wimpern', 'cilia', cx - len * 0.42, ty1, -0.3, -0.19);
-  tag('pulsierende Vakuole', 'contractile vacuole', cx + len * 0.3, ty1, 0.33, -0.05);
+  tag('pulsierende Vakuole', 'contractile vacuole', f.narrow ? u.x + u.w - (v.lang === 'de' ? 74 : 72) : cx + len * 0.3, ty1, 0.33, -0.05);
   tag('Nahrungsbläschen', 'food vacuoles', cx - len * 0.25, ty2, -0.2, 0.08);
   tag('Mundfeld', 'mouth groove', cx + len * 0.25, ty2, 0.15, 0.1);
 
   const c = v.th.series[1]!;
   const every = beatTime(salt);
-  const ax = chart(v, b, { title: v.hide ? T(v, 'Pulsierende Vakuole', 'Contractile vacuole') : every === null ? T(v, 'Die Vakuole steht still', 'The vacuole stands still') : T(v, `Alle ${v.fmt.num(every, every < 20 ? 1 : 0)} s eine Entleerung`, `Empties every ${v.fmt.num(every, every < 20 ? 1 : 0)} s`), short: v.hide ? T(v, 'Vakuole', 'Vacuole') : every === null ? T(v, 'Stillstand', 'Standstill') : T(v, `Alle ${v.fmt.num(every, 0)} s`, `Every ${v.fmt.num(every, 0)} s`), accent: c, x1: 100, y1: 60, xTicks: [0, 20, 40, 60, 80, 100], yTicks: [0, 10, 20, 30, 40, 50, 60], xLabel: T(v, 'Salz außen (% der Zelle)', 'salt outside (% of the cell)'), yLabel: T(v, 'Sekunden zwischen zwei Entleerungen', 'seconds between two emptyings'), extraBottom: f.narrow ? 0 : 92 });
+  const ax = chart(v, b, { title: v.hide ? T(v, 'Pulsierende Vakuole', 'Contractile vacuole') : every === null ? T(v, 'Die Vakuole steht still', 'The vacuole stands still') : T(v, `Alle ${v.fmt.num(every, every < 20 ? 1 : 0)} s eine Entleerung`, `Empties every ${v.fmt.num(every, every < 20 ? 1 : 0)} s`), short: v.hide ? T(v, 'Vakuole', 'Vacuole') : every === null ? T(v, 'Stillstand', 'Standstill') : T(v, `Alle ${v.fmt.num(every, 0)} s`, `Every ${v.fmt.num(every, 0)} s`), accent: c, x1: 100, y1: 60, xTicks: [0, 20, 40, 60, 80, 100], yTicks: [0, 10, 20, 30, 40, 50, 60], xLabel: '', yLabel: T(v, 'Sekunden zwischen zwei Entleerungen', 'seconds between two emptyings'), extraBottom: f.narrow ? 0 : 84 });
+  label(v, T(v, 'Salz außen (% der Zelle)', 'salt outside (% of the cell)'), ax.right, ax.bottom + 30, { size: 12.5, align: 'right', color: v.th.muted });
   if (!v.hide) curve(v, ax, 83.3, (x) => beatTime(x) ?? 60, c, { width: 3 });
   handle(v, ax, salt, v.hide || every === null || every > 60 ? null : every, c);
   v.grab('salz', { x: ax.left - 12, y: ax.top, w: ax.right - ax.left + 24, h: ax.bottom - ax.top + 26 }, (x) => set(Math.round(clampTo(ax.invX(x), 0, 100))));
-  if (!f.narrow) paragraph(v, v.hide ? T(v, 'Wie ändert sich der Takt, wenn außen mehr Salz gelöst ist? Begründe.', 'How does the rhythm change when more salt is dissolved outside? Give reasons.') : salt >= 100 ? T(v, 'Außen ist so viel gelöst wie innen. Es strömt kein Wasser mehr ein.', 'As much is dissolved outside as inside. No more water flows in.') : T(v, 'In Süßwasser strömt ständig Wasser in die Zelle. Die Vakuole pumpt es hinaus. Je mehr Salz außen, desto weniger strömt ein.', 'In fresh water, water constantly flows into the cell. The vacuole pumps it out. The more salt outside, the less flows in.'), b.x + 14, b.y + b.h - 90, b.w - 28, { size: 15, maxH: 82 });
+  if (!f.narrow) paragraph(v, v.hide ? T(v, 'Wie ändert sich der Takt, wenn außen mehr Salz gelöst ist? Begründe.', 'How does the rhythm change when more salt is dissolved outside? Give reasons.') : salt >= 100 ? T(v, 'Außen ist so viel gelöst wie innen. Es strömt kein Wasser mehr ein.', 'As much is dissolved outside as inside. No more water flows in.') : T(v, 'In Süßwasser strömt ständig Wasser in die Zelle. Die Vakuole pumpt es hinaus. Je mehr Salz außen, desto weniger strömt ein.', 'In fresh water, water constantly flows into the cell. The vacuole pumps it out. The more salt outside, the less flows in.'), b.x + 14, b.y + b.h - 82, b.w - 28, { size: 15, maxH: 74 });
 }
 
 /* ---------- Amöbe ---------- */
@@ -357,12 +366,12 @@ export function drawColony(v: PanelView, r: Rect, kind: Colony, loose: boolean):
   };
   if (!loose) whole(z.x + z.w / 2, cy, Math.min(z.w, z.h) * 0.76, false);
   else {
-    const s = Math.min(z.w * 0.32, z.h * 0.6);
-    const X = [z.x + z.w * 0.19, z.x + z.w * 0.48, z.x + z.w * 0.81] as const;
+    const s = Math.min(z.w * 0.24, z.h * 0.6);
+    const X = [z.x + z.w * 0.2, z.x + z.w * 0.51, z.x + z.w * 0.81] as const;
     const dark = '#1c2733';
     whole(X[0], cy, s, true);
     alga(g, X[1], cy, s * 0.2, -Math.PI / 2, t);
-    for (const [p, q] of [[X[0] + s * 0.66, X[1] - s * 0.3], [X[1] + s * 0.28, X[2] - s * 0.6]] as const) {
+    for (const [p, q] of [[X[0] + s * 0.76, X[1] - s * 0.3], [X[1] + s * 0.28, X[2] - s * 0.68]] as const) {
       line(g, [[p, cy], [q, cy]], dark, 2.5);
       line(g, [[q - 7, cy - 6], [q, cy], [q - 7, cy + 6]], dark, 2.5);
     }
@@ -441,10 +450,10 @@ export function drawSize(v: PanelView, r: Rect, k: number, cut: boolean, set: (k
   const c = v.th.series[2]!;
   const n = k ** 3;
   card(v, a, c);
-  const y0 = cardTitle(v, a, cut ? T(v, `${v.fmt.num(n)} kleine Zellen`, `${v.fmt.num(n)} small cells`) : T(v, 'Eine große Zelle', 'One large cell'), c);
+  const y0 = cardTitle(v, a, k === 1 ? T(v, 'Eine kleine Zelle', 'One small cell') : cut ? T(v, `${v.fmt.num(n)} kleine Zellen`, `${v.fmt.num(n)} small cells`) : T(v, 'Eine große Zelle', 'One large cell'), c);
   const th = f.narrow ? 76 : 104;
   const z: Rect = { x: a.x + 12, y: y0, w: a.w - 24, h: a.y + a.h - th - y0 - 8 };
-  const s = Math.min(z.w / (2 * EDGE_MAX * Math.cos(Math.PI / 6)), z.h / (2 * EDGE_MAX)) * (k < 4 ? 1.25 : 1);
+  const s = Math.min(z.w / (2 * EDGE_MAX * Math.cos(Math.PI / 6)), z.h / (2 * EDGE_MAX));
   cubes(v, z.x + z.w / 2, z.y + z.h / 2, s, k, cut);
   const q = '?';
   let y = a.y + a.h - th + 4;
@@ -454,15 +463,16 @@ export function drawSize(v: PanelView, r: Rect, k: number, cut: boolean, set: (k
     y += step;
   }
   const d = v.th.series[1]!;
-  const ax = chart(v, b, { title: T(v, 'Oberfläche je Volumen', 'Surface per volume'), accent: d, x1: EDGE_MAX, y1: 7, xTicks: [0, 2, 4, 6, 8, 10], yTicks: [0, 1, 2, 3, 4, 5, 6, 7], xLabel: T(v, 'Kantenlänge (Kästchen)', 'edge length (units)'), yLabel: '', extraTop: 18, extraBottom: f.narrow ? 0 : 88 });
+  const ax = chart(v, b, { title: T(v, 'Oberfläche je Volumen', 'Surface per volume'), accent: d, x1: EDGE_MAX, y1: 7, xTicks: [0, 2, 4, 6, 8, 10], yTicks: [0, 1, 2, 3, 4, 5, 6, 7], xLabel: '', yLabel: '', extraTop: 18, extraBottom: f.narrow ? 0 : 88 });
   if (!v.hide) {
     legend(v, [{ text: T(v, 'eine Zelle', 'one cell'), icon: lineIcon(v, d) }, { text: T(v, 'geteilt', 'divided'), icon: lineIcon(v, c) }], b.x + 14, b.y + 38, b.w - 28);
     curve(v, ax, EDGE_MAX, (x) => 6 / x, d, { x0: 0.86, width: 3 });
     curve(v, ax, EDGE_MAX, () => 6, c, { x0: 1, width: 3 });
   }
+  label(v, T(v, 'Kantenlänge (Kästchen)', 'edge length (units)'), ax.right, ax.bottom + 30, { size: 12.5, align: 'right', color: v.th.muted });
   handle(v, ax, k, v.hide ? null : ratio(k, cut), cut ? c : d);
   v.grab('kante', { x: ax.left - 10, y: ax.top, w: ax.right - ax.left + 20, h: ax.bottom - ax.top + 26 }, (x) => set(Math.round(clampTo(ax.invX(x), 1, EDGE_MAX))));
-  if (!f.narrow) paragraph(v, v.hide ? T(v, 'Berechne Oberfläche und Volumen. Warum bestehen große Tiere aus vielen kleinen Zellen?', 'Work out surface and volume. Why are large animals made of many small cells?') : T(v, 'Stoffe gelangen nur durch die Oberfläche hinein. Eine große Zelle hat davon im Verhältnis zu wenig. Viele kleine Zellen lösen das Problem.', 'Substances only enter through the surface. A large cell has too little of it for its size. Many small cells solve the problem.'), b.x + 14, b.y + b.h - 86, b.w - 28, { size: 15, maxH: 80 });
+  if (!f.narrow) paragraph(v, v.hide ? T(v, 'Berechne Oberfläche und Volumen. Warum bestehen große Tiere aus vielen kleinen Zellen?', 'Work out surface and volume. Why are large animals made of many small cells?') : T(v, 'Stoffe gelangen nur durch die Oberfläche hinein. Eine große Zelle hat davon im Verhältnis zu wenig. Viele kleine Zellen lösen das Problem.', 'Substances only enter through the surface. A large cell has too little of it for its size. Many small cells solve the problem.'), b.x + 14, b.y + b.h - 82, b.w - 28, { size: 15, maxH: 74 });
 }
 
 /* ---------- Von der Zelle zum Lebewesen ---------- */

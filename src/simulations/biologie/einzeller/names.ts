@@ -61,7 +61,7 @@ export const LEVEL_TEXT: Record<Level5, BiText> = {
   z: L('kleinste lebende Einheit', 'smallest living unit'),
   g: L('viele gleiche Zellen mit derselben Aufgabe', 'many equal cells with the same task'),
   o: L('mehrere Gewebe arbeiten zusammen', 'several tissues work together'),
-  s: L('mehrere Organe mit einer gemeinsamen Aufgabe', 'several organs with a shared task'),
+  s: L('mehrere Organe arbeiten zusammen', 'several organs work together'),
   l: L('alle Teile zusammen', 'all parts together'),
 };
 export const EXAMPLE_NAMES: Record<Example, BiText> = { mensch: L('Mensch', 'Human'), pflanze: L('Sonnenblume', 'Sunflower') };

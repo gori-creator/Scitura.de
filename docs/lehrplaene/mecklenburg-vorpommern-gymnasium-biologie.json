@@ -300,8 +300,9 @@
                 "de": "Tierische und pflanzliche Einzeller, autotrophe und heterotrophe Lebensweise.",
                 "en": "Animal-like and plant-like single-celled organisms, autotrophic and heterotrophic lifestyles."
               },
-              "simulations": [],
-              "luecke": "Einzeller und Zelldifferenzierung"
+              "simulations": [
+                "einzeller"
+              ]
             }
           ]
         },
