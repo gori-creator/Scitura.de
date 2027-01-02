@@ -22,8 +22,8 @@ export function drawChance(v: PanelView, r: Rect, n: number, q: number, seed: nu
   ];
   const story = T(
     v,
-    'Gewinne kommen unregelmäßig. Jeder kann überraschen, darum bleibt man leicht dabei. Auf lange Sicht wird verloren. Auch Glücksspiel kann süchtig machen.',
-    'Wins come irregularly. Each one can surprise, so it is easy to carry on. In the long run points are lost. Gambling can be addictive too.',
+    `Gewinne kommen unregelmäßig. Jeder kann überraschen, darum bleibt man leicht dabei. ${q < 100 ? 'Auf lange Sicht wird verloren.' : 'So viel zahlt kein Anbieter aus.'} Auch Glücksspiel kann süchtig machen.`,
+    `Wins come irregularly. Each one can surprise, so it is easy to carry on. ${q < 100 ? 'In the long run points are lost.' : 'No provider pays out this much.'} Gambling can be addictive too.`,
   );
   const slot = (cx: number, cy: number, sw: number, sh: number) => photoAt(v, 'slot', cx, cy, sw, sh, () => machine(v, cx, cy, Math.min(sh, sw * 1.25)));
   let y: number;

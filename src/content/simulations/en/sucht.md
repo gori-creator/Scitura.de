@@ -109,7 +109,7 @@ How many points are lost on average after 1000 rounds at a 90 % payout rate? Why
 <details>
 <summary>Show solution</summary>
 
-1000 × 0.10 = 100 points. Chance scatters: some runs end in the plus, most in the minus.
+1000 × 0.10 = 100 points. Chance scatters: some runs end with a gain, most with a loss.
 
 </details>
 

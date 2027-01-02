@@ -117,14 +117,14 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
     case 'abbau': {
       const n0 = pick(r, [40, 80, 120, 160]);
       const k = pick(r, [1, 2, 3]);
-      return numeric(L(`Im Modell halbiert die Reparatur die offenen Schäden alle 2 Stunden. Es sind ${n0} Schäden. Wie viele bleiben nach ${2 * k} Stunden ohne neue Strahlung?`, `In the model, repair halves the open damage every 2 hours. There are ${n0} damages. How many remain after ${2 * k} hours without new radiation?`), n0 / 2 ** k, 0.01, '', L(`${n0} : ${2 ** k} = ${n0 / 2 ** k}`, `${n0} ÷ ${2 ** k} = ${n0 / 2 ** k}`), { n0, k, check: damage(0, 1, 1, true) });
+      return numeric(L(`Im Modell halbiert die Reparatur die offenen Schäden alle 2 Stunden. Es sind ${n0} Schäden. Wie viele bleiben nach ${2 * k} Stunden ohne neue Strahlung?`, `In the model, repair halves the open damage every 2 hours. There are ${n0} damaged sites. How many remain after ${2 * k} hours without new radiation?`), n0 / 2 ** k, 0.01, '', L(`${n0} : ${2 ** k} = ${n0 / 2 ** k}`, `${n0} ÷ ${2 ** k} = ${n0 / 2 ** k}`), { n0, k, check: damage(0, 1, 1, true) });
     }
     case 'rate': {
       const u = pick(r, [1.2, 1.5, 2]);
       const size = 6.4;
       const n = u * 10 * size;
       const de = (x: number) => String(Math.round(x * 10) / 10).replace('.', ',');
-      return numeric(L(`Die Mutationsrate ist etwa ${de(u)} · 10⁻⁸ je Basenpaar und Generation. Eine befruchtete Eizelle hat etwa ${de(size)} · 10⁹ Basenpaare. Wie viele neue Mutationen erwartest du?`, `The mutation rate is about ${u} · 10⁻⁸ per base pair and generation. A fertilised egg has about ${size} · 10⁹ base pairs. How many new mutations do you expect?`), n, 0.5, '', L(`${de(u)} · 10⁻⁸ · ${de(size)} · 10⁹ = ${de(n)}, also etwa 100.`, `${u} · 10⁻⁸ · ${size} · 10⁹ = ${Math.round(n * 10) / 10}, so about 100.`), { u, size });
+      return numeric(L(`Die Mutationsrate ist etwa ${de(u)} · 10⁻⁸ je Basenpaar und Generation. Eine befruchtete Eizelle hat etwa ${de(size)} · 10⁹ Basenpaare. Wie viele neue Mutationen erwartest du?`, `The mutation rate is about ${u} · 10⁻⁸ per base pair and generation. A fertilised egg has about ${size} · 10⁹ base pairs. How many new mutations do you expect?`), n, 0.5, '', L(`${de(u)} · 10⁻⁸ · ${de(size)} · 10⁹ = ${de(n)}. Das liegt in der Größenordnung von 100.`, `${u} · 10⁻⁸ · ${size} · 10⁹ = ${Math.round(n * 10) / 10}. This is on the order of 100.`), { u, size });
     }
     case 'kontrolle':
       return choice(L('Wie prüfst du, ob ein auffälliges Merkmal eine Mutation oder eine Modifikation ist?', 'How do you test whether a striking trait is a mutation or a modification?'), L('Nachkommen unter normalen Bedingungen aufziehen und vergleichen.', 'Raise offspring under normal conditions and compare.'), [L('Nur das Aussehen genau beschreiben.', 'Only describe the appearance exactly.'), L('Das Tier wiegen.', 'Weigh the animal.'), L('Das Merkmal trainieren, bis es stärker wird.', 'Train the trait until it gets stronger.')], L('Erbliche Merkmale treten auch bei Nachkommen in normaler Umwelt wieder auf.', 'Inherited traits also appear in offspring in a normal environment.'), {}, { pic: 'tagpfauenauge' });

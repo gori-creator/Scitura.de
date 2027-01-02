@@ -202,7 +202,8 @@ export function makeTask(n: number, level: Level): MoveTask {
   const numeric = (question: Loc, answer: number, tol: number, unit: string, solution: Loc, data: MoveTask['data'], figure?: TaskFigure): MoveTask => ({ ...base, question, choices: null, answer, tol, unit, solution, data, figure });
   switch (kind) {
     case 'knochen': {
-      const bone = ASK_BONES[(round * 5 + nn) % ASK_BONES.length]!;
+      // nur über die Runde zählen: 5 und 14 sind teilerfremd, so kommt jeder Knochen dran
+      const bone = ASK_BONES[(round * 5 + 1) % ASK_BONES.length]!;
       const others = mix(r, ASK_BONES.filter((x) => x !== bone)).slice(0, 3);
       return choice(L('Welcher Knochen ist hervorgehoben?', 'Which bone is highlighted?'), T(`b_${bone}`), others.map((x) => T(`b_${x}`)), T(`bx_${bone}`), { bone }, { type: 'knochen', bone });
     }

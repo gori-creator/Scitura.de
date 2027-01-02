@@ -74,7 +74,7 @@ Build the partner strand of 5′-ATGCCGATT-3′ and give its direction. [Load ta
 
 ### Task 2: Chargaff
 
-A DNA contains 30% adenine. Calculate the shares of T, G and C. [Load task](?mode=paare&seq=GGCCGCGAT&_hide=1)
+A DNA contains 30% adenine. Calculate the shares of T, G and C. [Load task](?mode=paare&seq=ATTGCAATGC&_hide=1)
 
 <details>
 <summary>Show solution</summary>
