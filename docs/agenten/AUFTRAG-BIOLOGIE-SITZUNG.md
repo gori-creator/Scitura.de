@@ -151,7 +151,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 62 ✓ abgenommen | `fossilien` | Fossilien und Belege der Evolution | 7–13 | 2 | Entstehung eines Fossils, Schichten und Alter, Übergangsformen, Rudimente (Altersbestimmung mit ¹⁴C steht in `radioaktivitaet`) | - |
 | 63 ✓ abgenommen | `entstehung-leben` | Entstehung des Lebens | 10–13 | 1 | Miller-Urey-Versuch, Schritte zur Zelle als Hypothesen, Endosymbiose, Zeitachse der Erde | vulkankegel, blitz |
 | 64 ✓ abgenommen | `allergien` | Allergien | 8–9 | 2 | Erster und zweiter Kontakt, Mastzellen und Histamin, Pollenkalender, Hilfe im Notfall nur nach Leitlinie | haselkaetzchen, nuesse, katze |
-| 65 | `biomembran` | Bau der Biomembran | 11–13 | 2 | Doppelschicht baut sich selbst, Flüssig-Mosaik-Modell, Temperatur und Beweglichkeit, Membranmodelle im Lauf der Zeit (Osmose steht in `osmose`) | oel, seifenblasen, rote-bete |
+| 65 ✓ abgenommen | `biomembran` | Bau der Biomembran | 11–13 | 2 | Doppelschicht baut sich selbst, Flüssig-Mosaik-Modell, Temperatur und Beweglichkeit, Membranmodelle im Lauf der Zeit (Osmose steht in `osmose`) | oel, seifenblasen, rote-bete |
 | 66 | `stammzellen` | Stammzellen und Entwicklung | 11–13 | 2 | Von der Eizelle zum Gewebe, Potenz der Zellen, Gene als Schalter, Regeneration; ethische Fragen offen stellen | stickstoffgefaess |
 | 67 | `lichtsinneszelle` | Vom Licht zum Nervensignal | 11–13 | 3 | Stäbchen im Dunkeln und im Licht, Signalkette mit Verstärkung, Membranspannung, Vergleich mit anderen Sinneszellen | karotten |
 | 68 | `sucht` | Wie Sucht entsteht | 7–10 | 8 | Belohnungssystem als Modell, Gewöhnung, Auslöser und Ausstieg, Hilfsangebote; keine Mengen- oder Wirkungsanleitungen | handy, kaffeetasse |
