@@ -53,7 +53,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT5 2.3.3",
               title: L("Stoffwechsel: Ernährung, Verdauung und Zellatmung", "Metabolism: nutrition, digestion and respiration"),
               summary: L("Nährstoffe und Energiegehalt, ausgewogene Ernährung, Verdauungsorgane und ein einfaches Schema der Zellatmung.", "Nutrients and energy content, balanced diet, digestive organs and a simple scheme of cellular respiration."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "NT5 2.3.4",
@@ -206,6 +206,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B8 2.3",
               title: L("Hören und Lärmschutz", "Hearing and noise protection"),
               summary: L("Grundlagen des Hörens und Vermeidung von Hörschäden.", "Basics of hearing and preventing hearing damage."),
+              simulations: ["ohr"],
             },
             {
               code: "B8 2.4",
@@ -352,6 +353,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B10 3.1",
               title: L("Biomoleküle als Energieträger und Baustoffe", "Biomolecules as fuels and building materials"),
               summary: L("Kohlenhydrate, Fette, Proteine, Vitamine und Mineralsalze und ausgewogene Ernährung.", "Carbohydrates, fats, proteins, vitamins and minerals, and a balanced diet."),
+              simulations: ["ernaehrung"],
             },
             {
               code: "B10 3.2",
@@ -407,6 +409,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B12 2.2",
               title: L("Regulation der Genaktivität", "Regulation of gene activity"),
               summary: L("Transkriptionsfaktoren, DNA-Methylierung und Stammzellen. Auf erhöhtem Niveau zusätzlich: RNA-Interferenz und Histonmodifikation.", "Transcription factors, DNA methylation and stem cells. Advanced level also: RNA interference and histone modification."),
+              simulations: ["epigenetik"],
             },
             {
               code: "B12 2.3",

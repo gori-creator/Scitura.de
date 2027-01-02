@@ -54,6 +54,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "NW5.2.2",
               title: L("Nährstoffe und gesunde Ernährung", "Nutrients and healthy eating"),
               summary: L("Energie und Baustoffe, Nährstoffnachweise und Krankheiten vorbeugen.", "Energy and building materials, nutrient tests and preventing disease."),
+              simulations: ["ernaehrung"],
             },
             {
               code: "NW5.2.3",
@@ -251,6 +252,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "F.2",
               title: L("Ernährung und Fitness", "Nutrition and fitness"),
               summary: L("Zusammenhang von Sport, Ernährung und Gesundheit.", "Links between sport, nutrition and health."),
+              simulations: ["ernaehrung"],
             },
             {
               code: "F.3",
@@ -316,6 +318,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "N.1",
               title: L("Sinnesorgane und Ohr", "Sense organs and the ear"),
               summary: L("Umwandlung von Reizen und Hören mit den Haarzellen.", "Converting stimuli and hearing with hair cells."),
+              simulations: ["ohr"],
             },
             {
               code: "N.2",
@@ -594,6 +597,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "S.4",
               title: L("Fotosynthese: Blatt und Reaktionen", "Photosynthesis: leaf and reactions"),
               summary: L("Blatt und Chloroplast, Pigmente, Primär- und Sekundärreaktionen. Im Leistungskurs zusätzlich: räumlich getrennte CO₂-Fixierung.", "Leaf and chloroplast, pigments, light-dependent and light-independent reactions. Advanced course also: spatially separated CO₂ fixation."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "S.5",

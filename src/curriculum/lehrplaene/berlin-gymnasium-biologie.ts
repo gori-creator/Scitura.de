@@ -54,7 +54,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
           code: "3.4",
           title: L("Welt des Großen – Welt des Kleinen", "World of the large – world of the small"),
           summary: L("Mit Lupe und Mikroskop arbeiten, Präparate herstellen, Pflanzenzellen und Einzeller aus dem Heuaufguss betrachten.", "Working with magnifier and microscope, preparing slides, observing plant cells and single-celled organisms from a hay infusion."),
-          simulations: ["zelle-mikroskop"],
+          simulations: ["zelle-mikroskop", "einzeller"],
         },
         {
           code: "3.5",
@@ -120,7 +120,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.7.2",
               title: L("Verdauung und Ernährung", "Digestion and nutrition"),
               summary: L("Verdauungsorgane, Nährstoffe und ihr Nachweis, ausgewogene Ernährung, Energiebedarf der Zellen.", "Digestive organs, nutrients and how to test for them, a balanced diet, the energy needs of cells."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "3.7.3",
@@ -183,7 +183,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.1.2",
               title: L("Kennzeichen des Lebendigen und Organisationsebenen", "Signs of life and levels of organisation"),
               summary: L("Woran man Lebendiges erkennt und wie Zellen Gewebe, Organe und Organismen bilden; Einzeller und spezialisierte Zellen.", "How living things can be recognised and how cells form tissues, organs and organisms; single-celled organisms and specialised cells."),
-              simulations: ["kennzeichen-lebendiges"],
+              simulations: ["kennzeichen-lebendiges", "einzeller"],
             },
           ],
         },
@@ -501,6 +501,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.3.3",
               title: L("Regulation der Genaktivität, Epigenetik und Krebs", "Gene regulation, epigenetics and cancer"),
               summary: L("Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene.", "Transcription factors and methylation in eukaryotes. Advanced course additionally: RNA interference, histone modification, cancer cells and oncogenes."),
+              simulations: ["epigenetik"],
             },
             {
               code: "3.2.3.4",

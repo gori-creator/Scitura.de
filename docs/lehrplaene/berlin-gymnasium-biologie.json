@@ -97,7 +97,8 @@
             "en": "Working with magnifier and microscope, preparing slides, observing plant cells and single-celled organisms from a hay infusion."
           },
           "simulations": [
-            "zelle-mikroskop"
+            "zelle-mikroskop",
+            "einzeller"
           ]
         },
         {
@@ -381,7 +382,8 @@
                 "en": "How living things can be recognised and how cells form tissues, organs and organisms; single-celled organisms and specialised cells."
               },
               "simulations": [
-                "kennzeichen-lebendiges"
+                "kennzeichen-lebendiges",
+                "einzeller"
               ]
             }
           ]

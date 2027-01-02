@@ -60,7 +60,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "5.3.2",
               title: L("Ernährung und Verdauung", "Nutrition and digestion"),
               summary: L("Nährstoffe und einfache Nachweise, ausgewogene Ernährung, Verdauungsweg und Aufnahme ins Blut.", "Nutrients and simple tests, balanced diet, the digestive tract and absorption into the blood."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "5.3.3",
@@ -124,7 +124,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "7.1",
           title: L("Zellen und Gewebe – Einführung in die Mikroskopie (16 Std.)", "Cells and tissues: introduction to microscopy (16 h)"),
           summary: L("Mikroskopieren, Pflanzen- und Tierzellen vergleichen, Einzeller und Bakterien.", "Using the microscope, comparing plant and animal cells, single-celled organisms and bacteria."),
-          simulations: ["zelle-mikroskop"],
+          simulations: ["zelle-mikroskop", "einzeller"],
         },
         {
           code: "7.2",
@@ -178,6 +178,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "9.1.2",
               title: L("Ohr", "Ear"),
               summary: L("Schallleitung, Haarzellen, Gleichgewichtssinn und Schutz.", "Sound conduction, hair cells, sense of balance and protection."),
+              simulations: ["ohr"],
             },
             {
               code: "9.1.3",
@@ -313,7 +314,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q1.2",
           title: L("Gene und Gentechnik", "Genes and genetic engineering"),
           summary: L("Transkriptionsfaktoren, DNA-Methylierung, PCR und Gelelektrophorese. Im Leistungskurs zusätzlich: Histonmodifikation, Bakterien, Plasmide, Klonierung, GVO und RNA-Interferenz.", "Transcription factors, DNA methylation, PCR and gel electrophoresis. Advanced course also: histone modification, bacteria, plasmids, cloning, GMOs and RNA interference."),
-          simulations: ["gentechnik"],
+          simulations: ["gentechnik", "epigenetik"],
         },
         {
           code: "Q1.3",

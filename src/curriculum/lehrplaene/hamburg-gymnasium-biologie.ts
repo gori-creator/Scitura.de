@@ -67,6 +67,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "SI.1",
               title: L("Hören und das Ohr", "Hearing and the ear"),
               summary: L("Funktionsmodelle des Ohrs im Themenfeld Schall, Licht und Sinne.", "Working models of the ear in the topic sound, light and the senses."),
+              simulations: ["ohr"],
             },
             {
               code: "SI.2",
@@ -85,7 +86,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "KE.1",
               title: L("Nahrung liefert Baustoffe und Energie", "Food supplies building materials and energy"),
               summary: L("Nahrungsbestandteile, Bau der Verdauungsorgane und enzymatische Verdauung; gesunde und nachhaltige Ernährung.", "Components of food, structure of the digestive organs and digestion by enzymes; healthy and sustainable eating."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "KE.2",
@@ -344,7 +345,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "4.1",
               title: L("Genregulation, Mutationen und Humangenetik", "Gene regulation, mutations and human genetics"),
               summary: L("Transkriptionsfaktoren und Methylierung, Genmutationen, Stammbäume, Gentests und Gentherapie. Auf erhöhtem Niveau zusätzlich: Histone, RNA-Interferenz, Krebs.", "Transcription factors and methylation, gene mutations, pedigrees, genetic tests and gene therapy. Advanced level additionally: histones, RNA interference, cancer."),
-              simulations: ["mutation", "humangenetik"],
+              simulations: ["humangenetik", "epigenetik", "mutation"],
             },
             {
               code: "4.2",

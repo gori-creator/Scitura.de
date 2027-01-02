@@ -249,7 +249,8 @@
             "en": "Using the microscope, comparing plant and animal cells, single-celled organisms and bacteria."
           },
           "simulations": [
-            "zelle-mikroskop"
+            "zelle-mikroskop",
+            "einzeller"
           ]
         },
         {

@@ -79,7 +79,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "TF8.2",
               title: L("Verdauung und Ernährung", "Digestion and nutrition"),
               summary: L("Verdauungsorgane, Nährstoffe, Vitamine und Mineralstoffe und Folgen einseitiger Ernährung.", "Digestive organs, nutrients, vitamins and minerals, consequences of an unbalanced diet."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "TF8.3",
@@ -241,7 +241,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT2.1",
               title: L("Grundlagen der Molekulargenetik", "Basics of molecular genetics"),
               summary: L("DNA und RNA, Replikation, Proteinbiosynthese, Mutationen und Regulation bei Eukaryoten. Im Leistungsfach zusätzlich: Vergleich Pro- und Eukaryoten, Prozessierung, Operon-Modell, Histonmodifikation und RNA-Interferenz.", "DNA and RNA, replication, protein synthesis, mutations and eukaryotic regulation. Advanced course also: prokaryotes versus eukaryotes, processing, operon model, histone modification, RNA interference."),
-              simulations: ["dna-replikation", "proteinbiosynthese", "genregulation"],
+              simulations: ["dna-replikation", "proteinbiosynthese", "genregulation", "epigenetik"],
             },
             {
               code: "LT2.2",
