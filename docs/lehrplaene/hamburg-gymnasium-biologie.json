@@ -277,7 +277,8 @@
               },
               "simulations": [
                 "nahrungsnetz",
-                "oekologische-nische"
+                "oekologische-nische",
+                "wald"
               ]
             },
             {

@@ -92,7 +92,8 @@
             "en": "Body structure and flight, plumage, bird lung, being warm-blooded, egg, brood care, migration and husbandry (approx. 11 lessons)."
           },
           "simulations": [
-            "wirbeltiere"
+            "wirbeltiere",
+            "vogelflug"
           ]
         },
         {
@@ -246,8 +247,9 @@
                 "de": "Waldarten, Stockwerke und ihre Bewohner, Monokultur und Waldumbau.",
                 "en": "Forest types, layers and their inhabitants, monocultures and forest conversion."
               },
-              "simulations": [],
-              "luecke": "Ökosystem Wald"
+              "simulations": [
+                "wald"
+              ]
             },
             {
               "code": "6.2.2",

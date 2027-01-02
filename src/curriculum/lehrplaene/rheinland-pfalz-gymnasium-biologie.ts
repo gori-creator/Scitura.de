@@ -25,6 +25,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF1",
           title: L("Themenfeld 1: Von den Sinnen zum Messen (biologischer Anteil)", "Topic field 1: from senses to measuring (biological part)"),
           summary: L("Sinnesorgane und ihre Grenzen, Wahrnehmung im Gehirn und Gesunderhaltung der Sinne.", "Sense organs and their limits, perception in the brain and keeping the senses healthy."),
+          simulations: ["sinne"],
         },
         {
           code: "TF2",
@@ -36,7 +37,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF3",
           title: L("Themenfeld 3: Bewegung zu Wasser, zu Lande und in der Luft (biologischer Anteil)", "Topic field 3: movement in water, on land and in air (biological part)"),
           summary: L("Skelett, Gelenke und Muskeln als Gegenspieler, Energie aus Nährstoffen und Angepasstheit an Bewegung.", "Skeleton, joints and antagonistic muscles, energy from nutrients and adaptations for movement."),
-          simulations: ["bewegung"],
+          simulations: ["bewegung", "vogelflug"],
         },
         {
           code: "TF4",
@@ -124,7 +125,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF5",
           title: L("Themenfeld 5: Ökosysteme im Wandel", "Topic field 5: changing ecosystems"),
           summary: L("Umweltfaktoren, Trophiestufen, Stoffkreisläufe, Nachhaltigkeit und Eingriffe des Menschen.", "Environmental factors, trophic levels, matter cycles, sustainability and human impact."),
-          simulations: ["nahrungsnetz", "oekologische-nische", "biodiversitaet", "klimawandel-lebewesen"],
+          simulations: ["nahrungsnetz", "oekologische-nische", "biodiversitaet", "klimawandel-lebewesen", "wald"],
         },
         {
           code: "TF6",
@@ -148,7 +149,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF9",
           title: L("Themenfeld 9: Krankheitserreger erkennen und abwehren", "Topic field 9: recognising and fighting pathogens"),
           summary: L("Erregertypen, Immunreaktion, Impfung, Antibiotika und Resistenz.", "Types of pathogens, immune response, vaccination, antibiotics and resistance."),
-          simulations: ["immunsystem"],
+          simulations: ["immunsystem", "bakterien-viren"],
         },
         {
           code: "TF10",

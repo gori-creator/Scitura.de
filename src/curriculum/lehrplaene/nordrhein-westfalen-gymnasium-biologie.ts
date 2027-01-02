@@ -36,7 +36,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF1.2",
               title: L("Vielfalt der Wirbeltiere", "Diversity of vertebrates"),
               summary: L("Wirbeltierklassen vergleichen; Angepasstheiten von Säugetieren und Vögeln, auch am Knochenbau.", "Comparing vertebrate classes; adaptations of mammals and birds, including bone structure."),
-              simulations: ["wirbeltiere"],
+              simulations: ["wirbeltiere", "vogelflug"],
             },
             {
               code: "IF1.3",
@@ -117,7 +117,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF4.1",
               title: L("Merkmale eines Ökosystems", "Features of an ecosystem"),
               summary: L("Biotop und Biozönose erkunden, Arten bestimmen, Jahreslauf, Wirbellose und Pilze.", "Exploring habitat and community, identifying species, seasons, invertebrates and fungi."),
-              simulations: ["bestimmen", "wirbellose"],
+              simulations: ["bestimmen", "wirbellose", "wald"],
             },
             {
               code: "IF4.2",
@@ -216,7 +216,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF7.2",
               title: L("Immunbiologie", "Immunology"),
               summary: L("Bakterien und Viren, Immunreaktion, Allergie, Impfung, Antibiotika und Transplantation.", "Bacteria and viruses, immune response, allergy, vaccination, antibiotics and transplants."),
-              simulations: ["immunsystem"],
+              simulations: ["immunsystem", "bakterien-viren"],
             },
             {
               code: "IF7.3",

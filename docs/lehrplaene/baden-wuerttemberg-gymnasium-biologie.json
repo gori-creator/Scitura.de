@@ -100,7 +100,8 @@
                 "en": "How animals get through the year (hibernation, torpor, migration) and how body shape and skeleton save energy in swimming and flying."
               },
               "simulations": [
-                "angepasstheit"
+                "angepasstheit",
+                "vogelflug"
               ]
             }
           ]
@@ -281,7 +282,8 @@
             "en": "Identifying organisms of a habitat and explaining seasonal changes with environmental factors."
           },
           "simulations": [
-            "bestimmen"
+            "bestimmen",
+            "wald"
           ]
         }
       ],

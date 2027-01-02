@@ -11918,6 +11918,40 @@ Zweig `bilder/r239-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gentechnik-nut
 
 1. > A round glass Petri dish with pale yellow agar and about twelve small round cream-white bacterial colonies, seen from above at an angle of 50 degrees, centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no labels, no people, no hands, no shadow
 
+## Runde 240 · Biologie: Bilder für `vogelflug` · offen (02.01.2027)
+
+Zweig `bilder/r240-<lauf>`, Steckbrief `docs/biologie/steckbriefe/vogelflug.md`. Federäste, Flügelschnitt, Landschaft und Stäbe zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/vogelflug/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `storch-segelnd.webp` | 640 × 384 | transparent | Flügelformen, Storch im Flug | Foto des stehenden Storchs |
+| 2 | `pinguin-schwimmend.webp` | 640 × 384 | transparent | Flügelformen, Pinguin unter Wasser | Foto des stehenden Pinguins |
+
+**Prompts**
+
+1. > A white stork soaring in flight seen from slightly below, long broad wings fully spread, white body and black flight feathers, red beak and legs stretched out, whole bird visible, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no people, no shadow
+2. > An emperor penguin swimming, side view, body streamlined and horizontal, both flippers spread like paddles, whole bird visible, isolated on a fully transparent background (real alpha channel), soft light, photorealistic, sharp, no text, no water, no bubbles, no shadow
+
+## Runde 241 · Biologie: Bilder für `wald` · offen (02.01.2027)
+
+Zweig `bilder/r241-<lauf>`, Steckbrief `docs/biologie/steckbriefe/wald.md`. Waldschnitt, Netzbeutel, Boden und Wurzeln zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/wald/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `wald-herbst.webp` | 512 × 384 | Foto | Licht am Boden, September bis November | kein Foto, nur Zeichnung |
+| 2 | `wald-winter.webp` | 512 × 384 | Foto | Licht am Boden, Dezember bis März | kein Foto, nur Zeichnung |
+| 3 | `laub-zersetzt.webp` | 512 × 384 | transparent | Laub wird Erde, Aufgaben | Foto der Buchenblätter |
+
+**Prompts**
+
+1. > Interior of a beech forest in autumn, golden and copper leaves on the trees and on the ground, grey smooth trunks, soft daylight, eye level, photorealistic, natural colours, sharp, no text, no people, no path signs
+2. > Interior of a beech forest in winter without snow, bare branches, brown leaf litter covering the ground, grey smooth trunks, pale daylight, eye level, photorealistic, natural colours, sharp, no text, no people
+3. > A small heap of decomposing beech leaves, some whole and brown, some reduced to skeleton veins, dark crumbly humus below, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no hands, no shadow
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

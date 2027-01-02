@@ -25,6 +25,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
           code: "3.1",
           title: L("Von den Sinnen zum Messen", "From the senses to measuring"),
           summary: L("Sinnesorgane nehmen Reize auf, aus denen eine Wahrnehmung entsteht; Sinne sind auf bestimmte Reize spezialisiert und haben Grenzen.", "Sense organs take in stimuli that lead to perception; each sense is specialised for certain stimuli and has limits."),
+          simulations: ["sinne"],
         },
         {
           code: "3.2",
@@ -95,6 +96,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.6.1",
               title: L("Fortbewegung von Tieren", "How animals move"),
               summary: L("Gehen, Laufen, Fliegen und Schwimmen; Vogelkörper, Flügel, Federn und Schwimmblase als Angepasstheiten.", "Walking, running, flying and swimming; bird body, wings, feathers and swim bladder as adaptations."),
+              simulations: ["vogelflug"],
             },
             {
               code: "3.6.2",
@@ -195,7 +197,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1",
               title: L("Gliederung eines Ökosystems und Umweltfaktoren", "Structure of an ecosystem and environmental factors"),
               summary: L("Belebte und unbelebte Faktoren, Konkurrenz, Symbiose und Parasitismus; Arten bestimmen und im Gelände untersuchen.", "Living and non-living factors, competition, symbiosis and parasitism; identifying species and fieldwork."),
-              simulations: ["oekologische-nische", "bestimmen"],
+              simulations: ["oekologische-nische", "bestimmen", "wald"],
             },
             {
               code: "3.2.2",
@@ -296,6 +298,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.5.1",
               title: L("Bakterien, Viren und Infektionskrankheiten", "Bacteria, viruses and infectious diseases"),
               summary: L("Merkmale von Bakterien, Bau und Vermehrung von Viren, Antibiotika und Beispiele für Infektionen.", "Features of bacteria, structure and reproduction of viruses, antibiotics and examples of infections."),
+              simulations: ["bakterien-viren"],
             },
             {
               code: "3.5.2",

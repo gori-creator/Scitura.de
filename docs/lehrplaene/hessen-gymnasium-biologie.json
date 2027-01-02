@@ -183,7 +183,8 @@
             "en": "One group in depth (lightweight construction and feathers, or streamlining, gills and swim bladder), migration, orientation and reproduction."
           },
           "simulations": [
-            "wirbeltiere"
+            "wirbeltiere",
+            "vogelflug"
           ]
         },
         {
@@ -289,8 +290,9 @@
                 "de": "Aufbau von Wald oder Gewässer, typische Arten, Exkursion und Überblick über die Reiche.",
                 "en": "Structure of forest or water body, typical species, field trip and overview of the kingdoms."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "wald"
+              ]
             },
             {
               "code": "7.3.2",

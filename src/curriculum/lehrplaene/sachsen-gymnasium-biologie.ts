@@ -48,7 +48,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB5",
           title: L("LB 5: Vögel in ihren Lebensräumen", "Area 5: birds in their habitats"),
           summary: L("Federn, Körperbau und Luftsäcke für das Fliegen, Schnabelformen, Fortpflanzung mit Hühnerei, Verhalten und Vogelschutz.", "Feathers, body plan and air sacs for flight, beak shapes, reproduction and the hen’s egg, behaviour and bird protection."),
-          simulations: ["verhalten", "wirbeltiere"],
+          simulations: ["verhalten", "wirbeltiere", "vogelflug"],
         },
         {
           code: "LB6",
@@ -163,6 +163,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB4.1",
               title: L("Schichten, Pilze, Moose, Farne und Waldschutz", "Layers, fungi, mosses, ferns and forest protection"),
               summary: L("Stockwerke und Jahreszeiten im Mischwald, Sporenpflanzen und Pilze, Gefährdung und Erhalt.", "Layers and seasons of a mixed forest, spore plants and fungi, threats and conservation."),
+              simulations: ["wald"],
             },
             {
               code: "LB4.2",
@@ -199,12 +200,13 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.1",
               title: L("Bakterien", "Bacteria"),
               summary: L("Formen, Zellbau, ungeschlechtliche Vermehrung und Bedeutung; Züchtungsversuche.", "Shapes, cell structure, asexual reproduction and importance; culture experiments."),
-              simulations: ["zelle-mikroskop"],
+              simulations: ["zelle-mikroskop", "bakterien-viren"],
             },
             {
               code: "LB1.2",
               title: L("Viren", "Viruses"),
               summary: L("Aufbau der Viren und ihre Rolle als Krankheitserreger.", "Structure of viruses and their role as pathogens."),
+              simulations: ["bakterien-viren"],
             },
           ],
         },

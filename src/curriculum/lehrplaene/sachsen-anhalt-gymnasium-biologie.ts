@@ -54,7 +54,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K2.2",
               title: L("Angepasstheiten an Lebensraum und Ernährung", "Adaptations to habitat and feeding"),
               summary: L("Säugetiere, Vögel, Fische, Lurche und Kriechtiere mit Modellversuchen und Sezieren.", "Mammals, birds, fish, amphibians and reptiles with model experiments and dissection."),
-              simulations: ["wirbeltiere", "angepasstheit"],
+              simulations: ["wirbeltiere", "angepasstheit", "vogelflug"],
             },
             {
               code: "K2.3",
@@ -124,6 +124,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
           code: "K2",
           title: L("Mikroorganismen und ihre Bedeutung für den Menschen darstellen", "Presenting microorganisms and their importance for humans"),
           summary: L("Bakterien und Hefen, Biotechnologie, Gärung und Infektionsschutz.", "Bacteria and yeasts, biotechnology, fermentation and infection control."),
+          simulations: ["bakterien-viren"],
         },
         {
           code: "K3",
