@@ -133,7 +133,7 @@ The security of a method may only depend on the **key** staying secret, not the 
 
 ## For teachers
 
-**Unplugged start:** each group gets the substitution table, four cards with 4 bits each and a key. One group encrypts, another decrypts. The permutation becomes visible by turning the card grid: rows become columns.
+**Unplugged start:** each group gets the substitution table, four cards with 4 bits each and a key. One group encrypts, another decrypts. The permutation becomes visible when copying the grid: the first row goes into the first column, and so on. (Just turning the card grid gives a different order.)
 
 **Possible order:** revise XOR, one round by hand, view “One round”, avalanche effect, without substitution and without permutation, modes of operation, key length.
 

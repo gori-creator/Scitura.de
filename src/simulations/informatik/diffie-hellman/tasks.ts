@@ -74,7 +74,7 @@ export function makeTask(n: number): DhTask {
           why: txt('p, g, A und B laufen offen über die Leitung. Wer a oder b kennt, kann K ausrechnen. Deshalb bleiben a und b geheim.', 'p, g, A and B travel openly over the line. Anyone who knows a or b can calculate K. That is why a and b stay secret.'),
         },
         {
-          q: txt(`Welche Zahl behält ${first} unbedingt für sich?`, `Which number does ${first} have to keep to herself or himself?`),
+          q: txt(`Welche Zahl behält ${first} unbedingt für sich?`, `Which number must ${first} keep secret?`),
           right: txt('die Geheimzahl a', 'the secret number a'),
           wrong: [txt('die Zahl A = gᵃ mod p', 'the number A = gᵃ mod p'), txt('die Primzahl p', 'the prime p'), txt('die Grundzahl g', 'the base g')],
           why: txt('A, p und g sind öffentlich. Nur a muss geheim bleiben, sonst kann jeder K = Bᵃ mod p berechnen.', 'A, p and g are public. Only a has to stay secret, otherwise anyone can calculate K = Bᵃ mod p.'),
@@ -137,7 +137,7 @@ export function makeTask(n: number): DhTask {
           q: txt(`${second} bekommt A von ${first}. Wie berechnet ${second} den Schlüssel K?`, `${second} receives A from ${first}. How does ${second} calculate the key K?`),
           right: txt('K = Aᵇ mod p', 'K = Aᵇ mod p'),
           wrong: [txt('K = A · B mod p', 'K = A · B mod p'), txt('K = Aᵃ mod p', 'K = Aᵃ mod p'), txt('K = gᵇ mod p', 'K = gᵇ mod p')],
-          why: txt(`A wird mit der eigenen Geheimzahl b potenziert: Aᵇ = gᵃᵇ mod p. ${first} rechnet Bᵃ = gᵇᵃ mod p, das ist dasselbe. A · B wäre gᵃ⁺ᵇ.`, `A is raised to the own secret number b: Aᵇ = gᵃᵇ mod p. ${first} calculates Bᵃ = gᵇᵃ mod p, which is the same. A · B would be gᵃ⁺ᵇ.`),
+          why: txt(`A wird mit der eigenen Geheimzahl b potenziert: Aᵇ = gᵃᵇ mod p. ${first} rechnet Bᵃ = gᵇᵃ mod p, das ist dasselbe. A · B wäre gᵃ⁺ᵇ.`, `${second} raises A to the power of b, the secret number that only ${second} knows: Aᵇ = gᵃᵇ mod p. ${first} calculates Bᵃ = gᵇᵃ mod p, which is the same. A · B would be gᵃ⁺ᵇ.`),
         },
       ];
       const t = variants[round % variants.length]!;

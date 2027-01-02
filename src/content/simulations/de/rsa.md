@@ -18,7 +18,7 @@ Was mit dem öffentlichen Schlüssel verschlüsselt wird, lässt sich mit dem pr
 | Zeichen | Bedeutung | öffentlich oder geheim? |
 |---|---|---|
 | **p, q** | zwei verschiedene Primzahlen | geheim |
-| **n = p · q** | das Modul | öffentlich |
+| **n = p · q** | der Modul | öffentlich |
 | **φ(n) = (p − 1) · (q − 1)** | Anzahl der zu n teilerfremden Zahlen unter n | geheim |
 | **e** | öffentlicher Exponent, teilerfremd zu φ(n) | öffentlich |
 | **d** | privater Exponent mit e · d ≡ 1 (mod φ(n)) | geheim |

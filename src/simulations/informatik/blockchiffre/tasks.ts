@@ -235,7 +235,7 @@ const KINDS: readonly ((rand: Rand, round: number) => Body)[] = [
     const d = 2 + (round % 9);
     return {
       ...typed('int', 2 ** d),
-      question: txt(`Ein Schlüssel wird von ${a} auf ${a + d} Bit verlängert. Wie viel mal so viele Schlüssel gibt es dann?`, `A key is extended from ${a} to ${a + d} bits. How many times as many keys are there then?`),
+      question: txt(`Ein Schlüssel wird von ${a} auf ${a + d} Bit verlängert. Wievielmal so viele Schlüssel gibt es dann?`, `A key is extended from ${a} to ${a + d} bits. How many times as many keys are there then?`),
       solution: txt(`Jedes Bit verdoppelt: 2 hoch ${d} = ${2 ** d}.`, `Each bit doubles: 2 to the power of ${d} = ${2 ** d}.`),
       photo: 'tresor',
     };

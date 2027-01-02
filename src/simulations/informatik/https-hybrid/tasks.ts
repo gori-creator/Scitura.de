@@ -141,7 +141,7 @@ const Q12: Question[] = [
     why: txt('Ein bekannter Sitzungsschlüssel öffnet nur seine eigene Sitzung.', 'A leaked session key opens only its own session.'),
   },
   {
-    q: txt('Der private Schlüssel eines Servers wird Monate später bekannt. Gespeicherte Gespräche, deren Schlüssel mit Diffie-Hellman vereinbart wurde, sind …', 'A server’s private key becomes known months later. Stored conversations whose key was agreed with Diffie-Hellman are …'),
+    q: txt('Der private Schlüssel eines Servers wird Monate später bekannt. Gespeicherte Gespräche, deren Schlüssel mit Diffie-Hellman und jedes Mal neuen Zufallszahlen vereinbart wurde, sind …', 'A server’s private key becomes known months later. Stored conversations whose key was agreed with Diffie-Hellman and fresh random numbers each time are …'),
     right: txt('weiterhin geschützt', 'still protected'),
     wrong: [txt('alle lesbar', 'all readable'), txt('nur noch teilweise verschlüsselt', 'only partly encrypted'), txt('gelöscht', 'deleted')],
     why: txt('Der private Schlüssel dient hier nur zum Unterschreiben, nicht zum Verpacken des Sitzungsschlüssels.', 'Here the private key is only used for signing, not for wrapping the session key.'),
