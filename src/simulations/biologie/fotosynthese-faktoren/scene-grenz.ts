@@ -5,7 +5,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, fit, frame, label, measure, paragraph, type PanelView } from '../../../sim-core/bio';
 import { mixColor } from '../../../sim-core/chem';
-import { C_AIR, effort, FACTORS, gains, limiting, net, surplus, WINTER, type Conditions, type Factor } from './model';
+import { blocked, C_AIR, effort, FACTORS, gains, limiting, net, surplus, WINTER, type Conditions, type Factor } from './model';
 import { C_MAX, I_MAX, infoCard, leafScene, T_MAX, threeCards } from './scene-blatt';
 import { drawHouse, factorColor, factorIcon } from './shapes';
 
@@ -92,6 +92,7 @@ export function drawLimit(v: PanelView, r: Rect, s: TripleState): void {
   const g = v.g;
   const list = gains(s);
   const lim = limiting(s);
+  const stuck = blocked(s);
   const rowH = (box.y + box.h - y0 - 6) / 3;
   list.forEach((q, i) => {
     const row: Rect = { x: box.x + 16, y: y0 + i * rowH + 2, w: box.w - 32, h: rowH - 4 };
@@ -117,8 +118,8 @@ export function drawLimit(v: PanelView, r: Rect, s: TripleState): void {
     label(v, s.easy ? (q.gain < 0.05 ? '0' : '+') : `+${v.fmt.num(Math.max(0, q.gain), 1)}`, bx + (room > 12 ? w : 0) + 6, by, { size: 13, weight: 680 });
   });
   const x = net(s);
-  const head = v.hide ? v.tr('gHeadHidden') : lim ? v.tr('gHead', { f: v.tr(`f_${lim}`) }) : v.tr('gHeadNone');
-  const body = v.hide ? v.tr('gHidden') : `${s.easy ? '' : `${v.tr('hNet', { n: v.fmt.num(x, 1) })}. `}${v.tr(lim ? `gText_${lim}` : 'gTextNone')}`;
+  const head = v.hide ? v.tr('gHeadHidden') : lim ? v.tr('gHead', { f: v.tr(`f_${lim}`) }) : v.tr(stuck ? 'gHeadBlocked' : 'gHeadNone');
+  const body = v.hide ? v.tr('gHidden') : `${s.easy ? '' : `${v.tr('hNet', { n: v.fmt.num(x, 1) })}. `}${v.tr(lim ? `gText_${lim}` : stuck ? 'gTextBlocked' : 'gTextNone')}`;
   infoCard(v, L.info, L.f.inner, head, body);
 }
 

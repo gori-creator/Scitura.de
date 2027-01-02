@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  blocked,
   bubbles,
   C_AIR,
   effort,
@@ -55,6 +56,13 @@ describe('Fotosynthese: begrenzender Faktor, Versuch, Gewächshaus', () => {
     expect(limiting({ I: 1800, C: 420, T: 25 })).toBe('C');
     expect(limiting({ I: 1200, C: 420, T: 8 })).toBe('T');
     expect(limiting({ I: 1000, C: 420, T: 38 })).toBe('T');
+    // fehlen zwei Faktoren zugleich, hilft keiner allein
+    for (const c of [{ I: 0, C: 50, T: 0 }, { I: 0, C: 50, T: 25 }, { I: 0, C: 420, T: 45 }, { I: 1000, C: 50, T: 0 }]) {
+      expect(blocked(c)).toBe(true);
+      expect(limiting(c)).toBeNull();
+    }
+    expect(blocked({ I: 0, C: 420, T: 25 })).toBe(false);
+    expect(limiting({ I: 0, C: 420, T: 25 })).toBe('I');
     // zu warm: die Probe geht nach unten
     expect(gains({ I: 1000, C: 420, T: 38 }).find((g) => g.factor === 'T')!.value).toBe(34);
   });

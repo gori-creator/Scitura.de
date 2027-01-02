@@ -86,3 +86,11 @@ describe('sinne: Aufgaben', () => {
       }
   });
 });
+
+describe('sinne: Sprache der Aufgaben', () => {
+  it('Nase zu: Käse steht im Dativ', () => {
+    const all = Array.from({ length: 200 }, (_, i) => makeTask(i + 1, 'erhoeht').question.de);
+    expect(all.some((q) => q.includes('bei reifem Käse'))).toBe(true);
+    expect(all.some((q) => q.includes('bei Reifer'))).toBe(false);
+  });
+});
