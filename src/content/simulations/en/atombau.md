@@ -142,7 +142,7 @@ The atomic number 11 gives the protons: 11 p. The mass number 23 is protons plus
 
 ### Task 3: Which element? (basic level)
 
-One atom has 17 protons and 18 neutrons, another has 17 protons and 20 neutrons. Which elements are they? How are the two atoms written? [Load task](?mode=bauen&p=17&n=18&e=17&num=0)
+One atom has 17 protons and 18 neutrons, another has 17 protons and 20 neutrons. Which elements are they? How are the two atoms written? [Load task](?mode=bauen&p=0&n=0&e=0&num=0)
 
 <details>
 <summary>Show solution</summary>

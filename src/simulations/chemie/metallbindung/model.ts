@@ -565,7 +565,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       const m = pick(rnd, MODEL_METALS);
       const s = m.id;
       return {
-        text: L(`Welche Ladung haben die Atomrümpfe im Metall ${m.element.name.de} (${s})?`, `What charge do the atomic cores in ${m.element.name.en} metal (${s}) carry?`),
+        text: L(`Welche Ladung haben die Atomrümpfe im Metall ${m.element.name.de} (${s})?`, `What charge do the atomic cores in ${m.element.name.en.toLowerCase()} metal (${s}) carry?`),
         right: same(ionText(s, m.valence)),
         wrong: distinct(
           same(ionText(s, m.valence)),
@@ -600,7 +600,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       return {
         text: L(
           `Ein winziges Stück ${m.element.name.de} besteht aus ${n} Atomen. Wie viele Elektronen bilden das Elektronengas?`,
-          `A tiny piece of ${m.element.name.en} consists of ${n} atoms. How many electrons form the electron gas?`,
+          `A tiny piece of ${m.element.name.en.toLowerCase()} consists of ${n} atoms. How many electrons form the electron gas?`,
         ),
         right: opt(e),
         wrong: distinct(
@@ -617,7 +617,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
         ),
         solution: L(
           `Jedes ${m.element.name.de}-Atom gibt ${m.valence} Elektronen ab: ${n} · ${m.valence} = ${e}. Die ${n} Rümpfe tragen zusammen ${signed(e)}, das Stück ist neutral.`,
-          `Each ${m.element.name.en} atom releases ${m.valence} electrons: ${n} · ${m.valence} = ${e}. The ${n} cores carry ${signed(e)} in total, the piece is neutral.`,
+          `Each ${m.element.name.en.toLowerCase()} atom releases ${m.valence} electrons: ${n} · ${m.valence} = ${e}. The ${n} cores carry ${signed(e)} in total, the piece is neutral.`,
         ),
       };
     },
@@ -719,7 +719,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
         text: both((lang) =>
           lang === 'de'
             ? `Ein ${name.de}draht (ρ = ${num(m.resistivity, 'de', 1, true)} nΩ·m bei 20 °C, α = ${num(m.alpha!, 'de', 5)} 1/K) wird auf ${t} °C erwärmt. Welcher spezifische Widerstand ist zu erwarten?`
-            : `A ${name.en} wire (ρ = ${num(m.resistivity, 'en', 1, true)} nΩ·m at 20 °C, α = ${num(m.alpha!, 'en', 5)} 1/K) is heated to ${t} °C. Which resistivity do you expect?`,
+            : `${/^[AI]/.test(name.en) ? 'An' : 'A'} ${name.en.toLowerCase()} wire (ρ = ${num(m.resistivity, 'en', 1, true)} nΩ·m at 20 °C, α = ${num(m.alpha!, 'en', 5)} 1/K) is heated to ${t} °C. Which resistivity do you expect?`,
         ),
         right: nOhm(rho),
         wrong: distinct(
@@ -755,7 +755,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
         text: both((lang) =>
           lang === 'de'
             ? `Warum schmilzt ${hi.element.name.de} (${celsiusText(Math.round(hi.meltingPoint), 'de')}) viel höher als ${lo.element.name.de} (${celsiusText(Math.round(lo.meltingPoint), 'de')})?`
-            : `Why does ${hi.element.name.en} (${celsiusText(Math.round(hi.meltingPoint), 'en')}) melt much higher than ${lo.element.name.en} (${celsiusText(Math.round(lo.meltingPoint), 'en')})?`,
+            : `Why does ${hi.element.name.en.toLowerCase()} (${celsiusText(Math.round(hi.meltingPoint), 'en')}) melt much higher than ${lo.element.name.en.toLowerCase()} (${celsiusText(Math.round(lo.meltingPoint), 'en')})?`,
         ),
         right: L(
           `Mehr Valenzelektronen je Atom (${hi.valence} statt ${lo.valence}) und kleinere, höher geladene Rümpfe: stärkere Anziehung.`,
@@ -807,8 +807,8 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
       return {
         text: both((lang) =>
           lang === 'de'
-            ? `${hi.element.name.de} leitet Wärme besser (${propertyText(hi, 'wl', 'de')}) als ${lo.element.name.de} (${propertyText(lo, 'wl', 'de')}). Was passt dazu?`
-            : `${hi.element.name.en} conducts heat better (${propertyText(hi, 'wl', 'en')}) than ${lo.element.name.en} (${propertyText(lo, 'wl', 'en')}). What fits?`,
+            ? `${hi.element.name.de} leitet Wärme besser (${propertyText(hi, 'wl', 'de')}) als ${lo.element.name.de} (${propertyText(lo, 'wl', 'de')}). Was erklärt das?`
+            : `${hi.element.name.en} conducts heat better (${propertyText(hi, 'wl', 'en')}) than ${lo.element.name.en.toLowerCase()} (${propertyText(lo, 'wl', 'en')}). What explains this?`,
         ),
         right: L(
           `${hi.element.name.de} leitet auch den Strom besser – in Metallen tragen vor allem die freien Elektronen die Wärme weiter.`,

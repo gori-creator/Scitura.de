@@ -201,6 +201,10 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: IonSceneOptions): void
         : `${el.name.en} would have to give off or take up 4 electrons – this practically does not happen. Main group IV forms covalent bonds.`,
       color: rc.accent,
     });
+  else if (!o.hide && i.z === 1 && i.charge !== i.target)
+    lines.push({
+      text: de ? 'Tipp: 1 Elektron abgeben – übrig bleibt nur der Kern, ein Proton (H⁺).' : 'Hint: give off 1 electron – only the nucleus is left, a proton (H⁺).',
+    });
   else if (!o.hide && i.charge !== i.target)
     lines.push({
       text: de
@@ -218,7 +222,7 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: IonSceneOptions): void
     if (i.charge > 0 && i.cost !== null)
       lines.push({
         text: de
-          ? `Abgabe von ${i.charge} Elektron${i.charge === 1 ? '' : 'en'} kostet ${o.hide ? '?' : numText(i.cost, 'de')} kJ/mol (Summe der Ionisierungsenergien). Das Atom „will“ das nicht von selbst – die Energie kommt aus der Anziehung der Ionen (Nr. 48).`
+          ? `Abgabe von ${i.charge} Elektron${i.charge === 1 ? '' : 'en'} kostet ${o.hide ? '?' : numText(i.cost, 'de')} kJ/mol (Summe der Ionisierungsenergien). Das Atom „will“ das nicht von selbst – die Energie kommt aus der Anziehung der Ionen (Ionenbindung).`
           : `Giving off ${i.charge} electron${i.charge === 1 ? '' : 's'} costs ${o.hide ? '?' : numText(i.cost, 'en')} kJ/mol (sum of the ionisation energies). The atom does not “want” this by itself – the energy comes from the attraction of the ions (ionic bonding).`,
       });
     else if (i.charge > 0) lines.push({ text: de ? 'Für diese Ladung fehlt der Tabellenwert.' : 'No table value for this charge.' });

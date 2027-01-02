@@ -75,7 +75,7 @@ Lässt man Wasser in einem dünnen Strahl aus einer Bürette laufen und hält ei
 2. [C–H](?mode=bindung&a=C&b=H): Warum gilt diese Bindung als (fast) unpolar? Lies die Marke auf der ΔEN-Skala.
 3. [Na–Cl](?mode=bindung&a=Na&b=Cl): Was passiert mit dem Elektronenpaar, wenn ΔEN größer als 1,7 ist? Achte auf die Ladungszeichen.
 4. [H–F](?mode=bindung&a=H&b=F): Die Faustregel sagt „ionisch“. Was sagt die Karte rechts?
-5. Probiere selbst: Finde zwei Elemente, deren Bindung genau unpolar ist, obwohl es **verschiedene** Elemente sind. (Tipp: C und S, oder N und Cl.)
+5. Probiere selbst: Finde zwei Elemente, deren Bindung (fast) unpolar ist, obwohl es **verschiedene** Elemente sind. (Tipp: C und S, oder N und Cl.)
 6. **Ansicht EN-Tabelle:** [Li und F](?mode=tabelle&a=Li&b=F). Tippe nacheinander auf zwei Elemente. In welcher Ecke der Tabelle stehen die größten Werte? Wie sieht der Balken für eine Periode aus?
 7. **Ansicht Molekül:** [Wasser](?mode=molekuel&mol=h2o&tl=1&pf=1). Tippe auf „Pfeile addieren“. Wohin zeigt die Summe?
 8. [Kohlenstoffdioxid](?mode=molekuel&mol=co2&pf=1): Die Bindungen sind polar. Was ergibt die Summe?

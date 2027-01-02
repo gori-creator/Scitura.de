@@ -83,7 +83,7 @@ Conversely, for the age at a remaining share $p$: $t = T_{1/2} \cdot \log_2(1/p)
 - **Neutrino** and **antineutrino** appear in the equation only at the advanced level.
 - **Dating** assumes that the C-14 share in the air was always the same. In reality the measurement is calibrated. The samples (charcoal, wooden beam, linen cloth, mammoth bone) are **examples**.
 - In the **dice model** one throw is one time step. The probability of 1/6 is the same for all dice and does **not depend on age**, as with real nuclei.
-- Half-lives are **model values**, rounded after the Karlsruhe chart of nuclides (NUBASE2020). Carbon-14 has 5730 years as in school books.
+- Half-lives are **model values**, rounded after the Karlsruhe chart of nuclides and NUBASE2020. Carbon-14 has 5730 years as in school books.
 - The simulation does not rebuild the physics of the decay law. That is done by [Radioactive decay](../../../physics/atomic-nuclear-and-quantum-physics/radioactive-decay/).
 
 ## Try it
@@ -105,7 +105,7 @@ Conversely, for the age at a remaining share $p$: $t = T_{1/2} \cdot \log_2(1/p)
 
 ### Task 1: Protons and neutrons
 
-How many protons and neutrons does carbon-14 have? [Load task](?mode=kern&z=6&n=8&_hide=1)
+How many protons and neutrons does carbon-14 have? The simulation starts with carbon-12; set carbon-14 to check your answer. [Load task](?mode=kern&z=6&n=6&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -149,7 +149,7 @@ Which radiation is stopped even by a sheet of paper? [Load task](?mode=zerfall&n
 
 ### Task 5: Two half-lives
 
-What percentage of the nuclei is left after two half-lives? [Load task](?mode=halbwert&ht=medizin&tr=tc99m&tt=12&_hide=1)
+What percentage of the nuclei is left after two half-lives? Then check it with the time slider. [Load task](?mode=halbwert&ht=medizin&tr=tc99m&tt=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -193,7 +193,7 @@ A proton becomes a neutron: the mass number stays 18, the atomic number drops to
 
 ### Task 9: Age of a wood sample (higher level)
 
-A wood sample still contains 12.5 % of the C-14 share of living wood. How old is it? [Load task](?mode=halbwert&ht=alter&pr=holzkohle&pc=13&lvl=vertieft&_hide=1)
+A wood sample still contains 12.5 % of the C-14 share of living wood. How old is it? Then check it with the slider. [Load task](?mode=halbwert&ht=alter&pr=holzkohle&pc=100&lvl=vertieft&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -204,7 +204,7 @@ $12.5\ \% = 0.5^3$: that is **3 half-lives**. Age: $3 \cdot 5730\ \text{a} = 17{
 
 ### Task 10: Technetium-99m (higher level)
 
-What percentage of technetium-99m (half-life 6.0 h) is left after 24 hours? [Load task](?mode=halbwert&ht=medizin&tr=tc99m&tt=24&lvl=vertieft&_hide=1)
+What percentage of technetium-99m (half-life 6.0 h) is left after 24 hours? Then check it with the time slider. [Load task](?mode=halbwert&ht=medizin&tr=tc99m&tt=0&lvl=vertieft&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -215,7 +215,7 @@ $24\ \text{h} : 6\ \text{h} = 4$ half-lives. $100\ \% \cdot 0.5^4 = 6.25\ \% \ap
 
 ### Task 11: Fission (higher level)
 
-$^{235}_{92}\mathrm{U} + {}^{1}_{0}\mathrm{n} \rightarrow {}^{141}_{56}\mathrm{Ba} + {}^{92}_{36}\mathrm{Kr} + x\,{}^{1}_{0}\mathrm{n}$. What is $x$? [Load task](?mode=zerfall&nu=spaltung&lvl=vertieft&_hide=1)
+$^{235}_{92}\mathrm{U} + {}^{1}_{0}\mathrm{n} \rightarrow {}^{141}_{56}\mathrm{Ba} + {}^{92}_{36}\mathrm{Kr} + x\,{}^{1}_{0}\mathrm{n}$. What is $x$? The simulation starts with fusion; choose fission to check your answer. [Load task](?mode=zerfall&nu=fusion&lvl=vertieft&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -226,7 +226,7 @@ Mass numbers: $235 + 1 = 236$ on the left. On the right $141 + 92 + x = 233 + x$
 
 ### Task 12: Iodine-131 (higher level)
 
-Iodine-131 has a half-life of 8.0 days. After how many days is only an eighth left? [Load task](?mode=halbwert&ht=medizin&tr=i131&tt=24&lvl=vertieft&_hide=1)
+Iodine-131 has a half-life of 8.0 days. After how many days is only an eighth left? Then check it with the time slider. [Load task](?mode=halbwert&ht=medizin&tr=i131&tt=0&lvl=vertieft&_hide=1)
 
 <details>
 <summary>Show solution</summary>
