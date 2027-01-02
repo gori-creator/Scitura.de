@@ -12042,6 +12042,24 @@ Zweig `bilder/r246-<lauf>`, Steckbrief `docs/biologie/steckbriefe/blut.md`. Sehf
 2. > One blood bank plasma bag filled with clear yellow plasma, blank white label without any writing, short tubing, front view, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 3. > Close-up of a small healing scrape on an adult forearm covered by a dry brown scab, clean skin around it, no blood, soft daylight, photorealistic, sharp, no text
 
+## Runde 247 · Biologie: Bilder für `niere` · offen (02.01.2027)
+
+Zweig `bilder/r247-<lauf>`, Steckbrief `docs/biologie/steckbriefe/niere.md`. Filterwand, Nierenkanälchen und Hautschnitt zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/niere/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `gaensehaut.webp` | 512 × 384 | Foto | Haut bei Kälte | ohne Foto |
+| 2 | `dialysator.webp` | 256 × 512 | transparent | Dialyse | Foto des Geräts |
+| 3 | `wasserkrug.webp` | 384 × 384 | transparent | Trinken und Schwitzen | Wassergläser |
+
+**Prompts**
+
+1. > Macro photograph of goose bumps on an adult forearm, medium brown skin, fine upright hairs, soft cool daylight, blurred neutral background, photorealistic, sharp, no text
+2. > One dialyzer cartridge, transparent cylinder filled with fine white hollow fibres, one red and one blue end cap, upright, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > One clear glass jug filled with still water, front view, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

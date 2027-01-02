@@ -256,6 +256,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB3.4",
               title: L("Haut, Nieren und Gesunderhaltung", "Skin, kidneys and staying healthy"),
               summary: L("Ausscheidung über Haut und Nieren, Rauchen, Hautkrebs, Dialyse und Organspende.", "Excretion through skin and kidneys, smoking, skin cancer, dialysis and organ donation."),
+              simulations: ["niere"],
             },
           ],
         },
@@ -716,7 +717,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.2",
               title: L("Ruhe- und Aktionspotenzial, Erregungsleitung", "Resting and action potential, conduction"),
               summary: L("Ionenverteilung, Potenzialmessung und Leitung an Axonen. Im Leistungskurs zusätzlich: Sinneszellen und Rezeptorpotenzial, Experimente.", "Ion distribution, potential measurement and conduction along axons. Advanced course also: sensory cells and receptor potential, experiments."),
-              simulations: ["aktionspotenzial"],
+              simulations: ["aktionspotenzial", "lichtsinneszelle"],
             },
             {
               code: "LB2.3",
