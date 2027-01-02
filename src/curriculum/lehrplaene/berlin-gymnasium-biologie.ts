@@ -240,7 +240,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.3.3",
               title: L("Herz, Blutgefäße und Blut", "Heart, blood vessels and blood"),
               summary: L("Bau von Herz und Kreislauf mit Erkrankungen, Blutbestandteile und Blutgruppen; Puls und Blutdruck messen.", "Structure of heart and circulation including diseases, blood components and blood groups; measuring pulse and blood pressure."),
-              simulations: ["herz-kreislauf"],
+              simulations: ["herz-kreislauf", "blut"],
             },
             {
               code: "3.3.4",
@@ -329,6 +329,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.6.3",
               title: L("Sucht und Suchtprävention", "Addiction and prevention"),
               summary: L("Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung.", "Legal and illegal drugs, routes into dependency and prevention."),
+              simulations: ["sucht"],
             },
           ],
         },

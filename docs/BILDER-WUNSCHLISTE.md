@@ -12024,6 +12024,42 @@ Zweig `bilder/r245-<lauf>`, Steckbrief `docs/biologie/steckbriefe/stickstoffkrei
 2. > One dense healthy tuft of dark green ryegrass, upright narrow blades, no roots, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 3. > One whole soybean plant with three-part leaves and several green pods, no roots, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 
+## Runde 246 · Biologie: Bilder für `blut` · offen (02.01.2027)
+
+Zweig `bilder/r246-<lauf>`, Steckbrief `docs/biologie/steckbriefe/blut.md`. Sehfeld, Gefäß, Testkarte, Merkmale und Antikörper zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/blut/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `zentrifuge.webp` | 512 × 384 | transparent | Zentrifuge | gezeichneter Rotor von oben |
+| 2 | `plasmabeutel.webp` | 384 × 512 | transparent | Spenden und empfangen | umgefärbter Blutbeutel |
+| 3 | `schorf.webp` | 512 × 384 | Foto | Wunde schließt sich | Foto mit Pflaster |
+
+**Prompts**
+
+1. > One small laboratory centrifuge with open lid, rotor with six tube holders visible from slightly above, white housing, blank without any writing, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+2. > One blood bank plasma bag filled with clear yellow plasma, blank white label without any writing, short tubing, front view, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > Close-up of a small healing scrape on an adult forearm covered by a dry brown scab, clean skin around it, no blood, soft daylight, photorealistic, sharp, no text
+
+## Runde 247 · Biologie: Bilder für `niere` · offen (02.01.2027)
+
+Zweig `bilder/r247-<lauf>`, Steckbrief `docs/biologie/steckbriefe/niere.md`. Filterwand, Nierenkanälchen und Hautschnitt zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/niere/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `gaensehaut.webp` | 512 × 384 | Foto | Haut bei Kälte | ohne Foto |
+| 2 | `dialysator.webp` | 256 × 512 | transparent | Dialyse | Foto des Geräts |
+| 3 | `wasserkrug.webp` | 384 × 384 | transparent | Trinken und Schwitzen | Wassergläser |
+
+**Prompts**
+
+1. > Macro photograph of goose bumps on an adult forearm, medium brown skin, fine upright hairs, soft cool daylight, blurred neutral background, photorealistic, sharp, no text
+2. > One dialyzer cartridge, transparent cylinder filled with fine white hollow fibres, one red and one blue end cap, upright, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > One clear glass jug filled with still water, front view, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.
@@ -12065,6 +12101,26 @@ Zweig `bilder/r221-<lauf>`, Steckbrief `docs/biologie/steckbriefe/verwandtschaft
 4. > A single European mole cricket (Gryllotalpa gryllotalpa) seen from the side, head facing right, velvety brown body, broad shovel-like digging forelegs clearly visible, long antennae, landscape format 4 : 3
 
 **Titelbild** `verwandtschaft.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic branching phylogenetic tree with rounded branches in friendly flat colours, a fish, a frog, a lizard, a blackbird and a mouse sitting at the branch tips which all end on the same vertical line, no people
+
+## Runde 264 · Biologie: Bilder für `sucht` · offen (02.01.2027)
+
+Steckbrief `docs/biologie/steckbriefe/sucht.md`. Wege, Wiese, Auge und Diagramme zeichnet die Simulation selbst. Spielautomat, Handy und Tasse sind vorhanden.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `signallampe.webp` | 384 × 512 | transparent | Besser als erwartet: Signal | gezeichnete Lampe |
+| 2 | `geschenkpaket.webp` | 384 × 384 | transparent | Besser als erwartet: mögliche Belohnung | gezeichnetes Päckchen |
+| 3 | `lautsprecher.webp` | 384 × 512 | transparent | Gewöhnung: Ton | gezeichneter Lautsprecher |
+| 4 | `parkbank.webp` | 512 × 384 | transparent | Der Weg heraus: Ziel des neuen Weges | gezeichnete Bank |
+
+**Prompts**
+
+1. > A single round amber signal lamp glowing warmly, on a small grey metal base, seen from the front, portrait format 3 : 4
+2. > A single closed gift box in violet with an orange ribbon and bow, seen slightly from above at the front, square format
+3. > A single small generic black loudspeaker box with two round drivers, seen from the front at a slight angle, no brand, portrait format 3 : 4
+4. > A single simple wooden park bench with a backrest, seen from the front at a slight angle, landscape format 4 : 3
 
 ## Runde 260 · Biologie: Bilder für `allergien` · offen (02.01.2027)
 

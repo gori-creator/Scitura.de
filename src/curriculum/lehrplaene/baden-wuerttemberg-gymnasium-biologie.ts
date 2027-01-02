@@ -181,7 +181,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.2",
               title: L("Atmung, Blut und Kreislaufsystem", "Breathing, blood and circulatory system"),
               summary: L("Weg der Atemluft, Blutbestandteile, Herz und Kreislauf, Messungen unter Belastung und Gefahren des Rauchens.", "Path of inhaled air, blood components, heart and circulation, measurements during exercise and the dangers of smoking."),
-              simulations: ["atmung", "herz-kreislauf"],
+              simulations: ["atmung", "herz-kreislauf", "blut"],
             },
             {
               code: "3.2.2.3",
@@ -205,6 +205,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.4.3",
               title: L("Informationssysteme: Sucht", "Information systems: addiction"),
               summary: L("Wie Sucht durch Stoffe oder Verhalten entsteht.", "How addiction to substances or behaviours develops."),
+              simulations: ["sucht"],
             },
             {
               code: "3.2.2.5",

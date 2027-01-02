@@ -1,4 +1,4 @@
-# Niere und Haut (niere) – Biologie Nr. 61, Entwurf
+# Niere und Haut (niere) – Biologie Nr. 61, gebaut 02.01.2027
 
 Klassenstufen: 7–8, Zuckerschwelle als Vertiefung · Voraussetzung: `herz-kreislauf`. Verweise: `osmose`, `blut`, `blutzucker`, `stress-hormone`, `sinne` (Tastsinn).
 
@@ -21,12 +21,12 @@ Klassenstufen: 7–8, Zuckerschwelle als Vertiefung · Voraussetzung: `herz-krei
 
 ## Ansichten (`mode`)
 
-1. **Filtern** (`filter`; `druck`, `s` Stoff): Teilchen verschiedener Größe auf die Filterwand schicken; vorher tippen, wer durchpasst (Wasser, Zucker, Salz, Harnstoff, Eiweiß, Blutzelle).
-2. **Zurückholen** (`nephron`; `ort` 0–100 %): Boot durch das Nierenkanälchen ziehen; an jeder Stelle Menge und Zusammensetzung ablesen. Vertiefung `g` Blutzucker 80–350 mg/dL: Ab einer Schwelle bleibt Zucker übrig.
-3. **Trinken und Schwitzen** (`bilanz`; `tr` 0,5–4 L, `sw` 0–2 L): Becher und Sonne einstellen, Waage der Zu- und Abfuhr, Harnbecher mit Menge und Farbton.
-4. **Dialyse** (`dialyse`; `t` Stunden, `frisch` 0/1): Blut und Spülflüssigkeit an der Membran; ohne frische Flüssigkeit kommt der Ausgleich zum Stillstand.
-5. **Haut** (`haut`; `teil`, `ta` Temperatur, `luft` Feuchte): Block aus drei Schichten aufklappen; bei Wärme weiten sich Gefäße, Schweiß verdunstet; bei feuchter Luft kühlt er schlechter.
-6. **Üben** (`ueben`): mindestens 12 Aufgabenarten, zwei Niveaus.
+1. **Filtern** (`filter`; `teil` Teil der Niere, `s` Stoff, `tipp` sechs Tipps j/n): Nummern am Nierenmodell antippen; für sechs Stoffe vorher tippen, ob sie durchpassen, danach wandern sie in der Lupe. Einen Regler für den Blutdruck gibt es nicht: Die Niere hält die Filtermenge in einem weiten Bereich selbst fast gleich.
+2. **Zurückholen** (`nephron`; `ort` 0–100 %, `g` Blutzucker 80–350 mg/dL): Tropfen durch das Kanälchen ziehen oder fünf Abschnitte weitergehen; vier Balken zeigen Wasser, Zucker, Salz und Harnstoff.
+3. **Trinken und Schwitzen** (`bilanz`; `tr` 0,5–4 L, `sw` 0–2 L): Gläser, Hautfoto und Harnbecher mit Füllhöhe und Farbtiefe, dazu Balken für Aufnahme und Abgabe.
+4. **Dialyse** (`dialyse`; `t` 0–5 h, `frisch`, `an` läuft): Gerät, Membran in der Lupe, Verlauf des Harnstoffs mit Vergleichskurve.
+5. **Haut** (`haut`; `haut` Teil, `ta` 5–40 °C, `luft` 20–100 %): Schnitt mit sieben Nummern; Gefäße, Schweiß, Dampf und Haar ändern sich.
+6. **Üben** (`ueben`): zwölf Aufgabenarten, zwei Niveaus.
 
 ## Prüfwerte
 
@@ -47,10 +47,12 @@ Nachgeschlagen (Suchergebnisse, 01.01.2027):
 
 **Rechnung Kühlung:** 0,5 L Schweiß, der ganz verdunstet: 0,5 kg · 2430 kJ/kg = 1215 kJ.
 
+**Noch zu prüfen:** Anteile am Ende der fünf Abschnitte (Wasser 35, 20, 20, 10 und 0,8 %; Salz 35, 35, 10, 5 und 1 %) sind gerundetes Lehrbuchwissen. Annahmen im Modell: Hautdurchblutung, Schweißmenge (ab 26 °C, bis 1 L/h) und verdunsteter Anteil (1,1 minus relative Feuchte), Farbtiefe des Harns. Das Hormon (ADH) wird nur erwähnt.
+
 ## Grenzen und Ton
 
 Keine Empfehlung, wie viel man trinken soll, keine Deutung der eigenen Harnfarbe. Dialyse ruhig und sachlich, Betroffene leben mit ihr Alltag. Hautfarben vielfältig zeigen und nicht bewerten.
 
 ## Bilder
 
-Geliefert (`incoming/niere`): nierenmodell als Startbild in 1 und 2; urinprobe, wasserglas in 3; dialysegeraet in 4; haut-schweiss in 5. Vorhanden: salz (`stoffumwandlung`) in 1. Nephron, Filterwand und Hautschichten zeichnen. Titelbild bestellt (P61).
+Eingebaut: 8 Fotos in `src/assets/sims/niere` (Liste in `docs/BILDER.md`). Filterwand, Kanälchen, Membran und Hautschnitt sind gezeichnet. Füllhöhe und Farbe im Harnbecher verändert die Simulation im Foto. Nachbestellt in Runde 247. Titelbild bestellt (P61).

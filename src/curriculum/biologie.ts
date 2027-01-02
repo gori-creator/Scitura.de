@@ -219,6 +219,22 @@ export const biologie: Subject = {
               ['heart', 'circulation', 'pulmonary circuit', 'systemic circuit', 'atrium', 'ventricle', 'heart valves', 'systole', 'diastole', 'artery', 'vein', 'capillary', 'pulse', 'stroke volume', 'cardiac output', 'blood pressure', 'aorta', 'muscle pump'],
             ),
           },
+          // Nr. 60
+          {
+            id: 'blut',
+            status: 'ready',
+            slug: L('blut-und-blutgruppen', 'blood-and-blood-groups'),
+            title: L('Blut und Blutgruppen', 'Blood and blood groups'),
+            summary: L(
+              'Trenne Blut in der Zentrifuge, suche weiße Blutkörperchen unter dem Mikroskop, schließe eine Wunde Schritt für Schritt, bestimme Blutgruppen mit der Testkarte und prüfe, welche Konserve zu wem passt. Mit Aufgaben.',
+              'Separate blood in a centrifuge, search for white blood cells under the microscope, close a wound step by step, find blood groups with a test card and check which blood bag fits whom. With tasks.',
+            ),
+            grades: [7, 10],
+            keywords: L(
+              ['Blut', 'Blutplasma', 'rote Blutkörperchen', 'Erythrozyten', 'weiße Blutkörperchen', 'Leukozyten', 'Blutplättchen', 'Thrombozyten', 'Hämoglobin', 'Hämatokrit', 'Zentrifuge', 'Blutausstrich', 'Blutgerinnung', 'Wundverschluss', 'Fibrin', 'Thrombin', 'Blutgruppen', 'AB0', 'Rhesusfaktor', 'Antigen', 'Antikörper', 'Blutspende', 'Bluttransfusion', 'Verklumpung'],
+              ['blood', 'blood plasma', 'red blood cells', 'erythrocytes', 'white blood cells', 'leucocytes', 'platelets', 'thrombocytes', 'haemoglobin', 'haematocrit', 'centrifuge', 'blood smear', 'blood clotting', 'wound closure', 'fibrin', 'thrombin', 'blood groups', 'ABO', 'Rhesus factor', 'antigen', 'antibody', 'blood donation', 'blood transfusion', 'agglutination'],
+            ),
+          },
         ]),
         topic('verdauung', L('Ernährung und Verdauung', 'Nutrition and digestion'), [
           // Nr. 45
@@ -355,6 +371,24 @@ export const biologie: Subject = {
             keywords: L(
               ['Auge', 'Sehen', 'Hornhaut', 'Linse', 'Iris', 'Pupille', 'Netzhaut', 'Stäbchen', 'Zapfen', 'gelber Fleck', 'blinder Fleck', 'Sehnerv', 'Akkommodation', 'Nahpunkt', 'Kurzsichtigkeit', 'Weitsichtigkeit', 'Brille', 'Dioptrien', 'Farbensehen', 'Dämmerungssehen'],
               ['eye', 'vision', 'cornea', 'lens', 'iris', 'pupil', 'retina', 'rods', 'cones', 'yellow spot', 'blind spot', 'optic nerve', 'accommodation', 'near point', 'short-sightedness', 'long-sightedness', 'glasses', 'dioptre', 'colour vision', 'night vision'],
+            ),
+          },
+        ]),
+        topic('ausscheidung', L('Niere und Haut', 'Kidneys and skin'), [
+          // Nr. 61
+          {
+            id: 'niere',
+            status: 'ready',
+            slug: L('niere-und-haut', 'kidneys-and-skin'),
+            title: L('Niere und Haut', 'Kidneys and skin'),
+            summary: L(
+              'Finde heraus, was durch die Filterwand der Niere passt, ziehe einen Tropfen durch das Nierenkanälchen, vergleiche Trinken, Schwitzen und Harn, starte eine Dialyse und erkunde die Schichten der Haut bei Hitze und Kälte. Mit Aufgaben.',
+              'Find out what fits through the filter wall of the kidney, drag a drop through the tubule, compare drinking, sweating and urine, start a dialysis and explore the layers of the skin in heat and cold. With tasks.',
+            ),
+            grades: [7, 8],
+            keywords: L(
+              ['Niere', 'Haut', 'Ausscheidung', 'Harn', 'Urin', 'Primärharn', 'Nephron', 'Nierenkörperchen', 'Nierenkanälchen', 'Nierenrinde', 'Nierenmark', 'Nierenbecken', 'Harnleiter', 'Harnblase', 'Harnstoff', 'Wasserhaushalt', 'Dialyse', 'Nierenschwelle', 'Oberhaut', 'Lederhaut', 'Unterhaut', 'Schweißdrüse', 'Schwitzen', 'Gänsehaut'],
+              ['kidney', 'skin', 'excretion', 'urine', 'primary urine', 'nephron', 'glomerulus', 'tubule', 'renal cortex', 'renal medulla', 'renal pelvis', 'ureter', 'bladder', 'urea', 'water balance', 'dialysis', 'renal threshold', 'epidermis', 'dermis', 'subcutis', 'sweat gland', 'sweating', 'goose bumps'],
             ),
           },
         ]),
@@ -693,6 +727,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Gehirn', 'Großhirn', 'Kleinhirn', 'Hirnstamm', 'Stirnlappen', 'Scheitellappen', 'Schläfenlappen', 'Hinterhauptslappen', 'Reflex', 'Kniesehnenreflex', 'Reflexbogen', 'Rückenmark', 'Reiz-Reaktions-Schema', 'Reaktionszeit', 'Lernen', 'Gedächtnis', 'Arbeitsgedächtnis', 'Vergessenskurve', 'Ebbinghaus', 'verteiltes Wiederholen', 'neuronale Plastizität'],
               ['brain', 'cerebrum', 'cerebellum', 'brain stem', 'frontal lobe', 'parietal lobe', 'temporal lobe', 'occipital lobe', 'reflex', 'knee-jerk reflex', 'reflex arc', 'spinal cord', 'stimulus and response', 'reaction time', 'learning', 'memory', 'working memory', 'forgetting curve', 'Ebbinghaus', 'spaced repetition', 'neuronal plasticity'],
+            ),
+          },
+          // Nr. 68
+          {
+            id: 'sucht',
+            status: 'ready',
+            slug: L('wie-sucht-entsteht', 'how-addiction-develops'),
+            title: L('Wie Sucht entsteht', 'How addiction develops'),
+            summary: L(
+              'Verstehe, wie Lernen, Erwartung und Auslöser zu einer Sucht beitragen können. Mit Gewöhnung, der Schleife einer Gewohnheit, einem Modell zum Glücksspiel, Wegen heraus, Hilfsangeboten und Aufgaben.',
+              'Understand how learning, expectation and cues can contribute to addiction. With habituation, the loop of a habit, a model of gambling, ways out, places to get help and tasks.',
+            ),
+            grades: [7, 10],
+            keywords: L(
+              ['Sucht', 'Suchtprävention', 'Abhängigkeit', 'Belohnungssystem', 'Dopamin', 'Erwartung', 'Gewöhnung', 'Habituation', 'Auslöser', 'Verlangen', 'Gewohnheit', 'Glücksspiel', 'Verhaltenssucht', 'Rückfall', 'Beratung', 'Hilfsangebote'],
+              ['addiction', 'addiction prevention', 'dependence', 'reward system', 'dopamine', 'expectation', 'habituation', 'cue', 'craving', 'habit', 'gambling', 'behavioural addiction', 'relapse', 'counselling', 'helpline'],
             ),
           },
         ]),

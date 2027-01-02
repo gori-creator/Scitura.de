@@ -462,7 +462,8 @@
                 "en": "Blood components, vessels, heart, systemic and pulmonary circulation, pulse, blood pressure, heart health."
               },
               "simulations": [
-                "herz-kreislauf"
+                "herz-kreislauf",
+                "blut"
               ]
             },
             {
@@ -543,8 +544,9 @@
                 "de": "Ausscheidung über Haut und Nieren, Rauchen, Hautkrebs, Dialyse und Organspende.",
                 "en": "Excretion through skin and kidneys, smoking, skin cancer, dialysis and organ donation."
               },
-              "simulations": [],
-              "luecke": "Haut und Niere"
+              "simulations": [
+                "niere"
+              ]
             }
           ]
         },

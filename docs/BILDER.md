@@ -9599,6 +9599,34 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Vier Fotos
 | `stickstoffkreislauf` | `meer` | `src/assets/sims/stickstoffkreislauf/meer.webp` (aus `dichte-auftrieb`) | 512 × 288 | Die ganze Erde, Üben | Name als Text |
 | `stickstoffkreislauf` | `weizenaehren` | `src/assets/sims/stickstoffkreislauf/weizenaehren.webp` (aus `biodiversitaet`) | 256 × 512 | Acker, Üben | Name als Text |
 | `stickstoffkreislauf` | `wurzelknoellchen` | `src/assets/sims/stickstoffkreislauf/wurzelknoellchen.webp` (aus `incoming/stickstoffkreislauf`) | 384 × 512 | Üben (nur der Wurzelteil) | Name als Text |
+
+## Biologie: Blut und Blutgruppen (`blut`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Drei Fotos kommen aus `incoming`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 246.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `blut` | `blut-zentrifugiert` | `src/assets/sims/blut/blut-zentrifugiert.webp` (aus `incoming/blut`) | 384 × 512 | Zentrifuge (Schichten werden gestreckt), Üben | Name als Text |
+| `blut` | `blutausstrich` | `src/assets/sims/blut/blutausstrich.webp` (aus `incoming/blut`) | 512 × 384 | Blut unter dem Mikroskop (Vergleichsfoto), Üben | Name als Text |
+| `blut` | `blutbeutel` | `src/assets/sims/blut/blutbeutel.webp` (aus `incoming/blut`) | 384 × 512 | Spenden und empfangen (für Plasma umgefärbt), Üben | Name als Text |
+| `blut` | `blutroehrchen` | `src/assets/sims/blut/blutroehrchen.webp` (aus `uneigentliche-integrale`) | 512 × 384 | Blutgruppe bestimmen, Üben | Name als Text |
+| `blut` | `erythrozyt-rund` | `src/assets/sims/blut/erythrozyt-rund.webp` (aus `proteinbiosynthese`) | 384 × 384 | Blutgruppe bestimmen, Spenden, Üben | Name als Text |
+| `blut` | `pflaster` | `src/assets/sims/blut/pflaster.webp` (aus `immunsystem`) | 512 × 384 | Wunde, Üben | Name als Text |
+
+## Biologie: Niere und Haut (`niere`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Fünf Fotos kommen aus `incoming`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 247.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `niere` | `dialysegeraet` | `src/assets/sims/niere/dialysegeraet.webp` (aus `incoming/niere`) | 384 × 512 | Dialyse, Üben | Name als Text |
+| `niere` | `erythrozyt-rund` | `src/assets/sims/niere/erythrozyt-rund.webp` (aus `proteinbiosynthese`) | 384 × 384 | Filtern, Dialyse, Üben | Name als Text |
+| `niere` | `haut-schweiss` | `src/assets/sims/niere/haut-schweiss.webp` (aus `incoming/niere`) | 512 × 384 | Trinken und Schwitzen, Haut, Üben | Name als Text |
+| `niere` | `nierenmodell` | `src/assets/sims/niere/nierenmodell.webp` (aus `incoming/niere`) | 512 × 512 | Filtern (Nummern zum Antippen), Üben | Name als Text |
+| `niere` | `salz` | `src/assets/sims/niere/salz.webp` (aus `stoffumwandlung`) | 640 × 480 | Zurückholen | Name als Text |
+| `niere` | `urinprobe` | `src/assets/sims/niere/urinprobe.webp` (aus `incoming/niere`) | 384 × 384 | Zurückholen, Trinken und Schwitzen (Füllhöhe und Farbe ändern sich), Üben | Name als Text |
+| `niere` | `wasserglas` | `src/assets/sims/niere/wasserglas.webp` (aus `incoming/niere`) | 384 × 384 | Trinken und Schwitzen, Üben | Name als Text |
+| `niere` | `zuckerwuerfel` | `src/assets/sims/niere/zuckerwuerfel.webp` (aus `blutzucker`) | 400 × 400 | Zurückholen, Üben | Name als Text |
 ## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
 
 Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).
@@ -9625,3 +9653,16 @@ Vier Kopien vorhandener Fotos; Zelle, Scheibchen und Moleküle sind gezeichnet. 
 | `lichtsinneszelle` | `gabel` | `src/assets/sims/lichtsinneszelle/stimmgabel.webp` (aus `src/assets/sims/ohr/stimmgabel.webp`) | 203 × 624 | Andere Sinneszellen: Hören, Üben | gezeichnete Stimmgabel |
 | `lichtsinneszelle` | `feder` | `src/assets/sims/lichtsinneszelle/vogelfeder.webp` (aus `src/assets/sims/sinne/vogelfeder.webp`) | 360 × 135 | Andere Sinneszellen: Tasten, Üben | gezeichnete Feder |
 | `lichtsinneszelle` | `src/assets/vorschau/lichtsinneszelle.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-F |
+## Biologie: Wie Sucht entsteht (`sucht`, 02.01.2027)
+
+Steckbrief: `docs/biologie/steckbriefe/sucht.md`. Drei Lieferfotos aus `incoming/sucht/`, zwei Kopien vorhandener Bilder. `e-zigarette` und `energydrink` bleiben in `incoming/` (wirken wie Werbung). Alles andere ist gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `sucht` | `slot` | `src/assets/sims/sucht/spielautomat.webp` (aus `incoming/sucht/spielautomat.webp`) | 384 × 512 | Warum Automaten fesseln, Aufgaben; Prompt: Paket P58-C | gezeichneter Automat |
+| `sucht` | `ash` | `src/assets/sims/sucht/aschenbecher.webp` (aus `incoming/sucht/aschenbecher.webp`) | 384 × 384 | Aufgabe zum Rauchen (klein); Prompt: Paket P55-A | gezeichnete Schale |
+| `sucht` | `beer` | `src/assets/sims/sucht/bierglas.webp` (aus `incoming/sucht/bierglas.webp`) | 384 × 512 | Aufgabe „Stoff oder Verhalten“ (klein); Prompt: Paket P58-C | gezeichnetes Glas |
+| `sucht` | `phone` | `src/assets/sims/sucht/handy.webp` | 265 × 565 | Auslöser-Schleife, Der Weg heraus, Aufgaben; Kopie aus `src/assets/sims/sensoren/handy.webp`, Prompt dort | gezeichnetes Handy |
+| `sucht` | `cup` | `src/assets/sims/sucht/kaffeetasse.webp` | 384 × 384 | Auslöser-Schleife (Gewohnheit Erwachsener); Kopie aus `src/assets/sims/chiralitaet/kaffeetasse.webp`, Prompt dort | gezeichnete Tasse |
+| `sucht` | `src/assets/vorschau/sucht.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-G |
+

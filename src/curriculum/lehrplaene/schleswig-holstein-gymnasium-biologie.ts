@@ -121,6 +121,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A2.8",
               title: L("Ernährung und Suchtprävention", "Nutrition and addiction prevention"),
               summary: L("Gesunde Lebensweise, Ernährungsstörungen und Sucht.", "Healthy living, eating disorders and addiction."),
+              simulations: ["sucht"],
             },
             {
               code: "A2.9",
