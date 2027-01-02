@@ -153,7 +153,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 64 ✓ abgenommen | `allergien` | Allergien | 8–9 | 2 | Erster und zweiter Kontakt, Mastzellen und Histamin, Pollenkalender, Hilfe im Notfall nur nach Leitlinie | haselkaetzchen, nuesse, katze |
 | 65 ✓ abgenommen | `biomembran` | Bau der Biomembran | 11–13 | 2 | Doppelschicht baut sich selbst, Flüssig-Mosaik-Modell, Temperatur und Beweglichkeit, Membranmodelle im Lauf der Zeit (Osmose steht in `osmose`) | oel, seifenblasen, rote-bete |
 | 66 | `stammzellen` | Stammzellen und Entwicklung | 11–13 | 2 | Von der Eizelle zum Gewebe, Potenz der Zellen, Gene als Schalter, Regeneration; ethische Fragen offen stellen | stickstoffgefaess |
-| 67 | `lichtsinneszelle` | Vom Licht zum Nervensignal | 11–13 | 3 | Stäbchen im Dunkeln und im Licht, Signalkette mit Verstärkung, Membranspannung, Vergleich mit anderen Sinneszellen | karotten |
+| 67 ✓ abgenommen | `lichtsinneszelle` | Vom Licht zum Nervensignal | 11–13 | 3 | Stäbchen im Dunkeln und im Licht, Signalkette mit Verstärkung, Membranspannung, Vergleich mit anderen Sinneszellen | karotten |
 | 68 ✓ abgenommen | `sucht` | Wie Sucht entsteht | 7–10 | 8 | Belohnungssystem als Modell, Gewöhnung, Auslöser und Ausstieg, Hilfsangebote; keine Mengen- oder Wirkungsanleitungen | handy, kaffeetasse |
 | 69 | `pflanzenbewegung` | Pflanzen bewegen sich | 6–9 | 1 | Krümmung zum Licht, Schwerkraft, Ranken, Mimose und Venusfliegenfalle, Versuche mit der Keimspitze | sonnenblume, blumentopf |
 | 70 | `sukzession` | Sukzession: wie Lebensräume sich wandeln | 7–13 | 1 | Vom kahlen Boden zum Wald, Pionierarten, Artenzahl im Verlauf, Störungen | wiese, buchenwald |
