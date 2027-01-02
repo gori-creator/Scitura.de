@@ -522,6 +522,22 @@ export const biologie: Subject = {
               ['gene regulation', 'operon', 'lac operon', 'trp operon', 'operator', 'promoter', 'repressor', 'regulator gene', 'structural genes', 'substrate induction', 'end-product repression', 'catabolite repression', 'cAMP', 'CAP', 'diauxic growth', 'Jacob-Monod model', 'mutants', 'bacteria', 'lactose', 'tryptophan'],
             ),
           },
+          // Nr. 44
+          {
+            id: 'epigenetik',
+            status: 'ready',
+            slug: L('epigenetik-gene-an-und-aus', 'epigenetics-genes-on-and-off'),
+            title: L('Epigenetik: Gene an und aus', 'Epigenetics: genes on and off'),
+            summary: L(
+              'Gleiche DNA, verschiedene Zellen: Setze Methyl- und Acetylgruppen, schalte Transkriptionsfaktoren und erkunde Schildpattkatze, Bienen und die Frage, was gesichert ist.',
+              'Same DNA, different cells: add methyl and acetyl groups, switch transcription factors and explore the tortoiseshell cat, bees and what is really certain.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Epigenetik', 'DNA-Methylierung', 'Methylgruppe', 'Histon', 'Histon-Acetylierung', 'Acetylgruppe', 'Nukleosom', 'Chromatin', 'Transkriptionsfaktoren', 'Enhancer', 'Promotor', 'Genregulation bei Eukaryoten', 'Zelldifferenzierung', 'X-Inaktivierung', 'Barr-Körperchen', 'Schildpattkatze', 'Honigbiene', 'Gelée royale', 'Agouti-Maus', 'Vererbung'],
+              ['epigenetics', 'DNA methylation', 'methyl group', 'histone', 'histone acetylation', 'acetyl group', 'nucleosome', 'chromatin', 'transcription factors', 'enhancer', 'promoter', 'eukaryotic gene regulation', 'cell differentiation', 'X inactivation', 'Barr body', 'tortoiseshell cat', 'honeybee', 'royal jelly', 'agouti mouse', 'inheritance'],
+            ),
+          },
         ]),
       ],
     }),

@@ -294,9 +294,9 @@ export function drawScissors(v: PanelView, r: Rect, pos: number, cut: boolean, r
     : done
       ? T(v, 'Die Schere ist fertig. Jetzt repariert die Zelle den Bruch.', 'The scissors are done. Now the cell repairs the break.')
       : ok
-        ? T(v, 'Alle 20 Basen passen und daneben steht NGG. Hier kann Cas9 schneiden.', 'All 20 bases match and NGG is next to them. Here Cas9 can cut.')
+        ? T(v, 'Die Leit-RNA paart mit dem unteren Strang, daneben steht NGG. Hier kann Cas9 schneiden.', 'The guide RNA pairs with the lower strand and NGG is next to it. Here Cas9 can cut.')
         : pok
-          ? T(v, 'NGG ist da, aber die Basen passen nicht. Cas9 schneidet nicht.', 'NGG is there, but the bases do not match. Cas9 does not cut.')
+          ? T(v, 'NGG ist da, aber die Leit-RNA passt nicht zum unteren Strang. Cas9 schneidet nicht.', 'NGG is there, but the guide RNA does not fit the lower strand. Cas9 does not cut.')
           : T(v, 'Schiebe Cas9 über das Gen, bis die Leit-RNA passt und daneben NGG steht.', 'Move Cas9 along the gene until the guide RNA fits and NGG is next to it.');
   paragraph(v, hint, a.x + 14, bar - th + 4, a.w - 28, { size: 15, maxH: th });
   // ganzes Gen zum Schieben
