@@ -114,7 +114,7 @@ export const EXPERIMENTS: Readonly<Record<ExpId, Experiment>> = {
     vessel: 'candle',
     observe: L('Das Teelicht brennt, das Wachs wird weniger.', 'The tea light burns, the wax gets less.'),
     whyOpen: L('Kohlenstoffdioxid und Wasserdampf entweichen in die Luft. Die Masse ist nicht weg, nur nicht mehr auf der Waage.', 'Carbon dioxide and water vapour escape into the air. The mass is not gone, just no longer on the balance.'),
-    whyClosed: L('Unter der Glocke bleiben alle Gase auf der Waage. Die Flamme erlischt, wenn der Sauerstoff verbraucht ist.', 'Under the bell jar all gases stay on the balance. The flame goes out when the oxygen is used up.'),
+    whyClosed: L('Unter der Glocke bleiben alle Gase auf der Waage. Die Flamme erlischt, wenn zu wenig Sauerstoff übrig ist.', 'Under the bell jar all gases stay on the balance. The flame goes out when too little oxygen is left.'),
   },
   brause: {
     id: 'brause',

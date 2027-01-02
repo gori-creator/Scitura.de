@@ -1205,7 +1205,7 @@ export default defineSimulation({
                 ? tx('Metalle lösen sich nicht in Wasser.', 'Metals do not dissolve in water.')
                 : prop === 'magnet'
                   ? tx('Nur Eisen (auch Nickel, Cobalt) ist magnetisch – nicht alle Metalle.', 'Only iron (also nickel, cobalt) is magnetic – not all metals.')
-                  : tx('Brennbar sind hier Stoffe mit Kohlenstoff (außer Graphit) und Schwefel.', 'Here the flammable substances contain carbon (except graphite) or sulfur.');
+                  : tx('Brennbar sind hier Stoffe mit Kohlenstoff (außer Graphit und Kalk) und Schwefel.', 'Here the flammable substances contain carbon (except graphite and limestone) or sulfur.');
       g.save();
       g.font = `500 12.5px ${t.font}`;
       g.fillStyle = t.muted;

@@ -563,7 +563,8 @@ export function makeTask(n: number): ChromTask {
         level,
         text: L(`Ein Fleck ist ${s.de} cm von der Startlinie gewandert, die Front ${f.de} cm. Berechne den Rf-Wert.`, `A spot moved ${s.en} cm from the start line, the solvent front ${f.en} cm. Calculate the Rf value.`),
         answer: rf,
-        tol: 0.02,
+        // auf zwei Nachkommastellen gerundete Antworten gelten auch bei kleinem Rf
+        tol: Math.max(0.02, 0.0051 / rf),
         solution: L(`Rf = ${s.de} cm : ${f.de} cm ≈ ${a.de}`, `Rf = ${s.en} cm : ${f.en} cm ≈ ${a.en}`),
       };
     }

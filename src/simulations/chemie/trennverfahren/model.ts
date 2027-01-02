@@ -245,7 +245,7 @@ export function applyMethod(p: Portion, m: MethodId): StepResult {
         rough,
         roles: [L(`Destillat (siedet bei ${comp(low).bp} °C)`, `distillate (boils at ${comp(low).bp} °C)`), L('Rückstand im Kolben', 'residue in the flask')],
         note: rough
-          ? L(`${comp(low).name.de} siedet zuerst (${comp(low).bp} °C), kondensiert im Kühler und tropft in die Vorlage. Etwas Wasser verdampft mit – ganz rein wird das Destillat nur bei wiederholtem Destillieren.`, `${comp(low).name.en} boils first (${comp(low).bp} °C), condenses in the condenser and drips into the receiver. A little water evaporates too – the distillate only becomes pure after repeated distillation.`)
+          ? L(`${comp(low).name.de} siedet zuerst (${comp(low).bp} °C), kondensiert im Kühler und tropft in die Vorlage. Etwas Wasser verdampft mit. Wiederholtes Destillieren macht das Destillat reiner (bis etwa 96 % Ethanol).`, `${comp(low).name.en} boils first (${comp(low).bp} °C), condenses in the condenser and drips into the receiver. A little water evaporates too. Repeated distillation makes the distillate purer (up to about 96 % ethanol).`)
           : L(`${comp(low).name.de} siedet (${comp(low).bp} °C), kondensiert im Kühler und wird aufgefangen. Im Kolben bleibt ${names(rest, 'de')}.`, `${comp(low).name.en} boils (${comp(low).bp} °C), condenses in the condenser and is collected. ${names(rest, 'en')} stays in the flask.`),
       };
     }
@@ -374,7 +374,7 @@ export function makeTask(n: number): SepTask {
         choices,
         answer,
         tol: 0,
-        solution: L(`${mName(right).de}: Es nutzt die ${METHOD_PROPERTY[right].de}.`, `${mName(right).en}: it uses ${METHOD_PROPERTY[right].en}.`),
+        solution: L(`${mName(right).de}: Es nutzt ${right === 'magnet' ? 'den' : 'die'} ${METHOD_PROPERTY[right].de}.`, `${mName(right).en}: it uses ${METHOD_PROPERTY[right].en}.`),
       };
     }
     case 'property': {
@@ -390,7 +390,7 @@ export function makeTask(n: number): SepTask {
         choices,
         answer,
         tol: 0,
-        solution: L(`${mName(m).de} nutzt die ${right.de}.`, `${mName(m).en} uses ${right.en}.`),
+        solution: L(`${mName(m).de} nutzt ${m === 'magnet' ? 'den' : 'die'} ${right.de}.`, `${mName(m).en} uses ${right.en}.`),
       };
     }
     case 'kind': {

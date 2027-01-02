@@ -428,3 +428,12 @@ describe('Aufgaben', () => {
     expect(parseAnswer('abc')).toBeNull();
   });
 });
+
+describe('Aufgabentexte: Minuszeichen', () => {
+  it('negative Zahlen stehen mit echtem Minus statt Bindestrich', () => {
+    for (let n = 1; n <= 300; n++) {
+      const t = makeTask(n);
+      for (const s of [t.text, t.solution]) for (const l of [s.de, s.en]) expect(l, `${n}`).not.toMatch(/(^|[\s(=])-\d/);
+    }
+  });
+});
