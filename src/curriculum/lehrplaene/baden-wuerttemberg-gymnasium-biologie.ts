@@ -210,7 +210,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.5",
               title: L("Immunbiologie", "Immunology"),
               summary: L("Bakterien und Viren, Verlauf einer Infektion, angeborene und erworbene Abwehr sowie aktive und passive Immunisierung.", "Bacteria and viruses, course of an infection, innate and acquired defence, active and passive immunisation."),
-              simulations: ["immunsystem"],
+              simulations: ["immunsystem", "bakterien-viren"],
             },
           ],
         },
