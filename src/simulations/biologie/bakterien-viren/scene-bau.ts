@@ -208,6 +208,6 @@ export function drawStructure(v: PanelView, r: Rect, sel: Part, zoom: number, se
       else rod(v, px, py, q.w * 0.26, q.h * 0.15, i * 0.7, '#8d949f');
     }
   };
-  thumbPhoto(v, 'rods', { x: photos.x, y: photos.y, w: pw, h: photos.h }, T(v, 'Stäbchen (EM-Bild)', 'rods (EM image)'), fallback(false));
-  thumbPhoto(v, 'cocci', { x: photos.x + pw + 8, y: photos.y, w: pw, h: photos.h }, T(v, 'Kugeln (EM-Bild)', 'spheres (EM image)'), fallback(true));
+  thumbPhoto(v, 'rods', { x: photos.x, y: photos.y, w: pw, h: photos.h }, T(v, 'Stäbchen (EM)', 'rods (EM)'), fallback(false));
+  thumbPhoto(v, 'cocci', { x: photos.x + pw + 8, y: photos.y, w: pw, h: photos.h }, T(v, 'Kugeln (EM)', 'spheres (EM)'), fallback(true));
 }

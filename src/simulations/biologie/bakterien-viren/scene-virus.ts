@@ -178,7 +178,7 @@ function hostCell(v: PanelView, r: Rect, step: number, u: number): void {
   }
   tag(v, T(v, 'Zellkern', 'nucleus'), nx, ny + nr * 0.55 + 4, r);
   // Membran benennen, wo nichts im Weg ist
-  if (step === 2 || step === 3 || step === 4) tag(v, T(v, 'Zellmembran', 'cell membrane'), cell.x + cell.w * 0.72, cell.y, r);
+  if (step === 2 || step === 3 || step === 4) tag(v, T(v, 'Zellmembran', 'cell membrane'), cell.x + cell.w * 0.72, cell.y + 16, r);
 }
 
 export function drawCycle(v: PanelView, r: Rect, step: number, u: number): void {
