@@ -52,7 +52,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT5 2.3.3",
               title: L("Stoffwechsel: Ernährung, Verdauung und Zellatmung", "Metabolism: nutrition, digestion and respiration"),
               summary: L("Nährstoffe und Energiegehalt, ausgewogene Ernährung, Verdauungsorgane und ein einfaches Schema der Zellatmung.", "Nutrients and energy content, balanced diet, digestive organs and a simple scheme of cellular respiration."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "NT5 2.3.4",
@@ -351,6 +351,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B10 3.1",
               title: L("Biomoleküle als Energieträger und Baustoffe", "Biomolecules as fuels and building materials"),
               summary: L("Kohlenhydrate, Fette, Proteine, Vitamine und Mineralsalze und ausgewogene Ernährung.", "Carbohydrates, fats, proteins, vitamins and minerals, and a balanced diet."),
+              simulations: ["ernaehrung"],
             },
             {
               code: "B10 3.2",

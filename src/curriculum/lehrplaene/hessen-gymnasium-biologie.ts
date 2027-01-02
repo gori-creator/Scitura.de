@@ -60,7 +60,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "5.3.2",
               title: L("Ernährung und Verdauung", "Nutrition and digestion"),
               summary: L("Nährstoffe und einfache Nachweise, ausgewogene Ernährung, Verdauungsweg und Aufnahme ins Blut.", "Nutrients and simple tests, balanced diet, the digestive tract and absorption into the blood."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "5.3.3",
@@ -124,7 +124,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "7.1",
           title: L("Zellen und Gewebe – Einführung in die Mikroskopie (16 Std.)", "Cells and tissues: introduction to microscopy (16 h)"),
           summary: L("Mikroskopieren, Pflanzen- und Tierzellen vergleichen, Einzeller und Bakterien.", "Using the microscope, comparing plant and animal cells, single-celled organisms and bacteria."),
-          simulations: ["zelle-mikroskop"],
+          simulations: ["zelle-mikroskop", "einzeller"],
         },
         {
           code: "7.2",

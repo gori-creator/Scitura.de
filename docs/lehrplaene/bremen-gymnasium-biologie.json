@@ -231,7 +231,8 @@
                 "en": "Prokaryotic and eukaryotic cells, animal and plant cells, organelles; viewing and drawing single-celled organisms and cells."
               },
               "simulations": [
-                "zelle-mikroskop"
+                "zelle-mikroskop",
+                "einzeller"
               ]
             }
           ]

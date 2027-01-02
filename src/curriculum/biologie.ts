@@ -63,6 +63,22 @@ export const biologie: Subject = {
             grades: [5, 11],
             kmk: [],
           },
+          // Nr. 52
+          {
+            id: 'einzeller',
+            status: 'ready',
+            slug: L('einzeller-vielzeller', 'single-cells-to-multicellular'),
+            title: L('Vom Einzeller zum Vielzeller', 'From single cells to multicellular life'),
+            summary: L(
+              'Durchsuche einen Tropfen Heuaufguss, lege dem Pantoffeltierchen einen Stein in den Weg, füttere eine Amöbe, löse Zellen aus Verbänden und ordne die Ebenen von der Zelle bis zum Lebewesen. Mit Aufgaben.',
+              'Search a drop of hay infusion, put a stone in the way of a paramecium, feed an amoeba, take cells out of groups and order the levels from cell to organism. With tasks.',
+            ),
+            grades: [5, 8],
+            keywords: L(
+              ['Einzeller', 'Vielzeller', 'Heuaufguss', 'Mikroskop', 'Pantoffeltierchen', 'Paramecium', 'Amöbe', 'Wechseltierchen', 'Augentierchen', 'Euglena', 'Kieselalge', 'Bakterien', 'pulsierende Vakuole', 'Wimpern', 'Scheinfüßchen', 'Zellkolonie', 'Gonium', 'Eudorina', 'Volvox', 'Chlamydomonas', 'Arbeitsteilung', 'Oberfläche', 'Volumen', 'Gewebe', 'Organ', 'Organsystem'],
+              ['single-celled', 'protozoa', 'multicellular', 'hay infusion', 'microscope', 'paramecium', 'amoeba', 'euglena', 'diatom', 'bacteria', 'contractile vacuole', 'cilia', 'pseudopod', 'cell colony', 'Gonium', 'Eudorina', 'Volvox', 'Chlamydomonas', 'division of labour', 'surface', 'volume', 'tissue', 'organ', 'organ system'],
+            ),
+          },
         ]),
         topic('stofftransport', L('Membran und Stofftransport', 'Membranes and transport'), [
           // Nr. 2
@@ -189,6 +205,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('verdauung', L('Ernährung und Verdauung', 'Nutrition and digestion'), [
+          // Nr. 45
+          {
+            id: 'ernaehrung',
+            status: 'ready',
+            slug: L('ernaehrung-und-energiebedarf', 'nutrition-and-energy-needs'),
+            title: L('Ernährung und Energiebedarf', 'Nutrition and energy needs'),
+            summary: L(
+              'Stelle eine Mahlzeit zusammen, lies Nährwerttabellen, finde heraus, wofür der Körper Nährstoffe braucht, vergleiche Grund- und Leistungsumsatz und mache Lebensmittel haltbar. Mit Aufgaben.',
+              'Put a meal together, read nutrition tables, find out what the body needs nutrients for, compare basal and activity energy use and preserve food. With tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Ernährung', 'Nährstoffe', 'Kohlenhydrate', 'Fette', 'Eiweiß', 'Proteine', 'Vitamine', 'Mineralstoffe', 'Ballaststoffe', 'Wasser', 'Nährwerttabelle', 'Brennwert', 'Kilojoule', 'Kilokalorien', 'Grundumsatz', 'Leistungsumsatz', 'Energiebedarf', 'Zuckerwürfel', 'Haltbarmachen', 'Konservierung', 'Hygiene', 'Keime', 'Kühlen', 'Trocknen'],
+              ['nutrition', 'nutrients', 'carbohydrates', 'fats', 'protein', 'vitamins', 'minerals', 'dietary fibre', 'water', 'nutrition table', 'energy content', 'kilojoules', 'kilocalories', 'basal metabolic rate', 'activity energy', 'energy needs', 'sugar cubes', 'preserving food', 'preservation', 'hygiene', 'germs', 'cooling', 'drying'],
+            ),
+          },
           // Nr. 15
           {
             id: 'verdauung',

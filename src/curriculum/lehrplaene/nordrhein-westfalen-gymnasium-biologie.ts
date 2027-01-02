@@ -78,7 +78,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF2.2",
               title: L("Ernährung und Verdauung", "Nutrition and digestion"),
               summary: L("Nährstoffnachweise, Verdauungsorgane, Enzymmodelle, Oberflächenvergrößerung und ausgewogene Ernährung.", "Nutrient tests, digestive organs, enzyme models, surface enlargement and balanced diet."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "IF2.3",

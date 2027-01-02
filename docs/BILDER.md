@@ -9296,6 +9296,35 @@ Fünf Fotos aus den Lieferungen P54 (`incoming/ohr/`), fünf Kopien vorhandener 
 | `ohr` | `src/assets/vorschau/ohr.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-G |
 | `wirbellose` | `src/assets/vorschau/wirbellose.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-A |
 
+## Biologie: Ernährung und Energiebedarf (`ernaehrung`, 02.01.2027)
+
+Neue Fotos aus den Bilder-Paketen P54 und P55 sowie Kopien vorhandener Bilder (Prompts bei der jeweils ersten Verwendung).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `ernaehrung` | `vollkornbrot` | `src/assets/sims/ernaehrung/vollkornbrot.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `linsen` | `src/assets/sims/ernaehrung/linsen.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `reis` | `src/assets/sims/ernaehrung/reis-gekocht.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `pommes` | `src/assets/sims/ernaehrung/pommes.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `tofu` | `src/assets/sims/ernaehrung/tofu.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `haehnchen` | `src/assets/sims/ernaehrung/haehnchenfilet.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `muesli` | `src/assets/sims/ernaehrung/muesli.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `schokoriegel` | `src/assets/sims/ernaehrung/schokoriegel.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `wasser` | `src/assets/sims/ernaehrung/wasserglas.webp` (Prompt: Paket P54) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `hamburger` | `src/assets/sims/ernaehrung/hamburger.webp` (Prompt: Paket P55) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `brokkoli` | `src/assets/sims/ernaehrung/brokkoli.webp` (Prompt: Paket P55) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `tomate` | `src/assets/sims/ernaehrung/tomate.webp` (Prompt: Paket P55) | 384 × 384 | Teller, Auswahl, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `apfel` | `src/assets/sims/ernaehrung/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `banane` | `src/assets/sims/ernaehrung/banane.webp` (aus `naehrstoffe/banane.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `kaese` | `src/assets/sims/ernaehrung/kaese.webp` (aus `naehrstoffe/kaese.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `nuesse` | `src/assets/sims/ernaehrung/nuesse.webp` (aus `naehrstoffe/nuesse.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `nudeln` | `src/assets/sims/ernaehrung/nudeln.webp` (aus `naehrstoffe/nudeln.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `kartoffel` | `src/assets/sims/ernaehrung/kartoffel.webp` (aus `naehrstoffe/kartoffel.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `joghurt` | `src/assets/sims/ernaehrung/joghurt.webp` (aus `zellatmung/joghurt.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `ei` | `src/assets/sims/ernaehrung/spiegelei.webp` (aus `enzyme/spiegelei.webp`) | 384 × 384 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `cola` | `src/assets/sims/ernaehrung/cola.webp` (aus `ph-wert/cola.webp`) | 384 × 640 | Teller, Packung, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `koerper` | `src/assets/sims/ernaehrung/koerper.webp` (aus `stress-hormone/koerper.webp`) | 432 × 630 | Aufgaben der Nährstoffe, Übungsaufgaben | Zeichnung |
+| `ernaehrung` | `vorschau` | `src/assets/vorschau/ernaehrung.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-F |
 ## Biologie: Lebewesen im Klimawandel (`klimawandel-lebewesen`, 02.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 237.
@@ -9311,3 +9340,20 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fot
 | `klimawandel-lebewesen` | `korallen-gesund` | `src/assets/sims/klimawandel-lebewesen/korallen-gesund.webp` (aus `incoming/klimawandel-lebewesen/korallen-gesund.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
+
+## Biologie: Vom Einzeller zum Vielzeller (`einzeller`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Mikroskopbilder stammen aus der Lieferung in `incoming/einzeller/`, Prompts in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 238.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `einzeller` | `amoebe` | `src/assets/sims/einzeller/amoebe.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `blatt` | `src/assets/sims/einzeller/blatt.webp` (aus `src/assets/sims/farbstoffe`) | 384 × 384 | Von der Zelle zum Lebewesen: Organ | Name als Text |
+| `einzeller` | `eiskunstlaeuferin` | `src/assets/sims/einzeller/eiskunstlaeuferin.webp` (aus `src/assets/sims/drehimpuls`) | 512 × 384 | Von der Zelle zum Lebewesen: Lebewesen | Name als Text |
+| `einzeller` | `euglena` | `src/assets/sims/einzeller/euglena.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `heuaufguss` | `src/assets/sims/einzeller/heuaufguss.webp` (aus `incoming/einzeller`) | 384 × 512 | Aufgabe zum Heuaufguss | Name als Text |
+| `einzeller` | `kieselalgen` | `src/assets/sims/einzeller/kieselalgen.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `koerper` | `src/assets/sims/einzeller/koerper.webp` (aus `src/assets/sims/herz-kreislauf`) | 512 × 1024 | Von der Zelle zum Lebewesen: Organsystem | Name als Text |
+| `einzeller` | `pantoffeltierchen` | `src/assets/sims/einzeller/pantoffeltierchen.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `sonnenblume` | `src/assets/sims/einzeller/sonnenblume.webp` (aus `src/assets/sims/bestimmen`) | 384 × 768 | Von der Zelle zum Lebewesen: Spross und Pflanze | Name als Text |
+| `einzeller` | `volvox` | `src/assets/sims/einzeller/volvox.webp` (aus `incoming/einzeller`) | 512 × 384 | Allein überleben? und Aufgaben | Name als Text |
