@@ -106,6 +106,8 @@ Schon versorgt und kein eigener Bau: Verhütung und Schwangerschaft (`zyklus`), 
 
 **Vor dem Veröffentlichen von einer Lehrkraft lesen lassen:** `sucht`, `erste-hilfe`, `bakterien-viren`, `allergien`, `krebs`, `ernaehrung`, `humangenetik`, `klonen`.
 
+**Aufteilung (02.01.2027), damit nichts doppelt gebaut wird:** Die Leitung (Sitzung A) baut Nr. 41 bis 49 und danach Welle 6 (Nr. 62 bis 75). Sitzung I baut Welle 5 (Nr. 50 bis 61). Die Steckbriefe der Welle 5 liegen als Entwurf in `docs/biologie/steckbriefe/`.
+
 ### Welle 4
 
 | Nr. | ID | Titel | Klasse | Länder | Kern der Simulation | Vorhandene Fotos |
