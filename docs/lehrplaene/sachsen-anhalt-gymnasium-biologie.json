@@ -1034,7 +1034,8 @@
                 "en": "Trophic levels, carbon cycle, greenhouse effect. Advanced level also: nitrogen cycle, water protection, fermentation."
               },
               "simulations": [
-                "nahrungsnetz"
+                "nahrungsnetz",
+                "stickstoffkreislauf"
               ]
             },
             {

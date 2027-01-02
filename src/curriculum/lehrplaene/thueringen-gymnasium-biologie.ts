@@ -241,7 +241,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.2.1.2.2",
               title: L("Ökosystem", "Ecosystem"),
               summary: L("Biotop und Biozönose, Schichtung, Stoffkreislauf, Energiefluss, Selbstregulation.", "Biotope and community, layering, cycles, energy flow, self-regulation."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "2.2.1.2.3",
@@ -411,7 +411,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.3.3",
               title: L("Struktur und Funktion von Ökosystemen", "Structure and function of ecosystems"),
               summary: L("Schichtung, Sukzession, Trophieebenen, Nahrungsnetz, Kohlenstoff- und Stickstoffkreislauf.", "Layering, succession, trophic levels, food web, carbon and nitrogen cycle."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "4.1.3.4",

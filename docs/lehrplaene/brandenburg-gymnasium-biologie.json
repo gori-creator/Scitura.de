@@ -1006,7 +1006,8 @@
               },
               "simulations": [
                 "nahrungsnetz",
-                "oekologische-nische"
+                "oekologische-nische",
+                "stickstoffkreislauf"
               ]
             },
             {

@@ -386,7 +386,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.3.3",
               title: L("Stoffkreisläufe und Energiefluss", "Matter cycles and energy flow"),
               summary: L("Nahrungsnetz und Kohlenstoffkreislauf, Erfassen von Arten. Im Leistungskurs zusätzlich: Stickstoffkreislauf.", "Food web and carbon cycle, recording species. Advanced course also: nitrogen cycle."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "Q.3.4",

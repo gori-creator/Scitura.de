@@ -463,7 +463,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2.2.4",
               title: L("Nische, Stoffkreisläufe und Energiefluss", "Niche, material cycles and energy flow"),
               summary: L("Ökologische Nische, Kohlenstoffkreislauf, Nahrungsnetz, Freilanduntersuchungen. Im Leistungskurs zusätzlich: Stickstoffkreislauf, quantitative Erfassung von Arten.", "Ecological niche, carbon cycle, food web, field studies. Advanced course additionally: nitrogen cycle, quantitative species surveys."),
-              simulations: ["nahrungsnetz", "oekologische-nische"],
+              simulations: ["nahrungsnetz", "oekologische-nische", "stickstoffkreislauf"],
             },
             {
               code: "3.2.2.5",

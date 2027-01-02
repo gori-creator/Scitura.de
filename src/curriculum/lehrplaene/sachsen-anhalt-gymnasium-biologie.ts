@@ -478,7 +478,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K5.2",
               title: L("Energiefluss, Stoffkreisläufe und Sukzession", "Energy flow, cycles and succession"),
               summary: L("Trophiestufen, Kohlenstoffkreislauf, Treibhauseffekt. Auf erhöhtem Niveau zusätzlich: Stickstoffkreislauf, Gewässerschutz, Gärung.", "Trophic levels, carbon cycle, greenhouse effect. Advanced level also: nitrogen cycle, water protection, fermentation."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "K5.3",

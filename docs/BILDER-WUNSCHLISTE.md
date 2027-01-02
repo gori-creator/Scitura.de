@@ -12006,6 +12006,24 @@ Zweig `bilder/r244-<lauf>`, Steckbrief `docs/biologie/steckbriefe/pflanzenorgane
 2. > One fresh piece of ginger rhizome with several knobs, ring-shaped leaf scars and a small green shoot tip, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 3. > One single radish with green leaves and its thin root tail, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 
+## Runde 245 · Biologie: Bilder für `stickstoffkreislauf` · offen (02.01.2027)
+
+Zweig `bilder/r245-<lauf>`, Steckbrief `docs/biologie/steckbriefe/stickstoffkreislauf.md`. Bodenporen, Bakterien, Töpfe, Gras und Knöllchen zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/stickstoffkreislauf/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `klee-mangel.webp` | 384 × 384 | transparent | Klee und Gras | verkleinertes, gelblich gefärbtes Foto |
+| 2 | `gras-gesund.webp` | 384 × 512 | transparent | Klee und Gras | gezeichnetes Grasbüschel |
+| 3 | `sojapflanze.webp` | 512 × 512 | transparent | Die ganze Erde (Anbau) | nur das Auto |
+
+**Prompts**
+
+1. > One small stunted red clover plant with few pale yellowish three-part leaves, no flower, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+2. > One dense healthy tuft of dark green ryegrass, upright narrow blades, no roots, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > One whole soybean plant with three-part leaves and several green pods, no roots, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

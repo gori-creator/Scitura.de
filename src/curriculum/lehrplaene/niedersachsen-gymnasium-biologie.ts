@@ -462,7 +462,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP3.3",
               title: L("Stoff- und Energieflüsse", "Flows of matter and energy"),
               summary: L("Nahrungsnetze, Biomasse und Energie, Kohlenstoff- und Stickstoffkreislauf, Treibhauseffekt.", "Food webs, biomass and energy, carbon and nitrogen cycles, greenhouse effect."),
-              simulations: ["nahrungsnetz"],
+              simulations: ["nahrungsnetz", "stickstoffkreislauf"],
             },
             {
               code: "QP3.4",
