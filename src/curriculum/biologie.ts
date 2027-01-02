@@ -358,6 +358,24 @@ export const biologie: Subject = {
             ),
           },
         ]),
+        topic('ausscheidung', L('Niere und Haut', 'Kidneys and skin'), [
+          // Nr. 61
+          {
+            id: 'niere',
+            status: 'ready',
+            slug: L('niere-und-haut', 'kidneys-and-skin'),
+            title: L('Niere und Haut', 'Kidneys and skin'),
+            summary: L(
+              'Finde heraus, was durch die Filterwand der Niere passt, ziehe einen Tropfen durch das Nierenkanälchen, vergleiche Trinken, Schwitzen und Harn, starte eine Dialyse und erkunde die Schichten der Haut bei Hitze und Kälte. Mit Aufgaben.',
+              'Find out what fits through the filter wall of the kidney, drag a drop through the tubule, compare drinking, sweating and urine, start a dialysis and explore the layers of the skin in heat and cold. With tasks.',
+            ),
+            grades: [7, 8],
+            keywords: L(
+              ['Niere', 'Haut', 'Ausscheidung', 'Harn', 'Urin', 'Primärharn', 'Nephron', 'Nierenkörperchen', 'Nierenkanälchen', 'Nierenrinde', 'Nierenmark', 'Nierenbecken', 'Harnleiter', 'Harnblase', 'Harnstoff', 'Wasserhaushalt', 'Dialyse', 'Nierenschwelle', 'Oberhaut', 'Lederhaut', 'Unterhaut', 'Schweißdrüse', 'Schwitzen', 'Gänsehaut'],
+              ['kidney', 'skin', 'excretion', 'urine', 'primary urine', 'nephron', 'glomerulus', 'tubule', 'renal cortex', 'renal medulla', 'renal pelvis', 'ureter', 'bladder', 'urea', 'water balance', 'dialysis', 'renal threshold', 'epidermis', 'dermis', 'subcutis', 'sweat gland', 'sweating', 'goose bumps'],
+            ),
+          },
+        ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
           // Nr. 17
           {

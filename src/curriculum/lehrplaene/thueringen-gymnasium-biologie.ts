@@ -173,6 +173,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.3.5",
               title: L("Ausscheidung", "Excretion"),
               summary: L("Niere, Haut und Lunge als Ausscheidungsorgane.", "Kidneys, skin and lungs as excretory organs."),
+              simulations: ["niere"],
             },
             {
               code: "2.1.1.3.6",
