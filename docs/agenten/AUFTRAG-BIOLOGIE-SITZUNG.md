@@ -142,7 +142,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 58 ✓ abgenommen | `pflanzenorgane` | Wurzel, Spross, Blatt: Wasser in der Pflanze | 5–9 | 3 | Aufgaben der Organe, Versuch mit gefärbtem Wasser, Transpirationssog, Gewebe im Querschnitt, abgewandelte Organe | karotten, kartoffel, kuechenzwiebel, blatt, wurzelwerk |
 | 59 ✓ abgenommen | `stickstoffkreislauf` | Stickstoffkreislauf | 9–13 | 4 | Stationen und Umwandlungen durch Bakterien, Knöllchen, Düngung und Auswaschung (Kohlenstoff steht in `kohlenstoffkreislauf`) | klee, kuh, duengersack, gewitter, boden |
 | 60 ✓ abgenommen | `blut` | Blut und Blutgruppen | 7–10 | 2 | Bestandteile trennen, Gerinnung, AB0 und Rhesus, Verträglichkeit bei Blutspenden | blutroehrchen, erythrozyt-rund, pflaster |
-| 61 ✓ | `niere` | Niere und Haut | 7–8 | 2 | Filtern und Zurückholen im Nephron, Harn und Trinkmenge, Dialyse, Haut als Organ | wasser, salz |
+| 61 ✓ abgenommen | `niere` | Niere und Haut | 7–8 | 2 | Filtern und Zurückholen im Nephron, Harn und Trinkmenge, Dialyse, Haut als Organ | wasser, salz |
 
 ### Welle 6
 
