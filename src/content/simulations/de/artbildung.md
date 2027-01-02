@@ -31,7 +31,7 @@ In der Simulation gilt als Modell für den genetischen Abstand $D = 100 \cdot (1
 
 | Schranke | Beispiel |
 |---|---|
-| zeitlich | Grasfrosch laicht ab Februar oder März, Teichfrosch erst im Mai oder Juni |
+| zeitlich | Grasfrosch laicht ab Februar oder März, Kleiner Wasserfrosch erst im Mai oder Juni |
 | ökologisch | Bergpieper im Gebirge, Wiesenpieper auf Wiesen und Mooren |
 | Verhalten | Zilpzalp und Fitis singen verschieden |
 | mechanisch | Begattungsorgane passen nicht (Käfer) |
@@ -74,7 +74,7 @@ Arten können auch am selben Ort entstehen (**sympatrisch**). Beim Weizen gescha
 ## Modellgrenzen
 
 - Artbildung hat keine feste Grenze. Die Schwellen und Zeiten sind **Modellwerte**.
-- Die Käfer, Farben und die Größen im Bild sind nicht maßstäblich.
+- Die Käfer und ihre Farben sind erfunden und nicht maßstäblich gezeichnet.
 - Beim Gründermodell fehlen Selektion und Mutation.
 - Die Mischzone der Krähen ist ein vereinfachtes Profil mit etwa 80 km Breite (Richtwert 50 bis 100 km).
 - Die Karte der Inseln ist schematisch. Die Linien der Finken zeigen nur die gemeinsame Herkunft.

@@ -139,7 +139,7 @@ Im Modell dauert es durch Vererbung etwa 2300 Jahre, durch Lernen etwa 92 Jahre.
 
 ## Ideen für den Unterricht
 
-- **Zeitband im Flur:** 7 Meter Papier stehen für 7 Millionen Jahre. Homo sapiens beginnt 30 cm vor dem Ende, der Ackerbau gut einen Zentimeter davor.
+- **Zeitband im Flur:** 7 Meter Papier stehen für 7 Millionen Jahre. Homo sapiens beginnt 30 cm vor dem Ende, der Ackerbau nur gut einen Zentimeter vor dem Ende.
 - **Schädel vermessen:** Mit Schädelmodellen die Merkmale der Tabelle überprüfen.
 - **Bilder prüfen:** Darstellungen mit der „Affe-zu-Mensch-Reihe“ sammeln und verbessern.
 - **Behutsam sprechen:** Über Rassismus klar und respektvoll reden. Niemand wird als Beispiel für eine Gruppe benutzt.
