@@ -311,6 +311,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB1.3",
               title: L("Lichtreaktionen und Calvin-Zyklus", "Light reactions and Calvin cycle"),
               summary: L("Chloroplast, Pigmentspektren, Primär- und Sekundärreaktion, C4-Pflanzen, Chromatografie.", "Chloroplast, pigment spectra, light and dark reactions, C4 plants, chromatography."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "IB1.4",

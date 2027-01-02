@@ -451,6 +451,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K4.2",
               title: L("Fotosynthese: Reaktionen", "Photosynthesis: reactions"),
               summary: L("Chloroplast, Absorptions- und Wirkungsspektrum, Calvin-Zyklus, Blattfarbstoffe. Auf erhöhtem Niveau zusätzlich: Lichtsammelkomplex, Energiemodell, C4-Pflanzen.", "Chloroplast, absorption and action spectrum, Calvin cycle, pigments. Advanced level also: light-harvesting complex, energy model, C4 plants."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "K4.3",
