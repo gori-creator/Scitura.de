@@ -68,6 +68,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW5.2",
               title: L("Wahrnehmungswelten", "Worlds of perception"),
               summary: L("Unterschiedliche Sinnesleistungen bei Mensch und Tieren.", "Different sensory abilities of humans and animals."),
+              simulations: ["sinne"],
             },
           ],
         },
@@ -400,6 +401,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP2.2",
               title: L("Steuerung der Genexpression", "Control of gene expression"),
               summary: L("Hormone als Transkriptionsfaktoren, Methylierung, Histonveränderung und RNA-Interferenz.", "Hormones as transcription factors, methylation, histone modification and RNA interference."),
+              simulations: ["epigenetik"],
             },
             {
               code: "QP2.3",

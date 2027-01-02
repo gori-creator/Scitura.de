@@ -903,7 +903,8 @@
                 "en": "Meiosis, genome and gene mutations, altering genes (e.g. CRISPR/Cas), applications of genetic engineering and ethics. Advanced level also: sex chromosome anomalies, polyploidy and cancer genes."
               },
               "simulations": [
-                "meiose"
+                "meiose",
+                "gentechnik-nutzen"
               ]
             },
             {

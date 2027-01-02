@@ -61,7 +61,8 @@
                 "en": "Comparing vertebrate classes; adaptations of mammals and birds, including bone structure."
               },
               "simulations": [
-                "wirbeltiere"
+                "wirbeltiere",
+                "vogelflug"
               ]
             },
             {
@@ -928,7 +929,8 @@
                 "en": "Advanced course also: PCR, gel electrophoresis, inserting DNA and gene therapy methods."
               },
               "simulations": [
-                "gentechnik"
+                "gentechnik",
+                "gentechnik-nutzen"
               ]
             },
             {

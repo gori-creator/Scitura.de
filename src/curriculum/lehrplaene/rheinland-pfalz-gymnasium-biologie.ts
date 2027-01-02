@@ -25,6 +25,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF1",
           title: L("Themenfeld 1: Von den Sinnen zum Messen (biologischer Anteil)", "Topic field 1: from senses to measuring (biological part)"),
           summary: L("Sinnesorgane und ihre Grenzen, Wahrnehmung im Gehirn und Gesunderhaltung der Sinne.", "Sense organs and their limits, perception in the brain and keeping the senses healthy."),
+          simulations: ["sinne"],
         },
         {
           code: "TF2",
@@ -36,7 +37,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF3",
           title: L("Themenfeld 3: Bewegung zu Wasser, zu Lande und in der Luft (biologischer Anteil)", "Topic field 3: movement in water, on land and in air (biological part)"),
           summary: L("Skelett, Gelenke und Muskeln als Gegenspieler, Energie aus Nährstoffen und Angepasstheit an Bewegung.", "Skeleton, joints and antagonistic muscles, energy from nutrients and adaptations for movement."),
-          simulations: ["bewegung"],
+          simulations: ["bewegung", "vogelflug"],
         },
         {
           code: "TF4",
@@ -78,7 +79,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "TF8.2",
               title: L("Verdauung und Ernährung", "Digestion and nutrition"),
               summary: L("Verdauungsorgane, Nährstoffe, Vitamine und Mineralstoffe und Folgen einseitiger Ernährung.", "Digestive organs, nutrients, vitamins and minerals, consequences of an unbalanced diet."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "TF8.3",
@@ -240,13 +241,13 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT2.1",
               title: L("Grundlagen der Molekulargenetik", "Basics of molecular genetics"),
               summary: L("DNA und RNA, Replikation, Proteinbiosynthese, Mutationen und Regulation bei Eukaryoten. Im Leistungsfach zusätzlich: Vergleich Pro- und Eukaryoten, Prozessierung, Operon-Modell, Histonmodifikation und RNA-Interferenz.", "DNA and RNA, replication, protein synthesis, mutations and eukaryotic regulation. Advanced course also: prokaryotes versus eukaryotes, processing, operon model, histone modification, RNA interference."),
-              simulations: ["dna-replikation", "proteinbiosynthese", "genregulation"],
+              simulations: ["dna-replikation", "proteinbiosynthese", "genregulation", "epigenetik"],
             },
             {
               code: "LT2.2",
               title: L("Gentechnik und ihre Anwendung", "Genetic engineering and applications"),
               summary: L("Bakterien- und Virengenetik, Veränderung und Einbau von DNA, Restriktionsenzyme und Ligasen, gentechnisch veränderte Organismen und ihre Bewertung. Im Leistungsfach zusätzlich: Genome Editing (CRISPR-Cas9, Gene Drive) und Herstellungsverfahren.", "Genetics of bacteria and viruses, altering and inserting DNA, restriction enzymes and ligases, GM organisms and their evaluation. Advanced course also: genome editing (CRISPR-Cas9, gene drive) and production methods."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
             {
               code: "LT2.3",

@@ -67,7 +67,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT3.2",
               title: L("Angepasstheit an Lebensraum und Lebensweise", "Adaptation to habitat and way of life"),
               summary: L("Säugetiere, Fische, Lurche, Kriechtiere und Vögel am Beispiel, mit Modellversuchen.", "Mammals, fish, amphibians, reptiles and birds by example, with model experiments."),
-              simulations: ["wirbeltiere", "angepasstheit"],
+              simulations: ["wirbeltiere", "angepasstheit", "vogelflug"],
             },
             {
               code: "MNT3.3",
@@ -92,7 +92,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT4.2",
               title: L("Ernährung und Verdauung", "Nutrition and digestion"),
               summary: L("Nahrungsbestandteile, Weg der Nährstoffe und ausgewogene Ernährung.", "Food components, path of nutrients and a balanced diet."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "MNT4.3",
@@ -138,7 +138,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
           code: "2.1.1.2",
           title: L("Zellen als Lebensbausteine", "Cells as building blocks of life"),
           summary: L("Pflanzen-, Tier- und Bakterienzellen, Einzeller und Viren; Mikroskopieren.", "Plant, animal and bacterial cells, single-celled organisms and viruses; microscopy."),
-          simulations: ["zelle-mikroskop"],
+          simulations: ["zelle-mikroskop", "einzeller"],
         },
         {
           code: "2.1.1.3",
@@ -155,7 +155,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.3.2",
               title: L("Nervensystem und Sinne", "Nervous system and senses"),
               summary: L("Auge oder Ohr, Reiz-Reaktions-Kette, Nervenzelle, Lernen und Gesunderhaltung.", "Eye or ear, stimulus–response chain, neuron, learning and staying healthy."),
-              simulations: ["auge", "gehirn-lernen"],
+              simulations: ["auge", "gehirn-lernen", "ohr"],
             },
             {
               code: "2.1.1.3.3",
@@ -297,6 +297,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.3.1.1.6",
               title: L("Gentechnik", "Genetic engineering"),
               summary: L("Modellorganismen, Gentransfer (Insulin, Mais) und Bewertung.", "Model organisms, gene transfer (insulin, maize) and assessment."),
+              simulations: ["gentechnik-nutzen"],
             },
           ],
         },

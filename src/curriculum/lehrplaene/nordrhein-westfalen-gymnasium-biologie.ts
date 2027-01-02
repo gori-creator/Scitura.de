@@ -36,7 +36,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF1.2",
               title: L("Vielfalt der Wirbeltiere", "Diversity of vertebrates"),
               summary: L("Wirbeltierklassen vergleichen; Angepasstheiten von Säugetieren und Vögeln, auch am Knochenbau.", "Comparing vertebrate classes; adaptations of mammals and birds, including bone structure."),
-              simulations: ["wirbeltiere"],
+              simulations: ["wirbeltiere", "vogelflug"],
             },
             {
               code: "IF1.3",
@@ -78,7 +78,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF2.2",
               title: L("Ernährung und Verdauung", "Nutrition and digestion"),
               summary: L("Nährstoffnachweise, Verdauungsorgane, Enzymmodelle, Oberflächenvergrößerung und ausgewogene Ernährung.", "Nutrient tests, digestive organs, enzyme models, surface enlargement and balanced diet."),
-              simulations: ["verdauung"],
+              simulations: ["verdauung", "ernaehrung"],
             },
             {
               code: "IF2.3",
@@ -410,7 +410,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.4.2",
               title: L("Proteinbiosynthese, Genregulation und Mutation", "Protein synthesis, gene regulation and mutation"),
               summary: L("Transkription, Translation, Transkriptionsfaktoren, DNA-Methylierung und Genmutationen. Im Leistungskurs zusätzlich: Histone und RNA-Interferenz.", "Transcription, translation, transcription factors, DNA methylation and gene mutations. Advanced course also: histones and RNA interference."),
-              simulations: ["proteinbiosynthese"],
+              simulations: ["proteinbiosynthese", "epigenetik"],
             },
             {
               code: "Q.4.3",
@@ -428,7 +428,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.4.5",
               title: L("Gentechnische Verfahren", "Genetic engineering methods"),
               summary: L("Im Leistungskurs zusätzlich: PCR, Gelelektrophorese, Einbau von DNA und Gentherapieverfahren.", "Advanced course also: PCR, gel electrophoresis, inserting DNA and gene therapy methods."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
             {
               code: "Q.4.6",

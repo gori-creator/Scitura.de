@@ -256,7 +256,8 @@
                 "en": "Bird anatomy for flight, development and protection."
               },
               "simulations": [
-                "wirbeltiere"
+                "wirbeltiere",
+                "vogelflug"
               ]
             },
             {
