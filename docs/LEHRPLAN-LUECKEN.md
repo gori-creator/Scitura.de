@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **110 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **105 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (88)
+## Biologie (83)
 
 ### Baden-Württemberg · Gymnasium (4)
 
@@ -327,24 +327,22 @@ Alle Lernbereiche haben eine Simulation.
 | 9 | B9 6 | Ökosystem Boden | Bodeneigenschaften, Nahrungsnetz, Humusbildung, Kohlenstoffkreislauf und Bodenschutz. |
 | 13 | B13 4.3 | Ökologie und Biodiversität › Ökologie der Biosphäre | Zusammenarbeit von Disziplinen und Abwägen von Handlungsoptionen bei globalen Veränderungen. Auf erhöhtem Niveau zusätzlich: Wechselwirkungen von Biomen, Umweltchemikalien, Mikroplastik und invasive Arten. |
 
-### Berlin · Gymnasium (5)
+### Berlin · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 3.2 | Stoffe im Alltag | Stoffe mit den Sinnen nach Aussehen, Geruch und Geschmack wahrnehmen; Kompostierung als Stoffumwandlung durch Lebewesen. |
 | 5/6 | 3.3.2 | Die Sonne als Energiequelle › Wärmeisolation und Sonnenschutz | Wie sich Lebewesen vor Wärmeverlust schützen und wie die Haut auf Sonnenstrahlung reagiert. |
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
-| 9/10 | 3.5.1 | Gesundheit – Krankheit › Bakterien, Viren und Infektionskrankheiten | Merkmale von Bakterien, Bau und Vermehrung von Viren, Antibiotika und Beispiele für Infektionen. |
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
 
-### Brandenburg · Gymnasium (5)
+### Brandenburg · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 3.2 | Stoffe im Alltag | Stoffe mit den Sinnen nach Aussehen, Geruch und Geschmack wahrnehmen; Kompostierung als Stoffumwandlung durch Lebewesen. |
 | 5/6 | 3.3.2 | Die Sonne als Energiequelle › Wärmeisolation und Sonnenschutz | Wie sich Lebewesen vor Wärmeverlust schützen und wie die Haut auf Sonnenstrahlung reagiert. |
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
-| 9/10 | 3.5.1 | Gesundheit – Krankheit › Bakterien, Viren und Infektionskrankheiten | Merkmale von Bakterien, Bau und Vermehrung von Viren, Antibiotika und Beispiele für Infektionen. |
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
 
 ### Bremen · Gymnasium (3)
@@ -371,7 +369,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Q2.2 | Spannungsfeld Evolutionstheorie (nicht verbindlich) | Ethische Fragen und Verhältnis von Wissenschaft und Religion. Im Leistungskurs zusätzlich: Missbrauch der Evolutionstheorie. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
-### Mecklenburg-Vorpommern · Gymnasium (11)
+### Mecklenburg-Vorpommern · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -380,7 +378,6 @@ Alle Lernbereiche haben eine Simulation.
 | 6 | 6.4.4 | Wirbellose › Plattwürmer | Parasitische Würmer wie der Schweinefinnenbandwurm und Hygienemaßnahmen. |
 | 7 | 7.3.1 | Herz-Kreislauf-System › Blut | Aufgaben der Blutbestandteile und AB0-Blutgruppen. |
 | 7 | 7.4 | Grundlagenwissen der Ersten Hilfe | Prüfen, Rufen, Drücken, Wiederbelebung am Modell, stabile Seitenlage und Verbände (ca. 4 Std.). |
-| 8 | 8.2.2 | Mechanismen der Immunabwehr › Bakterien und Viren | Bau und Lebensweise von Bakterien, Antibiotika und Resistenzen, Bau und Vermehrung von Viren. |
 | 8 | 8.2.3 | Mechanismen der Immunabwehr › Allergie | Ablauf allergischer Reaktionen, Umgang im Alltag und Notfallmaßnahmen. |
 | 11/12 | Z.2 | Zytologie › Biomembran | Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide. |
 | 11/12 | N.1 | Neurophysiologie › Grundlagen der Neurophysiologie | Reiz, Sinneszelle und Bau der Nervenzelle. Im Leistungskurs zusätzlich: Reizarten, Myelin und Codierung. |
@@ -420,7 +417,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LT3.W | Leitthema 3: Entstehung und Entwicklung des Lebens › Wahlpflichtbausteine zur Evolution | Zwei werden gewählt: Entstehung des Lebens, Erdgeschichte, Landgang, Fossilien, Evo-Devo, Phylogenetik, Experimente, angewandte Evolution, Theoriegeschichte, Tarnen und Warnen. |
 | 12/13 | LT4.W | Leitthema 4: Lebewesen in ihrer Umwelt › Wahlpflichtbausteine zur Ökologie | Zwei werden gewählt, etwa extreme Standorte, Landwirtschaft, Neobiota, Rohstoffe, Ökosysteme, Kommunikation, Bionik, Mikrobiom, Waldschäden, Tierhaltung, Stadtökologie. |
 
-### Saarland · Gymnasium (16)
+### Saarland · Gymnasium (15)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -434,21 +431,19 @@ Alle Lernbereiche haben eine Simulation.
 | 8 | M.2 | Das Meer beginnt hier › Marine Ökosysteme | Vielfalt und Vernetzung mariner Lebensräume an Beispielen. |
 | 8 | M.3 | Das Meer beginnt hier › Meere in Gefahr | Belastungen der Meere und Schutzmöglichkeiten. |
 | 9 | N.4 | Nervensystem – Unser Körper verarbeitet Informationen › NW-Zweig: Drogen und Sucht | Legale und illegale Drogen und Formen der Sucht. |
-| 9 | I.1 | Immunsystem – Unser Körper kann sich wehren › Bakterien und Viren | Krankheitserreger und Wirkung von Antibiotika. |
 | 9 | I.3 | Immunsystem – Unser Körper kann sich wehren › NW-Zweig: Seuchen und HIV | Verlauf und Ausbreitung von Infektionen; wie HIV das Immunsystem schwächt. |
 | 9 | I.4 | Immunsystem – Unser Körper kann sich wehren › NW-Zweig: Allergien und Autoimmunerkrankungen | Fehlreaktionen des Immunsystems gegen harmlose Stoffe oder eigenes Gewebe. |
 | 10 | O.1 | Organspenden können Leben retten › Organ- und Gewebetransplantation | Voraussetzungen, Leben mit Spenderorgan und Entscheidung zum Spendeausweis. |
 | 10 | O.2 | Organspenden können Leben retten › Blutspende und Blutgruppen | Bedarf an Blutspenden und wer spenden kann. |
 | 11 | Z.4 | Zytologie – Lebewesen bestehen aus Zellen › Stammzellen | Möglichkeiten und ethische Fragen der Stammzellforschung. |
 
-### Sachsen-Anhalt · Gymnasium (6)
+### Sachsen-Anhalt · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | K2.1 | Angepasstheit der Wirbeltiere an Lebensweise und Lebensraum erläutern › Merkmale, Fortpflanzung und Verwandtschaft | Körperbau, Bedeckung, Atmung, Körpertemperatur, Entwicklung und stammesgeschichtliche Verwandtschaft. |
 | 5/6 | K4.2 | Samenpflanzen und ihre Entwicklung beschreiben › Speicherstoffe von Kulturpflanzen | Stärke und Fett nachweisen und Versuche protokollieren. |
 | 7/8 | K1.2 | Zelluläre Strukturen und Prozesse beobachten und darstellen › Zellteilung und Differenzierung | Bedeutung der Zellteilung für Wachstum und Fortpflanzung, autotrophe und heterotrophe Zellen, Differenzierung. |
-| 7/8 | K2 | Mikroorganismen und ihre Bedeutung für den Menschen darstellen | Bakterien und Hefen, Biotechnologie, Gärung und Infektionsschutz. |
 | 11/12 | K1.1 | Von der Zelle zum Organismus I (eA) und Zellbiologie › Tierische Zelle und Biomembran | Elektronenmikroskopisches Zellbild, Flüssig-Mosaik-Modell, Membranfluss und Transport. |
 | 11/12 | K5.3 | Vom Umweltfaktor zum Ökosystem – Variabilität und Angepasstheit › Populationsentwicklung (eA) | Nur eA: exponentielles und logistisches Wachstum, K- und r-Strategen, Wärmehaushalt der Tiere. |
 
