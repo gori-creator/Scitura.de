@@ -70,6 +70,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW5.2",
               title: L("Wahrnehmungswelten", "Worlds of perception"),
               summary: L("Unterschiedliche Sinnesleistungen bei Mensch und Tieren.", "Different sensory abilities of humans and animals."),
+              simulations: ["sinne"],
             },
           ],
         },

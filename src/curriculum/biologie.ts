@@ -293,6 +293,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('sinne', L('Sinne', 'Senses'), [
+          // Nr. 47
+          {
+            id: 'sinne',
+            status: 'ready',
+            slug: L('sinne-und-wahrnehmung', 'senses-and-perception'),
+            title: L('Sinne und Wahrnehmung', 'Senses and perception'),
+            summary: L(
+              'Verfolge den Weg vom Reiz zur Wahrnehmung, erlebe den Warm-kalt-Versuch, vergleiche Tastpunkte, schmecke und rieche, prüfe Täuschungen mit dem Lineal und sieh die Welt mit Sinnen von Tieren. Mit Aufgaben.',
+              'Follow the path from stimulus to perception, try the warm-cold experiment, compare touch points, taste and smell, check illusions with a ruler and see the world through animal senses. With tasks.',
+            ),
+            grades: [5, 9],
+            keywords: L(
+              ['Sinne', 'Sinnesorgane', 'Reiz', 'Sinneszelle', 'Nerv', 'Gehirn', 'Wahrnehmung', 'Reiz-Reaktions-Kette', 'Tastsinn', 'Tastkörperchen', 'Zweipunktschwelle', 'Temperatursinn', 'Anpassung', 'Geschmack', 'Geruch', 'Zunge', 'Nase', 'umami', 'Sinnestäuschung', 'Müller-Lyer', 'Echoortung', 'Ultraschall', 'UV-Sehen', 'elektrischer Sinn', 'Wärmesinn'],
+              ['senses', 'sense organs', 'stimulus', 'sensory cell', 'nerve', 'brain', 'perception', 'sense of touch', 'touch receptors', 'two-point threshold', 'temperature sense', 'adaptation', 'taste', 'smell', 'tongue', 'nose', 'umami', 'illusion', 'Müller-Lyer', 'echolocation', 'ultrasound', 'UV vision', 'electric sense', 'heat sense'],
+            ),
+          },
           // Nr. 46
           {
             id: 'ohr',
