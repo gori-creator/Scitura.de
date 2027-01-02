@@ -289,6 +289,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.3.1.1.5",
               title: L("Humangenetik", "Human genetics"),
               summary: L("Erbkrankheiten, Stammbäume, Trisomie 21 und Pränataldiagnostik.", "Genetic disorders, pedigrees, trisomy 21 and prenatal diagnosis."),
+              simulations: ["humangenetik"],
             },
             {
               code: "2.3.1.1.6",
