@@ -63,7 +63,7 @@ Some of these substances are used in medicine, for example atropine in eye treat
 ## Limits of the model
 
 - **Colours and shapes are models.** Particles, channels, vesicles and cleft are not drawn to the same scale, and there are far fewer particles than in reality.
-- In reality transmission takes only about a millisecond. Here it runs greatly slowed down, and in reality the muscle contracts only a little later.
+- In reality transmission takes only about a millisecond. Here it runs greatly slowed down, and in reality the muscle does not contract until slightly later.
 - The Summation view is a simple model: rest −70 mV, threshold −55 mV, each EPSP +6 mV, each IPSP −5 mV, fading with a time constant of 10 ms. Real EPSPs of single synapses in the brain are much smaller, mostly below 1 mV, and signals become weaker on their way to the axon hillock.
 - Not every inhibitory synapse makes the cell more negative. Some inhibit by weakening the effect of excitatory synapses.
 - The receptor for atropine is not itself a channel. It acts through further molecules in the cell, which are missing here.

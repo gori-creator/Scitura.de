@@ -263,7 +263,7 @@ export function drawSport(v: PanelView, r: Rect, sec: number, set: (s: number) =
     : sec <= 25
       ? T(v, 'Ein kurzer Sprint läuft fast ohne Sauerstoff: erst mit dem Vorrat Kreatinphosphat, dann mit Milchsäuregärung. Beides ist schnell, hält aber nicht lange.', 'A short sprint runs almost without oxygen: first on stored creatine phosphate, then on lactic acid fermentation. Both are fast but do not last.')
       : sec <= 90
-        ? T(v, 'Beide Wege arbeiten zugleich. Nach gut einer Minute liefert die Zellatmung schon die Hälfte.', 'Both pathways work at the same time. After a good minute respiration already supplies half.')
+        ? T(v, 'Beide Wege arbeiten zugleich. Nach gut einer Minute liefert die Zellatmung schon die Hälfte.', 'Both pathways work at the same time. After a little more than a minute respiration already supplies half.')
         : T(v, 'Jetzt liefert vor allem die Zellatmung das ATP. Darum atmen wir schneller. Das Lactat wird in Herz, Muskeln und Leber weiterverwertet.', 'Now respiration supplies most of the ATP. That is why we breathe faster. Lactate is used further in the heart, muscles and liver.');
   if (a.y + a.h - yy > 24) paragraph(v, text, x, yy, w, { size: 13.5, maxH: a.y + a.h - yy - 8 });
 

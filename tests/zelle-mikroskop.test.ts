@@ -145,3 +145,16 @@ describe('Lernmaterial', () => {
     }
   });
 });
+
+describe('Zelle: Aufgabe Reihenfolge nach Größe', () => {
+  it('nennt keine Mitochondrien, ihre Größe überlappt mit den Nachbarn', () => {
+    let seen = 0;
+    for (let n = 1; n <= 300; n++) {
+      const t = makeTask(n);
+      if (!t.question.de.startsWith('Welche Reihenfolge stimmt')) continue;
+      seen++;
+      expect(t.solution.de).not.toContain('Mitochondri');
+    }
+    expect(seen).toBeGreaterThan(5);
+  });
+});

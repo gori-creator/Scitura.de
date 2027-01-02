@@ -132,3 +132,17 @@ describe('Osmose: Aufgaben', () => {
     }
   });
 });
+
+describe('Osmose: Lösungswege', () => {
+  it('der genannte Wert von R führt auf die angegebene Zahl', () => {
+    let seen = 0;
+    for (let n = 1; n <= TASK_COUNT * 12; n++) {
+      const m = /π = (\d) · ([\d.]+) · ([\d.]+) · ([\d.]+) bar ≈ ([\d.]+) bar/.exec(makeTask(n).solution.en);
+      if (!m) continue;
+      seen++;
+      const [i, c, R, T, out] = m.slice(1).map(Number) as [number, number, number, number, number];
+      expect((i * c * R * T).toFixed(2), `Aufgabe ${n}`).toBe(out.toFixed(2));
+    }
+    expect(seen).toBeGreaterThan(4);
+  });
+});
