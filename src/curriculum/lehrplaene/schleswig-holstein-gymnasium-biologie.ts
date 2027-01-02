@@ -97,7 +97,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A2.4",
               title: L("Skelett und Bewegung", "Skeleton and movement"),
               summary: L("Bewegungsapparat im Vergleich bei Säugetieren.", "The musculoskeletal system compared across mammals."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "skelett"],
             },
             {
               code: "A2.5",

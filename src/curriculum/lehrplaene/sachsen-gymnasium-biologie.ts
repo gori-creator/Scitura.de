@@ -76,7 +76,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB6.4",
               title: L("Skelett von Säugetier und Mensch", "Skeleton of mammals and humans"),
               summary: L("Körpergliederung und Skelett im Vergleich.", "Comparing body plan and skeleton."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "skelett"],
             },
             {
               code: "LB6.5",
@@ -264,7 +264,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB4",
           title: L("LB 4: Stütz- und Bewegungssystem des Menschen", "Area 4: the human musculoskeletal system"),
           summary: L("Skelett, Knochen, Gelenke und Muskeln als Gegenspieler; Haltungsschäden vorbeugen.", "Skeleton, bones, joints and antagonistic muscles; preventing postural damage."),
-          simulations: ["bewegung"],
+          simulations: ["bewegung", "skelett"],
         },
         {
           code: "WB",

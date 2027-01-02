@@ -117,7 +117,8 @@
                 "en": "Assigning classes, comparing skeletons, breathing, covering, temperature and reproduction."
               },
               "simulations": [
-                "wirbeltiere"
+                "wirbeltiere",
+                "skelett"
               ]
             },
             {
@@ -174,7 +175,8 @@
                 "en": "Skeleton, bones, joints and muscles; looking after the back."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "skelett"
               ]
             },
             {

@@ -99,7 +99,8 @@
                 "en": "Musculoskeletal system of skeleton, joints, muscles, tendons and ligaments, and posture problems."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "skelett"
               ]
             },
             {

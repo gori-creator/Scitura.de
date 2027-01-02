@@ -47,7 +47,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT5 2.3.2",
               title: L("Aktive Bewegung", "Active movement"),
               summary: L("Skelett, Gelenktypen, Muskeln als Gegenspieler und Gesundheit des Bewegungsapparats.", "Skeleton, types of joint, antagonistic muscles and healthy musculoskeletal system."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "skelett"],
             },
             {
               code: "NT5 2.3.3",

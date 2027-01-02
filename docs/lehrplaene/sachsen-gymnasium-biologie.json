@@ -158,7 +158,8 @@
                 "en": "Comparing body plan and skeleton."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "skelett"
               ]
             },
             {
@@ -561,7 +562,8 @@
             "en": "Skeleton, bones, joints and antagonistic muscles; preventing postural damage."
           },
           "simulations": [
-            "bewegung"
+            "bewegung",
+            "skelett"
           ]
         },
         {

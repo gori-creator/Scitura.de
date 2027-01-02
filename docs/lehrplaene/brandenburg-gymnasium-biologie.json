@@ -209,7 +209,8 @@
                 "en": "How muscles, tendons and bones work together in lifting, throwing and pushing; what this means for staying healthy."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "skelett"
               ]
             }
           ]
@@ -236,7 +237,8 @@
                 "en": "Structure and functions of the skeleton, joints and muscles."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "skelett"
               ]
             },
             {

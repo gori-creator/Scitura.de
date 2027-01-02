@@ -48,7 +48,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "NW5.2.1",
               title: L("Bewegung", "Movement"),
               summary: L("Skelett, Knochen, Gelenke und Muskeln; Vorsorge für den Bewegungsapparat.", "Skeleton, bones, joints and muscles; looking after the locomotor system."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "skelett"],
             },
             {
               code: "NW5.2.2",

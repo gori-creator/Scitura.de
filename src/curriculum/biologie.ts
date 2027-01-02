@@ -305,6 +305,22 @@ export const biologie: Subject = {
               ['muscles', 'joints', 'skeleton', 'bones', 'biceps', 'triceps', 'antagonists', 'flexor', 'extensor', 'tendons', 'ligaments', 'ball-and-socket joint', 'hinge joint', 'saddle joint', 'pivot joint', 'knee joint', 'cartilage', 'lever', 'sarcomere', 'musculoskeletal system'],
             ),
           },
+          // Nr. 74
+          {
+            id: 'skelett',
+            status: 'ready',
+            slug: L('skelett-und-haltung', 'skeleton-and-posture'),
+            title: L('Skelett und Haltung', 'Skeleton and posture'),
+            summary: L(
+              'Finde zehn Knochen am Skelett, belaste einen Knochen aus Essig und einen ausgeglühten, lass eine federnde Wirbelsäule fallen und suche das Knie bei Katze und Vogel. Mit Rucksack und Aufgaben.',
+              'Find ten bones on the skeleton, load a bone from vinegar and a burnt one, drop a cushioning spine and look for the knee of cat and bird. With a backpack and tasks.',
+            ),
+            grades: [5, 7],
+            keywords: L(
+              ['Skelett', 'Knochen', 'Haltung', 'Wirbelsäule', 'Bandscheibe', 'Wirbel', 'Halswirbel', 'Rippen', 'Becken', 'Schädel', 'Oberschenkel', 'Knochenmark', 'Kollagen', 'Mineral', 'Kalk', 'Essig', 'Heben', 'Tragen', 'Rucksack', 'Handknochen', 'Katze', 'Vogel', 'Fußgelenk'],
+              ['skeleton', 'bones', 'posture', 'spine', 'intervertebral disc', 'vertebra', 'neck vertebrae', 'ribs', 'pelvis', 'skull', 'thigh', 'bone marrow', 'collagen', 'mineral', 'lime', 'vinegar', 'lifting', 'carrying', 'backpack', 'hand bones', 'cat', 'bird', 'ankle'],
+            ),
+          },
         ]),
         topic('fortpflanzung', L('Fortpflanzung und Entwicklung', 'Reproduction and development'), [
           // Nr. 30

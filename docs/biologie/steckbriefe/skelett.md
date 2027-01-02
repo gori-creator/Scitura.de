@@ -1,4 +1,4 @@
-# Skelett und Haltung (skelett) – Biologie Nr. 74, Entwurf
+# Skelett und Haltung (skelett) – Biologie Nr. 74, gebaut 02.01.2027
 
 Klassenstufen: 5–6 · Voraussetzung: keine. Verweise: `bewegung` (Gelenke, Muskeln, Hebel), `vogelflug` (Hohlknochen), `wirbeltiere`, `evolution-mensch`.
 
@@ -23,12 +23,12 @@ Klassenstufen: 5–6 · Voraussetzung: keine. Verweise: `bewegung` (Gelenke, Mus
 
 ## Ansichten (`mode`)
 
-1. **Knochen finden** (`namen`; `teil`, `hilfe` 0/1): Namensschilder an das Skelett ziehen; Röntgenbild der Hand als Zusatz.
-2. **Im Knochen** (`stoff`; `v` unbehandelt/Essig/geglüht, `f` Kraft): Versuch: Knochen biegen, in Essig legen oder ausglühen, wieder biegen.
-3. **Federn** (`feder`; `krumm` gerade/geschwungen, `scheibe` dünn/dick): Modell auf den Boden fallen lassen, Stoß am Kopf ablesen.
-4. **Heben und Tragen** (`heben`; `ab` Abstand 20–60 cm, `last`): Kiste verschieben; Balken zeigt, wie stark der Rücken zieht.
-5. **Tierskelette** (`tier`; `t` Katze/Vogel/Mensch, `k` Knochen): Knochen farbig markieren, in allen dreien suchen.
-6. **Üben** (`ueben`): mindestens 12 Aufgabenarten, zwei Niveaus.
+1. **Knochen finden** (`namen`; `ort` Nummer, `n` gewählte Namen, `hand` −1 bis 2): Nummer am Skelett antippen, dann den Namen; Röntgenbild der Hand mit drei Abschnitten.
+2. **Im Knochen** (`stoff`; `art` unbehandelt/Essig/ausgeglüht, `g` Gewicht, `innen`): eingespannten Knochen belasten; Schnittbild mit Rinde, Schwammknochen, Mark.
+3. **Federn** (`feder`; `krumm`, `dick`, `probe`): vier Modelle fallen lassen, Stoß am Kopf vergleichen.
+4. **Heben und Tragen** (`heben`; `ab` 30–60 cm, `kg`): Rucksack vor dem Körper, Zug der Rückenmuskeln im Diagramm.
+5. **Tierskelette** (`tier`; `t` Katze/Vogel, `k` Knochen, `fund`): beim Menschen markierten Knochen am Tier antippen.
+6. **Üben** (`ueben`): zwölf Aufgabenarten, zwei Niveaus.
 
 ## Prüfwerte
 
@@ -36,8 +36,8 @@ Nachgeschlagen (Suchergebnisse, 02.01.2027):
 
 - Erwachsene etwa 206 Knochen, Neugeborene mehr als 300 Knochen und Knorpel; 7 Hals-, 12 Brust-, 5 Lendenwirbel, dazu Kreuz- und Steißbein (Barmer, Krankenkasseninfo).
 - Knochen: rund 65 % Mineral, 25 % organisch, 10 % Wasser nach Gewicht (Übersicht PMC). Nach Tagen in Essig biegsam (science.lu). Geglüht spröde: **Lehrbuchwissen**.
-- Druck in der Bandscheibe beim Heben von 20 kg: runder Rücken 2,3 MPa, mit gebeugten Knien 1,7, nahe am Körper 1,1 (Wilke 1999, eine Versuchsperson). Auf der Bühne nur als Balkenvergleich.
-- **Noch zu prüfen:** 23 Bandscheiben, sieben Halswirbel bei fast allen Säugetieren (Ausnahmen: Faultiere, Seekühe).
+- Druck in der Bandscheibe beim Heben von 20 kg: runder Rücken 2,3 MPa, mit gebeugten Knien 1,7, nahe am Körper 1,1 (Wilke 1999, eine Versuchsperson). In der Simulation nicht verwendet.
+- **Noch zu prüfen:** 23 Bandscheiben, sieben Halswirbel bei fast allen Säugetieren (Ausnahmen: Faultiere, Seekühe). Durchbiegung, Bruchlast und Federwege sind gewählte Modellwerte.
 
 **Modell Stoß:** Kraft geteilt durch Gewicht = 1 + Fallhöhe / Federweg. Probe 5 cm Fall: bei 1 cm Federweg 6-fach, bei 4 cm 2,25-fach.
 
@@ -49,4 +49,4 @@ Keine Haltungsnoten, kein „richtiges“ Sitzen, keine Gewichtsregel für den S
 
 ## Bilder
 
-Geliefert (`incoming/skelett`): skelettmodell in 1, knochen-laengsschnitt in 2, wirbelsaeule in 3, katzenskelett und vogelskelett in 5. knochen-laengsschnitt hat zwei gleiche Enden wie ein Comic-Knochen: nur als Schema für dichte und schwammige Zonen. wirbelsaeule ist unten vom Becken verdeckt und die Krümmung schwach: Kreuzbein zeichnen. Anzahl der Wirbel auf Fotos nicht zählen lassen. Vorhanden: roentgenbild-hand (`roentgen`) in 1, rucksack (`handlungsreisender`) in 4. Titelbild geliefert (P62).
+Eingebaut: sieben Fotos in `src/assets/sims/skelett` (Liste in `docs/BILDER.md`), weitere Wünsche in Runde 259. skelettmodell in 1, knochen-laengsschnitt in 2, wirbelsaeule in 3, katzenskelett und vogelskelett in 5. knochen-laengsschnitt hat zwei gleiche Enden wie ein Comic-Knochen: nur als Schema für dichte und schwammige Zonen. wirbelsaeule ist unten vom Becken verdeckt und die Krümmung schwach: Kreuzbein zeichnen. Anzahl der Wirbel auf Fotos nicht zählen lassen. Vorhanden: roentgenbild-hand (`roentgen`) in 1, rucksack (`handlungsreisender`) in 4. Titelbild geliefert (P62).

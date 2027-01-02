@@ -54,7 +54,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "5.3.1",
               title: L("Körperhaltung und Bewegung", "Posture and movement"),
               summary: L("Bewegungsapparat aus Skelett, Gelenken, Muskeln, Sehnen und Bändern und Haltungsschäden.", "Musculoskeletal system of skeleton, joints, muscles, tendons and ligaments, and posture problems."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "skelett"],
             },
             {
               code: "5.3.2",

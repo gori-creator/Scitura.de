@@ -59,7 +59,8 @@
           },
           "simulations": [
             "bewegung",
-            "vogelflug"
+            "vogelflug",
+            "skelett"
           ]
         },
         {

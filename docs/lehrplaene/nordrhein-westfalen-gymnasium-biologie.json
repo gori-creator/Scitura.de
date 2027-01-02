@@ -62,7 +62,8 @@
               },
               "simulations": [
                 "wirbeltiere",
-                "vogelflug"
+                "vogelflug",
+                "skelett"
               ]
             },
             {
@@ -145,7 +146,8 @@
                 "en": "Parts of the skeleton and how bones and muscles work together."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "skelett"
               ]
             },
             {
