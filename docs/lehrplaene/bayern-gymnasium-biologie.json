@@ -354,7 +354,8 @@
           },
           "simulations": [
             "nahrungsnetz",
-            "bestimmen"
+            "bestimmen",
+            "gewaesser"
           ]
         }
       ],

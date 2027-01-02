@@ -843,8 +843,9 @@
                 "de": "Zonierung, Zirkulation, typische Arten, Plankton und Sukzession.",
                 "en": "Zonation, mixing, typical species, plankton and succession."
               },
-              "simulations": [],
-              "luecke": "Ökosystem Gewässer"
+              "simulations": [
+                "gewaesser"
+              ]
             },
             {
               "code": "LB2.2",
@@ -900,8 +901,9 @@
                 "de": "Eutrophierung, Abwasserklärung, Artenschutz; Exkursion mit Messungen und Präsentation.",
                 "en": "Eutrophication, sewage treatment, species protection; field trip with measurements and presentation."
               },
-              "simulations": [],
-              "luecke": "Ökosystem Gewässer"
+              "simulations": [
+                "gewaesser"
+              ]
             }
           ]
         },

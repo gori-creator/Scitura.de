@@ -137,7 +137,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.1.2",
               title: L("Struktur und Dynamik eines Ökosystems", "Structure and dynamics of an ecosystem"),
               summary: L("Wechselbeziehungen, Trophiestufen, Energiefluss und Umweltfaktoren an einem schulnahen Ökosystem.", "Interactions, trophic levels, energy flow and environmental factors in an ecosystem near the school."),
-              simulations: ["nahrungsnetz", "oekologische-nische", "wald"],
+              simulations: ["nahrungsnetz", "oekologische-nische", "wald", "gewaesser"],
             },
             {
               code: "2.1.3",

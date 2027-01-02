@@ -214,7 +214,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.4",
               title: L("Eingriffe des Menschen und Nachhaltigkeit", "Human impact and sustainability"),
               summary: L("Jahreszeitliche und langfristige Veränderungen, Bedeutung der Ökosysteme für den Menschen, Umweltschutz.", "Seasonal and long-term changes, the importance of ecosystems for people, environmental protection."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "gewaesser"],
             },
           ],
         },

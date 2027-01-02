@@ -168,7 +168,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "NT6 1.5",
           title: L("Ökosystem Gewässer", "Aquatic ecosystem"),
           summary: L("Abiotische Faktoren messen, Arten bestimmen, Nahrungsnetz und Einflüsse des Menschen.", "Measuring abiotic factors, identifying species, the food web and human influences."),
-          simulations: ["nahrungsnetz", "bestimmen"],
+          simulations: ["nahrungsnetz", "bestimmen", "gewaesser"],
         },
       ],
     },
