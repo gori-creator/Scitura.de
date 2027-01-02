@@ -154,8 +154,8 @@ function story(v: PanelView, s: ZyklusState, st: CycleState): [string, string] {
   if (st.status === 'geteilt')
     return st.damaged
       ? de
-        ? ['Fehler weitergegeben', 'Ohne p53 hat dieser Kontrollpunkt nicht angehalten. Beide Tochterzellen tragen die Veränderung. Das ist eine Mutation, noch kein Krebs.']
-        : ['Error passed on', 'Without p53 this checkpoint did not stop the cell. Both daughter cells carry the change. That is a mutation, not yet cancer.']
+        ? ['Fehler weitergegeben', 'Ohne p53 hat dieser Kontrollpunkt nicht angehalten. Im Modell tragen beide Tochterzellen die Veränderung. Das ist eine Mutation, noch kein Krebs.']
+        : ['Error passed on', 'Without p53 this checkpoint did not stop the cell. In the model both daughter cells carry the change. That is a mutation, not yet cancer.']
       : de
         ? ['Zwei Tochterzellen', s.damage ? 'Der Schaden wurde repariert. Danach lief der Zyklus weiter, nur später.' : 'Alle Prüfungen waren in Ordnung. Aus einer Zelle sind zwei geworden.']
         : ['Two daughter cells', s.damage ? 'The damage was repaired. Then the cycle went on, just later.' : 'All checks passed. One cell has become two.'];

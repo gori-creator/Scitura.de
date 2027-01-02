@@ -11,7 +11,7 @@ description: Wirbellose Tiere erkunden – Gruppen zuordnen, Beine zählen, Orga
 | Gruppe | Merkmal | Beispiele |
 |---|---|---|
 | **Nesseltiere** | Nesselzellen, ein Hohlraum mit nur einer Öffnung | Qualle, Koralle |
-| **Ringelwürmer** | viele gleiche Körperringe | Regenwurm |
+| **Ringelwürmer** | viele gleiche Körperringe ohne Beine | Regenwurm |
 | **Weichtiere** | weicher Körper mit Fuß und Mantel, oft mit Schale | Schnecke, Muschel, Kalmar |
 | **Spinnentiere** | acht Laufbeine, keine Fühler | Kreuzspinne |
 | **Krebstiere** | Kiemen, zwei Paar Fühler | Flusskrebs, Kellerassel |

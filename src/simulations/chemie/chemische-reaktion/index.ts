@@ -675,7 +675,7 @@ export default defineSimulation({
       const lines: Line[] = [];
       const pred = p.vh as 'offen' | 'weiter' | 'stopp';
       if (!started) {
-        lines.push({ text: tx('Gemisch bei Raumtemperatur: Es passiert nichts.', 'Mixture at room temperature: nothing happens.'), color: t.muted });
+        lines.push({ text: tx('Bei Raumtemperatur passiert nichts.', 'At room temperature nothing happens.'), color: t.muted });
         if (r.id === 'fes' || r.id === 'cus') lines.push({ text: tx('Die Stoffe liegen nur nebeneinander – ein Gemisch.', 'The substances are only next to each other – a mixture.'), color: t.muted });
         if (p.weg) {
           lines.push({

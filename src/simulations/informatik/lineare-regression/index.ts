@@ -266,7 +266,7 @@ export default defineSimulation({
       blocked = false;
       if (kind === 'chart') tapChart();
       else if (kind === 'hg') ctx.set({ hg: Number(a) });
-      else if (kind === 'opt') ctx.set({ qa: a });
+      else if (kind === 'opt' && verdict !== 'ok') ctx.set({ qa: a }); // Nach der richtigen Antwort bleibt die Auswahl stehen
       refresh();
     }
     new TapTarget(surface, {

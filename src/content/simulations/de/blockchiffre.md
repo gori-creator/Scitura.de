@@ -133,7 +133,7 @@ Die Sicherheit eines Verfahrens darf nur davon abhängen, dass der **Schlüssel*
 
 ## Für Lehrkräfte
 
-**Einstieg ohne Rechner:** Jede Gruppe bekommt die Ersetzungstabelle, vier Karten mit je 4 Bit und einen Schlüssel. Eine Gruppe verschlüsselt, eine andere entschlüsselt. Das Vertauschen wird durch Drehen des Kartenfelds anschaulich: Zeilen werden Spalten.
+**Einstieg ohne Rechner:** Jede Gruppe bekommt die Ersetzungstabelle, vier Karten mit je 4 Bit und einen Schlüssel. Eine Gruppe verschlüsselt, eine andere entschlüsselt. Das Vertauschen wird beim Umschreiben anschaulich: Was in der ersten Zeile steht, kommt in die erste Spalte, und so weiter. (Das Kartenfeld nur zu drehen, ergibt eine andere Reihenfolge.)
 
 **Mögliche Reihenfolge:** XOR wiederholen, eine Runde von Hand, Ansicht „Eine Runde“, Lawineneffekt, Ohne Ersetzen und ohne Vertauschen, Betriebsarten, Schlüssellänge.
 

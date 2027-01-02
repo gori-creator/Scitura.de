@@ -446,6 +446,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
           code: "3.4.5",
           title: L("Reproduktionsbiologie", "Reproductive biology"),
           summary: L("Geschlechtliche und ungeschlechtliche Fortpflanzung, Klonen, künstliche Befruchtung, Keimbahntherapie und Pränataldiagnostik bewerten. Im Leistungsfach zusätzlich: Präimplantationsdiagnostik und ein moderner Therapieansatz (etwa bei Krebs oder mit Stammzellen).", "Sexual and asexual reproduction; cloning, in-vitro fertilisation, germline therapy and prenatal diagnosis. Advanced course also: preimplantation diagnosis and a modern therapy (e.g. for cancer or with stem cells)."),
+          simulations: ["klonen"],
         },
         {
           code: "3.4.6",

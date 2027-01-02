@@ -3,7 +3,7 @@ import type { Rect } from '../../../sim-core';
 import { chip, heading, paragraph, text, wrap, type View } from './common';
 import { footer, mainColor, okColor, titleRow, warmColor, type Message, type Tv } from './parts';
 import { drawQueue, drawStack, type Item } from './shapes';
-import { CAP, type Both } from './stack';
+import { CAP, MAX_BOTH, type Both } from './stack';
 import { drawTile } from './tiles';
 
 export interface BothView {
@@ -21,6 +21,7 @@ export function bothMessage(v: Tv, s: BothView): Message {
     const k = wrong.where === 's' ? list.length - 1 - wrong.i : wrong.i;
     return { text: v.tr(wrong.where === 's' ? 'gNotTop' : 'gNotFront', { x: list[wrong.i] ?? '', k }), tone: 'no' };
   }
+  if (b.moves.length >= MAX_BOTH) return { text: v.tr('limit', { k: MAX_BOTH }), tone: 'info' };
   const last = b.moves.at(-1);
   if (!b.moves) return { text: v.tr('gEmpty'), tone: 'info' };
   if (last === 'h') return { text: v.tr(b.stack.length >= CAP || b.queue.length >= CAP ? 'gFull' : 'gPut', { x: b.stack.at(-1) ?? '' }), tone: 'info' };

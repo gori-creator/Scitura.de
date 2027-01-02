@@ -30,7 +30,7 @@ In der Simulation wählst du ein Gemisch und dann Schritt für Schritt ein Trenn
 | **Eindampfen** | Siedetemperatur | Salz bleibt zurück, das Wasser verdampft (Saline) |
 | **Destillieren** | Siedetemperatur | Ethanol siedet bei 78 °C zuerst, kondensiert im **Kühler**; das **Destillat** wird aufgefangen |
 
-**Gelöstes geht durch jeden Filter.** Salzteilchen sind viel kleiner als die Poren im Filterpapier. Salzwasser bleibt nach dem Filtrieren salzig – hier hilft nur Eindampfen oder Destillieren.
+**Gelöstes geht durch jedes Filterpapier.** Salzteilchen sind viel kleiner als die Poren im Filterpapier. Salzwasser bleibt nach dem Filtrieren salzig – hier hilft nur Eindampfen oder Destillieren.
 
 **Eindampfen oder Destillieren?** Beim Eindampfen geht das Wasser verloren. Beim Destillieren fängt man es auf – so gewinnt man Trinkwasser aus Meerwasser.
 

@@ -174,7 +174,12 @@ export default defineSimulation({
         else if (mode === 'laub') drawLitter(v, r, p.laub as Leaf, p.jahr, (x) => ctx.set(x));
         else if (mode === 'pilz') drawPartner(v, r, p.pa, p.trocken);
         else
-          drawStand(v, r, p.p, p.saat, p.start, p.t, (x) => ctx.set(x));
+          drawStand(v, r, p.p, p.saat, p.start, p.t, (x) => {
+            // neuer Anteil, neuer Wald: auch am Regler im Bild von vorn
+            if (x.p === undefined || x.p === p.p) return;
+            stop();
+            ctx.set({ p: x.p, t: 0 });
+          });
       },
     });
   },

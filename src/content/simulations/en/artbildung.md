@@ -74,7 +74,7 @@ Species can also arise in the same place (**sympatric**). In wheat this happened
 ## Limits of the model
 
 - Speciation has no sharp border. Thresholds and times are **model values**.
-- Beetles, colours and sizes in the pictures are not to scale.
+- The beetles and their colours are made up and not drawn to scale.
 - The founder model leaves out selection and mutation.
 - The crow hybrid zone is a simplified profile about 80 km wide (guide value 50 to 100 km).
 - The island map is schematic. The finch lines only show common descent.

@@ -96,7 +96,8 @@ export const CULTURE = [
   { id: 'stein', ago: 3.3e6 },
   { id: 'faustkeil', ago: 1.76e6 },
   { id: 'feuer', ago: 4e5 },
-  { id: 'speer', ago: 3e5 },
+  // Schöningen, neu datiert 2025 (Science Advances, doi 10.1126/sciadv.adv0752)
+  { id: 'speer', ago: 2e5 },
   { id: 'kunst', ago: 51000 },
   { id: 'acker', ago: 11500 },
   { id: 'schrift', ago: 5300 },

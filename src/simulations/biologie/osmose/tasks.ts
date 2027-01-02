@@ -92,11 +92,11 @@ export function makeTask(n: number): QuizTask {
       const c = pick([0.1, 0.2, 0.3, 0.4, 0.5]);
       const ans = osmoticPressure(c, 20, 1);
       return numeric(
-        T((x) => `Wie groß ist der osmotische Druck einer Saccharose-Lösung mit ${x(c, 1)} mol/L bei 20 °C? (π = i · c · R · T, i = 1, R = 0,0831 L·bar/(mol·K))`, (x) => `What is the osmotic pressure of a sucrose solution with ${x(c, 1)} mol/L at 20 °C? (π = i · c · R · T, i = 1, R = 0.0831 L·bar/(mol·K))`),
+        T((x) => `Wie groß ist der osmotische Druck einer Saccharose-Lösung mit ${x(c, 1)} mol/L bei 20 °C? (π = i · c · R · T, i = 1, R = 0,08314 L·bar/(mol·K))`, (x) => `What is the osmotic pressure of a sucrose solution with ${x(c, 1)} mol/L at 20 °C? (π = i · c · R · T, i = 1, R = 0.08314 L·bar/(mol·K))`),
         ans,
         0.05,
         'bar',
-        T((x) => `π = 1 · ${x(c, 1)} · 0,0831 · 293,15 bar ≈ ${x(ans, 2)} bar.`, (x) => `π = 1 · ${x(c, 1)} · 0.0831 · 293.15 bar ≈ ${x(ans, 2)} bar.`),
+        T((x) => `π = 1 · ${x(c, 1)} · 0,08314 · 293,15 bar ≈ ${x(ans, 2)} bar.`, (x) => `π = 1 · ${x(c, 1)} · 0.08314 · 293.15 bar ≈ ${x(ans, 2)} bar.`),
       );
     }
     case 8: {
@@ -114,11 +114,11 @@ export function makeTask(n: number): QuizTask {
       const c = pick([0.05, 0.1, 0.154, 0.2]);
       const ans = osmoticPressure(c, 37, 2);
       return numeric(
-        T((x) => `NaCl zerfällt in zwei Ionen (i = 2, ideal). Wie groß ist π bei ${x(c, 3)} mol/L und 37 °C? (R = 0,0831 L·bar/(mol·K))`, (x) => `NaCl splits into two ions (i = 2, ideal). What is π at ${x(c, 3)} mol/L and 37 °C? (R = 0.0831 L·bar/(mol·K))`),
+        T((x) => `NaCl zerfällt in zwei Ionen (i = 2, ideal). Wie groß ist π bei ${x(c, 3)} mol/L und 37 °C? (R = 0,08314 L·bar/(mol·K))`, (x) => `NaCl splits into two ions (i = 2, ideal). What is π at ${x(c, 3)} mol/L and 37 °C? (R = 0.08314 L·bar/(mol·K))`),
         ans,
         0.1,
         'bar',
-        T((x) => `π = 2 · ${x(c, 3)} · 0,0831 · 310,15 bar ≈ ${x(ans, 2)} bar (ideal; wirklich etwas weniger).`, (x) => `π = 2 · ${x(c, 3)} · 0.0831 · 310.15 bar ≈ ${x(ans, 2)} bar (ideal; really a little less).`),
+        T((x) => `π = 2 · ${x(c, 3)} · 0,08314 · 310,15 bar ≈ ${x(ans, 2)} bar (ideal; wirklich etwas weniger).`, (x) => `π = 2 · ${x(c, 3)} · 0.08314 · 310.15 bar ≈ ${x(ans, 2)} bar (ideal; really a little less).`),
       );
     }
     case 10: {

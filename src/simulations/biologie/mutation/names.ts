@@ -9,12 +9,14 @@ export const EFFECT: Record<Effect, BiText> = {
   missense: L('Missense-Mutation', 'missense mutation'),
   nonsense: L('Nonsense-Mutation', 'nonsense mutation'),
   raster: L('Rastermutation', 'frameshift mutation'),
+  start: L('Verlust des Startcodons', 'loss of the start codon'),
 };
 export const EFFECT_WHY: Record<Effect, BiText> = {
   keine: L('Die neue Base ist dieselbe wie vorher.', 'The new base is the same as before.'),
   stumm: L('Das neue Codon steht für dieselbe Aminosäure. Das Protein bleibt gleich.', 'The new codon stands for the same amino acid. The protein stays the same.'),
   missense: L('Eine Aminosäure ist ausgetauscht. Die Folge kann klein oder groß sein.', 'One amino acid is replaced. The effect can be small or large.'),
   nonsense: L('Ein Stoppcodon ist entstanden. Die Kette bricht zu früh ab.', 'A stop codon has appeared. The chain ends too early.'),
+  start: L('Das Startcodon ATG ist zerstört. Im Modell entsteht kein Protein.', 'The start codon ATG is destroyed. In the model no protein is made.'),
   raster: L('Die Dreiergruppen sind verschoben. Dahinter ändern sich die Aminosäuren.', 'The groups of three are shifted. The amino acids behind change.'),
 };
 export const CHROM: Record<ChromType, { name: BiText; why: BiText; example: BiText; short: BiText }> = {

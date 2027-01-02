@@ -275,6 +275,8 @@ export default defineSimulation({
       ctx.set(isBuild() ? { qa: code, kn: path } : { bt: code, kn: path });
     }
     function buildTap(kind: string, a: string): boolean {
+      // Ein richtig gelöster Baum lässt sich ansehen, aber nicht mehr umbauen
+      if (isBuild() && qVerdict === 'ok' && ['cut', 'ask', 'less', 'more'].includes(kind)) return true;
       const { set, tree } = site();
       const path = cleanPath(tree, String(p.kn));
       const wishes = decodeWishes(String(p.gw), set);
@@ -318,7 +320,8 @@ export default defineSimulation({
       } else if (kind === 'rank') ctx.set({ fr: a });
       else if (kind === 'depth') ctx.set({ td: Number(a) });
       else if (id.startsWith('opt')) {
-        ctx.set({ qa: id.slice(3) });
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
         refresh();
         return;
       }

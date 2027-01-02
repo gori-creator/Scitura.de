@@ -326,7 +326,7 @@ const kindExpert = fact([
     o: [
       txt('0 und 5 hätten dann dieselbe Endziffer im Produkt.', '0 and 5 would then give the same last digit in the product.'),
       txt('Mit 2 rechnen Kassen zu langsam.', 'Tills calculate too slowly with 2.'),
-      txt('2 ist keine ungerade Ziffer.', '2 is not an odd digit.'),
+      txt('Die Summe würde dann zu groß.', 'The sum would then get too large.'),
       txt('Dann gäbe es zu viele Nummern.', 'Then there would be too many numbers.'),
     ],
     s: txt('2 · 0 = 0 und 2 · 5 = 10 enden beide auf 0. Den Fehler würde niemand bemerken.', '2 · 0 = 0 and 2 · 5 = 10 both end in 0. Nobody would notice the error.'),
@@ -334,7 +334,7 @@ const kindExpert = fact([
   {
     q: txt('Warum erkennt die ISBN-10 jeden Zahlendreher zweier Nachbarn?', 'Why does the ISBN-10 detect every swap of two neighbours?'),
     o: [
-      txt('Die Summe ändert sich um 1 bis 9 und das ist nie ein Vielfaches von 11.', 'The sum changes by 1 to 9 and that is never a multiple of 11.'),
+      txt('Die Summe ändert sich um 1 bis 10 und das ist nie ein Vielfaches von 11.', 'The sum changes by 1 to 10 and that is never a multiple of 11.'),
       txt('Sie hat zwei Prüfziffern.', 'It has two check digits.'),
       txt('Sie enthält keine doppelten Ziffern.', 'It contains no repeated digits.'),
       txt('Buchhandlungen prüfen von Hand.', 'Bookshops check by hand.'),

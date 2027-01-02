@@ -25,9 +25,9 @@ export const ORDERS: readonly { ask: Txt; hint: Txt; solution: Txt }[] = [
     solution: txt('=B2*C2+B3*C3+B4*C4', '=B2*C2+B3*C3+B4*C4'),
   },
   {
-    ask: txt('Kostet die Mappe mehr als 4? Dann „teuer“, sonst „gut“.', 'Does the folder cost more than 4? Then “dear”, otherwise “good”.'),
-    hint: txt('=WENN(Bedingung;"teuer";"gut")', '=IF(condition,"dear","good")'),
-    solution: txt('=WENN(B3>4;"teuer";"gut")', '=IF(B3>4,"dear","good")'),
+    ask: txt('Kostet die Mappe mehr als 4? Dann „teuer“, sonst „gut“.', 'Does the folder cost more than 4? Then “expensive”, otherwise “good”.'),
+    hint: txt('=WENN(Bedingung;"teuer";"gut")', '=IF(condition,"expensive","good")'),
+    solution: txt('=WENN(B3>4;"teuer";"gut")', '=IF(B3>4,"expensive","good")'),
   },
   {
     ask: txt('Wie hoch ist der Preis im Mittel, gerundet auf eine Stelle nach dem Komma?', 'What is the mean price, rounded to one decimal place?'),

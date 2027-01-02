@@ -3,7 +3,7 @@ import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { chip, heading, paragraph, text, type View } from './common';
 import { badColor, footer, mainColor, okColor, panel, titleRow, warmColor, type Message, type Tv } from './parts';
 import { drawShape, drawStack } from './shapes';
-import { MAX_SHAPES, minClicks, SHAPES, UNDO_JOBS, type UndoJob, type UndoState } from './stack';
+import { MAX_SHAPES, MAX_UNDO, minClicks, SHAPES, UNDO_JOBS, type UndoJob, type UndoState } from './stack';
 import { drawTile } from './tiles';
 
 export interface UndoView {
@@ -22,6 +22,7 @@ export function undoMessage(v: Tv, s: UndoView): Message {
     const best = minClicks(UNDO_JOBS[job].start, UNDO_JOBS[job].goal!);
     return { text: v.tr(s.clicks <= best ? 'uBest' : 'uSolved', { k: s.clicks, b: best }), tone: 'ok' };
   }
+  if (state.moves.length >= MAX_UNDO) return { text: v.tr('limit', { k: s.clicks }), tone: 'info' };
   if (!s.clicks) return { text: v.tr(`uAsk_${job}`), tone: 'info' };
   const last = state.moves.at(-1)!;
   if (last === 'u') return { text: v.tr('uUndo', { x: v.tr(`shape_${state.redo.at(-1)}`) }), tone: 'info' };

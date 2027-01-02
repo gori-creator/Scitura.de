@@ -7,7 +7,7 @@ In an **allergy** the immune system reacts to a substance that is actually harml
 
 This page deals with the **immediate type** of allergy: symptoms start soon after contact. Other forms, such as a contact allergy of the skin, work differently.
 
-How common? According to the Robert Koch Institute, 8.8 % of children and adolescents had hay fever within twelve months (KiGGS wave 2). Almost half of adults are sensitised to at least one airborne allergen (DEGS1). Sensitised does not mean ill.
+How common? According to the Robert Koch Institute, 8.8 % of children and adolescents had hay fever within twelve months (KiGGS wave 2). Almost half of adults are sensitised to at least one allergen, about a third to airborne allergens (DEGS1). Sensitised does not mean ill.
 
 ## First and later contact
 At the **first contact** nothing is felt. Immune cells take up proteins from the pollen. Plasma cells make matching antibodies of the class **IgE**. These sit down on **mast cells**. This is called **sensitisation**.

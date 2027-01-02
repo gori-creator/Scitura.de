@@ -54,7 +54,7 @@ else:
     print("sorry")
 ```
 
-First the [comparisons give truth values](?mode=bed&cs=bahn&vv=13%2C135), then they are combined. Precedence is `not` before `and` before `or`: in [`sunny or free and not rain`](?mode=bed&cs=rang&vv=1%2C0%2C1) first `not rain` is formed, then `free and …`, and `or` comes last.
+First the [comparisons give truth values](?mode=bed&cs=bahn&vv=13%2C135), then they are combined. Precedence is `not` before `and` before `or`: [`sunny or free and not rain`](?mode=bed&cs=rang&vv=1%2C0%2C1) is read as `sunny or (free and (not rain))`. Python still works from left to right: if `sunny` is true, the result is already fixed.
 
 **Short-circuit evaluation:** if the result is fixed after the left part, the right one is not evaluated. So [`n != 0 and total // n > 4`](?mode=bed&cs=kurz&vv=0%2C20) is safe even for `n = 0`. Swap the parts and the program stops with a division by zero.
 

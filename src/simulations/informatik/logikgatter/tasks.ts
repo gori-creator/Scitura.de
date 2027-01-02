@@ -120,6 +120,9 @@ export function trace(c: Circuit, inputs: readonly number[]): string {
     .join('; ');
 }
 
+/** Umformungen zu einem Satz: Schritte mit „=“ vorn setzen die Zeile davor fort. */
+const joinSteps = (steps: readonly string[]): string => steps.join('; ').replaceAll('; = ', ' = ');
+
 /** Tafel mit drei Eingängen, deren Vereinfachung wirklich kürzer ist. */
 function shrinkable(rand: () => number): (0 | 1)[] {
   for (;;) {
@@ -374,7 +377,7 @@ export function makeTask(n: number): GateTask {
         material: { type: 'formula', lines: [gateInfo(g.id).formula] },
         options: null,
         answer: k,
-        solution: T(`${g.steps.map((x) => x.de).join('; ')}. ${g.why.de} Das sind ${k} NAND.`, `${g.steps.map((x) => x.en).join('; ')}. ${g.why.en} That makes ${k} NAND.`),
+        solution: T(`${joinSteps(g.steps.map((x) => x.de))}. ${g.why.de} Das sind ${k} NAND.`, `${joinSteps(g.steps.map((x) => x.en))}. ${g.why.en} That makes ${k} NAND.`),
       };
     }
   }

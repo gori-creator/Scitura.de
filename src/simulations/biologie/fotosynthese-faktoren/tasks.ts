@@ -69,7 +69,7 @@ const WRONG: readonly Loc[] = [
   L('Pflanzen atmen nur nachts.', 'Plants respire only at night.'),
   L('Mehr Licht macht die Fotosynthese immer weiter schneller.', 'More light always makes photosynthesis faster and faster.'),
   L('Am Lichtkompensationspunkt gibt es keine Fotosynthese.', 'At the light compensation point there is no photosynthesis.'),
-  L('Eine Pflanze bekommt ihre Masse vor allem aus der Erde.', 'A plant gets most of its mass from the soil.'),
+  L('Eine Pflanze baut ihre Trockenmasse vor allem aus Erde auf.', 'A plant builds most of its dry mass from soil.'),
   L('Je heißer es ist, desto mehr Traubenzucker entsteht.', 'The hotter it is, the more glucose is made.'),
   L('Bei Licht steht die Zellatmung still.', 'In light, respiration stops.'),
   L('Zusätzliches CO₂ hilft immer gleich viel.', 'Additional CO₂ always helps equally.'),

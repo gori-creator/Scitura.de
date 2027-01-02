@@ -14,7 +14,7 @@ Nervenzellen geben Informationen als kurze elektrische Signale weiter. Der lange
 | Na⁺ | 145 | 12 |
 | Cl⁻ | 110 | 10 |
 
-In Ruhe sind vor allem **K⁺-Kanäle** offen. K⁺ wandert dem Konzentrationsgefälle nach außen. Innen bleibt ein Überschuss an negativer Ladung, der K⁺ zurückzieht. Wo sich beides die Waage hält, liegt das Gleichgewichtspotenzial für K⁺, etwa −89 mV. Weil auch etwas Na⁺ einsickert und die Membran Cl⁻ durchlässt, stellt sich ein **Ruhepotenzial** von etwa −70 mV ein: innen negativ gegen außen.
+In Ruhe sind vor allem **K⁺-Kanäle** offen. K⁺ wandert mit dem Konzentrationsgefälle nach außen. Innen bleibt ein Überschuss an negativer Ladung, der K⁺ zurückzieht. Wo sich beides die Waage hält, liegt das Gleichgewichtspotenzial für K⁺, etwa −89 mV. Weil auch etwas Na⁺ einsickert und die Membran Cl⁻ durchlässt, stellt sich ein **Ruhepotenzial** von etwa −70 mV ein: innen negativ gegen außen.
 
 Die **Na⁺-K⁺-Pumpe** befördert je Runde 3 Na⁺ nach außen und 2 K⁺ nach innen und braucht dafür ATP. Sie hält die Konzentrationsunterschiede aufrecht.
 

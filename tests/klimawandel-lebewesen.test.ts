@@ -83,3 +83,9 @@ describe('klimawandel-lebewesen: Aufgaben', () => {
     }
   });
 });
+
+it('Aufgabe „Später Frost“: Jahr 41 blüht am 22. April statt am 6. Mai, Frost nur mit Erwärmung', () => {
+  const day = (d: number) => new Date(Date.UTC(2023, 0, Math.round(d))).toISOString().slice(5, 10);
+  expect([day(year(41, 1.5).bloom), day(year(41, 0).bloom)]).toEqual(['04-22', '05-06']);
+  expect([year(41, 1.5).hit, year(41, 0).hit]).toEqual([true, false]);
+});

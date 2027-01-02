@@ -228,7 +228,7 @@ Prüfen und Verkleinern sind getrennte Schritte. Zwei Threads können beide `fre
 
 <details><summary>Lösung anzeigen</summary>
 
-Höchstens 3 essen gleichzeitig (6 Gabeln, je 2). Dürfen höchstens 5 Gabeln nehmen, bleibt immer eine Gabel für jemanden übrig, der die zweite braucht.
+Höchstens 3 essen gleichzeitig (6 Gabeln, je 2). Dürfen höchstens 5 Personen gleichzeitig Gabeln nehmen, bleibt immer eine Gabel für jemanden übrig, der die zweite braucht.
 
 </details>
 

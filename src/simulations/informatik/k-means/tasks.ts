@@ -93,12 +93,12 @@ function twoGroups(rand: Rand, size: number): { points: number[][]; centers: num
   }
 }
 
-/** Drei oder vier Punkte, deren Mittelwerte höchstens zwei Nachkommastellen haben. */
-function meanPoints(rand: Rand): number[][] {
+/** Drei oder vier Punkte, deren Mittelwerte höchstens zwei Nachkommastellen haben (`whole`: ganze Zahlen). */
+function meanPoints(rand: Rand, whole = false): number[][] {
   const m = rand() < 0.5 ? 3 : 4;
   for (;;) {
     const list = Array.from({ length: m }, () => [int(rand, 1, 9), int(rand, 1, 9)]);
-    const fine = [0, 1].every((d) => m === 4 || list.reduce((s, p) => s + p[d]!, 0) % 3 === 0);
+    const fine = [0, 1].every((d) => (m === 4 && !whole) || list.reduce((s, p) => s + p[d]!, 0) % m === 0);
     if (fine) return list;
   }
 }
@@ -276,8 +276,8 @@ function body(kind: number, rand: Rand, round: number): Body {
       }
     }
     case 7: {
-      const points = meanPoints(rand);
-      const c = means(points, points.map(() => 0), [[0, 0]]).centers[0]!.map((x) => Math.round(x));
+      const points = meanPoints(rand, true);
+      const c = means(points, points.map(() => 0), [[0, 0]]).centers[0]!;
       const terms = points.map((p) => dist2(p, c));
       const total = sse(points, [c], points.map(() => 0));
       return {

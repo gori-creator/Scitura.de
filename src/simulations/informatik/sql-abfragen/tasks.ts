@@ -75,7 +75,7 @@ const TERMS: Fact[] = [
     txt('Was ist „gehege_id“ in der Tabelle „tier“?', 'What is “enclosure_id” in the table “animal”?'),
     txt('Ein Fremdschlüssel: Er verweist auf ein Gehege.', 'A foreign key: it points to an enclosure.'),
     [txt('Der Primärschlüssel der Tiere', 'The primary key of the animals'), txt('Die Zahl der Gehege', 'The number of enclosures')],
-    txt('Die Zahl steht auch in „gehege“ in der Spalte „id“. So gehört jedes Tier zu einem Gehege.', 'The number also appears in “enclosure” in the column “id”. This links each animal to an enclosure.'),
+    txt('Die Zahl steht auch in „gehege“ in der Spalte „id“. So findet man zu einem Tier sein Gehege.', 'The number also appears in “enclosure” in the column “id”. This is how you find the enclosure of an animal.'),
     'zoo',
     [0, 1],
   ),

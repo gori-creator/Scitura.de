@@ -42,7 +42,7 @@ Check: 4 H and 2 O on the left, 4 H and 2 O on the right. A coefficient of 1 is 
 How to proceed:
 
 1. Write the **word equation**.
-2. Insert the **formulas**. Elemental gases are written as molecules (H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂), metals and carbon just with the symbol (Fe, Mg, C). In salts the ion charges cancel (Al³⁺ and O²⁻ give Al₂O₃).
+2. Insert the **formulas**. Elemental gases and the halogens are written as molecules (H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂), metals and carbon just with the symbol (Fe, Mg, C). In salts the ion charges cancel (Al³⁺ and O²⁻ give Al₂O₃).
 3. **Count atoms** – element by element, left and right.
 4. **Balance** with coefficients. Start with an element that occurs in only one substance on each side; oxygen and hydrogen often come last. The **lowest common multiple** (lcm) of the atom numbers helps. If a number does not fit, **make it even**: double a coefficient.
 5. **Check** and finally **reduce to the smallest whole numbers**.

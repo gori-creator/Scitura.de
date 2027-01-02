@@ -103,7 +103,7 @@ export default defineSimulation({
       type: 'choice',
       label: L('Beobachter', 'Observer'),
       options: [
-        { value: 'wlan', label: L('WLAN', 'WLAN') },
+        { value: 'wlan', label: L('WLAN', 'Wi-Fi') },
         { value: 'isp', label: L('Anbieter', 'Provider') },
         { value: 'server', label: L('Server', 'Server') },
       ],

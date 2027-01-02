@@ -94,7 +94,7 @@ export function drawPyramid(v: PanelView, r: Rect, s: PyramidState): void {
     }
   });
   if (needLoupe) {
-    const small = rel.map((x, i) => ({ x, i })).filter((o) => o.x * area.w < 30);
+    const small = rel.map((x, i) => ({ x, i })).filter((o) => o.x * area.w < 30 && o.x <= 0.1);
     const q: Rect = { x: area.x, y: base + 4, w: area.w, h: loupeH };
     const f = loupeFactor(Math.max(...small.map((o) => o.x)), area.w, q.w * 0.8);
     roundRect(g, q.x, q.y, q.w, q.h - 4, 10);

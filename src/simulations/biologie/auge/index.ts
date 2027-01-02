@@ -365,7 +365,7 @@ export default defineSimulation({
             advanced: task.level === 'erhoeht',
             question: task.question[lang],
             choices: task.choices?.map((c) => c[lang]) ?? null,
-            unit: task.unit,
+            unit: task.unit === 'dpt' ? tr('dpt') : task.unit,
             answer: p.antwort,
             badInput,
             verdict,

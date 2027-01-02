@@ -59,6 +59,7 @@ Welche Behandlung passt, entscheidet das Behandlungsteam mit der betroffenen Per
 - Zellen und Gewebe sind schematisch und nicht maßstäblich gezeichnet.
 - Zahl und Reihenfolge der Veränderungen unterscheiden sich zwischen Krebsarten. Die Stufen im Gewebe sind ein Beispiel für ein Deckgewebe.
 - Neben p53 gibt es weitere Kontrollen. Auch eine Zelle ohne p53 kann später noch aufgehalten werden.
+- Im Modell tragen beide Tochterzellen den nicht reparierten Fehler. In echten Zellen betrifft er oft nur eine von beiden.
 - Die Behandlungen sind stark vereinfacht und werden oft kombiniert.
 
 ## Ausprobieren

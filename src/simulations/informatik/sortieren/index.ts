@@ -555,8 +555,10 @@ export default defineSimulation({
     }
 
     function tap(id: string): void {
-      if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
-      else if (id === 'swap') selfSwap();
+      if (id.startsWith('opt')) {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
+      } else if (id === 'swap') selfSwap();
       else if (id.startsWith('main-')) {
         const a = id.slice(5);
         if (isFive(a)) ctx.set({ av: a });
@@ -590,8 +592,9 @@ export default defineSimulation({
 
     function runCheck(): void {
       const res = checkTask(task, p.qa);
+      const done = qVerdict === 'ok';
       qVerdict = res;
-      if (res === 'invalid') return;
+      if (res === 'invalid' || done) return;
       qTries++;
       if (qTries === 1) score.total++;
       if (res === 'ok') {

@@ -9666,3 +9666,16 @@ Steckbrief: `docs/biologie/steckbriefe/sucht.md`. Drei Lieferfotos aus `incoming
 | `sucht` | `cup` | `src/assets/sims/sucht/kaffeetasse.webp` | 384 × 384 | Auslöser-Schleife (Gewohnheit Erwachsener); Kopie aus `src/assets/sims/chiralitaet/kaffeetasse.webp`, Prompt dort | gezeichnete Tasse |
 | `sucht` | `src/assets/vorschau/sucht.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-G |
 
+## Biologie: Klonen und Fortpflanzung im Labor (`klonen`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Bilder aus Paket P58/P59. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 258.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `klonen` | `erdbeer-auslaeufer` | `src/assets/sims/klonen/erdbeer-auslaeufer.webp` (aus `incoming/klonen`) | 512 × 384 | Pflanzen, Üben | gezeichnete Form oder Name |
+| `klonen` | `gewebekultur` | `src/assets/sims/klonen/gewebekultur.webp` (aus `incoming/klonen`) | 384 × 512 | Pflanzen, Üben | gezeichnete Form oder Name |
+| `klonen` | `kartoffel-keime` | `src/assets/sims/klonen/kartoffel-keime.webp` (aus `incoming/klonen`) | 384 × 384 | Pflanzen, Üben | gezeichnete Form oder Name |
+| `klonen` | `kartoffel` | `src/assets/sims/klonen/kartoffel.webp` (aus `naehrstoffe`) | 384 × 384 | Üben | gezeichnete Form oder Name |
+| `klonen` | `schaf-schwarzkopf` | `src/assets/sims/klonen/schaf-schwarzkopf.webp` (aus `incoming/klonen`) | 512 × 448 | Klonschaf, Üben | gezeichnete Form oder Name |
+| `klonen` | `schaf-weiss` | `src/assets/sims/klonen/schaf-weiss.webp` (aus `incoming/klonen`) | 512 × 448 | Klonschaf, Vergleich, Üben | gezeichnete Form oder Name |
+| `klonen` | `zellkerntransfer` | `src/assets/sims/klonen/zellkerntransfer.webp` (aus `incoming/klonen`) | 512 × 384 | Üben | gezeichnete Form oder Name |

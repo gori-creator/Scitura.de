@@ -73,7 +73,7 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
           ? L('Zwei Eltern ohne Merkmal haben ein betroffenes Kind (rezessiv). Eine betroffene Tochter mit nicht betroffenem Vater schließt X-chromosomal aus.', 'Two unaffected parents have an affected child (recessive). An affected daughter with an unaffected father rules out X-linked.')
           : p.mode === 'ad'
             ? L('Zwei betroffene Eltern haben ein Kind ohne Merkmal (dominant). Eine nicht betroffene Tochter eines betroffenen Vaters schließt X-chromosomal aus.', 'Two affected parents have a child without the trait (dominant). An unaffected daughter of an affected father rules out X-linked.')
-            : L('Nur Söhne der eingeheirateten, nicht betroffenen Linie werden betroffen: Die Mutter gibt Xᵃ weiter. Dominant und autosomal-rezessiv passen mit dieser Angabe nicht.', 'Only sons in the line with an unaffected married-in father are affected: the mother passes on Xᵃ. With this information neither dominant nor autosomal recessive fits.'),
+            : L('Person 6 ist betroffen, der eingeheiratete Vater trägt das Allel nicht: Die Mutter gibt Xᵃ weiter. Dominant und autosomal-rezessiv passen mit dieser Angabe nicht.', 'Person 6 is affected and the married-in father does not carry the allele: the mother passes on Xᵃ. With this information neither dominant nor autosomal recessive fits.'),
         { puzzle: PUZZLES.indexOf(p), rare: rare ? 1 : 0 },
         { ped: p.ped },
       );
