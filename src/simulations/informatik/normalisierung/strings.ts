@@ -20,7 +20,7 @@ export const STRINGS = {
     aJob: 'Auftrag',
     aTap: 'Tippe jede Zeile an, in der dafür etwas geändert werden muss.',
     aWrong: 'Zeile {n} gehört nicht dazu: Dort ist {of} nicht {v}.',
-    aOpen: 'Noch {k|steht|stehen} in {k} {k|Zeile|Zeilen} der alte Wert bei {c}. Die Daten widersprechen sich.',
+    aOpen: 'Noch steht in {k} {k|Zeile|Zeilen} der alte Wert bei {c}. Die Daten widersprechen sich.',
     aDoneOne: 'Geschafft, aber {k} Zeilen für eine einzige Änderung. Eine vergessen, und die Daten widersprechen sich.',
     aDoneSplit: 'Eine einzige Zeile in {t} genügt. Ein Widerspruch ist nicht möglich.',
     iAsk: 'Lässt sich das eintragen? Überlege, dann tippe auf „Ausführen“.',

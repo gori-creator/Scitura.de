@@ -326,7 +326,7 @@ const kindExpert = fact([
     o: [
       txt('0 und 5 hätten dann dieselbe Endziffer im Produkt.', '0 and 5 would then give the same last digit in the product.'),
       txt('Mit 2 rechnen Kassen zu langsam.', 'Tills calculate too slowly with 2.'),
-      txt('2 ist keine ungerade Ziffer.', '2 is not an odd digit.'),
+      txt('Die Summe würde dann zu groß.', 'The sum would then get too large.'),
       txt('Dann gäbe es zu viele Nummern.', 'Then there would be too many numbers.'),
     ],
     s: txt('2 · 0 = 0 und 2 · 5 = 10 enden beide auf 0. Den Fehler würde niemand bemerken.', '2 · 0 = 0 and 2 · 5 = 10 both end in 0. Nobody would notice the error.'),
