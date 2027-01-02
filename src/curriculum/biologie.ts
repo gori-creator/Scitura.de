@@ -424,6 +424,22 @@ export const biologie: Subject = {
               ['protein synthesis', 'transcription', 'translation', 'mRNA', 'tRNA', 'ribosome', 'codon', 'anticodon', 'codon wheel', 'genetic code', 'mutation', 'frameshift', 'sickle cell', 'splicing', 'intron', 'exon', 'template strand', 'RNA polymerase'],
             ),
           },
+          // Nr. 42
+          {
+            id: 'mutation',
+            status: 'ready',
+            slug: L('mutationen', 'mutations'),
+            title: L('Mutationen und ihre Folgen', 'Mutations and their effects'),
+            summary: L(
+              'Ändere eine Base, brich ein Chromosom und zähle Chromosomensätze. Mit UV-Schäden und Reparatur, Mutation oder Modifikation und Sichelzellen und Malaria. Mit Aufgaben.',
+              'Change one base, break a chromosome and count sets of chromosomes. Plus UV damage and repair, mutation or modification, sickle cells and malaria. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Mutation', 'Genmutation', 'Punktmutation', 'Chromosomenmutation', 'Genommutation', 'Polyploidie', 'Modifikation', 'UV-Strahlung', 'DNA-Reparatur', 'Thymindimer', 'Lichtschutzfaktor', 'Sichelzellanämie', 'Malaria', 'Rastermutation', 'Missense', 'Nonsense', 'stille Mutation'],
+              ['mutation', 'gene mutation', 'point mutation', 'chromosome mutation', 'genome mutation', 'polyploidy', 'modification', 'UV light', 'DNA repair', 'thymine dimer', 'sun protection factor', 'sickle cell disease', 'malaria', 'frameshift', 'missense', 'nonsense', 'silent mutation'],
+            ),
+          },
         ]),
         topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
           // Nr. 24
@@ -710,6 +726,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Ökologie', 'Umweltfaktoren', 'abiotisch', 'biotisch', 'Toleranzkurve', 'Optimum', 'Pessimum', 'Vorzugsbereich', 'Temperaturorgel', 'Konkurrenz', 'Konkurrenzausschluss', 'Konkurrenzvermeidung', 'ökologische Nische', 'physiologische Potenz', 'ökologische Potenz', 'Lotka-Volterra', 'Pantoffeltierchen', 'Hohenheimer Versuch', 'Ökogramm', 'gleichwarm', 'wechselwarm'],
               ['ecology', 'environmental factors', 'abiotic', 'biotic', 'tolerance curve', 'optimum', 'pessimum', 'preferred range', 'temperature gradient trough', 'competition', 'competitive exclusion', 'competition avoidance', 'ecological niche', 'physiological potential', 'ecological potential', 'Lotka-Volterra', 'paramecium', 'water table experiment', 'ecogram', 'warm-blooded', 'cold-blooded'],
+            ),
+          },
+          // Nr. 51
+          {
+            id: 'klimawandel-lebewesen',
+            status: 'ready',
+            slug: L('lebewesen-im-klimawandel', 'life-and-climate-change'),
+            title: L('Lebewesen im Klimawandel', 'Living things in climate change'),
+            summary: L(
+              'Verschiebe Raupen und Küken im Frühling, lass Apfelbäume früher blühen, folge dem Schneehuhn auf den Berg, erwärme ein Korallenriff und zähle die Generationen des Borkenkäfers. Mit belegten Zahlen und Aufgaben.',
+              'Shift caterpillars and chicks in spring, let apple trees bloom earlier, follow the ptarmigan up the mountain, warm a coral reef and count the generations of the bark beetle. With sourced figures and tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Klimawandel', 'Erwärmung', 'Phänologie', 'Apfelblüte', 'Spätfrost', 'Trauerschnäpper', 'Zugvögel', 'Raupen', 'Nahrungsnetz', 'zeitliche Entkopplung', 'Alpenschneehuhn', 'Höhenstufen', 'Verbreitungsgebiet', 'Korallenbleiche', 'Korallenriff', 'Gradwochen', 'Symbiose', 'Borkenkäfer', 'Buchdrucker', 'Fichte', 'Trockenheit', 'Waldsterben', 'Artensterben', 'Biodiversität'],
+              ['climate change', 'warming', 'phenology', 'apple blossom', 'late frost', 'pied flycatcher', 'migratory birds', 'caterpillars', 'food web', 'phenological mismatch', 'rock ptarmigan', 'altitudinal zones', 'range shift', 'coral bleaching', 'coral reef', 'degree heating weeks', 'symbiosis', 'bark beetle', 'spruce', 'drought', 'forest dieback', 'extinction', 'biodiversity'],
             ),
           },
         ]),

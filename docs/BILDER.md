@@ -9188,6 +9188,24 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Boh
 | `kennzeichen-lebendiges` | `pilze` | `src/assets/sims/kennzeichen-lebendiges/pilze.webp` (aus `biodiversitaet/pilze.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
 | `kennzeichen-lebendiges` | `schneckenhaus` | `src/assets/sims/kennzeichen-lebendiges/schneckenhaus.webp` (aus `goldener-schnitt/schneckenhaus.webp`) | 512 × 384 | Lebt das?, Aufgaben | Name als Text |
 
+## Biologie: Mutationen und ihre Folgen (`mutation`, 02.01.2027)
+
+Neue Fotos aus P54 (Abschnitt P54-A) und P55 (Abschnitte P55-B und P55-C), Prompts in `docs/bilder-pakete/`; die übrigen sind Kopien. Chromosomen, DNA, Kaninchen, Arm, Hortensie und Landschaft sind gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `mutation` | `gartenerdbeere` | `src/assets/sims/mutation/gartenerdbeere.webp` (Prompt: Paket P55-C) | 384 × 384 | Ganze Sätze, Üben | gezeichnete Erdbeere |
+| `mutation` | `walderdbeere` | `src/assets/sims/mutation/walderdbeere.webp` (Prompt: Paket P55-B) | 384 × 384 | Ganze Sätze, Üben | gezeichnete Erdbeere |
+| `mutation` | `kulturbanane` | `src/assets/sims/mutation/kulturbanane.webp` (Prompt: Paket P55-B) | 384 × 384 | Ganze Sätze, Üben | gezeichnete Banane ohne Samen |
+| `mutation` | `wildbanane` | `src/assets/sims/mutation/wildbanane.webp` (Prompt: Paket P55-B) | 384 × 384 | Ganze Sätze, Üben | gezeichnete Banane mit Samen |
+| `mutation` | `loewenzahn-tal` | `src/assets/sims/mutation/loewenzahn-tal.webp` (Prompt: Paket P55-C) | 384 × 384 | Mutation oder Modifikation | gezeichneter Löwenzahn |
+| `mutation` | `loewenzahn-berg` | `src/assets/sims/mutation/loewenzahn-berg.webp` (Prompt: Paket P55-C) | 384 × 384 | Mutation oder Modifikation | gezeichneter flacher Löwenzahn |
+| `mutation` | `tagpfauenauge` | `src/assets/sims/mutation/tagpfauenauge.webp` (Prompt: Paket P54-A) | 384 × 384 | Üben (Zufall, Kontrollversuch) | gezeichneter Falter |
+| `mutation` | `erythrozyt-rund` | `src/assets/sims/mutation/erythrozyt-rund.webp` (aus `proteinbiosynthese/erythrozyt-rund.webp`) | 384 × 384 | Sichelzellen, Üben | gezeichnete Zelle |
+| `mutation` | `erythrozyt-sichel` | `src/assets/sims/mutation/erythrozyt-sichel.webp` (aus `proteinbiosynthese/erythrozyt-sichel.webp`) | 384 × 384 | Sichelzellen, Üben | gezeichnete Sichelzelle |
+| `mutation` | `sonnencreme` | `src/assets/sims/mutation/sonnencreme.webp` (aus `em-spektrum/sonnencreme.webp`) | 270 × 556 | UV mit Lichtschutz, Üben | gezeichnete Tube |
+| `mutation` | `hantel` | `src/assets/sims/mutation/hantel.webp` (aus `bewegung/hantel.webp`) | 512 × 384 | Muskeln | gezeichnete Hantel |
+| `mutation` | `src/assets/vorschau/mutation.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-C |
 ## Biologie: Insekten (`insekten`, 01.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Vierzehn Fotos aus den Lieferungen P54 und P55 (`incoming/insekten/`), Prompts dazu in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 234.
@@ -9236,3 +9254,19 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos
 | `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
 | `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |
 | `wirbellose` | `src/assets/vorschau/wirbellose.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-A |
+
+## Biologie: Lebewesen im Klimawandel (`klimawandel-lebewesen`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 237.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `klimawandel-lebewesen` | `alpenschneehuhn` | `src/assets/sims/klimawandel-lebewesen/alpenschneehuhn.webp` (aus `incoming/klimawandel-lebewesen/alpenschneehuhn.webp`) | 384 × 384 | Am Berg, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `apfelbluete` | `src/assets/sims/klimawandel-lebewesen/apfelbluete.webp` (aus `incoming/klimawandel-lebewesen/apfelbluete.webp`) | 384 × 384 | Apfelblüte, Arten, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `borkenkaefer` | `src/assets/sims/klimawandel-lebewesen/borkenkaefer.webp` (aus `incoming/klimawandel-lebewesen/borkenkaefer.webp`) | 384 × 384 | Borkenkäfer, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `fichten-tot` | `src/assets/sims/klimawandel-lebewesen/fichten-tot.webp` (aus `incoming/klimawandel-lebewesen/fichten-tot.webp`) | 512 × 384 | Borkenkäfer, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `honigbiene` | `src/assets/sims/klimawandel-lebewesen/honigbiene.webp` (aus `src/assets/sims/bestimmen/honigbiene.webp`) | 768 × 512 | Arten, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `korallen-gebleicht` | `src/assets/sims/klimawandel-lebewesen/korallen-gebleicht.webp` (aus `incoming/klimawandel-lebewesen/korallen-gebleicht.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `korallen-gesund` | `src/assets/sims/klimawandel-lebewesen/korallen-gesund.webp` (aus `incoming/klimawandel-lebewesen/korallen-gesund.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
