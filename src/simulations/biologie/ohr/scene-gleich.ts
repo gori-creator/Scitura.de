@@ -104,7 +104,7 @@ function ring(v: PanelView, r: Rect, s: GleichState): void {
     g.lineTo(ex - Math.cos(0.4) * 6, ey - Math.sin(0.4) * 6);
     g.fill();
   }
-  label(v, T(v, 'Kopf dreht', 'head turns'), cx, cy - 7, { size: 12.5, align: 'center', weight: 700 });
+  label(v, T(v, 'Kopf dreht', 'head turns'), cx, cy - 7, { size: fit(v, T(v, 'Kopf dreht', 'head turns'), 12.5, R * 0.72, 700), align: 'center', weight: 700 });
   label(v, headSpeed(s.t) > 0.05 ? T(v, 'ja', 'yes') : T(v, 'nein', 'no'), cx, cy + 10, { size: 12.5, align: 'center' });
   const yb = base + W * 0.36 + 16;
   if (yb < r.y + r.h - 4) label(v, T(v, 'Gallertkuppel auf Haarzellen', 'jelly cupula on hair cells'), cx, yb, { size: fit(v, T(v, 'Gallertkuppel auf Haarzellen', 'jelly cupula on hair cells'), 12, r.w - 8), align: 'center', color: v.th.muted });
