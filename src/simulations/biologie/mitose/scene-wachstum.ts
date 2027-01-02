@@ -48,7 +48,7 @@ function heap(v: BioView, cx: number, cy: number, R: number, n: number): void {
 function growth(v: BioView, r: Rect, s: GrowthState): void {
   const accent = v.th.series[0]!;
   card(v, r, accent);
-  const top = cardTitle(v, r, T(v, `Nach ${s.g} Teilungsrunden`, `After ${s.g} rounds of division`), accent);
+  const top = cardTitle(v, r, T(v, `Nach ${s.g} ${s.g === 1 ? 'Teilungsrunde' : 'Teilungsrunden'}`, `After ${s.g} ${s.g === 1 ? 'round' : 'rounds'} of division`), accent);
   const n = cellsAfter(s.g);
   const h = r.y + r.h - top - 10;
   const wide = r.w > r.h * 1.25;
