@@ -288,6 +288,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "M.2",
               title: L("Marine Ökosysteme", "Marine ecosystems"),
               summary: L("Vielfalt und Vernetzung mariner Lebensräume an Beispielen.", "Diversity and complexity of marine habitats, using examples."),
+              simulations: ["gewaesser"],
             },
             {
               code: "M.3",
