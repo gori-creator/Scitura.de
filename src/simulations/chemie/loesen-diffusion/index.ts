@@ -975,7 +975,7 @@ export default defineSimulation({
         g.lineWidth = 2;
         g.stroke();
         if (p.m > yMax) label('↑', px, Y(yMax) + 14, { color: t.text, size: 14, weight: 800 });
-        const lab1 = st.saturated ? tx('gesättigt + Bodensatz', 'saturated + solid left') : tx('ungesättigt', 'unsaturated');
+        const lab1 = !st.saturated ? tx('ungesättigt', 'unsaturated') : st.residue < 0.05 ? tx('gerade gesättigt', 'just saturated') : tx('gesättigt + Bodensatz', 'saturated + solid left');
         const right = px < x0 + w * 0.6;
         // Plakette, weil hier oft eine andere Löslichkeitskurve durchläuft
         g.font = `700 11.5px ${t.font}`;
@@ -1062,7 +1062,9 @@ export default defineSimulation({
       w.line(`${tx('Massenanteil', 'Mass fraction')} w = ${n1(st.w * 100, 1)} %`, t.text, 500, 12);
       w.y += 4;
       w.line(
-        st.saturated
+        st.saturated && st.residue < 0.05
+          ? tx('Die Lösung ist gerade gesättigt: Alles ist gelöst, mehr löst sich bei dieser Temperatur nicht.', 'The solution is just saturated: everything has dissolved, but no more dissolves at this temperature.')
+          : st.saturated
           ? tx(
               'Die Lösung ist gesättigt: Mehr löst sich bei dieser Temperatur nicht. Der Rest bleibt als Bodensatz liegen.',
               'The solution is saturated: no more dissolves at this temperature. The rest stays at the bottom.',
@@ -1084,7 +1086,7 @@ export default defineSimulation({
         11.5,
       );
       w.line(
-        tx('Calciumhydroxid (Kalk) ist kaum löslich – und warm sogar noch weniger.', 'Calcium hydroxide (lime) is hardly soluble – and even less when warm.'),
+        tx('Calciumhydroxid (Löschkalk) ist kaum löslich – und warm sogar noch weniger.', 'Calcium hydroxide (slaked lime) is hardly soluble – and even less when warm.'),
         t.muted,
         500,
         11,

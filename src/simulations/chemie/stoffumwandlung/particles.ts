@@ -349,7 +349,7 @@ export function particleSentence(v: View, id: ProcId): string {
   const kind = PROC[id].kind;
   const de =
     kind === 'neu'
-      ? 'Die Teilchen der Ausgangsstoffe verschwinden, Teilchen neuer Stoffe entstehen.'
+      ? 'Die Teilchen der Ausgangsstoffe werden umgebaut, Teilchen neuer Stoffe entstehen.'
       : id === 'salz'
         ? 'Dieselben Salzteilchen verteilen sich zwischen den Wasserteilchen.'
         : id === 'mischen'
@@ -357,7 +357,7 @@ export function particleSentence(v: View, id: ProcId): string {
           : 'Dieselben Teilchen, nur anders angeordnet.';
   const en =
     kind === 'neu'
-      ? 'The particles of the starting substances disappear; particles of new substances form.'
+      ? 'The particles of the starting substances are rebuilt; particles of new substances form.'
       : id === 'salz'
         ? 'The same salt particles spread out between the water particles.'
         : id === 'mischen'

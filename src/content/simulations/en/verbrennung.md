@@ -4,7 +4,7 @@ description: Combustion and oxidation interactive – a candle under a glass, a 
 
 ## What is it about?
 
-If you put a glass over a burning candle, the flame gets smaller and goes out after a few seconds. Yet the glass still contains almost as much oxygen as before: the share has only fallen from 21 % to about 16 %. Below that, there is not enough oxygen to keep the flame going.
+If you put a glass over a burning candle, the flame gets smaller and goes out after a few seconds. Yet the glass still contains a lot of oxygen: the share has only fallen from 21 % to about 16 %. Below that, there is not enough oxygen to keep the flame going.
 
 **Combustion** is a chemical reaction of a substance with **oxygen** in which heat and usually light are released. The products are called **oxides**. In general, any reaction with oxygen is called an **oxidation**; the slow rusting of iron is one too.
 

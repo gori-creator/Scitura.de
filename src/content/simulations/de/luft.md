@@ -31,7 +31,7 @@ Wichtig: Ein erlöschender Span zeigt nur, dass (fast) kein Sauerstoff da ist. O
 
 ### Kohlenstoffdioxid nachweisen: die Kalkwasserprobe
 
-Kalkwasser ist eine klare Lösung von Kalk (Calciumhydroxid) in Wasser. Leitet man Kohlenstoffdioxid hinein, wird es **milchig-trüb**. Kohlenstoffdioxid bildet mit dem gelösten Kalk winzige Kalk-Körnchen, die im Wasser schweben. Das ist der Nachweis für Kohlenstoffdioxid.
+Kalkwasser ist eine klare Lösung von gelöschtem Kalk (Calciumhydroxid) in Wasser. Leitet man Kohlenstoffdioxid hinein, wird es **milchig-trüb**. Kohlenstoffdioxid bildet mit dem gelösten Kalk winzige Kalk-Körnchen, die im Wasser schweben. Das ist der Nachweis für Kohlenstoffdioxid.
 
 Als Wortgleichung: Kalkwasser + Kohlenstoffdioxid → Kalk + Wasser.
 
