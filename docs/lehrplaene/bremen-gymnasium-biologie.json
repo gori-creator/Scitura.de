@@ -98,7 +98,8 @@
                 "en": "Explaining and modelling how the locomotor system works together."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "skelett"
               ]
             },
             {

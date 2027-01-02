@@ -86,7 +86,8 @@
                 "en": "Skeleton, bones, joints and muscles; looking after the locomotor system."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "skelett"
               ]
             },
             {

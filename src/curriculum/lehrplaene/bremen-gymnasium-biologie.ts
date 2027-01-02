@@ -55,7 +55,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1",
               title: L("Knochen, Gelenke und Muskeln", "Bones, joints and muscles"),
               summary: L("Zusammenspiel des Bewegungsapparats erklären und modellieren.", "Explaining and modelling how the locomotor system works together."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "skelett"],
             },
             {
               code: "2.1.2",

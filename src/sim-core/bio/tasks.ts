@@ -115,7 +115,7 @@ export const QUIZ_HINT = L('Tippe eine Antwort an oder gib die Zahl ein, dann ‚Ä
 const QUIZ_TEXTS = {
   qOk: ['Richtig!', 'Correct!'],
   qNo: ['Noch nicht.', 'Not yet.'],
-  qBad: ['Bitte eine Zahl eingeben.', 'Please enter a number.'],
+  qBad: ['Bitte erst eine Antwort w√§hlen oder eine Zahl eingeben.', 'Please choose an answer or enter a number first.'],
   qScore: ['{r} von {n} richtig', '{r} of {n} correct'],
 } as const;
 

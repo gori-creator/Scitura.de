@@ -9655,3 +9655,16 @@ Steckbrief: `docs/biologie/steckbriefe/sucht.md`. Drei Lieferfotos aus `incoming
 | `sucht` | `cup` | `src/assets/sims/sucht/kaffeetasse.webp` | 384 × 384 | Auslöser-Schleife (Gewohnheit Erwachsener); Kopie aus `src/assets/sims/chiralitaet/kaffeetasse.webp`, Prompt dort | gezeichnete Tasse |
 | `sucht` | `src/assets/vorschau/sucht.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-G |
 
+## Biologie: Skelett und Haltung (`skelett`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung.  Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 259.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `skelett` | `katzenskelett` | `src/assets/sims/skelett/katzenskelett.webp` (Prompt: Paket P62) | 512 × 384 | Tierskelette, Aufgaben | Nummern und Namen als Text |
+| `skelett` | `knochen-laengsschnitt` | `src/assets/sims/skelett/knochen-laengsschnitt.webp` (Prompt: Paket P62) | 512 × 384 | Im Knochen (Schema), Aufgaben | Nummern und Namen als Text |
+| `skelett` | `roentgenbild-hand` | `src/assets/sims/skelett/roentgenbild-hand.webp` (aus `roentgen`) | 512 × 384 | Knochen finden, Aufgaben | Nummern und Namen als Text |
+| `skelett` | `rucksack` | `src/assets/sims/skelett/rucksack.webp` (aus `handlungsreisender`) | 384 × 384 | Heben und Tragen, Aufgaben | Nummern und Namen als Text |
+| `skelett` | `skelettmodell` | `src/assets/sims/skelett/skelettmodell.webp` (Prompt: Paket P62) | 384 × 640 | Knochen finden, Tierskelette, Aufgaben | Nummern und Namen als Text |
+| `skelett` | `vogelskelett` | `src/assets/sims/skelett/vogelskelett.webp` (Prompt: Paket P62) | 384 × 512 | Tierskelette, Aufgaben | Nummern und Namen als Text |
+| `skelett` | `wirbelsaeule` | `src/assets/sims/skelett/wirbelsaeule.webp` (Prompt: Paket P62) | 384 × 640 | Federn, Aufgaben | Nummern und Namen als Text |

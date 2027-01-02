@@ -36,7 +36,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF1.2",
               title: L("Vielfalt der Wirbeltiere", "Diversity of vertebrates"),
               summary: L("Wirbeltierklassen vergleichen; Angepasstheiten von Säugetieren und Vögeln, auch am Knochenbau.", "Comparing vertebrate classes; adaptations of mammals and birds, including bone structure."),
-              simulations: ["wirbeltiere", "vogelflug"],
+              simulations: ["wirbeltiere", "vogelflug", "skelett"],
             },
             {
               code: "IF1.3",
@@ -73,7 +73,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF2.1",
               title: L("Bewegungssystem", "Locomotor system"),
               summary: L("Skelettabschnitte und das Zusammenspiel von Knochen und Muskeln.", "Parts of the skeleton and how bones and muscles work together."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "skelett"],
             },
             {
               code: "IF2.2",

@@ -102,7 +102,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.6.2",
               title: L("Bewegung beim Menschen", "Human movement"),
               summary: L("Zusammenspiel von Muskeln, Sehnen und Knochen beim Heben, Werfen und Schieben; Folgerungen für die Gesunderhaltung.", "How muscles, tendons and bones work together in lifting, throwing and pushing; what this means for staying healthy."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "skelett"],
             },
           ],
         },
@@ -115,7 +115,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
               code: "3.7.1",
               title: L("Bewegungsapparat des Menschen", "The human locomotor system"),
               summary: L("Aufbau und Aufgaben von Skelett, Gelenken und Muskeln.", "Structure and functions of the skeleton, joints and muscles."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "skelett"],
             },
             {
               code: "3.7.2",

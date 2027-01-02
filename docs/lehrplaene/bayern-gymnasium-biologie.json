@@ -82,7 +82,8 @@
                 "en": "Skeleton, types of joint, antagonistic muscles and healthy musculoskeletal system."
               },
               "simulations": [
-                "bewegung"
+                "bewegung",
+                "skelett"
               ]
             },
             {

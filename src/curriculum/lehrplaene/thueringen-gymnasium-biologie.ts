@@ -61,7 +61,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT3.1",
               title: L("Wirbeltierklassen und Körperbau", "Vertebrate classes and body plan"),
               summary: L("Klassen zuordnen, Skelette vergleichen, Atmung, Körperbedeckung, Temperatur und Fortpflanzung gegenüberstellen.", "Assigning classes, comparing skeletons, breathing, covering, temperature and reproduction."),
-              simulations: ["wirbeltiere"],
+              simulations: ["wirbeltiere", "skelett"],
             },
             {
               code: "MNT3.2",
@@ -86,7 +86,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT4.1",
               title: L("Bewegung und Körperhaltung", "Movement and posture"),
               summary: L("Skelett, Knochen, Gelenke und Muskeln; rückengerechtes Verhalten.", "Skeleton, bones, joints and muscles; looking after the back."),
-              simulations: ["bewegung"],
+              simulations: ["bewegung", "skelett"],
             },
             {
               code: "MNT4.2",
