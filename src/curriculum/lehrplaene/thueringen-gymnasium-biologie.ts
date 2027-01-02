@@ -343,7 +343,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.1.1",
               title: L("Grundlagen der Cytologie", "Basics of cytology"),
               summary: L("Procyte und Eucyte, Kompartimente, Biomembran, Transport und Plasmolyse. Im erhöhten Niveau zusätzlich: Natrium-Kalium-Pumpe, Membranfluss.", "Prokaryotic and eukaryotic cells, compartments, membrane, transport, plasmolysis. Advanced also: sodium–potassium pump, membrane flow."),
-              simulations: ["zelle-mikroskop", "osmose"],
+              simulations: ["zelle-mikroskop", "osmose", "biomembran"],
             },
             {
               code: "4.1.1.2",

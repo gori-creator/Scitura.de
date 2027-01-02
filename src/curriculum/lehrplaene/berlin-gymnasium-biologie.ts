@@ -404,7 +404,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.2.1.1",
               title: L("Biomembran und Stofftransport", "Biomembrane and transport"),
               summary: L("Kompartimentierung, Diffusion, Osmose und Plasmolyse, aktiver und passiver Transport, Endo- und Exocytose.", "Compartments, diffusion, osmosis and plasmolysis, active and passive transport, endocytosis and exocytosis."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "3.2.1.2",

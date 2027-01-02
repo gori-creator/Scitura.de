@@ -9495,6 +9495,15 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos 
 | `wald` | `waldkauz` | `src/assets/sims/wald/waldkauz.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `src/assets/vorschau/gentechnik-nutzen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-D |
 
+## Biomembran (`biomembran`)
+
+| Sim | Kennung | Datei | Größe | Wo | Ersatzgrafik / Prompt |
+|---|---|---|---|---|---|
+| `biomembran` | `versuch` | `src/assets/sims/biomembran/rote-bete-versuch.webp` (aus `incoming/biomembran`) | 512 × 384, transparent | Rote Bete und Aufgaben | gezeichnete Röhrchen in vier Rottönen; Prompt: Paket P58-B, Feld 5 |
+| `biomembran` | `rote` | `src/assets/sims/biomembran/rote-bete.webp` (aus `src/assets/sims/farbstoffe`) | 384 × 384 | Rote Bete neben dem Wasserbad, Aufgaben | gezeichneter Würfel im Glas; Kopie |
+| `biomembran` | `oel` | `src/assets/sims/biomembran/oel.webp` (aus `src/assets/sims/naehrstoffe`) | 384 × 384 | Von selbst geordnet, Umgebung Öl | Text; Kopie |
+| `biomembran` | `seife` | `src/assets/sims/biomembran/seifenblasen.webp` (aus `src/assets/sims/mach-zehnder`) | 384 × 384 | Von selbst geordnet, Vergleich Seifenblase | Text; Kopie |
+| `biomembran` | Titelbild | `src/assets/vorschau/biomembran.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-D |
 ## Biologie: Allergien (`allergien`, 02.01.2027)
 
 Lieferfotos aus `incoming/allergien/` und Kopien vorhandener Bilder. Mastzelle, Antikörper, Hautfelder und Personen sind gezeichnet.

@@ -484,7 +484,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B13 2.1",
               title: L("Nervenzelle, Membran und Potenziale", "Neuron, membrane and potentials"),
               summary: L("Biomembran und Transport, Ruhe- und Aktionspotenzial, Erregungsleitung.", "Biomembrane and transport, resting and action potential, conduction of impulses."),
-              simulations: ["aktionspotenzial"],
+              simulations: ["aktionspotenzial", "biomembran"],
             },
             {
               code: "B13 2.2",
