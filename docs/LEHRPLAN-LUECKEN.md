@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **159 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **144 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,21 +305,20 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (137)
+## Biologie (122)
 
-### Baden-Württemberg · Gymnasium (7)
+### Baden-Württemberg · Gymnasium (6)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 3.1.5.3 | Wirbeltiere › Heimische Säugetiere und Einfluss des Menschen | Körperbau heimischer Säugetiere als Angepasstheit erklären und veränderte Lebensweisen, etwa bei Kulturfolgern, bewerten. |
-| 5/6 | 3.1.7.2 | Wirbellose › Insekten | Körperbau im Vergleich zu Wirbeltieren, vollständige und unvollständige Verwandlung, Angepasstheiten und die Beziehung zu Blütenpflanzen. |
 | 7/8 | 3.2.2.4.3 | Humanbiologie › Informationssysteme: Sucht | Wie Sucht durch Stoffe oder Verhalten entsteht. |
 | 9/10 | 3.3.2.6 | Genetik › Einsatz der Gentechnik | Anwendungen etwa in Landwirtschaft, Medikamentenherstellung und Tierzucht beurteilen. |
 | 11/12 | 3.4.3.3 | Nervensystem › Sinneszelle und Wahrnehmung | Reizaufnahme und Transduktion sowie Entstehung der Wahrnehmung im Gehirn. Im Leistungsfach zusätzlich: Second-Messenger-Prinzip an der Lichtsinneszelle. |
 | 11/12 | 3.4.4.2 | Molekularbiologische Verfahren und Gentechnik › Transgene Organismen und Bewertung | Genübertragung und Selektion, Chancen und Risiken in Medizin und Landwirtschaft. Im Basisfach auch moderne Therapieansätze. |
 | 11/12 | 3.4.5 | Reproduktionsbiologie | Geschlechtliche und ungeschlechtliche Fortpflanzung, Klonen, künstliche Befruchtung, Keimbahntherapie und Pränataldiagnostik bewerten. Im Leistungsfach zusätzlich: Präimplantationsdiagnostik und ein moderner Therapieansatz (etwa bei Krebs oder mit Stammzellen). |
 
-### Bayern · Gymnasium (14)
+### Bayern · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -330,15 +329,11 @@ Alle Lernbereiche haben eine Simulation.
 | 6 | NT6 1.3.4 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Informationsaufnahme | Besondere Sinnesleistungen wie Ultraschallortung oder Seitenlinienorgan. |
 | 8 | B8 2.3 | Informationsaufnahme, -verarbeitung und Reaktion beim Menschen › Hören und Lärmschutz | Grundlagen des Hörens und Vermeidung von Hörschäden. |
 | 8 | B8 5 | Suchtgefahren und Gesundheit | Genuss und Sucht unterscheiden, Suchtformen und Ursachen, Lebenskompetenzen. |
-| 9 | B9 5.1 | Biodiversität bei Wirbellosen – Variabilität und Angepasstheit › Aktive Bewegung | Außenskelett aus Chitin, Muskeln und Fortbewegung der Insekten. |
-| 9 | B9 5.2 | Biodiversität bei Wirbellosen – Variabilität und Angepasstheit › Stoffwechsel | Tracheen, offener Kreislauf, Mundwerkzeuge und Bedeutung für den Menschen. |
-| 9 | B9 5.3 | Biodiversität bei Wirbellosen – Variabilität und Angepasstheit › Fortpflanzung und Entwicklung | Fortpflanzungsformen, Häutung und Verwandlung. |
-| 9 | B9 5.4 | Biodiversität bei Wirbellosen – Variabilität und Angepasstheit › Sinne, Nervensystem und Kommunikation | Strickleiternervensystem, Facettenauge, Signale, Tarnung und Staatenbildung. |
 | 9 | B9 6 | Ökosystem Boden | Bodeneigenschaften, Nahrungsnetz, Humusbildung, Kohlenstoffkreislauf und Bodenschutz. |
 | 12 | B12 2.2 | Genetik und Gentechnik › Regulation der Genaktivität | Transkriptionsfaktoren, DNA-Methylierung und Stammzellen. Auf erhöhtem Niveau zusätzlich: RNA-Interferenz und Histonmodifikation. |
 | 13 | B13 4.3 | Ökologie und Biodiversität › Ökologie der Biosphäre | Zusammenarbeit von Disziplinen und Abwägen von Handlungsoptionen bei globalen Veränderungen. Auf erhöhtem Niveau zusätzlich: Wechselwirkungen von Biomen, Umweltchemikalien, Mikroplastik und invasive Arten. |
 
-### Berlin · Gymnasium (9)
+### Berlin · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -349,10 +344,9 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
 | 9/10 | 3.5.1 | Gesundheit – Krankheit › Bakterien, Viren und Infektionskrankheiten | Merkmale von Bakterien, Bau und Vermehrung von Viren, Antibiotika und Beispiele für Infektionen. |
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
-| 9/10 | 3.7.4 | Genetik › Mutation und Modifikation | Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung. |
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 
-### Brandenburg · Gymnasium (9)
+### Brandenburg · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -363,15 +357,13 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
 | 9/10 | 3.5.1 | Gesundheit – Krankheit › Bakterien, Viren und Infektionskrankheiten | Merkmale von Bakterien, Bau und Vermehrung von Viren, Antibiotika und Beispiele für Infektionen. |
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
-| 9/10 | 3.7.4 | Genetik › Mutation und Modifikation | Veränderungen des Erbguts und genetisch bedingte Krankheiten, Abgrenzung zur umweltbedingten Merkmalsänderung. |
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 
-### Bremen · Gymnasium (5)
+### Bremen · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 2.1.2 | Gesund bleiben › Ohr | Bau des Ohrs und Aufgaben seiner Teile. |
-| 7–9 | 3.2 | Der Einfluss des Menschen auf Lebensräume › Klimawandel | Kohlenstoffkreislauf und Treibhauseffekt, Folgen für Arten und eigene Handlungsmöglichkeiten. |
 | 7–9 | 5.3 | Wahrnehmung und Verarbeitung › Sucht | Entstehung von Sucht, stoffgebundene und stoffungebundene Süchte, Beratung. |
 | 7–9 | 10 | Entwicklung des Lebens auf der Erde | Entstehung des Lebens, Erdzeitalter, Fossilbildung und Altersbestimmung. |
 | 10 | EF.2 | Bau und Leistung von Zellen › Makromoleküle | Aufbau von Kohlenhydraten, Lipiden und Proteinen, Nachweise und Bedeutung für die Zelle. |
@@ -397,7 +389,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Q2.2 | Spannungsfeld Evolutionstheorie (nicht verbindlich) | Ethische Fragen und Verhältnis von Wissenschaft und Religion. Im Leistungskurs zusätzlich: Missbrauch der Evolutionstheorie. |
 | 13 | Q4.2 | Dynamik von Lebensgemeinschaften (nicht verbindlich) | Sukzession. Im Leistungskurs zusätzlich: Artenvielfalt im Verlauf der Sukzession. |
 
-### Mecklenburg-Vorpommern · Gymnasium (17)
+### Mecklenburg-Vorpommern · Gymnasium (15)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -410,12 +402,10 @@ Alle Lernbereiche haben eine Simulation.
 | 7 | 7.4 | Grundlagenwissen der Ersten Hilfe | Prüfen, Rufen, Drücken, Wiederbelebung am Modell, stabile Seitenlage und Verbände (ca. 4 Std.). |
 | 8 | 8.2.2 | Mechanismen der Immunabwehr › Bakterien und Viren | Bau und Lebensweise von Bakterien, Antibiotika und Resistenzen, Bau und Vermehrung von Viren. |
 | 8 | 8.2.3 | Mechanismen der Immunabwehr › Allergie | Ablauf allergischer Reaktionen, Umgang im Alltag und Notfallmaßnahmen. |
-| 10 | 10.2.2 | Vererbung › Mutation und Modifikation | Gen-, Chromosomen- und Genommutationen im Vergleich zur Modifikation. |
 | 11/12 | Z.2 | Zytologie › Biomembran | Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide. |
 | 11/12 | S.2 | Stoffwechselphysiologie › Fotosynthese | Chloroplast, lichtabhängige Reaktion und Calvin-Zyklus. Im Leistungskurs zusätzlich: Pigmente, Absorptionsspektren und C4-Pflanzen. |
 | 11/12 | N.1 | Neurophysiologie › Grundlagen der Neurophysiologie | Reiz, Sinneszelle und Bau der Nervenzelle. Im Leistungskurs zusätzlich: Reizarten, Myelin und Codierung. |
 | 11/12 | G.4 | Genetik › Krebs | Im Leistungskurs zusätzlich: Entstehung von Krebs, Onkogene und Therapieansätze. |
-| 11/12 | G.6 | Genetik › Mutation, Modifikation und Humangenetik | Reaktionsnorm, Mutationsarten, Erbkrankheiten und pränatale Diagnostik. Im Leistungskurs zusätzlich: Chromosomen- und Genommutationen. |
 | 11/12 | G.8 | Genetik › CRISPR-Cas | Im Leistungskurs zusätzlich: Grundprinzip, Chancen und Risiken der Genschere. |
 | 11/12 | E.1 | Evolution › Entstehung von Leben | Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen. |
 
@@ -456,7 +446,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LT3.W | Leitthema 3: Entstehung und Entwicklung des Lebens › Wahlpflichtbausteine zur Evolution | Zwei werden gewählt: Entstehung des Lebens, Erdgeschichte, Landgang, Fossilien, Evo-Devo, Phylogenetik, Experimente, angewandte Evolution, Theoriegeschichte, Tarnen und Warnen. |
 | 12/13 | LT4.W | Leitthema 4: Lebewesen in ihrer Umwelt › Wahlpflichtbausteine zur Ökologie | Zwei werden gewählt, etwa extreme Standorte, Landwirtschaft, Neobiota, Rohstoffe, Ökosysteme, Kommunikation, Bionik, Mikrobiom, Waldschäden, Tierhaltung, Stadtökologie. |
 
-### Saarland · Gymnasium (20)
+### Saarland · Gymnasium (18)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -465,7 +455,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7 | W | Wiederbelebung – Wiederholung aus Klassenstufe 6 | Maßnahmen der Wiederbelebung wiederholen und üben (5 %). |
 | 7 | B.1 | Samenpflanzen: Bau und Fortpflanzung › Bau der Samenpflanzen | Grundorgane und ihre Aufgaben. |
 | 7 | B.4 | Samenpflanzen: Bau und Fortpflanzung › Wasseraufnahme und Stofftransport | Aufnahme durch die Wurzel und Leitung in der Sprossachse. |
-| 7 | I.1 | Insekten › Körperbau der Insekten | Gemeinsame Merkmale der artenreichsten Tiergruppe. |
 | 8 | F.1 | Fitness und Gesundheit › Fitnesstraining aus biologischer Sicht | Ausdauer- und Krafttraining, Sauerstoffversorgung der Muskeln, Muskelsucht und Doping. |
 | 8 | M.1 | Das Meer beginnt hier › Bedeutung der Meere | Verbindung des Menschen zum Meer und das größte zusammenhängende Ökosystem. |
 | 8 | M.2 | Das Meer beginnt hier › Marine Ökosysteme | Vielfalt und Vernetzung mariner Lebensräume an Beispielen. |
@@ -478,10 +467,9 @@ Alle Lernbereiche haben eine Simulation.
 | 10 | O.1 | Organspenden können Leben retten › Organ- und Gewebetransplantation | Voraussetzungen, Leben mit Spenderorgan und Entscheidung zum Spendeausweis. |
 | 10 | O.2 | Organspenden können Leben retten › Blutspende und Blutgruppen | Bedarf an Blutspenden und wer spenden kann. |
 | 11 | Z.4 | Zytologie – Lebewesen bestehen aus Zellen › Stammzellen | Möglichkeiten und ethische Fragen der Stammzellforschung. |
-| 12 | G.4 | Genetik › Mutationen | Äußere Einflüsse und Arten der Genveränderung. Im Leistungskurs zusätzlich: unterschiedliche Folgen. |
 | 12 | S.4 | Stoffwechsel › Fotosynthese: Blatt und Reaktionen | Blatt und Chloroplast, Pigmente, Primär- und Sekundärreaktionen. Im Leistungskurs zusätzlich: räumlich getrennte CO₂-Fixierung. |
 
-### Sachsen-Anhalt · Gymnasium (11)
+### Sachsen-Anhalt · Gymnasium (9)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -489,8 +477,6 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | K4.2 | Samenpflanzen und ihre Entwicklung beschreiben › Speicherstoffe von Kulturpflanzen | Stärke und Fett nachweisen und Versuche protokollieren. |
 | 7/8 | K1.2 | Zelluläre Strukturen und Prozesse beobachten und darstellen › Zellteilung und Differenzierung | Bedeutung der Zellteilung für Wachstum und Fortpflanzung, autotrophe und heterotrophe Zellen, Differenzierung. |
 | 7/8 | K2 | Mikroorganismen und ihre Bedeutung für den Menschen darstellen | Bakterien und Hefen, Biotechnologie, Gärung und Infektionsschutz. |
-| 7/8 | K3.2 | Angepasstheit von wirbellosen Tieren an Lebensweise und Lebensraum erläutern › Insekten | Fortbewegung, Ernährung, Metamorphose, Honigbiene, Massenvermehrung. |
-| 10 | K1.5 | Vererbungsvorgänge darstellen und deren Gesetzmäßigkeiten anwenden › Mutation, Erbkrankheiten und Beratung | Mutagene, Genom- und Punktmutationen, Modifikation, Krebs, humangenetische Beratung. |
 | 10 | K1.6 | Vererbungsvorgänge darstellen und deren Gesetzmäßigkeiten anwenden › Gentechnik: Chancen und Risiken | Prinzip gentechnisch veränderter Organismen und ihre Bewertung. |
 | 11/12 | K1.1 | Von der Zelle zum Organismus I (eA) und Zellbiologie › Tierische Zelle und Biomembran | Elektronenmikroskopisches Zellbild, Flüssig-Mosaik-Modell, Membranfluss und Transport. |
 | 11/12 | K3.3 | Von der DNA zum Merkmal – Konstanz und Variabilität der genetischen Information › Genregulation und Zelldifferenzierung | Epigenom, Transkriptionsfaktoren, Stammzellen. Auf erhöhtem Niveau zusätzlich: Histon-Acetylierung, RNA-Interferenz, adulte Stammzellen. |
@@ -508,12 +494,11 @@ Alle Lernbereiche haben eine Simulation.
 | 11 | E1 | Biochemische Grundlagen der Zellbiologie | Kohlenhydrate, Lipide, Proteine und Nukleinsäuren. |
 | 12/13 | IB1.3 | Inhaltsbereich 1: Leben und Energie › Lichtreaktionen und Calvin-Zyklus | Chloroplast, Pigmentspektren, Primär- und Sekundärreaktion, C4-Pflanzen, Chromatografie. |
 
-### Thüringen · Gymnasium (6)
+### Thüringen · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | MNT5 | MNT 5/6: Bionik – vom Entdecken zum Erfinden | Natürliche Vorbilder wie Klettfrucht oder Lotusblatt auf technische Lösungen übertragen. |
-| 7/8 | 2.1.1.1.2 | Wirbellose in ihren Lebensräumen › Insekten | Bau, Atmung, Nervensystem, Ernährung, Metamorphose, Ordnungen und Insektenstaaten. |
 | 7/8 | 2.1.1.3.5 | Biologie des Menschen › Ausscheidung | Niere, Haut und Lunge als Ausscheidungsorgane. |
 | 10 | 2.3.1.1.6 | Genetik › Gentechnik | Modellorganismen, Gentransfer (Insulin, Mais) und Bewertung. |
 | 11/12 | 4.1.3.2 | Inhaltsbereich Lebewesen in ihrer Umwelt › Populationsökologie (eA) | Nur erhöhtes Niveau: Regulationsfaktoren, Wachstumsmodelle, r- und K-Strategie. |

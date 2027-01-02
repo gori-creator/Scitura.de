@@ -633,8 +633,9 @@
                 "de": "Außenskelett aus Chitin, Muskeln und Fortbewegung der Insekten.",
                 "en": "Chitin exoskeleton, muscles and insect locomotion."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             },
             {
               "code": "B9 5.2",
@@ -646,8 +647,9 @@
                 "de": "Tracheen, offener Kreislauf, Mundwerkzeuge und Bedeutung für den Menschen.",
                 "en": "Tracheae, open circulation, mouthparts and relevance to humans."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             },
             {
               "code": "B9 5.3",
@@ -659,8 +661,9 @@
                 "de": "Fortpflanzungsformen, Häutung und Verwandlung.",
                 "en": "Forms of reproduction, moulting and metamorphosis."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             },
             {
               "code": "B9 5.4",
@@ -672,8 +675,9 @@
                 "de": "Strickleiternervensystem, Facettenauge, Signale, Tarnung und Staatenbildung.",
                 "en": "Ladder-like nervous system, compound eyes, signals, camouflage and social colonies."
               },
-              "simulations": [],
-              "luecke": "Insekten"
+              "simulations": [
+                "insekten"
+              ]
             }
           ]
         },

@@ -203,12 +203,13 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "I.1",
               title: L("Körperbau der Insekten", "Insect body plan"),
               summary: L("Gemeinsame Merkmale der artenreichsten Tiergruppe.", "Shared features of the most species-rich animal group."),
+              simulations: ["insekten"],
             },
             {
               code: "I.2",
               title: L("Bienen und Artenschutz", "Bees and protection"),
               summary: L("Leben im Bienenstaat, Bedrohung und Schutz von Insekten.", "Life in a bee colony, threats to insects and their protection."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "insekten"],
             },
           ],
         },
@@ -558,6 +559,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "G.4",
               title: L("Mutationen", "Mutations"),
               summary: L("Äußere Einflüsse und Arten der Genveränderung. Im Leistungskurs zusätzlich: unterschiedliche Folgen.", "External influences and types of genetic change. Advanced course also: differing consequences."),
+              simulations: ["mutation"],
             },
             {
               code: "G.5",
