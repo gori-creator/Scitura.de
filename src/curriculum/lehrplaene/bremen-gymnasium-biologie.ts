@@ -42,7 +42,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "1.3",
               title: L("Blütenpflanze, Keimung und Wachstum", "Flowering plant, germination and growth"),
               summary: L("Teile einer Blütenpflanze und ihre Aufgaben; Versuche zu Keimung und Wachstum.", "Parts of a flowering plant and their functions; experiments on germination and growth."),
-              simulations: ["bluetenpflanzen"],
+              simulations: ["bluetenpflanzen", "pflanzenorgane"],
             },
           ],
         },
@@ -138,7 +138,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.2",
               title: L("Auf- und abbauender Stoffwechsel", "Anabolism and catabolism"),
               summary: L("Laubblatt, Stofftransport, Fotosynthese und Zellatmung als Wortgleichungen; Umweltfaktoren im Versuch.", "Foliage leaf, transport, photosynthesis and respiration as word equations; experiments on environmental factors."),
-              simulations: ["fotosynthese-faktoren", "zellatmung"],
+              simulations: ["fotosynthese-faktoren", "zellatmung", "pflanzenorgane"],
             },
             {
               code: "2.3",
@@ -344,7 +344,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "EF.3",
               title: L("Biomembran und Stofftransport", "Biomembrane and transport"),
               summary: L("Kompartimentierung, Membranmodelle, Transportarten, Plasmolyse, ATP.", "Compartments, membrane models, types of transport, plasmolysis, ATP."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "EF.4",
@@ -426,7 +426,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q2.3",
               title: L("Beziehungen zwischen Arten und Populationen", "Relationships between species and populations"),
               summary: L("Konkurrenz, Parasitismus, Symbiose, Räuber und Beute, ökologische Nische, Populationswachstum. Im Leistungskurs zusätzlich: r- und K-Strategien.", "Competition, parasitism, symbiosis, predator and prey, ecological niche, population growth. Advanced course additionally: r and K strategies."),
-              simulations: ["raeuber-beute", "oekologische-nische"],
+              simulations: ["raeuber-beute", "oekologische-nische", "populationswachstum"],
             },
             {
               code: "Q2.4",

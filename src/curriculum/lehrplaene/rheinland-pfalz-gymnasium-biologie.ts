@@ -62,7 +62,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF5",
           title: L("Themenfeld 5: Sonne – Wetter – Jahreszeiten (biologischer Anteil)", "Topic field 5: sun, weather and seasons (biological part)"),
           summary: L("Pflanzenorgane und Fotosynthese, Keimen, Blühen und Fruchten im Jahreslauf und Überwinterung.", "Plant organs and photosynthesis, germination, flowering and fruiting over the year, and overwintering."),
-          simulations: ["bluetenpflanzen", "fotosynthese-faktoren", "angepasstheit"],
+          simulations: ["bluetenpflanzen", "fotosynthese-faktoren", "angepasstheit", "pflanzenorgane"],
         },
         {
           code: "TF8",
@@ -190,7 +190,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT1.2",
               title: L("Biomembranen und Stofftransport", "Biomembranes and transport"),
               summary: L("Fluid-Mosaik-Modell, Transportvorgänge, Endo- und Exozytose. Im Leistungsfach zusätzlich: neuere Membranmodelle, Zellkommunikation, sekundär aktiver Transport.", "Fluid mosaic model, transport processes, endo- and exocytosis. Advanced course also: recent membrane models, cell communication, secondary active transport."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "LT1.3",
@@ -315,7 +315,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT4.1",
               title: L("Umweltfaktoren, Ressourcen und Populationen", "Environmental factors, resources and populations"),
               summary: L("Toleranzkurven, biotische Beziehungen, Konkurrenz, Nische und Räuber-Beute. Im Leistungsfach zusätzlich: Wachstumsmodelle und r-/K-Strategien.", "Tolerance curves, biotic relationships, competition, niche and predator-prey. Advanced course also: growth models and r/K strategies."),
-              simulations: ["oekologische-nische", "raeuber-beute"],
+              simulations: ["oekologische-nische", "raeuber-beute", "populationswachstum"],
             },
             {
               code: "LT4.2",

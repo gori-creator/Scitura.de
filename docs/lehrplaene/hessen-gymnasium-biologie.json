@@ -145,7 +145,8 @@
           },
           "simulations": [
             "bluetenpflanzen",
-            "bestimmen"
+            "bestimmen",
+            "pflanzenorgane"
           ]
         }
       ],
@@ -843,7 +844,8 @@
           "simulations": [
             "oekologische-nische",
             "nahrungsnetz",
-            "raeuber-beute"
+            "raeuber-beute",
+            "populationswachstum"
           ]
         },
         {

@@ -96,6 +96,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.1.1",
               title: L("Bau der Sprosspflanze", "Structure of flowering plants"),
               summary: L("Wurzel, Sprossachse, Laubblatt und Blüte mit ihren Aufgaben.", "Root, stem, leaf and flower and their functions."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "6.1.2",
@@ -297,6 +298,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.2.3",
               title: L("Allergie", "Allergy"),
               summary: L("Ablauf allergischer Reaktionen, Umgang im Alltag und Notfallmaßnahmen.", "How allergic reactions happen, everyday management and emergency measures."),
+              simulations: ["allergien"],
             },
           ],
         },
@@ -498,6 +500,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "Z.2",
               title: L("Biomembran", "Biomembrane"),
               summary: L("Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide.", "Structure, fluid mosaic model and functions. Advanced course also: history of membrane models, glycoproteins and glycolipids."),
+              simulations: ["biomembran"],
             },
             {
               code: "Z.3",
@@ -595,7 +598,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "O.3",
               title: L("Populationsökologie", "Population ecology"),
               summary: L("Populationswachstum und Räuber-Beute-Beziehung mit Lotka-Volterra-Regeln. Im Leistungskurs zusätzlich: Wachstumsmodelle, Vermehrungsstrategien und Dichteregulation.", "Population growth and predator–prey relationships with the Lotka–Volterra rules. Advanced course also: growth models, reproductive strategies and density regulation."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "O.4",

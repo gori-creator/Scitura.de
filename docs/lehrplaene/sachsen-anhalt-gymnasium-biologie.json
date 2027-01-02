@@ -157,7 +157,8 @@
                 "en": "Plant organs, asexual and sexual reproduction, pollination and conditions for germination."
               },
               "simulations": [
-                "bluetenpflanzen"
+                "bluetenpflanzen",
+                "pflanzenorgane"
               ]
             },
             {
@@ -401,7 +402,8 @@
                 "en": "Root, stem and leaf in water uptake and transport."
               },
               "simulations": [
-                "osmose"
+                "osmose",
+                "pflanzenorgane"
               ]
             },
             {
@@ -1045,8 +1047,9 @@
                 "de": "Nur eA: exponentielles und logistisches Wachstum, K- und r-Strategen, Wärmehaushalt der Tiere.",
                 "en": "eA only: exponential and logistic growth, K and r strategists, animal heat balance."
               },
-              "simulations": [],
-              "luecke": "Populationsentwicklung"
+              "simulations": [
+                "populationswachstum"
+              ]
             }
           ]
         },

@@ -36,7 +36,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "PTL.2",
               title: L("Samenpflanzen", "Seed plants"),
               summary: L("Bau, Fortpflanzung und Bedeutung von Samenpflanzen, Keimungsversuche. Optional: Herbarium und Bestimmungsschlüssel.", "Structure, reproduction and importance of seed plants, germination experiments. Optional: herbarium and identification key."),
-              simulations: ["bluetenpflanzen", "bestimmen"],
+              simulations: ["bluetenpflanzen", "bestimmen", "pflanzenorgane"],
             },
             {
               code: "PTL.3",
@@ -213,7 +213,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "1.3.2",
               title: L("Biomembranen als Grenzen in Zellen", "Biomembranes as boundaries in cells"),
               summary: L("Flüssig-Mosaik-Modell, aktiver und passiver Transport, Diffusion und Osmose. Optional: Kohlenhydrate, Lipide, Proteine.", "Fluid mosaic model, active and passive transport, diffusion and osmosis. Optional: carbohydrates, lipids, proteins."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
           ],
         },
@@ -321,7 +321,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "3.2",
               title: L("Wechselbeziehungen und Populationen", "Interactions and populations"),
               summary: L("Konkurrenz, Parasitismus, Symbiose, Räuber und Beute. Auf erhöhtem Niveau zusätzlich: Wachstumsmodelle, r- und K-Strategien.", "Competition, parasitism, symbiosis, predator and prey. Advanced level additionally: growth models, r and K strategies."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "3.3",

@@ -117,7 +117,8 @@
           "simulations": [
             "bluetenpflanzen",
             "fotosynthese-faktoren",
-            "angepasstheit"
+            "angepasstheit",
+            "pflanzenorgane"
           ]
         },
         {
@@ -692,7 +693,8 @@
               },
               "simulations": [
                 "oekologische-nische",
-                "raeuber-beute"
+                "raeuber-beute",
+                "populationswachstum"
               ]
             },
             {

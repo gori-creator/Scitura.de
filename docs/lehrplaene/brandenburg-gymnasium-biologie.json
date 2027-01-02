@@ -68,7 +68,8 @@
                 "en": "Plants convert light energy (a first idea of photosynthesis); plants and animals exchange oxygen and carbon dioxide."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "pflanzenorgane"
               ]
             },
             {
@@ -989,7 +990,8 @@
               },
               "simulations": [
                 "raeuber-beute",
-                "oekologische-nische"
+                "oekologische-nische",
+                "populationswachstum"
               ]
             },
             {

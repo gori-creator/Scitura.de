@@ -11970,6 +11970,42 @@ Zweig `bilder/r242-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gewaesser.md`.
 2. > A dragonfly larva seen from the side and slightly above, brown stocky body, exactly six legs, large eyes, small wing sheaths on the back, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 3. > A clear nutrient-poor mountain foothill lake in summer, blue transparent water, stones visible on the lake bed near the shore, forest in the background, eye level, photorealistic, natural colours, sharp, no text, no people, no boats
 
+## Runde 243 · Biologie: Bilder für `populationswachstum` · offen (02.01.2027)
+
+Zweig `bilder/r243-<lauf>`, Steckbrief `docs/biologie/steckbriefe/populationswachstum.md`. Teich, Wiese, Meer und Insel zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/populationswachstum/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `kaninchen-einzeln.webp` | 384 × 384 | transparent | Wiese, Was trifft wen? | Foto der Kaninchenfamilie |
+| 2 | `elefantenkalb.webp` | 384 × 384 | transparent | Viele oder wenige Junge | kleineres Foto des Elefanten |
+| 3 | `rentierflechte.webp` | 512 × 384 | transparent | Rentiere auf der Insel, Aufgaben | gezeichnete Polster |
+
+**Prompts**
+
+1. > One wild European rabbit sitting, seen from the side, grey-brown fur, both ears upright, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no grass, no text, no shadow
+2. > One African elephant calf standing, seen from the side facing right, short trunk, no tusks, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > A cushion of pale grey-green reindeer lichen (Cladonia), finely branched, seen from diagonally above, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+
+## Runde 244 · Biologie: Bilder für `pflanzenorgane` · offen (02.01.2027)
+
+Zweig `bilder/r244-<lauf>`, Steckbrief `docs/biologie/steckbriefe/pflanzenorgane.md`. Messrohr, Spaltöffnung und Gewebe zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/pflanzenorgane/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `raps-welk.webp` | 384 × 512 | transparent | Was fehlt der Pflanze? | gebogenes und gefärbtes Foto |
+| 2 | `ingwer.webp` | 384 × 384 | transparent | Verkleidete Organe | ohne Bild kein neues Ding |
+| 3 | `radieschen.webp` | 384 × 384 | transparent | Verkleidete Organe | ohne Bild kein neues Ding |
+
+**Prompts**
+
+1. > One whole rapeseed plant without roots, badly wilted, drooping soft leaves and a bent stem with a hanging yellow flower head, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+2. > One fresh piece of ginger rhizome with several knobs, ring-shaped leaf scars and a small green shoot tip, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > One single radish with green leaves and its thin root tail, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.
@@ -12031,3 +12067,21 @@ Steckbrief `docs/biologie/steckbriefe/sucht.md`. Wege, Wiese, Auge und Diagramme
 2. > A single closed gift box in violet with an orange ribbon and bow, seen slightly from above at the front, square format
 3. > A single small generic black loudspeaker box with two round drivers, seen from the front at a slight angle, no brand, portrait format 3 : 4
 4. > A single simple wooden park bench with a backrest, seen from the front at a slight angle, landscape format 4 : 3
+
+## Runde 260 · Biologie: Bilder für `allergien` · offen (02.01.2027)
+
+Zweig `bilder/r260-<lauf>`, Steckbrief `docs/biologie/steckbriefe/allergien.md`. Mastzelle, Antikörper, Unterarm und Notfallbilder zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/allergien/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `graeserbluete.webp` | 384 × 384 | transparent | Pollenkalender und Testfeld Gräser | gezeichnete Grasrispen |
+| 2 | `beifuss.webp` | 384 × 384 | transparent | Pollenkalender | gezeichnete Staude |
+| 3 | `erlenkaetzchen.webp` | 384 × 384 | transparent | Pollenkalender, neben der Hasel | Foto der Haselkätzchen |
+
+**Prompts**
+
+1. > A few flowering meadow grass stalks (Dactylis glomerata) with visible pale anthers, isolated on a transparent background, photorealistic, sharp, no text
+2. > A flowering shoot of common mugwort (Artemisia vulgaris) with deeply divided leaves and many tiny yellowish flower heads, isolated on a transparent background, photorealistic, sharp, no text
+3. > A black alder twig in early spring with long hanging male catkins and small woody cones, isolated on a transparent background, photorealistic, sharp, no text

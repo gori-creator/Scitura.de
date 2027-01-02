@@ -66,7 +66,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "A1.7",
               title: L("Bau und Entwicklung von Blütenpflanzen", "Structure and development of flowering plants"),
               summary: L("Blüte, Blatt, Spross, Wurzel sowie Keimung und Wachstum.", "Flower, leaf, stem, root, germination and growth."),
-              simulations: ["bluetenpflanzen"],
+              simulations: ["bluetenpflanzen", "pflanzenorgane"],
             },
           ],
         },
@@ -277,7 +277,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
           code: "E3",
           title: L("Biomembranen und Stofftransport", "Biomembranes and transport"),
           summary: L("Flüssig-Mosaik-Modell, Diffusion, Osmose und Transportvorgänge.", "Fluid mosaic model, diffusion, osmosis and transport."),
-          simulations: ["osmose"],
+          simulations: ["osmose", "biomembran"],
         },
         {
           code: "E4",
@@ -364,7 +364,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB3.2",
               title: L("Beziehungen und Populationsentwicklung", "Interactions and population dynamics"),
               summary: L("Konkurrenz, Parasitismus, Symbiose, Räuber-Beute, Wachstumsmodelle, r- und K-Strategen.", "Competition, parasitism, symbiosis, predation, growth models, r and K strategists."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "IB3.3",

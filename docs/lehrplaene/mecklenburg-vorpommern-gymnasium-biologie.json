@@ -193,8 +193,9 @@
                 "de": "Wurzel, Sprossachse, Laubblatt und Blüte mit ihren Aufgaben.",
                 "en": "Root, stem, leaf and flower and their functions."
               },
-              "simulations": [],
-              "luecke": "Pflanzenorgane"
+              "simulations": [
+                "pflanzenorgane"
+              ]
             },
             {
               "code": "6.1.2",
@@ -1276,7 +1277,8 @@
                 "en": "Population growth and predator–prey relationships with the Lotka–Volterra rules. Advanced course also: growth models, reproductive strategies and density regulation."
               },
               "simulations": [
-                "raeuber-beute"
+                "raeuber-beute",
+                "populationswachstum"
               ]
             },
             {

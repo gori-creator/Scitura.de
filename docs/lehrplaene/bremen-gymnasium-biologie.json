@@ -70,7 +70,8 @@
                 "en": "Parts of a flowering plant and their functions; experiments on germination and growth."
               },
               "simulations": [
-                "bluetenpflanzen"
+                "bluetenpflanzen",
+                "pflanzenorgane"
               ]
             }
           ]
@@ -276,7 +277,8 @@
               },
               "simulations": [
                 "fotosynthese-faktoren",
-                "zellatmung"
+                "zellatmung",
+                "pflanzenorgane"
               ]
             },
             {
@@ -909,7 +911,8 @@
               },
               "simulations": [
                 "raeuber-beute",
-                "oekologische-nische"
+                "oekologische-nische",
+                "populationswachstum"
               ]
             },
             {

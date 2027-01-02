@@ -217,7 +217,8 @@
                 "en": "Functions of root, stem and leaf, both processes at particle level and their importance."
               },
               "simulations": [
-                "fotosynthese-faktoren"
+                "fotosynthese-faktoren",
+                "pflanzenorgane"
               ]
             },
             {
@@ -1156,7 +1157,8 @@
               "simulations": [
                 "oekologische-nische",
                 "nahrungsnetz",
-                "raeuber-beute"
+                "raeuber-beute",
+                "populationswachstum"
               ]
             },
             {

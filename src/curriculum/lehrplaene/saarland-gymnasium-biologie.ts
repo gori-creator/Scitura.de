@@ -168,6 +168,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "B.1",
               title: L("Bau der Samenpflanzen", "Structure of seed plants"),
               summary: L("Grundorgane und ihre Aufgaben.", "Basic organs and their functions."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "B.2",
@@ -185,6 +186,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "B.4",
               title: L("Wasseraufnahme und Stofftransport", "Water uptake and transport"),
               summary: L("Aufnahme durch die Wurzel und Leitung in der Sprossachse.", "Uptake by roots and transport in the stem."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "B.5",
@@ -398,6 +400,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "I.4",
               title: L("NW-Zweig: Allergien und Autoimmunerkrankungen", "Science track: allergies and autoimmune diseases"),
               summary: L("Fehlreaktionen des Immunsystems gegen harmlose Stoffe oder eigenes Gewebe.", "Misguided immune reactions against harmless substances or the body’s own tissue."),
+              simulations: ["allergien"],
             },
           ],
         },
@@ -483,7 +486,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Z.2",
               title: L("Biomembranen", "Biomembranes"),
               summary: L("Dynamik, selektive Permeabilität und Transport.", "Dynamics, selective permeability and transport."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "Z.3",
@@ -638,7 +641,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Ö.3",
               title: L("Populationsdynamik", "Population dynamics"),
               summary: L("Im Leistungskurs zusätzlich: Wachstum und Veränderung von Populationen.", "Advanced course also: growth and change of populations."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "Ö.4",

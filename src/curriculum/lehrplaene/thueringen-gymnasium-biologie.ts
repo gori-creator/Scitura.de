@@ -36,7 +36,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "MNT2.1",
               title: L("Aufbau und Ernährung", "Structure and nutrition"),
               summary: L("Wurzel und Spross, Stofftransport und Fotosynthese mit einfachen Versuchen.", "Root and shoot, transport and photosynthesis with simple experiments."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "pflanzenorgane"],
             },
             {
               code: "MNT2.2",
@@ -204,7 +204,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.2.1.1.1",
               title: L("Stofftransport und Laubblatt", "Transport and the leaf"),
               summary: L("Organe, Diffusion, Osmose, Transpirationssog und Blattbau.", "Organs, diffusion, osmosis, transpiration pull and leaf structure."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "pflanzenorgane"],
             },
             {
               code: "2.2.1.1.2",
@@ -343,7 +343,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.1.1",
               title: L("Grundlagen der Cytologie", "Basics of cytology"),
               summary: L("Procyte und Eucyte, Kompartimente, Biomembran, Transport und Plasmolyse. Im erhöhten Niveau zusätzlich: Natrium-Kalium-Pumpe, Membranfluss.", "Prokaryotic and eukaryotic cells, compartments, membrane, transport, plasmolysis. Advanced also: sodium–potassium pump, membrane flow."),
-              simulations: ["zelle-mikroskop", "osmose"],
+              simulations: ["zelle-mikroskop", "osmose", "biomembran"],
             },
             {
               code: "4.1.1.2",
@@ -405,6 +405,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.3.2",
               title: L("Populationsökologie (eA)", "Population ecology (advanced)"),
               summary: L("Nur erhöhtes Niveau: Regulationsfaktoren, Wachstumsmodelle, r- und K-Strategie.", "Advanced only: regulating factors, growth models, r and K strategies."),
+              simulations: ["populationswachstum"],
             },
             {
               code: "4.1.3.3",

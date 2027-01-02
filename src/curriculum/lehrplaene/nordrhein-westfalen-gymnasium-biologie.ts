@@ -48,6 +48,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF1.4",
               title: L("Bau der Samenpflanzen und Fotosynthese", "Structure of seed plants and photosynthesis"),
               summary: L("Zusammenwirken der Pflanzenorgane, Fotosynthese als Wortschema und ihre Bedeutung.", "How plant organs work together, photosynthesis as a word equation and why it matters."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "IF1.5",
@@ -216,7 +217,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF7.2",
               title: L("Immunbiologie", "Immunology"),
               summary: L("Bakterien und Viren, Immunreaktion, Allergie, Impfung, Antibiotika und Transplantation.", "Bacteria and viruses, immune response, allergy, vaccination, antibiotics and transplants."),
-              simulations: ["immunsystem", "bakterien-viren"],
+              simulations: ["immunsystem", "bakterien-viren", "allergien"],
             },
             {
               code: "IF7.3",
@@ -290,7 +291,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "EF.5",
               title: L("Biomembranen und Stofftransport", "Biomembranes and transport"),
               summary: L("Aufbau, Transport, Diffusion und Osmose, Signalweitergabe und Zellerkennung.", "Structure, transport, diffusion and osmosis, signal transduction and cell recognition."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "EF.6",
@@ -379,7 +380,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.3.2",
               title: L("Populationen", "Populations"),
               summary: L("Räuber-Beute-Beziehungen. Im Leistungskurs zusätzlich: Fortpflanzungsstrategien, exponentielles und logistisches Wachstum.", "Predator–prey relationships. Advanced course also: reproductive strategies, exponential and logistic growth."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "Q.3.3",

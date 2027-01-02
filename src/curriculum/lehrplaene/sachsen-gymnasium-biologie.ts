@@ -113,7 +113,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.1",
               title: L("Organe und Fotosynthese", "Organs and photosynthesis"),
               summary: L("Wurzel, Sprossachse und Laubblatt mit ihren Aufgaben; Ausgangsstoffe, Produkte und Bedingungen der Fotosynthese.", "Root, stem and leaf and their jobs; reactants, products and conditions of photosynthesis."),
-              simulations: ["fotosynthese-faktoren"],
+              simulations: ["fotosynthese-faktoren", "pflanzenorgane"],
             },
             {
               code: "LB1.2",
@@ -364,12 +364,13 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.2",
               title: L("Wurzel, Diffusion und Osmose", "Root, diffusion and osmosis"),
               summary: L("Bau der Wurzel und Wasseraufnahme über Wurzelhaare.", "Root structure and water uptake through root hairs."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "pflanzenorgane"],
             },
             {
               code: "LB1.3",
               title: L("Sprossachse und Laubblatt", "Stem and leaf"),
               summary: L("Gewebe mikroskopieren und zeichnen; Stofftransport, Transpiration und Spaltöffnungen.", "Microscopy and drawing of tissues; transport, transpiration and stomata."),
+              simulations: ["pflanzenorgane"],
             },
             {
               code: "LB1.4",
@@ -545,7 +546,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB1.2",
               title: L("Biomembran und Stofftransport", "Biomembrane and transport"),
               summary: L("Flüssig-Mosaik-Modell, Diffusion, Osmose, Plasmolyse, passiver und aktiver Transport. Im Leistungskurs zusätzlich: Zellwand, Endo- und Exocytose, Wasserpotenzial.", "Fluid mosaic model, diffusion, osmosis, plasmolysis, passive and active transport. Advanced course also: cell wall, endo- and exocytosis, water potential."),
-              simulations: ["osmose"],
+              simulations: ["osmose", "biomembran"],
             },
             {
               code: "LB1.3",
@@ -629,7 +630,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB3.3",
               title: L("Populationswachstum (Leistungskurs)", "Population growth (advanced)"),
               summary: L("Nur im Leistungskurs: exponentielles und logistisches Wachstum, Fortpflanzungsstrategien, Lotka-Volterra-Regeln.", "Advanced course only: exponential and logistic growth, reproductive strategies, Lotka–Volterra rules."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "LB3.4",
