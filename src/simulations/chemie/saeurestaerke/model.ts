@@ -463,8 +463,8 @@ export function makeTask(n: number): AcidTask {
         unit: '%',
         tol: 0.03,
         solution: L(
-          `K_S = ${de(fromP(pair.pKa), 2)} mol/L. α = √(${de(fromP(pair.pKa), 2)} / ${de(c, 2)}) = ${de(a, 4)} = ${de(a * 100, 2)} %. Genau: ${de(alphaExact(pair.pKa, c) * 100, 2)} %.`,
-          `K_a = ${en(fromP(pair.pKa), 2)} mol/L. α = √(${en(fromP(pair.pKa), 2)} / ${en(c, 2)}) = ${en(a, 4)} = ${en(a * 100, 2)} %. Exact: ${en(alphaExact(pair.pKa, c) * 100, 2)} %.`,
+          `K_S = ${de(fromP(pair.pKa), 2)} mol/L. α = √(${de(fromP(pair.pKa), 2)} / ${de(c, 2)}) = ${de(a, 4)} = ${de(a * 100, a < 1e-3 ? 4 : 2)} %. Genau: ${de(alphaExact(pair.pKa, c) * 100, a < 1e-3 ? 4 : 2)} %.`,
+          `K_a = ${en(fromP(pair.pKa), 2)} mol/L. α = √(${en(fromP(pair.pKa), 2)} / ${en(c, 2)}) = ${en(a, 4)} = ${en(a * 100, a < 1e-3 ? 4 : 2)} %. Exact: ${en(alphaExact(pair.pKa, c) * 100, a < 1e-3 ? 4 : 2)} %.`,
         ),
       };
     }
@@ -473,11 +473,13 @@ export function makeTask(n: number): AcidTask {
       const pair = pick([pairById('acetic'), pairById('formic'), pairById('hf')]);
       const pHw = 0.5 * (pair.pKa - Math.log10(c));
       const pHs = -Math.log10(c);
+      // gelöster Fluorwasserstoff heißt auf Deutsch Flusssäure („der Flusssäure“)
+      const nameDe = pair.id === 'hf' ? 'Flusssäure' : pair.name.de;
       return {
         kind,
         level: 2,
         text: L(
-          `Salzsäure und ${pair.name.de} (pK_S = ${de(pair.pKa, 2)}) haben beide c₀ = ${de(c, 2)} mol/L. Um wie viel ist der pH-Wert der ${pair.name.de} größer? (Näherung für schwache Säuren)`,
+          `Salzsäure und ${nameDe} (pK_S = ${de(pair.pKa, 2)}) haben beide c₀ = ${de(c, 2)} mol/L. Um wie viel ist der pH-Wert der ${nameDe} größer? (Näherung für schwache Säuren)`,
           `Hydrochloric acid and ${pair.name.en.toLowerCase()} (pK_a = ${en(pair.pKa, 2)}) both have c₀ = ${en(c, 2)} mol/L. By how much is the pH of the ${pair.name.en.toLowerCase()} larger? (approximation for weak acids)`,
         ),
         answer: pHw - pHs,
@@ -485,7 +487,7 @@ export function makeTask(n: number): AcidTask {
         tol: 0,
         absTol: 0.03,
         solution: L(
-          `Salzsäure: pH = ${de(pHs, 0)}. ${pair.name.de}: pH = ½ · (${de(pair.pKa, 2)} − lg ${de(c, 2)}) = ${de(pHw, 2)}. Unterschied ${de(pHw - pHs, 2)}.`,
+          `Salzsäure: pH = ${de(pHs, 0)}. ${nameDe}: pH = ½ · (${de(pair.pKa, 2)} − lg ${de(c, 2)}) = ${de(pHw, 2)}. Unterschied ${de(pHw - pHs, 2)}.`,
           `Hydrochloric acid: pH = ${en(pHs, 0)}. ${pair.name.en}: pH = ½ · (${en(pair.pKa, 2)} − lg ${en(c, 2)}) = ${en(pHw, 2)}. Difference ${en(pHw - pHs, 2)}.`,
         ),
       };

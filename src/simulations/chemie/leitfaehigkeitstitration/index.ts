@@ -171,7 +171,7 @@ export default defineSimulation({
     {
       key: 'c2',
       type: 'number',
-      label: L('davon Essigsäure', 'of which acetic acid'),
+      label: L('zusätzlich Essigsäure', 'additional acetic acid'),
       min: 0,
       max: 0.5,
       step: 0.005,
@@ -251,7 +251,7 @@ export default defineSimulation({
     { key: 'meas', label: L('Messwert', 'Reading') },
     { key: 'vol', label: L('Zugegeben', 'Added') },
     { key: 'eqn', label: L('Reaktion', 'Reaction') },
-    { key: 'state', label: L('Was passiert', 'What happens') },
+    { key: 'state', label: L('Was passiert', 'What happens'), spoiler: true },
     { key: 'eq', label: L('Äquivalenzpunkt', 'Equivalence point'), spoiler: true },
     { key: 'calc', label: L('Auswertung', 'Evaluation'), spoiler: true },
   ],
@@ -420,6 +420,8 @@ export default defineSimulation({
     const fmt = ctx.fmt;
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
     const num = (x: number, d = 2) => fmt.num(x, d);
+    /** Aufgabenmodus (`_hide=1`): Auswertung und Erklärung auch im Bild verdecken. */
+    const hideKey = () => ctx.isHidden('calc');
     const chem = (): ChemTheme => ctx.theme;
 
     let task: CondTask = makeTask(p.qn);
@@ -561,6 +563,8 @@ export default defineSimulation({
       if (mode === 'ueben' || mode === 'vergleich' || mode === 'kohlrausch') {
         for (const k of ['meas', 'vol', 'state', 'eq', 'calc']) ctx.readout(k, null);
         ctx.readout('eqn', null);
+        // Grenzleitfähigkeit der Essigsäure aus den Ionenwerten (nicht durch Verlängern ablesbar)
+        if (mode === 'kohlrausch') ctx.readout('calc', `Λ°(CH₃COOH) = λ(H₃O⁺) + λ(CH₃COO⁻) = ${num(limitingMolarConductivity('acetic'), 1)} S·cm²/mol`);
         return;
       }
       const cp = params();
@@ -1071,12 +1075,14 @@ export default defineSimulation({
       w.head(ctx.t('cardTitle'));
       w.line(s.name[ctx.lang], th.muted, 600);
       w.y += 4;
-      w.line(ctx.t('cardBefore'), th.series[0]!, 700);
-      w.line(s.before[ctx.lang]);
-      w.y += 3;
-      w.line(ctx.t('cardAfter'), th.series[0]!, 700);
-      w.line(s.after[ctx.lang]);
-      w.y += 6;
+      if (!secret && !hideKey()) {
+        w.line(ctx.t('cardBefore'), th.series[0]!, 700);
+        w.line(s.before[ctx.lang]);
+        w.y += 3;
+        w.line(ctx.t('cardAfter'), th.series[0]!, 700);
+        w.line(s.after[ctx.lang]);
+        w.y += 6;
+      }
       if (!secret) {
         w.head(ctx.t('cardEval'));
         const xm = axisMax(cp);
@@ -1086,7 +1092,7 @@ export default defineSimulation({
         fit.crossings.forEach((c, i) => {
           if (c) w.line(tr('cardFit', { v: num(c[0]), t: num(eqs[i]!) }), th.series[4]!, 600);
         });
-        w.line(evaluationText(), th.text, 500);
+        if (!hideKey()) w.line(evaluationText(), th.text, 500);
         w.y += 4;
       }
       w.line(tr(p.corr ? 'cardCorrOn' : 'cardCorr', { v0: num(startVolume(cp), 0) }), th.muted, 500, 11);
@@ -1254,10 +1260,12 @@ export default defineSimulation({
         w.line(row, kohlColor(i), 600);
       });
       w.y += 6;
-      w.line(ctx.t('kStrong'));
-      w.y += 4;
-      w.line(ctx.t('kWeak'));
-      w.y += 4;
+      if (!hideKey()) {
+        w.line(ctx.t('kStrong'));
+        w.y += 4;
+        w.line(ctx.t('kWeak'));
+        w.y += 4;
+      }
       w.line(ctx.t('kModel'), th.muted, 500, 11);
       g.restore();
     }

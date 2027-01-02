@@ -110,7 +110,7 @@ NH₄⁺ + OH⁻ → NH₃ + H₂O: 7 mmol NH₄⁺, 13 mmol NH₃. pH = 9.25 + 
 
 </details>
 
-**4. Making a buffer.** You are to make a phosphate buffer with pH 7.5 (pK_a = 7.21). In what ratio must HPO₄²⁻ and H₂PO₄⁻ be? [Load task](?mode=verhaeltnis&buf=phosphate&ca=0.05&cb=0.1&_hide=1)
+**4. Making a buffer.** You are to make a phosphate buffer with pH 7.5 (pK_a = 7.21). In what ratio must HPO₄²⁻ and H₂PO₄⁻ be? [Load task](?mode=verhaeltnis&buf=phosphate&ca=0.1&cb=0.1&_hide=1)
 
 <details>
 <summary>Solution</summary>

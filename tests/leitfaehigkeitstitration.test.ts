@@ -443,3 +443,19 @@ describe('Leitfähigkeitstitration: Aufgaben', () => {
     expect(parseAnswer('zwei')).toBeNull();
   });
 });
+
+describe('Aufgabe mit Geradengleichungen und Link im Lernmaterial', () => {
+  it('unbekannte Probe Nr. 212 hat 0,09 mol/L (Aufgabe 2)', () => {
+    expect(unknownConc(212, 'hcl-naoh')).toBe(0.09);
+  });
+  it('κ ist am Äquivalenzpunkt positiv, und die gezeigte Kurve knickt dort', () => {
+    for (let n = 1; n <= 600; n++) {
+      const t = makeTask(n);
+      if (t.kind !== 'lines') continue;
+      const m = /κ₁ = (\d+(?:,\d+)?) − (\d+(?:,\d+)?)/.exec(t.text.de)!;
+      const [a, slope] = [m[1]!, m[2]!].map((x) => Number(x.replace(',', '.')));
+      expect(a! - slope! * t.answer).toBeGreaterThan(0);
+      expect((t.setup!.cs! * t.setup!.vs!) / t.setup!.ct!).toBeCloseTo(t.answer, 6);
+    }
+  });
+});

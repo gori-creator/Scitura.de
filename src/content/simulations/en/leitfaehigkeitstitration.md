@@ -103,7 +103,7 @@ Before the equivalence point each Na⁺ replaces one H₃O⁺. H₃O⁺ conducts
 
 </details>
 
-**2. Find the concentration.** 20 mL of hydrochloric acid are titrated with sodium hydroxide (c = 0.5 mol/L). The fitted lines cross at 3.6 mL. Calculate c(HCl). [Load task](?mode=kurve&sys=hcl-naoh&cs=0.09&fit=1&_hide=1)
+**2. Find the concentration.** 20 mL of hydrochloric acid are titrated with sodium hydroxide (c = 0.5 mol/L). The fitted lines cross at 3.6 mL. Calculate c(HCl). [Load task](?mode=labor&sys=hcl-naoh&uk=1&un=212&v=7&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -119,7 +119,7 @@ $\kappa = 0.005 \cdot (349.65 + 76.31) = 2.13\ \text{mS/cm}$
 
 </details>
 
-**4. Match the curve.** Sketch the curves for (a) hydrochloric acid with ammonia solution and (b) acetic acid with ammonia solution and explain the course after the equivalence point. [Load task](?mode=vergleich&cmp=nh3&_hide=1)
+**4. Match the curve.** Sketch the curves for (a) hydrochloric acid with ammonia solution and (b) acetic acid with ammonia solution and explain the course after the equivalence point. [Compare afterwards](?mode=vergleich&cmp=nh3)
 
 <details><summary>Show solution</summary>
 

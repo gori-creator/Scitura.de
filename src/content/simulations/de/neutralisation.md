@@ -45,7 +45,7 @@ Schwefelsäure kann zwei H⁺ abgeben. Deshalb braucht man doppelt so viel Natro
 
 ### Grenzen der Simulation
 
-- Gerechnet wird mit starker Säure und starker Lauge gleicher Konzentration (0,1 mol/L). Bei schwachen Säuren wie Essigsäure liegt der Neutralpunkt nicht bei pH 7.
+- Gerechnet wird mit starker Säure und starker Lauge gleicher Konzentration (0,1 mol/L). Bei schwachen Säuren wie Essigsäure ist die Lösung bei gleich viel Säure und Lauge (Äquivalenzpunkt) nicht neutral, sondern schwach alkalisch.
 - Im Teilchenbild steht jedes Teilchen für sehr viele echte Teilchen; die Wassermoleküle der Lösung selbst sind weggelassen.
 - Die Erwärmung ist ohne Wärmeverluste gerechnet.
 

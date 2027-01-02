@@ -104,9 +104,10 @@ export default defineSimulation({
           ? L('Vergleiche zwei Säuren gleicher Konzentration. Wie viele Teilchen haben ihr Proton abgegeben?', 'Compare two acids of the same concentration. How many particles have given up their proton?')
           : L('Rechne oder wähle die Nummer und gib sie ein.', 'Work it out or choose the number and enter it.'),
   readouts: [
-    { key: 'k', label: L('lg K', 'lg K') },
+    { key: 'k', label: L('lg K', 'lg K'), spoiler: true },
     { key: 'pk', label: L('pK_S', 'pK_a') },
-    { key: 'a', label: L('α (A / B)', 'α (A / B)') },
+    { key: 'kb', label: L('K_S und pK_B', 'K_a and pK_b'), spoiler: true },
+    { key: 'a', label: L('α (A / B)', 'α (A / B)'), spoiler: true },
   ],
   presets: [
     { id: 'start', label: L('HCl gibt ein Proton an Wasser ab', 'HCl gives a proton to water'), values: { mode: 'bronsted', rx: 'hcl' } },
@@ -147,6 +148,8 @@ export default defineSimulation({
     const mode = () => p.mode as Mode;
     const wideOf = (w: number, h: number) => w >= 600 && w / h >= 1.1;
     const pKname = () => tx('pK_S', 'pK_a');
+    /** Aufgabenmodus (`_hide=1`): die gesuchten Angaben auch im Bild verdecken. */
+    const hide = () => ctx.isHidden(mode() === 'bronsted' ? 'k' : mode() === 'leiter' ? 'kb' : 'a');
     const pKbname = () => tx('pK_B', 'pK_b');
 
     function sci(x: number, digits = 2): string {
@@ -354,8 +357,8 @@ export default defineSimulation({
       const t = th();
       const r = inset(area);
       const rx = reactionById(p.rx);
-      const c1 = t.series[0]!;
-      const c2 = t.series[1]!;
+      const c1 = hide() ? t.text : t.series[0]!;
+      const c2 = hide() ? t.text : t.series[1]!;
       const hot = t.series[3]!;
       drawModelStage(g, r, t, t.series[4]!);
       const small = r.w < 420;
@@ -448,6 +451,7 @@ export default defineSimulation({
           g.fillText(s, left ? Math.max(r.x + 10 + half, Math.min(x, middle - 6 - half)) : Math.min(r.x + r.w - 10 - half, Math.max(x, middle + 6 + half)), y);
         };
         place(formula, y0, `800 ${fs}px ${t.font}`);
+        if (hide()) return;
         const rs = small ? 12 : 14;
         g.font = `650 ${rs}px ${t.font}`;
         const room = middle - 6 - (r.x + 10);
@@ -470,16 +474,18 @@ export default defineSimulation({
       const rx = reactionById(p.rx);
       const s = side(rx);
       const arrow = s === 'right' && lgK(rx) > 4 ? '→' : '⇌';
+      const c1 = hide() ? t.text : t.series[0]!;
+      const c2 = hide() ? t.text : t.series[1]!;
       const ph = rx.phases;
       const st = (i: number) => (ph && ph[i] ? `(${ph[i]})` : '');
       const parts = [
-        { text: rx.acid1 + st(0), color: t.series[0]!, role: tx('Säure 1', 'acid 1') },
+        { text: rx.acid1 + st(0), color: c1, role: tx('Säure 1', 'acid 1') },
         { text: '+', color: t.text, role: '' },
-        { text: rx.base2 + st(1), color: t.series[1]!, role: tx('Base 2', 'base 2') },
+        { text: rx.base2 + st(1), color: c2, role: tx('Base 2', 'base 2') },
         { text: arrow, color: t.text, role: '' },
-        { text: rx.base1 + st(2), color: t.series[0]!, role: tx('Base 1', 'base 1') },
+        { text: rx.base1 + st(2), color: c1, role: tx('Base 1', 'base 1') },
         { text: '+', color: t.text, role: '' },
-        { text: rx.acid2 + st(3), color: t.series[1]!, role: tx('Säure 2', 'acid 2') },
+        { text: rx.acid2 + st(3), color: c2, role: tx('Säure 2', 'acid 2') },
       ];
       let fs = r.w < 420 ? 17 : 22;
       g.save();
@@ -504,6 +510,10 @@ export default defineSimulation({
         g.fillText(q.text, x, y);
         centers.push(x + w / 2);
         x += w + gapW;
+      }
+      if (hide()) {
+        g.restore();
+        return;
       }
       g.font = `600 12px ${t.font}`;
       g.textAlign = 'center';
@@ -548,10 +558,11 @@ export default defineSimulation({
       const w = card(r, t.series[0]!);
       w.line(rx.title[ctx.lang], t.text, 750, r.w > 270 ? 15 : 13);
       w.y += 3;
-      w.line(rx.note[ctx.lang], t.text, 500, 11.5);
+      if (!hide()) w.line(rx.note[ctx.lang], t.text, 500, 11.5);
       w.y += 4;
       w.line(tx('Säure = Protonendonator, Base = Protonenakzeptor (Brønsted).', 'Acid = proton donor, base = proton acceptor (Brønsted).'), t.muted, 600, 11);
       w.line(tx('Aus einer Säure wird durch Abgabe von H⁺ ihre korrespondierende Base.', 'Giving up H⁺ turns an acid into its conjugate base.'), t.muted, 500, 11);
+      if (hide()) return w.done();
       w.y += 4;
       w.line(`${pKname()}(${p1.acid}) = ${num(p1.pKa, 2)}`, t.series[0]!, 700, 12);
       w.line(`${pKname()}(${p2.acid}) = ${num(p2.pKa, 2)}`, t.series[1]!, 700, 12);
@@ -691,7 +702,11 @@ export default defineSimulation({
       const pr = pairById(p.ac);
       const w = card(r, t.series[0]!);
       w.line(`${pr.name[ctx.lang]}: ${pr.acid} ⇌ H⁺ + ${pr.base}`, t.text, 700, 12.5);
-      w.line(`${pKname()} = ${num(pr.pKa, 2)} · K = ${sci(fromP(pr.pKa))} mol/L`, t.series[0]!, 700, 12);
+      if (hide()) {
+        w.line(`${pKname()} = ${num(pr.pKa, 2)}`, t.series[0]!, 700, 12);
+        return w.done();
+      }
+      w.line(`${pKname()} = ${num(pr.pKa, 2)} · ${tx('K_S', 'K_a')} = ${sci(fromP(pr.pKa))} mol/L`, t.series[0]!, 700, 12);
       w.line(`${pKbname()}(${pr.base}) = 14 − ${pr.pKa < 0 ? `(${num(pr.pKa, 2)})` : num(pr.pKa, 2)} = ${num(pKb(pr.pKa), 2)}`, t.series[2]!, 700, 12);
       w.line(tx(`Einordnung (Faustregel): ${STRENGTH_NAME[strength(pr.pKa)].de}`, `Classification (rule of thumb): ${STRENGTH_NAME[strength(pr.pKa)].en}`), t.text, 600, 11.5);
       w.y += 4;
@@ -850,7 +865,7 @@ export default defineSimulation({
       g.fillStyle = water;
       g.fillRect(box.x, box.y, box.w, box.h);
       g.fillStyle = color;
-      const head = `${tag}: ${box.w < 210 ? '' : `${pr.acid}, `}α = ${num(a * 100, a < 0.01 ? 2 : 1)} %`;
+      const head = `${tag}: ${box.w < 210 ? '' : `${pr.acid}, `}α = ${hide() ? '?' : `${num(a * 100, a < 0.01 ? 2 : 1)} %`}`;
       g.font = `750 13px ${t.font}`;
       g.textAlign = 'left';
       g.textBaseline = 'top';
@@ -931,8 +946,9 @@ export default defineSimulation({
       ] as const) {
         const pr = pairById(id);
         const a = alphaExact(pr.pKa, c);
-        w.line(`${tag}: ${pr.acid} · ${pKname()} ${num(pr.pKa, 2)} · pH ${num(acidPH(pr.pKa, c), 2)} · α ${num(a * 100, a < 0.01 ? 2 : 1)} %`, color, 700, 11.5);
+        w.line(`${tag}: ${pr.acid} · ${pKname()} ${num(pr.pKa, 2)}${hide() ? '' : ` · pH ${num(acidPH(pr.pKa, c), 2)} · α ${num(a * 100, a < 0.01 ? 2 : 1)} %`}`, color, 700, 11.5);
       }
+      if (hide()) return w.done();
       w.y += 4;
       const pr2 = pairById(p.a2);
       w.line(
@@ -996,10 +1012,14 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function updateReadouts(): void {
-      for (const k of ['k', 'pk', 'a']) ctx.readout(k, null);
+      for (const k of ['k', 'pk', 'kb', 'a']) ctx.readout(k, null);
       const m = mode();
       if (m === 'bronsted') ctx.readout('k', num(lgK(reactionById(p.rx)), 2));
-      else if (m === 'leiter') ctx.readout('pk', num(pairById(p.ac).pKa, 2));
+      else if (m === 'leiter') {
+        const pKa = pairById(p.ac).pKa;
+        ctx.readout('pk', num(pKa, 2));
+        ctx.readout('kb', `${sci(fromP(pKa))} mol/L; ${num(pKb(pKa), 2)}`);
+      }
       else if (m === 'gleichgewicht') {
         const c = 10 ** p.lc;
         ctx.readout('a', `${num(alphaExact(pairById(p.a1).pKa, c) * 100, 1)} % / ${num(alphaExact(pairById(p.a2).pKa, c) * 100, 1)} %`);

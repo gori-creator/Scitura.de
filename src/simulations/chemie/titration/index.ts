@@ -537,6 +537,8 @@ export default defineSimulation({
     const indicator = (): Indicator | null => (p.ind === 'none' ? null : indicatorById(p.ind));
     const xLabel = () => ctx.t(sample().kind === 'acid' ? 'xAcid' : 'xBase');
     const num = (x: number, d = 2) => fmt.num(x, d);
+    /** Aufgabenmodus (`_hide=1`): Kennwerte, Näherungen und „passt“ auch im Bild verdecken. */
+    const hideKey = () => p.mode !== 'ueben' && ctx.isHidden('eq');
 
     /* -------------------------------------------------------------- */
     /* Diagramm einrichten                                            */
@@ -910,6 +912,7 @@ export default defineSimulation({
     const plot_xmax = () => plot.toWorld(plot.rect.x + plot.rect.w - 16, 0)[0];
 
     function eqMarkers(tp: TitrationParams, color: string, withHidden = false): void {
+      if (hideKey()) return;
       const s = SAMPLES[tp.sample];
       const vis = eqVolumes(tp);
       const all = withHidden ? allEqVolumes(tp) : vis;
@@ -1023,7 +1026,7 @@ export default defineSimulation({
           plot.text(t.v, t.pH, tr('tangentEP', { v: num(t.v, 2) }), { color: col, size: 12, weight: 'bold', align: right ? 'left' : 'right', offset: [right ? 12 : -12, sample().kind === 'acid' ? 16 : -16] });
         }
       }
-      if (he && pk !== null) {
+      if (he && pk !== null && !hideKey()) {
         plot.segment([0, he.pH], [he.v, he.pH], { color: th.series[2], width: 1.2, dash: [3, 4] });
         plot.point(he.v, he.pH, { color: th.series[2], radius: 6 });
         const key = s.id === 'nh3' ? 'halfBase' : s.id === 'na2co3' ? 'halfCarb' : 'half';
@@ -1031,7 +1034,7 @@ export default defineSimulation({
       }
       eqMarkers(tp, th.series[1]!, s.allEq.length > 1);
       // Schulnäherungen
-      if (p.ap) {
+      if (p.ap && !hideKey()) {
         for (const a of approximations(tp)) {
           if (a.v > xmax) continue;
           plot.point(a.v, a.pH, { color: th.series[4], radius: 5, hollow: true });
@@ -1077,7 +1080,7 @@ export default defineSimulation({
         g.fillStyle = color;
         y = wrapText(t, x, y, maxW, size * 1.35);
       };
-      if (p.ap) {
+      if (p.ap && !hideKey()) {
         head(ctx.t('approxTitle'));
         const list = approximations(tp);
         if (!list.length) line(ctx.t('approxNone'), th.muted);
@@ -1098,7 +1101,7 @@ export default defineSimulation({
         line(`${ctx.t('cardN')}: n = ${num(tp.cs, 3)} mol/L · ${num(tp.vs, 0)} mL = ${num(sampleMmol(tp), 3)} mmol`, th.text, 500, 12);
         line(`${ctx.t('cardStart')}: ${num(phAt(tp, 0))}`, th.text, 500, 12);
         const he = halfEq(tp);
-        const secret = p.mode === 'kurve' && p.gs && !revealed;
+        const secret = (p.mode === 'kurve' && p.gs && !revealed) || hideKey();
         if (he && !secret) line(`${ctx.t('cardHalf')}: ${num(he.v)} mL, pH ${num(he.pH)}`, th.series[2]!, 600, 12);
         if (!secret) for (const v of eqVolumes(tp)) line(`${ctx.t('cardEq')}: ${num(v)} mL, pH ${num(phAt(tp, v))}`, th.series[1]!, 600, 12);
         y += 6;
@@ -1317,7 +1320,7 @@ export default defineSimulation({
         g.stroke();
         // passt? Punkt darunter
         const res = indicatorResult(tp, ind, axisMax(tp));
-        const ok = res.suitable && Math.abs(res.vEq - veq) < 1e-9;
+        const ok = res.suitable && Math.abs(res.vEq - veq) < 1e-9 && !hideKey();
         g.fillStyle = ok ? th.series[2]! : withAlpha(th.muted, 0.5);
         g.beginPath();
         g.arc(x + bw / 2, yBot + 7, ok ? 3.2 : 2.2, 0, Math.PI * 2);
@@ -1333,6 +1336,10 @@ export default defineSimulation({
       g.fill();
       g.fillStyle = th.text;
       g.fillText(ctx.t('indFits'), x0 + 11, ly);
+      if (hideKey()) {
+        g.restore();
+        return;
+      }
       // pH am Äquivalenzpunkt als Linie über die Leiter
       const ye = plot.py(eqPH);
       g.strokeStyle = th.series[1]!;
@@ -1363,8 +1370,10 @@ export default defineSimulation({
         if (res.vChange === null || res.errorPct === null) rows.push({ text: ctx.t('indNever'), color: th.series[3]!, weight: 500 });
         else {
           rows.push({ text: tr('indChange', { v: num(res.vChange) }), color: th.text, weight: 500 });
-          rows.push({ text: tr('indError', { e: fmt.signed(res.errorPct, 1) }), color: th.text, weight: 500 });
-          rows.push({ text: ctx.t(res.suitable ? 'indGood' : 'indBad'), color: res.suitable ? th.series[2]! : th.series[3]!, weight: 700 });
+          if (!hideKey()) {
+            rows.push({ text: tr('indError', { e: fmt.signed(res.errorPct, 1) }), color: th.text, weight: 500 });
+            rows.push({ text: ctx.t(res.suitable ? 'indGood' : 'indBad'), color: res.suitable ? th.series[2]! : th.series[3]!, weight: 700 });
+          }
         }
       }
       g.save();
