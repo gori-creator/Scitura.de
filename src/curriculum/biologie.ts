@@ -293,6 +293,38 @@ export const biologie: Subject = {
           },
         ]),
         topic('sinne', L('Sinne', 'Senses'), [
+          // Nr. 47
+          {
+            id: 'sinne',
+            status: 'ready',
+            slug: L('sinne-und-wahrnehmung', 'senses-and-perception'),
+            title: L('Sinne und Wahrnehmung', 'Senses and perception'),
+            summary: L(
+              'Verfolge den Weg vom Reiz zur Wahrnehmung, erlebe den Warm-kalt-Versuch, vergleiche Tastpunkte, schmecke und rieche, prüfe Täuschungen mit dem Lineal und sieh die Welt mit Sinnen von Tieren. Mit Aufgaben.',
+              'Follow the path from stimulus to perception, try the warm-cold experiment, compare touch points, taste and smell, check illusions with a ruler and see the world through animal senses. With tasks.',
+            ),
+            grades: [5, 9],
+            keywords: L(
+              ['Sinne', 'Sinnesorgane', 'Reiz', 'Sinneszelle', 'Nerv', 'Gehirn', 'Wahrnehmung', 'Reiz-Reaktions-Kette', 'Tastsinn', 'Tastkörperchen', 'Zweipunktschwelle', 'Temperatursinn', 'Anpassung', 'Geschmack', 'Geruch', 'Zunge', 'Nase', 'umami', 'Sinnestäuschung', 'Müller-Lyer', 'Echoortung', 'Ultraschall', 'UV-Sehen', 'elektrischer Sinn', 'Wärmesinn'],
+              ['senses', 'sense organs', 'stimulus', 'sensory cell', 'nerve', 'brain', 'perception', 'sense of touch', 'touch receptors', 'two-point threshold', 'temperature sense', 'adaptation', 'taste', 'smell', 'tongue', 'nose', 'umami', 'illusion', 'Müller-Lyer', 'echolocation', 'ultrasound', 'UV vision', 'electric sense', 'heat sense'],
+            ),
+          },
+          // Nr. 46
+          {
+            id: 'ohr',
+            status: 'ready',
+            slug: L('ohr-und-hoeren', 'ear-and-hearing'),
+            title: L('Ohr und Hören', 'The ear and hearing'),
+            summary: L(
+              'Erkunde den Schnitt durch das Ohr, verfolge den Schall bis zum Hörnerv, finde in der Hörschnecke den Ort jeder Tonhöhe, prüfe Lärm und Hörschutz, höre Richtungen und verstehe das Gleichgewichtsorgan. Mit Aufgaben.',
+              'Explore a section through the ear, follow sound to the auditory nerve, find the place of each pitch in the cochlea, check noise and hearing protection, locate directions and understand the organ of balance. With tasks.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Ohr', 'Hören', 'Ohrmuschel', 'Gehörgang', 'Trommelfell', 'Gehörknöchelchen', 'Hammer', 'Amboss', 'Steigbügel', 'ovales Fenster', 'Hörschnecke', 'Haarzellen', 'Hörnerv', 'Ohrtrompete', 'Lärm', 'Hörschutz', 'Hörschaden', 'Richtungshören', 'Gleichgewichtssinn', 'Bogengänge', 'Hörgerät', 'Cochlea-Implantat', 'Gebärdensprache'],
+              ['ear', 'hearing', 'auricle', 'ear canal', 'eardrum', 'ossicles', 'hammer', 'anvil', 'stirrup', 'oval window', 'cochlea', 'hair cells', 'auditory nerve', 'Eustachian tube', 'noise', 'hearing protection', 'hearing damage', 'sound localisation', 'sense of balance', 'semicircular canals', 'hearing aid', 'cochlear implant', 'sign language'],
+            ),
+          },
           // Nr. 20
           {
             id: 'auge',
@@ -311,6 +343,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
+          // Nr. 48
+          {
+            id: 'bakterien-viren',
+            status: 'ready',
+            slug: L('bakterien-und-viren', 'bacteria-and-viruses'),
+            title: L('Bakterien und Viren', 'Bacteria and viruses'),
+            summary: L(
+              'Vergleiche Bau und Größe von Bakterium und Virus, lass Bakterien wachsen, verfolge die Vermehrung eines Virus und verschiebe die Anteile mit einem Antibiotikum. Mit Ausbreitung, nützlichen Bakterien und Aufgaben.',
+              'Compare the structure and size of a bacterium and a virus, let bacteria grow, follow how a virus replicates and watch the shares shift under an antibiotic. With spread of infections, useful bacteria and tasks.',
+            ),
+            grades: [7, 10],
+            keywords: L(
+              ['Bakterien', 'Viren', 'Bakterium', 'Virus', 'Zellwand', 'Plasmid', 'Kapsid', 'Zellteilung', 'Verdopplungszeit', 'Wachstumskurve', 'exponentielles Wachstum', 'Wirtszelle', 'Virusvermehrung', 'Antibiotikum', 'Antibiotika', 'Resistenz', 'Selektion', 'Ansteckung', 'R-Wert', 'Reproduktionszahl', 'Herdenschutz', 'Infektionskrankheiten', 'Mikroorganismen', 'Milchsäurebakterien', 'Darmbakterien', 'Knöllchenbakterien', 'Karies', 'Salmonellen'],
+              ['bacteria', 'viruses', 'bacterium', 'virus', 'cell wall', 'plasmid', 'capsid', 'cell division', 'doubling time', 'growth curve', 'exponential growth', 'host cell', 'virus replication', 'antibiotic', 'antibiotics', 'resistance', 'selection', 'infection', 'R value', 'reproduction number', 'herd immunity', 'infectious diseases', 'microorganisms', 'lactic acid bacteria', 'gut bacteria', 'rhizobia', 'tooth decay', 'Salmonella'],
+            ),
+          },
           // Nr. 17
           {
             id: 'immunsystem',
@@ -490,6 +538,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
+          // Nr. 53
+          {
+            id: 'gentechnik-nutzen',
+            status: 'ready',
+            slug: L('gentechnik-anwendungen', 'uses-of-genetic-engineering'),
+            title: L('Gentechnik: Anwendungen', 'Uses of genetic engineering'),
+            summary: L(
+              'Baue einen Plasmidring für Insulin, führe die Genschere CRISPR/Cas9 zur Schnittstelle, verfolge Resistenz bei Bt-Mais, ergänze den Stoffwechsel von Reis und wäge Argumente ab. Mit Aufgaben.',
+              'Build a plasmid ring for insulin, lead the CRISPR/Cas9 gene scissors to the cutting site, follow resistance to Bt maize, complete the metabolism of rice and weigh up arguments. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Gentechnik', 'Insulin', 'Proinsulin', 'Plasmid', 'Promotor', 'Introns', 'Antibiotikaresistenz', 'Bioreaktor', 'CRISPR', 'Cas9', 'Genschere', 'Leit-RNA', 'PAM', 'Leseraster', 'Gentherapie', 'Sichelzellkrankheit', 'Bt-Mais', 'Maiszünsler', 'Resistenz', 'Goldener Reis', 'Beta-Carotin', 'Soja', 'transgen', 'GVO', 'Abwägen', 'Bewertung'],
+              ['genetic engineering', 'insulin', 'proinsulin', 'plasmid', 'promoter', 'introns', 'antibiotic resistance', 'bioreactor', 'CRISPR', 'Cas9', 'gene scissors', 'guide RNA', 'PAM', 'reading frame', 'gene therapy', 'sickle cell disease', 'Bt maize', 'corn borer', 'resistance', 'Golden Rice', 'beta-carotene', 'soya', 'transgenic', 'GMO', 'evaluation'],
+            ),
+          },
           // Nr. 24
           {
             id: 'gentechnik',
@@ -660,6 +724,22 @@ export const biologie: Subject = {
               ['insects', 'body plan', 'head', 'thorax', 'abdomen', 'exoskeleton', 'chitin', 'honeybee', 'bee colony', 'queen', 'worker', 'drone', 'butterfly', 'beetle', 'hymenoptera', 'true flies', 'metamorphosis', 'caterpillar', 'pupa', 'larva', 'moulting', 'mouthparts', 'tracheae', 'open circulation', 'ladder-like nervous system', 'compound eye'],
             ),
           },
+          // Nr. 54
+          {
+            id: 'vogelflug',
+            status: 'ready',
+            slug: L('voegel-und-fliegen', 'birds-and-flight'),
+            title: L('Vögel und Fliegen', 'Birds and flight'),
+            summary: L(
+              'Reiße eine Feder auf und streiche sie wieder glatt, lass einen Bussard im Wind abheben, im Aufwind kreisen und weit gleiten, vergleiche Flugarten, hohle Knochen und Flügelformen. Mit Aufgaben.',
+              'Tear a feather open and stroke it smooth again, let a buzzard lift off in the wind, circle in rising air and glide far, compare ways of flying, hollow bones and wing shapes. With tasks.',
+            ),
+            grades: [5, 6],
+            keywords: L(
+              ['Vögel', 'Vogelflug', 'Fliegen', 'Feder', 'Schwungfeder', 'Daune', 'Haken', 'Auftrieb', 'Anstellwinkel', 'Gleitflug', 'Segelflug', 'Aufwind', 'Thermik', 'Schlagflug', 'Schwirrflug', 'hohle Knochen', 'Brustbeinkamm', 'Flugmuskeln', 'Bussard', 'Mauersegler', 'Albatros', 'Kolibri', 'Taube', 'Pinguin', 'Strauß', 'Angepasstheit', 'Leichtbau'],
+              ['birds', 'bird flight', 'flying', 'feather', 'flight feather', 'down feather', 'hooks', 'lift', 'angle of attack', 'gliding', 'soaring', 'rising air', 'thermal', 'flapping flight', 'hovering', 'hollow bones', 'keel', 'flight muscles', 'buzzard', 'swift', 'albatross', 'hummingbird', 'pigeon', 'penguin', 'ostrich', 'adaptation', 'lightweight construction'],
+            ),
+          },
           // Nr. 50
           {
             id: 'wirbellose',
@@ -728,6 +808,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('oekosystem', L('Ökosystem', 'Ecosystem'), [
+          // Nr. 55
+          {
+            id: 'wald',
+            status: 'ready',
+            slug: L('wald-im-jahr', 'forest-through-the-year'),
+            title: L('Der Wald im Jahr', 'The forest through the year'),
+            summary: L(
+              'Ordne Tiere und Pflanzen in die Stockwerke ein, drehe das Jahr und miss das Licht am Boden, sieh zu, wie Laub zu Erde wird, verbinde Baum und Pilz und setze Borkenkäfer in Forst oder Mischwald aus. Mit Aufgaben.',
+              'Place animals and plants in the layers, move through the year and measure the light on the ground, watch leaves become soil, connect tree and fungus and release bark beetles in a plantation or a mixed forest. With tasks.',
+            ),
+            grades: [5, 8],
+            keywords: L(
+              ['Wald', 'Ökosystem Wald', 'Stockwerke', 'Baumschicht', 'Strauchschicht', 'Krautschicht', 'Moosschicht', 'Wurzelschicht', 'Frühblüher', 'Buschwindröschen', 'Laubwald', 'Buche', 'Fichte', 'Laubstreu', 'Zersetzung', 'Humus', 'Destruenten', 'Bodentiere', 'Regenwurm', 'Totholz', 'Mykorrhiza', 'Symbiose', 'Steinpilz', 'Borkenkäfer', 'Monokultur', 'Mischwald', 'Forst'],
+              ['forest', 'forest ecosystem', 'layers', 'tree layer', 'shrub layer', 'herb layer', 'moss layer', 'root layer', 'spring flowers', 'wood anemone', 'deciduous forest', 'beech', 'spruce', 'leaf litter', 'decomposition', 'humus', 'decomposers', 'soil animals', 'earthworm', 'dead wood', 'mycorrhiza', 'symbiosis', 'penny bun', 'bark beetle', 'monoculture', 'mixed forest', 'plantation'],
+            ),
+          },
           // Nr. 22
           {
             id: 'nahrungsnetz',

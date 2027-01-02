@@ -67,6 +67,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "SI.1",
               title: L("Hören und das Ohr", "Hearing and the ear"),
               summary: L("Funktionsmodelle des Ohrs im Themenfeld Schall, Licht und Sinne.", "Working models of the ear in the topic sound, light and the senses."),
+              simulations: ["ohr"],
             },
             {
               code: "SI.2",
@@ -137,7 +138,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.1.2",
               title: L("Struktur und Dynamik eines Ökosystems", "Structure and dynamics of an ecosystem"),
               summary: L("Wechselbeziehungen, Trophiestufen, Energiefluss und Umweltfaktoren an einem schulnahen Ökosystem.", "Interactions, trophic levels, energy flow and environmental factors in an ecosystem near the school."),
-              simulations: ["nahrungsnetz", "oekologische-nische"],
+              simulations: ["nahrungsnetz", "oekologische-nische", "wald"],
             },
             {
               code: "2.1.3",
@@ -156,7 +157,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "3.1.1",
               title: L("Immunsystem und Infektionskrankheiten", "Immune system and infectious diseases"),
               summary: L("Bakterien und Viren, Ausbreitung von Infektionen, Antigen-Antikörper-Reaktion, Impfungen; Schutz vor Geschlechtskrankheiten und Verhütung.", "Bacteria and viruses, spread of infections, antigen-antibody reaction, vaccination; protection against sexually transmitted diseases and contraception."),
-              simulations: ["immunsystem"],
+              simulations: ["immunsystem", "bakterien-viren"],
             },
             {
               code: "3.1.2",
@@ -350,7 +351,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "4.2",
               title: L("Gentechnik (erhöhtes Niveau)", "Genetic engineering (advanced level)"),
               summary: L("Nur erhöhtes Niveau: PCR, Gelelektrophorese, Einbau von DNA und gentechnisch veränderte Organismen.", "Advanced level only: PCR, gel electrophoresis, inserting DNA and genetically modified organisms."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
             {
               code: "4.3",

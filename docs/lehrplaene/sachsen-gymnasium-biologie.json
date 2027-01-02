@@ -91,7 +91,8 @@
           },
           "simulations": [
             "verhalten",
-            "wirbeltiere"
+            "wirbeltiere",
+            "vogelflug"
           ]
         },
         {
@@ -344,8 +345,9 @@
                 "de": "Stockwerke und Jahreszeiten im Mischwald, Sporenpflanzen und Pilze, Gefährdung und Erhalt.",
                 "en": "Layers and seasons of a mixed forest, spore plants and fungi, threats and conservation."
               },
-              "simulations": [],
-              "luecke": "Ökosystem Wald"
+              "simulations": [
+                "wald"
+              ]
             },
             {
               "code": "LB4.2",
@@ -1027,8 +1029,9 @@
                 "de": "Klassische Züchtungsmethoden und Prinzip der gentechnischen Veränderung.",
                 "en": "Classical breeding and the principle of genetic modification."
               },
-              "simulations": [],
-              "luecke": "Züchtung und Gentechnik"
+              "simulations": [
+                "gentechnik-nutzen"
+              ]
             }
           ]
         },
@@ -1126,7 +1129,8 @@
             "en": "Options on uses of genetic engineering, hypotheses on the origin of life and memory."
           },
           "simulations": [
-            "gehirn-lernen"
+            "gehirn-lernen",
+            "gentechnik-nutzen"
           ]
         }
       ]
@@ -1519,8 +1523,9 @@
                 "de": "Nur im Leistungskurs: Vektoren, Genaustausch bei Bakterien, Vermehrung von Viren und transgene Organismen.",
                 "en": "Advanced course only: vectors, bacterial gene transfer, viral replication and transgenic organisms."
               },
-              "simulations": [],
-              "luecke": "Gentechnik"
+              "simulations": [
+                "gentechnik-nutzen"
+              ]
             }
           ]
         },
@@ -1687,8 +1692,9 @@
             "de": "Grundkurs: Allergien, Krebs, Nervensysteme, Verhaltenspraktikum, Grüne Gentechnik. Leistungskurs: Allergien/Autoimmunität, Stoffwechselevolution, Gefäßpflanzen, Verhalten, Genetik-Praktikum.",
             "en": "Basic: allergies, cancer, nervous systems, behaviour lab, plant biotechnology. Advanced: allergy/autoimmunity, evolution of metabolism, vascular plants, behaviour, genetics lab."
           },
-          "simulations": [],
-          "luecke": "Wahlthemen Oberstufe"
+          "simulations": [
+            "gentechnik-nutzen"
+          ]
         }
       ]
     }

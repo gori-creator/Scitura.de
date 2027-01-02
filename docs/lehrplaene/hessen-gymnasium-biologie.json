@@ -183,7 +183,8 @@
             "en": "One group in depth (lightweight construction and feathers, or streamlining, gills and swim bladder), migration, orientation and reproduction."
           },
           "simulations": [
-            "wirbeltiere"
+            "wirbeltiere",
+            "vogelflug"
           ]
         },
         {
@@ -289,8 +290,9 @@
                 "de": "Aufbau von Wald oder Gewässer, typische Arten, Exkursion und Überblick über die Reiche.",
                 "en": "Structure of forest or water body, typical species, field trip and overview of the kingdoms."
               },
-              "simulations": [],
-              "luecke": "Bestimmen und Ordnen"
+              "simulations": [
+                "wald"
+              ]
             },
             {
               "code": "7.3.2",
@@ -465,8 +467,9 @@
                 "de": "Gentest, Gentherapie und Klonen und ethische Fragen.",
                 "en": "Genetic testing, gene therapy, cloning and ethical questions."
               },
-              "simulations": [],
-              "luecke": "Gentechnik Anwendungen"
+              "simulations": [
+                "gentechnik-nutzen"
+              ]
             }
           ]
         },
@@ -698,8 +701,9 @@
             "de": "Präimplantationsdiagnostik und Ethik. Im Leistungskurs zusätzlich: CRISPR/Cas, Chancen und Risiken und Medikamentenherstellung.",
             "en": "Preimplantation diagnosis and ethics. Advanced course also: CRISPR/Cas, benefits and risks, drug production."
           },
-          "simulations": [],
-          "luecke": "CRISPR"
+          "simulations": [
+            "gentechnik-nutzen"
+          ]
         },
         {
           "code": "Q1.5",

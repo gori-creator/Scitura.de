@@ -369,7 +369,8 @@
               },
               "simulations": [
                 "oekologische-nische",
-                "raeuber-beute"
+                "raeuber-beute",
+                "wald"
               ]
             },
             {
@@ -488,8 +489,9 @@
                 "de": "Verfahren, Züchtung bei Tier und Pflanze sowie Bewertung.",
                 "en": "Methods, breeding of animals and plants and their assessment."
               },
-              "simulations": [],
-              "luecke": "Gentechnik"
+              "simulations": [
+                "gentechnik-nutzen"
+              ]
             }
           ]
         },
@@ -883,7 +885,8 @@
                 "en": "PCR, gel electrophoresis, genetically modified organisms and gene therapy."
               },
               "simulations": [
-                "gentechnik"
+                "gentechnik",
+                "gentechnik-nutzen"
               ]
             }
           ]

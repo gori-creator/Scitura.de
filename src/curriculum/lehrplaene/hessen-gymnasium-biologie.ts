@@ -93,7 +93,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "6.2",
           title: L("Angepasstheit: Vögel oder Fische (22 Std.)", "Adaptation: birds or fish (22 h)"),
           summary: L("Eine Gruppe vertieft (Leichtbau und Feder oder Stromlinie, Kiemen, Schwimmblase), Wanderung, Orientierung und Fortpflanzung.", "One group in depth (lightweight construction and feathers, or streamlining, gills and swim bladder), migration, orientation and reproduction."),
-          simulations: ["wirbeltiere"],
+          simulations: ["wirbeltiere", "vogelflug"],
         },
         {
           code: "6.3",
@@ -141,6 +141,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "7.3.1",
               title: L("Lebensraum und Arten erkunden", "Exploring habitat and species"),
               summary: L("Aufbau von Wald oder Gewässer, typische Arten, Exkursion und Überblick über die Reiche.", "Structure of forest or water body, typical species, field trip and overview of the kingdoms."),
+              simulations: ["wald"],
             },
             {
               code: "7.3.2",
@@ -178,6 +179,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "9.1.2",
               title: L("Ohr", "Ear"),
               summary: L("Schallleitung, Haarzellen, Gleichgewichtssinn und Schutz.", "Sound conduction, hair cells, sense of balance and protection."),
+              simulations: ["ohr"],
             },
             {
               code: "9.1.3",
@@ -220,6 +222,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "9.4.3",
               title: L("Methoden der Gentechnik", "Methods of genetic engineering"),
               summary: L("Gentest, Gentherapie und Klonen und ethische Fragen.", "Genetic testing, gene therapy, cloning and ethical questions."),
+              simulations: ["gentechnik-nutzen"],
             },
           ],
         },
@@ -244,7 +247,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "KC.3",
               title: L("Regulation, Hormone und Stoffkreisläufe", "Regulation, hormones and matter cycles"),
               summary: L("Regelkreise, Hormone als Botenstoffe, globale Kreisläufe wie der Kohlenstoffkreislauf und Bakterien und Viren.", "Control loops, hormones as messengers, global cycles such as the carbon cycle, bacteria and viruses."),
-              simulations: ["blutzucker", "nahrungsnetz", "stress-hormone"],
+              simulations: ["blutzucker", "nahrungsnetz", "stress-hormone", "bakterien-viren"],
             },
           ],
         },
@@ -325,6 +328,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "Q1.4",
           title: L("Anwendungsgebiete der Gentechnik und ihre Herausforderungen (nicht verbindlich)", "Applications of genetic engineering and their challenges (optional)"),
           summary: L("Präimplantationsdiagnostik und Ethik. Im Leistungskurs zusätzlich: CRISPR/Cas, Chancen und Risiken und Medikamentenherstellung.", "Preimplantation diagnosis and ethics. Advanced course also: CRISPR/Cas, benefits and risks, drug production."),
+          simulations: ["gentechnik-nutzen"],
         },
         {
           code: "Q1.5",

@@ -2,6 +2,33 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Sinne und Wahrnehmung (`sinne`, Biologie Nr. 47)
+
+Steckbrief: `docs/biologie/steckbriefe/sinne.md`. Fehlt ein Foto, zeichnet die Simulation eine Ersatzdarstellung; Körperteile, Szenen und Täuschungen sind immer gezeichnet.
+
+| Simulation | Datei | Größe | Stelle | Ersatz / Herkunft |
+|---|---|---|---|---|
+| `sinne` | `src/assets/sims/sinne/chili.webp` (Prompt: Paket P55-D) | 384 × 384 | Schmecken und riechen | gezeichnet: Probe ohne Foto (nur Duftteilchen und Text) |
+| `sinne` | `src/assets/sims/sinne/minze.webp` (Prompt: Paket P55-D) | 384 × 384 | Schmecken und riechen | Text und Taste |
+| `sinne` | `src/assets/sims/sinne/parfuemflakon.webp` (Prompt: Paket P54-E) | 384 × 384 | Reizweg (Riechen), Üben | farbiger Punkt |
+| `sinne` | `src/assets/sims/sinne/sandpapier.webp` (Prompt: Paket P54-E) | 384 × 384 | Reizweg (Tasten) | farbiger Punkt |
+| `sinne` | `src/assets/sims/sinne/klapperschlange.webp` (Prompt: Paket P54-E) | 512 × 384 | Sinne der Tiere, Üben | farbiger Punkt; Szene ohne Schlange |
+| `sinne` | `src/assets/sims/sinne/facettenauge.webp` (Prompt: Paket P55-E) | 512 × 384 | Sinne der Tiere (Biene; zeigt eine Fliege) | entfällt |
+| `sinne` | `src/assets/sims/sinne/hundenase.webp` (Prompt: Paket P55-E) | 384 × 384 | Sinne der Tiere (Hund), Üben | entfällt |
+| `sinne` | `src/assets/sims/sinne/fledermaus.webp` | 384 × 384 | Sinne der Tiere, Üben | gezeichnete Fledermaus; Kopie aus `src/assets/sims/wirbeltiere/fledermaus.webp` |
+| `sinne` | `src/assets/sims/sinne/hai.webp` | 800 × 400 | Sinne der Tiere, Üben | Szene ohne Hai; Kopie aus `src/assets/sims/wirbeltiere/hai.webp` |
+| `sinne` | `src/assets/sims/sinne/waldkauz.webp` | 384 × 384 | Sinne der Tiere, Üben | Szene ohne Kauz; Kopie aus `src/assets/sims/biodiversitaet/waldkauz.webp` |
+| `sinne` | `src/assets/sims/sinne/hund.webp` | 384 × 384 | Reizweg (Hören), Sinne der Tiere | farbiger Punkt; Szene ohne Hund; Kopie aus `src/assets/sims/haustiere/hund.webp` |
+| `sinne` | `src/assets/sims/sinne/honigbiene.webp` | 768 × 512 | Sinne der Tiere, Üben | farbiger Punkt; Kopie aus `src/assets/sims/insekten/honigbiene.webp` |
+| `sinne` | `src/assets/sims/sinne/zitrone.webp` | 512 × 384 | Reizweg, Schmecken, Üben | farbiger Punkt; Kopie aus `src/assets/sims/naechste-nachbarn/zitrone.webp` |
+| `sinne` | `src/assets/sims/sinne/eiswuerfel.webp` | 512 × 512 | Reizweg (Temperatur), Üben | farbiger Punkt; Kopie aus `src/assets/sims/aggregatzustaende/eiswuerfel.webp` |
+| `sinne` | `src/assets/sims/sinne/vogelfeder.webp` | 360 × 135 | Üben | entfällt; Kopie aus `src/assets/sims/gehirn-lernen/vogelfeder.webp` |
+| `sinne` | `src/assets/sims/sinne/zucker.webp` | 384 × 384 | Reizweg (Schmecken), Proben, Üben | Text und Taste; Kopie aus `src/assets/sims/naehrstoffe/zucker.webp` |
+| `sinne` | `src/assets/sims/sinne/kochsalz.webp` | 400 × 300 | Proben, Üben | Text und Taste; Kopie aus `src/assets/sims/neutralisation/kochsalz.webp` |
+| `sinne` | `src/assets/sims/sinne/kaffee.webp` | 384 × 384 | Proben, Üben | Text und Taste; Kopie aus `src/assets/sims/ph-wert/kaffee.webp` |
+| `sinne` | `src/assets/sims/sinne/kaese.webp` | 384 × 384 | Proben, Üben | Text und Taste; Kopie aus `src/assets/sims/naehrstoffe/kaese.webp` |
+| `sinne` | `src/assets/vorschau/sinne.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-H |
+
 ## Wärmeausdehnung, Ausbau (`waermeausdehnung`, Runde 177, 25.12.2026)
 
 Steckbrief: `docs/steckbriefe/waermeausdehnung.md`. Die älteren Fotos stehen in den Abschnitten weiter unten. 12 Fotos sind als Kopie aus anderen Simulationen übernommen (Prompts dort), 9 sind noch nicht geliefert (Runde 177). Ersatzgrafiken: `src/simulations/physik/waermeausdehnung/tiles.ts`.
@@ -9277,6 +9304,23 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos
 | `wirbellose` | `seestern` | `src/assets/sims/wirbellose/seestern.webp` (aus `src/assets/sims/goldener-schnitt/seestern.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
 | `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
 | `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |
+
+## Biologie: Ohr und Hören (`ohr`, 02.01.2027)
+
+Fünf Fotos aus den Lieferungen P54 (`incoming/ohr/`), fünf Kopien vorhandener Bilder. Keine neuen Wünsche.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `ohr` | `modell` | `src/assets/sims/ohr/ohrmodell.webp` (aus `incoming/ohr/ohrmodell.webp`) | 512 × 384 | Aufbau (Modell aus dem Unterricht) | ohne Bild entfällt; die Zeichnung zeigt alle Teile; Prompt: Paket P54 |
+| `ohr` | `boxen` | `src/assets/sims/ohr/lautsprecherturm.webp` (aus `incoming/ohr/lautsprecherturm.webp`) | 384 × 512 | Hörschutz (Konzert), Aufgaben | gezeichnete Boxen; Prompt: Paket P54 |
+| `ohr` | `hammer` | `src/assets/sims/ohr/presslufthammer.webp` (aus `incoming/ohr/presslufthammer.webp`) | 384 × 512 | Hörschutz (Presslufthammer) | gezeichneter Hammer; Prompt: Paket P54 |
+| `ohr` | `kapsel` | `src/assets/sims/ohr/gehoerschutz.webp` (aus `incoming/ohr/gehoerschutz.webp`) | 384 × 384 | Hörschutz (getragen), Aufgaben | gezeichnete Hörer; Prompt: Paket P54 |
+| `ohr` | `stoepsel` | `src/assets/sims/ohr/ohrstoepsel.webp` (aus `incoming/ohr/ohrstoepsel.webp`) | 384 × 384 | Hörschutz (getragen) | ohne Bild entfällt; Schalter und Text bleiben; Prompt: Paket P54 |
+| `ohr` | `kopfhoerer` | `src/assets/sims/ohr/kopfhoerer.webp` (aus `src/assets/sims/abtasten/kopfhoerer.webp`) | 384 × 384 | Hörschutz (Kopfhörer) | gezeichneter Kopfhörer; Prompt dort |
+| `ohr` | `gabel` | `src/assets/sims/ohr/stimmgabel.webp` (aus `src/assets/sims/schall/stimmgabel.webp`) | 203 × 624 | Weg des Schalls | gezeichnete Stimmgabel; Prompt dort |
+| `ohr` | `hoergeraet` | `src/assets/sims/ohr/hoergeraet.webp` (aus `src/assets/sims/batterien-akkus/hoergeraet.webp`) | 512 × 512 | Aufbau (Ohrmuschel, Gehörgang) | ohne Bild entfällt; Prompt dort |
+| `ohr` | `glocke` | `src/assets/sims/ohr/kirchenglocke.webp` (aus `src/assets/sims/uneigentliche-integrale/kirchenglocke.webp`) | 512 × 512 | Richtung hören (Schallquelle) | gezeichnete Glocke; Prompt dort |
+| `ohr` | `src/assets/vorschau/ohr.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-G |
 | `wirbellose` | `src/assets/vorschau/wirbellose.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-A |
 
 ## Biologie: Ernährung und Energiebedarf (`ernaehrung`, 02.01.2027)
@@ -9324,6 +9368,27 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fot
 | `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
 
+## Biologie: Bakterien und Viren (`bakterien-viren`, 02.01.2027)
+
+Lieferfotos aus `incoming/bakterien-viren/` und Kopien vorhandener Bilder.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik; Prompt |
+|---|---|---|---|---|---|
+| `bakterien-viren` | `rods` | `src/assets/sims/bakterien-viren/staebchen-rem.webp` | 512 × 384 | Bau: Aufnahme im Elektronenmikroskop, Aufgaben | gezeichnete Stäbchen; Prompt: Paket P55-F |
+| `bakterien-viren` | `cocci` | `src/assets/sims/bakterien-viren/kokken-rem.webp` | 512 × 384 | Bau: Aufnahme im Elektronenmikroskop | gezeichnete Kugeln; Prompt: Paket P55-F |
+| `bakterien-viren` | `virus` | `src/assets/sims/bakterien-viren/virusmodell.webp` | 512 × 384 | Bau: Kapsid-Modell, Aufgaben | gezeichnetes Kapsid; Kopie von `platonische-koerper` |
+| `bakterien-viren` | `dish` | `src/assets/sims/bakterien-viren/petrischale-kolonien.webp` | 512 × 384 | Aufgaben zum Wachstum | gezeichnetes Stäbchen; Kopie von `zelle-mikroskop` |
+| `bakterien-viren` | `pills` | `src/assets/sims/bakterien-viren/tabletten.webp` | 487 × 297, transparent | Antibiotikum: Einnahme, Aufgaben | gezeichnete Tabletten; Kopie von `immunsystem` |
+| `bakterien-viren` | `hemm` | `src/assets/sims/bakterien-viren/hemmhof.webp` | 512 × 512, transparent | Antibiotikum: Hemmhof-Test, Aufgaben | gezeichnete Schale; Prompt: Paket P55-A |
+| `bakterien-viren` | `mold` | `src/assets/sims/bakterien-viren/schimmel-penicillium.webp` | 512 × 512, transparent | Antibiotikum: Herkunft des Penicillins | gezeichnete Schale; Prompt: Paket P55-D |
+| `bakterien-viren` | `mask` | `src/assets/sims/bakterien-viren/mund-nasen-schutz.webp` | 384 × 384, transparent | Ausbreitung: Übertragung durch die Luft | gezeichnetes Zeichen; Prompt: Paket P55-A |
+| `bakterien-viren` | `soap` | `src/assets/sims/bakterien-viren/fluessigseife-spender.webp` | 384 × 512, transparent | Ausbreitung: Hände | gezeichnetes Zeichen; Prompt: Paket P55-A |
+| `bakterien-viren` | `tick` | `src/assets/sims/bakterien-viren/zecke.webp` | 384 × 384, transparent | Ausbreitung: Zecke | gezeichnetes Zeichen; Prompt: Paket P58-E |
+| `bakterien-viren` | `mosq` | `src/assets/sims/bakterien-viren/stechmuecke.webp` | 384 × 384, transparent | Ausbreitung: Stechmücke | gezeichnetes Zeichen; Prompt: Paket P54-B |
+| `bakterien-viren` | `yog` | `src/assets/sims/bakterien-viren/joghurt.webp` | 384 × 384 | Nützlich oder nicht: Joghurt, Aufgaben | gezeichnetes Glas; Kopie von `zellatmung` |
+| `bakterien-viren` | `src/assets/vorschau/bakterien-viren.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-I |
+| `klimawandel-lebewesen` | `src/assets/vorschau/klimawandel-lebewesen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-B |
+
 ## Biologie: Vom Einzeller zum Vielzeller (`einzeller`, 02.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Mikroskopbilder stammen aus der Lieferung in `incoming/einzeller/`, Prompts in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 238.
@@ -9355,3 +9420,67 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Mikros
 | `fossilien` | `saurierspur` | `src/assets/sims/fossilien/saurierspur.webp` | 512 × 384 | Entstehung (an Land), Zeitfenster, Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P59-C |
 | `fossilien` | `gesteinsschichten` | `src/assets/sims/fossilien/gesteinsschichten.webp` | 512 × 384 | Schichten lesen (breite Ansicht), Aufgaben | gezeichnete Grafik (`art.ts`); Prompt: Paket P59-C |
 | `fossilien` | `src/assets/vorschau/fossilien.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-A |
+| `einzeller` | `src/assets/vorschau/einzeller.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-C |
+
+## Biologie: Gentechnik: Anwendungen (`gentechnik-nutzen`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos stammen aus der Lieferung in `incoming/gentechnik-nutzen/`, Prompts in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 239.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `gentechnik-nutzen` | `bioreaktor` | `src/assets/sims/gentechnik-nutzen/bioreaktor.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 512 | Insulin aus Bakterien und Aufgaben | Name als Text |
+| `gentechnik-nutzen` | `insulin` | `src/assets/sims/gentechnik-nutzen/insulin.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Insulin aus Bakterien und Aufgaben | Name als Text |
+| `gentechnik-nutzen` | `maispflanze` | `src/assets/sims/gentechnik-nutzen/maispflanze.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 512 | Maisfeld, Abwägen | Name als Text |
+| `gentechnik-nutzen` | `maiszuensler` | `src/assets/sims/gentechnik-nutzen/maiszuensler.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Maisfeld und Aufgaben | Name als Text |
+| `gentechnik-nutzen` | `mikropipette` | `src/assets/sims/gentechnik-nutzen/mikropipette.webp` (aus `src/assets/sims/gentechnik`) | 256 × 1024 | Abwägen: Gentherapie | Name als Text |
+| `gentechnik-nutzen` | `reis-golden` | `src/assets/sims/gentechnik-nutzen/reis-golden.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Goldener Reis, Abwägen, Aufgaben | Name als Text |
+| `gentechnik-nutzen` | `reis-weiss` | `src/assets/sims/gentechnik-nutzen/reis-weiss.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Goldener Reis, Aufgaben | Name als Text |
+| `gentechnik-nutzen` | `sojabohnen` | `src/assets/sims/gentechnik-nutzen/sojabohnen.webp` (aus `incoming/gentechnik-nutzen`) | 384 × 384 | Abwägen | Name als Text |
+
+## Biologie: Vögel und Fliegen (`vogelflug`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos stammen aus der Lieferung in `incoming/vogelflug/`, Prompts in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 240.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `vogelflug` | `albatros` | `src/assets/sims/vogelflug/albatros.webp` (aus `incoming/vogelflug`) | 640 × 384 | Gleiten, Flügelformen | Name als Text |
+| `vogelflug` | `bussard-segelnd` | `src/assets/sims/vogelflug/bussard-segelnd.webp` (aus `incoming/vogelflug`) | 640 × 384 | Flügel im Wind, Gleiten, Flugarten, Flügelformen | Name als Text |
+| `vogelflug` | `daunenfeder` | `src/assets/sims/vogelflug/daunenfeder.webp` (aus `incoming/vogelflug`) | 384 × 384 | Federn und Aufgaben | Name als Text |
+| `vogelflug` | `kolibri` | `src/assets/sims/vogelflug/kolibri.webp` (aus `incoming/vogelflug`) | 384 × 384 | Flugarten, Flügelformen | Name als Text |
+| `vogelflug` | `mauersegler` | `src/assets/sims/vogelflug/mauersegler.webp` (aus `incoming/vogelflug`) | 512 × 384 | Gleiten, Flugarten, Flügelformen | Name als Text |
+| `vogelflug` | `pinguin` | `src/assets/sims/vogelflug/pinguin.webp` (aus `src/assets/sims/wirbeltiere`) | 237 × 420 | Flügelformen und Aufgaben | Name als Text |
+| `vogelflug` | `schwungfeder` | `src/assets/sims/vogelflug/schwungfeder.webp` (aus `incoming/vogelflug`) | 384 × 512 | Federn und Aufgaben | Name als Text |
+| `vogelflug` | `storch` | `src/assets/sims/vogelflug/storch.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Flügelformen und Aufgaben | Name als Text |
+| `vogelflug` | `strauss` | `src/assets/sims/vogelflug/strauss.webp` (aus `src/assets/sims/wirbeltiere`) | 384 × 384 | Flügelformen und Aufgaben | Name als Text |
+| `vogelflug` | `taube-flug` | `src/assets/sims/vogelflug/taube-flug.webp` (aus `incoming/vogelflug`) | 512 × 384 | Flugarten, Flügelformen | Name als Text |
+| `vogelflug` | `vogelknochen` | `src/assets/sims/vogelflug/vogelknochen.webp` (aus `incoming/vogelflug`) | 512 × 384 | Skelett und Knochen, Aufgaben | Name als Text |
+| `vogelflug` | `vogelskelett` | `src/assets/sims/vogelflug/vogelskelett.webp` (aus `incoming/vogelflug`) | 384 × 512 | Skelett und Knochen, Aufgaben | Name als Text |
+
+## Biologie: Der Wald im Jahr (`wald`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos stammen aus der Lieferung in `incoming/wald/`, Prompts in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 241.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `wald` | `borkenkaefer` | `src/assets/sims/wald/borkenkaefer.webp` (aus `incoming/wald`) | 384 × 384 | Forst oder Mischwald, Aufgaben | Name als Text |
+| `wald` | `buchenblaetter` | `src/assets/sims/wald/buchenblaetter.webp` (aus `incoming/wald`) | 384 × 384 | Aufgaben | Name als Text |
+| `wald` | `buchenwald` | `src/assets/sims/wald/buchenwald.webp` (aus `src/assets/sims/oekologische-nische`) | 1024 × 768 | Forst oder Mischwald, Aufgaben | Name als Text |
+| `wald` | `buntspecht` | `src/assets/sims/wald/buntspecht.webp` (aus `incoming/wald`) | 384 × 512 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `buschwindroeschen` | `src/assets/sims/wald/buschwindroeschen.webp` (aus `incoming/wald`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `eichelhaeher` | `src/assets/sims/wald/eichelhaeher.webp` (aus `incoming/wald`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `eichhoernchen` | `src/assets/sims/wald/eichhoernchen.webp` (aus `src/assets/sims/angepasstheit`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `farn` | `src/assets/sims/wald/farn.webp` (aus `src/assets/sims/dynamische-systeme`) | 512 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `fichten-tot` | `src/assets/sims/wald/fichten-tot.webp` (aus `incoming/wald`) | 512 × 384 | Forst oder Mischwald, Aufgaben | Name als Text |
+| `wald` | `fichtenforst` | `src/assets/sims/wald/fichtenforst.webp` (aus `incoming/wald`) | 512 × 384 | Licht am Boden, Forst oder Mischwald, Aufgaben | Name als Text |
+| `wald` | `fuchs` | `src/assets/sims/wald/fuchs.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `kellerassel` | `src/assets/sims/wald/kellerassel.webp` (aus `src/assets/sims/wirbellose`) | 384 × 384 | Stockwerke, Laub wird Erde, Aufgaben | Name als Text |
+| `wald` | `moospolster` | `src/assets/sims/wald/moospolster.webp` (aus `incoming/wald`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `pilze` | `src/assets/sims/wald/pilze.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke, Laub wird Erde, Aufgaben | Name als Text |
+| `wald` | `regenwurm` | `src/assets/sims/wald/regenwurm.webp` (aus `src/assets/sims/wirbellose`) | 384 × 384 | Stockwerke, Laub wird Erde, Aufgaben | Name als Text |
+| `wald` | `reh` | `src/assets/sims/wald/reh.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `wald` | `steinpilz` | `src/assets/sims/wald/steinpilz.webp` (aus `incoming/wald`) | 384 × 384 | Baum und Pilz, Aufgaben | Name als Text |
+| `wald` | `totholz` | `src/assets/sims/wald/totholz.webp` (aus `incoming/wald`) | 512 × 384 | Aufgaben | Name als Text |
+| `wald` | `wald-fruehling` | `src/assets/sims/wald/wald-fruehling.webp` (aus `incoming/wald`) | 512 × 384 | Licht am Boden, Aufgaben | Name als Text |
+| `wald` | `wald-sommer` | `src/assets/sims/wald/wald-sommer.webp` (aus `incoming/wald`) | 512 × 384 | Licht am Boden, Aufgaben | Name als Text |
+| `wald` | `waldkauz` | `src/assets/sims/wald/waldkauz.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
+| `gentechnik-nutzen` | `src/assets/vorschau/gentechnik-nutzen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-D |

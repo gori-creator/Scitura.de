@@ -193,8 +193,9 @@
                 "de": "Gehen, Laufen, Fliegen und Schwimmen; Vogelkörper, Flügel, Federn und Schwimmblase als Angepasstheiten.",
                 "en": "Walking, running, flying and swimming; bird body, wings, feathers and swim bladder as adaptations."
               },
-              "simulations": [],
-              "luecke": "Angepasstheit an den Lebensraum"
+              "simulations": [
+                "vogelflug"
+              ]
             },
             {
               "code": "3.6.2",
@@ -411,7 +412,8 @@
               },
               "simulations": [
                 "oekologische-nische",
-                "bestimmen"
+                "bestimmen",
+                "wald"
               ]
             },
             {
@@ -1106,7 +1108,8 @@
                 "en": "Advanced course only: PCR, gel electrophoresis, restriction enzymes, plasmids, genetically modified organisms and gene editing."
               },
               "simulations": [
-                "gentechnik"
+                "gentechnik",
+                "gentechnik-nutzen"
               ]
             }
           ]

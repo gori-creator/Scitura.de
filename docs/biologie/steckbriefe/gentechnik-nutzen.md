@@ -1,4 +1,4 @@
-# Gentechnik: Anwendungen (gentechnik-nutzen) – Biologie Nr. 53, Entwurf
+# Gentechnik: Anwendungen (gentechnik-nutzen) – Biologie Nr. 53, gebaut 02.01.2027
 
 Klassenstufen: 9–13 · Voraussetzung: `proteinbiosynthese`. Verweise: `gentechnik` (PCR, Schneiden, Gel), `blutzucker`, `selektion`, `mutation`.
 
@@ -23,12 +23,12 @@ Klassenstufen: 9–13 · Voraussetzung: `proteinbiosynthese`. Verweise: `gentech
 
 ## Ansichten (`mode`)
 
-1. **Insulin aus Bakterien** (`insulin`; `s` Schritt 0–6, `teil`): Gen ohne Introns, Schalter und Resistenzgen in den Plasmidring legen; falscher Aufbau gibt kein Insulin, mit Grund.
-2. **Genschere** (`cas`; `pos`, `rep` fehler/vorlage, `seed`): Leit-RNA an der DNA entlangschieben, sie hält nur an passender Stelle neben NGG; Schnitt; Reparatur mit Lücke oder nach Vorlage, darunter die Aminosäuren.
-3. **Bt-Mais und Resistenz** (`bt`; `z` Anteil Ausweichfläche, `g` Generation): Feld mit Schädlingen, Häufigkeit des Resistenz-Allels.
-4. **Goldener Reis** (`reis`; `e1`, `e2` Enzym 0/1): Kette im Reiskorn mit zwei fehlenden Enzymen; erst beide zusammen färben das Korn.
-5. **Abwägen** (`abw`; `fall`, `k` Karten): Karten auf ein Feld „spricht dafür / dagegen / noch offen“ legen, jede ist als Beleg oder Wertung gekennzeichnet. Keine Punktzahl, kein Ergebnis.
-6. **Üben** (`ueben`): mindestens 12 Aufgabenarten, zwei Niveaus.
+1. **Insulin aus Bakterien** (`insulin`; `prom` ohne/mensch/bakterium, `gen` ohne/introns/cdna, `res`, `s` 1–4): drei Bauteile für den Plasmidring wählen; falscher Aufbau gibt kein Insulin, der Grund steht beim passenden Schritt.
+2. **Genschere** (`cas`; `pos` 0–40, `cut`, `rep` fehler/vorlage, `seed`): Cas9 mit Leit-RNA über die DNA schieben; Schnitt nur bei passender Stelle neben NGG; Reparatur, darunter die Aminosäuren vorher und nachher. Bei `pos` = 39 steht ein PAM ohne passende Stelle.
+3. **Bt-Mais und Resistenz** (`bt`; `z` Anteil Ausweichfläche, `g` Generation): Feld mit Raupen, Häufigkeit des Resistenz-Allels, Vergleichskurve für 5 %.
+4. **Goldener Reis** (`reis`; `e1`, `e2`): Kette im Reiskorn mit zwei fehlenden Enzymen; erst beide zusammen färben das Korn.
+5. **Abwägen** (`abw`; `fall` soja/mais/reis/therapie, `c` Karte, `k` Einordnung): je Fall sechs Karten, vier Belege und zwei Wertungen; antippen statt ziehen. Keine Punktzahl, kein Ergebnis.
+6. **Üben** (`ueben`): 12 Aufgabenarten, zwei Niveaus.
 
 ## Prüfwerte
 
@@ -39,7 +39,16 @@ Nachgeschlagen (Suchergebnisse, 01.01.2027):
 - 147 Studien zu veränderten Nutzpflanzen: im Mittel 37 % weniger Pflanzenschutzmittel, 22 % mehr Ertrag; bei Insektenresistenz mehr, je Region sehr verschieden (Klümper und Qaim 2014). Andere Feldversuche fanden keinen gesicherten Mehrertrag (Sachsen 2006–2009).
 - Goldener Reis 2: höchstens 37 µg Carotinoide je g, davon bis 31 µg Beta-Carotin (Paine 2005, Wikipedia). Zulassung und Nutzen umstritten.
 
-**Lehrbuchwissen, noch zu prüfen:** Insulin mit 21 und 30 Aminosäuren (51 · 3 = 153 Basen); Leit-RNA 20 Basen; heute meist Herstellung über Proinsulin.
+Nachgeschlagen (Suchergebnisse, 02.01.2027):
+
+- Insulin: A-Kette 21, B-Kette 30 Aminosäuren (51 · 3 = 153 Basen), Proinsulin 86.
+- Leit-RNA 20 Basen, Schnitt 3 Basenpaare vor NGG, Reparatur ohne oder nach Vorlage (PMC3969860).
+- Goldener Reis: Enzym 1 (Phytoen-Synthase) aus Mais, Enzym 2 (`crtI`) aus einem Bakterium, letzter Schritt durch reiseigene Enzyme (PubMed 15793573, PMC196593). Große Verluste an Beta-Carotin beim Lagern (PubMed 30583442).
+- Bt-Mais: mit hoher Dosis und 5–20 % Ausweichfläche über 20 Jahre kaum Resistenz beim Maiszünsler (PMC6890797).
+- Herbizidresistente Soja: Bericht der National Academies 2016 (Beitrag zum Ertrag, resistente Unkräuter, kein schlüssiger Beleg für Umweltschäden).
+- Gentherapie bei Sichelzellkrankheit: 29 von 30 Behandelten mindestens ein Jahr ohne schwere Schmerzkrisen, vorher starke Chemotherapie, 15 Jahre Nachbeobachtung (fda.gov).
+
+**Noch zu prüfen:** Die Karten zum Abwägen sind kurz gefasst; eine Lehrkraft sollte Auswahl und Ausgewogenheit lesen. Start 1 % und Überleben 2 % im Resistenzmodell sind Modellwerte.
 
 **Probe Genschere:** Ziel GATTACAGCTTGACCTAAGC, dahinter TGG: Schnitt nach Base 17 (…CCTA|AGC). Verlust von 1 oder 2 Basen verschiebt das Raster, von 3 nicht.
 
@@ -47,8 +56,8 @@ Nachgeschlagen (Suchergebnisse, 01.01.2027):
 
 ## Grenzen und Ton
 
-Ohne Wertung durch die Simulation. Argumente beider Seiten in gleicher Zahl und Länge. Keine Firmen- und Ländernamen in den Lerntexten, keine Aussage zur Behandlung Einzelner.
+Ohne Wertung durch die Simulation. Argumente beider Seiten in jedem Fall. Keine Firmen- und Ländernamen in den Lerntexten, keine Aussage zur Behandlung Einzelner.
 
 ## Bilder
 
-Geliefert (`incoming/gentechnik-nutzen`): insulin, bioreaktor in 1; maispflanze, maiszuensler in 3; reis-weiss, reis-golden in 4; sojabohnen in 5. Vorhanden: mikropipette (`gentechnik`) in 2, reagenzglasstaender (`spannungsreihe`) in 1. Titelbild bestellt (P61).
+Eingebaut: insulin, bioreaktor in 1; maispflanze, maiszuensler in 3; reis-weiss, reis-golden in 4; sojabohnen, maispflanze, reis-golden, mikropipette (aus `gentechnik`) in 5; mehrere davon in den Aufgaben. Offen: `naehrboden-kolonien` (Wunschliste Runde 239), bis dahin gezeichnet. Titelbild bestellt (P61).

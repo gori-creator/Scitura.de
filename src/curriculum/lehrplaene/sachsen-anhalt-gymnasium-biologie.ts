@@ -54,7 +54,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K2.2",
               title: L("Angepasstheiten an Lebensraum und Ernährung", "Adaptations to habitat and feeding"),
               summary: L("Säugetiere, Vögel, Fische, Lurche und Kriechtiere mit Modellversuchen und Sezieren.", "Mammals, birds, fish, amphibians and reptiles with model experiments and dissection."),
-              simulations: ["wirbeltiere", "angepasstheit"],
+              simulations: ["wirbeltiere", "angepasstheit", "vogelflug"],
             },
             {
               code: "K2.3",
@@ -124,6 +124,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
           code: "K2",
           title: L("Mikroorganismen und ihre Bedeutung für den Menschen darstellen", "Presenting microorganisms and their importance for humans"),
           summary: L("Bakterien und Hefen, Biotechnologie, Gärung und Infektionsschutz.", "Bacteria and yeasts, biotechnology, fermentation and infection control."),
+          simulations: ["bakterien-viren"],
         },
         {
           code: "K3",
@@ -309,6 +310,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K1.6",
               title: L("Gentechnik: Chancen und Risiken", "Genetic engineering: opportunities and risks"),
               summary: L("Prinzip gentechnisch veränderter Organismen und ihre Bewertung.", "Principle of genetically modified organisms and their assessment."),
+              simulations: ["gentechnik-nutzen"],
             },
           ],
         },
@@ -433,7 +435,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K3.5",
               title: L("Gentechnik und Gentherapie", "Genetic engineering and gene therapy"),
               summary: L("Gentest und Gentherapie. Auf erhöhtem Niveau zusätzlich: Krebs, Bakterien und Viren, Werkzeuge, PCR, Gelelektrophorese, genetischer Fingerabdruck.", "Genetic testing and gene therapy. Advanced level also: cancer, bacteria and viruses, tools, PCR, gel electrophoresis, DNA fingerprinting."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
           ],
         },

@@ -48,7 +48,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
           code: "5.5",
           title: L("Wirbeltierklasse Vögel", "Vertebrate class: birds"),
           summary: L("Körperbau und Fliegen, Gefieder, Vogellunge, Gleichwärme, Ei, Brutpflege, Vogelzug und Haltung (ca. 11 Std.).", "Body structure and flight, plumage, bird lung, being warm-blooded, egg, brood care, migration and husbandry (approx. 11 lessons)."),
-          simulations: ["wirbeltiere"],
+          simulations: ["wirbeltiere", "vogelflug"],
         },
         {
           code: "5.6",
@@ -120,6 +120,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.2.1",
               title: L("Aufbau und Schutz des Waldes", "Structure and protection of forests"),
               summary: L("Waldarten, Stockwerke und ihre Bewohner, Monokultur und Waldumbau.", "Forest types, layers and their inhabitants, monocultures and forest conversion."),
+              simulations: ["wald"],
             },
             {
               code: "6.2.2",
@@ -290,6 +291,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.2.2",
               title: L("Bakterien und Viren", "Bacteria and viruses"),
               summary: L("Bau und Lebensweise von Bakterien, Antibiotika und Resistenzen, Bau und Vermehrung von Viren.", "Structure and life of bacteria, antibiotics and resistance, structure and replication of viruses."),
+              simulations: ["bakterien-viren"],
             },
             {
               code: "8.2.3",
@@ -313,7 +315,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.3.2",
               title: L("Sinnesorgan nach Wahl", "A chosen sense organ"),
               summary: L("Auge, Nase, Ohr oder Haut: Bau, Funktion, Störungen und Schutz.", "Eye, nose, ear or skin: structure, function, disorders and protection."),
-              simulations: ["auge"],
+              simulations: ["auge", "ohr"],
             },
           ],
         },
@@ -653,12 +655,13 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "G.7",
               title: L("Gentechnik", "Genetic engineering"),
               summary: L("Werkzeuge, Hybridplasmid, Transformation, Selektion und Anwendungen. Im Leistungskurs zusätzlich: PCR, Gelelektrophorese, genetischer Fingerabdruck und Gentransfer.", "Tools, recombinant plasmids, transformation, selection and uses. Advanced course also: PCR, gel electrophoresis, DNA fingerprinting and gene transfer."),
-              simulations: ["gentechnik"],
+              simulations: ["gentechnik", "gentechnik-nutzen"],
             },
             {
               code: "G.8",
               title: L("CRISPR-Cas", "CRISPR-Cas"),
               summary: L("Im Leistungskurs zusätzlich: Grundprinzip, Chancen und Risiken der Genschere.", "Advanced course also: principle, opportunities and risks of gene editing."),
+              simulations: ["gentechnik-nutzen"],
             },
           ],
         },

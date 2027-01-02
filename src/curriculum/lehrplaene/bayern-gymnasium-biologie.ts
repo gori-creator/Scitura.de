@@ -41,6 +41,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT5 2.3.1",
               title: L("Informationsaufnahme, -verarbeitung und Reaktion", "Receiving and processing information, reacting"),
               summary: L("Sinnesorgane im Überblick, Reiz-Reaktions-Kette, Schutz der Sinne und Einfluss von Suchtmitteln auf die Reaktion.", "Overview of the sense organs, stimulus-response chain, protecting the senses and effects of drugs on reaction."),
+              simulations: ["sinne"],
             },
             {
               code: "NT5 2.3.2",
@@ -142,6 +143,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT6 1.3.4",
               title: L("Informationsaufnahme", "Sensing information"),
               summary: L("Besondere Sinnesleistungen wie Ultraschallortung oder Seitenlinienorgan.", "Special senses such as echolocation or the lateral line organ."),
+              simulations: ["sinne"],
             },
           ],
         },
@@ -204,6 +206,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B8 2.3",
               title: L("Hören und Lärmschutz", "Hearing and noise protection"),
               summary: L("Grundlagen des Hörens und Vermeidung von Hörschäden.", "Basics of hearing and preventing hearing damage."),
+              simulations: ["ohr"],
             },
             {
               code: "B8 2.4",
@@ -253,7 +256,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B9 2",
           title: L("Mikroorganismen in der Biotechnologie", "Microorganisms in biotechnology"),
           summary: L("Bakterien und Pilze, Vermehrung, Gärungen und Zellatmung, Lebensmittelherstellung und Konservierung.", "Bacteria and fungi, reproduction, fermentation and respiration, food production and preservation."),
-          simulations: ["zellatmung"],
+          simulations: ["zellatmung", "bakterien-viren"],
         },
         {
           code: "B9 3",
@@ -339,7 +342,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B10 2",
           title: L("Ökosystem Mensch", "The human as an ecosystem"),
           summary: L("Symbionten, Parasiten, Bakterien und Viren, Hygiene, unspezifische und spezifische Abwehr, Impfung und Antibiotikaresistenz.", "Symbionts, parasites, bacteria and viruses, hygiene, innate and adaptive defence, vaccination and antibiotic resistance."),
-          simulations: ["immunsystem"],
+          simulations: ["immunsystem", "bakterien-viren"],
         },
         {
           code: "B10 3",
@@ -418,7 +421,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B12 2.4",
               title: L("Neukombination und Veränderung genetischer Information", "Recombination and alteration of genetic information"),
               summary: L("Meiose, Genom- und Genmutationen, Veränderung von Erbanlagen (u. a. CRISPR/Cas), Anwendungen der Gentechnik und Ethik. Auf erhöhtem Niveau zusätzlich: gonosomale Abweichungen, Polyploidie und Krebsgene.", "Meiosis, genome and gene mutations, altering genes (e.g. CRISPR/Cas), applications of genetic engineering and ethics. Advanced level also: sex chromosome anomalies, polyploidy and cancer genes."),
-              simulations: ["meiose"],
+              simulations: ["meiose", "gentechnik-nutzen"],
             },
             {
               code: "B12 2.5",

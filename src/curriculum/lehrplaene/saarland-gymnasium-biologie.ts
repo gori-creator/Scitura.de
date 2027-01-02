@@ -126,7 +126,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "NW6.5.1",
               title: L("Vögel", "Birds"),
               summary: L("Bau des Vogelkörpers für den Flug, Entwicklung und Schutz.", "Bird anatomy for flight, development and protection."),
-              simulations: ["wirbeltiere"],
+              simulations: ["wirbeltiere", "vogelflug"],
             },
             {
               code: "NW6.5.2",
@@ -228,7 +228,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Ö.2",
               title: L("Stockwerke und Gefährdung", "Forest layers and threats"),
               summary: L("Lebewesen im Mischwald, Stockwerke und Bedrohung des Waldes.", "Organisms in mixed forest, its layers and threats to it."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "wald"],
             },
           ],
         },
@@ -318,6 +318,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "N.1",
               title: L("Sinnesorgane und Ohr", "Sense organs and the ear"),
               summary: L("Umwandlung von Reizen und Hören mit den Haarzellen.", "Converting stimuli and hearing with hair cells."),
+              simulations: ["ohr"],
             },
             {
               code: "N.2",
@@ -378,6 +379,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "I.1",
               title: L("Bakterien und Viren", "Bacteria and viruses"),
               summary: L("Krankheitserreger und Wirkung von Antibiotika.", "Pathogens and the effect of antibiotics."),
+              simulations: ["bakterien-viren"],
             },
             {
               code: "I.2",

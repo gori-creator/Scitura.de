@@ -277,7 +277,8 @@
               },
               "simulations": [
                 "nahrungsnetz",
-                "oekologische-nische"
+                "oekologische-nische",
+                "wald"
               ]
             },
             {
@@ -748,7 +749,8 @@
                 "en": "Advanced level only: PCR, gel electrophoresis, inserting DNA and genetically modified organisms."
               },
               "simulations": [
-                "gentechnik"
+                "gentechnik",
+                "gentechnik-nutzen"
               ]
             },
             {

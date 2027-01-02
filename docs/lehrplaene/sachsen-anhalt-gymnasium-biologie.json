@@ -101,7 +101,8 @@
               },
               "simulations": [
                 "wirbeltiere",
-                "angepasstheit"
+                "angepasstheit",
+                "vogelflug"
               ]
             },
             {
@@ -656,8 +657,9 @@
                 "de": "Prinzip gentechnisch veränderter Organismen und ihre Bewertung.",
                 "en": "Principle of genetically modified organisms and their assessment."
               },
-              "simulations": [],
-              "luecke": "Gentechnik"
+              "simulations": [
+                "gentechnik-nutzen"
+              ]
             }
           ]
         },
@@ -933,7 +935,8 @@
                 "en": "Genetic testing and gene therapy. Advanced level also: cancer, bacteria and viruses, tools, PCR, gel electrophoresis, DNA fingerprinting."
               },
               "simulations": [
-                "gentechnik"
+                "gentechnik",
+                "gentechnik-nutzen"
               ]
             }
           ]

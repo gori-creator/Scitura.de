@@ -256,7 +256,8 @@
                 "en": "Bird anatomy for flight, development and protection."
               },
               "simulations": [
-                "wirbeltiere"
+                "wirbeltiere",
+                "vogelflug"
               ]
             },
             {
@@ -482,7 +483,8 @@
                 "en": "Organisms in mixed forest, its layers and threats to it."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "wald"
               ]
             }
           ]
