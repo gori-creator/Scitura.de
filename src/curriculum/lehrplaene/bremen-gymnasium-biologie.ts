@@ -118,7 +118,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "1.2",
               title: L("Zellbau", "Cell structure"),
               summary: L("Pro- und Eukaryotenzellen, Tier- und Pflanzenzellen, Organellen; Einzeller und Zellen mikroskopieren und zeichnen.", "Prokaryotic and eukaryotic cells, animal and plant cells, organelles; viewing and drawing single-celled organisms and cells."),
-              simulations: ["zelle-mikroskop"],
+              simulations: ["zelle-mikroskop", "einzeller"],
             },
           ],
         },
@@ -460,7 +460,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q3.3",
               title: L("Genregulation, Epigenetik und Krebs", "Gene regulation, epigenetics and cancer"),
               summary: L("Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: Histonmodifikation, Krebsgene, RNA-Interferenz.", "Transcription factors and methylation in eukaryotes. Advanced course additionally: histone modification, cancer genes, RNA interference."),
-              simulations: ["genregulation"],
+              simulations: ["genregulation", "epigenetik"],
             },
             {
               code: "Q3.4",

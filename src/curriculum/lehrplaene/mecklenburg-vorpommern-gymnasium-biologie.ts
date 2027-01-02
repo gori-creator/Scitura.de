@@ -144,6 +144,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "6.3.2",
               title: L("Einzeller", "Single-celled organisms"),
               summary: L("Tierische und pflanzliche Einzeller, autotrophe und heterotrophe Lebensweise.", "Animal-like and plant-like single-celled organisms, autotrophic and heterotrophic lifestyles."),
+              simulations: ["einzeller"],
             },
           ],
         },
@@ -519,6 +520,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "S.2",
               title: L("Fotosynthese", "Photosynthesis"),
               summary: L("Chloroplast, lichtabhängige Reaktion und Calvin-Zyklus. Im Leistungskurs zusätzlich: Pigmente, Absorptionsspektren und C4-Pflanzen.", "Chloroplast, light-dependent reactions and Calvin cycle. Advanced course also: pigments, absorption spectra and C4 plants."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "S.3",
@@ -622,7 +624,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "G.2",
               title: L("Proteinbiosynthese und Genregulation", "Protein synthesis and gene regulation"),
               summary: L("Genetischer Code, Transkription, Translation, Transkriptionsfaktoren und Methylierung. Im Leistungskurs zusätzlich: Spleißen und weitere epigenetische Mechanismen.", "Genetic code, transcription, translation, transcription factors and methylation. Advanced course also: splicing and further epigenetic mechanisms."),
-              simulations: ["proteinbiosynthese"],
+              simulations: ["proteinbiosynthese", "epigenetik"],
             },
             {
               code: "G.3",

@@ -406,6 +406,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "B12 2.2",
               title: L("Regulation der Genaktivität", "Regulation of gene activity"),
               summary: L("Transkriptionsfaktoren, DNA-Methylierung und Stammzellen. Auf erhöhtem Niveau zusätzlich: RNA-Interferenz und Histonmodifikation.", "Transcription factors, DNA methylation and stem cells. Advanced level also: RNA interference and histone modification."),
+              simulations: ["epigenetik"],
             },
             {
               code: "B12 2.3",

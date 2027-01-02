@@ -9170,6 +9170,7 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 |---|---|---|---|---|
 | `blutroehrchen` | `src/assets/sims/humangenetik/blutroehrchen.webp` | 512 × 384 | Ansicht „Chromosomenbild“, Herkunft der Zellen | gezeichnetes Röhrchen (`draw.ts`); Kopie von `uneigentliche-integrale/blutroehrchen.webp` (Prompt Runde 147 Nr. 12) |
 | `speichelprobe` | `src/assets/sims/humangenetik/speichelprobe.webp` | 384 × 384 | Ansicht „Stammbaum lesen“, Karte zur Person | gezeichnetes Probengefäß (`draw.ts`); Prompt `docs/bilder-pakete/P54.md`, P54-B Feld 3 |
+| `humangenetik` | `src/assets/vorschau/humangenetik.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-B |
 ## Biologie: Was lebt? Kennzeichen des Lebendigen (`kennzeichen-lebendiges`, 01.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Bohnen, Keimling, Topfpflanze, Kieselsteine und Gläser sind gezeichnet. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 233.
@@ -9187,6 +9188,30 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Boh
 | `kennzeichen-lebendiges` | `pilze` | `src/assets/sims/kennzeichen-lebendiges/pilze.webp` (aus `biodiversitaet/pilze.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
 | `kennzeichen-lebendiges` | `schneckenhaus` | `src/assets/sims/kennzeichen-lebendiges/schneckenhaus.webp` (aus `goldener-schnitt/schneckenhaus.webp`) | 512 × 384 | Lebt das?, Aufgaben | Name als Text |
 
+## Biologie: Epigenetik: Gene an und aus (`epigenetik`, 02.01.2027)
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `epigenetik` | `schildpattkatze` | `src/assets/sims/epigenetik/schildpattkatze.webp` (Prompt: Paket P54) | 512 × 448 | Schildpattkatze, Gesichert?, Aufgaben | gezeichnete Katze mit Flecken |
+| `epigenetik` | `bienenkoenigin` | `src/assets/sims/epigenetik/bienenkoenigin.webp` (Prompt: Paket P54) | 384 × 384 | Königin oder Arbeiterin?, Gesichert?, Aufgaben | gezeichnete Biene |
+| `epigenetik` | `honigbiene` | `src/assets/sims/epigenetik/honigbiene.webp` (aus `biodiversitaet/honigbiene.webp`) | 768 × 512 | Königin oder Arbeiterin?, Gesichert?, Aufgaben | gezeichnete Biene |
+| `epigenetik` | `maus-gelb` | `src/assets/sims/epigenetik/maus-gelb.webp` (Prompt: Paket P54) | 384 × 384 | Gesichert? | gezeichnete Maus |
+| `epigenetik` | `maus-braun` | `src/assets/sims/epigenetik/maus-braun.webp` (Prompt: Paket P60) | 384 × 384 | Gesichert? | gezeichnete Maus |
+| `epigenetik` | – | `src/assets/vorschau/epigenetik.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-E |
+## Biologie: Die Reaktionen der Fotosynthese (`fotosynthese-reaktionen`, 02.01.2027)
+
+Ablage `src/assets/sims/fotosynthese-reaktionen/`. Jede Stelle hat eine gezeichnete Ersatzgrafik. Membranen, Moleküle, Kreislauf, Diagramme, Chromatogramm und Blattbau zeichnet die Simulation selbst.
+
+| Schlüssel | Datei | Ansicht | Herkunft / Prompt | Ersatzgrafik |
+|---|---|---|---|---|
+| `blatt` | `src/assets/sims/fotosynthese-reaktionen/blatt.webp` | Chloroplast (Stufe Blatt) | Kopie aus `src/assets/sims/fotosynthese-faktoren/blatt.webp`, Prompt dort | gezeichnetes Blatt |
+| `spinat` | `src/assets/sims/fotosynthese-reaktionen/spinat.webp` | Farbstoffe (Ausgangsmaterial des Extrakts) | Prompt: Paket P55-C | gezeichnetes Blatt |
+| `gruen` | `src/assets/sims/fotosynthese-reaktionen/blattextrakt-gruen.webp` | Farbstoffe (Extrakt) | Prompt: Paket P55-C | gezeichnetes Röhrchen |
+| `rot` | `src/assets/sims/fotosynthese-reaktionen/blattextrakt-rot.webp` | Farbstoffe (Extrakt unter UV-Licht) | Prompt: Paket P55-E | gezeichnetes rotes Röhrchen |
+| `mais` | `src/assets/sims/fotosynthese-reaktionen/maispflanze.webp` | C4-Pflanzen | Prompt: Paket P55-C | gezeichnete Pflanze |
+| `weizen` | `src/assets/sims/fotosynthese-reaktionen/aehre-saatweizen.webp` | C4-Pflanzen (C3-Beispiel) | Kopie aus `src/assets/sims/artbildung/aehre-saatweizen.webp`, Prompt dort | gezeichnete Pflanze |
+| `kaktus` | `src/assets/sims/fotosynthese-reaktionen/kaktus-kugel.webp` | C4-Pflanzen (Spalten fast zu: CAM) | Prompt: Paket P57-D | gezeichnete Pflanze |
+| `fotosynthese-reaktionen` | `src/assets/vorschau/fotosynthese-reaktionen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-D |
 ## Biologie: Mutationen und ihre Folgen (`mutation`, 02.01.2027)
 
 Neue Fotos aus P54 (Abschnitt P54-A) und P55 (Abschnitte P55-B und P55-C), Prompts in `docs/bilder-pakete/`; die übrigen sind Kopien. Chromosomen, DNA, Kaninchen, Arm, Hortensie und Landschaft sind gezeichnet.
@@ -9231,6 +9256,7 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Vierzehn F
 | `insekten` | `tagpfauenauge-raupe` | `src/assets/sims/insekten/tagpfauenauge-raupe.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
 | `insekten` | `tagpfauenauge` | `src/assets/sims/insekten/tagpfauenauge.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Mundwerkzeuge, Nektar, Fliegen | Name als Text |
 | `insekten` | `wespe` | `src/assets/sims/insekten/wespe.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `src/assets/vorschau/insekten.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-A |
 ## Biologie: Wirbellose Tiere (`wirbellose`, 02.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 236.
@@ -9251,6 +9277,7 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos
 | `wirbellose` | `seestern` | `src/assets/sims/wirbellose/seestern.webp` (aus `src/assets/sims/goldener-schnitt/seestern.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
 | `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
 | `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |
+| `wirbellose` | `src/assets/vorschau/wirbellose.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-A |
 
 ## Biologie: Ernährung und Energiebedarf (`ernaehrung`, 02.01.2027)
 
@@ -9296,3 +9323,20 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fot
 | `klimawandel-lebewesen` | `korallen-gesund` | `src/assets/sims/klimawandel-lebewesen/korallen-gesund.webp` (aus `incoming/klimawandel-lebewesen/korallen-gesund.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
+
+## Biologie: Vom Einzeller zum Vielzeller (`einzeller`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Mikroskopbilder stammen aus der Lieferung in `incoming/einzeller/`, Prompts in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 238.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `einzeller` | `amoebe` | `src/assets/sims/einzeller/amoebe.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `blatt` | `src/assets/sims/einzeller/blatt.webp` (aus `src/assets/sims/farbstoffe`) | 384 × 384 | Von der Zelle zum Lebewesen: Organ | Name als Text |
+| `einzeller` | `eiskunstlaeuferin` | `src/assets/sims/einzeller/eiskunstlaeuferin.webp` (aus `src/assets/sims/drehimpuls`) | 512 × 384 | Von der Zelle zum Lebewesen: Lebewesen | Name als Text |
+| `einzeller` | `euglena` | `src/assets/sims/einzeller/euglena.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `heuaufguss` | `src/assets/sims/einzeller/heuaufguss.webp` (aus `incoming/einzeller`) | 384 × 512 | Aufgabe zum Heuaufguss | Name als Text |
+| `einzeller` | `kieselalgen` | `src/assets/sims/einzeller/kieselalgen.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `koerper` | `src/assets/sims/einzeller/koerper.webp` (aus `src/assets/sims/herz-kreislauf`) | 512 × 1024 | Von der Zelle zum Lebewesen: Organsystem | Name als Text |
+| `einzeller` | `pantoffeltierchen` | `src/assets/sims/einzeller/pantoffeltierchen.webp` (aus `incoming/einzeller`) | 512 × 384 | Bestimmungskarte und Aufgaben | Name als Text |
+| `einzeller` | `sonnenblume` | `src/assets/sims/einzeller/sonnenblume.webp` (aus `src/assets/sims/bestimmen`) | 384 × 768 | Von der Zelle zum Lebewesen: Spross und Pflanze | Name als Text |
+| `einzeller` | `volvox` | `src/assets/sims/einzeller/volvox.webp` (aus `incoming/einzeller`) | 512 × 384 | Allein überleben? und Aufgaben | Name als Text |

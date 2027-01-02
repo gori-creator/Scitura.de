@@ -354,6 +354,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.2.3",
               title: L("Primär- und Sekundärreaktionen", "Light-dependent and light-independent reactions"),
               summary: L("Zusammenhang der Reaktionen und Calvin-Zyklus. Im Leistungskurs zusätzlich: Modell der Lichtreaktionen und C4-Pflanzen.", "How the reactions are linked and the Calvin cycle. Advanced course also: model of the light reactions and C4 plants."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "Q.2.4",
@@ -409,7 +410,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.4.2",
               title: L("Proteinbiosynthese, Genregulation und Mutation", "Protein synthesis, gene regulation and mutation"),
               summary: L("Transkription, Translation, Transkriptionsfaktoren, DNA-Methylierung und Genmutationen. Im Leistungskurs zusätzlich: Histone und RNA-Interferenz.", "Transcription, translation, transcription factors, DNA methylation and gene mutations. Advanced course also: histones and RNA interference."),
-              simulations: ["proteinbiosynthese"],
+              simulations: ["proteinbiosynthese", "epigenetik"],
             },
             {
               code: "Q.4.3",

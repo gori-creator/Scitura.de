@@ -63,6 +63,22 @@ export const biologie: Subject = {
             grades: [5, 11],
             kmk: [],
           },
+          // Nr. 52
+          {
+            id: 'einzeller',
+            status: 'ready',
+            slug: L('einzeller-vielzeller', 'single-cells-to-multicellular'),
+            title: L('Vom Einzeller zum Vielzeller', 'From single cells to multicellular life'),
+            summary: L(
+              'Durchsuche einen Tropfen Heuaufguss, lege dem Pantoffeltierchen einen Stein in den Weg, füttere eine Amöbe, löse Zellen aus Verbänden und ordne die Ebenen von der Zelle bis zum Lebewesen. Mit Aufgaben.',
+              'Search a drop of hay infusion, put a stone in the way of a paramecium, feed an amoeba, take cells out of groups and order the levels from cell to organism. With tasks.',
+            ),
+            grades: [5, 8],
+            keywords: L(
+              ['Einzeller', 'Vielzeller', 'Heuaufguss', 'Mikroskop', 'Pantoffeltierchen', 'Paramecium', 'Amöbe', 'Wechseltierchen', 'Augentierchen', 'Euglena', 'Kieselalge', 'Bakterien', 'pulsierende Vakuole', 'Wimpern', 'Scheinfüßchen', 'Zellkolonie', 'Gonium', 'Eudorina', 'Volvox', 'Chlamydomonas', 'Arbeitsteilung', 'Oberfläche', 'Volumen', 'Gewebe', 'Organ', 'Organsystem'],
+              ['single-celled', 'protozoa', 'multicellular', 'hay infusion', 'microscope', 'paramecium', 'amoeba', 'euglena', 'diatom', 'bacteria', 'contractile vacuole', 'cilia', 'pseudopod', 'cell colony', 'Gonium', 'Eudorina', 'Volvox', 'Chlamydomonas', 'division of labour', 'surface', 'volume', 'tissue', 'organ', 'organ system'],
+            ),
+          },
         ]),
         topic('stofftransport', L('Membran und Stofftransport', 'Membranes and transport'), [
           // Nr. 2
@@ -106,6 +122,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Fotosynthese', 'Photosynthese', 'Licht', 'Kohlenstoffdioxid', 'CO₂', 'Temperatur', 'Wasserpest', 'begrenzender Faktor', 'Lichtkompensationspunkt', 'Lichtsättigung', 'Brutto', 'Netto', 'Zellatmung', 'Sonnenblatt', 'Schattenblatt', 'Gewächshaus', 'Temperaturoptimum', 'Lichtfarbe'],
               ['photosynthesis', 'light', 'carbon dioxide', 'CO₂', 'temperature', 'waterweed', 'limiting factor', 'light compensation point', 'light saturation', 'gross', 'net', 'respiration', 'sun leaf', 'shade leaf', 'greenhouse', 'temperature optimum', 'colour of light'],
+            ),
+          },
+          // Nr. 43
+          {
+            id: 'fotosynthese-reaktionen',
+            status: 'ready',
+            slug: L('reaktionen-der-fotosynthese', 'reactions-of-photosynthesis'),
+            title: L('Die Reaktionen der Fotosynthese', 'The reactions of photosynthesis'),
+            summary: L(
+              'Vom Blatt bis zur Thylakoidmembran: Lichtreaktionen und Calvin-Zyklus mit Bilanz, Herkunft des Sauerstoffs, Blattfarbstoffe, C4-Pflanzen und Aufgaben auf zwei Niveaus.',
+              'From the leaf to the thylakoid membrane: light reactions and Calvin cycle with their balance, origin of the oxygen, leaf pigments, C4 plants and tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Fotosynthese', 'Photosynthese', 'Lichtreaktion', 'Calvin-Zyklus', 'Dunkelreaktion', 'Chloroplast', 'Thylakoid', 'Stroma', 'Fotosystem', 'ATP-Synthase', 'NADPH', 'Protonengradient', 'Wasserspaltung', 'Rubisco', 'Chlorophyll', 'Carotinoide', 'Absorptionsspektrum', 'Wirkungsspektrum', 'Engelmann', 'Chromatografie', 'C4-Pflanzen', 'Tracer', 'Sauerstoff-18'],
+              ['photosynthesis', 'light reactions', 'Calvin cycle', 'dark reaction', 'chloroplast', 'thylakoid', 'stroma', 'photosystem', 'ATP synthase', 'NADPH', 'proton gradient', 'water splitting', 'Rubisco', 'chlorophyll', 'carotenoids', 'absorption spectrum', 'action spectrum', 'Engelmann', 'chromatography', 'C4 plants', 'tracer', 'oxygen-18'],
             ),
           },
         ]),
@@ -488,6 +520,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Genregulation', 'Operon', 'Lac-Operon', 'Trp-Operon', 'Operator', 'Promotor', 'Repressor', 'Regulatorgen', 'Strukturgene', 'Substratinduktion', 'Endprodukt-Repression', 'Katabolitrepression', 'cAMP', 'CAP', 'Diauxie', 'Jacob-Monod-Modell', 'Mutanten', 'Bakterien', 'Lactose', 'Tryptophan'],
               ['gene regulation', 'operon', 'lac operon', 'trp operon', 'operator', 'promoter', 'repressor', 'regulator gene', 'structural genes', 'substrate induction', 'end-product repression', 'catabolite repression', 'cAMP', 'CAP', 'diauxic growth', 'Jacob-Monod model', 'mutants', 'bacteria', 'lactose', 'tryptophan'],
+            ),
+          },
+          // Nr. 44
+          {
+            id: 'epigenetik',
+            status: 'ready',
+            slug: L('epigenetik-gene-an-und-aus', 'epigenetics-genes-on-and-off'),
+            title: L('Epigenetik: Gene an und aus', 'Epigenetics: genes on and off'),
+            summary: L(
+              'Gleiche DNA, verschiedene Zellen: Setze Methyl- und Acetylgruppen, schalte Transkriptionsfaktoren und erkunde Schildpattkatze, Bienen und die Frage, was gesichert ist.',
+              'Same DNA, different cells: add methyl and acetyl groups, switch transcription factors and explore the tortoiseshell cat, bees and what is really certain.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Epigenetik', 'DNA-Methylierung', 'Methylgruppe', 'Histon', 'Histon-Acetylierung', 'Acetylgruppe', 'Nukleosom', 'Chromatin', 'Transkriptionsfaktoren', 'Enhancer', 'Promotor', 'Genregulation bei Eukaryoten', 'Zelldifferenzierung', 'X-Inaktivierung', 'Barr-Körperchen', 'Schildpattkatze', 'Honigbiene', 'Gelée royale', 'Agouti-Maus', 'Vererbung'],
+              ['epigenetics', 'DNA methylation', 'methyl group', 'histone', 'histone acetylation', 'acetyl group', 'nucleosome', 'chromatin', 'transcription factors', 'enhancer', 'promoter', 'eukaryotic gene regulation', 'cell differentiation', 'X inactivation', 'Barr body', 'tortoiseshell cat', 'honeybee', 'royal jelly', 'agouti mouse', 'inheritance'],
             ),
           },
         ]),

@@ -138,7 +138,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
           code: "2.1.1.2",
           title: L("Zellen als Lebensbausteine", "Cells as building blocks of life"),
           summary: L("Pflanzen-, Tier- und Bakterienzellen, Einzeller und Viren; Mikroskopieren.", "Plant, animal and bacterial cells, single-celled organisms and viruses; microscopy."),
-          simulations: ["zelle-mikroskop"],
+          simulations: ["zelle-mikroskop", "einzeller"],
         },
         {
           code: "2.1.1.3",
