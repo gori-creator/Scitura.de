@@ -6,7 +6,7 @@ description: "Comparing Bubble Sort, Selection Sort, Insertion Sort, Merge Sort 
 
 A deck of cards, a list of marks, the contacts in your phone: things get **sorted** all the time. A computer cannot "see at a glance" which number is the smallest. It may only ever **compare two values** and then do something: swap, shift or nothing. A **sorting algorithm** is a rule that turns these small steps into a sorted array.
 
-The numbers sit in an **array** (also called a field or list). Every position has an index; in the Python-like teaching language used on this page the index **starts at 0**: `f[0]` is the first element. Some textbooks and structograms count from 1 – that is just a different notation.
+The numbers sit in an **array** (also called a list). Every position has an index; in the Python-like teaching language used on this page the index **starts at 0**: `f[0]` is the first element. Some textbooks and structograms count from 1 – that is just a different notation.
 
 ### The five methods in brief
 

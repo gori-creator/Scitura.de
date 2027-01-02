@@ -192,7 +192,7 @@ function kindDirect(rand: Rand, round: number): Draft {
   const d = pick(e.deps, rand);
   const same = e.deps.filter((x) => arrow({ ...x, to: '' }) === arrow({ ...d, to: '' })).map((x) => x.to);
   const wrong = shuffle(
-    others(e).filter((c) => !same.includes(c)),
+    others(e).filter((c) => !same.includes(c) && !d.from.includes(c)),
     rand,
   ).slice(0, 3);
   return {
@@ -237,7 +237,7 @@ const TERMS: readonly Fact[] = [
     s: txt('Listen wie „1, 2“ in einem Feld lassen sich schlecht suchen und verbinden.', 'Lists such as “1, 2” in one cell are hard to search and to join.'),
   },
   {
-    q: txt('Eine Tabelle in 1. Normalform hat einen Schlüssel aus nur einer Spalte. Was gilt?', 'A table in first normal form has only one key, and it is a single column. What is true?'),
+    q: txt('Eine Tabelle in 1. Normalform hat nur einen Schlüssel, und der besteht aus einer Spalte. Was gilt?', 'A table in first normal form has only one key, and it is a single column. What is true?'),
     o: [
       txt('Sie ist automatisch in 2. Normalform.', 'It is automatically in second normal form.'),
       txt('Sie ist automatisch in 3. Normalform.', 'It is automatically in third normal form.'),

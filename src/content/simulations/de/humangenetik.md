@@ -85,7 +85,7 @@ Stammbaum 3: Das Merkmal ist selten. Welcher Erbgang passt? [Aufgabe laden](?mod
 <details>
 <summary>Lösung anzeigen</summary>
 
-**X-chromosomal-rezessiv.** Die betroffenen Enkel bekommen Xᵃ von ihrer Mutter. Der eingeheiratete Vater trägt das seltene Allel nicht, darum passt autosomal-rezessiv nicht.
+**X-chromosomal-rezessiv.** Der betroffene Enkel bekommt Xᵃ von seiner Mutter. Der eingeheiratete Vater trägt das seltene Allel nicht, darum passt autosomal-rezessiv nicht.
 
 </details>
 

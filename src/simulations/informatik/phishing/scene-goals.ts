@@ -61,7 +61,7 @@ export function drawGoals(v: View, r: Rect, s: GoalState): void {
   if (s.hidden) y += banner(v, x, y, w, v.t(L('Die Zuordnung ist verdeckt. Antippen und selbst begründen.', 'The answer is hidden. Tap and justify your choice.')), 'info') + 6;
   else if (!s.checked) y += paragraph(v, v.t(L('Antippen, dann „Prüfen“. Es kann mehr als ein Ziel betroffen sein.', 'Tap the goals, then “Check”. More than one goal can be hit.')), x, y, w, { size: 13, color: v.th.muted }) + 8;
   else {
-    y += banner(v, x, y, w, goalsMatch(s.chosen, inc) ? v.t(L('Richtig zugeordnet.', 'Assigned correctly.')) : v.t(L('Noch nicht. Gestrichelt: gefehlt; ✗: zu viel.', 'Not yet. Dashed: missed; ✗: too many.')), goalsMatch(s.chosen, inc) ? 'ok' : 'bad') + 6;
+    y += banner(v, x, y, w, goalsMatch(s.chosen, inc) ? v.t(L('Richtig zugeordnet.', 'Assigned correctly.')) : v.t(L('Noch nicht. Gestrichelt: gefehlt; ✗: zu viel.', 'Not yet. Dashed: missed; ✗: not affected.')), goalsMatch(s.chosen, inc) ? 'ok' : 'bad') + 6;
     const size = v.compact ? 13 : 13.5;
     for (const g of GOAL_IDS) {
       const line = `${v.t(GOALS[g].name)}: ${v.t(inc.why[g])}`;

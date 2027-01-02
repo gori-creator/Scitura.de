@@ -31,7 +31,7 @@ Important: a splint going out only shows that there is (almost) no oxygen. It do
 
 ### Testing for carbon dioxide: the limewater test
 
-Limewater is a clear solution of lime (calcium hydroxide) in water. If carbon dioxide is passed into it, it turns **milky**. Carbon dioxide forms tiny grains of chalk with the dissolved lime, which float in the water. This is the test for carbon dioxide.
+Limewater is a clear solution of slaked lime (calcium hydroxide) in water. If carbon dioxide is passed into it, it turns **milky**. Carbon dioxide forms tiny grains of chalk with the dissolved lime, which float in the water. This is the test for carbon dioxide.
 
 As a word equation: limewater + carbon dioxide → chalk + water.
 

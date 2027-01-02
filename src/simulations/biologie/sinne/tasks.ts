@@ -187,8 +187,10 @@ function build(kind: Kind, t: TaskTools<TaskFigure>): TaskBody<TaskFigure> {
       const p = pick(t.r, PROBES.filter((x) => ['zitrone', 'kaffee', 'kaese'].includes(x)));
       const taste = p === 'zitrone' ? L('sauer', 'sour') : p === 'kaffee' ? L('bitter', 'bitter') : L('umami und salzig', 'umami and salty');
       const name = PROBE_NAME[p].name;
+      // „bei“ verlangt den Dativ
+      const nameDe = p === 'kaese' ? 'reifem Käse' : name.de;
       return t.choice(
-        L(`Die Nase ist zugehalten. Was bleibt bei ${name.de} vor allem übrig?`, `The nose is held closed. What mainly remains with ${name.en.toLowerCase()}?`),
+        L(`Die Nase ist zugehalten. Was bleibt bei ${nameDe} vor allem übrig?`, `The nose is held closed. What mainly remains with ${name.en.toLowerCase()}?`),
         taste,
         [L('nur der Duft', 'only the aroma'), L('gar nichts', 'nothing at all'), p === 'zitrone' ? L('süß', 'sweet') : L('das volle Aroma', 'the full aroma')],
         L('Ohne Luft durch die Nase kommt kaum Duft an. Die Zunge meldet die Geschmacksrichtungen weiter.', 'Without air through the nose hardly any aroma arrives. The tongue still reports the basic tastes.'),

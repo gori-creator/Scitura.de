@@ -85,7 +85,7 @@ Pedigree 3: the trait is rare. Which kind fits? [Load task](?mode=erbgang&bsp=3&
 <details>
 <summary>Show solution</summary>
 
-**X-linked recessive.** The affected grandchildren get Xᵃ from their mother. The married-in father does not carry the rare allele, so autosomal recessive does not fit.
+**X-linked recessive.** The affected grandson gets Xᵃ from his mother. The married-in father does not carry the rare allele, so autosomal recessive does not fit.
 
 </details>
 
@@ -126,7 +126,7 @@ Sort and name the karyotype. [Load task](?mode=karyo&fall=xy21&sort=1&_hide=1)
 
 - **Coins as gametes:** two coins are the parents’ alleles. Each group throws for “four children”. The class collects and compares with the calculation.
 - **Build a pedigree:** groups draw a made-up family and have the inheritance checked.
-- **Be considerate:** do not examine the students’ families. Nobody has to share own experiences.
+- **Be considerate:** do not examine the students’ families. Nobody has to share their own experiences.
 - **Typical misconceptions:**
   - “With 25 %, exactly one of four children is affected.” – Each child is drawn anew.
   - “After an affected child the probability drops.” – It stays the same.

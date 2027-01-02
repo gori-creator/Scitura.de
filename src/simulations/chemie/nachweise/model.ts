@@ -165,7 +165,7 @@ export function makeTask(kind: TaskKind, r: () => number): ProofTask {
     case 'water':
       return mk(1, L('Womit weist man Wasser nach?', 'What is used to detect water?'), L('weißes Kupfersulfat', 'white copper sulfate'), [L('Kalkwasser', 'limewater'), L('Silbernitrat', 'silver nitrate')], L('Weißes (wasserfreies) Kupfersulfat wird mit Wasser blau.', 'White (anhydrous) copper sulfate turns blue with water.'));
     case 'cl':
-      return mk(1, L('Zu einer Lösung wird Silbernitrat gegeben, es fällt ein weißer Niederschlag. Welches Ion war enthalten?', 'Silver nitrate is added to a solution and a white precipitate forms. Which ion was present?'), L('Chlorid-Ion Cl⁻', 'chloride ion Cl⁻'), [L('Sulfat-Ion SO₄²⁻', 'sulfate ion SO₄²⁻'), L('Natrium-Ion Na⁺', 'sodium ion Na⁺')], L('Ag⁺ + Cl⁻ → AgCl (weiß). Iodid gäbe einen gelben Niederschlag.', 'Ag⁺ + Cl⁻ → AgCl (white). Iodide would give a yellow precipitate.'));
+      return mk(1, L('Zu einer Lösung wird Silbernitrat gegeben, es fällt ein weißer Niederschlag aus. Welches Ion war enthalten?', 'Silver nitrate is added to a solution and a white precipitate forms. Which ion was present?'), L('Chlorid-Ion Cl⁻', 'chloride ion Cl⁻'), [L('Sulfat-Ion SO₄²⁻', 'sulfate ion SO₄²⁻'), L('Natrium-Ion Na⁺', 'sodium ion Na⁺')], L('Ag⁺ + Cl⁻ → AgCl (weiß). Iodid gäbe einen gelben Niederschlag.', 'Ag⁺ + Cl⁻ → AgCl (white). Iodide would give a yellow precipitate.'));
     case 'so4':
       return mk(1, L('Mit welcher Lösung weist man Sulfat-Ionen nach?', 'Which solution detects sulfate ions?'), L('Bariumchlorid', 'barium chloride'), [L('Silbernitrat', 'silver nitrate'), L('Kalkwasser', 'limewater')], L('Ba²⁺ + SO₄²⁻ → BaSO₄: weißer Niederschlag.', 'Ba²⁺ + SO₄²⁻ → BaSO₄: white precipitate.'));
     case 'flameNa':

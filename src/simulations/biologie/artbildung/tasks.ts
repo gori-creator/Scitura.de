@@ -122,7 +122,7 @@ const BARRIER_NAMES = {
 type BarrierKey = keyof typeof BARRIER_NAMES;
 
 const CASES: readonly (readonly [BarrierKey, Loc, Loc])[] = [
-  ['zeit', L('Grasfrösche laichen im Februar, Teichfrösche im Mai.', 'Common frogs spawn in February, pool frogs in May.'), L('Die Arten pflanzen sich zu verschiedenen Zeiten fort.', 'The species breed at different times.')],
+  ['zeit', L('Grasfrösche laichen im Februar, Kleine Wasserfrösche im Mai.', 'Common frogs spawn in February, pool frogs in May.'), L('Die Arten pflanzen sich zu verschiedenen Zeiten fort.', 'The species breed at different times.')],
   ['oeko', L('Bergpieper brüten im Gebirge, Wiesenpieper auf Wiesen.', 'Water pipits breed in mountains, meadow pipits in meadows.'), L('Die Arten brüten in verschiedenen Lebensräumen.', 'The species breed in different habitats.')],
   ['verhalten', L('Zilpzalp und Fitis sehen ähnlich aus, singen aber anders.', 'Chiffchaff and willow warbler look alike but sing differently.'), L('Der Gesang lockt vor allem die eigene Art an.', 'The song mainly attracts the own species.')],
   ['mechanik', L('Die Begattungsorgane zweier Käferarten passen nicht.', 'The mating organs of two beetle species do not fit.'), L('Die Organe passen nicht wie Schlüssel und Schloss.', 'The organs do not fit like key and lock.')],

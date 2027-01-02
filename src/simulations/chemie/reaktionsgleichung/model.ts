@@ -380,7 +380,7 @@ export const CONTEXT: Readonly<Record<RxId, Loc>> = {
   ),
   fecl3: L('Eisenwolle glüht in Chlorgas auf.', 'Iron wool glows in chlorine gas.'),
   thermit: L('Thermitschweißen von Eisenbahnschienen: flüssiges Eisen entsteht.', 'Thermite welding of railway tracks: liquid iron forms.'),
-  cuo: L('Kupferblech wird in der Brennerflamme schwarz (Kupferoxid).', 'Copper sheet turns black in the burner flame (copper oxide).'),
+  cuo: L('Kohlenstoff nimmt dem Kupferoxid den Sauerstoff: So lässt sich Kupfer gewinnen.', 'Carbon takes the oxygen from the copper oxide: this is a way to obtain copper.'),
   h2o2: L('Wasserstoffperoxid zerfällt – mit Braunstein als Katalysator schnell.', 'Hydrogen peroxide decomposes – quickly with manganese dioxide as a catalyst.'),
   ag2o: L('Silberoxid zerfällt beim Erhitzen in Silber und Sauerstoff.', 'Silver oxide decomposes into silver and oxygen on heating.'),
 };

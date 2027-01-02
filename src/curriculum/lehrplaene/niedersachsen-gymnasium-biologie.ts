@@ -259,7 +259,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW6.1",
               title: L("Mitose und Klonen", "Mitosis and cloning"),
               summary: L("Erbgleichheit der Körperzellen durch Mitose; Kerntransfer als Grundidee des Klonens.", "Body cells are genetically identical because of mitosis; nuclear transfer as the basic idea of cloning."),
-              simulations: ["mitose"],
+              simulations: ["mitose", "klonen"],
             },
             {
               code: "FW6.2",

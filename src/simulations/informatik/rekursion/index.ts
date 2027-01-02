@@ -304,7 +304,10 @@ export default defineSimulation({
         else picked = peg;
       } else if (picked === peg) picked = null;
       else {
-        if (legal(towers, picked, peg) && at < SELF_MOVES) {
+        if (at >= SELF_MOVES) {
+          note = 'limit';
+          picked = null;
+        } else if (legal(towers, picked, peg)) {
           const code = String(p.hz).slice(0, 2 * at) + PEGS[picked as 0] + PEGS[peg as 0];
           picked = null;
           ctx.set({ hz: code });
@@ -337,7 +340,10 @@ export default defineSimulation({
         if (qVerdict !== 'ok') qVerdict = null;
         ctx.set({ qa: fixCode(parts) });
         ctx.announce(tr('fChange', { n: tr(`fSlot${i}`), a: SLOTS[i]![parts[i]]! }));
-      } else if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
+      } else if (id.startsWith('opt')) {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
+      }
       if (mode() !== 'ueben') ctx.announce(message());
       refresh();
     }

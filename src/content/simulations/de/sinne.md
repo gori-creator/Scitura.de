@@ -137,7 +137,7 @@ Ein Hund hat etwa 200 Millionen Riechzellen, ein Mensch etwa 10 Millionen. Wie v
 
 ## Ideen für den Unterricht
 
-- **Drei Schüsseln in echt:** Wasser mit höchstens 40 °C und Eiswasser nicht unter 10 °C verwenden, vorher mit einem Thermometer messen, niemand muss mitmachen.
+- **Drei Schüsseln in echt:** Wasser mit höchstens 40 °C und kaltes Wasser nicht unter 10 °C verwenden, vorher mit einem Thermometer messen, niemand muss mitmachen.
 - **Tastpunkte:** mit einer gebogenen Büroklammer mit **runden Enden** prüfen, sanft aufsetzen, nie mit spitzen Gegenständen. Die Testperson schaut weg.
 - **Nase zu:** Apfel- und Karottenstückchen probieren. Nur bekannte Lebensmittel, Allergien vorher erfragen, nie unbekannte Stoffe probieren oder direkt daran riechen.
 - **Sinnesbehinderungen** sachlich und gleichberechtigt ansprechen: Blindenschrift, Gebärdensprache, Hörgeräte.

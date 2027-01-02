@@ -53,7 +53,7 @@ describe('fossilien: Aufgaben', () => {
   });
   it('sind eindeutig, in beiden Sprachen gleich und prüfbar', () => {
     for (const level of ['grund', 'erhoeht'] as Level[])
-      for (let n = 1; n <= 140; n++) {
+      for (let n = 1; n <= 1400; n++) {
         const t = makeTask(n, level);
         expect(t.kind).toBe(KINDS[level][(n - 1) % 7]);
         expect(nums(t.question.en), t.question.de).toEqual(nums(t.question.de));

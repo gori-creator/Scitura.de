@@ -101,7 +101,7 @@ const COLOURS: readonly { q: BiText; right: BiText; wrong: readonly BiText[]; wh
     q: L('Welches Licht absorbieren die Blattfarbstoffe am schwächsten?', 'Which light do the leaf pigments absorb the least?'),
     right: L('grünes', 'green'),
     wrong: [L('blaues', 'blue'), L('rotes', 'red'), L('violettes', 'violet')],
-    why: L('Grünes Licht wird viel zurückgeworfen oder durchgelassen. Deshalb sehen Blätter grün aus.', 'Green light is mostly reflected or passed through. That is why leaves look green.'),
+    why: L('Von grünem Licht wird mehr zurückgeworfen oder durchgelassen. Deshalb sehen Blätter grün aus.', 'More of the green light is reflected or passed through. That is why leaves look green.'),
   },
   {
     q: L('In Engelmanns Versuch sammeln sich Bakterien an manchen Stellen der Alge. Warum?', 'In Engelmann’s experiment bacteria gather at certain places of the alga. Why?'),
@@ -133,12 +133,12 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, t) => {
       const water = (round + t.n) % 2 === 0;
       return choice(
         water
-          ? L('Man gibt Pflanzen Wasser mit schwerem Sauerstoff (¹⁸O). Wo findet man ihn zuerst wieder?', 'Plants get water containing heavy oxygen (¹⁸O). Where is it found?')
+          ? L('Man gibt Pflanzen Wasser mit schwerem Sauerstoff (¹⁸O). Wo findet man ihn zuerst wieder?', 'Plants get water containing heavy oxygen (¹⁸O). Where is it found first?')
           : L('Man gibt Pflanzen CO₂ mit schwerem Sauerstoff (¹⁸O). Wo findet man ihn nicht?', 'Plants get CO₂ containing heavy oxygen (¹⁸O). Where is it not found?'),
         L('im freigesetzten Gas O₂', 'in the released O₂ gas'),
         water
           ? [L('im Zucker', 'in the sugar'), L('im CO₂', 'in CO₂'), L('im Stickstoff der Luft', 'in the nitrogen of the air')]
-          : [L('im Zucker', 'in the sugar'), L('in neu gebildetem Wasser', 'in newly formed water'), L('im Stoffwechsel des Calvin-Zyklus', 'in substances of the Calvin cycle')],
+          : [L('im Zucker', 'in the sugar'), L('in neu gebildetem Wasser', 'in newly formed water'), L('in Stoffen des Calvin-Zyklus', 'in substances of the Calvin cycle')],
         L('Der Sauerstoff des Gases stammt aus der Spaltung von Wasser.', 'The oxygen of the gas comes from splitting water.'),
         { water: water ? 1 : 0 },
       );

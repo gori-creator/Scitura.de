@@ -90,8 +90,12 @@ export function gains(c: Conditions): Gain[] {
   ];
 }
 
-/** begrenzender Faktor oder null, wenn keiner mehr nennenswert hilft */
+/** Mehrere Faktoren fehlen zugleich: Einer allein bringt die Fotosynthese nicht in Gang */
+export const blocked = (c: Conditions): boolean => gross(c) === 0 && gains(c).every((q) => gross({ ...c, [q.factor]: q.value }) === 0);
+
+/** begrenzender Faktor oder null, wenn keiner (allein) nennenswert hilft */
 export function limiting(c: Conditions): Factor | null {
+  if (blocked(c)) return null;
   const best = gains(c).reduce((a, b) => (b.gain > a.gain ? b : a));
   return best.gain < 0.05 ? null : best.factor;
 }

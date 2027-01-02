@@ -244,6 +244,18 @@ describe('Proteinbiosynthese: Aufgaben', () => {
     expect(levels).toEqual(new Set(['basic', 'advanced']));
   });
 
+  it('Leserasterverschiebung als Lösung erzeugt keinen vorzeitigen Stopp', () => {
+    let seen = 0;
+    for (let n = 5; n <= 999; n += TASK_COUNT) {
+      const task = makeTask(n);
+      const m = /wird ([ACGU]+)\. Welche Art/.exec(task.question.de);
+      if (!m || task.options?.[task.answer]?.de !== 'Leserasterverschiebung') continue;
+      seen++;
+      expect(translate(m[1]!).stopped, `${n}`).toBe(false);
+    }
+    expect(seen).toBeGreaterThan(5);
+  });
+
   it('Basenfolgen dürfen mit Leerzeichen und Richtung eingegeben werden', () => {
     const task = makeTask(9);
     expect(checkTask(task, `5′-${task.sequence!.toLowerCase().replace(/(...)/g, '$1 ')}-3′`)).toBe('ok');

@@ -80,3 +80,9 @@ describe('Säuren und Laugen: Aufgaben', () => {
     expect(kinds.size).toBe(TASK_KINDS.length);
   });
 });
+
+describe('Säuren und Laugen: Farben in den Aufgaben', () => {
+  it('Lackmus ist bei pH 7 violett (Mischfarbe im Umschlagbereich)', () => {
+    expect(mainHue(indById('lackmus'), 7)).toBe('violet');
+  });
+});

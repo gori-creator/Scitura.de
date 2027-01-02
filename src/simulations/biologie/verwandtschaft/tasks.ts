@@ -192,7 +192,7 @@ export function makeTask(n: number, level: Level): KinTask {
       const [a, b] = pairs[(round + Math.floor(r() * 3)) % pairs.length]!;
       const age = lca(a, b).age;
       return numeric(
-        L(`Wann lebte der letzte gemeinsame Vorfahr von ${sp(a).de} und ${sp(b).de} ungefähr? Gib die Zahl in Millionen Jahren an.`, `About when did the last common ancestor of ${sp(a).en} and ${sp(b).en} live? Give the number in millions of years.`),
+        L(`Wann lebte der letzte gemeinsame Vorfahr von ${sp(a).de} und ${sp(b).de} ungefähr? Gib die Zahl in Millionen Jahren an.`, `About when did the last common ancestor of ${sp(a).en.toLowerCase()} and ${sp(b).en.toLowerCase()} live? Give the number in millions of years.`),
         age,
         0.001,
         'Mio. J.',
@@ -218,10 +218,10 @@ export function makeTask(n: number, level: Level): KinTask {
       const all: TraitId[] = ['wirbel', 'glieder', 'amnion', 'haare', 'federn'];
       const wrong = mix(r, all.filter((t) => t !== q.t)).slice(0, 3);
       const withDe = q.with.map((s) => sp(s).de).join(' und ');
-      const withEn = q.with.map((s) => sp(s).en).join(' and ');
+      const withEn = q.with.map((s) => sp(s).en.toLowerCase()).join(' and ');
       return ask(
         {
-          q: L(`Welches Merkmal haben ${withDe}, aber nicht die ${sp(q.without).de}?`.replace('die Frosch', 'der Frosch').replace('haben Amsel', 'hat die Amsel'), `Which trait do ${withEn} have, but not the ${sp(q.without).en}?`.replace('do Blackbird have', 'does the Blackbird have')),
+          q: L(`Welches Merkmal haben ${withDe}, aber nicht die ${sp(q.without).de}?`.replace('die Frosch', 'der Frosch').replace('haben Amsel', 'hat die Amsel'), `Which trait do ${withEn} have, but not the ${sp(q.without).en.toLowerCase()}?`.replace('do blackbird have', 'does the blackbird have')),
           right: T(`tr_${q.t}`),
           wrong: wrong.map((t) => T(`tr_${t}`)),
           why: L(`${STRINGS.de[`tr_${q.t}`]}: Dieses Merkmal entstand erst, nachdem die Linie zur Art „${sp(q.without).de}“ abgezweigt war.`, `The trait ${STRINGS.en[`tr_${q.t}`]!.toLowerCase()} arose after the lineage to the ${sp(q.without).en.toLowerCase()} had branched off.`),

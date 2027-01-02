@@ -43,7 +43,7 @@ $$\text{possibilities} = \text{character set}^{\,\text{length}}$$
 
 **On average** the password is found after **half** of all possibilities have been tried. The time is
 
-$$t = \frac{\text{possibilities} : 2}{\text{tries per second}}$$
+$$t = \frac{\text{possibilities} \div 2}{\text{tries per second}}$$
 
 How fast an attacker can try is an **assumption** and depends on the situation:
 
@@ -167,7 +167,7 @@ Two-factor means **two different kinds**. Two passwords are only one factor. The
 
 <details><summary>Show solution</summary>
 
-10,000 : 2 = 5000 tries, divided by 10 is 500 seconds, a good 8 minutes.
+10,000 ÷ 2 = 5000 tries, divided by 10 is 500 seconds, a good 8 minutes.
 
 </details>
 

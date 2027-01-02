@@ -189,7 +189,7 @@ export default defineSimulation({
 
     /* ---------------- Antippen ---------------- */
     function tap(id: string): void {
-      if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
+      if (id.startsWith('opt') && qVerdict !== 'ok') ctx.set({ qa: id.slice(3) }); // Nach der richtigen Antwort bleibt die Auswahl stehen
       else if (id.startsWith('item')) ctx.set({ w: Number(id.slice(4)) });
       else if (id.startsWith('test')) ctx.set({ w: Number(id.slice(4)) });
       else if (id.startsWith('size')) ctx.set({ mn: Number(id.slice(4)) });

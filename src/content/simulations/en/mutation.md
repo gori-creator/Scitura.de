@@ -29,7 +29,7 @@ Only mutations in **germ cells** (or their precursors) can be passed on to child
 
 ### Repair
 
-UV light can glue two neighbouring thymine bases together. Enzymes find the spot, cut out a short piece, fill it in again and join the strand. Not every damage is repaired correctly.
+UV light can glue two neighbouring thymine bases together. Enzymes find the spot, cut out a short piece, fill it in again and join the strand. Not all damage is repaired correctly.
 
 ### Mutation or modification?
 
@@ -115,7 +115,7 @@ It has three sets of chromosomes (3n = 33). In meiosis three sets cannot be spli
 
 ### Task 5: Sketch the curve
 
-Sketch how the number of open damages develops after one hour of sun with repair. [Load task](?mode=uv&dosis=6&std=1&_hide=1)
+Sketch how the amount of open damage develops after one hour of sun with repair. [Load task](?mode=uv&dosis=6&std=1&_hide=1)
 
 <details>
 <summary>Show solution</summary>
@@ -152,7 +152,7 @@ With malaria the share rises in the model to about 14 % and then stays the same,
 - **Paper chromosome:** cut a strip of letters and build the four chromosome mutations.
 - **Look for seeds:** cut a cultivated banana lengthwise and crosswise; the dark dots are undeveloped ovules.
 - **Measure a modification:** let bean seeds germinate in light and in darkness and compare lengths. Use seeds of one variety, wash your hands.
-- **Make UV visible:** compare UV beads with and without sun cream on a foil. Do not look into the sun.
+- **Make UV visible:** compare UV beads with and without sun cream on plastic film. Do not look into the sun.
 - **Speak with care:** some learners know inherited diseases from their families. Use “affected people” and “carriers” and do not devalue any group of people.
 - **Typical misconceptions:**
   - “Mutations are always harmful.” – Many are silent, and the effect depends on the environment.

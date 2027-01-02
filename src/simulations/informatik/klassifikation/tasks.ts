@@ -63,7 +63,7 @@ export function makeTask(nr: number): KlTask {
       const m = usable - k;
       return {
         ...base,
-        question: txt(`Es gibt ${usable} Beispiele. ${train} % werden zum Trainieren genommen, der Rest zum Testen. Wie viele Testbeispiele sind das?`, `There are ${usable} examples. ${train}% are used for training, the rest for testing. How many test examples are that?`),
+        question: txt(`Es gibt ${usable} Beispiele. ${train} % werden zum Trainieren genommen, der Rest zum Testen. Wie viele Testbeispiele sind das?`, `There are ${usable} examples. ${train}% are used for training, the rest for testing. How many test examples is that?`),
         answer: m,
         solution: txt(`Training: ${usable} · ${train} : 100 = ${k}. Test: ${usable} − ${k} = ${m}.`, `Training: ${usable} · ${train} ÷ 100 = ${k}. Test: ${usable} − ${k} = ${m}.`),
       };
@@ -242,7 +242,7 @@ export function makeTask(nr: number): KlTask {
           a: txt('Der Fehler bleibt ungefähr gleich, weil die großen Früchte weiter fehlen.', 'The error stays about the same, because the large fruit are still missing.'),
         },
         {
-          q: txt('Viele Beschriftungen sind vertauscht, und das Verfahren „antworte wie das ähnlichste Beispiel“ übernimmt jede davon. Man sammelt doppelt so viele Beispiele mit gleich vielen Fehlern. Was ist zu erwarten?', 'Many labels are swapped and the method “answer like the most similar example” copies each of them. Twice as many examples with the same share of errors are collected. What can be expected?'),
+          q: txt('Viele Beschriftungen sind vertauscht, und das Verfahren „antworte wie das ähnlichste Beispiel“ übernimmt jede davon. Man sammelt doppelt so viele Beispiele mit gleichem Anteil falscher Beschriftungen. Was ist zu erwarten?', 'Many labels are swapped and the method “answer like the most similar example” copies each of them. Twice as many examples with the same share of errors are collected. What can be expected?'),
           a: txt('Der Fehler bleibt hoch, weil ein Teil der Nachbarn weiterhin falsch beschriftet ist.', 'The error stays high, because some neighbours are still labelled wrongly.'),
         },
         {

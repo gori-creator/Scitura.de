@@ -96,11 +96,11 @@ export default defineSimulation({
           ? L('Aus den Standards entsteht eine Gerade. Lies daran die Konzentration der Probe ab.', 'The standards give a straight line. Read the sample concentration from it.')
           : L('Bei Auswahlaufgaben gibst du die Nummer der richtigen Antwort ein.', 'For choice tasks, enter the number of the right answer.'),
   readouts: [
-    { key: 'E', label: L('Extinktion E', 'Absorbance A') },
-    { key: 'T', label: L('Transmission T', 'Transmission T') },
+    { key: 'E', label: L('Extinktion E', 'Absorbance A'), spoiler: true },
+    { key: 'T', label: L('Transmission T', 'Transmission T'), spoiler: true },
     { key: 'eps', label: L('ε bei λ', 'ε at λ') },
     { key: 'dE', label: L('Farbabstand ΔE (Probe – Vergleich)', 'Colour difference ΔE (sample – comparison)') },
-    { key: 'lod', label: L('Nachweisgrenze mit dem Auge', 'Detection limit by eye') },
+    { key: 'lod', label: L('Nachweisgrenze mit dem Auge', 'Detection limit by eye'), spoiler: true },
   ],
   presets: [
     { id: 'farbe', label: L('Farbvergleich: Kupfer-Ionen', 'Colour comparison: copper ions'), values: { mode: 'farbvergleich', st: 'kupfer', pr: 1, vg: 40, oben: false } },
@@ -141,6 +141,10 @@ export default defineSimulation({
     const mode = () => p.mode as Mode;
     const lang = () => ctx.lang;
     const num = (x: number, d: number) => ctx.fmt.fixed(x, d);
+    /** Formelzeichen der Extinktion: E, im Englischen A (absorbance) */
+    const Es = () => tx('E', 'A');
+    /** Aufgabenmodus (`_hide=1`): gesuchte Werte und Erklärungen auch im Bild verdecken. */
+    const hideKey = () => ctx.isHidden(mode() === 'farbvergleich' ? 'lod' : 'E');
 
     let task: PhotoTask = taskFor(1);
     let verdict: boolean | null = null;
@@ -493,7 +497,7 @@ export default defineSimulation({
         const fw = card.w - 2 * pad;
         let ly = Math.max(swY + sz + 2 * fs + 10, yy + 2);
         if (!same) ly = para(sp < vg ? tx('Die Probe ist heller als dieser Vergleich: weniger konzentriert.', 'The sample is paler than this comparison: less concentrated.') : tx('Die Probe ist kräftiger als dieser Vergleich: höher konzentriert.', 'The sample is stronger than this comparison: more concentrated.'), card.x + pad, ly, fw, fs - 1, { color: t.muted }) + 2;
-        const blind = blindPair(path);
+        const blind = hideKey() ? null : blindPair(path);
         const msg = blind
           ? tx(`Achtung: ${blind[0]} % und ${blind[1]} % sehen fast gleich aus. Dafür ist die Lösung zu kräftig.`, `Careful: ${blind[0]} % and ${blind[1]} % look almost the same. The solution is too strong for that.`)
           : tx('Suche die zwei Röhrchen, zwischen denen die Probe liegt.', 'Find the two tubes the sample lies between.');
@@ -669,8 +673,8 @@ export default defineSimulation({
       g.restore();
       const lx = A.X(l);
       const ly0 = Math.max(A.y0 + 12, A.Y(Math.min(yMax, E)) - 8);
-      const near = Math.abs(l - D.lmax) <= 25;
-      const eTxt = `E = ${num(E, 2)}`;
+      const near = !hideKey() && Math.abs(l - D.lmax) <= 25;
+      const eTxt = `${Es()} = ${num(E, 2)}`;
       const lmTxt = `(λmax = ${D.lmax} nm)`;
       const fsL = fs + 1;
       const mw = (s: string) => {
@@ -692,7 +696,7 @@ export default defineSimulation({
         text(lmTxt, xx, ly0, { size: fsL, weight: 700, align: two });
       }
       // λmax
-      if (Math.abs(l - D.lmax) > 25) text(`λmax = ${D.lmax} nm`, A.X(D.lmax), A.Y(Math.min(yMax, Emax)) - 10, { size: fs, weight: 600, color: t.muted, align: 'center' });
+      if (!hideKey() && Math.abs(l - D.lmax) > 25) text(`λmax = ${D.lmax} nm`, A.X(D.lmax), A.Y(Math.min(yMax, Emax)) - 10, { size: fs, weight: 600, color: t.muted, align: 'center' });
 
       // rechte Seite: Küvette und Erklärung
       const bx = right.x + 14;
@@ -705,6 +709,7 @@ export default defineSimulation({
       const tw = bw - cw - 14;
       let y = by + 14;
       y = para(`${tx('Konzentration', 'concentration')}: ${cText(p.c)}`, tx0, y, tw, 13, { color: t.muted });
+      if (hideKey()) return;
       y = Math.max(y + 8, by + ch + 22);
       const fs2 = narrow ? 13 : 14.5;
       g.save();
@@ -885,13 +890,16 @@ export default defineSimulation({
       const fs2 = narrow ? 13 : 14.5;
       let y = calc.y + (narrow ? 22 : 28);
       y = para(`ε(${l} nm) = ${epsText(eps)}`, bx, y, bw, fs2, { weight: 600 });
+      if (hideKey()) y = para(`${Es()} = ε · c · d`, bx, y, bw, fs2, { weight: 600 });
+      else {
       y = para(`c = ${cText(p.c)}`, bx, y, bw, fs2, { weight: 600 });
-      y = para(`E = ε · c · d = ${num(Et, 3)}`, bx, y + 4, bw, fs2 + 3, { weight: 800, color: t.series[0] });
+      y = para(`${Es()} = ε · c · d = ${num(Et, 3)}`, bx, y + 4, bw, fs2 + 3, { weight: 800, color: t.series[0] });
       y = para(`T = I/I₀ = 10${tx('⁻ᴱ', '⁻ᴬ')} = ${num(transmission(Et) * 100, 1)} %`, bx, y, bw, fs2, { weight: 600 });
       y += 4;
       if (Et > 1.5) y = para(tx(`Gemessen: E = ${num(Em, 2)}. Bei so wenig Licht verfälscht Streulicht den Messwert – verdünnen!`, `Measured: A = ${num(Em, 2)}. With so little light, stray light distorts the reading – dilute!`), bx, y, bw, narrow ? 12 : 13, { color: t.series[3], weight: 600 });
       else if (eps < 0.1 * D.eps) y = para(tx('Die Wellenlänge liegt weit neben dem Maximum: Die Lösung schluckt hier kaum Licht.', 'The wavelength is far from the maximum: the solution hardly absorbs light here.'), bx, y, bw, narrow ? 12 : 13, { color: t.muted });
       else y = para(tx('E ist proportional zu c und d. T fällt dagegen exponentiell.', 'A is proportional to c and d. T, by contrast, falls exponentially.'), bx, y, bw, narrow ? 12 : 13, { color: t.muted });
+      }
 
       // Diagramm E(c) und T(c)
       const gx0 = plot.x + 38;
@@ -899,7 +907,7 @@ export default defineSimulation({
       const gw = plot.w - 38 - 50;
       const gh = Math.max(60, plot.h - 28 - 2 * fs - 16);
       const eTop = Math.max(1, Math.ceil(extinction(eps, molar(200), p.d) * 2) / 2);
-      const A = axes(gx0, gy0, gw, gh, [0, 200], [0, eTop], [0, 50, 100, 150, 200], ticks(eTop), tx('c in % der Stammlösung', 'c in % of stock'), 'E', fs, (v) => num(v, 0), (v) => num(v, 1));
+      const A = axes(gx0, gy0, gw, gh, [0, 200], [0, eTop], [0, 50, 100, 150, 200], ticks(eTop), tx('c in % der Stammlösung', 'c in % of stock'), Es(), fs, (v) => num(v, 0), (v) => num(v, 1));
       g.save();
       // T-Achse rechts (0–100 %)
       for (const v of [0, 50, 100]) text(`${v} %`, A.x0 + A.w + 5, A.y0 + A.h - (v / 100) * A.h, { size: fs, weight: 500, color: t.series[1], base: 'middle' });
@@ -987,7 +995,7 @@ export default defineSimulation({
       const gw = plot.w - 60;
       const gh = plot.h - 30 - 2 * fs - 16;
       const dec = D.unit === 'mmol/L' ? 2 : 0;
-      const A = axes(gx0, plot.y + 30, gw, gh, [0, xMax * 1.05], [0, yMax], xs.slice(0, xs.length).filter((_, i) => i % (narrow ? 2 : 1) === 0), ticks(yMax), `c in ${D.unit}`, 'E', fs, (v) => num(v, dec), (v) => num(v, yMax <= 1 ? 2 : 1));
+      const A = axes(gx0, plot.y + 30, gw, gh, [0, xMax * 1.05], [0, yMax], xs.slice(0, xs.length).filter((_, i) => i % (narrow ? 2 : 1) === 0), ticks(yMax), `c in ${D.unit}`, Es(), fs, (v) => num(v, dec), (v) => num(v, yMax <= 1 ? 2 : 1));
       g.save();
       // Gerade
       g.strokeStyle = t.series[0]!;
@@ -1004,7 +1012,7 @@ export default defineSimulation({
         g.fill();
       });
       // Probe ablesen
-      if (Number.isFinite(cp) && Ep <= yMax) {
+      if (!hideKey() && Number.isFinite(cp) && Ep <= yMax) {
         const xc = Math.min(xMax * 1.05, Math.max(0, cp));
         g.strokeStyle = t.series[3]!;
         g.lineWidth = 1.8;
@@ -1035,17 +1043,18 @@ export default defineSimulation({
         const cxx = bx + (narrow ? Math.floor(i / rows) * col : 0);
         const cyy = y + (i % rows) * fs2 * (narrow ? 1.35 : 1.75);
         text(`${num(xs[i]!, dec)} ${D.unit}`, cxx, cyy, { size: fs2, weight: 500, color: t.muted });
-        text(`E = ${num(ys[i]!, 3)}`, cxx + col * 0.95, cyy, { size: fs2, weight: 600, align: 'right' });
+        text(`${Es()} = ${num(ys[i]!, 3)}`, cxx + col * 0.95, cyy, { size: fs2, weight: 600, align: 'right' });
       }
       y += rows * fs2 * (narrow ? 1.35 : 1.75) + 8;
-      y = para(`E = ${num(fit.slope, 4)} · c ${fit.intercept < 0 ? '−' : '+'} ${num(Math.abs(fit.intercept), 3)}   (R² = ${num(fit.r2, 4)})`, bx, y, bw, fs2, { weight: 600, color: t.series[0] });
+      y = para(`${Es()} = ${num(fit.slope, 4)} · c ${fit.intercept < 0 ? '−' : '+'} ${num(Math.abs(fit.intercept), 3)}   (R² = ${num(fit.r2, 4)})`, bx, y, bw, fs2, { weight: 600, color: t.series[0] });
       y += 4;
-      y = para(`${tx('Probe', 'Sample')} ${pr}: E = ${num(Ep, 3)}`, bx, y, bw, fs2 + 1, { weight: 700, color: t.series[3] });
+      y = para(`${tx('Probe', 'Sample')} ${pr}: ${Es()} = ${num(Ep, 3)}`, bx, y, bw, fs2 + 1, { weight: 700, color: t.series[3] });
+      if (hideKey()) return;
       const out = Ep > ys[ys.length - 1]! + 0.02;
       y = para(
         out || !Number.isFinite(cp)
           ? tx('Die Probe liegt außerhalb der Standards. Erst verdünnen, dann messen.', 'The sample lies outside the standards. Dilute first, then measure.')
-          : `c = (E ${fit.intercept < 0 ? '+' : '−'} ${num(Math.abs(fit.intercept), 3)}) / ${num(fit.slope, 4)} = ${num(cp, dec + 1)} ${D.unit}`,
+          : `c = (${Es()} ${fit.intercept < 0 ? '+' : '−'} ${num(Math.abs(fit.intercept), 3)}) / ${num(fit.slope, 4)} = ${num(cp, dec + 1)} ${D.unit}`,
         bx,
         y,
         bw,

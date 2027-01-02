@@ -9642,6 +9642,17 @@ Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` s
 | `entstehung-leben` | `blitz` | `src/assets/sims/entstehung-leben/blitz.webp` (aus `dynamische-systeme/blitz.webp`) | 512 × 384 | Funken im Versuch, Aufgaben | gezeichnete Zickzacklinie |
 | `entstehung-leben` | `src/assets/vorschau/entstehung-leben.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-B |
 
+## Biologie: Vom Licht zum Nervensignal (`lichtsinneszelle`, 02.01.2027)
+
+Vier Kopien vorhandener Fotos; Zelle, Scheibchen und Moleküle sind gezeichnet. Das Foto steht für den Reiz, nicht für die Sinneszelle.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `lichtsinneszelle` | `karotten` | `src/assets/sims/lichtsinneszelle/karotten.webp` (aus `src/assets/sims/farbstoffe/karotten.webp`) | 384 × 384 | Üben, Aufgaben zu Vitamin A | gezeichnetes Stäbchen |
+| `lichtsinneszelle` | `flakon` | `src/assets/sims/lichtsinneszelle/parfuemflakon.webp` (aus `src/assets/sims/sinne/parfuemflakon.webp`) | 384 × 384 | Andere Sinneszellen: Riechen, Üben | gezeichnete Flasche |
+| `lichtsinneszelle` | `gabel` | `src/assets/sims/lichtsinneszelle/stimmgabel.webp` (aus `src/assets/sims/ohr/stimmgabel.webp`) | 203 × 624 | Andere Sinneszellen: Hören, Üben | gezeichnete Stimmgabel |
+| `lichtsinneszelle` | `feder` | `src/assets/sims/lichtsinneszelle/vogelfeder.webp` (aus `src/assets/sims/sinne/vogelfeder.webp`) | 360 × 135 | Andere Sinneszellen: Tasten, Üben | gezeichnete Feder |
+| `lichtsinneszelle` | `src/assets/vorschau/lichtsinneszelle.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-F |
 ## Biologie: Wie Sucht entsteht (`sucht`, 02.01.2027)
 
 Steckbrief: `docs/biologie/steckbriefe/sucht.md`. Drei Lieferfotos aus `incoming/sucht/`, zwei Kopien vorhandener Bilder. `e-zigarette` und `energydrink` bleiben in `incoming/` (wirken wie Werbung). Alles andere ist gezeichnet.
@@ -9655,3 +9666,16 @@ Steckbrief: `docs/biologie/steckbriefe/sucht.md`. Drei Lieferfotos aus `incoming
 | `sucht` | `cup` | `src/assets/sims/sucht/kaffeetasse.webp` | 384 × 384 | Auslöser-Schleife (Gewohnheit Erwachsener); Kopie aus `src/assets/sims/chiralitaet/kaffeetasse.webp`, Prompt dort | gezeichnete Tasse |
 | `sucht` | `src/assets/vorschau/sucht.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P62-G |
 
+## Biologie: Klonen und Fortpflanzung im Labor (`klonen`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Bilder aus Paket P58/P59. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 258.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `klonen` | `erdbeer-auslaeufer` | `src/assets/sims/klonen/erdbeer-auslaeufer.webp` (aus `incoming/klonen`) | 512 × 384 | Pflanzen, Üben | gezeichnete Form oder Name |
+| `klonen` | `gewebekultur` | `src/assets/sims/klonen/gewebekultur.webp` (aus `incoming/klonen`) | 384 × 512 | Pflanzen, Üben | gezeichnete Form oder Name |
+| `klonen` | `kartoffel-keime` | `src/assets/sims/klonen/kartoffel-keime.webp` (aus `incoming/klonen`) | 384 × 384 | Pflanzen, Üben | gezeichnete Form oder Name |
+| `klonen` | `kartoffel` | `src/assets/sims/klonen/kartoffel.webp` (aus `naehrstoffe`) | 384 × 384 | Üben | gezeichnete Form oder Name |
+| `klonen` | `schaf-schwarzkopf` | `src/assets/sims/klonen/schaf-schwarzkopf.webp` (aus `incoming/klonen`) | 512 × 448 | Klonschaf, Üben | gezeichnete Form oder Name |
+| `klonen` | `schaf-weiss` | `src/assets/sims/klonen/schaf-weiss.webp` (aus `incoming/klonen`) | 512 × 448 | Klonschaf, Vergleich, Üben | gezeichnete Form oder Name |
+| `klonen` | `zellkerntransfer` | `src/assets/sims/klonen/zellkerntransfer.webp` (aus `incoming/klonen`) | 512 × 384 | Üben | gezeichnete Form oder Name |

@@ -471,7 +471,8 @@
                 "en": "Genetic testing, gene therapy, cloning and ethical questions."
               },
               "simulations": [
-                "gentechnik-nutzen"
+                "gentechnik-nutzen",
+                "klonen"
               ]
             }
           ]

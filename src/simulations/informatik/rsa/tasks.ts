@@ -259,7 +259,7 @@ export function makeTask(n: number): RsaTask {
       ...base,
       question: txt(
         `Du berechnest a${superscript(x)} mod n mit „quadrieren und multiplizieren“. Wie viele Multiplikationen sind es (Quadrieren zählt mit)?`,
-        `You work out a${superscript(x)} mod n by “square and multiply”. How many multiplications are that (squaring counts)?`,
+        `You work out a${superscript(x)} mod n by “square and multiply”. How many multiplications is that (squaring counts too)?`,
       ),
       answer: run.ops.length,
       solution: txt(

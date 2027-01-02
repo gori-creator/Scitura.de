@@ -20,12 +20,12 @@ Im Modus **Protonenübergang** wählst du eine Reaktion. Die Animation zeigt, wi
 
 | Reaktion | Säure 1 | Base 2 | lg K | Gleichgewicht |
 |---|---|---|---|---|
-| Chlorwasserstoff in Wasser | HCl | H₂O | 6 | weit rechts |
+| Chlorwasserstoff in Wasser | HCl | H₂O | 7 | weit rechts |
 | Essigsäure in Wasser | CH₃COOH | H₂O | −4,75 | links |
 | Ammoniak in Wasser | H₂O | NH₃ | −4,75 | links |
 | Autoprotolyse | H₂O | H₂O | −14 | sehr weit links |
 | Hydrogencarbonat als Base | H₂O | HCO₃⁻ | −7,65 | links |
-| HCl und NH₃ als Gase | HCl | NH₃ | 15,25 | rechts |
+| HCl und NH₃ als Gase | HCl | NH₃ | 16,25 | rechts |
 
 Wasser ist mal Base (gegenüber HCl), mal Säure (gegenüber NH₃). Teilchen, die beides können, heißen **Ampholyte**. Auch HCO₃⁻ ist ein Ampholyt. Die letzte Reaktion zeigt: Säure-Base-Reaktionen brauchen kein Wasser. HCl und NH₃ bilden als Gase einen weißen Rauch aus festem Ammoniumchlorid.
 

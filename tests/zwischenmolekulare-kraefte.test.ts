@@ -401,3 +401,15 @@ describe('Simulation', () => {
     }
   });
 });
+
+describe('Aufgabe Aggregatzustand', () => {
+  it('fragt nie nach einem Stoff, der nahe der Raumtemperatur schmilzt oder siedet', () => {
+    for (let n = 1; n <= 999; n++) {
+      const t = makeTask(n);
+      if (t.kind !== 'stateroom') continue;
+      const s = SUBSTANCES[t.show![0]!];
+      expect(Math.abs(s.bp - ROOM)).toBeGreaterThan(5);
+      expect(Math.abs(s.mp - ROOM)).toBeGreaterThan(5);
+    }
+  });
+});

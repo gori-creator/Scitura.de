@@ -109,8 +109,8 @@ export function makeTask(n: number): QuizTask {
       );
     }
     case 6: {
-      // Reihenfolge nach Größe, klar getrennte Beispiele
-      const groups = [['glucose', 'dna'], ['ribosom'], ['virus'], ['bakterium', 'mito'], ['blut'], ['mund'], ['zwiebel']];
+      // Reihenfolge nach Größe, klar getrennte Beispiele (Mitochondrien fehlen: 0,5–10 µm überlappt mit Bakterium und Blutkörperchen)
+      const groups = [['glucose', 'dna'], ['ribosom'], ['virus'], ['bakterium'], ['blut'], ['mund'], ['zwiebel']];
       const chosen = shuffle(groups.map((_, i) => i)).slice(0, 3).sort((a, b) => a - b);
       const items = chosen.map((i) => {
         const id = pick(groups[i]!);
@@ -119,7 +119,7 @@ export function makeTask(n: number): QuizTask {
       const order = (list: typeof items): Localized => L(list.map((s) => s.name.de.replace(/ \(.*\)/, '')).join(' < '), list.map((s) => s.name.en.replace(/ \(.*\)/, '')).join(' < '));
       const [a, b, c] = items as [typeof items[number], typeof items[number], typeof items[number]];
       return choice(
-        L('Welche Reihenfolge stimmt (von klein nach groß)?', 'Which order is correct (from small to large)?'),
+        L('Welche Reihenfolge stimmt bei typischen Größen (von klein nach groß)?', 'Which order is correct for typical sizes (from small to large)?'),
         [order([a, b, c]), order([c, b, a]), order([b, a, c]), order([a, c, b])],
         L(items.map((s) => `${s.name.de} ${s.size.de}`).join('; ') + '.', items.map((s) => `${s.name.en} ${s.size.en}`).join('; ') + '.'),
       );

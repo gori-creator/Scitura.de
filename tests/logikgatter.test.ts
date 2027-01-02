@@ -356,6 +356,9 @@ describe('Aufgaben', () => {
   it('jede Aufgabe hat Frage und Lösungsweg in beiden Sprachen', () => {
     for (const t of all) for (const x of [t.question, t.solution]) for (const s of [x.de, x.en]) expect(s.length > 10 && !/undefined|NaN|null/.test(s), `${t.n}: ${s}`).toBe(true);
   });
+  it('Umformungen laufen ohne Strichpunkt vor dem Gleichheitszeichen weiter', () => {
+    for (const t of all) for (const s of [t.solution.de, t.solution.en]) expect(s).not.toMatch(/; =/);
+  });
   it('Antworten lesen, Rechenweg schreiben', () => {
     expect(parseAnswer(' 12 ')).toBe(12);
     expect(parseAnswer('1,5')).toBe(1.5);

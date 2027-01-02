@@ -219,7 +219,8 @@ export default defineSimulation({
           ctx.set({ sd: Math.min(DENSITIES.at(-1)!, Math.max(DENSITIES[0], Number(p.sd) + (id.endsWith('+') ? 10 : -10))), st: 0 });
           break;
         default:
-          ctx.set({ qa: String(n) });
+          // Nach der richtigen Antwort bleibt die Auswahl stehen
+          if (qVerdict !== 'ok') ctx.set({ qa: String(n) });
       }
       if (mode() !== 'ueben') ctx.announce(message());
       refresh();

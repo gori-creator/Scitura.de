@@ -63,7 +63,7 @@ Stark vereinfacht läuft eine HTTPS-Verbindung so ab:
 
 [Ablauf mit Diffie-Hellman](?mode=ablauf&ke=dh&st=1) oder [die ältere Art mit RSA](?mode=ablauf&ke=rsa&st=4)
 
-In alten Versionen verpackte der Browser den Schlüssel mit dem Zertifikatsschlüssel. Wer später den privaten Schlüssel bekam, konnte gespeicherte Gespräche öffnen. Mit Diffie-Hellman geht das nicht. Die Rechnung dazu zeigt „Schlüsseltausch nach Diffie-Hellman“.
+In alten Versionen verpackte der Browser den Schlüssel mit dem Zertifikatsschlüssel. Wer später den privaten Schlüssel bekam, konnte gespeicherte Gespräche öffnen. Mit Diffie-Hellman und jedes Mal neuen Zufallszahlen geht das nicht. Die Rechnung dazu zeigt „Schlüsseltausch nach Diffie-Hellman“.
 
 ## Zertifikat prüfen
 

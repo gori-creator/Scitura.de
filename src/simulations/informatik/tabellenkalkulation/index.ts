@@ -265,8 +265,10 @@ export default defineSimulation({
     function tap(id: string): void {
       const m = mode();
       const key = id.slice(1);
-      if (m === 'ueben') ctx.set({ qa: id.slice(3) });
-      else if (m === 'tabelle') choose(key);
+      if (m === 'ueben') {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
+      } else if (m === 'tabelle') choose(key);
       else if (m === 'kopieren') ctx.set({ kz: key });
       else if (m === 'wenn') ctx.set({ iz: Number(key[1]) });
       else if (m === 'diagramm') pickRow(Number(key[1]) - 1);

@@ -636,6 +636,22 @@ export const biologie: Subject = {
               ['genetic engineering', 'insulin', 'proinsulin', 'plasmid', 'promoter', 'introns', 'antibiotic resistance', 'bioreactor', 'CRISPR', 'Cas9', 'gene scissors', 'guide RNA', 'PAM', 'reading frame', 'gene therapy', 'sickle cell disease', 'Bt maize', 'corn borer', 'resistance', 'Golden Rice', 'beta-carotene', 'soya', 'transgenic', 'GMO', 'evaluation'],
             ),
           },
+          // Nr. 75
+          {
+            id: 'klonen',
+            status: 'ready',
+            slug: L('klonen', 'cloning'),
+            title: L('Klonen und Fortpflanzung im Labor', 'Cloning and reproduction in the lab'),
+            summary: L(
+              'Vermehre Pflanzen ohne Samen, übertrage beim Klonschaf einen Zellkern, vergleiche Klone, Zwillinge und Geschwister, verfolge eine künstliche Befruchtung und wäge Argumente ab. Mit Aufgaben.',
+              'Propagate plants without seeds, transfer a nucleus for a cloned sheep, compare clones, twins and siblings, follow an in vitro fertilisation and weigh up arguments. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Klonen', 'Klon', 'Dolly', 'Kerntransfer', 'Kernübertragung', 'Leihmutter', 'ungeschlechtliche Vermehrung', 'Ausläufer', 'Knolle', 'Gewebekultur', 'Zwillinge', 'Mitochondrien', 'künstliche Befruchtung', 'In-vitro-Fertilisation', 'IVF', 'ICSI', 'Vorkern', 'Embryo', 'Blastozyste', 'Keimblase', 'Reproduktionsbiologie', 'Abwägen', 'Ethik'],
+              ['cloning', 'clone', 'Dolly', 'nuclear transfer', 'surrogate', 'asexual reproduction', 'runner', 'tuber', 'tissue culture', 'twins', 'mitochondria', 'in vitro fertilisation', 'IVF', 'ICSI', 'pronucleus', 'embryo', 'blastocyst', 'reproductive biology', 'evaluation', 'ethics'],
+            ),
+          },
           // Nr. 24
           {
             id: 'gentechnik',
@@ -777,6 +793,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Nervenzelle', 'Neuron', 'Axon', 'Ruhepotenzial', 'Aktionspotenzial', 'Natriumkanal', 'Kaliumkanal', 'Natrium-Kalium-Pumpe', 'Depolarisation', 'Repolarisation', 'Hyperpolarisation', 'Schwelle', 'Alles-oder-nichts', 'Refraktärzeit', 'Myelin', 'Schnürring', 'saltatorisch', 'Erregungsleitung', 'Goldman', 'Hodgkin-Huxley'],
               ['nerve cell', 'neuron', 'axon', 'resting potential', 'action potential', 'sodium channel', 'potassium channel', 'sodium-potassium pump', 'depolarisation', 'repolarisation', 'hyperpolarisation', 'threshold', 'all or nothing', 'refractory period', 'myelin', 'node of Ranvier', 'saltatory', 'conduction', 'Goldman', 'Hodgkin-Huxley'],
+            ),
+          },
+          // Nr. 67
+          {
+            id: 'lichtsinneszelle',
+            status: 'ready',
+            slug: L('vom-licht-zum-nervensignal', 'from-light-to-nerve-signal'),
+            title: L('Vom Licht zum Nervensignal', 'From light to nerve signal'),
+            summary: L(
+              'Beobachte ein Stäbchen im Dunkeln und im Licht, ordne die Signalkette vom Rhodopsin bis zum Ionenkanal, zähle die Verstärkung, nimm eine Spannungskurve auf und vergleiche mit Riechen, Hören und Tasten. Mit Aufgaben.',
+              'Watch a rod cell in the dark and in light, order the signal chain from rhodopsin to the ion channel, count the amplification, record a voltage curve and compare with smell, hearing and touch. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Lichtsinneszelle', 'Fotorezeptor', 'Stäbchen', 'Rhodopsin', 'Retinal', 'Transducin', 'G-Protein', 'Phosphodiesterase', 'cGMP', 'Second Messenger', 'Dunkelstrom', 'Rezeptorpotenzial', 'Hyperpolarisation', 'Glutamat', 'Signaltransduktion', 'Signalverstärkung', 'Dunkeladaptation', 'Kohlrausch-Knick', 'Sinneszelle', 'Transduktion'],
+              ['photoreceptor', 'rod cell', 'rhodopsin', 'retinal', 'transducin', 'G protein', 'phosphodiesterase', 'cGMP', 'second messenger', 'dark current', 'receptor potential', 'hyperpolarisation', 'glutamate', 'signal transduction', 'amplification', 'dark adaptation', 'Kohlrausch kink', 'sensory cell', 'transduction'],
             ),
           },
         ]),

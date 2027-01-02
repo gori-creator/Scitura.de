@@ -665,8 +665,8 @@ export function stepText(s: Species, st: number): Loc[] {
       return [
         L(`Valenzelektronen: ${valenceElectrons(s)}, also ${valenceElectrons(s) / 2} Elektronenpaare.`, `Valence electrons: ${valenceElectrons(s)}, i.e. ${valenceElectrons(s) / 2} electron pairs.`),
         L(
-          `Zentralatom: ${s.center}. Jedes Atom außer H erreicht ein Oktett${s.center === 'Be' || s.center === 'B' ? ` – Ausnahme: ${s.center} hat weniger Elektronen` : ''}.`,
-          `Central atom: ${s.center}. Every atom except H reaches an octet${s.center === 'Be' || s.center === 'B' ? ` – exception: ${s.center} has fewer electrons` : ''}.`,
+          `Zentralatom: ${s.center}. Jedes Atom außer H erreicht ein Oktett${a.electrons < 8 ? ` – Ausnahme: ${s.center} hat weniger Elektronen` : a.electrons > 8 ? ` – Ausnahme: ${s.center} hat in dieser Schreibweise ${a.electrons} Elektronen` : ''}.`,
+          `Central atom: ${s.center}. Every atom except H reaches an octet${a.electrons < 8 ? ` – exception: ${s.center} has fewer electrons` : a.electrons > 8 ? ` – exception: ${s.center} has ${a.electrons} electrons in this notation` : ''}.`,
         ),
       ];
     case 2:
@@ -772,7 +772,7 @@ export function makeTask(n: number): GeoTask {
         level,
         text: L(`Wie viele Elektronenpaarbereiche hat das Zentralatom in ${pretty(s.f)}?`, `How many electron domains does the central atom in ${pretty(s.f)} have?`),
         answer: a.domains,
-        solution: L(`${a.x} bindende Bereiche + ${a.e} freie Paare = ${a.domains}.`, `${a.x} bonding domains + ${a.e} lone pairs = ${a.domains}.`),
+        solution: L(`${a.x} bindende Bereiche + ${a.e} ${a.e === 1 ? 'freies Paar' : 'freie Paare'} = ${a.domains}.`, `${a.x} bonding domains + ${a.e} ${a.e === 1 ? 'lone pair' : 'lone pairs'} = ${a.domains}.`),
         show: s.id,
       };
     }

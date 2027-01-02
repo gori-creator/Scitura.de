@@ -584,7 +584,7 @@ const TEMPLATES: { level: Level; build: (rnd: () => number) => Built }[] = [
         wrong: [
           { label: n(z + q), kind: 'sign' },
           { label: n(z), kind: 'charge-ignored' },
-          { label: n(Math.abs(q) + (q > 0 ? 0 : z + 2 * Math.abs(q))), kind: 'mass-number' },
+          { label: n(Math.abs(q) + (q > 0 ? 0 : z + 2 * Math.abs(q))), kind: 'charge-ignored' },
         ],
         solution:
           q > 0

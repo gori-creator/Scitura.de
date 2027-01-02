@@ -122,7 +122,7 @@ Streckst du nur eine Richtung auf das Doppelte, verdoppelt sich der Rauminhalt n
 
 **Fremde Modelle** aus dem Netz sind oft durch Urheberrecht geschützt. Lies die Lizenz, bevor du sie nutzt, änderst oder weitergibst, und nenne die Urheber.
 
-**Sicherheit:** Die Düse eines Druckers ist sehr heiß, nicht anfassen. Das Druckbett kann warm sein. Lüfte den Raum, halte dich nicht lange direkt am laufenden Drucker auf und drucke nur unter Aufsicht einer Lehrkraft.
+**Sicherheit:** Die Düse eines Druckers ist sehr heiß, nicht anfassen. Auch das Druckbett kann heiß sein. Lüfte den Raum, halte dich nicht lange direkt am laufenden Drucker auf und drucke nur unter Aufsicht einer Lehrkraft.
 
 ## Grenzen und Vertiefung
 

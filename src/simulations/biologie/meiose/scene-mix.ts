@@ -162,7 +162,7 @@ function collectionCard(v: BioView, r: Rect, s: MixState): void {
   y = r.y + r.h - foot + 6;
   const formula = s.hidden
     ? T(v, 'Wie viele verschiedene Keimzellen sind möglich?', 'How many different gametes are possible?')
-    : T(v, `${s.n} Paare: 2^${s.n} = ${total} Möglichkeiten. Mensch mit 23 Paaren: 2^23 = ${v.fmt.num(2 ** 23, 0)}.`, `${s.n} pairs: 2^${s.n} = ${total} possibilities. Humans with 23 pairs: 2^23 = ${v.fmt.num(2 ** 23, 0)}.`).replace(/2\^23/g, '2²³').replace(`2^${s.n}`, `2${'⁰¹²³⁴'[s.n]}`);
+    : T(v, `${s.n} ${s.n === 1 ? 'Paar' : 'Paare'}: 2^${s.n} = ${total} Möglichkeiten. Mensch mit 23 Paaren: 2^23 = ${v.fmt.num(2 ** 23, 0)}.`, `${s.n} ${s.n === 1 ? 'pair' : 'pairs'}: 2^${s.n} = ${total} possibilities. Humans with 23 pairs: 2^23 = ${v.fmt.num(2 ** 23, 0)}.`).replace(/2\^23/g, '2²³').replace(`2^${s.n}`, `2${'⁰¹²³⁴'[s.n]}`);
   paragraph(v, formula, x, y, w, { size: 13, maxH: 44, weight: 600 });
   legend(v, x, r.y + r.h - (w < 270 ? 30 : 14), w, [originColor(v, 'p'), originColor(v, 'm')], [T(v, 'vom Vater', 'from the father'), T(v, 'von der Mutter', 'from the mother')]);
 }

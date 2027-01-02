@@ -369,8 +369,10 @@ export default defineSimulation({
     /* ---------------- Antippen ---------------- */
     function tap(id: string): void {
       const [kind, arg = ''] = id.split('-');
-      if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
-      else if (kind === 'take') playNim(Number(arg));
+      if (id.startsWith('opt')) {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
+      } else if (kind === 'take') playNim(Number(arg));
       else if (kind === 'num') ctx.set({ gx: String(p.gx) === arg ? '' : arg });
       else if (kind === 'cell') playCell(Number(arg));
       else if (kind === 'th') ctx.set({ th: TOPICS.find((t) => t === arg) ?? 'zahlen' });

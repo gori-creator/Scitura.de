@@ -93,11 +93,13 @@ const TEXTS = {
   gMore: ['etwas mehr', 'a bit more'],
   gHead: ['Es begrenzt: {f}', 'Limiting factor: {f}'],
   gHeadNone: ['Kein Faktor bremst mehr deutlich', 'No factor is clearly limiting'],
+  gHeadBlocked: ['Mehrere Faktoren fehlen', 'Several factors are missing'],
   gHeadHidden: ['Welcher Faktor begrenzt?', 'Which factor is limiting?'],
   gHidden: ['Vergleiche mit günstigen Werten: volle Sonne etwa 2000 µmol/(m²·s), normale Luft 420 ppm, Optimum etwa 25 °C.', 'Compare with suitable values: full sun about 2000 µmol/(m²·s), normal air 420 ppm, optimum about 25 °C.'],
   gText_I: ['Mehr Licht bringt am meisten. Andere Faktoren zu verbessern, hilft jetzt weniger.', 'More light brings the most. Improving other factors helps less now.'],
   gText_C: ['Mehr CO₂ bringt am meisten. Noch mehr Licht hilft jetzt weniger.', 'More CO₂ brings the most. Even more light helps less now.'],
   gText_T: ['Eine günstigere Temperatur bringt am meisten, weil die Enzyme dann besser arbeiten.', 'A more suitable temperature brings the most, because the enzymes then work better.'],
+  gTextBlocked: ['Einen allein zu verbessern, hilft hier nicht. Verbessere sie zusammen.', 'Improving just one does not help here. Improve them together.'],
   gTextNone: ['Alle Faktoren sind günstig eingestellt.', 'All factors are set to suitable values.'],
 
   // Gewächshaus

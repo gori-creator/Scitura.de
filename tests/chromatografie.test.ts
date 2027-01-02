@@ -350,3 +350,16 @@ describe('Chromatografie: Aufgaben', () => {
     expect(checkTask(makeTask(1), 'x')).toBeNull();
   });
 });
+
+describe('Aufgabe Rf: Rundung', () => {
+  it('auf zwei Nachkommastellen gerundete Rf-Werte gelten', () => {
+    let count = 0;
+    for (let n = 1; n <= 600; n++) {
+      const t = makeTask(n);
+      if (t.kind !== 'rf') continue;
+      count++;
+      expect(checkTask(t, t.answer.toFixed(2).replace('.', ',')), `${n}`).toBe(true);
+    }
+    expect(count).toBeGreaterThan(0);
+  });
+});

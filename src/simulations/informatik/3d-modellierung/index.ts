@@ -170,8 +170,10 @@ export default defineSimulation({
     const store = (list: Body[], sel = Number(p.bs)) => ctx.set({ bd: encodeBodies(list), bs: Math.max(1, Math.min(list.length, sel)) });
     function tap(id: string): void {
       const n = Number(id.replace(/^\D+/, ''));
-      if (mode() === 'ueben') ctx.set({ qa: String(n) });
-      else {
+      if (mode() === 'ueben') {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: String(n) });
+      } else {
         const { bodies: list, sel } = building();
         const edit = (patch: Partial<Body>) => store(list.map((q, i) => (i === sel ? { ...q, ...patch } : q)));
         const q = list[sel]!;

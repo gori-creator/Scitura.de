@@ -252,7 +252,7 @@ export const STRINGS = {
     sStep4_keiner: 'Message and signature go over the line together. Eve can read both.',
     sStep4_text: 'On the way Eve changes the text to “{g}”. She leaves the signature as it is, because she cannot calculate a new one.',
     sStep4_falsch: 'Eve does not have Alice’s private key. She signs with her own and sends everything to Bob.',
-    sStep5: 'Bob calculates the check number of the message received himself ({k}) and opens the signature with Alice’s public key ({o}).',
+    sStep5: 'Bob himself calculates the check number of the message he received ({k}) and opens the signature with Alice’s public key ({o}).',
     sValid: 'Equal: the message comes from Alice and is unchanged. Anyone could check this, because the key for it is public.',
     sChanged: 'Different: text and signature do not match. Bob knows that something was changed.',
     sForged: 'Different: this signature was not made with Alice’s private key. The forgery is noticed.',
@@ -294,7 +294,7 @@ export const STRINGS = {
 
     tileCable: 'Data passes through many other people’s devices. Reading along is easy.',
     tileMeet: 'A key from hand to hand: secure, but a lot of effort.',
-    tileLocks: 'Anyone can snap open padlocks shut, only Bob can unlock them.',
+    tileLocks: 'Anyone can snap an open padlock shut, only Bob can unlock it.',
     tileMailbox: 'Like a letterbox: anyone can post, only the person with the key can empty it.',
     tileRing: 'Nobody wants to keep this many keys secret.',
     tileSeal: 'In the past a seal proved who a letter came from.',

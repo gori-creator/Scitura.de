@@ -30,7 +30,7 @@ In the simulation you choose a mixture and then a separation method, step by ste
 | **Evaporating** | boiling point | salt remains, the water evaporates (saltworks) |
 | **Distilling** | boiling point | ethanol boils first at 78 °C and condenses in the **condenser**; the **distillate** is collected |
 
-**Dissolved substances pass through every filter.** Salt particles are much smaller than the pores in the filter paper. Salt water is still salty after filtering – only evaporating or distilling helps.
+**Dissolved substances pass through any filter paper.** Salt particles are much smaller than the pores in the filter paper. Salt water is still salty after filtering – only evaporating or distilling helps.
 
 **Evaporate or distil?** When you evaporate, the water is lost. When you distil, you collect it – this is how drinking water is made from sea water.
 

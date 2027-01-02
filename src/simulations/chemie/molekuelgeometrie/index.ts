@@ -382,7 +382,7 @@ export default defineSimulation({
       drawWedgeFormula(g, s, { cx: wr.x + wr.w / 2, cy: wr.y + 24 + (wr.h - 24) / 2, u: uw, yaw, pitch, theme: t, colors: colors(), font: t.font, lonePairs: !!p.ep, colored: false });
       label(tx('Keil: nach vorn · gestrichelt: nach hinten', 'Wedge: towards you · hashed: away'), wr.x + wr.w - 10, wr.y + wr.h - 8, { size: 11, align: 'right', weight: 500 });
       const lines: Line[] = [
-        { text: `${a.axe}: ${a.x} ${tx('bindende Bereiche', 'bonding domains')} + ${a.e} ${tx('freie Paare', 'lone pairs')} = ${a.domains}` },
+        { text: `${a.axe}: ${a.x} ${tx('bindende Bereiche', 'bonding domains')} + ${a.e} ${a.e === 1 ? tx('freies Paar', 'lone pair') : tx('freie Paare', 'lone pairs')} = ${a.domains}` },
         { text: `${tx('Grundanordnung', 'Basic arrangement')}: ${ARRANGEMENT_NAMES[a.arrangement][lang()]} (${deg(IDEAL_ANGLE[a.arrangement])})`, swatch: t.series[4] },
         { text: `${tx('Gestalt', 'Shape')}: ${SHAPE_NAMES[a.shape][lang()]}`, bold: true, swatch: t.series[0] },
         {

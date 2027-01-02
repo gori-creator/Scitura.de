@@ -154,7 +154,7 @@ Warum bestehen Stromkabel im Haus aus Kupfer und nicht aus Eisen oder Silber? Nu
 <details>
 <summary>Lösung anzeigen</summary>
 
-Kupfer leitet mit 58,1 MS/m fast so gut wie Silber (62,5 MS/m), ist aber viel billiger. Eisen leitet nur etwa ein Sechstel so gut (10,0 MS/m); ein Eisenkabel müsste sechsmal so dick sein oder würde warm werden. [In der Simulation zeigen](?mode=eigenschaften&pr=el&em=Fe)
+Kupfer leitet mit 58,1 MS/m fast so gut wie Silber (62,5 MS/m), ist aber viel billiger. Eisen leitet nur etwa ein Sechstel so gut (10,0 MS/m); ein Eisenkabel bräuchte einen sechsmal so großen Querschnitt oder würde warm werden. [In der Simulation zeigen](?mode=eigenschaften&pr=el&em=Fe)
 
 </details>
 

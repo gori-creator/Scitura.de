@@ -74,7 +74,7 @@ export function drawGridView(v: View, r: Rect, s: GridState): void {
     if (s.dir === 'ent' && s.walk.phase === 1 && s.walk.current) column = s.a.cells[s.walk.current.i]!.col;
   }
   const rowLabels = Array.from({ length: s.a.rows }, (_, i) => String(i + 1));
-  const room = v.compact || rail ? bottom - y - stripsH - 40 : bottom - y - 10;
+  const room = v.compact || rail ? bottom - y - stripsH - 40 : bottom - y - 50;
   const opts = { rowLabels, heads, column, minCell: rail ? 20 : 17, maxCell: rail ? 30 : 38, maxCh: rail ? 28 : 34, maxH: Math.max(s.a.rows * 18, room) };
   const tableW = gridWidth(s.a, left, opts);
   const h = grid(v, x, y, left, s.a, s.walk, opts);

@@ -122,7 +122,7 @@ const RIGHT: readonly Loc[] = [
   L('Flimmerhärchen schieben Schleim nach oben.', 'Cilia push mucus upwards in the airways.'),
 ];
 const WRONG: readonly Loc[] = [
-  L('Die Lunge bläst sich mit eigenen Muskeln auf.', 'The lungs blow themselves up with own muscles.'),
+  L('Die Lunge bläst sich mit eigenen Muskeln auf.', 'The lungs inflate with muscles of their own.'),
   L('Wir atmen reines Kohlenstoffdioxid wieder aus.', 'We breathe out pure carbon dioxide again.'),
   L('Nach dem Ausatmen ist die Lunge völlig leer.', 'After breathing out the lungs are completely empty.'),
   L('Die Luft hebt beim Einatmen erst den Brustkorb.', 'The air lifts the chest first when you breathe in.'),
