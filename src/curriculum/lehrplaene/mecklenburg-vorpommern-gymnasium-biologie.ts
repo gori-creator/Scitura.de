@@ -635,6 +635,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "G.4",
               title: L("Krebs", "Cancer"),
               summary: L("Im Leistungskurs zusätzlich: Entstehung von Krebs, Onkogene und Therapieansätze.", "Advanced course also: origin of cancer, oncogenes and therapies."),
+              simulations: ["krebs"],
             },
             {
               code: "G.5",

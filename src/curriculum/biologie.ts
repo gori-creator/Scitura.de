@@ -456,6 +456,22 @@ export const biologie: Subject = {
               ['mutation', 'gene mutation', 'point mutation', 'chromosome mutation', 'genome mutation', 'polyploidy', 'modification', 'UV light', 'DNA repair', 'thymine dimer', 'sun protection factor', 'sickle cell disease', 'malaria', 'frameshift', 'missense', 'nonsense', 'silent mutation'],
             ),
           },
+          // Nr. 49
+          {
+            id: 'krebs',
+            status: 'ready',
+            slug: L('krebs-und-zellteilung', 'cancer-and-cell-division'),
+            title: L('Krebs: wenn die Zellteilung entgleist', 'Cancer: when cell division goes wrong'),
+            summary: L(
+              'Beobachte Kontrollpunkte im Zellzyklus, betätige Gas und Bremse der Teilung, sieh Veränderungen im Gewebe, Zufall und Alter und vergleiche Behandlungen. Mit Aufgaben.',
+              'Watch checkpoints in the cell cycle, work the accelerator and brake of division, see changes in tissue, chance and age, and compare treatments. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Krebs', 'Tumor', 'Zellzyklus', 'Kontrollpunkt', 'p53', 'Proto-Onkogen', 'Onkogen', 'Tumorsuppressorgen', 'Apoptose', 'Metastase', 'gutartig', 'bösartig', 'Chemotherapie', 'Bestrahlung', 'Immuntherapie', 'zielgerichtete Therapie'],
+              ['cancer', 'tumour', 'cell cycle', 'checkpoint', 'p53', 'proto-oncogene', 'oncogene', 'tumour suppressor gene', 'apoptosis', 'metastasis', 'benign', 'malignant', 'chemotherapy', 'radiotherapy', 'immunotherapy', 'targeted therapy'],
+            ),
+          },
         ]),
         topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
           // Nr. 24

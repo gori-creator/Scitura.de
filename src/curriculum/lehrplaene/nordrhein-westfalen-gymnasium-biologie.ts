@@ -422,6 +422,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "Q.4.4",
               title: L("Krebs", "Cancer"),
               summary: L("Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin.", "Advanced course also: cancer cells, oncogenes, tumour suppressor genes and personalised medicine."),
+              simulations: ["krebs"],
             },
             {
               code: "Q.4.5",
