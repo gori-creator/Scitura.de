@@ -9170,6 +9170,7 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 |---|---|---|---|---|
 | `blutroehrchen` | `src/assets/sims/humangenetik/blutroehrchen.webp` | 512 × 384 | Ansicht „Chromosomenbild“, Herkunft der Zellen | gezeichnetes Röhrchen (`draw.ts`); Kopie von `uneigentliche-integrale/blutroehrchen.webp` (Prompt Runde 147 Nr. 12) |
 | `speichelprobe` | `src/assets/sims/humangenetik/speichelprobe.webp` | 384 × 384 | Ansicht „Stammbaum lesen“, Karte zur Person | gezeichnetes Probengefäß (`draw.ts`); Prompt `docs/bilder-pakete/P54.md`, P54-B Feld 3 |
+| `humangenetik` | `src/assets/vorschau/humangenetik.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-B |
 ## Biologie: Was lebt? Kennzeichen des Lebendigen (`kennzeichen-lebendiges`, 01.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Bohnen, Keimling, Topfpflanze, Kieselsteine und Gläser sind gezeichnet. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 233.
@@ -9231,6 +9232,7 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Vierzehn F
 | `insekten` | `tagpfauenauge-raupe` | `src/assets/sims/insekten/tagpfauenauge-raupe.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
 | `insekten` | `tagpfauenauge` | `src/assets/sims/insekten/tagpfauenauge.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Mundwerkzeuge, Nektar, Fliegen | Name als Text |
 | `insekten` | `wespe` | `src/assets/sims/insekten/wespe.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `src/assets/vorschau/insekten.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-A |
 ## Biologie: Wirbellose Tiere (`wirbellose`, 02.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 236.
@@ -9251,6 +9253,7 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos
 | `wirbellose` | `seestern` | `src/assets/sims/wirbellose/seestern.webp` (aus `src/assets/sims/goldener-schnitt/seestern.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
 | `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
 | `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |
+| `wirbellose` | `src/assets/vorschau/wirbellose.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-A |
 
 ## Biologie: Lebewesen im Klimawandel (`klimawandel-lebewesen`, 02.01.2027)
 
