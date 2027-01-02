@@ -4,7 +4,7 @@ import { areas, footer, formulaBox, formulaHeight, stack, text, titleRow, veilCa
 import { closedTilt, interiorAngle, solidFor, vertexKind, type V3 } from './model';
 import { NAMES, POLYGON } from './names';
 import { dotAt, fillFace, line, type Projector } from './render';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 
 export interface VertexState {

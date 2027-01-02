@@ -22,7 +22,7 @@ import {
   type Run,
 } from './model';
 import { boundsOf, dot, drawPlane, graph, path, sample, type Plane } from './plane';
-import { drawTable } from './table';
+import { drawTable } from '../../../sim-core/math-board';
 import { drawTiles, type ImageKey } from './tiles';
 
 export interface MotionState {

@@ -1,7 +1,7 @@
 /** „Differenz stapeln“ und „Grenzwert ausrechnen“. */
 import { withAlpha } from '../../../sim-core';
-import { num } from './text';
-import { cards, dot, head, line, paper, split, tag, type Row, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { cards, dot, head, line, paper, split, tag, type Row, type View } from '../../../sim-core/math-view';
 import { GAPS, gapOf, neededN, PROOF_STEPS, proofSteps, type GapId } from './views';
 
 const sub = (n: number) => [...String(n)].map((c) => '₀₁₂₃₄₅₆₇₈₉'[+c]).join('');

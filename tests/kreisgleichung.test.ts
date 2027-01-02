@@ -29,7 +29,7 @@ import {
 } from '../src/simulations/mathematik/kreisgleichung/model';
 import { BASIC, checkTask, makeTask, MAX_TASK, parseNumber, TASK_COUNT, type Task } from '../src/simulations/mathematik/kreisgleichung/tasks';
 import { PRESETS } from '../src/simulations/mathematik/kreisgleichung/presets';
-import { plain } from '../src/simulations/mathematik/kreisgleichung/math';
+import { plain } from '../src/sim-core/math-board';
 
 const O5: Circle = { a: 0, b: 0, r: 5 };
 

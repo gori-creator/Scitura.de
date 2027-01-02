@@ -3,7 +3,7 @@
  * die Oberfläche klappt als Netz daneben auf.
  */
 import { drawImageFit, ease, mesh3d, mixColor, prefersReducedMotion, roundRect, Surface, text, vec3, View3D, type Rect, type SimContext, type Vec3 } from '../../../sim-core';
-import { drawCards, splitLayout, type Card, type Row } from './cards';
+import { drawCards, splitLayout, type Card, type Row } from '../../../sim-core/math';
 import { convertVolume, cubeCell, fillPlan, planDuration, stageCount, stageOf, surfaceArea, volume, type DropItem, type Stage, type UnitId } from './model';
 
 const MAX = 10;

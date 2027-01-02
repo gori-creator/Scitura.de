@@ -19,7 +19,7 @@ import {
   type Fraction,
   type Level,
 } from './model';
-import { drawFrac, drawRich, fill, fr, fracWidth, richHeight, type Token } from './rich';
+import { drawFrac, drawRich, fillFractions, fr, fracWidth, richHeight, type Token } from '../../../sim-core/math';
 
 const L = (de: string, en: string) => ({ de, en });
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -340,7 +340,7 @@ export default defineSimulation({
     const fmt = ctx.fmt;
     const reduced = prefersReducedMotion();
     const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
-    const rich = (key: string, vars: Record<string, string | number | Token | Token[]>, color?: string) => fill(ctx.t(key), vars, color ? { color } : {});
+    const rich = (key: string, vars: Record<string, string | number | Token | Token[]>, color?: string) => fillFractions(ctx.t(key), vars, color ? { color } : {});
     const mode = () => p.mode as Mode;
     const isWide = () => surface.width >= 600;
     const F = () => ctx.theme.font;
@@ -1018,7 +1018,7 @@ export default defineSimulation({
       }
       // Beschriftung zwischen den Streifen
       const d = reduce(Math.abs(a.z * b.n - b.z * a.n), a.n * b.n);
-      const tokens = fill(ctx.t('diff'), { d: fr(d.z, d.n, colOp()) }, { color: colOp(), bold: true });
+      const tokens = fillFractions(ctx.t('diff'), { d: fr(d.z, d.n, colOp()) }, { color: colOp(), bold: true });
       const size = geo.wide ? 12.5 : 11.5;
       const cy = (geo.barA.y + geo.barA.h + geo.barB.y) / 2;
       g.font = `750 ${size}px ${F()}`;

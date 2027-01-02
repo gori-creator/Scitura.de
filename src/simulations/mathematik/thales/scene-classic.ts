@@ -1,7 +1,7 @@
 /** Die sechs ursprünglichen Ansichten: Thaleskreis, Beweis, Tangenten, Konstruktion, Kreismitte und „spitz, recht oder stumpf?“. */
 import { degToRad, ease, mod, offscreenCanvas, Plot, radToDeg, roundRect, scaledSprite, TapTarget, Tween, withAlpha, type Rect, type SimContext, type Surface } from '../../../sim-core';
 import { angleAt, angleKind, lineIntersection, positionToCircle, quizPoint, rightTriangle, setSquareChord, tangentPoints, type AngleKind, type Point } from './model';
-import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
+import { drawCards, keep, splitLayout, type Card, type Row } from '../../../sim-core/math';
 import { drawStepList, STEP_ROW, type StepKind } from './thumbs';
 
 const R = 3;

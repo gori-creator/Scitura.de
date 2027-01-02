@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, ease, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, TapTarget, textOn, withAlpha, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import { asFraction, changeSign, gridFill, isNice, problem, randomTask, ruleOfThree, shareRate, wrongBase, type Find, type Problem, type Sit } from './model';
 
 const L = (de: string, en: string) => ({ de, en });

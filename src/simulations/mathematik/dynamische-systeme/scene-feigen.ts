@@ -5,7 +5,7 @@ import { drawChart } from './chart';
 import { drawBifurcation } from './diagram';
 import { behaviour, behaviourText } from './scene-log';
 import { DOUBLINGS, R_INFINITY, WINDOW3, WINDOWS, type WindowId } from './model';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 import { dot } from './scene-lv';
 

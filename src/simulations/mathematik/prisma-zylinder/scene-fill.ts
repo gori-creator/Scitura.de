@@ -1,6 +1,6 @@
 /** Füllen: Wasser in Regentonne, Aquarium oder V-Rinne, daneben die Füllhöhe über den Litern. */
 import type { Rect } from '../../../sim-core';
-import type { Card } from './cards';
+import type { Card } from '../../../sim-core/math';
 import { fillHeight, TANKS, tankVolume, type Pt, type TankId } from './model';
 import { cylinder, dim, fit, glue, label, line, obliquePrism, path, tone, type View } from './ui';
 

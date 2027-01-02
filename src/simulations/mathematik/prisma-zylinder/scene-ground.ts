@@ -1,6 +1,6 @@
 /** Besondere Grundflächen: liegendes Prisma in Schrägsicht und die Grundfläche groß daneben, in Teilflächen zerlegt. */
 import type { Rect } from '../../../sim-core';
-import type { Card } from './cards';
+import type { Card } from '../../../sim-core/math';
 import type { Ground, GroundId, Pt } from './model';
 import { dim, fit, glue, label, line, obliquePrism, path, tone, type View } from './ui';
 

@@ -1,6 +1,6 @@
 /** Figuren zu „Rechnen in Schritten“ und zu den Übungsaufgaben. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { arc, cards, dot, label, line, paper, split, tag, type Row, type View } from './ui';
+import { arc, cards, dot, label, line, paper, split, tag, type Row, type View } from '../../../sim-core/math-view';
 import { firstSpoil, SOLVE_STEPS, type Fig, type Solve } from './views';
 
 type Px = readonly [number, number];

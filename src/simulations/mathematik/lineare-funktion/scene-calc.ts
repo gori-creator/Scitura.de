@@ -1,8 +1,8 @@
 /** „Linear oder nicht?“ und „Rechnen in Schritten“. */
 import { drawImageDimmed, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import type { Pics } from './scene-move';
-import { num } from './text';
-import { cards, dot, label, line, paper, split, tag, type Row, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { cards, dot, label, line, paper, split, tag, type Row, type View } from '../../../sim-core/math-view';
 import { judge, lineText, pointText, SERIES, SOLVE_STEPS, solveResult, solveSteps, type DataId, type Solve } from './views';
 
 /** Foto oben links in `r`, bei `right` oben rechts. */

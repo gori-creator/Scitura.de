@@ -1,5 +1,5 @@
 import { defineSimulation, drawArrowHead, drawCard, ease, mesh3d, mixColor, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, seededRandom, Surface, vec3, View3D, withAlpha, type Rect, type Vec3 } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import {
   BODIES,
   boxSurface,

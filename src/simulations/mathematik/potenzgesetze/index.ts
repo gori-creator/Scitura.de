@@ -1,6 +1,6 @@
 import { defineSimulation, drawCard, drawPerson, ease, offscreenCanvas, Plot, roundRect, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { drawCards, type Card, type Row } from './cards';
-import { measureRich, parseRich, rich, richFit } from './rich';
+import { measureRich, parseRich, rich, richFit } from '../../../sim-core/math';
 import { traps } from './traps';
 import { monoPowerForm, monoText, monoValue, nodeText, parseTerm, powQ, q, qText, sameTerm, simplify, sup, type Law, type Mono, type Step, checkDrill, makeDrill, type Drill, domainOf, orderRatio, powReal, prefixFor, sciParts, symmetryOf, THINGS } from './model';
 

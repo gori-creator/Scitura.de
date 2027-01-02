@@ -1,5 +1,5 @@
 import { defineSimulation, drawImageFit, ease, foldNet, mixColor, roundRect, Surface, text, Tween, vec3, View3D, type Rect, type Vec2, type Vec3 } from '../../../sim-core';
-import { drawCards, splitLayout, type Card, type Row } from './cards';
+import { drawCards, splitLayout, type Card, type Row } from '../../../sim-core/math';
 import { buildNet, checkCubeNet, CUBE_NETS, CYLINDER_STRIPS, mapNetPoint, type BodyFace, type BodyId, type BodyNet, type CubeCheck } from './model';
 
 const L = (de: string, en: string) => ({ de, en });

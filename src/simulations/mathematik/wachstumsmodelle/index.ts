@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, ease, offscreenCanvas, Plot, roundRect, scaledSprite, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
-import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from './rich';
+import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from '../../../sim-core/math';
 import { checkTask, cobweb, logisticBehaviour, makeTask, stepFn, type Task, compound, continuousCompound, coolingTemp, coolingTime, doseCurve, exactDoubling, keepFraction, peakAfter, rule72, rumor, simpleInterest, steadyPeak, steadyTrough, classify, DATASETS, doublingTime, fit, growthFactor, halfGapTime, inflection, parseData, puzzle, rate, recursive, sse, table, timeTo, value, type Dataset, type ModelKind, type Params } from './model';
 
 const L = (de: string, en: string) => ({ de, en });

@@ -4,9 +4,8 @@
  */
 import type { Rect } from '../../../sim-core';
 import { areas, column, footer, formulaBox, formulaHeight, legend, stack, titleRow, veilCard, type Key, type Message, type View } from './common';
-import { drawChart } from './chart';
+import { drawChart, drawTable, tableHeight } from '../../../sim-core/math-board';
 import { arithTerm, geomTerm, qRatio, round, value, type QId } from './model';
-import { drawTable, tableHeight } from './table';
 import { drawTiles } from './tiles';
 
 export interface CompareState {

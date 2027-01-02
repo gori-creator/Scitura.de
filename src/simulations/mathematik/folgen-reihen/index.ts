@@ -1,10 +1,10 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import { L, type Lang, type View } from './common';
+import { UNITS, L, type Lang, type View } from './common';
 import {
   DEC_IDS, EPS_IDS, PATTERN_IDS, PATTERN_MAX, Q_IDS, SEQ_IDS, SERIES_IDS,
   type DecId, type EpsId, type PatternId, type QId, type SeqId, type SeriesId,
 } from './model';
-import { plain } from './math';
+import { plain } from '../../../sim-core/math-board';
 import { PRESETS } from './presets';
 import { compareMessage, compareResult, drawCompare, type CompareState } from './scene-compare';
 import { discoverMessage, discoverResult, drawDiscover, PATTERN_NAMES, type DiscoverState } from './scene-discover';
@@ -364,6 +364,7 @@ export default defineSimulation({
           say,
           hit: (id, r, label) => hits.push({ id, r, label }),
           compact: narrow,
+          units: UNITS,
           veiled: veiled(),
           image: (k) => ctx.images.get(k) ?? null,
         };

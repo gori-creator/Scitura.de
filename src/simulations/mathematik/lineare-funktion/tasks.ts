@@ -4,7 +4,7 @@
  */
 import { formatNumber, joinThousands, seededRandom } from '../../../sim-core';
 import { clean } from './model';
-import { num as n, type Lang } from './text';
+import { num as n, type Lang } from '../../../sim-core/math';
 import { lineText, pointText } from './views';
 
 export interface Txt {

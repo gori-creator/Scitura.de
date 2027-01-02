@@ -3,7 +3,7 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { paintCube } from './scene-cube';
 import { drawSlabs, type PatioImages } from './scene-patio';
 import type { Sketch } from './tasks';
-import { label, line, roundBox, tag, times, type View } from './ui';
+import { label, line, roundBox, tag, times, type View } from '../../../sim-core/math-view';
 
 export function drawSketch(v: View, box: Rect, s: Sketch, images: PatioImages & { wood?: HTMLImageElement }): void {
   if (box.w < 60 || box.h < 40) return;

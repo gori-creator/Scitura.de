@@ -4,7 +4,7 @@ import { areas, footer, panel, stack, titleRow, type Message, type View } from '
 import { drawChart, type Pt } from './chart';
 import { dot } from './scene-lv';
 import { coastLine, dimensionFromLengths, measureCoast, RULER_STEPS, rulerLength, type CoastId, type Ruler } from './model';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 
 export interface CoastState {

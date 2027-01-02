@@ -1,6 +1,6 @@
 import { defineSimulation, formatNumber, formatPiFraction, mod, seededRandom, Surface, TapTarget, TaskSheet } from '../../../sim-core';
 import { coterminal, exactTrig, nearestSpecial, slopeToDeg, snapRad, tanDefined } from './model';
-import { holdTrig } from './notation';
+import { holdTrig } from '../../../sim-core/math';
 import { createClassic } from './scene-classic';
 import { drawArc } from './scene-arc';
 import { drawExact, type ExactKind, type Spot } from './scene-exact';
