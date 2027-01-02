@@ -61,7 +61,8 @@
                 "en": "Comparing vertebrate classes; adaptations of mammals and birds, including bone structure."
               },
               "simulations": [
-                "wirbeltiere"
+                "wirbeltiere",
+                "vogelflug"
               ]
             },
             {

@@ -126,7 +126,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "NW6.5.1",
               title: L("Vögel", "Birds"),
               summary: L("Bau des Vogelkörpers für den Flug, Entwicklung und Schutz.", "Bird anatomy for flight, development and protection."),
-              simulations: ["wirbeltiere"],
+              simulations: ["wirbeltiere", "vogelflug"],
             },
             {
               code: "NW6.5.2",

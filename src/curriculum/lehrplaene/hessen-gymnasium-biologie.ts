@@ -93,7 +93,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "6.2",
           title: L("Angepasstheit: Vögel oder Fische (22 Std.)", "Adaptation: birds or fish (22 h)"),
           summary: L("Eine Gruppe vertieft (Leichtbau und Feder oder Stromlinie, Kiemen, Schwimmblase), Wanderung, Orientierung und Fortpflanzung.", "One group in depth (lightweight construction and feathers, or streamlining, gills and swim bladder), migration, orientation and reproduction."),
-          simulations: ["wirbeltiere"],
+          simulations: ["wirbeltiere", "vogelflug"],
         },
         {
           code: "6.3",

@@ -48,7 +48,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
           code: "5.5",
           title: L("Wirbeltierklasse Vögel", "Vertebrate class: birds"),
           summary: L("Körperbau und Fliegen, Gefieder, Vogellunge, Gleichwärme, Ei, Brutpflege, Vogelzug und Haltung (ca. 11 Std.).", "Body structure and flight, plumage, bird lung, being warm-blooded, egg, brood care, migration and husbandry (approx. 11 lessons)."),
-          simulations: ["wirbeltiere"],
+          simulations: ["wirbeltiere", "vogelflug"],
         },
         {
           code: "5.6",
