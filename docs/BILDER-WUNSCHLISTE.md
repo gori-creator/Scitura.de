@@ -11841,6 +11841,23 @@ Zweig `bilder/r233-<lauf>`, Steckbrief `docs/biologie/steckbriefe/kennzeichen-le
 
 **Titelbild** `kennzeichen-lebendiges.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a young bean seedling in a glass next to a burning candle and a clear crystal on a wooden table, soft daylight, no people, no text
 
+## Runde 234 · Biologie: Bilder für `insekten` · offen (01.01.2027)
+
+Zweig `bilder/r234-<lauf>`, Steckbrief `docs/biologie/steckbriefe/insekten.md`. Mundwerkzeuge, Brust und innere Organe zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/insekten/<datei>`, Titelbild `incoming/vorschau/insekten.webp` (1280 × 720, deckend, Stil nach `docs/VORSCHAUBILDER.md`). **An die Prompts 1 und 2 anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `drohn.webp` | 768 × 512 | transparent | Königin, Arbeiterin, Drohn | gezeichnete Biene von oben |
+| 2 | `schwebfliege.webp` | 384 × 384 | transparent | Aufgabe zu Wespe und Schwebfliege | Wespe (vorhanden) |
+| 3 | `insekten.webp` | 1280 × 720 | deckend | Titelbild | gezeichnetes Vorschaubild |
+
+**Prompts**
+
+1. > A single male honeybee drone in exact side view facing right, stout body with blunt abdomen, very large eyes meeting on top of the head, four clear wings, six legs, no pollen
+2. > A single hoverfly in exact side view facing right, slender black and yellow banded body, only two clear wings, large eyes, very short antennae, six legs, square format
+3. > A honeybee landing on a yellow sunflower, a peacock butterfly on a flower to the right, blurred green meadow behind, bright morning light, wide format, photorealistic, no text
 ## Runde 236 · Biologie: Bilder für `wirbellose` · offen (02.01.2027)
 
 Zweig `bilder/r236-<lauf>`, Steckbrief `docs/biologie/steckbriefe/wirbellose.md`. Baupläne, Schnitte, Wurm im Gang und Asseln von oben zeichnet die Simulation selbst.
@@ -11856,6 +11873,22 @@ Zweig `bilder/r236-<lauf>`, Steckbrief `docs/biologie/steckbriefe/wirbellose.md`
 
 1. > A single stretched-out common earthworm in exact side view, head to the right, clearly visible body rings, slightly paler saddle in the front third, moist reddish brown skin, no soil
 2. > A garden snail on a mossy stone in the foreground, an earthworm on dark soil and a garden spider in its web behind, fresh morning light, wide format, photorealistic, no text
+
+## Runde 237 · Biologie: Bilder für `klimawandel-lebewesen` · offen (02.01.2027)
+
+Zweig `bilder/r237-<lauf>`, Steckbrief `docs/biologie/steckbriefe/klimawandel-lebewesen.md`. Berg, Polyp, Fichtenwald und Diagramme zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/klimawandel-lebewesen/<datei>`, Titelbild `incoming/vorschau/klimawandel-lebewesen.webp` (1280 × 720, deckend, Stil nach `docs/VORSCHAUBILDER.md`). **An den Prompt 1 anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `kueken-nest.webp` | 768 × 384 | transparent | Futter zur rechten Zeit | gezeichnetes Nest |
+| 2 | `klimawandel-lebewesen.webp` | 1280 × 720 | deckend | Titelbild | gezeichnetes Vorschaubild |
+
+**Prompts**
+
+1. > A cup-shaped bird nest of dry grass and oak leaves in exact side view with six downy pied flycatcher nestlings looking over the rim in one row, all beaks wide open, yellow gapes
+2. > A white rock ptarmigan on a rocky alpine ridge in the foreground with only small patches of snow left, green valley with forest far below, warm summer light, wide format, photorealistic, no text
 
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 

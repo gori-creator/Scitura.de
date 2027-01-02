@@ -9170,6 +9170,7 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 |---|---|---|---|---|
 | `blutroehrchen` | `src/assets/sims/humangenetik/blutroehrchen.webp` | 512 × 384 | Ansicht „Chromosomenbild“, Herkunft der Zellen | gezeichnetes Röhrchen (`draw.ts`); Kopie von `uneigentliche-integrale/blutroehrchen.webp` (Prompt Runde 147 Nr. 12) |
 | `speichelprobe` | `src/assets/sims/humangenetik/speichelprobe.webp` | 384 × 384 | Ansicht „Stammbaum lesen“, Karte zur Person | gezeichnetes Probengefäß (`draw.ts`); Prompt `docs/bilder-pakete/P54.md`, P54-B Feld 3 |
+| `humangenetik` | `src/assets/vorschau/humangenetik.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-B |
 ## Biologie: Was lebt? Kennzeichen des Lebendigen (`kennzeichen-lebendiges`, 01.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Bohnen, Keimling, Topfpflanze, Kieselsteine und Gläser sind gezeichnet. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 233.
@@ -9201,6 +9202,51 @@ Ablage `src/assets/sims/fotosynthese-reaktionen/`. Jede Stelle hat eine gezeichn
 | `weizen` | `src/assets/sims/fotosynthese-reaktionen/aehre-saatweizen.webp` | C4-Pflanzen (C3-Beispiel) | Kopie aus `src/assets/sims/artbildung/aehre-saatweizen.webp`, Prompt dort | gezeichnete Pflanze |
 | `kaktus` | `src/assets/sims/fotosynthese-reaktionen/kaktus-kugel.webp` | C4-Pflanzen (Spalten fast zu: CAM) | Prompt: Paket P57-D | gezeichnete Pflanze |
 | `fotosynthese-reaktionen` | `src/assets/vorschau/fotosynthese-reaktionen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-D |
+## Biologie: Mutationen und ihre Folgen (`mutation`, 02.01.2027)
+
+Neue Fotos aus P54 (Abschnitt P54-A) und P55 (Abschnitte P55-B und P55-C), Prompts in `docs/bilder-pakete/`; die übrigen sind Kopien. Chromosomen, DNA, Kaninchen, Arm, Hortensie und Landschaft sind gezeichnet.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `mutation` | `gartenerdbeere` | `src/assets/sims/mutation/gartenerdbeere.webp` (Prompt: Paket P55-C) | 384 × 384 | Ganze Sätze, Üben | gezeichnete Erdbeere |
+| `mutation` | `walderdbeere` | `src/assets/sims/mutation/walderdbeere.webp` (Prompt: Paket P55-B) | 384 × 384 | Ganze Sätze, Üben | gezeichnete Erdbeere |
+| `mutation` | `kulturbanane` | `src/assets/sims/mutation/kulturbanane.webp` (Prompt: Paket P55-B) | 384 × 384 | Ganze Sätze, Üben | gezeichnete Banane ohne Samen |
+| `mutation` | `wildbanane` | `src/assets/sims/mutation/wildbanane.webp` (Prompt: Paket P55-B) | 384 × 384 | Ganze Sätze, Üben | gezeichnete Banane mit Samen |
+| `mutation` | `loewenzahn-tal` | `src/assets/sims/mutation/loewenzahn-tal.webp` (Prompt: Paket P55-C) | 384 × 384 | Mutation oder Modifikation | gezeichneter Löwenzahn |
+| `mutation` | `loewenzahn-berg` | `src/assets/sims/mutation/loewenzahn-berg.webp` (Prompt: Paket P55-C) | 384 × 384 | Mutation oder Modifikation | gezeichneter flacher Löwenzahn |
+| `mutation` | `tagpfauenauge` | `src/assets/sims/mutation/tagpfauenauge.webp` (Prompt: Paket P54-A) | 384 × 384 | Üben (Zufall, Kontrollversuch) | gezeichneter Falter |
+| `mutation` | `erythrozyt-rund` | `src/assets/sims/mutation/erythrozyt-rund.webp` (aus `proteinbiosynthese/erythrozyt-rund.webp`) | 384 × 384 | Sichelzellen, Üben | gezeichnete Zelle |
+| `mutation` | `erythrozyt-sichel` | `src/assets/sims/mutation/erythrozyt-sichel.webp` (aus `proteinbiosynthese/erythrozyt-sichel.webp`) | 384 × 384 | Sichelzellen, Üben | gezeichnete Sichelzelle |
+| `mutation` | `sonnencreme` | `src/assets/sims/mutation/sonnencreme.webp` (aus `em-spektrum/sonnencreme.webp`) | 270 × 556 | UV mit Lichtschutz, Üben | gezeichnete Tube |
+| `mutation` | `hantel` | `src/assets/sims/mutation/hantel.webp` (aus `bewegung/hantel.webp`) | 512 × 384 | Muskeln | gezeichnete Hantel |
+| `mutation` | `src/assets/vorschau/mutation.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-C |
+## Biologie: Insekten (`insekten`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Vierzehn Fotos aus den Lieferungen P54 und P55 (`incoming/insekten/`), Prompts dazu in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 234.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `insekten` | `ameise` | `src/assets/sims/insekten/ameise.webp` (aus `bestimmen/ameise.webp`) | 256 × 221 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `bienenkoenigin` | `src/assets/sims/insekten/bienenkoenigin.webp` (aus `bilder/p54`) | 384 × 384 | Königin, Arbeiterin, Drohn | Name als Text |
+| `insekten` | `bienenwabe` | `src/assets/sims/insekten/bienenwabe.webp` (aus `bilder/p55`) | 512 × 384 | Ein Bienenleben | Name als Text |
+| `insekten` | `facettenauge` | `src/assets/sims/insekten/facettenauge.webp` (aus `bilder/p55`) | 512 × 384 | Facettenauge | Name als Text |
+| `insekten` | `heuschrecke-larve` | `src/assets/sims/insekten/heuschrecke-larve.webp` (aus `bilder/p55`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
+| `insekten` | `heuschrecke` | `src/assets/sims/insekten/heuschrecke.webp` (aus `bestimmen/heuschrecke.webp`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `honigbiene` | `src/assets/sims/insekten/honigbiene.webp` (aus `bestimmen/honigbiene.webp`) | 768 × 512 | fast alle Ansichten | Name als Text |
+| `insekten` | `hummel` | `src/assets/sims/insekten/hummel.webp` (aus `bilder/p54`) | 384 × 384 | Nektar, Ordnung, Aufgaben | Name als Text |
+| `insekten` | `libelle` | `src/assets/sims/insekten/libelle.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `maikaefer` | `src/assets/sims/insekten/maikaefer.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `marienkaefer` | `src/assets/sims/insekten/marienkaefer.webp` (aus `bestimmen/marienkaefer.webp`) | 640 × 341 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `sonnenblume` | `src/assets/sims/insekten/sonnenblume.webp` (aus `bestimmen/sonnenblume.webp`) | 384 × 768 | Facettenauge, Ein Bienenleben | Name als Text |
+| `insekten` | `spinne` | `src/assets/sims/insekten/spinne.webp` (aus `bestimmen/spinne.webp`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `stechmuecke` | `src/assets/sims/insekten/stechmuecke.webp` (aus `bilder/p54`) | 384 × 384 | Mundwerkzeuge, Fliegen | Name als Text |
+| `insekten` | `stubenfliege` | `src/assets/sims/insekten/stubenfliege.webp` (aus `bilder/p54`) | 384 × 384 | Mundwerkzeuge, Nektar, Fliegen | Name als Text |
+| `insekten` | `tagpfauenauge-eier` | `src/assets/sims/insekten/tagpfauenauge-eier.webp` (aus `bilder/p55`) | 384 × 384 | Verwandlung | Name als Text |
+| `insekten` | `tagpfauenauge-puppe` | `src/assets/sims/insekten/tagpfauenauge-puppe.webp` (aus `bilder/p55`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
+| `insekten` | `tagpfauenauge-raupe` | `src/assets/sims/insekten/tagpfauenauge-raupe.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
+| `insekten` | `tagpfauenauge` | `src/assets/sims/insekten/tagpfauenauge.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Mundwerkzeuge, Nektar, Fliegen | Name als Text |
+| `insekten` | `wespe` | `src/assets/sims/insekten/wespe.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `src/assets/vorschau/insekten.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-A |
 ## Biologie: Wirbellose Tiere (`wirbellose`, 02.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 236.
@@ -9221,3 +9267,20 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos
 | `wirbellose` | `seestern` | `src/assets/sims/wirbellose/seestern.webp` (aus `src/assets/sims/goldener-schnitt/seestern.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
 | `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
 | `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |
+| `wirbellose` | `src/assets/vorschau/wirbellose.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-A |
+
+## Biologie: Lebewesen im Klimawandel (`klimawandel-lebewesen`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 237.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `klimawandel-lebewesen` | `alpenschneehuhn` | `src/assets/sims/klimawandel-lebewesen/alpenschneehuhn.webp` (aus `incoming/klimawandel-lebewesen/alpenschneehuhn.webp`) | 384 × 384 | Am Berg, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `apfelbluete` | `src/assets/sims/klimawandel-lebewesen/apfelbluete.webp` (aus `incoming/klimawandel-lebewesen/apfelbluete.webp`) | 384 × 384 | Apfelblüte, Arten, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `borkenkaefer` | `src/assets/sims/klimawandel-lebewesen/borkenkaefer.webp` (aus `incoming/klimawandel-lebewesen/borkenkaefer.webp`) | 384 × 384 | Borkenkäfer, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `fichten-tot` | `src/assets/sims/klimawandel-lebewesen/fichten-tot.webp` (aus `incoming/klimawandel-lebewesen/fichten-tot.webp`) | 512 × 384 | Borkenkäfer, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `honigbiene` | `src/assets/sims/klimawandel-lebewesen/honigbiene.webp` (aus `src/assets/sims/bestimmen/honigbiene.webp`) | 768 × 512 | Arten, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `korallen-gebleicht` | `src/assets/sims/klimawandel-lebewesen/korallen-gebleicht.webp` (aus `incoming/klimawandel-lebewesen/korallen-gebleicht.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `korallen-gesund` | `src/assets/sims/klimawandel-lebewesen/korallen-gesund.webp` (aus `incoming/klimawandel-lebewesen/korallen-gesund.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |

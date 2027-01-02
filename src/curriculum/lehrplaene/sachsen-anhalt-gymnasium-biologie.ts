@@ -140,6 +140,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K3.2",
               title: L("Insekten", "Insects"),
               summary: L("Fortbewegung, Ernährung, Metamorphose, Honigbiene, Massenvermehrung.", "Movement, feeding, metamorphosis, honeybee, mass outbreaks."),
+              simulations: ["insekten"],
             },
           ],
         },
@@ -302,6 +303,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K1.5",
               title: L("Mutation, Erbkrankheiten und Beratung", "Mutation, genetic disorders and counselling"),
               summary: L("Mutagene, Genom- und Punktmutationen, Modifikation, Krebs, humangenetische Beratung.", "Mutagens, genome and point mutations, modification, cancer, genetic counselling."),
+              simulations: ["mutation"],
             },
             {
               code: "K1.6",

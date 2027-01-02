@@ -131,7 +131,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1",
               title: L("Pflanzen und Tiere eines Ökosystems", "Plants and animals of an ecosystem"),
               summary: L("Arten bestimmen; Bau, Fortpflanzung und Bedeutung der Insekten. Optional: weitere Wirbellose, Parasiten und Symbionten.", "Identifying species; structure, reproduction and importance of insects. Optional: other invertebrates, parasites and symbionts."),
-              simulations: ["bestimmen", "wirbellose"],
+              simulations: ["bestimmen", "insekten", "wirbellose"],
             },
             {
               code: "2.1.2",
@@ -143,7 +143,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "2.1.3",
               title: L("Ökosysteme im Wandel (optional)", "Changing ecosystems (optional)"),
               summary: L("Ernährung, Umwelt und Klima, ökologischer Fußabdruck, Folgen des Klimawandels und Schutz der Artenvielfalt.", "Diet, environment and climate, ecological footprint, effects of climate change and protecting biodiversity."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "klimawandel-lebewesen"],
             },
           ],
         },
@@ -344,7 +344,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "4.1",
               title: L("Genregulation, Mutationen und Humangenetik", "Gene regulation, mutations and human genetics"),
               summary: L("Transkriptionsfaktoren und Methylierung, Genmutationen, Stammbäume, Gentests und Gentherapie. Auf erhöhtem Niveau zusätzlich: Histone, RNA-Interferenz, Krebs.", "Transcription factors and methylation, gene mutations, pedigrees, genetic tests and gene therapy. Advanced level additionally: histones, RNA interference, cancer."),
-              simulations: ["humangenetik"],
+              simulations: ["mutation", "humangenetik"],
             },
             {
               code: "4.2",

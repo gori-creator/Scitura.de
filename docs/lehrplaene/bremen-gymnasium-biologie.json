@@ -331,8 +331,9 @@
                 "de": "Kohlenstoffkreislauf und Treibhauseffekt, Folgen für Arten und eigene Handlungsmöglichkeiten.",
                 "en": "Carbon cycle and greenhouse effect, consequences for species and personal options for action."
               },
-              "simulations": [],
-              "luecke": "Klimawandel und Lebewesen"
+              "simulations": [
+                "klimawandel-lebewesen"
+              ]
             }
           ]
         },

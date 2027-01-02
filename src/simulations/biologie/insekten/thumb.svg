@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <path d="M172 62C150 20 96 8 74 26C72 50 120 70 168 74Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+  <path d="M186 60C186 22 150 2 128 12C130 36 156 56 180 68Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+  <ellipse cx="108" cy="102" rx="62" ry="30" transform="rotate(-10 108 102)" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="4" />
+  <path d="M74 82C68 96 70 116 80 132M98 74C90 92 92 116 102 132M122 70C114 88 116 110 126 126" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+  <circle cx="190" cy="84" r="27" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="4" />
+  <ellipse cx="237" cy="88" rx="20" ry="25" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="4" />
+  <ellipse cx="244" cy="82" rx="8" ry="13" fill="currentColor" />
+  <path d="M244 64L262 42L282 46M252 68L276 58L292 68" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M176 108L156 134L150 160M190 112L192 138L184 164M206 106L222 132L228 160" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
