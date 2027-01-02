@@ -1,6 +1,6 @@
 import { defineSimulation, ease, mixColor, prefersReducedMotion, roundRect, scaledSprite, shade, softShadow, Surface, text, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { compare, crossCancel, divide, measure, mixed, multiply, reciprocal, reduce, type Fraction } from './model';
-import { drawFrac, drawRich, fill, fr, fracWidth, richHeight, type TextToken, type Token } from './rich';
+import { drawFrac, drawRich, fillFractions, fr, fracWidth, richHeight, type TextToken, type Token } from '../../../sim-core/math';
 
 const L = (de: string, en: string) => ({ de, en });
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -172,7 +172,7 @@ export default defineSimulation({
     const p = ctx.params;
     const lang = ctx.lang;
     const reduced = prefersReducedMotion();
-    const rich = (key: string, vars: Record<string, string | number | Token | Token[]>, base: Partial<TextToken> = {}) => fill(ctx.t(key), vars, base);
+    const rich = (key: string, vars: Record<string, string | number | Token | Token[]>, base: Partial<TextToken> = {}) => fillFractions(ctx.t(key), vars, base);
     const mode = () => p.mode as Mode;
     const isWide = () => surface.width >= 600;
     const F = () => ctx.theme.font;

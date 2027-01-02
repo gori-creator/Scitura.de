@@ -1,6 +1,6 @@
 /** Dose: gleiches Volumen, anderer Radius; die Dose zeichnet sich neu und die Kurve O(r) zeigt den günstigsten Radius. */
 import { drawImageFit, type Rect } from '../../../sim-core';
-import type { Card } from './cards';
+import type { Card } from '../../../sim-core/math';
 import { bestRadius, canHeight, canSurface } from './model';
 import { cylinder, dim, ellipse, glue, label, line, type View } from './ui';
 

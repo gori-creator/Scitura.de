@@ -1,7 +1,7 @@
 /** „Weg aus dem Tacho“ und „Fläche eines Sees“. */
 import { drawImageDimmed, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { num } from './text';
-import { cards, dot, head, line, paper, split, tag, type View } from './ui';
+import { num } from '../../../sim-core/math';
+import { cards, dot, head, line, paper, split, tag, type View } from '../../../sim-core/math-view';
 import { breadth, DRIVE_TIME, estimate, LAKE, LAKE_AREA, measureLake, north, readings, south, speed, way, type DriveId, type DriveKind, type LakeKind } from './views';
 
 export interface Pics {

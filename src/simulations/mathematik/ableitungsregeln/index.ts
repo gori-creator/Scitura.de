@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, roundRect, Surface, TapTarget, text, Tween, withAlpha, type Rect } from '../../../sim-core';
-import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from './rich';
+import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from '../../../sim-core/math';
 import { matchRound, ruleQuiz, stationaryPoints, type RuleChoice, derive, evaluate, hasX, mainStep, NotSupported, numericSlope, parse, sameFunction, simplify, substitute, toText, type Expr, type Part, type RuleId, type Step } from './model';
 
 const L = (de: string, en: string) => ({ de, en });

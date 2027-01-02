@@ -1,5 +1,5 @@
 /** Rechenlogik der neuen Ansichten: Gleichung umformen, Breitenkreis, Satellit, zwei Kugeln. */
-import { num, sumText, type Lang } from './text';
+import { num, sumText, type Lang } from '../../../sim-core/math';
 
 /** Kugeln der Ansicht „Gleichung umformen“: Mittelpunkt und rechte Seite r² (≤ 0: keine Kugel). */
 export const FORMS: readonly { m: readonly [number, number, number]; r2: number }[] = [

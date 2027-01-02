@@ -1,5 +1,5 @@
 import { defineSimulation, ease, offscreenCanvas, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
-import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
+import { drawCards, keep, splitLayout, type Card, type Row } from '../../../sim-core/math';
 import { fieldScene, ladderScene, screenScene } from './scene';
 import {
   arrangementAB,

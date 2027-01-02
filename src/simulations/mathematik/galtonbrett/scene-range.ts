@@ -1,7 +1,6 @@
 /** „Bereich“: Wahrscheinlichkeit mehrerer Fächer und σ-Umgebungen. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import type { Card, Row } from './cards';
-import { holdFormulas as keep } from './notation';
+import { holdFormulas as keep, type Card, type Row } from '../../../sim-core/math';
 import { binomialMean, binomialPmf, binomialSd, rangeBins, rangeProbability, type RangeType } from './model';
 import { box, label, percent, pill, woodBoard, type View } from './ui';
 

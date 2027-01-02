@@ -1,12 +1,11 @@
 import { defineSimulation, ease, Surface, TaskSheet, Tween } from '../../../sim-core';
-import { holdFormulas } from './notation';
+import { holdFormulas, num, type Lang } from '../../../sim-core/math';
 import { CLASSIC, createClassic } from './scene-classic';
 import { drawFigure, drawSolve } from './scene-figure';
 import { drawBeam, drawGoal, drawLadder } from './scene-life';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
-import { num, type Lang } from './text';
-import { times, type Grip, type View } from './ui';
+import { times, type Grip, type View } from '../../../sim-core/math-view';
 import { arcPos, beam, goalCircle, LADDER, ladder, onArc, SOLVES, SOLVE_STEPS } from './views';
 
 const L = (de: string, en: string) => ({ de, en });

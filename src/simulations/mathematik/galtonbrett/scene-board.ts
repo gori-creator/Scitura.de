@@ -4,7 +4,7 @@
  * Rechts-Sprünge.
  */
 import { ease, prefersReducedMotion, roundRect, seededRandom, text, Tween, withAlpha, type Rect, type SimContext, type Surface } from '../../../sim-core';
-import { drawCards, isWide, splitLayout, type Card, type Row } from './cards';
+import { drawCards, isWide, splitLayout, type Card, type Row } from '../../../sim-core/math';
 import { binomialCoefficient, binomialMean, binomialPmf, binomialSd, checkGalton, dropBalls, galtonTask, randomPath, roundedRelation, statsFromCounts, type GaltonTask } from './model';
 import { ball as steelBall, peg, woodBoard, type View } from './ui';
 

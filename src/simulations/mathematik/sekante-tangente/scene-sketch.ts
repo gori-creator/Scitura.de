@@ -1,7 +1,7 @@
 /** Skizzen der Übungsaufgaben: genau zu den Zahlen der Aufgabe, Gesuchtes als „?“. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import type { Curve, Sketch } from './tasks';
-import { dot, line, paper, tag, type View } from './ui';
+import { dot, line, paper, tag, type View } from '../../../sim-core/math-view';
 
 const at = (c: Curve, x: number) => (c.kind === 'quad' ? c.a * x * x + c.b * x + c.c : c.a * Math.abs(x - c.s) + c.c);
 

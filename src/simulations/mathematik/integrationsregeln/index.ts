@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, ease, Plot, roundRect, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
-import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from './rich';
+import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from '../../../sim-core/math';
 import { derivative, evaluate, hasX, mul, parse, sameFunction, simplify, sub, toText, type Expr } from '../../../sim-core/expr';
 import { definite, expAnsatz, integrate, NotIntegrable, simpson, type Ansatz, type IntRule, type IntStep } from './model';
 

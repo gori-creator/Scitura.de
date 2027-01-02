@@ -1,5 +1,5 @@
 import { defineSimulation, drawArrowHead, drawCard, ease, mixColor, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, withAlpha, type Rect } from '../../../sim-core';
-import { formula, type FormulaBox, type FormulaStyle } from './formula';
+import { formula, type FormulaBox, type FormulaStyle } from '../../../sim-core/math';
 import {
   angleFromSides,
   COPY_FACTORS,

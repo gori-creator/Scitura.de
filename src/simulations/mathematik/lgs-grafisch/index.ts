@@ -1,6 +1,6 @@
 import { defineSimulation, Surface, TaskSheet } from '../../../sim-core';
 import { fracText, generalText, pointText, solve, value, type Lang } from './model';
-import { holdFormulas } from './notation';
+import { holdFormulas } from '../../../sim-core/math';
 import { createClassic } from './scene-classic';
 import { drawMeet } from './scene-meet';
 import { drawShop, euro, SHOP_STEPS } from './scene-shop';
@@ -9,7 +9,7 @@ import { drawSolve, SOLVE_STEPS } from './scene-solve';
 import { bikeAt, carAt, meeting, plan, SHOPPING, SYSTEMS, tripSpan, type Method, type Trip } from './steps';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
-import type { View } from './ui';
+import type { View } from '../../../sim-core/math-view';
 
 const L = (de: string, en: string) => ({ de, en });
 type V = Readonly<Record<string, unknown>>;

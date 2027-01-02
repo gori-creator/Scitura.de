@@ -1,7 +1,7 @@
 /** Rechnerisch lösen: links die Geraden, rechts die Rechnung Schritt für Schritt. */
 import { fracText, value, solve, normalOf, pointText, generalText } from './model';
 import { steps, SYSTEMS, type Method } from './steps';
-import { cards, dot, line, paper, split, tag, type Card, type View } from './ui';
+import { cards, dot, line, paper, split, tag, type Card, type View } from '../../../sim-core/math-view';
 
 export const SOLVE_STEPS = 4;
 

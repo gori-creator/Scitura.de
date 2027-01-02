@@ -1,7 +1,7 @@
 /** Mountainbike-Strecke im Schnitt, maßstäblich: Steigung in Prozent und Grad an jeder Stelle. */
 import { drawImageDimmed, roundRect, withAlpha } from '../../../sim-core';
 import { slopeAngle, TRAIL, trail, trailSlope } from './model';
-import { cards, dot, label, line, rel, roundBox, split, tag, type Grip, type View } from './ui';
+import { cards, dot, label, line, rel, roundBox, split, tag, type Grip, type View } from '../../../sim-core/math-view';
 
 export interface HillState {
   x: number;

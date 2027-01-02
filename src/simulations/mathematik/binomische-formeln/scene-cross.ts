@@ -1,7 +1,7 @@
 /** Malkreuz: Jeder Summand der ersten Klammer wird mit jedem der zweiten malgenommen. */
 import { withAlpha } from '../../../sim-core';
-import { num, sumText } from './text';
-import { cards, label, line, roundBox, split, type Card, type View } from './ui';
+import { num, sumText } from '../../../sim-core/math';
+import { cards, label, line, roundBox, split, type Card, type View } from '../../../sim-core/math-view';
 import { cross, kindOf, linear, polyOf } from './views';
 
 export const CROSS_STEPS = 3;

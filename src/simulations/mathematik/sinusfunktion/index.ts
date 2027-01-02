@@ -1,6 +1,5 @@
 import { defineSimulation, ease, formatPiFraction, Plot, prefersReducedMotion, roundRect, seededRandom, Surface, TaskSheet, term, Tween, withAlpha, type Rect } from '../../../sim-core';
-import { holdFormulas } from './notation';
-import { drawCards, isWide, keep, splitLayout, type Card, type Row } from './cards';
+import { drawCards, holdFormulas, isWide, keep, splitLayout, type Card, type Row } from '../../../sim-core/math';
 import { drawMinis, drawWheel, wheelFits, type Mini } from './scene';
 import {
   clockText, dayFit, dayLength, DEFAULT_VIEW, evaluate, firstPeakOffset, fitView, maxDifference, period, PI_TWELFTH, range, readCurve, solveSine, stageParams, targetCurve,

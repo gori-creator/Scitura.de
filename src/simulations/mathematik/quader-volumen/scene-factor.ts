@@ -1,6 +1,6 @@
 /** „Kanten vervielfachen“: Der große Quader besteht aus lauter Kopien des kleinen. */
 import type { Rect } from '../../../sim-core';
-import type { Card, Row } from './cards';
+import type { Card, Row } from '../../../sim-core/math';
 import { grown } from './model';
 import { dimMargins, dims, DX, DY, panel, solid, type Proj, type View } from './ui';
 
