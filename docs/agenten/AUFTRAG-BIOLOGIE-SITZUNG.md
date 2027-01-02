@@ -123,7 +123,7 @@ Fertig gebaut: Nummern mit ✓.
 | 46 ✓ abgenommen | `ohr` | Ohr und Hören | 5–10 | 5 | Weg des Schalls bis zur Hörschnecke, Tonhöhe und Ort auf der Basilarmembran, Lautstärke und Hörschutz, Gleichgewicht (Schallwellen stehen in `schall`) | hoergeraet, kopfhoerer, stimmgabel, kirchenglocke |
 | 47 ✓ abgenommen | `sinne` | Sinne und Wahrnehmung | 5–9 | 5 | Reiz, Sinneszelle, Wahrnehmung; Warm-kalt-Versuch, Tastpunkte, Täuschungen, Sinne der Tiere | fledermaus, hai, waldkauz, zitrone, eiswuerfel, feder |
 | 48 ✓ abgenommen | `bakterien-viren` | Bakterien und Viren | 7–10 | 5 | Bau im Vergleich, Vermehrung als Kurve, Virus in der Wirtszelle, Antibiotika und Resistenz, Ausbreitung (Abwehr steht in `immunsystem`) | petrischale-kolonien, virusmodell, tabletten |
-| 49 | `krebs` | Krebs: wenn die Zellteilung entgleist | 10–13 | 5 | Kontrollpunkte im Zellzyklus, Onkogene und Tumorsuppressorgene, Mutationen sammeln sich an, Wirkung von Therapien | sonnencreme |
+| 49 ✓ abgenommen | `krebs` | Krebs: wenn die Zellteilung entgleist | 10–13 | 5 | Kontrollpunkte im Zellzyklus, Onkogene und Tumorsuppressorgene, Mutationen sammeln sich an, Wirkung von Therapien | sonnencreme |
 
 ### Welle 5
 
@@ -148,8 +148,8 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 
 | Nr. | ID | Titel | Klasse | Länder | Kern der Simulation | Vorhandene Fotos |
 |---|---|---|---|---|---|---|
-| 62 | `fossilien` | Fossilien und Belege der Evolution | 7–13 | 2 | Entstehung eines Fossils, Schichten und Alter, Übergangsformen, Rudimente (Altersbestimmung mit ¹⁴C steht in `radioaktivitaet`) | - |
-| 63 | `entstehung-leben` | Entstehung des Lebens | 10–13 | 1 | Miller-Urey-Versuch, Schritte zur Zelle als Hypothesen, Endosymbiose, Zeitachse der Erde | vulkankegel, blitz |
+| 62 ✓ abgenommen | `fossilien` | Fossilien und Belege der Evolution | 7–13 | 2 | Entstehung eines Fossils, Schichten und Alter, Übergangsformen, Rudimente (Altersbestimmung mit ¹⁴C steht in `radioaktivitaet`) | - |
+| 63 ✓ abgenommen | `entstehung-leben` | Entstehung des Lebens | 10–13 | 1 | Miller-Urey-Versuch, Schritte zur Zelle als Hypothesen, Endosymbiose, Zeitachse der Erde | vulkankegel, blitz |
 | 64 | `allergien` | Allergien | 8–9 | 2 | Erster und zweiter Kontakt, Mastzellen und Histamin, Pollenkalender, Hilfe im Notfall nur nach Leitlinie | haselkaetzchen, nuesse, katze |
 | 65 | `biomembran` | Bau der Biomembran | 11–13 | 2 | Doppelschicht baut sich selbst, Flüssig-Mosaik-Modell, Temperatur und Beweglichkeit, Membranmodelle im Lauf der Zeit (Osmose steht in `osmose`) | oel, seifenblasen, rote-bete |
 | 66 | `stammzellen` | Stammzellen und Entwicklung | 11–13 | 2 | Von der Eizelle zum Gewebe, Potenz der Zellen, Gene als Schalter, Regeneration; ethische Fragen offen stellen | stickstoffgefaess |

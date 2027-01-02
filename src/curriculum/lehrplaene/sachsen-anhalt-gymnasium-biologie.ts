@@ -335,7 +335,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K2.3",
               title: L("Belege und Verwandtschaft", "Evidence and relationships"),
               summary: L("Fossilien, Mosaikformen, homologe Organe und Verwandtschaft des Menschen.", "Fossils, mosaic forms, homologous organs and human relationships."),
-              simulations: ["verwandtschaft", "evolution-mensch"],
+              simulations: ["verwandtschaft", "evolution-mensch", "fossilien"],
             },
           ],
         },

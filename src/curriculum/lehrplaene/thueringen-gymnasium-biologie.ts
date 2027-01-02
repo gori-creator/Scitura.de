@@ -316,7 +316,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.3.1.2.2",
               title: L("Belege für die Evolution", "Evidence for evolution"),
               summary: L("Fossilien, Mosaikformen, alte DNA, Homologie und Konvergenz.", "Fossils, mosaic forms, ancient DNA, homology and convergence."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "fossilien"],
             },
             {
               code: "2.3.1.2.3",
@@ -440,7 +440,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.4.3",
               title: L("Entwicklung des Lebens", "Development of life"),
               summary: L("Synthetische Evolutionstheorie, Belege, Stammbäume, Endosymbiose, Abgrenzung zu anderen Vorstellungen. Im erhöhten Niveau zusätzlich: Entstehung des Lebens, Verhalten, Evolution des Menschen.", "Synthetic theory, evidence, trees, endosymbiosis, other views. Advanced also: origin of life, behaviour, human evolution."),
-              simulations: ["selektion", "artbildung", "verwandtschaft", "verhalten"],
+              simulations: ["selektion", "artbildung", "verwandtschaft", "verhalten", "entstehung-leben"],
             },
           ],
         },

@@ -536,6 +536,22 @@ export const biologie: Subject = {
               ['mutation', 'gene mutation', 'point mutation', 'chromosome mutation', 'genome mutation', 'polyploidy', 'modification', 'UV light', 'DNA repair', 'thymine dimer', 'sun protection factor', 'sickle cell disease', 'malaria', 'frameshift', 'missense', 'nonsense', 'silent mutation'],
             ),
           },
+          // Nr. 49
+          {
+            id: 'krebs',
+            status: 'ready',
+            slug: L('krebs-und-zellteilung', 'cancer-and-cell-division'),
+            title: L('Krebs: wenn die Zellteilung entgleist', 'Cancer: when cell division goes wrong'),
+            summary: L(
+              'Beobachte Kontrollpunkte im Zellzyklus, betätige Gas und Bremse der Teilung, sieh Veränderungen im Gewebe, Zufall und Alter und vergleiche Behandlungen. Mit Aufgaben.',
+              'Watch checkpoints in the cell cycle, work the accelerator and brake of division, see changes in tissue, chance and age, and compare treatments. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Krebs', 'Tumor', 'Zellzyklus', 'Kontrollpunkt', 'p53', 'Proto-Onkogen', 'Onkogen', 'Tumorsuppressorgen', 'Apoptose', 'Metastase', 'gutartig', 'bösartig', 'Chemotherapie', 'Bestrahlung', 'Immuntherapie', 'zielgerichtete Therapie'],
+              ['cancer', 'tumour', 'cell cycle', 'checkpoint', 'p53', 'proto-oncogene', 'oncogene', 'tumour suppressor gene', 'apoptosis', 'metastasis', 'benign', 'malignant', 'chemotherapy', 'radiotherapy', 'immunotherapy', 'targeted therapy'],
+            ),
+          },
         ]),
         topic('gentechnik', L('Gentechnik und Genregulation', 'Genetic engineering and gene regulation'), [
           // Nr. 53
@@ -982,6 +998,22 @@ export const biologie: Subject = {
               ['human evolution', 'hominins', 'Australopithecus', 'Lucy', 'Homo erectus', 'Neanderthal', 'Homo sapiens', 'skull', 'brain volume', 'bipedalism', 'walking upright', 'fossils', 'chimpanzee', 'dispersal', 'out of Africa', 'Beringia', 'DNA comparison', 'cultural evolution', 'stone tools'],
             ),
           },
+          // Nr. 62
+          {
+            id: 'fossilien',
+            status: 'ready',
+            slug: L('fossilien', 'fossils'),
+            title: L('Fossilien und Belege der Evolution', 'Fossils and evidence for evolution'),
+            summary: L(
+              'Lass ein Fossil entstehen, vergleiche Gesteinsschichten, grenze ihr Alter ein und untersuche Übergangsformen und Rudimente. Mit Aufgaben.',
+              'Let a fossil form, compare rock layers, narrow down their age and examine transitional forms and vestigial structures. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Fossil', 'Fossilien', 'Versteinerung', 'Abdruck', 'Steinkern', 'Einschluss', 'Bernstein', 'Leitfossil', 'Stratigraphie', 'Gesteinsschichten', 'Erdzeitalter', 'Übergangsform', 'Brückentier', 'Mosaikform', 'Tiktaalik', 'Archaeopteryx', 'Rudiment', 'Quastenflosser', 'Belege der Evolution', 'Evolution'],
+              ['fossil', 'fossils', 'petrification', 'imprint', 'internal mould', 'inclusion', 'amber', 'index fossil', 'stratigraphy', 'rock layers', 'geological time', 'transitional form', 'missing link', 'mosaic form', 'Tiktaalik', 'Archaeopteryx', 'vestigial structure', 'coelacanth', 'evidence for evolution', 'evolution'],
+            ),
+          },
           // Nr. 26
           {
             id: 'artbildung',
@@ -1012,6 +1044,22 @@ export const biologie: Subject = {
             keywords: L(
               ['Stammbaum', 'Phylogenie', 'Verwandtschaft', 'letzter gemeinsamer Vorfahr', 'Schwestergruppe', 'DNA-Vergleich', 'UPGMA', 'Homologie', 'Analogie', 'Konvergenz', 'Homologiekriterien', 'monophyletisch', 'abgeleitete Merkmale', 'molekulare Uhr', 'Wirbeltiere', 'Vordergliedmaßen', 'Evolution'],
               ['phylogenetic tree', 'phylogeny', 'relationship', 'last common ancestor', 'sister group', 'DNA comparison', 'UPGMA', 'homology', 'analogy', 'convergence', 'criteria of homology', 'monophyletic', 'derived traits', 'molecular clock', 'vertebrates', 'forelimbs', 'evolution'],
+            ),
+          },
+          // Nr. 63
+          {
+            id: 'entstehung-leben',
+            status: 'ready',
+            slug: L('entstehung-des-lebens', 'origin-of-life'),
+            title: L('Entstehung des Lebens', 'Origin of life'),
+            summary: L(
+              'Wiederhole den Miller-Urey-Versuch, lege Schritte zur ersten Zelle, prüfe die Endosymbiontentheorie und ordne große Ereignisse in die Erdgeschichte ein. Gesichertes und Vermutetes bleiben getrennt. Mit Aufgaben.',
+              'Repeat the Miller–Urey experiment, order steps towards the first cell, test the endosymbiotic theory and place great events in Earth’s history. Established facts and hypotheses stay apart. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Entstehung des Lebens', 'Miller-Urey', 'Uratmosphäre', 'Ursuppe', 'chemische Evolution', 'Aminosäuren', 'erste Zelle', 'Protozelle', 'RNA-Welt', 'Schwarzer Raucher', 'Meteorit', 'Endosymbiontentheorie', 'Endosymbiose', 'Mitochondrien', 'Chloroplasten', 'Stromatolithen', 'Erdzeitalter', 'Zeitachse'],
+              ['origin of life', 'Miller–Urey', 'early atmosphere', 'primordial soup', 'chemical evolution', 'amino acids', 'first cell', 'protocell', 'RNA world', 'black smoker', 'meteorite', 'endosymbiotic theory', 'endosymbiosis', 'mitochondria', 'chloroplasts', 'stromatolites', 'geological time', 'timeline'],
             ),
           },
         ]),
