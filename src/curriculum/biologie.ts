@@ -888,6 +888,22 @@ export const biologie: Subject = {
               ['biodiversity', 'species richness', 'conservation', 'species protection', 'habitat corridor', 'Shannon index', 'evenness', 'sample plot', 'quadrat', 'species-area relationship', 'extinction', 'alien species', 'neophytes', 'neozoa', 'invasive species', 'raccoon', 'Himalayan balsam', 'flower strip', 'hedge', 'sustainability', 'ecosystem management'],
             ),
           },
+          // Nr. 56
+          {
+            id: 'gewaesser',
+            status: 'ready',
+            slug: L('bach-und-see', 'stream-and-lake'),
+            title: L('Bach und See', 'Stream and lake'),
+            summary: L(
+              'Zähle Tiere aus dem Kescher und berechne die Gewässergüte, lass den Wind einen See mischen, versenke die Sichtscheibe, miss mit dem Boot unterhalb eines Abflusses und vergleiche Süßwasser mit dem Meer. Mit Aufgaben.',
+              'Count animals from the net and calculate the water quality, let the wind mix a lake, lower the visibility disc, measure by boat below an outflow and compare fresh water with the sea. With tasks.',
+            ),
+            grades: [6, 9],
+            keywords: L(
+              ['Gewässer', 'Bach', 'See', 'Fluss', 'Ökosystem See', 'Gewässergüte', 'Zeigertiere', 'Saprobienindex', 'Steinfliegenlarve', 'Köcherfliegenlarve', 'Bachflohkrebs', 'Schlammröhrenwurm', 'Sprungschicht', 'Sommerstagnation', 'Herbstzirkulation', 'Dichteanomalie', 'Eutrophierung', 'Algenblüte', 'Phosphat', 'Sichttiefe', 'Secchi-Scheibe', 'Sauerstoff', 'Selbstreinigung', 'Abwasser', 'Salzgehalt', 'Meer', 'Ostsee'],
+              ['water bodies', 'stream', 'lake', 'river', 'lake ecosystem', 'water quality', 'indicator animals', 'saprobic index', 'stonefly larva', 'caddisfly larva', 'freshwater shrimp', 'sludge worm', 'thermocline', 'summer stratification', 'autumn turnover', 'density anomaly', 'eutrophication', 'algal bloom', 'phosphate', 'visibility', 'Secchi disc', 'oxygen', 'self-purification', 'waste water', 'salinity', 'sea', 'Baltic Sea'],
+            ),
+          },
           // Nr. 23
           {
             id: 'oekologische-nische',

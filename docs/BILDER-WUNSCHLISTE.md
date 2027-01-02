@@ -11952,6 +11952,24 @@ Zweig `bilder/r241-<lauf>`, Steckbrief `docs/biologie/steckbriefe/wald.md`. Wald
 2. > Interior of a beech forest in winter without snow, bare branches, brown leaf litter covering the ground, grey smooth trunks, pale daylight, eye level, photorealistic, natural colours, sharp, no text, no people
 3. > A small heap of decomposing beech leaves, some whole and brown, some reduced to skeleton veins, dark crumbly humus below, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no hands, no shadow
 
+## Runde 242 · Biologie: Bilder für `gewaesser` · offen (02.01.2027)
+
+Zweig `bilder/r242-<lauf>`, Steckbrief `docs/biologie/steckbriefe/gewaesser.md`. See, Fluss, Messboot und Messspindel zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/gewaesser/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `wasserlaeufer.webp` (ersetzt) | 512 × 384 | transparent | Bach, See oder Meer | ohne dieses Tier |
+| 2 | `libellenlarve.webp` | 512 × 384 | transparent | Bach, See oder Meer, Aufgaben | ohne dieses Tier |
+| 3 | `see-klar.webp` | 512 × 384 | Foto | Nährstoffe, klarer See | Foto der Kieselalgen |
+
+**Prompts**
+
+1. > A pond skater (Gerris) standing on water seen from diagonally above, slender dark brown body, exactly six legs: two short front legs held forward near the head, two long middle legs and two long hind legs, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+2. > A dragonfly larva seen from the side and slightly above, brown stocky body, exactly six legs, large eyes, small wing sheaths on the back, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > A clear nutrient-poor mountain foothill lake in summer, blue transparent water, stones visible on the lake bed near the shore, forest in the background, eye level, photorealistic, natural colours, sharp, no text, no people, no boats
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

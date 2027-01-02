@@ -9495,6 +9495,32 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Fotos 
 | `wald` | `waldkauz` | `src/assets/sims/wald/waldkauz.webp` (aus `src/assets/sims/nahrungsnetz`) | 384 × 384 | Stockwerke und Aufgaben | Name als Text |
 | `gentechnik-nutzen` | `src/assets/vorschau/gentechnik-nutzen.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P61-D |
 
+## Biologie: Bach und See (`gewaesser`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder aus `incoming/gewaesser` stammen aus den Bilderpaketen (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 242.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `gewaesser` | `algenbluete` | `src/assets/sims/gewaesser/algenbluete.webp` (aus `incoming/gewaesser/algenbluete.webp`) | 512 × 384 | Nährstoffe und Sicht, Aufgaben | Name als Text |
+| `gewaesser` | `bachflohkrebs` | `src/assets/sims/gewaesser/bachflohkrebs.webp` (aus `incoming/gewaesser/bachflohkrebs.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `eintagsfliegenlarve` | `src/assets/sims/gewaesser/eintagsfliegenlarve.webp` (aus `incoming/gewaesser/eintagsfliegenlarve.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `forelle` | `src/assets/sims/gewaesser/forelle.webp` (aus `src/assets/sims/bestimmen/forelle.webp`) | 384 × 384 | Nährstoffe, Selbstreinigung, Zuordnung, Aufgaben | Name als Text |
+| `gewaesser` | `hecht` | `src/assets/sims/gewaesser/hecht.webp` (aus `src/assets/sims/nahrungsnetz/hecht.webp`) | 384 × 384 | See im Jahr, Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `karpfen` | `src/assets/sims/gewaesser/karpfen.webp` (aus `src/assets/sims/oekologische-nische/karpfen.webp`) | 800 × 400 | Nährstoffe, Selbstreinigung, Zuordnung, Aufgaben | Name als Text |
+| `gewaesser` | `kescher` | `src/assets/sims/gewaesser/kescher.webp` (aus `incoming/gewaesser/kescher.webp`) | 512 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `kieselalgen` | `src/assets/sims/gewaesser/kieselalgen.webp` (aus `incoming/gewaesser/kieselalgen.webp`) | 512 × 384 | Nährstoffe und Sicht | Name als Text |
+| `gewaesser` | `koecherfliegenlarve` | `src/assets/sims/gewaesser/koecherfliegenlarve.webp` (aus `incoming/gewaesser/koecherfliegenlarve.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `miesmuschel` | `src/assets/sims/gewaesser/miesmuschel.webp` (aus `src/assets/sims/wirbellose/miesmuschel.webp`) | 384 × 384 | Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `qualle` | `src/assets/sims/gewaesser/qualle.webp` (aus `src/assets/sims/wirbellose/qualle.webp`) | 384 × 384 | Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `schilf` | `src/assets/sims/gewaesser/schilf.webp` (aus `src/assets/sims/nahrungsnetz/schilf.webp`) | 384 × 384 | See im Jahr, Aufgaben | Name als Text |
+| `gewaesser` | `schlammroehrenwurm` | `src/assets/sims/gewaesser/schlammroehrenwurm.webp` (aus `incoming/gewaesser/schlammroehrenwurm.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `secchi-scheibe` | `src/assets/sims/gewaesser/secchi-scheibe.webp` (aus `incoming/gewaesser/secchi-scheibe.webp`) | 384 × 384 | Nährstoffe und Sicht, Aufgaben | Name als Text |
+| `gewaesser` | `seerose` | `src/assets/sims/gewaesser/seerose.webp` (aus `src/assets/sims/systemdynamik/seerose.webp`) | 256 × 256 | Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `seestern` | `src/assets/sims/gewaesser/seestern.webp` (aus `src/assets/sims/wirbellose/seestern.webp`) | 512 × 384 | Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `steinfliegenlarve` | `src/assets/sims/gewaesser/steinfliegenlarve.webp` (aus `incoming/gewaesser/steinfliegenlarve.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+| `gewaesser` | `wasserfloh` | `src/assets/sims/gewaesser/wasserfloh.webp` (aus `src/assets/sims/nahrungsnetz/wasserfloh.webp`) | 384 × 384 | Bach, See oder Meer, Aufgaben | Name als Text |
+| `gewaesser` | `wasserlinsen` | `src/assets/sims/gewaesser/wasserlinsen.webp` (aus `incoming/gewaesser/wasserlinsen.webp`) | 512 × 384 | Aufgaben | Name als Text |
+| `gewaesser` | `zuckmueckenlarve` | `src/assets/sims/gewaesser/zuckmueckenlarve.webp` (aus `incoming/gewaesser/zuckmueckenlarve.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
 ## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
 
 Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).

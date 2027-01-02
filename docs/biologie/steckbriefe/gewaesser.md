@@ -1,6 +1,6 @@
-# Bach und See (gewaesser) – Biologie Nr. 56, Entwurf
+# Bach und See (gewaesser) – Biologie Nr. 56, gebaut (02.01.2027)
 
-Klassenstufen: 7–9 · Voraussetzung: `nahrungsnetz`. Verweise: `oekologische-nische` (Vögel am See, Forelle und Karpfen), `boden` (woher Nitrat kommt), `stickstoffkreislauf`, `osmose`.
+Klassenstufen: 6–9 (ein Land behandelt das Ökosystem Gewässer schon in Klasse 6) · Voraussetzung: `nahrungsnetz`. Verweise: `oekologische-nische` (Vögel am See, Forelle und Karpfen), `boden` (woher Nitrat kommt), `stickstoffkreislauf`, `osmose`.
 
 ## Lernziele
 
@@ -21,12 +21,13 @@ Klassenstufen: 7–9 · Voraussetzung: `nahrungsnetz`. Verweise: `oekologische-n
 
 ## Ansichten (`mode`)
 
-1. **Kescherprobe** (`guete`; `ort` 1–3, `fang`, `zu`): an drei Stellen keschern, Tiere bestimmen und in Häufigkeitsstufen sortieren, der Index rechnet sichtbar mit.
-2. **See im Jahr** (`see`; `mon` 1–12, `wind` 0–10): Temperaturprofil und Sauerstoff in der Tiefe; Wind blasen lassen und sehen, wie tief er mischt.
-3. **Nährstoffe und Sichttiefe** (`naehr`; `p` Phosphor, `z` Tiefe der Scheibe): Scheibe am Seil hinablassen, bis sie verschwindet; Phosphor erhöhen, Algen und Sauerstoff am Grund verfolgen.
-4. **Selbstreinigung** (`fluss`; `l` Abwasser, `x` Fließzeit in Tagen): Messboot den Fluss entlangziehen, Sauerstoffkurve entsteht.
-5. **Süß oder salzig** (`meer`; `s` Salz 0–40 g/kg, `t2` Tiefe): Schwimmkörper in zwei Becken, Licht nimmt mit der Tiefe ab; Lebewesen in Bach, See und Meer einsetzen.
-6. **Üben** (`ueben`): mindestens 12 Aufgabenarten, zwei Niveaus.
+1. **Kescherprobe** (`guete`; `ort` 1–3, `fang`): an drei Stellen die Tiere in der Schale antippen; Zeigerwert mal Anzahl, Summe und Güteindex rechnen sichtbar mit. Jedes Tier zählt als eine Häufigkeitsstufe.
+2. **See im Jahr** (`see`; `mon` 1–12, `wind` 0–10, `z` Messtiefe): Fühler am Seil, Temperatur und Sauerstoff über der Tiefe; der Wind zeigt, wie tief er mischt.
+3. **Nährstoffe und Sicht** (`naehr`; `p` Phosphor, `zs` Tiefe der Scheibe): Scheibe hinablassen, bis sie verschwindet; Algen, Sauerstoff und Lebewesen am Grund.
+4. **Selbstreinigung** (`fluss`; `l` Abwasser, `x` Fließzeit in Tagen, `weit` gemessen bis): Messboot ziehen, Sauerstoffkurve entsteht, darunter Forelle, Karpfen oder Schlammröhrenwurm.
+5. **Süß oder salzig** (`meer`; `s` Salz 0–40 g/kg, `t2` Tiefe): Messspindel in zwei Becken, Licht in der Tiefe für trüben See, Küste und klaren Ozean.
+6. **Bach, See oder Meer** (`ort`; `i`, `zu`): neun Lebewesen zuordnen.
+7. **Üben** (`ueben`): zwölf Aufgabenarten, zwei Niveaus.
 
 ## Prüfwerte
 
@@ -45,10 +46,14 @@ Nachgeschlagen (Suchergebnisse, 01.01.2027):
 
 **Modell Selbstreinigung** (Streeter und Phelps): Defizit = 0,3 · L/0,5 · (e^(−0,3t) − e^(−0,8t)), Sättigung 9,1 mg/L. Tiefster Punkt nach 1,96 Tagen; L = 10 mg/L: 7,0 mg/L Sauerstoff; L = 30: 2,9.
 
+**Nachgeschlagen am 02.01.2027 (Suchergebnisse):** Seen hier mischen meist im Frühling und Herbst, oben über 20 °C, in der Tiefe etwa 4 bis 5 °C (lehrerfortbildung-bw.de, LfU Bayern). Sauerstoff am Grund ist nach der Frühjahrsmischung am höchsten und am Ende des Sommers am niedrigsten. Forellen sind unter etwa 4 mg/L gefährdet, Karpfen unter etwa 2 mg/L (LfL Bayern). Im klaren Ozean kommt bis etwa 200 m noch 1 % des Lichts an. Ostsee 0,3 bis 1,8 % Salz (ostsee.de).
+
+**Noch zu prüfen (Annahmen im Modell):** Monatswerte von Temperatur und Sauerstoff eines 20 m tiefen Sees; Mischtiefe 1,5 m + 1,6 · Wind/√(Dichteunterschied); Sauerstoff am Grund 10 − 0,11 · P; Lichtabnahme 0,6 je m (trüber See) und 0,15 je m (Küste); Dichte 1000 + 0,77 · Salz; Zusammensetzung der drei Fänge.
+
 ## Grenzen und Ton
 
 Gefangene Tiere kurz in Wasser halten und zurücksetzen. Bei Algenteppichen nicht baden, mehr nicht dazu.
 
 ## Bilder
 
-Geliefert (`incoming/gewaesser`): kescher, steinfliegenlarve, eintagsfliegenlarve, koecherfliegenlarve, bachflohkrebs, zuckmueckenlarve, schlammroehrenwurm in 1; secchi-scheibe, algenbluete, kieselalgen, wasserlinsen in 3; wasserlaeufer in 5. Vorhanden: hecht, schilf, wasserfloh, graureiher (`nahrungsnetz`), karpfen (`oekologische-nische`), forelle (`bestimmen`), seerose (`systemdynamik`), wasserpest (`zelle-mikroskop`). **Achtung:** wasserlaeufer zeigt nur vier Beine, das kurze vordere Paar fehlt; neu bestellen oder zeichnen. Titelbild bestellt (P61).
+Eingebaut: 20 Fotos in `src/assets/sims/gewaesser` (Liste in `docs/BILDER.md`). Nicht eingebaut: `wasserlaeufer`, dort fehlt das kurze vordere Beinpaar; neu bestellt in Runde 242. Titelbild bestellt (P61).
