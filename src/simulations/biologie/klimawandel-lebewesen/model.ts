@@ -112,8 +112,8 @@ export const factor = (dry: boolean): number => (dry ? 8 : 2);
 export const START_BEETLES = 1000;
 export const beetles = (plus: number, dry: boolean): number => START_BEETLES * factor(dry) ** generations(plus);
 export const TREES = 60;
-/** Modell: 6000 neue Käfer überwinden einen Baum */
-export const deadTrees = (plus: number, dry: boolean): number => Math.min(TREES, Math.floor((beetles(plus, dry) - START_BEETLES) / 6000));
+/** Modell: 11 000 neue Käfer bringen einen Baum zum Absterben */
+export const deadTrees = (plus: number, dry: boolean): number => Math.min(TREES, Math.floor((beetles(plus, dry) - START_BEETLES) / 11000));
 
 /* ---------- Arten ---------- */
 export const LEVELS = ['1.5', '2', '3.2'] as const;

@@ -11857,6 +11857,22 @@ Zweig `bilder/r236-<lauf>`, Steckbrief `docs/biologie/steckbriefe/wirbellose.md`
 1. > A single stretched-out common earthworm in exact side view, head to the right, clearly visible body rings, slightly paler saddle in the front third, moist reddish brown skin, no soil
 2. > A garden snail on a mossy stone in the foreground, an earthworm on dark soil and a garden spider in its web behind, fresh morning light, wide format, photorealistic, no text
 
+## Runde 237 · Biologie: Bilder für `klimawandel-lebewesen` · offen (02.01.2027)
+
+Zweig `bilder/r237-<lauf>`, Steckbrief `docs/biologie/steckbriefe/klimawandel-lebewesen.md`. Berg, Polyp, Fichtenwald und Diagramme zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/klimawandel-lebewesen/<datei>`, Titelbild `incoming/vorschau/klimawandel-lebewesen.webp` (1280 × 720, deckend, Stil nach `docs/VORSCHAUBILDER.md`). **An den Prompt 1 anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even daylight from the upper left, photorealistic, sharp, no text, no numbers, no logos, no labels, no people, no hands, no ground, no shadow“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `kueken-nest.webp` | 768 × 384 | transparent | Futter zur rechten Zeit | gezeichnetes Nest |
+| 2 | `klimawandel-lebewesen.webp` | 1280 × 720 | deckend | Titelbild | gezeichnetes Vorschaubild |
+
+**Prompts**
+
+1. > A cup-shaped bird nest of dry grass and oak leaves in exact side view with six downy pied flycatcher nestlings looking over the rim in one row, all beaks wide open, yellow gapes
+2. > A white rock ptarmigan on a rocky alpine ridge in the foreground with only small patches of snow left, green valley with forest far below, warm summer light, wide format, photorealistic, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

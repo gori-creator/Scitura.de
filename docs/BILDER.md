@@ -9201,3 +9201,19 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos
 | `wirbellose` | `seestern` | `src/assets/sims/wirbellose/seestern.webp` (aus `src/assets/sims/goldener-schnitt/seestern.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
 | `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
 | `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |
+
+## Biologie: Lebewesen im Klimawandel (`klimawandel-lebewesen`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 237.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `klimawandel-lebewesen` | `alpenschneehuhn` | `src/assets/sims/klimawandel-lebewesen/alpenschneehuhn.webp` (aus `incoming/klimawandel-lebewesen/alpenschneehuhn.webp`) | 384 × 384 | Am Berg, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `apfelbluete` | `src/assets/sims/klimawandel-lebewesen/apfelbluete.webp` (aus `incoming/klimawandel-lebewesen/apfelbluete.webp`) | 384 × 384 | Apfelblüte, Arten, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `borkenkaefer` | `src/assets/sims/klimawandel-lebewesen/borkenkaefer.webp` (aus `incoming/klimawandel-lebewesen/borkenkaefer.webp`) | 384 × 384 | Borkenkäfer, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `fichten-tot` | `src/assets/sims/klimawandel-lebewesen/fichten-tot.webp` (aus `incoming/klimawandel-lebewesen/fichten-tot.webp`) | 512 × 384 | Borkenkäfer, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `honigbiene` | `src/assets/sims/klimawandel-lebewesen/honigbiene.webp` (aus `src/assets/sims/bestimmen/honigbiene.webp`) | 768 × 512 | Arten, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `korallen-gebleicht` | `src/assets/sims/klimawandel-lebewesen/korallen-gebleicht.webp` (aus `incoming/klimawandel-lebewesen/korallen-gebleicht.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `korallen-gesund` | `src/assets/sims/klimawandel-lebewesen/korallen-gesund.webp` (aus `incoming/klimawandel-lebewesen/korallen-gesund.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
+| `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |

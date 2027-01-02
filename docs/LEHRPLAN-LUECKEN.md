@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **170 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **169 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (148)
+## Biologie (147)
 
 ### Baden-Württemberg · Gymnasium (7)
 
@@ -369,12 +369,11 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | 3.2.3.3 | Molekulargenetische Grundlagen des Lebens › Regulation der Genaktivität, Epigenetik und Krebs | Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: RNA-Interferenz, Histonmodifikation, Krebszellen und Onkogene. |
 | 12 | 3.2.3.4 | Molekulargenetische Grundlagen des Lebens › Genetik menschlicher Erkrankungen | Familienstammbäume, Gentests und Beratung, Gentherapie, personalisierte Medizin. |
 
-### Bremen · Gymnasium (7)
+### Bremen · Gymnasium (6)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | 2.1.2 | Gesund bleiben › Ohr | Bau des Ohrs und Aufgaben seiner Teile. |
-| 7–9 | 3.2 | Der Einfluss des Menschen auf Lebensräume › Klimawandel | Kohlenstoffkreislauf und Treibhauseffekt, Folgen für Arten und eigene Handlungsmöglichkeiten. |
 | 7–9 | 5.3 | Wahrnehmung und Verarbeitung › Sucht | Entstehung von Sucht, stoffgebundene und stoffungebundene Süchte, Beratung. |
 | 7–9 | 7.1 | Ernährung und Verdauung › Nährstoffe und gesunde Ernährung | Makromoleküle, Energiegehalt, Nachweise, Diäten, ernährungsbedingte Krankheiten und Nachhaltigkeit. |
 | 7–9 | 10 | Entwicklung des Lebens auf der Erde | Entstehung des Lebens, Erdzeitalter, Fossilbildung und Altersbestimmung. |

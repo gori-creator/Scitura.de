@@ -634,7 +634,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB3.5",
               title: L("Schutz, Management und Nachhaltigkeit", "Protection, management and sustainability"),
               summary: L("Naturschutz, Klimawandel, Ökosystemmanagement, Schädlingsbekämpfung. Im Leistungskurs zusätzlich: Monokultur, ökologischer Fußabdruck, hormonartige Umweltstoffe.", "Conservation, climate change, ecosystem management, pest control. Advanced course also: monoculture, ecological footprint, endocrine disruptors."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "klimawandel-lebewesen"],
             },
             {
               code: "LB3.6",

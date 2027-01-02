@@ -368,7 +368,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "9.2.3",
               title: L("Schutz von Ökosystemen", "Protecting ecosystems"),
               summary: L("Biodiversität, Naturschutz, Nachhaltigkeit und Folgen des Klimawandels.", "Biodiversity, nature conservation, sustainability and effects of climate change."),
-              simulations: ["biodiversitaet"],
+              simulations: ["biodiversitaet", "klimawandel-lebewesen"],
             },
           ],
         },

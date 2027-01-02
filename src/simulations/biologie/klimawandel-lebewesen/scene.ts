@@ -104,7 +104,7 @@ export function drawTiming(v: PanelView, r: Rect, food: number, birds: number, s
         : T(v, `Die Küken schlüpfen ${-gap} Tage zu früh. Es gibt noch zu wenige Raupen.`, `The chicks hatch ${-gap} days too early. There are still too few caterpillars.`);
   paragraph(v, text, a.x + 14, a.y + a.h - th, a.w - 28, { size: 15, maxH: th - 8 });
 
-  const ax = chart(v, b, { title: T(v, 'Angebot und Bedarf im Frühling', 'Supply and demand in spring'), short: T(v, 'Angebot und Bedarf', 'Supply and demand'), accent: v.th.series[4]!, x1: 61, y1: 1.15, xTicks: [0, 10, 20, 31, 41, 51, 61], yTicks: [], xText: (x) => date(121 + x, v.lang).replace(/ (Mai|May|Juni|June)$/, (m) => (x === 0 || x === 31 ? m : '')), xLabel: T(v, 'Datum', 'date'), yLabel: T(v, 'Menge', 'amount'), extraTop: f.narrow ? 44 : 26 });
+  const ax = chart(v, b, { title: T(v, 'Angebot und Bedarf im Frühling', 'Supply and demand in spring'), short: T(v, 'Angebot und Bedarf', 'Supply and demand'), accent: v.th.series[4]!, x1: 61, y1: 1.15, xTicks: [0, 10, 20, 31, 41, 51], yTicks: [], xText: (x) => date(121 + x, v.lang).replace(/ (Mai|May|Juni|June)$/, (m) => (x === 0 || x === 31 ? m : '')), xLabel: T(v, 'Datum', 'date'), yLabel: T(v, 'Menge', 'amount'), extraTop: f.narrow ? 44 : 26 });
   const items = [
     { text: T(v, 'Raupen im Wald', 'caterpillars in the wood'), icon: lineIcon(v, c1) },
     { text: T(v, 'Hunger der Küken', 'hunger of the chicks'), icon: lineIcon(v, c2) },
@@ -168,12 +168,12 @@ export function drawBloom(v: PanelView, r: Rect, plus: number, no: number): void
       ty += 36;
     }
   }
-  paragraph(v, v.hide ? T(v, 'Bestimme den Beginn der Blüte. Trifft sie eine Frostnacht?', 'Find the start of the bloom. Does a frosty night hit it?') : T(v, `Der Apfelbaum blüht, wenn genug Wärme zusammengekommen ist: ${old.bloom - y.bloom > 0 ? `${old.bloom - y.bloom} Tage früher als ohne Erwärmung.` : 'je wärmer der Frühling, desto früher.'}`, `The apple tree blooms once enough warmth has added up: ${old.bloom - y.bloom > 0 ? `${old.bloom - y.bloom} days earlier than without warming.` : 'the warmer the spring, the earlier.'}`), a.x + 14, ty, a.w - 28, { size: 15, maxH: a.y + a.h - ty - 8 });
+  paragraph(v, v.hide ? T(v, 'Schätze: Wann beginnt die Blüte? Trifft sie eine Frostnacht?', 'Estimate: when does the bloom start? Does a frosty night hit it?') : T(v, `Der Apfelbaum blüht, wenn genug Wärme zusammengekommen ist: ${old.bloom - y.bloom > 0 ? `${old.bloom - y.bloom} Tage früher als ohne Erwärmung.` : 'je wärmer der Frühling, desto früher.'}`, `The apple tree blooms once enough warmth has added up: ${old.bloom - y.bloom > 0 ? `${old.bloom - y.bloom} days earlier than without warming.` : 'the warmer the spring, the earlier.'}`), a.x + 14, ty, a.w - 28, { size: 15, maxH: a.y + a.h - ty - 8 });
 
   const X0 = 74;
   const X1 = 151;
   const blue = v.th.series[0]!;
-  const ax = chart(v, b, { title: T(v, `Nächte im Wetterjahr ${no}, ${signed(v, plus)}`, `Nights in weather year ${no}, ${signed(v, plus)}`), short: T(v, `Nächte, ${signed(v, plus)}`, `Nights, ${signed(v, plus)}`), accent: blue, x0: X0, x1: X1, y0: -12, y1: 18, xTicks: [74, 91, 105, 121, 135, 151], yTicks: [-10, -5, 0, 5, 10, 15], xText: (x) => date(x, v.lang), xLabel: '', yLabel: T(v, 'tiefste Temperatur in °C', 'lowest temperature in °C') });
+  const ax = chart(v, b, { title: T(v, `Nächte im Wetterjahr ${no}, ${signed(v, plus)}`, `Nights in weather year ${no}, ${signed(v, plus)}`), short: T(v, `Nächte, ${signed(v, plus)}`, `Nights, ${signed(v, plus)}`), accent: blue, x0: X0, x1: X1, y0: -12, y1: 18, xTicks: [74, 91, 105, 121, 135], yTicks: [-10, -5, 0, 5, 10, 15], xText: (x) => date(x, v.lang), xLabel: '', yLabel: T(v, 'tiefste Temperatur in °C', 'lowest temperature in °C') });
   // Blühzeit
   const band = (d: number, col: string, h: number): void => {
     g.fillStyle = withAlpha(col, h);
@@ -181,6 +181,7 @@ export function drawBloom(v: PanelView, r: Rect, plus: number, no: number): void
   };
   if (!v.hide) {
     if (plus > 0) line(g, [[ax.X(old.bloom), ax.top], [ax.X(old.bloom), ax.bottom]], withAlpha(v.th.muted, 0.9), 1.5, [5, 4]);
+    if (plus > 0) label(v, T(v, 'ohne Erwärmung', 'without warming'), ax.X(old.bloom) + 5, ax.bottom - 12, { size: 13, color: v.th.muted, halo: true });
     band(y.bloom, c, v.th.dark ? 0.32 : 0.2);
     label(v, T(v, 'Blüte', 'bloom'), ax.X(y.bloom + BLOOM_DAYS / 2), ax.top + 11, { size: 14, weight: 700, align: 'center', color: c });
   }
@@ -358,8 +359,11 @@ export function drawReef(v: PanelView, r: Rect, over: number, weeks: number, set
       g.save();
       roundRect(g, z.x, z.y, z.w, z.h, 10);
       g.clip();
-      g.fillStyle = withAlpha('#5d5a2c', clampTo((dhw - 7) / 12, 0.1, 0.5));
-      g.fillRect(z.x, z.y + z.h * 0.35, z.w, z.h);
+      const film = g.createLinearGradient(0, z.y + z.h * 0.3, 0, z.y + z.h * 0.75);
+      film.addColorStop(0, withAlpha('#5d5a2c', 0));
+      film.addColorStop(1, withAlpha('#5d5a2c', clampTo((dhw - 7) / 12, 0.1, 0.55)));
+      g.fillStyle = film;
+      g.fillRect(z.x, z.y, z.w, z.h);
       g.restore();
     }
   }
@@ -374,14 +378,14 @@ export function drawReef(v: PanelView, r: Rect, over: number, weeks: number, set
   g.clip();
   polyp(v, px, py + s * 0.1, s * 0.95, v.hide ? 1 : algae(dhw));
   g.restore();
-  plate(v, { x: z.x + 8, y: z.y + 8, w: f.narrow ? 128 : 150, h: 25 }, T(v, 'Lupe: ein Polyp', 'Magnified: one polyp'), v.th.series[3]!, 13.5);
+  plate(v, { x: z.x + z.w - 158, y: Math.max(z.y + 6, py - s * 0.95 - 34), w: 150, h: 25 }, T(v, 'Lupe: ein Polyp', 'Magnified: one polyp'), v.th.series[3]!, 13.5);
   paragraph(v, v.hide ? T(v, 'Berechne die Gradwochen. Wie sieht das Riff dann aus?', 'Work out the degree weeks. What does the reef look like then?') : loc(v, REEF_TEXT[state]), a.x + 14, a.y + a.h - th, a.w - 28, { size: 15, maxH: th - 8 });
 
   const c = v.th.series[1]!;
   const ax = chart(v, b, { title: T(v, 'Hitze sammelt sich an', 'Heat adds up'), accent: c, x1: WEEKS, y1: 24, xTicks: [0, 2, 4, 6, 8, 10, 12], yTicks: [0, 4, 8, 12, 16, 20, 24], xLabel: T(v, 'Wochen', 'weeks'), yLabel: T(v, 'Gradwochen (°C · Wochen)', 'degree weeks (°C × weeks)') });
   for (const [q, t] of [[4, T(v, 'Bleiche', 'bleaching')], [8, T(v, 'Korallen sterben', 'corals die')]] as const) {
     line(g, [[ax.left, ax.Y(q)], [ax.right, ax.Y(q)]], withAlpha(v.th.text, 0.65), 1.6);
-    label(v, t, ax.left + 6, ax.Y(q) - 9, { size: 13.5, weight: 650, halo: true });
+    label(v, t, ax.right - 4, ax.Y(q) - 9, { size: 13.5, weight: 650, align: 'right', halo: true });
   }
   if (!v.hide) {
     curve(v, ax, WEEKS, (x) => heatWeeks(over, x), c, { width: 3 });
@@ -423,7 +427,11 @@ export function drawBeetles(v: PanelView, r: Rect, plus: number, dry: boolean): 
   card(v, a, v.th.series[2]!);
   const y0 = cardTitle(v, a, v.hide ? T(v, 'Fichtenwald im Herbst', 'Spruce forest in autumn') : T(v, `${dead} von ${TREES} Fichten sind abgestorben`, `${dead} of ${TREES} spruces have died`), v.th.series[2]!, T(v, `${dead} von ${TREES} Fichten tot`, `${dead} of ${TREES} spruces dead`));
   const th = f.narrow ? 62 : 84;
-  const z: Rect = { x: a.x + 12, y: y0, w: a.w - 24, h: a.y + a.h - th - y0 - 8 };
+  const all: Rect = { x: a.x + 12, y: y0, w: a.w - 24, h: a.y + a.h - th - y0 - 8 };
+  const strip = all.h * 0.3;
+  photo(v, 'borkenkaefer', { x: all.x, y: all.y, w: all.w * 0.42, h: strip });
+  cover(v, 'fichten-tot', { x: all.x + all.w * 0.46, y: all.y, w: all.w * 0.54, h: strip });
+  const z: Rect = { x: all.x, y: all.y + strip + 8, w: all.w, h: all.h - strip - 8 };
   g.save();
   roundRect(g, z.x, z.y, z.w, z.h, 10);
   g.clip();
@@ -444,17 +452,11 @@ export function drawBeetles(v: PanelView, r: Rect, plus: number, dry: boolean): 
   const cols = TREES / rows;
   for (let i = 0; i < TREES; i++) {
     const row = Math.floor(i / cols);
-    const s = z.h * (0.26 + row * 0.045);
+    const s = Math.min(z.h * 0.27, z.w * 0.12) * (0.8 + row * 0.1);
     const x = z.x + z.w * ((i % cols) + 0.5 + (row % 2 ? 0.25 : -0.25) + (rnd() - 0.5) * 0.25) / cols;
-    spruce(g, x, z.y + z.h * (0.42 + row * 0.135), s, sick.has(i), v.th.dark, rnd());
+    spruce(g, x, z.y + z.h * (0.27 + row * 0.172), s, sick.has(i), v.th.dark, rnd());
   }
   g.restore();
-  const q = Math.min(z.h * 0.34, 120);
-  const box: Rect = { x: z.x + z.w - q * 1.15 - 6, y: z.y + 6, w: q * 1.15, h: q * 0.85 };
-  roundRect(g, box.x, box.y, box.w, box.h, 10);
-  g.fillStyle = withAlpha(ink(v), 0.85);
-  g.fill();
-  photo(v, 'borkenkaefer', { x: box.x + 8, y: box.y + 6, w: box.w - 16, h: box.h - 12 });
   paragraph(v, v.hide ? T(v, 'Zähle die fertigen Generationen im Diagramm. Was ändert Trockenheit?', 'Count the completed generations in the chart. What does drought change?') : dry ? T(v, 'Trockene Fichten bilden zu wenig Harz. Viele Käfer überleben, jede Generation ist viel größer als die vorige.', 'Dry spruces form too little resin. Many beetles survive, and each generation is much larger than the last.') : T(v, 'Gut mit Wasser versorgte Fichten wehren Käfer mit Harz ab. Die Käfer vermehren sich nur langsam.', 'Spruces with enough water fight off beetles with resin. The beetles multiply only slowly.'), a.x + 14, a.y + a.h - th, a.w - 28, { size: 15, maxH: th - 8 });
 
   const c = v.th.series[3]!;
@@ -467,7 +469,7 @@ export function drawBeetles(v: PanelView, r: Rect, plus: number, dry: boolean): 
     const y = ax.bottom - h * 1.2 * (i + 1);
     const x1 = ax.X(w.to ?? SEASON_END);
     const z2: Rect = { x: ax.X(w.from), y, w: x1 - ax.X(w.from), h };
-    const t = v.hide ? '?' : w.to === null ? T(v, 'nicht fertig', 'not finished') : T(v, `${i + 1}. Generation`, `generation ${i + 1}`);
+    const t = v.hide ? '?' : z2.w < 100 ? `${i + 1}.` : w.to === null ? T(v, 'nicht fertig', 'not finished') : T(v, `${i + 1}. Generation`, `generation ${i + 1}`);
     plate(v, z2, t, colors[i % 3]!, 13);
   });
   if (!v.hide) label(v, T(v, `Aus 1000 Käfern werden ${v.fmt.num(beetles(plus, dry))}`, `1000 beetles become ${v.fmt.num(beetles(plus, dry))}`), ax.left + 8, ax.top + 10, { size: fit(v, `Aus 1000 Käfern werden ${v.fmt.num(beetles(plus, dry))}`, 14.5, ax.right - ax.left - 16, 650), weight: 650, halo: true });

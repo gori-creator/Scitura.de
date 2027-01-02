@@ -290,7 +290,8 @@
                 "en": "Diet, environment and climate, ecological footprint, effects of climate change and protecting biodiversity."
               },
               "simulations": [
-                "biodiversitaet"
+                "biodiversitaet",
+                "klimawandel-lebewesen"
               ]
             }
           ]
