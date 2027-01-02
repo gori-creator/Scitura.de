@@ -91,7 +91,7 @@ export function drawFactors(v: PanelView, r: Rect, akt: boolean, rep: boolean, e
     const [rx, ry] = rate > 0.5 ? at(area, 0.66 + moving * 0.28, bend) : pol;
     protein(v, px - s * 0.5, py - s * 0.6, s * 0.75, s * 0.75, v.th.series[5]!, '');
     protein(v, rate > 0.5 ? rx : pol[0], rate > 0.5 ? ry - s * 0.4 : pol[1], s * 1.35, s * 1.05, '#6f86a8', '');
-    tag(v, T(v, 'Polymerase', 'polymerase'), (rate > 0.5 ? rx : pol[0] + s), py - s * 2, area, 12);
+    tag(v, T(v, 'Polymerase', 'polymerase'), (rate > 0.5 ? rx : pol[0] + s), Math.min(py - s * 2, py - s * 1.05 - 11), area, 12);
     if (akt) {
       // Aktivator: mit Enhancer dort gebunden, sonst frei
       const ax = enh ? ex : area.x + area.w * 0.16;
