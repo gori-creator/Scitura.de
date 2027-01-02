@@ -529,12 +529,12 @@ export function silverOverPrecipitate(salt: SaltOption, cAnion: number): number 
   return salt.Ksp / cAnion;
 }
 
-/** Spannung der Silber-Konzentrationszelle (links AgNO₃, rechts gesättigt). */
+/** Spannung der Silber-Konzentrationszelle (links gesättigt, rechts AgNO₃). */
 export function kspCellVoltage(salt: SaltOption, cSilver: number, cAnion: number, T = T_STANDARD): number {
   return slope(T) * Math.log10(cSilver / silverOverPrecipitate(salt, cAnion));
 }
 
-/** Rückrechnung aus einer gemessenen Spannung: c(Ag⁺) rechts und K_L. */
+/** Rückrechnung aus einer gemessenen Spannung: c(Ag⁺) links und K_L. */
 export function kspFromVoltage(U: number, cSilver: number, cAnion: number, T = T_STANDARD): { cAg: number; Ksp: number } {
   const cAg = cSilver * 10 ** (-U / slope(T));
   return { cAg, Ksp: cAg * cAnion };

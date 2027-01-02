@@ -71,7 +71,7 @@ function halfBalance(r: ElectrodeReaction, pH: number): Species {
 }
 
 /** Gesamtgleichung der Elektrolyse als Text, z. B. „Cu²⁺ + 2 Cl⁻ → Cu + Cl₂“. */
-export function overallEquation(cath: ElectrodeReaction, an: ElectrodeReaction, pH: number): string {
+export function overallEquation(cath: ElectrodeReaction, an: ElectrodeReaction, pH: number, lang: Lang = 'de'): string {
   const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
   const lcm = (cath.z * an.z) / gcd(cath.z, an.z);
   const net: Species = new Map();
@@ -87,7 +87,7 @@ export function overallEquation(cath: ElectrodeReaction, an: ElectrodeReaction, 
   }
   // Kupferanode → Kupferkathode: Kupfer wandert nur
   if ((net.get('Cu (Anode)') ?? 0) < 0 && (net.get('Cu²⁺') ?? 0) === 0) {
-    return 'Cu (Anode) → Cu (Kathode)';
+    return lang === 'de' ? 'Cu (Anode) → Cu (Kathode)' : 'Cu (anode) → Cu (cathode)';
   }
   const entries = [...net.entries()].filter(([, n]) => Math.abs(n) > 1e-9);
   const div = entries.reduce((d, [, n]) => gcd(d, Math.abs(Math.round(n))), 0) || 1;
@@ -157,13 +157,13 @@ export function experimentLines(pc: PanelContext, e: Electrolyte, res: Electroly
           ? 'Reines Wasser enthält fast keine Ionen und leitet praktisch nicht.'
           : 'Pure water contains almost no ions and hardly conducts.'
         : de
-          ? `Unter der Zersetzungsspannung (etwa ${plainVolt(res.Uz, lang, 1)}) fließt kaum Strom, es entsteht nichts.`
-          : `Below the decomposition voltage (about ${plainVolt(res.Uz, lang, 1)}) hardly any current flows; nothing forms.`,
+          ? `Unter der Zersetzungsspannung${hideValues ? '' : ` (etwa ${plainVolt(res.Uz, lang, 1)})`} fließt kaum Strom, es entsteht nichts.`
+          : `Below the decomposition voltage${hideValues ? '' : ` (about ${plainVolt(res.Uz, lang, 1)})`} hardly any current flows; nothing forms.`,
     });
   }
   lines.push({ label: de ? 'Minuspol (Kathode): Reduktion' : 'Negative pole (cathode): reduction', text: `${res.atCathode.equation}${res.alsoCathode ? ` (${de ? 'auch' : 'also'} ${res.alsoCathode.product})` : ''}`, hidden: hideProducts });
   lines.push({ label: de ? 'Pluspol (Anode): Oxidation' : 'Positive pole (anode): oxidation', text: `${res.atAnode.equation}${res.alsoAnode ? ` (${de ? 'auch' : 'also'} ${res.alsoAnode.product})` : ''}`, hidden: hideProducts });
-  lines.push({ label: de ? 'Gesamt' : 'Overall', text: overallEquation(res.atCathode, res.atAnode, pH), bold: true, hidden: hideProducts });
+  lines.push({ label: de ? 'Gesamt' : 'Overall', text: overallEquation(res.atCathode, res.atAnode, pH, lang), bold: true, hidden: hideProducts });
   if (flowing || st.Q > 0) {
     lines.push({
       label: de ? 'Beobachtung' : 'Observation',
@@ -214,19 +214,20 @@ export function experimentLines(pc: PanelContext, e: Electrolyte, res: Electroly
 /* Wasserzerlegung                                                     */
 /* ------------------------------------------------------------------ */
 
-export function waterLines(pc: PanelContext, e: Electrolyte, res: ElectrolysisResult, vH2: number, vO2: number, I: number, hideValues: boolean): PanelLine[] {
+export function waterLines(pc: PanelContext, e: Electrolyte, res: ElectrolysisResult, vH2: number, vO2: number, I: number, hideValues: boolean, hideTask = false): PanelLine[] {
   const { lang } = pc;
   const de = lang === 'de';
   const lines: PanelLine[] = [];
   if (e.key === 'water') {
     lines.push({
+      hidden: hideTask,
       label: de ? 'Reines Wasser' : 'Pure water',
       text: de ? 'Kaum Ionen, kaum Strom: Es bilden sich fast keine Gase. Ein Elektrolyt (Na₂SO₄, H₂SO₄) macht das Wasser leitfähig und wird selbst nicht verbraucht.' : 'Hardly any ions, hardly any current: almost no gas forms. An electrolyte (Na₂SO₄, H₂SO₄) makes the water conductive and is not used up itself.',
     });
   }
-  lines.push({ label: de ? 'Minuspol (Kathode)' : 'Negative pole (cathode)', text: res.atCathode.equation });
-  lines.push({ label: de ? 'Pluspol (Anode)' : 'Positive pole (anode)', text: res.atAnode.equation });
-  lines.push({ label: de ? 'Gesamt' : 'Overall', text: '2 H₂O → 2 H₂ + O₂', bold: true });
+  lines.push({ label: de ? 'Minuspol (Kathode)' : 'Negative pole (cathode)', text: res.atCathode.equation, hidden: hideTask });
+  lines.push({ label: de ? 'Pluspol (Anode)' : 'Positive pole (anode)', text: res.atAnode.equation, hidden: hideTask });
+  lines.push({ label: de ? 'Gesamt' : 'Overall', text: '2 H₂O → 2 H₂ + O₂', bold: true, hidden: hideTask });
   const ratio = gasRatio(res.atCathode, res.atAnode);
   lines.push({
     label: de ? 'Volumenverhältnis' : 'Volume ratio',
@@ -236,6 +237,7 @@ export function waterLines(pc: PanelContext, e: Electrolyte, res: ElectrolysisRe
     hidden: hideValues,
   });
   lines.push({
+    hidden: hideTask,
     label: de ? 'Nachweise' : 'Tests',
     text: de ? 'Wasserstoff: Knallgasprobe (Ploppen). Sauerstoff: Glimmspan glüht hell auf.' : 'Hydrogen: squeaky pop test. Oxygen: a glowing splint relights.',
   });
@@ -253,11 +255,11 @@ export function waterLines(pc: PanelContext, e: Electrolyte, res: ElectrolysisRe
 /* Zersetzungsspannung                                                 */
 /* ------------------------------------------------------------------ */
 
-export function curveLines(pc: PanelContext, res: ElectrolysisResult, pH: number, fit: DecompositionFit | null, hideResult: boolean): PanelLine[] {
+export function curveLines(pc: PanelContext, res: ElectrolysisResult, pH: number, fit: DecompositionFit | null, hideResult: boolean, hideTask = false): PanelLine[] {
   const { lang } = pc;
   const de = lang === 'de';
   const lines: PanelLine[] = [];
-  lines.push({ label: de ? 'Vorgang' : 'Process', text: overallEquation(res.atCathode, res.atAnode, pH) });
+  lines.push({ label: de ? 'Vorgang' : 'Process', text: overallEquation(res.atCathode, res.atAnode, pH, lang) });
   lines.push({
     label: de ? 'Messen' : 'Measure',
     text: de ? 'Spannung schrittweise erhöhen und Messwerte eintragen. Die Gerade durch den steilen Teil schneidet die U-Achse bei der Zersetzungsspannung.' : 'Raise the voltage step by step and record values. The line through the steep part crosses the U axis at the decomposition voltage.',
@@ -273,6 +275,7 @@ export function curveLines(pc: PanelContext, res: ElectrolysisResult, pH: number
     hidden: hideResult,
   });
   lines.push({
+    hidden: hideTask,
     text: de
       ? 'Warum mehr? Die Produkte bilden eine galvanische Zelle, die gegen das Netzgerät arbeitet; dazu kommen Überspannung an den Elektroden und der Widerstand der Lösung.'
       : 'Why more? The products form a galvanic cell that works against the power supply; overpotential at the electrodes and the resistance of the solution add to it.',
@@ -297,7 +300,7 @@ export function competitionLines(pc: PanelContext, res: ElectrolysisResult, pH: 
   });
   lines.push({ label: de ? 'Kathode' : 'Cathode', text: `${res.atCathode.equation}${res.alsoCathode ? (de ? ` (daneben ${res.alsoCathode.product})` : ` (with some ${res.alsoCathode.product})`) : ''}`, hidden: hide });
   lines.push({ label: de ? 'Anode' : 'Anode', text: `${res.atAnode.equation}${res.alsoAnode ? (de ? ` (daneben ${res.alsoAnode.product})` : ` (with some ${res.alsoAnode.product})`) : ''}`, hidden: hide });
-  lines.push({ label: de ? 'Gesamt' : 'Overall', text: overallEquation(res.atCathode, res.atAnode, pH), bold: true, hidden: hide });
+  lines.push({ label: de ? 'Gesamt' : 'Overall', text: overallEquation(res.atCathode, res.atAnode, pH, lang), bold: true, hidden: hide });
   const U = withEta ? res.Uz : res.Urev;
   lines.push({
     label: de ? 'Zersetzungsspannung' : 'Decomposition voltage',
@@ -313,14 +316,14 @@ export function competitionLines(pc: PanelContext, res: ElectrolysisResult, pH: 
 /* Raffination                                                         */
 /* ------------------------------------------------------------------ */
 
-export function refineLines(pc: PanelContext, raw: RawCopper, st: RefineState, hide: boolean): PanelLine[] {
+export function refineLines(pc: PanelContext, raw: RawCopper, st: RefineState, hide: boolean, hideTask = false): PanelLine[] {
   const { lang } = pc;
   const de = lang === 'de';
   const g = (v: number, d = 2) => `${num(v, lang, d)} g`;
   const mg = (v: number) => `${num(v * 1000, lang, 1)} mg`;
   const lines: PanelLine[] = [];
-  lines.push({ label: de ? 'Anode (Rohkupfer, Pluspol)' : 'Anode (crude copper, positive pole)', text: de ? 'Cu → Cu²⁺ + 2 e⁻; ebenso Zn, Fe, Ni (unedler)' : 'Cu → Cu²⁺ + 2 e⁻; likewise Zn, Fe, Ni (less noble)' });
-  lines.push({ label: de ? 'Kathode (Reinkupfer, Minuspol)' : 'Cathode (pure copper, negative pole)', text: de ? 'Cu²⁺ + 2 e⁻ → Cu; Zn²⁺, Fe²⁺, Ni²⁺ bleiben gelöst' : 'Cu²⁺ + 2 e⁻ → Cu; Zn²⁺, Fe²⁺, Ni²⁺ stay dissolved' });
+  lines.push({ label: de ? 'Anode (Rohkupfer, Pluspol)' : 'Anode (crude copper, positive pole)', text: de ? 'Cu → Cu²⁺ + 2 e⁻; ebenso Zn, Fe, Ni (unedler)' : 'Cu → Cu²⁺ + 2 e⁻; likewise Zn, Fe, Ni (less noble)', hidden: hideTask });
+  lines.push({ label: de ? 'Kathode (Reinkupfer, Minuspol)' : 'Cathode (pure copper, negative pole)', text: de ? 'Cu²⁺ + 2 e⁻ → Cu; Zn²⁺, Fe²⁺, Ni²⁺ bleiben gelöst' : 'Cu²⁺ + 2 e⁻ → Cu; Zn²⁺, Fe²⁺, Ni²⁺ stay dissolved', hidden: hideTask });
   const pct = (v: number) => `${num(v * 100, lang, 1)} %`;
   lines.push({ label: de ? 'Rohkupfer' : 'Crude copper', text: `Zn ${pct(raw.zn)} · Fe ${pct(raw.fe)} · Ni ${pct(raw.ni)} · Ag ${pct(raw.ag)} · Au ${pct(raw.au)}` });
   if (st.Q > 0) {
@@ -336,6 +339,6 @@ export function refineLines(pc: PanelContext, raw: RawCopper, st: RefineState, h
   } else {
     lines.push({ text: de ? 'Abspielen: Die Anode löst sich, die Kathode wächst.' : 'Play: the anode dissolves, the cathode grows.', color: pc.theme.muted });
   }
-  lines.push({ text: de ? 'Kleine Spannung (etwa 0,3 V): Sie reicht, um Kupfer umzulagern, aber nicht, um Zn²⁺, Fe²⁺ oder Ni²⁺ abzuscheiden.' : 'Small voltage (about 0.3 V): enough to move copper, but not to deposit Zn²⁺, Fe²⁺ or Ni²⁺.' });
+  lines.push({ text: de ? 'Kleine Spannung (etwa 0,3 V): Sie reicht, um Kupfer umzulagern, aber nicht, um Zn²⁺, Fe²⁺ oder Ni²⁺ abzuscheiden.' : 'Small voltage (about 0.3 V): enough to move copper, but not to deposit Zn²⁺, Fe²⁺ or Ni²⁺.', hidden: hideTask });
   return lines;
 }

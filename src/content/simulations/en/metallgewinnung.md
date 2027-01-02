@@ -138,7 +138,7 @@ Pig iron contains about 4 % carbon and is brittle. Steel contains at most about 
 
 <details><summary>Solution</summary>
 
-Aluminium binds oxygen much more strongly than carbon does. Coke could reduce Al₂O₃ only far above 2000 °C. That is why aluminium oxide is split with electricity.
+Aluminium binds oxygen much more strongly than carbon does. Coke could reduce Al₂O₃ only above about 2000 °C. That is why aluminium oxide is split with electricity.
 
 </details>
 

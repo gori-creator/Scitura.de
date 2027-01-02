@@ -278,12 +278,12 @@ export function drawProtectionScene(g: CanvasRenderingContext2D, o: ProtectionSc
 }
 
 /** Karte mit Erklärung und Beispielbild. */
-export function drawExampleCard(g: CanvasRenderingContext2D, o: { box: Box; theme: Theme; lang: Lang; id: ProtectionId; img: Img; extra: string[] }): void {
+export function drawExampleCard(g: CanvasRenderingContext2D, o: { box: Box; theme: Theme; lang: Lang; id: ProtectionId; img: Img; extra: string[]; /** Aufgabenmodus: Erklärung weglassen. */ hideHow?: boolean }): void {
   const t = o.theme;
   const r = o.box;
   const prot = protection(o.id);
   const textW = r.w - 30;
-  const paras = [prot.how[o.lang], EXAMPLE_TEXT[o.id][o.lang], ...o.extra];
+  const paras = [o.hideHow ? '?' : prot.how[o.lang], EXAMPLE_TEXT[o.id][o.lang], ...o.extra];
   const imgH = o.img ? Math.min(r.h * 0.42, 150) : 0;
   const wrapped = paras.map((para, k) => wrapLines(g, para, textW, `${k === 0 ? 600 : 500} 12px ${t.font}`));
   // Die Karte endet unter Text und Bild (höchstens so hoch wie der Platz)

@@ -29,6 +29,8 @@ export interface LensOptions {
   time: number;
   /** Produkte verdecken (Vorhersage offen). */
   hideProducts: boolean;
+  /** Unterschrift weglassen: Sie nennt in der Aufgabe schon die Lösung. */
+  hideNote?: boolean;
   /** Anteil der schon entstandenen Produkte 0–1 (Belagdicke). */
   progress: number;
 }
@@ -163,6 +165,7 @@ export function drawElectrolysisLens(g: CanvasRenderingContext2D, box: Box, o: L
   }
   g.restore();
   // Unterschrift
+  if (o.hideNote) return;
   const cap = o.flow > 0
     ? de
       ? 'Ionen wandern in der Lösung, Elektronen nur im Draht.'

@@ -7,7 +7,7 @@
 import { drawSyringePhoto } from './syringe-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { aqueousColor, drawTestTube, redoxRoleColors } from '../../../sim-core/chem';
-import { axes, bench, card, cardTitle, clipTo, label, paragraph, polyline, statusLine, type View } from './common';
+import { HIDDEN_NOTE, axes, bench, card, cardTitle, clipTo, label, loc, paragraph, polyline, statusLine, type View } from './common';
 import { acidEquations, acidProgress, acidRate, ACID_T_MAX, AL_ACID_DELAY, hash, hydrogenVolume, METAL, METALS, reactsWithAcid, SYRINGE_CAP, type MetalId } from './model';
 import { atomCol, cap, equations, ladder, nameOf, tx } from './parts';
 
@@ -203,7 +203,7 @@ function drawGas(v: View, r: Rect, s: SaeureView): void {
   const syH = photo ? len * 0.185 : 24;
   const syY = y + 4 + syH / 2 + (photo ? 2 : 8);
   syringe(v, x0 + 20, syY, len, V, SYRINGE_CAP);
-  label(v, `${v.fmt.num(V, 1)} mL`, x0 + 20 + len * 1.25 + 10, syY, { size: 14, weight: 700 });
+  label(v, v.hide ? '? mL' : `${v.fmt.num(V, 1)} mL`, x0 + 20 + len * 1.25 + 10, syY, { size: 14, weight: 700 });
   y += photo ? syH + 18 : 36;
   // Volumen-Zeit-Kurve, blass alle Metalle mit derselben Masse
   const gh = Math.max(90, Math.min(170, (r.y + r.h - y) * 0.42));
@@ -231,6 +231,10 @@ function drawGas(v: View, r: Rect, s: SaeureView): void {
   if (reactsWithAcid(m)) polyline(v, a, curve(m, s.t), v.th.series[0]!, { width: 2.6 });
   y += gh + 6;
   // Gleichungen
+  if (v.hide) {
+    paragraph(v, loc(v, HIDDEN_NOTE), x0, y, w, { size: 12.5, color: v.th.muted });
+    return;
+  }
   if (!reactsWithAcid(m)) {
     y += paragraph(v, tx(v, `${M.symbol} steht in der Redoxreihe rechts vom Wasserstoff: Die H⁺-Ionen der Säure nehmen von ${M.symbol}-Atomen keine Elektronen auf.`, `${M.symbol} is to the right of hydrogen in the series: the H⁺ ions of the acid take no electrons from ${M.symbol} atoms.`), x0, y, w, { size: 12.5 }) + 4;
   } else if (s.simple) {

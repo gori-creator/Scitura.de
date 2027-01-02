@@ -431,6 +431,10 @@ describe('Zeichnen', () => {
     const c = recorder();
     drawExampleCard(c.g, { box, theme, lang: 'en', id: 'tin', img: null, extra: ['x'] });
     expect(c.all()).toContain('tin-plated, scratch');
+    expect(c.all()).toContain('more noble');
+    const q = recorder();
+    drawExampleCard(q.g, { box, theme, lang: 'en', id: 'tin', img: null, extra: [], hideHow: true });
+    expect(q.all()).not.toContain('more noble');
   });
 
   it('Opferanode: Blöcke, Balken und verborgene Massen', () => {

@@ -24,6 +24,8 @@ export interface View {
   time: number;
   /** Bewegungen reduzieren */
   still: boolean;
+  /** Aufgabenmodus (`_hide=1`): Gleichungen und Ergebniszahlen verdecken */
+  hide: boolean;
   dpr: number;
 }
 
@@ -297,3 +299,6 @@ export function table(v: View, x: number, y: number, w: number, cols: readonly n
   });
   return rh * (rows.length + 1);
 }
+
+/** Hinweis statt der Gleichungen, solange die Lösung im Aufgabenmodus verdeckt ist */
+export const HIDDEN_NOTE: Localized = L('Gleichungen und Zahlen sind verdeckt: erst selbst überlegen, dann die Kennzahl aufdecken.', 'Equations and numbers are hidden: work it out yourself first, then reveal the key value.');

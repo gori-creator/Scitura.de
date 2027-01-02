@@ -467,6 +467,11 @@ describe('Zeichnen', () => {
     const e = recorder();
     drawReactionCard(e.g, theme, box, { id: 'pem', lang: 'de', electrolysis: true, roles: true, ox: false, states: false });
     expect(e.all()).toContain('Elektrolyseur');
+    const h = recorder();
+    drawReactionCard(h.g, theme, box, { id: 'pem', lang: 'de', roles: false, ox: true, states: false, hideEq: true });
+    expect(h.all()).toContain('Gesamtreaktion');
+    expect(h.all()).not.toContain('→');
+    expect(h.all()).not.toContain('H⁺');
   });
 
   it('Verluste: alle Anteile, verdeckt ohne Zellspannung', () => {
@@ -492,6 +497,9 @@ describe('Zeichnen', () => {
     const h = recorder();
     drawEnergyView(h.g, theme, box, { eb, id: 'pem', lang: 'en', T: 25, U: 0.7, hide: true, fmt });
     expect(h.all()).toContain('electrical: ?');
+    expect(h.all()).toContain('|ΔG| = ?');
+    expect(h.all()).toContain('max. ?');
+    expect(h.all()).not.toContain('237,1');
   });
 
   it('Stapel: Rechenweg mit Faraday, verdeckte Leistung', () => {

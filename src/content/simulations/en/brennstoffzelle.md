@@ -45,7 +45,7 @@ $$
 E = \frac{-\Delta G}{z \cdot F} = \frac{237.1\,\text{kJ/mol}}{2 \cdot 96\,485\,\text{C/mol}} \approx 1.23\,\text{V}
 $$
 
-If the whole enthalpy of reaction $\Delta H$ became electricity, it would be 1.48 V (**thermoneutral voltage**). The difference $T \cdot \Delta S$ is released as heat even in the ideal case. The largest efficiency is therefore $\Delta G / \Delta H = 237.1 / 285.8 \approx 83\,\%$ (based on liquid water, the **higher heating value**). So at most 83 % of the enthalpy of reaction becomes electricity. With water as gas (**lower heating value**, 241.8 kJ/mol) it is 94.5 %.
+The standard voltage is therefore 1.23 V. If the whole enthalpy of reaction $\Delta H$ became electricity, it would be 1.48 V (**thermoneutral voltage**). The difference $T \cdot \Delta S$ is released as heat even in the ideal case. The largest efficiency is therefore $\Delta G / \Delta H = 237.1 / 285.8 \approx 83\,\%$ (based on liquid water, the **higher heating value**). So at most 83 % of the enthalpy of reaction becomes electricity. With water as gas (**lower heating value**, 241.8 kJ/mol) it is 94.5 %.
 
 Under load the voltage is smaller: part of it is lost so that the reaction runs fast enough (**activation**), at the resistance of the membrane (**ohmic loss**) and when not enough gas arrives (**concentration loss**). A PEM cell usually works at about 0.7 V. Its efficiency is then roughly $0.7\,\text{V} / 1.48\,\text{V} \approx 47\,\%$; the rest becomes heat.
 

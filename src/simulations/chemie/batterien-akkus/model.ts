@@ -614,8 +614,8 @@ export const APPLICATIONS: readonly Application[] = [
     longStorage: false,
     good: ['li-ion', 'lfp'],
     why: L(
-      'Rund 60 kWh: Mit Bleiakkus wären das fast zwei Tonnen. Lithium-Ionen (NMC) oder Lithium-Eisenphosphat (langlebiger, ohne Cobalt) bringen die Masse auf etwa 300–450 kg.',
-      'About 60 kWh: with lead–acid this would be almost two tonnes. Lithium-ion (NMC) or lithium iron phosphate (longer life, no cobalt) bring the mass down to about 300–450 kg.',
+      'Rund 60 kWh: Mit Bleiakkus wären das fast zwei Tonnen. Lithium-Ionen (NMC) oder Lithium-Eisenphosphat (langlebiger, ohne Cobalt) bringen die Masse auf etwa 300–500 kg.',
+      'About 60 kWh: with lead–acid this would be almost two tonnes. Lithium-ion (NMC) or lithium iron phosphate (longer life, no cobalt) bring the mass down to about 300–500 kg.',
     ),
   },
 ];

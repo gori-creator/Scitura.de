@@ -65,7 +65,7 @@ If several electrolysis cells are connected **in series**, the same charge flows
 | 1000 C | Silver (z = 1) | Copper (z = 2) | Nickel (z = 2) | Gold (z = 3) |
 | --- | --- | --- | --- | --- |
 | Amount n | 10.36 mmol | 5.18 mmol | 5.18 mmol | 3.45 mmol |
-| Mass m | 1.118 g | 0.329 g | 0.304 g | 0.681 g |
+| Mass m | 1.118 g | 0.329 g | 0.304 g | 0.680 g |
 | n · z | 10.36 mmol | 10.36 mmol | 10.36 mmol | 10.36 mmol |
 
 The product $n \cdot z$ is the same everywhere, because it is the amount of electrons. The masses are in the ratio $M/z$ (the "equivalent mass"). Gold gives more mass than copper even though it needs three electrons per atom, because a gold atom is more than three times as heavy.
@@ -201,7 +201,7 @@ Three cells with silver nitrate, copper sulfate and gold(III) solution are conne
 <details>
 <summary>Show solution</summary>
 
-$n(\text{e}^-) = 1000\,\text{C} / F = 10.36\,\text{mmol}$. Silver: $n = 10.36\,\text{mmol}$, $m = 1.118\,\text{g}$. Copper: $n = 5.18\,\text{mmol}$, $m = 0.329\,\text{g}$. Gold: $n = 3.45\,\text{mmol}$, $m = 0.681\,\text{g}$. The same charge deposits amounts in the ratio $1/z$, the masses are in the ratio $M/z$; $n \cdot z$ is the same in every cell. [Show in the simulation](?mode=gesetz2&lvl=adv&set=agcuau&Qs=1000)
+$n(\text{e}^-) = 1000\,\text{C} / F = 10.36\,\text{mmol}$. Silver: $n = 10.36\,\text{mmol}$, $m = 1.118\,\text{g}$. Copper: $n = 5.18\,\text{mmol}$, $m = 0.329\,\text{g}$. Gold: $n = 3.45\,\text{mmol}$, $m = 0.680\,\text{g}$. The same charge deposits amounts in the ratio $1/z$, the masses are in the ratio $M/z$; $n \cdot z$ is the same in every cell. [Show in the simulation](?mode=gesetz2&lvl=adv&set=agcuau&Qs=1000)
 
 </details>
 

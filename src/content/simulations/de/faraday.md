@@ -65,7 +65,7 @@ Schaltet man mehrere Elektrolysezellen **in Reihe**, fließt durch alle dieselbe
 | 1000 C | Silber (z = 1) | Kupfer (z = 2) | Nickel (z = 2) | Gold (z = 3) |
 | --- | --- | --- | --- | --- |
 | Stoffmenge n | 10,36 mmol | 5,18 mmol | 5,18 mmol | 3,45 mmol |
-| Masse m | 1,118 g | 0,329 g | 0,304 g | 0,681 g |
+| Masse m | 1,118 g | 0,329 g | 0,304 g | 0,680 g |
 | n · z | 10,36 mmol | 10,36 mmol | 10,36 mmol | 10,36 mmol |
 
 Das Produkt $n \cdot z$ ist überall gleich, denn es ist die Stoffmenge der Elektronen. Die Massen verhalten sich wie $M/z$ (die „Äquivalentmasse“). Gold liefert mehr Masse als Kupfer, obwohl es drei Elektronen je Atom braucht, weil ein Goldatom gut dreimal so schwer ist.
@@ -201,7 +201,7 @@ Drei Zellen mit Silbernitrat-, Kupfersulfat- und Gold(III)-Lösung sind in Reihe
 <details>
 <summary>Lösung anzeigen</summary>
 
-$n(\text{e}^-) = 1000\,\text{C} / F = 10{,}36\,\text{mmol}$. Silber: $n = 10{,}36\,\text{mmol}$, $m = 1{,}118\,\text{g}$. Kupfer: $n = 5{,}18\,\text{mmol}$, $m = 0{,}329\,\text{g}$. Gold: $n = 3{,}45\,\text{mmol}$, $m = 0{,}681\,\text{g}$. Dieselbe Ladung scheidet Stoffmengen im Verhältnis $1/z$ ab, die Massen verhalten sich wie $M/z$; $n \cdot z$ ist in allen Zellen gleich. [In der Simulation zeigen](?mode=gesetz2&lvl=adv&set=agcuau&Qs=1000)
+$n(\text{e}^-) = 1000\,\text{C} / F = 10{,}36\,\text{mmol}$. Silber: $n = 10{,}36\,\text{mmol}$, $m = 1{,}118\,\text{g}$. Kupfer: $n = 5{,}18\,\text{mmol}$, $m = 0{,}329\,\text{g}$. Gold: $n = 3{,}45\,\text{mmol}$, $m = 0{,}680\,\text{g}$. Dieselbe Ladung scheidet Stoffmengen im Verhältnis $1/z$ ab, die Massen verhalten sich wie $M/z$; $n \cdot z$ ist in allen Zellen gleich. [In der Simulation zeigen](?mode=gesetz2&lvl=adv&set=agcuau&Qs=1000)
 
 </details>
 

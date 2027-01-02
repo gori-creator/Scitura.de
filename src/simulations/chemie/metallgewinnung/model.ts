@@ -813,8 +813,8 @@ const TASKS: Task[] = [
     ],
     answer: 2,
     solution: L(
-      'Aluminiumoxid ist eines der stabilsten Oxide. Kohlenstoff schafft es erst weit über 2000 °C; deshalb nutzt man die Elektrolyse. Aluminium ist das häufigste Metall der Erdkruste.',
-      'Aluminium oxide is one of the most stable oxides. Carbon only manages it far above 2000 °C, so electrolysis is used. Aluminium is the most abundant metal in the Earth’s crust.',
+      'Aluminiumoxid ist eines der stabilsten Oxide. Kohlenstoff schafft es erst oberhalb von etwa 2000 °C; deshalb nutzt man die Elektrolyse. Aluminium ist das häufigste Metall der Erdkruste.',
+      'Aluminium oxide is one of the most stable oxides. Carbon only manages it above about 2000 °C, so electrolysis is used. Aluminium is the most abundant metal in the Earth’s crust.',
     ),
   },
   {
@@ -839,7 +839,7 @@ const TASKS: Task[] = [
     level: 1,
     text: L('Bis zu welchem Kohlenstoffgehalt (in %) spricht man von Stahl?', 'Up to what carbon content (in %) is it called steel?'),
     answer: 2,
-    tol: 0.05,
+    tol: 0.15, // auch 2,06 % und 2,1 % stehen in Schulbüchern
     unit: '%',
     solution: L('Stahl enthält höchstens etwa 2 % Kohlenstoff. Roheisen mit etwa 4 % ist spröde und lässt sich nicht schmieden.', 'Steel contains at most about 2 % carbon. Pig iron with about 4 % is brittle and cannot be forged.'),
   },

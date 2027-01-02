@@ -110,7 +110,7 @@ Al → Al³⁺ + 3 e⁻ und O₂ + 4 e⁻ → 2 O²⁻. Das kgV von 3 und 4 ist 
 
 </details>
 
-**3. Eisen und Chlor.** Wie viele Elektronen gehen insgesamt über, wenn 2 Eisenatome mit Chlor reagieren? [Aufgabe laden](?mode=ausgleich&r=fe-cl&fo=2&fr=3&_hide=1)
+**3. Eisen und Chlor.** Wie viele Elektronen gehen insgesamt über, wenn 2 Eisenatome mit Chlor reagieren? [Aufgabe laden](?mode=ausgleich&r=fe-cl&fo=1&fr=1&_hide=1)
 
 <details>
 <summary>Lösung</summary>
@@ -165,6 +165,7 @@ Zn + CuSO₄ → ZnSO₄ + Cu; als Ionengleichung Zn + Cu²⁺ → Zn²⁺ + Cu.
 - Die Abstände in der Ausgangslage sind vergrößert, damit die Schalen nebeneinander Platz haben. Die Radien der Teilchen stimmen im Verhältnis.
 - Die Elektronen **fliegen nicht einzeln** durch den Raum. Der Übergang findet statt, wenn die Teilchen zusammenstoßen; die Bahnen zeigen nur, wohin die Elektronen gehen.
 - Bei Eisen, Kupfer und Zink sind nur die abgegebenen Elektronen gezeichnet, keine vollständige Außenschale.
+- Beim Verbrennen von Natrium an der Luft entsteht in Wirklichkeit vor allem Natriumperoxid Na₂O₂. Die Simulation zeigt vereinfacht das Oxid Na₂O.
 - Schwefel ist als einzelne Atome gezeichnet, in Wirklichkeit bildet er S₈-Ringe. Für die Gleichung genügt die Formel S.
 - Im Salzversuch ist der Zeitverlauf **anschaulich**, nicht gemessen. Im Ausschnitt sind Wassermoleküle weggelassen, und die Ionen ziehen in der Ebene aneinander vorbei, die sich in Wirklichkeit räumlich ausweichen.
 

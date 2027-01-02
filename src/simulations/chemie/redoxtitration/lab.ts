@@ -345,10 +345,11 @@ function drawSide(g: CanvasRenderingContext2D, o: LabSceneOptions, side: Box): v
   } else {
     const pad = 12;
     const inner: Box = { x: r3.x + pad, y: r3.y + pad, w: r3.w - 2 * pad, h: r3.h - 2 * pad };
+    const note = o.hide ? (de ? 'Erklärung verdeckt – erst selbst überlegen.' : 'Explanation hidden – think it through yourself first.') : s.note[lang];
     if (o.sample) {
       const imgBox: Box = { x: inner.x, y: inner.y, w: inner.w * 0.42, h: inner.h };
       drawImageFit(g, o.sample, imgBox, 'contain');
-      drawLines(g, t, { x: inner.x + inner.w * 0.46, y: inner.y, w: inner.w * 0.54, h: inner.h }, [{ text: s.note[lang] }], 12.5);
-    } else drawLines(g, t, inner, [{ text: de ? 'So läuft es ab' : 'What happens', head: true }, { text: s.note[lang] }], 12.5);
+      drawLines(g, t, { x: inner.x + inner.w * 0.46, y: inner.y, w: inner.w * 0.54, h: inner.h }, [{ text: note }], 12.5);
+    } else drawLines(g, t, inner, [{ text: de ? 'So läuft es ab' : 'What happens', head: true }, { text: note }], 12.5);
   }
 }

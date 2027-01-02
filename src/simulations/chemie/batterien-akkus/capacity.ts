@@ -121,6 +121,7 @@ export function drawCapacityView(g: CanvasRenderingContext2D, o: CapacityOptions
         ? `${b.whPerKg[0]}–${b.whPerKg[1]} Wh/kg – nur etwa ${f((u ?? 0) * 100, 0)} %: Gehäuse, Ableiter, Elektrolyt und Wasser wiegen mit, nicht alles reagiert.`
         : `${b.whPerKg[0]}–${b.whPerKg[1]} Wh/kg – only about ${f((u ?? 0) * 100, 0)} %: case, collectors, electrolyte and water add mass, not everything reacts.`,
       color: t.muted,
+      hidden: o.hide,
     });
   } else {
     lines.push({

@@ -351,6 +351,19 @@ describe('Texte und Rechenwege', () => {
   });
 });
 
+describe('Aufgabenmodus', () => {
+  it('Teilgleichung, zweites Gesetz und Recycling-Anteil bleiben verdeckt', () => {
+    const inp: CalcInput = { p: product('cu'), I: 2, t: 1200, amount: 1, efficiency: 1 };
+    const calc = calcLines(pc('de'), 'amount', inp, solve('amount', inp), true, true);
+    expect(calc[0]!.text).toContain('z = ?');
+    expect(calc[0]!.text).not.toContain('e⁻');
+    const law = law2Lines(pc('de'), seriesResults(['ag', 'cu', 'au'], 1000), 1000, true, true);
+    expect(law[law.length - 1]!.hidden).toBe(true);
+    const al = techLines(pc('de', true), processByKey('al'), 4.2, 0.92, true, true);
+    expect(al.find((l) => l.label === 'Recycling')!.hidden).toBe(true);
+  });
+});
+
 describe('Zeichenhilfen', () => {
   it('Skala der Messrohre: fünf bis zehn beschriftete Striche', () => {
     for (const cap of [50, 100, 200, 300, 500, 1000]) {

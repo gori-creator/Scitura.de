@@ -86,7 +86,7 @@ Das Medium entscheidet mit über die Produkte. In alkalischer Lösung wird Perma
 5. [Natriumhydrid](?mode=regeln&sp=nah) – Welche Oxidationszahl hat Wasserstoff hier, und warum?
 6. [Methan](?mode=struktur&mol=methane&split=1) – Wem werden die Bindungselektronen zugeordnet? Tippe die Reihe darunter durch bis zum Kohlenstoffdioxid.
 7. [Ethanol](?mode=struktur&mol=ethanol&split=1) – Tippe beide C-Atome an. Warum haben sie verschiedene Oxidationszahlen?
-8. [Wasserstoffperoxid als Struktur](?mode=struktur&mol=hydrogen-peroxide&split=0) – Schalte „Elektronen zuordnen“ ein. Was passiert mit dem Paar zwischen den beiden O-Atomen?
+8. [Wasserstoffperoxid als Struktur](?mode=struktur&mol=hydrogen-peroxide&split=0) – Schalte „Bindungselektronen zuordnen“ ein. Was passiert mit dem Paar zwischen den beiden O-Atomen?
 9. [Stickstoffleiter](?mode=leiter&el=n&from=m3&to=p5) – Wie viele Elektronen gibt ein N-Atom ab, wenn aus Ammoniak Nitrat wird?
 10. [Mangan](?mode=leiter&el=mn&from=p7&to=p2) – Vergleiche die Farben der Stufen. Wähle als Ziel +IV statt +II.
 11. [Zink und Kupfer](?mode=gleichung&rx=zn-cu&st=1) – Gehe Schritt für Schritt durch. Wo ist hier Sauerstoff beteiligt?
@@ -97,9 +97,9 @@ Das Medium entscheidet mit über die Produkte. In alkalischer Lösung wird Perma
 ## Bedienung
 
 - **Ansicht:** Regeln (Formel wählen oder selbst eingeben, die Regeln laufen nacheinander ab), Struktur (Lewis-Formel mit Elektronen), Leiter (Oxidationsstufen eines Elements), Gleichung (Redoxgleichung in sieben Schritten) und Übung.
-- **Niveau „Vertieft“:** mehr Teilchen, Formalladung zum Vergleich in der Struktur, weitere Reaktionen (Disproportionierung, Komproportionierung, alkalische Lösung) und schwierigere Übungsaufgaben.
+- **Niveau „Vertieft“:** mehr Teilchen in der Leiste unter der Struktur, Formalladung zum Vergleich, Elektronenzahl je Formelumsatz in der Gleichung und schwierigere Übungsaufgaben.
 - **Regeln:** „Nächster Schritt“ deckt eine Regel nach der anderen auf; „Abspielen“ läuft alle durch. Unter „Eigene Formel“ lassen sich Formeln eintippen, Ladungen mit ^ am Ende, zum Beispiel SO4^2- oder Fe^3+.
-- **Struktur:** Ein Atom antippen zeigt seine Rechnung. Der Schalter „Elektronen zuordnen“ schiebt die Bindungselektronen zum elektronegativeren Partner. Die Leiste unten wechselt innerhalb einer Reihe (C₁, C₂, Stickstoff, Sauerstoff).
+- **Struktur:** Ein Atom antippen zeigt seine Rechnung. Der Schalter „Bindungselektronen zuordnen“ schiebt die Bindungselektronen zum elektronegativeren Partner. Die Leiste unten wechselt innerhalb einer Reihe (C₁, C₂, Stickstoff, Sauerstoff).
 - **Leiter:** Zwei Stufen antippen oder in den Menüs wählen. Ein Pfeil nach oben bedeutet Oxidation, nach unten Reduktion; daneben steht die Teilgleichung.
 - **Gleichung:** Reaktion und, wo es sie gibt, saure oder alkalische Lösung wählen. Die Schritte lassen sich antippen, mit „Nächster Schritt“ und „Schritt zurück“ durchgehen oder abspielen.
 - **Übung:** Die Oxidationszahl des markierten Elements antippen. Bei einem Fehler zeigt die Rückmeldung den Rechenweg und erkennt häufige Fehler (Vorzeichen, nicht durch die Atomzahl geteilt, Ladung vergessen).
@@ -218,7 +218,7 @@ Die Regeln ergeben für Eisen in Fe₃O₄ die Oxidationszahl +8/3. Deute dieses
 <details>
 <summary>Lösung anzeigen</summary>
 
-3x + 4 · (−2) = 0 ergibt x = +8/3. Das ist ein Mittelwert über drei Eisenatome, die verschieden geladen sind. Mit a Fe²⁺ und b Fe³⁺ gilt a + b = 3 und 2a + 3b = 8, also a = 1 und b = 2. Fe₃O₄ lässt sich als FeO · Fe₂O₃ schreiben. Gebrochene Oxidationszahlen zeigen immer an, dass ein Element in einem Teilchen auf verschiedenen Stufen vorliegt. [In der Simulation zeigen](?mode=regeln&sp=fe3o4&num=1)
+3x + 4 · (−2) = 0 ergibt x = +8/3. Das ist ein Mittelwert über drei Eisenatome, die verschieden geladen sind. Mit a Fe²⁺ und b Fe³⁺ gilt a + b = 3 und 2a + 3b = 8, also a = 1 und b = 2. Fe₃O₄ lässt sich als FeO · Fe₂O₃ schreiben. Gebrochene Oxidationszahlen sind immer Mittelwerte. Meist liegt das Element wie hier auf verschiedenen Stufen vor; im Hyperoxid-Ion O₂⁻ teilen sich dagegen zwei gleichwertige Atome eine Ladung (−1/2). [In der Simulation zeigen](?mode=regeln&sp=fe3o4&num=1)
 
 </details>
 

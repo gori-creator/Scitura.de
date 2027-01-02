@@ -252,7 +252,10 @@ function drawCurveSide(g: CanvasRenderingContext2D, o: CurveSceneOptions, side: 
   const r3: Box = { x: side.x, y: r2.y + h2 + gap, w: side.w, h: side.y + side.h - (r2.y + h2 + gap) };
 
   const head = `V = ${fmt(o.v, 2)} mL · E = ${fmt(E, 3)} V`;
-  linesCard(g, t, r1, head, nernstLines(s, o.v, { pH: o.pH, phosphoric: o.phosphoric }, lang), rc.unknown, o.narrow ? 11.5 : 12.5);
+  const nernst: CardLine[] = o.hide
+    ? [{ text: de ? 'Rechenweg verdeckt – erst selbst überlegen.' : 'Working hidden – think it through yourself first.', head: true }]
+    : nernstLines(s, o.v, { pH: o.pH, phosphoric: o.phosphoric }, lang);
+  linesCard(g, t, r1, head, nernst, rc.unknown, o.narrow ? 11.5 : 12.5);
 
   const key: CardLine[] = o.hide
     ? [{ text: de ? 'Kennpunkte verdeckt – erst die Kurve vorhersagen.' : 'Key points hidden – predict the curve first.', head: true }]
@@ -269,7 +272,7 @@ function drawCurveSide(g: CanvasRenderingContext2D, o: CurveSceneOptions, side: 
         },
         { text: de ? `2 · ÄP (${fmt(marks.double.v, 1)} mL): E = ${fmt(marks.double.E, 3)} V` : `2 · EP (${fmt(marks.double.v, 1)} mL): E = ${fmt(marks.double.E, 3)} V`, color: rc.ox },
       ];
-  if (o.adv && s.id === 'fe-mno4')
+  if (!o.hide && o.adv && s.id === 'fe-mno4')
     key.push({ text: de ? `pH = ${fmt(o.pH, 1)}: je pH-Stufe sinkt E(ÄP) um 8 · 0,059/6 V ≈ 0,079 V` : `pH = ${fmt(o.pH, 1)}: E(EP) falls by 8 · 0.059/6 V ≈ 0.079 V per pH unit`, head: true });
   linesCard(g, t, r2, de ? 'Kennpunkte' : 'Key points', key, rc.ok, o.narrow ? 11.5 : 12.5);
 
@@ -289,7 +292,7 @@ function drawCurveSide(g: CanvasRenderingContext2D, o: CurveSceneOptions, side: 
       ind.push({ text, color: o.hide ? undefined : good ? rc.ok : rc.warn });
     }
   }
-  if (s.id === 'fe-cr')
+  if (!o.hide && s.id === 'fe-cr')
     ind.push({
       text: o.phosphoric
         ? de

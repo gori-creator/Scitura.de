@@ -138,7 +138,7 @@ Roheisen enthält etwa 4 % Kohlenstoff und ist spröde. Stahl enthält höchsten
 
 <details><summary>Lösung</summary>
 
-Aluminium bindet Sauerstoff viel fester als Kohlenstoff. Koks könnte Al₂O₃ erst weit über 2000 °C reduzieren. Deshalb zerlegt man Aluminiumoxid mit Strom.
+Aluminium bindet Sauerstoff viel fester als Kohlenstoff. Koks könnte Al₂O₃ erst oberhalb von etwa 2000 °C reduzieren. Deshalb zerlegt man Aluminiumoxid mit Strom.
 
 </details>
 

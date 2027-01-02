@@ -183,12 +183,12 @@ Zinc is less noble than iron and becomes the anode; the steel becomes the cathod
 
 ### Task 7: Ferroxyl indicator (higher level)
 
-A drop of salt water with ferroxyl indicator is placed on an iron sheet. After a short time the centre is blue, the edge pink, and a brown ring forms in between. Assign anode and cathode and explain the ring. [Load task](?mode=tropfen&drop=neutral&ind=1&roles=0&_hide=1)
+A drop of salt water with ferroxyl indicator is placed on an iron sheet. After a short time the centre is blue, the edge pink, and a brown ring forms in between. Assign anode and cathode and explain the ring. [Load task](?mode=tropfen&drop=salt&ind=1&roles=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-Blue shows Fe²⁺: iron dissolves in the centre, so that is the anode. Pink shows OH⁻: oxygen is reduced at the edge, so that is the cathode. Less oxygen reaches the centre because the path through the water is longer. Fe²⁺ moves outwards, OH⁻ inwards; where they meet, Fe(OH)₂ precipitates and is oxidised to rust. [Show in the simulation](?mode=tropfen&drop=neutral&ind=1&roles=1)
+Blue shows Fe²⁺: iron dissolves in the centre, so that is the anode. Pink shows OH⁻: oxygen is reduced at the edge, so that is the cathode. Less oxygen reaches the centre because the path through the water is longer. Fe²⁺ moves outwards, OH⁻ inwards; where they meet, Fe(OH)₂ precipitates and is oxidised to rust. [Show in the simulation](?mode=tropfen&drop=salt&ind=1&roles=1)
 
 </details>
 

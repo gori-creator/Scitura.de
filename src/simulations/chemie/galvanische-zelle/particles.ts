@@ -66,6 +66,8 @@ export interface ParticleViewOptions extends Box {
   /** Hinweistext, warum nichts fließt (oder null). */
   stopReason: string | null;
   showCounters: boolean;
+  /** Rollen an den Zellen beschriften (Anode/Kathode). */
+  showRoles: boolean;
 }
 
 /** Zeitabstand zweier Ereignisse und Dauer eines Ereignisses (s). */
@@ -344,8 +346,10 @@ export function drawParticleView(g: CanvasRenderingContext2D, o: ParticleViewOpt
       subText(g, de ? 'Elektronen' : 'electrons', midA, wireY - 28, { size: 11, family: t.font, weight: 700, color: rc.electron, halo: t.bg, haloWidth: 3 });
     }
     // Rollen
-    pill(g, t, de ? 'Anode (−): Oxidation' : 'Anode (−): oxidation', bA.x + bA.w / 2, bA.y + bA.h - 12, rc.ox, 11);
-    pill(g, t, de ? 'Kathode (+): Reduktion' : 'Cathode (+): reduction', bC.x + bC.w / 2, bC.y + bC.h - 12, rc.red, 11);
+    if (o.showRoles) {
+      pill(g, t, de ? 'Anode (−): Oxidation' : 'Anode (−): oxidation', bA.x + bA.w / 2, bA.y + bA.h - 12, rc.ox, 11);
+      pill(g, t, de ? 'Kathode (+): Reduktion' : 'Cathode (+): reduction', bC.x + bC.w / 2, bC.y + bC.h - 12, rc.red, 11);
+    }
   }
 
   if (noteH) {

@@ -17,6 +17,8 @@ export interface ReactionCardOptions {
   part: PartId | null;
   /** Nur die beiden Elektrodenreaktionen (wenig Platz). */
   compact?: boolean;
+  /** Aufgabenmodus: Gleichungen und Erklärungen verdecken. */
+  hideEq?: boolean;
 }
 
 /** Elektrodenreaktionen der Zelle in der gewählten Richtung. */
@@ -35,16 +37,18 @@ export function drawReactionCard(g: CanvasRenderingContext2D, t: Theme, r: Box, 
     const poleName = pole === 'minus' ? (de ? 'Minuspol' : 'Negative pole') : de ? 'Pluspol' : 'Positive pole';
     const roleName = role.role === 'anode' ? (de ? 'Anode, Oxidation' : 'anode, oxidation') : de ? 'Kathode, Reduktion' : 'cathode, reduction';
     const label = o.hideRoles ? `${poleName}: ?` : `${poleName} (${roleName})`;
-    lines.push({ label, text: pole === 'minus' ? rx.minus : rx.plus, color: o.hideRoles ? t.text : role.process === 'ox' ? rc.ox : rc.red, bold: true });
+    lines.push({ label, text: pole === 'minus' ? rx.minus : rx.plus, color: o.hideRoles ? t.text : role.process === 'ox' ? rc.ox : rc.red, bold: true, hidden: o.hideEq });
     if (o.ox) lines.push({ text: `${de ? 'Oxidationszahl' : 'Oxidation number'} ${oxText(OX_CHANGES[o.id][pole], o.dir)}`, color: t.muted, hidden: o.hideRoles });
   }
   if (o.compact) {
     linesCard(g, t, r, `${SHORT_NAME[o.id][o.lang]} · ${de ? 'Laden' : 'charging'}`, lines, rc.red);
     return;
   }
-  lines.push({ label: de ? 'Gesamtreaktion' : 'Overall reaction', text: rx.overall, bold: true });
-  lines.push({ label: de ? 'Im Elektrolyten' : 'In the electrolyte', text: ionMoveNote(o.id, o.dir)[o.lang], color: t.muted });
-  if (o.dir === 'charge' && !b.rechargeable) {
+  lines.push({ label: de ? 'Gesamtreaktion' : 'Overall reaction', text: rx.overall, bold: true, hidden: o.hideEq });
+  lines.push({ label: de ? 'Im Elektrolyten' : 'In the electrolyte', text: ionMoveNote(o.id, o.dir)[o.lang], color: t.muted, hidden: o.hideEq });
+  if (o.hideEq) {
+    // Aufgabenmodus: Die Begründung ist Teil der Aufgabe.
+  } else if (o.dir === 'charge' && !b.rechargeable) {
     lines.push({
       text: de
         ? 'Primärzelle: Die Rückreaktion läuft nicht sauber ab (Zink scheidet sich als Bäumchen ab, Gas entsteht) – nicht laden!'

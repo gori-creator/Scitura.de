@@ -405,6 +405,14 @@ describe('Übungsaufgaben', () => {
     expect(checkTask(makeTask(1), '3')).toBe(false);
   });
 
+  it('Grenze Roheisen/Stahl: auch 2,06 % zählt, 3 % nicht', () => {
+    const t = makeTask(5);
+    expect(t.text.de).toContain('Stahl');
+    expect(checkTask(t, '2')).toBe(true);
+    expect(checkTask(t, '2,06')).toBe(true);
+    expect(checkTask(t, '3')).toBe(false);
+  });
+
   it('Vorhersage Zinkoxid passt zum Modell', () => {
     const all = Array.from({ length: TASK_COUNT }, (_, i) => makeTask(i + 1));
     const zn = all.find((t) => t.text.de.includes('Zinkoxid'))!;

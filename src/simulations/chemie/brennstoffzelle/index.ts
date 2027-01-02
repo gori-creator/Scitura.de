@@ -483,6 +483,7 @@ export default defineSimulation({
         states: isAdv(p),
         part: part ? { name: part.name[lang], text: part.text[lang] } : null,
         gasOff: !p.gas,
+        hideEq: ctx.isHiddenByTask('eq'),
       });
       const lb: Box = { x: panel.x, y: panel.y + panel.h - legendH, w: panel.w, h: legendH };
       card(g, t, lb);
@@ -551,7 +552,7 @@ export default defineSimulation({
       lines.push({ text: `j = ${fixed(op.j, 2)} A/cm²${hide ? '' : ` · U = ${fixed(op.U, 3)} V`}`, bold: true });
       if (!ctx.isHidden('P')) lines.push({ text: `P = U · j = ${fixed(op.P, 3)} W/cm²`, color: t.series[2] });
       lines.push({ text: de ? 'Wirkungsgrad' : 'Efficiency', head: true });
-      lines.push({ text: effHidden ? 'η = U / 1,48 V' : `η = U / ${fixed(thermoneutralVoltage(id), 2)} V = ${fmt(op.etaHHV * 100, 0)} %`, color: effHidden ? undefined : rc.power });
+      lines.push({ text: effHidden ? `η = U / ${fixed(thermoneutralVoltage(id), 2)} V` : `η = U / ${fixed(thermoneutralVoltage(id), 2)} V = ${fmt(op.etaHHV * 100, 0)} %`, color: effHidden ? undefined : rc.power });
       if (!ctx.isHidden('heat')) lines.push({ text: `${de ? 'Wärme' : 'heat'}: (${fixed(thermoneutralVoltage(id), 2)} V − U) · j = ${fixed(op.heat, 3)} W/cm²`, color: rc.heat });
       lines.push({
         text: de
@@ -609,7 +610,7 @@ export default defineSimulation({
           [
             { text: hideE ? 'E = −ΔG / (z · F)' : `E = −ΔG / (z · F) = ${fixed(reversibleVoltage(id, { temperature: T(), air: false, waterGas: eb.waterGas }), 3)} V` },
             { text: hideE ? 'η_max = ΔG / ΔH' : `η_max = ${fmt(eb.etaMax * 100, 1)} % · Carnot ${fmt(Math.max(0, 1 - 298.15 / (T() + 273.15)) * 100, 1)} %` },
-            { text: de ? `Gleich groß bei etwa ${fmt(cross, 0)} °C.` : `Equal at about ${fmt(cross, 0)} °C.`, color: t.muted },
+            ...(hideE ? [] : [{ text: de ? `Gleich groß bei etwa ${fmt(cross, 0)} °C.` : `Equal at about ${fmt(cross, 0)} °C.`, color: t.muted }]),
           ],
           rc.power,
         );
@@ -644,7 +645,7 @@ export default defineSimulation({
         g.fillRect(barX, y + 14, barW, 14);
         g.fillStyle = withAlpha(row.color, 0.8);
         g.fillRect(barX, y + 14, barW * Math.max(0, Math.min(1, row.v)), 14);
-        if (i > 0 || !ctx.isHidden('eta'))
+        if (i > 1 || !ctx.isHidden('eta'))
           subText(g, `${fmt(row.v * 100, 0)} %`, barX + barW * Math.min(1, row.v) + 6, y + 21, { size: 12, family: t.font, weight: 700, color: t.text, align: 'left', halo: t.bg, haloWidth: 3 });
       });
       if (img) {
@@ -715,7 +716,7 @@ export default defineSimulation({
       const eBox: Box = narrow ? { x: 10, y, w: W - 20, h: eh } : { x: 10, y, w: W * 0.4 - 14, h };
       const rBox: Box = narrow ? { x: 10, y: y + eh + 8, w: W - 20, h: h - eh - 8 } : { x: W * 0.4 + 4, y, w: W * 0.6 - 14, h };
       drawCycleEnergy(g, t, eBox, cycle, lang, fmt, ctx.isHidden('eta'));
-      drawReactionCard(g, t, rBox, { id: 'pem', lang, electrolysis: p.ph === 'store', roles: !hideRoles(), ox: false, states: isAdv(p) });
+      drawReactionCard(g, t, rBox, { id: 'pem', lang, electrolysis: p.ph === 'store', roles: !hideRoles(), ox: false, states: isAdv(p), hideEq: ctx.isHiddenByTask('eq') });
     }
 
     function benchBackground(g: CanvasRenderingContext2D, W: number, H: number) {

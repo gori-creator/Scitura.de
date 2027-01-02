@@ -1145,7 +1145,7 @@ export function makeTask(n: number): RedoxTask {
         text: L(`${tot}: Welcher Stoff ist das Oxidationsmittel?`, `${tot}: which substance is the oxidising agent?`),
         ...s,
         solution: L(
-          `${rx.nonmetalName.de}: Es nimmt Elektronen auf (Elektronenakzeptor) und oxidiert damit das ${rx.metalName.de}. Dabei wird es selbst reduziert. ${rx.metalName.de} ist das Reduktionsmittel.`,
+          `${rx.nonmetalName.de}: ${rx.nonmetal === 'Cl' ? 'Es' : 'Er'} nimmt Elektronen auf (Elektronenakzeptor) und oxidiert damit das ${rx.metalName.de}. Dabei wird ${rx.nonmetal === 'Cl' ? 'es' : 'er'} selbst reduziert. ${rx.metalName.de} ist das Reduktionsmittel.`,
           `${rx.nonmetalName.en}: it takes up electrons (electron acceptor) and so oxidises the ${rx.metalName.en}. In doing so it is itself reduced. ${rx.metalName.en} is the reducing agent.`,
         ),
         equations: [totalEq(rx)],
@@ -1238,8 +1238,8 @@ export function makeTask(n: number): RedoxTask {
         text: L(`Wie viele Elektronen werden bei ${tot} insgesamt übertragen?`, `How many electrons are transferred in total in ${tot}?`),
         answer: f.n,
         solution: L(
-          `${f.n}: ${f.fo} ${rx.metalName.de}atom${f.fo > 1 ? 'e' : ''} geben je ${rx.a} ab (${f.fo} · ${rx.a} = ${f.n}), ${f.fr * rx.k} ${rx.nonmetalName.de}atom${f.fr * rx.k > 1 ? 'e' : ''} nehmen je ${rx.b} auf (${f.fr * rx.k} · ${rx.b} = ${f.n}).`,
-          `${f.n}: ${f.fo} ${rx.metalName.en} atom${f.fo > 1 ? 's' : ''} give off ${rx.a} each (${f.fo} · ${rx.a} = ${f.n}), ${f.fr * rx.k} ${rx.nonmetalName.en} atom${f.fr * rx.k > 1 ? 's' : ''} take up ${rx.b} each (${f.fr * rx.k} · ${rx.b} = ${f.n}).`,
+          `${f.n}: ${f.fo} ${rx.metalName.de}atom${f.fo > 1 ? 'e geben je' : ' gibt'} ${rx.a} ab (${f.fo} · ${rx.a} = ${f.n}), ${f.fr * rx.k} ${rx.nonmetalName.de}atom${f.fr * rx.k > 1 ? 'e nehmen je' : ' nimmt'} ${rx.b} auf (${f.fr * rx.k} · ${rx.b} = ${f.n}).`,
+          `${f.n}: ${f.fo} ${rx.metalName.en} atom${f.fo > 1 ? `s give off ${rx.a} each` : ` gives off ${rx.a}`} (${f.fo} · ${rx.a} = ${f.n}), ${f.fr * rx.k} ${rx.nonmetalName.en} atom${f.fr * rx.k > 1 ? `s take up ${rx.b} each` : ` takes up ${rx.b}`} (${f.fr * rx.k} · ${rx.b} = ${f.n}).`,
         ),
         equations: [totalEq(rx), halfOx(rx, f.fo), halfRed(rx, f.fr)],
         show: { type: 'scene', id: rx.id as ReactionId },

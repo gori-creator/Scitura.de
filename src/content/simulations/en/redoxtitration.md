@@ -172,7 +172,7 @@ Every iodine molecule added is at once reduced to colourless iodide by ascorbic 
 
 ### Task 7: Potential at the equivalence point (higher level)
 
-Calculate the potential at the equivalence point for iron with cerium(IV) (E° = 1.44 V) and with permanganate (E° = 1.51 V) at pH 0. How does the value change for permanganate when the pH rises to 1? [Load task](?mode=kurve&lvl=adv&ks=fe-mno4&v=20&num=0)
+Calculate the potential at the equivalence point for iron with cerium(IV) (E° = 1.44 V) and with permanganate (E° = 1.51 V) at pH 0. How does the value change for permanganate when the pH rises to 1? [Load task](?mode=kurve&lvl=adv&ks=fe-mno4&v=10&num=0)
 
 <details>
 <summary>Show solution</summary>
