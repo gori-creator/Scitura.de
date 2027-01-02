@@ -275,7 +275,7 @@ export function drawLake(v: PanelView, r: Rect, month: number, wind: number, z: 
         g.stroke();
       }
     const s = Math.min(q.w * 0.4, 210);
-    const fy = Y(v.hide ? 7 : clampTo(full ? 11 : Math.max(3, m * 0.7), 4, 13));
+    const fy = Y(v.hide ? 7 : frozen ? 14 : clampTo(full ? 11 : Math.max(3, m * 0.7), 4, 13));
     centred(v, 'hecht', { x: mid - s * 0.62 + Math.sin(t * 0.4) * q.w * 0.08, y: fy - s * 0.25, w: s, h: s * 0.5 });
   });
   for (const d of [0, 10, 20]) label(v, `${d} m`, q.x + 8, Y(d) + (d === 0 ? 14 : -7), { size: 12.5, weight: 650, color: '#ffffff' });
@@ -594,7 +594,7 @@ export function drawRiver(v: PanelView, r: Rect, load: number, x: number, far: n
     g.moveTo(ax.left, ax.Y(n));
     g.lineTo(ax.right, ax.Y(n));
     g.stroke();
-    label(v, k, ax.right - 4, ax.Y(n) - 8, { size: 12, align: 'right', color: v.th.muted });
+    label(v, k, ax.right - 4 - (!f.narrow && n === NEED.karpfen ? 150 : 0), ax.Y(n) - 8, { size: 12, align: 'right', color: v.th.muted }); // am PC versetzt: Die Linien liegen dicht
   }
   g.setLineDash([]);
   if (!v.hide) {
