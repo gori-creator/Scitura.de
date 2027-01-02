@@ -179,7 +179,7 @@ export default defineSimulation({
 
     /* ---------------- Antippen ---------------- */
     function tap(id: string): void {
-      if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
+      if (id.startsWith('opt') && qVerdict !== 'ok') ctx.set({ qa: id.slice(3) }); // Nach der richtigen Antwort bleibt die Auswahl stehen
       else if (id.startsWith('w')) {
         const [sentenceNo, at] = id.slice(1).split('-').map(Number);
         const d = countData(ctx.lang, countState());

@@ -287,7 +287,7 @@ Schreibt jedes Tier mit seinen Merkmalen auf eine Karte. Legt alle Karten auf ei
 | Vorstellung | Richtig ist | Widerlegt in |
 |---|---|---|
 | „Jemand hat die Regeln eingetippt.“ | Sie entstehen aus den Beispielen. | [Lernen ohne Vögel](?mode=lernen&oh=1&st=99) |
-| „Null Trainingsfehler heißt perfekt.“ | Erst der Test zeigt, was Neues bringt. | [Tiefe 4](?mode=tiefe&td=4&pk=test) |
+| „Null Trainingsfehler heißt perfekt.“ | Erst der Test zeigt, was bei neuen Beispielen passiert. | [Tiefe 4](?mode=tiefe&td=4&pk=test) |
 | „Mehr Fragen sind immer besser.“ | Tiefe 2 schlägt Tiefe 6 im Test. | [Tiefe 6](?mode=tiefe&td=6&pk=beide) |
 | „Der Baum weiß, was ein Fisch ist.“ | Er prüft nur Merkmale. | [Guppy](?mode=testen&st=13) |
 | „Er kann jede Klasse erkennen.“ | Was beim Lernen fehlt, sagt er nie voraus. | [Ohne Vögel](?mode=testen&oh=1&st=99) |

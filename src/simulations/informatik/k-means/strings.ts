@@ -217,7 +217,7 @@ export const STRINGS = {
     aStart: 'Start {n}',
     aError: 'Error {e}',
     aAria: 'Show start {n}, error sum {e}',
-    aDetail: 'Start {n} large: dashed the beginning',
+    aDetail: 'Start {n} enlarged, start positions dashed',
     aRounds: 'Finished in round {r}.',
     aSame: 'All {n} starts lead to the same grouping here. That is not guaranteed.',
     aDifferent: '{n} starts, {m} different groupings: error sum from {a} to {b}. One takes the smallest.',

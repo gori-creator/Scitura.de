@@ -83,7 +83,7 @@ k-Means teilt die Fläche mit **geraden Grenzen** um die Zentren auf. Es passt g
 - **lange Streifen** nebeneinander,
 - Gruppen von **sehr verschiedener Größe**,
 - **Ausreißer**, weil große Abstände quadriert zählen,
-- Merkmale mit **verschiedenen Einheiten**: Bei Gramm (100 bis 200) und Süße-Punkten (0 bis 10) bestimmt fast nur das Gewicht die Gruppen. Rechnet man jede Achse auf 0 bis 1 um, zählen beide gleich viel.
+- Merkmale mit **verschiedenen Einheiten**: Bei Gramm (100 bis 200) und Süße-Punkten (0 bis 10) bestimmt fast nur die Masse die Gruppen. Rechnet man jede Achse auf 0 bis 1 um, zählen beide gleich viel.
 
 Und: k-Means liefert **immer** k Gruppen, auch bei reinem Zufall.
 
@@ -202,7 +202,7 @@ Zum Beispiel: Mauern und Wege (es rechnet mit Luftlinie), wie viele Menschen wel
 
 </details>
 
-## Unplugged: Menschenfrei sortieren
+## Unplugged: Sortieren auf Papier
 
 Legt Plättchen oder Knöpfe auf ein kariertes Blatt und drei Münzen als Zentren dazu. Eine Gruppe ordnet zu (mit einem Faden messen), eine zweite verschiebt die Münzen in die Mitte (nach Augenmaß oder mit den Mittelwerten). Sortiert werden Dinge, **keine Personen**.
 

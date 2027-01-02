@@ -196,8 +196,10 @@ export default defineSimulation({
     function tap(id: string): void {
       const m = mode();
       const key = PICK[m];
-      if (m === 'ueben') ctx.set({ qa: id.slice(3) });
-      else if (m === 'crawler') ctx.set({ cs: Number(id.slice(1)), ck: 0 });
+      if (m === 'ueben') {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
+      } else if (m === 'crawler') ctx.set({ cs: Number(id.slice(1)), ck: 0 });
       else if (key) ctx.set({ [key]: Number(id.slice(1)) });
       if (m !== 'ueben') ctx.announce(message());
       refresh();
