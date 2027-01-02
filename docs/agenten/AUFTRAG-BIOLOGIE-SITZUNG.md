@@ -123,7 +123,7 @@ Fertig gebaut: Nummern mit ✓.
 | 46 ✓ abgenommen | `ohr` | Ohr und Hören | 5–10 | 5 | Weg des Schalls bis zur Hörschnecke, Tonhöhe und Ort auf der Basilarmembran, Lautstärke und Hörschutz, Gleichgewicht (Schallwellen stehen in `schall`) | hoergeraet, kopfhoerer, stimmgabel, kirchenglocke |
 | 47 ✓ abgenommen | `sinne` | Sinne und Wahrnehmung | 5–9 | 5 | Reiz, Sinneszelle, Wahrnehmung; Warm-kalt-Versuch, Tastpunkte, Täuschungen, Sinne der Tiere | fledermaus, hai, waldkauz, zitrone, eiswuerfel, feder |
 | 48 ✓ abgenommen | `bakterien-viren` | Bakterien und Viren | 7–10 | 5 | Bau im Vergleich, Vermehrung als Kurve, Virus in der Wirtszelle, Antibiotika und Resistenz, Ausbreitung (Abwehr steht in `immunsystem`) | petrischale-kolonien, virusmodell, tabletten |
-| 49 | `krebs` | Krebs: wenn die Zellteilung entgleist | 10–13 | 5 | Kontrollpunkte im Zellzyklus, Onkogene und Tumorsuppressorgene, Mutationen sammeln sich an, Wirkung von Therapien | sonnencreme |
+| 49 ✓ abgenommen | `krebs` | Krebs: wenn die Zellteilung entgleist | 10–13 | 5 | Kontrollpunkte im Zellzyklus, Onkogene und Tumorsuppressorgene, Mutationen sammeln sich an, Wirkung von Therapien | sonnencreme |
 
 ### Welle 5
 
