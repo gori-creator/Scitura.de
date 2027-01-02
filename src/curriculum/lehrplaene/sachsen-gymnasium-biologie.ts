@@ -138,6 +138,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.1",
               title: L("Regenwurm, Parasiten und Vielfalt", "Earthworm, parasites and diversity"),
               summary: L("Überblick über Tiergruppen, Angepasstheit des Regenwurms und Gesundheitsrisiken durch Parasiten.", "Overview of animal groups, adaptations of the earthworm and health risks from parasites."),
+              simulations: ["wirbellose"],
             },
             {
               code: "LB2.2",
@@ -150,7 +151,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB3",
           title: L("LB 3: Systematisierung", "Area 3: systematic review"),
           summary: L("Wirbellose und Wirbeltiere nach Skelett, Atmungsorganen und Fortpflanzung vergleichen.", "Comparing invertebrates and vertebrates by skeleton, respiratory organs and reproduction."),
-          simulations: ["bestimmen", "wirbeltiere"],
+          simulations: ["bestimmen", "wirbeltiere", "wirbellose"],
         },
         {
           code: "LB4",
@@ -180,6 +181,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "WB",
           title: L("Wahlbereiche: Spinnen, Weichtiere, Heilpflanzen, Pfütze", "Electives: spiders, molluscs, medicinal plants, puddle life"),
           summary: L("Wahlthemen zu weiteren Tiergruppen, Heilpflanzen und Mikroskopieren von Gewässerproben.", "Options on further animal groups, medicinal plants and microscopy of water samples."),
+          simulations: ["wirbellose"],
         },
       ],
     },
