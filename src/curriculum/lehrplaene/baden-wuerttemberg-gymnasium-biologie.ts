@@ -231,7 +231,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.3.1.1",
               title: L("Belege für Verwandtschaft", "Evidence for common descent"),
               summary: L("Homologie, rudimentäre Organe, Fossilien und Mosaikformen; Angepasstheiten stammesgeschichtlich erklären.", "Homology, vestigial organs, fossils and transitional forms; explaining adaptations through evolutionary history."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "fossilien"],
             },
             {
               code: "3.3.1.2",
