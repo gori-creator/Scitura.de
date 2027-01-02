@@ -116,7 +116,7 @@ Fertig gebaut: Nummern mit ✓.
 |---|---|---|---|---|---|---|
 | 40 ✓ abgenommen | `insekten` | Insekten | 5–9 | 8 | Körperbau an der Biene, vollständige und unvollständige Verwandlung, Mundwerkzeuge, Atmung durch Tracheen, Bienenstaat | honigbiene, heuschrecke, schmetterling, raupe, marienkaefer, kaefer-eier, kaefer-larve |
 | 41 ✓ abgenommen | `humangenetik` | Stammbäume beim Menschen | 9–13 | 7 | Stammbaum lesen, Erbgang durch Ausschluss finden, Wahrscheinlichkeit für Kinder, Chromosomenbild; sachlich und ohne Wertung | blutroehrchen |
-| 42 | `mutation` | Mutationen und ihre Folgen | 9–13 | 6 | Gen-, Chromosomen- und Genommutation, Reparatur, Mutation und Modifikation unterscheiden (Basentausch im Gen steht in `proteinbiosynthese`) | erythrozyt-rund, erythrozyt-sichel, sonnencreme |
+| 42 ✓ abgenommen | `mutation` | Mutationen und ihre Folgen | 9–13 | 6 | Gen-, Chromosomen- und Genommutation, Reparatur, Mutation und Modifikation unterscheiden (Basentausch im Gen steht in `proteinbiosynthese`) | erythrozyt-rund, erythrozyt-sichel, sonnencreme |
 | 43 | `fotosynthese-reaktionen` | Die Reaktionen der Fotosynthese | 9–13 | 6 | Chloroplast, Lichtreaktionen und Calvin-Zyklus mit Bilanz, Blattfarbstoffe und Spektrum, C4-Pflanzen als Vertiefung | blatt |
 | 44 | `epigenetik` | Epigenetik: Gene an und aus | 11–13 | 6 | Methylierung, Histone, Transkriptionsfaktoren, X-Inaktivierung; was gesichert ist und was nicht | honigbiene |
 | 45 | `ernaehrung` | Ernährung und Energiebedarf | 5–10 | 6 | Mahlzeit zusammenstellen, Nährstoffe und Energie ablesen, Bedarf bei Ruhe und Sport; keine Diät- oder Gewichtsratschläge (Nachweise stehen in `naehrstoffe`) | apfel, banane, kaese, nuesse, lachs, joghurt, spiegelei, nudeln, kartoffel, cola |
