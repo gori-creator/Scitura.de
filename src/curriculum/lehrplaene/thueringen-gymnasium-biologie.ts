@@ -130,6 +130,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.1.2",
               title: L("Insekten", "Insects"),
               summary: L("Bau, Atmung, Nervensystem, Ernährung, Metamorphose, Ordnungen und Insektenstaaten.", "Structure, breathing, nervous system, feeding, metamorphosis, orders and insect societies."),
+              simulations: ["insekten"],
             },
           ],
         },
