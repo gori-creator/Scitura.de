@@ -223,7 +223,7 @@ export const C_NAMES: Record<CultureId, BiText> = {
   stein: L('erste Steinwerkzeuge', 'first stone tools'),
   faustkeil: L('Faustkeil', 'hand axe'),
   feuer: L('Feuer regelmäßig genutzt', 'fire in regular use'),
-  speer: L('Holzspeere', 'wooden spears'),
+  speer: L('Speere (Schöningen)', 'spears (Schöningen)'),
   kunst: L('Höhlenbilder mit Tieren', 'cave paintings of animals'),
   acker: L('Ackerbau', 'farming'),
   schrift: L('Schrift', 'writing'),
