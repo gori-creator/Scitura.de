@@ -25,6 +25,7 @@ export const brandenburgGymnasiumBiologie: StateCurriculum = {
           code: "3.1",
           title: L("Von den Sinnen zum Messen", "From the senses to measuring"),
           summary: L("Sinnesorgane nehmen Reize auf, aus denen eine Wahrnehmung entsteht; Sinne sind auf bestimmte Reize spezialisiert und haben Grenzen.", "Sense organs take in stimuli that lead to perception; each sense is specialised for certain stimuli and has limits."),
+          simulations: ["sinne"],
         },
         {
           code: "3.2",

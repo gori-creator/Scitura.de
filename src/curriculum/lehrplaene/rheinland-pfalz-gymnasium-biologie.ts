@@ -25,6 +25,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF1",
           title: L("Themenfeld 1: Von den Sinnen zum Messen (biologischer Anteil)", "Topic field 1: from senses to measuring (biological part)"),
           summary: L("Sinnesorgane und ihre Grenzen, Wahrnehmung im Gehirn und Gesunderhaltung der Sinne.", "Sense organs and their limits, perception in the brain and keeping the senses healthy."),
+          simulations: ["sinne"],
         },
         {
           code: "TF2",
