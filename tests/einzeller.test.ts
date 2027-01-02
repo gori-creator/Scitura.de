@@ -40,6 +40,8 @@ describe('einzeller: Modelle', () => {
     const t = readFileSync('src/content/simulations/de/einzeller.md', 'utf8');
     const cells = COLONIES.map((k) => [...new Set(COLONY[k].cells)].join(' bis '));
     expect(t).toContain(`| **Zellen** | ${cells.join(' | ')} |`);
+    const en = readFileSync('src/content/simulations/en/einzeller.md', 'utf8');
+    expect(en).toContain(`| **Cells** | ${cells.map((c) => c.replace('bis', 'to')).join(' | ')} |`);
     expect(t).toContain(`| **Arten von Zellen** | ${COLONIES.map((k) => COLONY[k].types).join(' | ')} |`);
   });
   it('Würfel: 6/k für eine Zelle, geteilt immer 6', () => {
