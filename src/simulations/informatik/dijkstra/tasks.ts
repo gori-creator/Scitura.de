@@ -234,8 +234,8 @@ const kindInterim: Maker = (rand, _round, seed) => {
     const n = t.order.length;
     return {
       question: txt(
-        `Dijkstra ab A: ${n} Knoten sind fertig (${names(t.order)}), ihre Nachbarn geprüft. Welcher Abstand steht jetzt bei ${letter(k)}?`,
-        `Dijkstra from A: ${n} nodes are done (${names(t.order)}) and their neighbours checked. Which distance does ${letter(k)} have now?`,
+        `Dijkstra ab A: ${n === 1 ? '1 Knoten ist' : `${n} Knoten sind`} fertig (${names(t.order)}), ${n === 1 ? 'seine' : 'ihre'} Nachbarn geprüft. Welcher Abstand steht jetzt bei ${letter(k)}?`,
+        `Dijkstra from A: ${n === 1 ? '1 node is' : `${n} nodes are`} done (${names(t.order)}) and ${n === 1 ? 'its' : 'their'} neighbours checked. Which distance does ${letter(k)} have now?`,
       ),
       graph: g,
       answer: t.dist[k]!,

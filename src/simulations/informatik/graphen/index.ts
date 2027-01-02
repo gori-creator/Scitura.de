@@ -337,7 +337,10 @@ export default defineSimulation({
       else if (m === 'suche') tapSearch(id);
       else if (m === 'spannbaum') tapTree(id);
       else if (m === 'wege') tapTour(id);
-      else if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
+      else if (id.startsWith('opt')) {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
+      }
       if (m !== 'ueben') ctx.announce(message());
       refresh();
     }

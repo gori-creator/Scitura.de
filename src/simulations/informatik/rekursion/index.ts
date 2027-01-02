@@ -337,7 +337,10 @@ export default defineSimulation({
         if (qVerdict !== 'ok') qVerdict = null;
         ctx.set({ qa: fixCode(parts) });
         ctx.announce(tr('fChange', { n: tr(`fSlot${i}`), a: SLOTS[i]![parts[i]]! }));
-      } else if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
+      } else if (id.startsWith('opt')) {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
+      }
       if (mode() !== 'ueben') ctx.announce(message());
       refresh();
     }
