@@ -17,7 +17,7 @@ export const PRESETS = [
   { id: 'schnell', label: L('Oberes Gatter ist schneller', 'Upper gate is faster'), values: verb('beide', 'oben') },
   { id: 'nacheinander', label: L('S zuerst loslassen', 'Release S first'), values: verb('s', 'gleich') },
   { id: 'latchff', label: L('Latch gegen Flipflop', 'Latch versus flip-flop'), values: clock('d', '0110101101001100', '0000000000000000') },
-  { id: 'taktrs', label: L('Getaktetes RS-Flipflop', 'Clocked RS flip-flop'), values: clock('rs', '0110000000110000', '0000011000110000') },
+  { id: 'taktrs', label: L('Getaktetes RS-Flipflop', 'Clocked SR flip-flop'), values: clock('rs', '0110000000110000', '0000011000110000') },
   { id: 'laden', label: L('Register parallel laden', 'Parallel load into a register'), values: reg('4', 'laden', 11, 0) },
   { id: 'schieben', label: L('Schieberegister', 'Shift register'), values: reg('4', 'schieben', 0, 5) },
   { id: 'byte', label: L('8 Flipflops: 256 Werte', '8 flip-flops: 256 values'), values: reg('8', 'laden', 200, 200) },

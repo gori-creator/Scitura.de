@@ -159,7 +159,7 @@ export function makeTask(n: number): QuizTask {
             `100 g of water are saturated with alum at ${x(t1)} °C (${x(s1, 1)} g dissolved). The solution cools to ${x(t2)} °C, where only ${x(s2, 1)} g dissolve. How many g of alum crystallise?`,
         ),
         ans,
-        0.15,
+        0.1,
         'g',
         T((x) => `${x(s1, 1)} g − ${x(s2, 1)} g = ${x(ans, 1)} g.`, (x) => `${x(s1, 1)} g − ${x(s2, 1)} g = ${x(ans, 1)} g.`),
       );
@@ -185,7 +185,7 @@ export function makeTask(n: number): QuizTask {
       const ans = 100 - w;
       return numeric(
         T(
-          (x) => `In 100 g Wasser sind ${x(m)} g Kochsalz gelöst. Bei 20 °C hält 100 g Wasser höchstens ${SALT_20} g Kochsalz. Wie viel g Wasser müssen verdunsten, bis die ersten Kristalle entstehen?`,
+          (x) => `In 100 g Wasser sind ${x(m)} g Kochsalz gelöst. Bei 20 °C halten 100 g Wasser höchstens ${SALT_20} g Kochsalz. Wie viel g Wasser müssen verdunsten, bis die ersten Kristalle entstehen?`,
           (x) => `${x(m)} g of table salt are dissolved in 100 g of water. At 20 °C, 100 g of water hold at most ${SALT_20} g of salt. How many g of water must evaporate before the first crystals form?`,
         ),
         ans,

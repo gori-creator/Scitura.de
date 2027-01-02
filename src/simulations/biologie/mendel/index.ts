@@ -112,7 +112,7 @@ export default defineSimulation({
       : v.mode === 'zufall'
         ? L('Vergleiche 4, 40 und 2000 Nachkommen. „Neu ziehen“ zeigt, wie stark das Ergebnis schwankt.', 'Compare 4, 40 and 2000 offspring. “Draw again” shows how much the result varies.')
         : v.mode === 'inter'
-          ? L('Fülle das Schema: Was sieht ein mischerbiger Nachkomme aus?', 'Fill the square: what does a heterozygous offspring look like?')
+          ? L('Fülle das Schema: Wie sieht ein mischerbiger Nachkomme aus?', 'Fill the square: what does a heterozygous offspring look like?')
           : v.mode === 'rueck'
             ? L('Ziehe Nachkommen und entscheide: Ist die unbekannte Pflanze AA oder Aa?', 'Draw offspring and decide: is the unknown plant AA or Aa?')
             : v.mode === 'di'

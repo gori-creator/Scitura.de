@@ -333,12 +333,12 @@ export function makeTask(n: number): StateTask {
         choices,
         solution: info.absorbs
           ? L(
-              `(1) zugeführt: Beim ${info.name.de} müssen sich die Teilchen voneinander lösen und schneller bewegen. Dafür braucht man Energie.`,
-              `(1) supplied: when ${info.name.en.toLowerCase()}, the particles have to move apart and move faster. That needs energy.`,
+              `(1) zugeführt: Beim ${info.name.de} müssen sich die Teilchen voneinander lösen. Dafür braucht man Energie.`,
+              `(1) supplied: when ${info.name.en.toLowerCase()}, the particles have to break away from each other. That needs energy.`,
             )
           : L(
-              `(2) abgegeben: Beim ${info.name.de} rücken die Teilchen zusammen und werden langsamer. Dabei wird Energie an die Umgebung abgegeben.`,
-              `(2) released: when ${info.name.en.toLowerCase()}, the particles move closer together and slow down. Energy is released to the surroundings.`,
+              `(2) abgegeben: Beim ${info.name.de} rücken die Teilchen zusammen und halten sich gegenseitig fest. Dabei wird Energie an die Umgebung abgegeben.`,
+              `(2) released: when ${info.name.en.toLowerCase()}, the particles move closer together and hold on to each other. Energy is released to the surroundings.`,
             ),
         substance: 'wasser',
       };

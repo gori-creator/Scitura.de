@@ -8,7 +8,7 @@ You look up a word in a dictionary, a name in a list or a key on a key ring. It 
 
 A good picture for this is **guessing a number**. Someone thinks of a number from 1 to 100. You guess and hear: "too small", "too large" or "correct". If you guess 1, 2, 3 and so on, you need 100 guesses in the worst case. If you always guess the **middle**, at most 7 are enough. Each guess removes about half of the numbers. This strategy is called **halving**.
 
-A computer searches in an **array** (also called a field or list). Every position has an index. In the teaching language on this page it **starts at 0**: `f[0]` is the first element. Some textbooks count from 1. We look for the value `x`. The result is its position, or **−1** if it is missing.
+A computer searches in an **array** (also called a list). Every position has an index. In the teaching language on this page it **starts at 0**: `f[0]` is the first element. Some textbooks count from 1. We look for the value `x`. The result is its position, or **−1** if it is missing.
 
 ## Linear Search
 

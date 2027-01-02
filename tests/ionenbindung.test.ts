@@ -549,3 +549,25 @@ describe('Definition und Lernmaterial', () => {
     for (const v of ['CaF₂', 'Al₂O₃', 'Ca₃(PO₄)₂', '283 pm', '801 °C', '2825 °C', '−787 kJ/mol', 'coordination number 6']) expect(en, v).toContain(v);
   });
 });
+
+describe('Antworten zu zusammengesetzten Ionen', () => {
+  it('keine leeren Klammern und kein Index 0', () => {
+    for (let n = 1; n <= 300; n++) for (const o of quizTask(n, 'adv').options) expect(o.label.de).not.toMatch(/\(\)|₀/);
+  });
+});
+
+describe('Energiebilanz mit gerundeten Zahlen', () => {
+  it('„=“ steht nur, wenn die gezeigten Zahlen aufgehen', () => {
+    const z = (s: string) => Number(s.replace('−', '-').replace('+', ''));
+    let n = 0;
+    for (let i = 1; i <= 300; i++) {
+      const m = /= ([−+]?\d+) kJ\/mol − \(([−+]?\d+) kJ\/mol\) ([=≈]) ([−+]?\d+) kJ\/mol/.exec(quizTask(i, 'adv').solution.de);
+      if (!m) continue;
+      n++;
+      const d = z(m[1]!) - z(m[2]!) - z(m[4]!);
+      if (m[3] === '=') expect(d).toBe(0);
+      else expect(Math.abs(d)).toBe(1);
+    }
+    expect(n).toBeGreaterThan(10);
+  });
+});

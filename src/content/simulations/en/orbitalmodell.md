@@ -4,7 +4,7 @@ description: "Orbital model: s, p and d orbitals as rotatable boundary surfaces 
 
 ## What is it about?
 
-In the shell model, electrons circle the nucleus on fixed orbits. This picture explains a lot, but not everything: why is the bond angle in methane 109.5°? Why can't a C=C double bond rotate? Why does liquid oxygen stick to a magnet?
+In the shell model, the electrons sit on shells of fixed energy around the nucleus. This picture explains a lot, but not everything: why is the bond angle in methane 109.5°? Why can't a C=C double bond rotate? Why does liquid oxygen stick to a magnet?
 
 The **orbital model** answers these questions. It is based on quantum mechanics: an electron has no path. We can only say **where it is found with which probability**.
 

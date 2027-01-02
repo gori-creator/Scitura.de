@@ -328,7 +328,7 @@ export default defineSimulation({
       const n = Number(id.replace(/^\D+-?/, ''));
       if (id.startsWith('pt-')) usePoint(n);
       else if (id.startsWith('tool-')) ctx.set({ wz: TOOLS.find((t) => t === id.slice(5)) ?? 'mv' });
-      else if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
+      else if (id.startsWith('opt') && qVerdict !== 'ok') ctx.set({ qa: id.slice(3) }); // Nach der richtigen Antwort bleibt die Auswahl stehen
       else if (id.startsWith('k-')) ctx.set({ k: n });
       else if (id.startsWith('sc-')) ctx.set({ sc: SCALE_IDS.find((x) => x === id.slice(3)) ?? 'n' });
       else if (id.startsWith('myth-')) ctx.set({ ir: n });

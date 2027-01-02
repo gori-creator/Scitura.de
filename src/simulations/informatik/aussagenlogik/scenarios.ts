@@ -213,7 +213,7 @@ export const COND_SCENES: readonly CondScene[] = [
     cond: 'sunny or free and not rain',
     then: 'print("go outside")',
     other: 'print("stay in")',
-    note: txt('Erst „not“, dann „and“, zuletzt „or“. Mit Klammern kannst du eine andere Reihenfolge erzwingen.', 'First “not”, then “and”, last “or”. Brackets force another order.'),
+    note: txt('Gelesen wird sunny or (free and (not rain)). Mit eigenen Klammern änderst du die Bedeutung.', 'It is read as sunny or (free and (not rain)). Your own brackets change the meaning.'),
   },
   {
     id: 'kurz',

@@ -977,12 +977,12 @@ export interface TestResult {
 
 const NONE = (probe: Probe): TestResult => ({
   color: probe.color,
-  observation: L('Keine typische Veränderung.', 'No typical change.'),
+  observation: L('Kein üblicher Nachweis – hier nicht dargestellt.', 'Not a usual test – not shown here.'),
   equation: '',
   test: false,
   explain: L(
-    'Mit diesem Reagenz gibt es für dieses Ion keine typische, gut sichtbare Reaktion (im Modell vereinfacht).',
-    'This reagent gives no typical, clearly visible reaction with this ion (simplified in the model).',
+    'Diese Kombination benutzt man nicht als Nachweis. Im echten Versuch kann sich trotzdem etwas verändern, z. B. ein Niederschlag ausfallen (im Modell vereinfacht).',
+    'This combination is not used as a test. In the real experiment something may still change, e.g. a precipitate may form (simplified in the model).',
   ),
 });
 

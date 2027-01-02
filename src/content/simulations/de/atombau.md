@@ -142,7 +142,7 @@ Die Ordnungszahl 11 gibt die Protonen an: 11 p. Die Massenzahl 23 ist Protonen p
 
 ### Aufgabe 3: Welches Element? (Grundniveau)
 
-Ein Atom hat 17 Protonen und 18 Neutronen, ein anderes 17 Protonen und 20 Neutronen. Um welche Elemente handelt es sich? Wie schreibt man die beiden Atome? [Aufgabe laden](?mode=bauen&p=17&n=18&e=17&num=0)
+Ein Atom hat 17 Protonen und 18 Neutronen, ein anderes 17 Protonen und 20 Neutronen. Um welche Elemente handelt es sich? Wie schreibt man die beiden Atome? [Aufgabe laden](?mode=bauen&p=0&n=0&e=0&num=0)
 
 <details>
 <summary>Lösung anzeigen</summary>

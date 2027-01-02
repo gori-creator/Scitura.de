@@ -210,4 +210,4 @@ A converging lens. In the model it is +2 D.
   - “The lens bends the light most.” It is the cornea.
   - “For near vision the muscle pulls the lens flat.” The opposite: it becomes round.
   - “The pupil is a black spot.” It is a hole.
-  - “The image is turned the right way up inside the eye.” It is upside down.
+  - “The image is turned the right way up inside the eye.” It is upside down. The brain interprets the signals.

@@ -37,7 +37,7 @@ export const SAMPLES: Sample[] = [
   { id: 'mineral', name: L('Sprudelwasser', 'Sparkling water'), pH: 5, corrosive: false, ion: L('H₃O⁺ aus Kohlensäure', 'H₃O⁺ from carbonic acid'), lab: false },
   { id: 'wasser', name: L('Destilliertes Wasser', 'Distilled water'), pH: 7, corrosive: false, ion: L('H₃O⁺ und OH⁻ gleich wenig', 'equally few H₃O⁺ and OH⁻'), lab: true },
   { id: 'kochsalz', name: L('Kochsalzlösung', 'Salt solution'), pH: 7, corrosive: false, ion: L('Na⁺ und Cl⁻ (neutral)', 'Na⁺ and Cl⁻ (neutral)'), lab: true },
-  { id: 'natron', name: L('Natronlösung (Backpulver)', 'Baking soda solution'), pH: 8.5, corrosive: false, ion: L('OH⁻ aus Hydrogencarbonat', 'OH⁻ from hydrogen carbonate'), lab: false },
+  { id: 'natron', name: L('Natronlösung (Speisenatron)', 'Baking soda solution'), pH: 8.5, corrosive: false, ion: L('OH⁻ aus Hydrogencarbonat', 'OH⁻ from hydrogen carbonate'), lab: false },
   { id: 'seife', name: L('Seifenlösung', 'Soap solution'), pH: 10, corrosive: false, ion: L('OH⁻', 'OH⁻'), lab: false },
   { id: 'ammoniak', name: L('Salmiakgeist-Reiniger', 'Ammonia cleaner'), pH: 11.5, corrosive: false, ion: L('OH⁻ aus Ammoniak', 'OH⁻ from ammonia'), lab: false },
   { id: 'kalkwasser', name: L('Kalkwasser', 'Limewater'), pH: 12.4, corrosive: true, ion: L('Ca²⁺ und OH⁻', 'Ca²⁺ and OH⁻'), lab: true },
@@ -140,6 +140,8 @@ export function indMix(ind: Ind, pH: number): { a: Hue; b: Hue; t: number } {
 /** Überwiegende Farbe (für Aufgaben und Beschriftung) */
 export function mainHue(ind: Ind, pH: number): Hue {
   const m = indMix(ind, pH);
+  // Lackmus im Umschlagbereich: Mischfarbe aus Rot und Blau
+  if (ind.id === 'lackmus' && m.t > 0.15 && m.t < 0.85) return 'violet';
   return m.t < 0.5 ? m.a : m.b;
 }
 
@@ -213,9 +215,11 @@ function shuffle(r: () => number, right: Loc, wrong: Loc[]): { choices: Loc[]; a
   return { choices: all, answer: all.indexOf(right) + 1 };
 }
 
-/** Auswahlaufgabe aus Farbnamen */
-function hueChoice(r: () => number, right: Hue, pool: Hue[]): { choices: Loc[]; answer: number } {
-  const wrong = pool.filter((h) => h !== right).map((h) => HUE_NAME[h]);
+/** Auswahlaufgabe aus Farbnamen; die Nachbarfarbe, die mit in der Mischung steckt, ist keine „falsche“ Antwort */
+function hueChoice(r: () => number, ind: Ind, pH: number, pool: Hue[]): { choices: Loc[]; answer: number } {
+  const right = mainHue(ind, pH);
+  const m = indMix(ind, pH);
+  const wrong = pool.filter((h) => h !== right && h !== m.a && h !== m.b).map((h) => HUE_NAME[h]);
   return shuffle(r, HUE_NAME[right], wrong);
 }
 
@@ -241,9 +245,7 @@ export function makeTask(n: number): AcidTask {
     }
     case 'universal': {
       const s = pick(r, SAMPLES.filter((x) => ['salzsaeure', 'essig', 'wasser', 'seife', 'natronlauge'].includes(x.id)));
-      const ind = indById('universal');
-      const h = mainHue(ind, s.pH);
-      const c = hueChoice(r, h, ['red', 'green', 'blue', 'violet', 'yellow']);
+      const c = hueChoice(r, indById('universal'), s.pH, ['red', 'green', 'blue', 'violet', 'yellow']);
       return {
         kind: k,
         level: 1,
@@ -323,7 +325,7 @@ export function makeTask(n: number): AcidTask {
       const g = pick(r, [
         { h: 'green' as Hue, pH: 7, tol: 0.1 },
         { h: 'red' as Hue, pH: 1.5, tol: 0.5 },
-        { h: 'violet' as Hue, pH: 12, tol: 0.1 },
+        { h: 'violet' as Hue, pH: 12.5, tol: 0.12 },
         { h: 'yellow' as Hue, pH: 5.5, tol: 0.15 },
       ]);
       return {
@@ -352,8 +354,7 @@ export function makeTask(n: number): AcidTask {
     }
     case 'rotkohl': {
       const s = sampleById(pick(r, ['essig', 'seife', 'natronlauge']));
-      const h = mainHue(indById('rotkohl'), s.pH);
-      const c = hueChoice(r, h, ['red', 'pink', 'blue', 'green', 'yellow', 'violet']);
+      const c = hueChoice(r, indById('rotkohl'), s.pH, ['red', 'pink', 'blue', 'green', 'yellow', 'violet']);
       return {
         kind: k,
         level: 2,

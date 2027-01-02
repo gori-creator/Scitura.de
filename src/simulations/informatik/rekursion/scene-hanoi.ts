@@ -16,7 +16,7 @@ export interface HanoiState {
   /** Selbst spielen: gewählter Stab. */
   picked: number | null;
   /** Meldung nach einem verbotenen Zug oder ein Tipp. */
-  note: 'bad' | 'empty' | null;
+  note: 'bad' | 'empty' | 'limit' | null;
   tip: Move | null;
   hidden: boolean;
   /** „Weiter“ wurde im verdeckten Zustand angetippt. */
@@ -33,7 +33,7 @@ export function hanoiMessage(v: Tv, s: HanoiState): Message {
   if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   const min = minMoves(s.n);
   if (s.self) {
-    if (s.note) return { text: v.tr(s.note === 'bad' ? 'hBad' : 'hEmpty'), tone: 'no' };
+    if (s.note) return { text: v.tr(s.note === 'bad' ? 'hBad' : s.note === 'limit' ? 'hLimit' : 'hEmpty', { k: s.at }), tone: 'no' };
     if (solved(s.towers)) return s.at === min ? { text: v.tr('hBest', { k: s.at }), tone: 'ok' } : { text: v.tr('hSolved', { k: s.at, m: s.hidden ? '?' : min }), tone: 'ok' };
     if (s.tip) return { text: v.tr('hTip', { d: s.tip.disc, a: PEGS[s.tip.from], b: PEGS[s.tip.to] }), tone: 'info' };
     if (s.picked !== null) return { text: v.tr('hPicked', { d: topDisc(s.towers, s.picked) ?? '', p: PEGS[s.picked as 0] }), tone: 'info' };

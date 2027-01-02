@@ -127,7 +127,7 @@ export function drawSpread(v: PanelView, r: Rect, ka: number, set: (ka: number) 
     : ka > 75
       ? T(v, 'Homo sapiens entstand in Afrika. Frühe Gruppen kamen schon bis in den Nahen Osten, blieben aber nicht dauerhaft.', 'Homo sapiens emerged in Africa. Early groups already reached the Middle East but did not stay for good.')
       : ka > 30
-        ? T(v, 'Kleine Gruppen zogen in vielen Generationen weiter. Nach Australien brauchten sie Boote oder Flöße. In Europa lebten noch Neandertaler.', 'Small groups moved on over many generations. To reach Australia they needed boats or rafts. Neanderthals were still living in Europe.')
+        ? T(v, 'Kleine Gruppen zogen in vielen Generationen weiter. Nach Australien brauchten sie Boote oder Flöße. In Europa trafen sie auf Neandertaler.', 'Small groups moved on over many generations. To reach Australia they needed boats or rafts. In Europe they met Neanderthals.')
         : ka > 11
           ? T(v, 'In der Eiszeit lag der Meeresspiegel viel tiefer. Zwischen Asien und Amerika war Land.', 'In the ice age the sea level was much lower. There was land between Asia and America.')
           : T(v, 'Zuletzt erreichten Menschen mit Booten die Inseln im Pazifik. Alle heutigen Menschen haben gemeinsame Vorfahren in Afrika.', 'Last of all people reached the Pacific islands by boat. All people today share ancestors in Africa.');
@@ -223,7 +223,7 @@ export const C_NAMES: Record<CultureId, BiText> = {
   stein: L('erste Steinwerkzeuge', 'first stone tools'),
   faustkeil: L('Faustkeil', 'hand axe'),
   feuer: L('Feuer regelmäßig genutzt', 'fire in regular use'),
-  speer: L('Holzspeere', 'wooden spears'),
+  speer: L('Speere (Schöningen)', 'spears (Schöningen)'),
   kunst: L('Höhlenbilder mit Tieren', 'cave paintings of animals'),
   acker: L('Ackerbau', 'farming'),
   schrift: L('Schrift', 'writing'),

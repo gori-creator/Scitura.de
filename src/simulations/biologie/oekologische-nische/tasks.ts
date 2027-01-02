@@ -256,7 +256,8 @@ export function makeTask(n: number, level: Level): NicheTask {
     }
     case 'vogel': {
       const q = BIRD_Q[(round * 2 + nn) % BIRD_Q.length]!;
-      const others = mix(r, BIRD_IDS.filter((b) => b !== q.bird && !(q.bird === 'graureiher' && BIRDS[b].method === 'waten'))).slice(0, 3);
+      // auch der Schwan gründelt: nicht als falsche Antwort zur Stockente
+      const others = mix(r, BIRD_IDS.filter((b) => b !== q.bird && !(q.bird === 'stockente' && b === 'schwan') && !(q.bird === 'graureiher' && BIRDS[b].method === 'waten'))).slice(0, 3);
       return choice(L(`Welcher Wasservogel ${q.de}?`, `Which water bird ${q.en}?`), name(`sp_${q.bird}`), others.map((b) => name(`sp_${b}`)), q.why, { bird: q.bird });
     }
     case 'nische':

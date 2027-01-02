@@ -542,7 +542,9 @@ export default defineSimulation({
         if ((m === 'lesen' && flipTween.running) || (m === 'baum' && growTween.running)) ctx.requestRender();
         const done = new Set<string>();
         const targets = ctx.locked ? [] : hits.filter((h) => h.label && !done.has(h.id) && !!done.add(h.id));
-        const sig = `${m}|${targets.map((h) => h.id).join()}|${Math.round(W)}`;
+        // beim Drehen der Äste wandern die Flächen: Lage nach dem Drehen neu übernehmen
+        const turn = m === 'lesen' ? `|${p.dreh}|${flipTween.running ? 1 : 0}` : '';
+        const sig = `${m}|${targets.map((h) => h.id).join()}|${Math.round(W)}${turn}`;
         if (sig !== keySig) {
           keySig = sig;
           ctx.setKeyTargets(targets.map((h) => ({ id: h.id, label: h.label!, rect: h.r, activate: () => tap(h.id) })));

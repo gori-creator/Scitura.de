@@ -28,7 +28,7 @@ export const GROUP_NAMES: Record<Group, BiText> = {
 };
 export const GROUP_MARK: Record<Group, BiText> = {
   n: L('Nesselzellen, ein Hohlraum mit nur einer Öffnung', 'stinging cells, one cavity with a single opening'),
-  r: L('viele gleiche Körperringe', 'many similar body rings'),
+  r: L('viele gleiche Körperringe ohne Beine', 'many similar body rings without legs'),
   w: L('weicher Körper mit Fuß und Mantel', 'soft body with foot and mantle'),
   s: L('acht Laufbeine, keine Fühler', 'eight walking legs, no antennae'),
   k: L('Kiemen, zwei Paar Fühler', 'gills, two pairs of antennae'),

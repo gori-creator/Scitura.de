@@ -122,7 +122,7 @@ If you stretch only one direction to double, the volume only doubles. Do not mix
 
 **Other people’s models** from the internet are often protected by copyright. Read the licence before you use, change or share them, and name the authors.
 
-**Safety:** The nozzle of a printer is very hot, do not touch it. The print bed can be warm. Air the room, do not stay right next to a running printer for long and only print with a teacher watching.
+**Safety:** The nozzle of a printer is very hot, do not touch it. The print bed can be hot too. Air the room, do not stay right next to a running printer for long and only print with a teacher watching.
 
 ## Limits and going further
 

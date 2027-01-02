@@ -35,18 +35,20 @@ export const NAMES: Record<SpeciesId | DecomposerId, Name> = {
 };
 
 export const name = (s: SpeciesId | DecomposerId, lang: Lang): string => NAMES[s][lang === 'de' ? 0 : 3];
+/** „the grasses and herbs“, im Satz ohne Komma */
+export const theEn = (s: SpeciesId): string => `the ${NAMES[s][3].replace(', ', ' and ')}`;
 const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 /** „Der Fuchs“ bzw. „The fox“ */
-export const subject = (s: SpeciesId, lang: Lang): string => capital(lang === 'de' ? NAMES[s][1] : `the ${NAMES[s][3]}`);
+export const subject = (s: SpeciesId, lang: Lang): string => capital(lang === 'de' ? NAMES[s][1] : theEn(s));
 /** „den Fuchs“ bzw. „the fox“ */
-export const object = (s: SpeciesId, lang: Lang): string => (lang === 'de' ? NAMES[s][2] : `the ${NAMES[s][3]}`);
+export const object = (s: SpeciesId, lang: Lang): string => (lang === 'de' ? NAMES[s][2] : theEn(s));
 /** Mehrzahl-Namen brauchen die Mehrzahl des Verbs */
 export const isPlural = (s: SpeciesId): boolean => s === 'graeser' || s === 'algen' || s === 'wgras';
 
 /** „Was passiert, wenn der Fuchs fehlt?“ */
 export function goneTitle(s: SpeciesId, lang: Lang): string {
   if (lang === 'de') return `Was passiert, wenn ${NAMES[s][1]} ${isPlural(s) ? 'fehlen' : 'fehlt'}?`;
-  return `What happens if the ${NAMES[s][3].replace(', ', ' and ')} ${isPlural(s) ? 'are' : 'is'} missing?`;
+  return `What happens if ${theEn(s)} ${isPlural(s) ? 'are' : 'is'} missing?`;
 }
 
 /** „Der Fuchs frisst die Eiche nicht.“ */
@@ -96,7 +98,7 @@ const de: Record<string, string> = {
 
   nTitle: 'Knüpfe das Netz',
   nHelp: 'Ziehe von der Nahrung zum Fresser. Oder tippe beide nacheinander an.',
-  nPick: '{a}: Wer frisst sie? Tippe das zweite Lebewesen an.',
+  nPick: '{a}: Wer ist der Fresser? Tippe das zweite Lebewesen an.',
   nOk: 'Richtig: {a} → {b}.',
   nRare: 'Richtig, aber selten: {a} → {b}.',
   nTurn: 'Falsch herum! Der Pfeil zeigt von der Nahrung zum Fresser.',

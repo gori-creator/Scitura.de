@@ -141,18 +141,20 @@ export function bondInfo(a: string, b: string): BondInfo {
   let kind = rule;
   let note: Loc | null = null;
   const bothNonmetal = !isMetal(a) && !isMetal(b);
-  if (rule === 'ionic' && bothNonmetal) {
+  if (isMetal(a) && isMetal(b)) {
+    note = L('Zwei Metalle bilden keine Elektronenpaarbindung, sondern eine Metallbindung.', 'Two metals do not form a covalent bond but a metallic bond.');
+  } else if (rule === 'ionic' && bothNonmetal) {
     kind = 'polar';
+    // Halbmetalle wie B und Si sind keine Nichtmetalle
+    const semi = [a, b].some((s) => elementBySymbol(s)?.category === 'metalloid');
     note = L(
-      'Die Faustregel sagt „ionisch“, aber beide sind Nichtmetalle: Es bleibt eine stark polare Elektronenpaarbindung (wie in H–F).',
-      'The rule of thumb says “ionic”, but both are non-metals: it stays a strongly polar covalent bond (as in H–F).',
+      `Die Faustregel sagt „ionisch“, aber ${semi ? 'keines der beiden ist ein Metall' : 'beide sind Nichtmetalle'}: Es bleibt eine stark polare Elektronenpaarbindung (wie in H–F).`,
+      `The rule of thumb says “ionic”, but ${semi ? 'neither of the two is a metal' : 'both are non-metals'}: it stays a strongly polar covalent bond (as in H–F).`,
     );
   } else if (rule !== 'ionic' && isMetal(a) !== isMetal(b) && d >= 1.2) {
     note = L('Metall und Nichtmetall, ΔEN knapp unter 1,7: Übergangsbereich, z. B. Aluminiumchlorid.', 'Metal and non-metal, ΔEN just below 1.7: transition zone, e.g. aluminium chloride.');
   } else if (rule === 'unpolar' && d > 0) {
     note = L('Kleine Differenz: Die Bindung gilt als (fast) unpolar.', 'Small difference: the bond counts as (almost) nonpolar.');
-  } else if (isMetal(a) && isMetal(b)) {
-    note = L('Zwei Metalle bilden keine Elektronenpaarbindung, sondern eine Metallbindung.', 'Two metals do not form a covalent bond but a metallic bond.');
   }
   const negative: -1 | 0 | 1 = Math.abs(enA - enB) < 1e-9 ? -1 : enA > enB ? 0 : 1;
   return { a, b, enA, enB, d, rule, kind, negative, ionicity: ionicCharacter(d), note };

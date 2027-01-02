@@ -162,17 +162,17 @@ export function drawCrawl(v: PanelView, r: Rect, phase: number, grip: boolean, r
   let ty = f.narrow ? y1 + bh + 6 : y1 + 2;
   const tw = b.x + b.w - 14 - tx;
   const pct = (x: number) => `${v.fmt.num(Math.round(x * 20) * 5)} %`;
-  meter(v, tx, ty, tw, T(v, 'Ringmuskeln angespannt', 'Ring muscles contracted'), pct(s), v.hide ? null : s, RING);
+  meter(v, tx, ty, tw, T(v, 'Ringmuskeln angespannt', 'Circular muscles contracted'), pct(s), v.hide ? null : s, RING);
   ty += 36;
-  meter(v, tx, ty, tw, T(v, 'Längsmuskeln angespannt', 'Lengthwise muscles contracted'), pct(1 - s), v.hide ? null : 1 - s, LENGTH);
+  meter(v, tx, ty, tw, T(v, 'Längsmuskeln angespannt', 'Longitudinal muscles contracted'), pct(1 - s), v.hide ? null : 1 - s, LENGTH);
   ty += 38;
   const text = v.hide
     ? T(v, 'Welche Muskeln sind gerade angespannt? Was bewirken die Borsten?', 'Which muscles are contracted right now? What do the bristles do?')
     : !grip
       ? T(v, 'Dieselben Wellen, aber ohne Halt: Der Wurm bleibt auf der Stelle. Auf Papier hört man die Borsten kratzen.', 'The same waves but no hold: the worm stays in place. On paper you can hear the bristles scratch.')
       : long
-        ? T(v, 'Ringmuskeln drücken den Ring zusammen. Die Flüssigkeit weicht aus, der Ring streckt sich und schiebt sich vor.', 'Ring muscles squeeze the ring. The fluid gives way, the ring stretches and moves forwards.')
-        : T(v, 'Längsmuskeln verkürzen den Ring. Er wird dick, seine Borsten halten ihn an der Wand fest.', 'Lengthwise muscles shorten the ring. It becomes thick and its bristles hold it to the wall.');
+        ? T(v, 'Ringmuskeln drücken den Ring zusammen. Die Flüssigkeit weicht aus, der Ring streckt sich und schiebt sich vor.', 'Circular muscles squeeze the ring. The fluid gives way, the ring stretches and moves forwards.')
+        : T(v, 'Längsmuskeln verkürzen den Ring. Er wird dick, seine Borsten halten ihn an der Wand fest.', 'Longitudinal muscles shorten the ring. It becomes thick and its bristles hold it to the wall.');
   paragraph(v, text, tx, ty, tw, { size: 15, maxH: b.y + b.h - ty - 10 });
 }
 
@@ -230,7 +230,7 @@ export function drawJar(v: PanelView, r: Rect, worms: number, weeks: number, set
   const f = frame(r);
   const [a, b] = split(r, f, 0.52, 0.52);
   card(v, a, v.th.series[3]!);
-  const y0 = cardTitle(v, a, T(v, `Nach ${weeks} Wochen`, `After ${weeks} weeks`), v.th.series[3]!);
+  const y0 = cardTitle(v, a, T(v, `Nach ${weeks} ${weeks === 1 ? 'Woche' : 'Wochen'}`, `After ${weeks} ${weeks === 1 ? 'week' : 'weeks'}`), v.th.series[3]!);
   const gap = 12;
   const w = (a.w - 28 - 2 * gap) / 3;
   const th = f.narrow ? 58 : 76;

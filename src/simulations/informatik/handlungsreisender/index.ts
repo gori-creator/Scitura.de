@@ -210,7 +210,10 @@ export default defineSimulation({
         if (s.set.includes(k)) ctx.set({ gp: s.set.filter((i) => i !== k).join('') });
         else if (sumW(s.items, s.set) + s.items[k]!.w <= s.cap) ctx.set({ gp: [...s.set, k].sort((a, b) => a - b).join('') });
         else miss = k;
-      } else if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
+      } else if (id.startsWith('opt')) {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
+      }
       if (m !== 'ueben') ctx.announce(message());
       refresh();
     }

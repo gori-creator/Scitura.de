@@ -470,8 +470,8 @@ export function makeTask(n: number): PhTask {
         tol: 0,
         absTol: 0.03,
         solution: L(
-          `pOH = ½ · (pK_B − lg c₀) = ½ · (${de(pkb, 2)} + ${de(-Math.log10(c), 0)}) = ${de(pOH, 2)}. pH = 14 − pOH = ${de(14 - pOH, 2)}.`,
-          `pOH = ½ · (pK_b − lg c₀) = ½ · (${en(pkb, 2)} + ${en(-Math.log10(c), 0)}) = ${en(pOH, 2)}. pH = 14 − pOH = ${en(14 - pOH, 2)}.`,
+          `pOH = ½ · (pK_B − lg c₀) = ½ · (${de(pkb, 2)} + ${de(-Math.log10(c), 0)}) = ${de(pOH, 2)}. pH = 14 − pOH = ${de(14 - Number(pOH.toFixed(2)), 2)}.`,
+          `pOH = ½ · (pK_b − lg c₀) = ½ · (${en(pkb, 2)} + ${en(-Math.log10(c), 0)}) = ${en(pOH, 2)}. pH = 14 − pOH = ${en(14 - Number(pOH.toFixed(2)), 2)}.`,
         ),
       };
     }
@@ -533,7 +533,9 @@ export function makeTask(n: number): PhTask {
     case 'limit': {
       const e = pick([8, 9]);
       const p = exactPH('hcl', 10 ** -e);
-      const { choices, answer } = shuffled(r, L(`knapp unter 7 (etwa ${de(p, 2)})`, `just below 7 (about ${en(p, 2)})`), [
+      // bei 10⁻⁹ mol/L drei Stellen, sonst stünde „knapp unter 7 (etwa 7,00)“
+      const d = e === 9 ? 3 : 2;
+      const { choices, answer } = shuffled(r, L(`knapp unter 7 (etwa ${de(p, d)})`, `just below 7 (about ${en(p, d)})`), [
         L(`${e}`, `${e}`),
         L('genau 7', 'exactly 7'),
         L('über 7', 'above 7'),
@@ -550,8 +552,8 @@ export function makeTask(n: number): PhTask {
         tol: 0,
         choices,
         solution: L(
-          `(${answer}): Die Formel pH = −lg c₀ versagt hier. Das Wasser selbst liefert schon 10⁻⁷ mol/L H₃O⁺; die Säure gibt nur noch wenig dazu. Eine Säure kann durch Verdünnen nie basisch werden. Genau: pH = ${de(p, 2)}.`,
-          `(${answer}): The formula pH = −lg c₀ fails here. The water itself already supplies 10⁻⁷ mol/L H₃O⁺; the acid adds only a little. An acid can never become basic by dilution. Exact: pH = ${en(p, 2)}.`,
+          `(${answer}): Die Formel pH = −lg c₀ versagt hier. Das Wasser selbst liefert schon 10⁻⁷ mol/L H₃O⁺; die Säure gibt nur noch wenig dazu. Eine Säure kann durch Verdünnen nie basisch werden. Genau: pH = ${de(p, d)}.`,
+          `(${answer}): The formula pH = −lg c₀ fails here. The water itself already supplies 10⁻⁷ mol/L H₃O⁺; the acid adds only a little. An acid can never become basic by dilution. Exact: pH = ${en(p, d)}.`,
         ),
       };
     }

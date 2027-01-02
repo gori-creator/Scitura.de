@@ -16,7 +16,7 @@ The **hybrid method** takes the best of both: Alice picks a random **session key
 | **session key** | random, short-lived symmetric key for one connection |
 | **public key** | everyone may know it; used for wrapping |
 | **private key** | stays with the recipient; used for unwrapping |
-| **certificate** | signed statement which public key belongs to which name |
+| **certificate** | signed statement saying which public key belongs to which name |
 | **HTTPS** | web pages over an encrypted connection (using TLS) |
 | **metadata** | information about a message: who, to whom, when, how much |
 
@@ -63,7 +63,7 @@ Greatly simplified, an HTTPS connection works like this:
 
 [Flow with Diffie-Hellman](?mode=ablauf&ke=dh&st=1) or [the older way with RSA](?mode=ablauf&ke=rsa&st=4)
 
-In old versions the browser wrapped the key with the certificate key. Whoever obtained the private key later could open stored conversations. With Diffie-Hellman this is not possible. The calculation is shown in “Key exchange with Diffie-Hellman”.
+In old versions the browser wrapped the key with the certificate key. Whoever obtained the private key later could open stored conversations. With Diffie-Hellman and fresh random numbers each time this is not possible. The calculation is shown in “Key exchange with Diffie-Hellman”.
 
 ## Checking the certificate
 
@@ -79,7 +79,7 @@ Do not simply click a warning away. Conversely, a padlock is no seal of quality:
 
 ## Who sees what?
 
-| with https | WLAN | provider | server |
+| with https | Wi-Fi | provider | server |
 |---|---|---|---|
 | IP addresses, time, amount of data | yes | yes | yes |
 | server name | mostly | mostly | yes |
@@ -87,7 +87,7 @@ Do not simply click a warning away. Conversely, a padlock is no seal of quality:
 
 With **http** everything is open, as on a postcard. The server name is often recognisable even with https, because it can appear unencrypted during name resolution or connection setup.
 
-[http in the WLAN](?mode=sicht&pr=http&ob=wlan) or [https in the WLAN](?mode=sicht&pr=https&ob=wlan)
+[http on the Wi-Fi](?mode=sicht&pr=http&ob=wlan) or [https on the Wi-Fi](?mode=sicht&pr=https&ob=wlan)
 
 ## Transport or end-to-end
 

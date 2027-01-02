@@ -136,7 +136,8 @@ export const makeTask = taskMaker<TaskKind, TaskFigure>(KINDS, (kind, { r, round
       const animals = pick(r, [1, 2, 4]);
       const covered = pick(r, [1, 2]);
       const kept = pick(r, [10, 20]);
-      const found = pick(r, [5, 10]);
+      // höchstens 800 Funde: Lösungen bleiben unter 1000
+      const found = pick(r, animals * covered * kept > 80 ? [5] : [5, 10]);
       const n = expectedFinds(animals * 1e6, covered, kept, found);
       return numeric(
         L(`Modell: Von ${animals} ${animals === 1 ? 'Million' : 'Millionen'} Tieren werden ${covered} % rasch bedeckt, davon bleiben ${kept} % erhalten, davon werden ${found} % freigelegt. Wie viele Funde sind zu erwarten?`, `Model: of ${animals} million animals ${covered} % are quickly buried, ${kept} % of these are preserved and ${found} % of those are exposed. How many finds can be expected?`),

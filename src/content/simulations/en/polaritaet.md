@@ -75,7 +75,7 @@ If water runs from a burette in a thin jet and you hold a charged rod next to it
 2. [C–H](?mode=bindung&a=C&b=H): why does this bond count as (almost) nonpolar? Read the mark on the ΔEN scale.
 3. [Na–Cl](?mode=bindung&a=Na&b=Cl): what happens to the electron pair when ΔEN is larger than 1.7? Look at the charge signs.
 4. [H–F](?mode=bindung&a=H&b=F): the rule of thumb says "ionic". What does the card on the right say?
-5. Try it yourself: find two elements whose bond is nonpolar although they are **different** elements. (Hint: C and S, or N and Cl.)
+5. Try it yourself: find two elements whose bond is (almost) nonpolar although they are **different** elements. (Hint: C and S, or N and Cl.)
 6. **EN table view:** [Li and F](?mode=tabelle&a=Li&b=F). Tap two elements one after the other. In which corner of the table are the largest values? What does the bar chart for a period look like?
 7. **Molecule view:** [Water](?mode=molekuel&mol=h2o&tl=1&pf=1). Tap "Add the arrows". Where does the sum point?
 8. [Carbon dioxide](?mode=molekuel&mol=co2&pf=1): the bonds are polar. What is the sum?

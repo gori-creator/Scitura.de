@@ -106,7 +106,17 @@ Schon versorgt und kein eigener Bau: Verhütung und Schwangerschaft (`zyklus`), 
 
 **Vor dem Veröffentlichen von einer Lehrkraft lesen lassen:** `sucht`, `erste-hilfe`, `bakterien-viren`, `allergien`, `krebs`, `ernaehrung`, `humangenetik`, `klonen`.
 
-**Aufteilung (02.01.2027), damit nichts doppelt gebaut wird:** Die Leitung (Sitzung A) baut Nr. 41 bis 49 und danach Welle 6 (Nr. 62 bis 75). Sitzung I baut Welle 5 (Nr. 50 bis 61). Die Steckbriefe der Welle 5 liegen als Entwurf in `docs/biologie/steckbriefe/`. Die der Welle 6 ebenso. Liegt neben einem Foto in `incoming/` eine Datei mit `-neu` (Paket P63), gilt die neue.
+**Aufteilung (02.01.2027), damit nichts doppelt gebaut wird:** Die Leitung (Sitzung A) baut Nr. 41 bis 49 und danach aus Welle 6 Nr. 62 bis 65, 67 und 68. Sitzung I baut Welle 5 (Nr. 50 bis 61) und, seit 02.01.2027 auf Wunsch von Louis, aus Welle 6 **Nr. 71 bis 75, von hinten angefangen (75, 74, 73, 72, 71)**. Die Steckbriefe der Welle 5 liegen als Entwurf in `docs/biologie/steckbriefe/`. Die der Welle 6 ebenso. Liegt neben einem Foto in `incoming/` eine Datei mit `-neu` (Paket P63), gilt die neue.
+
+**Übergabe (02.01.2027, Wunsch von Louis): Sitzung I baut ab jetzt alles, die Leitung prüft und mergt nur noch.** Dazu kommen drei angefangene Simulationen. Auf den Zweigen weiterarbeiten, nicht neu anfangen; zuerst `main` einarbeiten.
+
+| Nr. | Simulation | Zweig | Stand |
+|---|---|---|---|
+| 66 | `stammzellen` | `biologie/stammzellen` | fast fertig. Offen: Im Aufgabenmodus (`_hide=1`) verraten der c-Myc-Hinweis (Aufgabe 5) und die Phasenliste mit „Blastem“ (Aufgabe 6) die Lösung (vielleicht schon behoben, bitte prüfen); Genschalter am Handy sehr flach; alle Ansichten noch einmal ansehen, Typprüfung, Tests |
+| 69 | `pflanzenbewegung` | `biologie/pflanzenbewegung` | Modell, Ansichten und Aufgaben im Rohbau. Offen: Lernmaterial, Lehrplan, Test, Bilder-Einträge, Ansehen. Die Fotos `mimose-offen` und `mimose-zu` sind fehlerhaft (Ersatz kommt mit P63) |
+| 70 | `sukzession` | `biologie/sukzession` | Modell, Ansichten und Aufgaben im Rohbau. Offen: Lernmaterial, Lehrplan, Test, Ansehen |
+
+Reihenfolge: 66, 69, 70, dann 75, 74, 73, 72, 71. Wunschlisten-Runden: 262 (Stammzellen), 265 (Pflanzenbewegung), 266 (Sukzession), danach ab 267.
 
 ### Welle 4
 
@@ -142,7 +152,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 58 ✓ abgenommen | `pflanzenorgane` | Wurzel, Spross, Blatt: Wasser in der Pflanze | 5–9 | 3 | Aufgaben der Organe, Versuch mit gefärbtem Wasser, Transpirationssog, Gewebe im Querschnitt, abgewandelte Organe | karotten, kartoffel, kuechenzwiebel, blatt, wurzelwerk |
 | 59 ✓ abgenommen | `stickstoffkreislauf` | Stickstoffkreislauf | 9–13 | 4 | Stationen und Umwandlungen durch Bakterien, Knöllchen, Düngung und Auswaschung (Kohlenstoff steht in `kohlenstoffkreislauf`) | klee, kuh, duengersack, gewitter, boden |
 | 60 ✓ abgenommen | `blut` | Blut und Blutgruppen | 7–10 | 2 | Bestandteile trennen, Gerinnung, AB0 und Rhesus, Verträglichkeit bei Blutspenden | blutroehrchen, erythrozyt-rund, pflaster |
-| 61 ✓ | `niere` | Niere und Haut | 7–8 | 2 | Filtern und Zurückholen im Nephron, Harn und Trinkmenge, Dialyse, Haut als Organ | wasser, salz |
+| 61 ✓ abgenommen | `niere` | Niere und Haut | 7–8 | 2 | Filtern und Zurückholen im Nephron, Harn und Trinkmenge, Dialyse, Haut als Organ | wasser, salz |
 
 ### Welle 6
 
@@ -153,7 +163,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 64 ✓ abgenommen | `allergien` | Allergien | 8–9 | 2 | Erster und zweiter Kontakt, Mastzellen und Histamin, Pollenkalender, Hilfe im Notfall nur nach Leitlinie | haselkaetzchen, nuesse, katze |
 | 65 ✓ abgenommen | `biomembran` | Bau der Biomembran | 11–13 | 2 | Doppelschicht baut sich selbst, Flüssig-Mosaik-Modell, Temperatur und Beweglichkeit, Membranmodelle im Lauf der Zeit (Osmose steht in `osmose`) | oel, seifenblasen, rote-bete |
 | 66 | `stammzellen` | Stammzellen und Entwicklung | 11–13 | 2 | Von der Eizelle zum Gewebe, Potenz der Zellen, Gene als Schalter, Regeneration; ethische Fragen offen stellen | stickstoffgefaess |
-| 67 | `lichtsinneszelle` | Vom Licht zum Nervensignal | 11–13 | 3 | Stäbchen im Dunkeln und im Licht, Signalkette mit Verstärkung, Membranspannung, Vergleich mit anderen Sinneszellen | karotten |
+| 67 ✓ abgenommen | `lichtsinneszelle` | Vom Licht zum Nervensignal | 11–13 | 3 | Stäbchen im Dunkeln und im Licht, Signalkette mit Verstärkung, Membranspannung, Vergleich mit anderen Sinneszellen | karotten |
 | 68 ✓ abgenommen | `sucht` | Wie Sucht entsteht | 7–10 | 8 | Belohnungssystem als Modell, Gewöhnung, Auslöser und Ausstieg, Hilfsangebote; keine Mengen- oder Wirkungsanleitungen | handy, kaffeetasse |
 | 69 | `pflanzenbewegung` | Pflanzen bewegen sich | 6–9 | 1 | Krümmung zum Licht, Schwerkraft, Ranken, Mimose und Venusfliegenfalle, Versuche mit der Keimspitze | sonnenblume, blumentopf |
 | 70 | `sukzession` | Sukzession: wie Lebensräume sich wandeln | 7–13 | 1 | Vom kahlen Boden zum Wald, Pionierarten, Artenzahl im Verlauf, Störungen | wiese, buchenwald |
@@ -161,7 +171,7 @@ In Arbeit ab Nr. 50 der Reihe nach (Sitzung I, seit 02.01.2027).
 | 72 | `bionik` | Bionik: von der Natur abgeschaut | 5–6 | 1 | Vorbild und Technik zuordnen, Klette, Lotusblatt, Haihaut, Ahornfrucht; Versuch am Modell | lotusblatt, klette, hai, loewenzahn, fallschirm |
 | 73 ✓ | `parasiten` | Parasiten und ihre Wirte | 6–8 | 1 | Entwicklungskreis des Bandwurms, Zecke, Mistel, Kuckuck; Parasitismus und Symbiose unterscheiden, Hygiene | erreger |
 | 74 | `skelett` | Skelett und Haltung | 5–6 | 1 | Knochen benennen, Aufbau und Festigkeit, Wirbelsäule als Feder, Heben und Tragen, Tierskelette vergleichen (Gelenke in `bewegung`) | roentgenbild-hand, rucksack |
-| 75 | `klonen` | Klonen und Fortpflanzung im Labor | 9–13 | 2 | Ungeschlechtliche Vermehrung bei Pflanzen, Klonschaf, künstliche Befruchtung, Chancen und Grenzen abwägen ohne Vorgabe | petrischale, kartoffel |
+| 75 ✓ abgenommen | `klonen` | Klonen und Fortpflanzung im Labor | 9–13 | 2 | Ungeschlechtliche Vermehrung bei Pflanzen, Klonschaf, künstliche Befruchtung, Chancen und Grenzen abwägen ohne Vorgabe | petrischale, kartoffel |
 
 Die Länderzahlen sind nach Themen-Namen gezählt und überschneiden sich zum Teil.
 

@@ -32,7 +32,7 @@ export interface Dye {
 
 export const DYES: Dye[] = [
   { id: 'kmno4', name: L('Kaliumpermanganat', 'potassium permanganate'), lmax: 525, eps: 2400, w: 28, side: [550, 0.75], stock: 0.5e-3, unit: 'mmol/L', color: '#8e2a8f', colorName: L('violett', 'violet'), absorbs: L('Grün', 'green') },
-  { id: 'kupfer', name: L('Kupfertetrammin-Ionen', 'tetraamminecopper ions'), lmax: 600, eps: 52, w: 60, stock: 25e-3, unit: 'mmol/L', color: '#2f5fd0', colorName: L('tiefblau', 'deep blue'), absorbs: L('Orange', 'orange') },
+  { id: 'kupfer', name: L('Tetraamminkupfer(II)-Ionen', 'tetraamminecopper(II) ions'), lmax: 600, eps: 52, w: 60, stock: 25e-3, unit: 'mmol/L', color: '#2f5fd0', colorName: L('tiefblau', 'deep blue'), absorbs: L('Orange', 'orange') },
   { id: 'mblau', name: L('Methylenblau', 'methylene blue'), lmax: 664, eps: 74000, w: 22, side: [612, 0.45], tail: [585, 0.2, 50], stock: 20e-6, unit: 'µmol/L', color: '#1f6fb8', colorName: L('blau', 'blue'), absorbs: L('Rot', 'red') },
   { id: 'tartrazin', name: L('Tartrazin (E 102)', 'tartrazine (E 102)'), lmax: 427, eps: 27000, w: 38, stock: 50e-6, unit: 'µmol/L', color: '#e8c21a', colorName: L('gelb', 'yellow'), absorbs: L('Blau', 'blue') },
 ];
@@ -347,7 +347,7 @@ export function makeTask(kind: TaskKind, r: () => number): PhotoTask {
       const m = pick(r, [0.012, 0.024, 0.006]);
       const E = pick(r, [0.42, 0.6, 0.36]);
       const c = E / m;
-      return { kind, level: 2, text: L(`Die Kalibriergerade lautet E = ${de(m, 3)} · c (c in %). Eine Probe hat E = ${de(E, 2)}. Wie viel Prozent der Stammlösung enthält sie (auf ganze Zahlen)?`, `The calibration line is A = ${en(m, 3)} · c (c in %). A sample has A = ${en(E, 2)}. What percentage of the stock solution does it contain (to whole numbers)?`), answer: Math.round(c), tol: 1, solution: L(`c = E / ${de(m, 3)} = ${de(E, 2)} / ${de(m, 3)} = ${de(c, 0)} %.`, `c = A / ${en(m, 3)} = ${en(E, 2)} / ${en(m, 3)} = ${en(c, 0)} %.`) };
+      return { kind, level: 2, text: L(`Die Kalibriergerade lautet E = ${de(m, 3)} · c (c in %). Eine Probe hat E = ${de(E, 2)}. Wie viel Prozent der Stammlösung enthält sie (auf ganze Zahlen)?`, `The calibration line is A = ${en(m, 3)} · c (c in %). A sample has A = ${en(E, 2)}. What percentage of the stock solution does it contain (to whole numbers)?`), answer: Math.round(c), tol: 1, solution: L(`c = E / ${de(m, 3)} = ${de(E, 2)} / ${de(m, 3)} = ${de(c, Number.isInteger(Math.round(c * 1e6) / 1e6) ? 0 : 1)} %.`, `c = A / ${en(m, 3)} = ${en(E, 2)} / ${en(m, 3)} = ${en(c, Number.isInteger(Math.round(c * 1e6) / 1e6) ? 0 : 1)} %.`) };
     }
     case 'eye': {
       const lo = pick(r, [20, 40, 60]);

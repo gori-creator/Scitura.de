@@ -4,7 +4,7 @@ description: Verbrennung und Oxidation interaktiv – Kerze unter dem Glas, Fett
 
 ## Worum geht es?
 
-Stülpt man ein Glas über eine brennende Kerze, wird die Flamme kleiner und erlischt nach wenigen Sekunden. Im Glas ist dann aber noch fast ebenso viel Sauerstoff wie vorher: Der Anteil ist nur von 21 % auf etwa 16 % gesunken. Darunter reicht der Sauerstoff nicht mehr, um die Flamme zu unterhalten.
+Stülpt man ein Glas über eine brennende Kerze, wird die Flamme kleiner und erlischt nach wenigen Sekunden. Im Glas ist dann aber noch viel Sauerstoff: Der Anteil ist nur von 21 % auf etwa 16 % gesunken. Darunter reicht der Sauerstoff nicht mehr, um die Flamme zu unterhalten.
 
 Eine **Verbrennung** ist eine chemische Reaktion eines Stoffes mit **Sauerstoff**, bei der Wärme und meist Licht frei werden. Die Produkte heißen **Oxide**. Allgemein nennt man jede Reaktion mit Sauerstoff eine **Oxidation**; auch das langsame Rosten von Eisen gehört dazu.
 

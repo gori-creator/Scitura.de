@@ -54,7 +54,7 @@ else:
     print("sorry")
 ```
 
-Zuerst entstehen aus den [Vergleichen die Wahrheitswerte](?mode=bed&cs=bahn&vv=13%2C135), dann werden sie verknüpft. Die Rangfolge ist `not` vor `and` vor `or`: Bei [`sunny or free and not rain`](?mode=bed&cs=rang&vv=1%2C0%2C1) wird zuerst `not rain` gebildet, dann `free and …`, erst zuletzt `or`.
+Zuerst entstehen aus den [Vergleichen die Wahrheitswerte](?mode=bed&cs=bahn&vv=13%2C135), dann werden sie verknüpft. Die Rangfolge ist `not` vor `and` vor `or`: Für [`sunny or free and not rain`](?mode=bed&cs=rang&vv=1%2C0%2C1) gilt `sunny or (free and (not rain))`. Ausgewertet wird trotzdem von links: Ist `sunny` wahr, steht das Ergebnis schon fest.
 
 **Kurzschlussauswertung:** Steht das Ergebnis nach dem linken Teil schon fest, wird der rechte nicht mehr ausgewertet. Deshalb ist [`n != 0 and total // n > 4`](?mode=bed&cs=kurz&vv=0%2C20) auch für `n = 0` ungefährlich. Vertauscht man die Teile, bricht das Programm mit einer Division durch 0 ab.
 

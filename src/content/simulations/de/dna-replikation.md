@@ -74,7 +74,7 @@ Lege zu 5′-ATGCCGATT-3′ den Partnerstrang und gib seine Richtung an. [Aufgab
 
 ### Aufgabe 2: Chargaff
 
-Eine DNA enthält 30 % Adenin. Berechne die Anteile von T, G und C. [Aufgabe laden](?mode=paare&seq=GGCCGCGAT&_hide=1)
+Eine DNA enthält 30 % Adenin. Berechne die Anteile von T, G und C. [Aufgabe laden](?mode=paare&seq=ATTGCAATGC&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>

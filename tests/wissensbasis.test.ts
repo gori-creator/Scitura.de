@@ -430,3 +430,9 @@ describe('Einstellungen, Beispiele, Bilder', () => {
     expect(thumb).not.toContain('<text');
   });
 });
+
+describe('Wissensbasis: Bilder der Übungsaufgaben', () => {
+  it('verraten bei „Welches Tier?“ die Antwort nicht', () => {
+    for (let n = 5; n <= 999; n += TASK_COUNT) expect(makeTask(n).photo, String(n)).toBe('lupe');
+  });
+});

@@ -33,7 +33,7 @@ Metal ions colour the burner flame: lithium crimson, sodium yellow, potassium vi
 
 A single test often shows only one ion. Sodium chloride and lithium chloride both give white silver chloride with silver nitrate – only the flame colour tells them apart.
 
-**Safety:** silver nitrate and barium chloride are toxic or corrosive; do the pop test only with small amounts and safety goggles.
+**Safety:** silver nitrate is corrosive and barium chloride is toxic; do the pop test only with small amounts and safety goggles.
 
 ## How to use the simulation
 
@@ -48,7 +48,7 @@ A single test often shows only one ion. Sodium chloride and lithium chloride bot
 <details>
 <summary>Solution</summary>
 
-Only in pure oxygen does the splint relight. In air (21 % O₂) it keeps glowing; in CO₂ it goes out.
+Only in pure oxygen does the splint relight. In air (21 % O₂) it keeps glowing; in CO₂ it goes out. In hydrogen it does not relight, but the gas may ignite at the ember.
 
 </details>
 

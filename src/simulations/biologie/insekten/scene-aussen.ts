@@ -3,7 +3,7 @@ import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { T, card, cardTitle, chart, chip, curve, fit, frame, handle, label, loc, paragraph, photo, split, veil, type BiText, type PanelView } from '../../../sim-core/bio';
 import { beeTop, dot, line, mouth, pointer, thorax } from './draw';
 import { ANIMALS, answer, BEATS, bodyLength, DAYS, DEPTH_MAX, EATERS, FLYERS, moults, MOULTS, ORDER_OF, ORDERS, PARTS, reaches, SITS, stage, STAGES, stroke, TONGUES, type Animal, type Eater, type Flyer, type Order, type Part, type Species, type StageKey } from './model';
-import { ANIMAL_NAMES, CLUES, MOUTH, ORDER_NAMES, PART_NAMES, PART_TEXT, SPECIES_NAMES, STAGE_NAMES, STAGE_TEXT } from './names';
+import { ANIMAL_NAMES, CLUES, MOUTH, ORDER_NAMES, PART_NAMES, PART_TEXT, SPECIES_NAMES, STAGE_TEXT, stageName } from './names';
 
 /** Knöpfe in Reihen; gibt die Höhe zurück (`draw: false` misst nur) */
 export function chipRow(v: PanelView, x: number, y: number, w: number, items: readonly { id: string; name: BiText; on: boolean; color: string }[], cols: number, draw = true): number {
@@ -131,7 +131,7 @@ export function drawGrowth(v: PanelView, r: Rect, s: Species, day: number, set: 
   const [a, b] = split(r, f, 0.47, 0.5);
   const st = stage(s, day);
   const acc = v.th.series[1]!;
-  const name = s === 'falter' && st === 'larve' ? T(v, 'Larve (Raupe)', 'Larva (caterpillar)') : loc(v, STAGE_NAMES[st]);
+  const name = s === 'falter' && st === 'larve' ? T(v, 'Larve (Raupe)', 'Larva (caterpillar)') : loc(v, stageName(s, st));
   card(v, a, acc);
   const y0 = cardTitle(v, a, `${T(v, 'Tag', 'Day')} ${v.fmt.num(day, 0)}: ${v.hide ? '?' : name}`, acc);
   const chips = (['falter', 'schrecke'] as const).map((k) => ({ id: `art-${k}`, name: SPECIES_NAMES[k], on: s === k, color: acc }));
@@ -149,9 +149,11 @@ export function drawGrowth(v: PanelView, r: Rect, s: Species, day: number, set: 
 
   const len = bodyLength(s, day);
   const top = s === 'falter' ? 50 : 22;
+  const m0 = moults(s, day);
+  const mt = T(v, m0 === 1 ? '1 Häutung' : `${m0} Häutungen`, m0 === 1 ? '1 moult' : `${m0} moults`);
   const ax = chart(v, b, {
-    title: v.hide ? T(v, 'Körperlänge', 'Body length') : T(v, `Länge ${v.fmt.num(len, 0)} mm, ${moults(s, day)} Häutungen`, `Length ${v.fmt.num(len, 0)} mm, ${moults(s, day)} moults`),
-    short: T(v, `${moults(s, day)} Häutungen`, `${moults(s, day)} moults`),
+    title: v.hide ? T(v, 'Körperlänge', 'Body length') : T(v, `Länge ${v.fmt.num(len, 0)} mm, ${mt}`, `Length ${v.fmt.num(len, 0)} mm, ${mt}`),
+    short: mt,
     accent: v.th.series[0]!,
     x1: DAYS,
     y1: top,
@@ -167,7 +169,7 @@ export function drawGrowth(v: PanelView, r: Rect, s: Species, day: number, set: 
     const c = v.th.series[{ ei: 3, larve: 2, puppe: 4, adult: 1 }[x.key]]!;
     g.fillStyle = withAlpha(c, v.th.dark ? 0.16 : 0.1);
     g.fillRect(x0, ax.top - 6, x1 - x0, ax.bottom - ax.top + 6);
-    const n = x.key === 'adult' ? T(v, 'erwachsen', 'adult') : loc(v, STAGE_NAMES[x.key]);
+    const n = x.key === 'adult' ? T(v, 'erwachsen', 'adult') : loc(v, stageName(s, x.key));
     label(v, n, (x0 + x1) / 2, ax.top + 7, { size: fit(v, n, 13.5, x1 - x0 - 4, 650), weight: 650, align: 'center' });
   });
   if (v.hide) veil(v, { x: ax.left + 8, y: ax.top + 4, w: ax.right - ax.left - 16, h: ax.bottom - ax.top - 10 }, T(v, 'Skizziere den Verlauf', 'Sketch the curve'));
@@ -257,9 +259,9 @@ export function drawFlight(v: PanelView, r: Rect, k: Flyer): void {
   const th = f.narrow ? 92 : 80;
   const m: Rect = { x: b.x + 12, y: y1 + 2, w: b.w - 24, h: b.y + b.h - y1 - th - 14 };
   const [p, q] = thorax(v, m, s);
-  pointer(v, m, v.hide ? '1' : T(v, 'senkrechte Muskeln', 'upright muscles'), m.x + m.w * 0.22, m.y + m.h - 16, p[0], p[1], s.upright > 0);
-  pointer(v, m, v.hide ? '2' : T(v, 'Längsmuskeln', 'lengthwise muscles'), m.x + m.w * 0.78, m.y + m.h - 16, q[0], q[1], s.lengthwise > 0);
-  paragraph(v, v.hide ? T(v, 'Welche Muskeln spannen sich an, wenn sich die Flügel heben?', 'Which muscles contract when the wings go up?') : T(v, 'Die Muskeln ziehen nicht am Flügel, sondern verformen die feste Hülle der Brust. Senkrechte Muskeln ziehen die Decke nach unten, die Flügel gehen hoch. Längsmuskeln wölben sie wieder auf, die Flügel schlagen nach unten.', 'The muscles do not pull on the wing but deform the firm shell of the thorax. Upright muscles pull the roof down and the wings go up. Lengthwise muscles arch it again and the wings beat down.'), b.x + 14, b.y + b.h - th - 4, b.w - 28, { size: f.narrow ? 13.5 : 15, maxH: th });
+  pointer(v, m, v.hide ? '1' : T(v, 'senkrechte Muskeln', 'vertical muscles'), m.x + m.w * 0.22, m.y + m.h - 16, p[0], p[1], s.upright > 0);
+  pointer(v, m, v.hide ? '2' : T(v, 'Längsmuskeln', 'longitudinal muscles'), m.x + m.w * 0.78, m.y + m.h - 16, q[0], q[1], s.lengthwise > 0);
+  paragraph(v, v.hide ? T(v, 'Welche Muskeln spannen sich an, wenn sich die Flügel heben?', 'Which muscles contract when the wings go up?') : T(v, 'Die Muskeln ziehen nicht am Flügel, sondern verformen die feste Hülle der Brust. Senkrechte Muskeln ziehen die Decke nach unten, die Flügel gehen hoch. Längsmuskeln wölben sie wieder auf, die Flügel schlagen nach unten.', 'The muscles do not pull on the wing but deform the firm shell of the thorax. Vertical muscles pull the roof down and the wings go up. Longitudinal muscles arch it again and the wings beat down.'), b.x + 14, b.y + b.h - th - 4, b.w - 28, { size: f.narrow ? 13.5 : 15, maxH: th });
 }
 
 /* ---------- Rüssellänge ---------- */

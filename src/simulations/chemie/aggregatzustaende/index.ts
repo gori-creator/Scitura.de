@@ -1072,15 +1072,15 @@ export default defineSimulation({
       w.line(`${STATE_NAME[info.from][ctx.lang]} → ${STATE_NAME[info.to][ctx.lang]}`, t.text, 700, 12);
       w.line(
         info.absorbs
-          ? tx('Energie wird zugeführt: Die Teilchen bewegen sich schneller und lösen sich voneinander.', 'Energy is supplied: the particles move faster and break away from each other.')
-          : tx('Energie wird abgegeben: Die Teilchen werden langsamer und rücken zusammen.', 'Energy is released: the particles slow down and move closer together.'),
+          ? tx('Energie wird zugeführt: Die Teilchen lösen sich voneinander und werden beweglicher.', 'Energy is supplied: the particles break away from each other and can move more freely.')
+          : tx('Energie wird abgegeben: Die Teilchen rücken zusammen und halten sich gegenseitig fest.', 'Energy is released: the particles move closer together and hold on to each other.'),
         t.text,
         500,
         13,
       );
       w.y += 4;
       w.line(tx(`Beispiel: ${info.example.de}`, `Example: ${info.example.en}`), t.muted, 500, 12.5);
-      if (tr === 'resublimieren') w.line(tx('Andere Namen: Desublimieren, Deponieren.', 'Also called deposition.'), t.muted, 500, 12);
+      if (tr === 'resublimieren') w.line(tx('Andere Namen: Desublimieren, Deposition.', 'Also called deposition.'), t.muted, 500, 12);
       if (tr === 'verdampfen')
         w.line(
           tx('Sieden: bei der Siedetemperatur, im ganzen Gefäß (Blasen). Verdunsten: schon darunter, nur an der Oberfläche.', 'Boiling: at the boiling point, throughout the liquid (bubbles). Evaporation: below it, only at the surface.'),

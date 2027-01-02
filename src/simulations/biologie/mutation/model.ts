@@ -8,7 +8,7 @@ export const GENE = 'ATGGTGCACCTGACTCCTGAGGAGAAG';
 export const BASES = ['A', 'C', 'G', 'T'] as const;
 export const KINDS = ['tausch', 'einschub', 'verlust'] as const;
 export type Kind = (typeof KINDS)[number];
-export type Effect = 'keine' | 'stumm' | 'missense' | 'nonsense' | 'raster';
+export type Effect = 'keine' | 'stumm' | 'missense' | 'nonsense' | 'raster' | 'start';
 
 /** DNA nach der Mutation; `pos` zählt ab 1 */
 export function mutate(gene: string, art: Kind, pos: number, b: DnaBase): string {
@@ -62,6 +62,7 @@ export function geneResult(art: Kind, pos: number, b: DnaBase): GeneResult {
   let effect: Effect;
   if (dna === GENE) effect = 'keine';
   else if (art !== 'tausch') effect = 'raster';
+  else if (!after.start) effect = 'start';
   else if (after.stopped) effect = 'nonsense';
   else effect = after.aa.join('') === before.aa.join('') ? 'stumm' : 'missense';
   return { before, after, dna, effect };

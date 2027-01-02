@@ -65,6 +65,7 @@ Löslichkeit in g je 100 g Wasser (gerundete Tabellenwerte):
 - Echte Lösungen bleiben beim Abkühlen oft eine Zeit lang **übersättigt**: Es wachsen erst Kristalle, wenn ein Impfkristall oder ein Staubkorn da ist. In der Simulation wachsen sie sofort.
 - Der **Zeitraffer** ist stark verkürzt. Verdunsten dauert Tage, ein großer Alaunkristall wächst über Wochen.
 - Beim **Verdunsten von Zuckerlösung** entsteht zuerst ein dicker Sirup; Kristalle wachsen darin nur sehr langsam.
+- Beim **Alaun** zählen die Zahlen nur den Stoff ohne Kristallwasser. Echte Alaunkristalle bauen Wasser mit ein und sind deshalb fast doppelt so schwer.
 - Im **Teilchenbild** sind die Teilchen viel zu groß und viel zu wenige gezeichnet, und nur flach. Woraus die Teilchen genau bestehen, lernst du später.
 - Echte Kristalle sind selten perfekt: Kanten wachsen ungleich schnell, Kristalle wachsen zusammen.
 
@@ -137,7 +138,7 @@ Nein. Die Teilchen bleiben gleich groß. Ein großer Kristall hat nur mehr Teilc
 
 ### Aufgabe 6: Kochsalz abkühlen (erhöhtes Niveau)
 
-100 g Wasser sind bei 60 °C mit Kochsalz gesättigt. Die Lösung kühlt auf 20 °C ab. Wie viel Gramm Salz kristallisieren aus? Warum so wenig? [Aufgabe laden](?mode=wachsen&st=salz&wm=abkuehlen&lvl=vertieft&ask=0&tw=6)
+100 g Wasser sind bei 60 °C mit Kochsalz gesättigt. Die Lösung kühlt auf 20 °C ab. Wie viel Gramm Salz kristallisieren aus? Warum so wenig? [Aufgabe laden](?mode=wachsen&st=salz&wm=abkuehlen&lvl=vertieft&ask=0&tw=0)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -148,7 +149,7 @@ $37{,}1 - 35{,}9 = 1{,}2$ g. Kochsalz löst sich in warmem und kaltem Wasser fas
 
 ### Aufgabe 7: Alaun abkühlen (erhöhtes Niveau)
 
-100 g Wasser sind bei 60 °C mit Alaun gesättigt (24,8 g gelöst). Die Lösung kühlt auf 20 °C ab, dort lösen sich nur 5,9 g. Wie viel Gramm Alaun kristallisieren aus? [Aufgabe laden](?mode=wachsen&st=alaun&wm=abkuehlen&lvl=vertieft&ask=0&tw=6)
+100 g Wasser sind bei 60 °C mit Alaun gesättigt (24,8 g gelöst). Die Lösung kühlt auf 20 °C ab, dort lösen sich nur 5,9 g. Wie viel Gramm Alaun kristallisieren aus? [Aufgabe laden](?mode=wachsen&st=alaun&wm=abkuehlen&lvl=vertieft&ask=0&tw=0)
 
 <details>
 <summary>Lösung anzeigen</summary>

@@ -1,4 +1,4 @@
-# Klonen und Fortpflanzung im Labor (klonen) – Biologie Nr. 75, Entwurf
+# Klonen und Fortpflanzung im Labor (klonen) – Biologie Nr. 75, gebaut 02.01.2027
 
 Klassenstufen: 9–13 · Voraussetzung: `mitose`, `meiose`. Verweise: `stammzellen`, `zyklus`, `gentechnik`, `pflanzenorgane` (Knolle, Ausläufer), `epigenetik`.
 
@@ -41,6 +41,8 @@ Nachgeschlagen (Suchergebnisse, 02.01.2027):
 **Rechnung Dolly:** 1 / 277 = 0,36 %; 29 / 277 = 10,5 %.
 
 **Modell Vermehrung:** N = a^g. Probe Erdbeere a = 3, 4 Runden: 81. Platz und Verluste fehlen.
+
+**Noch zu prüfen:** Wortlaut des Embryonenschutzgesetzes (die amtliche Seite war beim Bauen nicht erreichbar; die Simulation nennt nur das Klonverbot, keine Strafen). Vermehrungsfaktoren je Runde (Ausläufer 3, Knolle 8, Gewebekultur 4) und der Anteil anfälliger Erbguttypen (2 von 5) sind Modellannahmen. Zellzahlen je Tag (1, 4, 8, 32, 100) sind gerundete Richtwerte.
 
 ## Grenzen und Ton
 

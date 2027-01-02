@@ -84,7 +84,7 @@ export const FACTS: readonly Fact[] = [
   ['Mit Platin, in Meteoriten. Zündkerzen, Urmeter (Platin-Iridium).', 'With platinum, in meteorites. Spark plugs, prototype metre (platinum-iridium).'],
   ['Gediegen. Autokatalysatoren, Schmuck, Krebsmedikamente.', 'Native. Car catalytic converters, jewellery, cancer drugs.'],
   ['Gediegen (Nuggets). Schmuck, Wertanlage, Kontakte in der Elektronik.', 'Native (nuggets). Jewellery, investment, contacts in electronics.'],
-  ['Im Zinnober (HgS). Einziges flüssiges Metall; früher Thermometer, giftig.', 'In cinnabar (HgS). Only liquid metal; formerly thermometers, toxic.'],
+  ['Im Zinnober (HgS). Einziges bei 25 °C flüssiges Metall; früher Thermometer, giftig.', 'In cinnabar (HgS). Only metal that is liquid at 25 °C; formerly thermometers, toxic.'],
   ['Selten. Früher Rattengift, sehr giftig; Spezialgläser.', 'Rare. Formerly rat poison, very toxic; special glasses.'],
   ['Im Bleiglanz (PbS). Autobatterien, Strahlenschutz; giftig.', 'In galena (PbS). Car batteries, radiation shielding; toxic.'],
   ['Selten. Magenmittel, Ersatz für Blei in Loten.', 'Rare. Stomach remedies, lead-free solders.'],

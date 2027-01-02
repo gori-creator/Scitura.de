@@ -188,4 +188,12 @@ describe('Ökologische Nische: Aufgaben', () => {
       if (t.kind === 'ablesen') expect(t.answer).toBe([d.min, d.opt, d.max][Number(d.which)]);
     }
   });
+  it('der gründelnde Schwan steht nicht als falsche Antwort bei der Stockente', () => {
+    const list = all.filter((t) => t.kind === 'vogel' && t.data.bird === 'stockente');
+    expect(list.length).toBeGreaterThan(0);
+    for (const t of list) {
+      expect(t.choices).toHaveLength(4);
+      expect(t.choices!.map((c) => c.de).join()).not.toMatch(/schwan/i);
+    }
+  });
 });

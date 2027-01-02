@@ -1092,15 +1092,15 @@ export function makeTask(n: number): ReactionTask {
         kind,
         level,
         text: L(
-          `Im Energiediagramm liegen die Edukte bei ${e1} kJ/mol, der Gipfel bei ${ea} kJ/mol und die Produkte bei ${e2} kJ/mol. Wie groß ist Δ_rH (mit Vorzeichen)?`,
-          `In the energy diagram the reactants are at ${e1} kJ/mol, the peak at ${ea} kJ/mol and the products at ${e2} kJ/mol. What is Δ_rH (with sign)?`,
+          `Im Energiediagramm liegen die Edukte bei ${e1} kJ/mol, der Gipfel bei ${ea} kJ/mol und die Produkte bei ${numText(e2, 0).de} kJ/mol. Wie groß ist Δ_rH (mit Vorzeichen)?`,
+          `In the energy diagram the reactants are at ${e1} kJ/mol, the peak at ${ea} kJ/mol and the products at ${numText(e2, 0).en} kJ/mol. What is Δ_rH (with sign)?`,
         ),
         answer: e2 - e1,
         tol: 0,
         unit: 'kJ/mol',
         solution: L(
-          `Δ_rH = E(Produkte) − E(Edukte) = ${e2} − ${e1} = ${numText(e2 - e1, 0).de} kJ/mol (${exo ? 'exotherm' : 'endotherm'}). Der Gipfel spielt dafür keine Rolle.`,
-          `Δ_rH = E(products) − E(reactants) = ${e2} − ${e1} = ${numText(e2 - e1, 0).en} kJ/mol (${exo ? 'exothermic' : 'endothermic'}). The peak plays no part in this.`,
+          `Δ_rH = E(Produkte) − E(Edukte) = ${numText(e2, 0).de} − ${e1} = ${numText(e2 - e1, 0).de} kJ/mol (${exo ? 'exotherm' : 'endotherm'}). Der Gipfel spielt dafür keine Rolle.`,
+          `Δ_rH = E(products) − E(reactants) = ${numText(e2, 0).en} − ${e1} = ${numText(e2 - e1, 0).en} kJ/mol (${exo ? 'exothermic' : 'endothermic'}). The peak plays no part in this.`,
         ),
       };
     }

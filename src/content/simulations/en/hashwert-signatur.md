@@ -14,8 +14,8 @@ A **hash function** turns data of any length into a short number of **fixed leng
 | **hash value** | that value, always of the same length |
 | **collision** | two different inputs with the same hash value |
 | **one-way street** | the input cannot be calculated back from the value |
-| **digital signature** | proof who a message comes from and that it is unchanged |
-| **certificate** | a signed statement whose public key this is |
+| **digital signature** | proof of who a message comes from and that it is unchanged |
+| **certificate** | a signed statement saying whose public key it is |
 | **salt** | random characters added to a password before hashing |
 
 **Learning model.** The hash function here has only 8 to 32 bits and is **not secure**. Real hash functions give for example 256 bits.
@@ -36,7 +36,7 @@ A **hash function** turns data of any length into a short number of **fixed leng
 
 There are infinitely many texts but only 2^k values with k bits. So there **must** be texts with the same value (pigeonhole principle).
 
-A collision turns up much earlier than one expects. After about $1.25 \cdot \sqrt{2^k}$ texts two often share a value. This is like the **birthday problem**: with 23 people, two share a birthday with more than 50 %. [Collision with 8 bits](?mode=kollision&ar=paar&kb=8&se=1&st=45)
+A collision turns up much earlier than one expects. After about $1.25 \cdot \sqrt{2^k}$ texts two often share a value. This is like the **birthday problem**: with 23 people, the chance that two share a birthday is more than 50 %. [Collision with 8 bits](?mode=kollision&ar=paar&kb=8&se=1&st=45)
 
 | Bits | Values | Tries until any collision (roughly) |
 |---|---|---|

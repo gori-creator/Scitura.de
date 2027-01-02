@@ -287,7 +287,7 @@ export default defineSimulation({
       else if (kind === 'wk') ctx.set({ wk: Number(a) });
       else if (kind === 'g') ctx.set({ g: caseOf(a).id });
       else if (kind === 'ir') ctx.set({ ir: Number(a) });
-      else if (kind === 'opt') ctx.set({ qa: a });
+      else if (kind === 'opt' && verdict !== 'ok') ctx.set({ qa: a }); // Nach der richtigen Antwort bleibt die Auswahl stehen
       if (mode() !== 'ueben' && kind !== 'map') ctx.announce(message());
       refresh();
     }

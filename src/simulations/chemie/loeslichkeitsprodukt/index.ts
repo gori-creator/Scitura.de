@@ -104,8 +104,8 @@ export default defineSimulation({
           ? L('Liegt der Punkt über der Linie, ist das Ionenprodukt größer als K_L: Es fällt ein Niederschlag aus.', 'If the point lies above the line, the ion product exceeds K_sp: a precipitate forms.')
           : L('Rechne oder wähle die Nummer und gib sie ein.', 'Work it out or choose the number and enter it.'),
   readouts: [
-    { key: 's', label: L('Löslichkeit s', 'Solubility s') },
-    { key: 'q', label: L('Q / K_L', 'Q / K_sp') },
+    { key: 's', label: L('Löslichkeit s', 'Solubility s'), spoiler: true },
+    { key: 'q', label: L('Q / K_L', 'Q / K_sp'), spoiler: true },
   ],
   presets: [
     { id: 'start', label: L('Silberchlorid gesättigt', 'Saturated silver chloride'), values: { mode: 'loesen', salt: 'AgCl', lm: 1 } },
@@ -145,6 +145,8 @@ export default defineSimulation({
     const th = (): ChemTheme => ctx.theme;
     const mode = () => p.mode as Mode;
     const salt = (): Salt => saltById(p.salt);
+    /** Aufgabenmodus (`_hide=1`): gesuchte Werte und Rechenwege auch im Bild verdecken. */
+    const hideKey = () => ctx.isHidden(mode() === 'faellung' ? 'q' : 's');
     const wideOf = (w: number, h: number) => w >= 600 && w / h >= 1.1;
     const KL = () => tx('K_L', 'K_sp');
 
@@ -472,7 +474,7 @@ export default defineSimulation({
       // Beschriftung
       g.save();
       plaque(tx(`${mgText(mg)} ${s.formula} in 100 mL Wasser`, `${mgText(mg)} ${s.formula} in 100 mL water`), cx, r.y + 15, 12, 700, t.text);
-      plaque(d.saturated ? tx('gesättigt – mit Bodenkörper', 'saturated – with solid') : tx('ungesättigt – alles gelöst', 'unsaturated – everything dissolved'), cx, r.y + 33, 11, 600, d.saturated ? t.series[2]! : t.muted);
+      if (!hideKey()) plaque(d.saturated ? tx('gesättigt – mit Bodenkörper', 'saturated – with solid') : tx('ungesättigt – alles gelöst', 'unsaturated – everything dissolved'), cx, r.y + 33, 11, 600, d.saturated ? t.series[2]! : t.muted);
       // Legende
       const lx = r.x + 12;
       g.fillStyle = withAlpha(t.bg, 0.94);
@@ -491,6 +493,7 @@ export default defineSimulation({
 
     /** Balken: gelöst / Bodenkörper. */
     function drawBar(r: Rect): void {
+      if (hideKey()) return;
       const g = surface.g;
       const t = th();
       const s = salt();
@@ -524,6 +527,10 @@ export default defineSimulation({
       const sw = solubility(s);
       const w = card(r, t.series[0]!);
       w.line(s.name[ctx.lang], t.text, 700, 12.5);
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.line(equation(s), t.text, 700, 12);
       w.line(`${KL()} = ${kspExpression(s)} = ${sci(s.Ksp)} ${kspUnit(s)}`, t.series[0]!, 700, 11.5);
       w.line(`p${KL()} = ${num(pKsp(s), 2)}`, t.muted, 600, 11);
@@ -584,7 +591,7 @@ export default defineSimulation({
       const Y = (lg: number) => lg - yMin;
       plot.begin();
       plot.grid();
-      plot.hline(Y(Math.log10(sw)), { color: withAlpha(t.muted, 0.8), width: 1.5, dash: [6, 4] });
+      if (!hideKey()) plot.hline(Y(Math.log10(sw)), { color: withAlpha(t.muted, 0.8), width: 1.5, dash: [6, 4] });
       const ex: [number, number][] = [];
       const ap: [number, number][] = [];
       for (let lc = xMin; lc <= 0.001; lc += 0.05) {
@@ -593,14 +600,15 @@ export default defineSimulation({
         const a = solubilityApprox(s, kat ? 'cation' : 'anion', c);
         if (a < sw * 1.5) ap.push([X(lc), Y(Math.log10(a))]);
       }
-      plot.polyline(ap, { color: withAlpha(t.series[4]!, 0.8), width: 2, dash: [3, 4] });
-      plot.polyline(ex, { color: t.series[0]!, width: 3 });
+      if (!hideKey()) plot.polyline(ap, { color: withAlpha(t.series[4]!, 0.8), width: 2, dash: [3, 4] });
+      if (!hideKey()) plot.polyline(ex, { color: t.series[0]!, width: 3 });
       const c = 10 ** p.lc;
       const sc = solubilityWith(s, kat ? c : 0, kat ? 0 : c);
       plot.vline(X(p.lc), { color: withAlpha(t.muted, 0.5), width: 1, dash: [4, 4] });
-      plot.point(X(p.lc), Y(Math.log10(sc)), { color: t.series[0]!, radius: 6 });
+      if (!hideKey()) plot.point(X(p.lc), Y(Math.log10(sc)), { color: t.series[0]!, radius: 6 });
       axesShifted();
       plot.end();
+      if (hideKey()) return;
       const g = surface.g;
       const r = plot.rect;
       g.save();
@@ -631,7 +639,7 @@ export default defineSimulation({
       const sc = solubilityWith(s, kat ? c : 0, kat ? 0 : c);
       const w = card(r, t.series[0]!);
       w.line(`${s.name[ctx.lang]} · ${KL()} = ${sci(s.Ksp)} ${kspUnit(s)}`, t.text, 700, 12);
-      w.line(equation(s), t.muted, 600, 11);
+      if (!hideKey()) w.line(equation(s), t.muted, 600, 11);
       w.y += 4;
       w.line(
         tx(`Zusatz: ${sci(c)} mol/L ${kat ? s.cation : s.anion} (z. B. aus ${kat ? s.cationSource : s.anionSource})`, `Added: ${sci(c)} mol/L ${kat ? s.cation : s.anion} (e.g. from ${kat ? s.cationSource : s.anionSource})`),
@@ -639,6 +647,10 @@ export default defineSimulation({
         600,
         11.5,
       );
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.line(tx(`Löslichkeit: s = ${sci(sc)} mol/L`, `Solubility: s = ${sci(sc)} mol/L`), t.series[0]!, 700, 12);
       w.line(tx(`in reinem Wasser: ${sci(sw)} mol/L`, `in pure water: ${sci(sw)} mol/L`), t.muted, 600, 11);
       const ratio = sw / sc;
@@ -685,6 +697,12 @@ export default defineSimulation({
       const X = (v: number) => v - LG_MIN;
       plot.begin();
       plot.grid();
+      if (hideKey()) {
+        plot.point(X(p.la), X(p.lb), { color: t.text, radius: 7 });
+        axesShifted();
+        plot.end();
+        return;
+      }
       // Gebiet über der Linie: Niederschlag
       const top: [number, number][] = [];
       for (let lx = LG_MIN; lx <= 0.001; lx += 0.02) {
@@ -718,7 +736,8 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const s = salt();
-      const pr = precipitate(s, 10 ** p.la, 10 ** p.lb);
+      const hide = hideKey();
+      const pr = precipitate(s, 10 ** p.la, hide ? 0 : 10 ** p.lb);
       const h = Math.min(r.h * 0.7, 230);
       const x = r.x + r.w / 2;
       const y = r.y + r.h * 0.5 + h / 2;
@@ -751,7 +770,7 @@ export default defineSimulation({
       board(x - rw / 2, y + 2, rw, 10);
       board(x - rw / 2, railY, rw, 5);
       board(x - rw / 2, railY + 5, rw, 4, edge);
-      plaque(pr.precipitates ? tx('Niederschlag', 'precipitate') : tx('klar', 'clear'), x, y + 27, 12, 700, pr.precipitates ? t.series[3]! : t.series[2]!);
+      plaque(hide ? '?' : pr.precipitates ? tx('Niederschlag', 'precipitate') : tx('klar', 'clear'), x, y + 27, 12, 700, hide ? t.text : pr.precipitates ? t.series[3]! : t.series[2]!);
     }
 
     function drawPrecCard(r: Rect): void {
@@ -760,11 +779,15 @@ export default defineSimulation({
       const ca = 10 ** p.la;
       const cb = 10 ** p.lb;
       const pr = precipitate(s, ca, cb);
-      const w = card(r, pr.precipitates ? t.series[3]! : t.series[2]!);
+      const w = card(r, hideKey() ? t.muted : pr.precipitates ? t.series[3]! : t.series[2]!);
       w.line(`${s.name[ctx.lang]}: ${KL()} = ${sci(s.Ksp)} ${kspUnit(s)}`, t.text, 700, 12);
       w.line(tx(`Fällung aus ${s.cationSource}- und ${s.anionSource}-Lösung`, `Precipitation from ${s.cationSource} and ${s.anionSource} solutions`), t.muted, 600, 11);
       w.y += 4;
       w.line(`c(${s.cation}) = ${sci(ca)} mol/L · c(${s.anion}) = ${sci(cb)} mol/L`, t.text, 600, 11.5);
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.line(`Q = ${kspExpression(s)} = ${sci(pr.Q)} ${kspUnit(s)}`, t.text, 700, 11.5);
       w.line(
         pr.precipitates

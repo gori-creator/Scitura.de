@@ -54,6 +54,7 @@ The medical team decides together with the patient which treatment fits. This pa
 
 ## Limits of the model
 
+- In the model both daughter cells carry the unrepaired error. In real cells it often affects only one of the two.
 - All hours, rates, percentages and the error rate are **model values**. They are **not real incidence figures** and no prediction for any person.
 - The “cell families” are imagined cells and their descendants, not people.
 - Cells and tissue are drawn schematically and not to scale.

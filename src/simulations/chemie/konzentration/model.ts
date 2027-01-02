@@ -234,7 +234,7 @@ export function makeTask(n: number): ConcTask {
       return {
         kind: k,
         level: 1,
-        text: both((l) => (l === 'de' ? `Wie viel mol Salzsäure-Teilchen (HCl) sind in ${V} mL Salzsäure mit c = ${num(l, c, 1)} mol/L?` : `How many mol of HCl are in ${V} mL of hydrochloric acid with c = ${num(l, c, 1)} mol/L?`)),
+        text: both((l) => (l === 'de' ? `Wie viel mol Chlorwasserstoff (HCl) sind in ${V} mL Salzsäure mit c = ${num(l, c, 1)} mol/L gelöst?` : `How many mol of hydrogen chloride (HCl) are dissolved in ${V} mL of hydrochloric acid with c = ${num(l, c, 1)} mol/L?`)),
         answer: nn,
         tol: 0.01,
         unit: 'mol',
@@ -250,7 +250,7 @@ export function makeTask(n: number): ConcTask {
         level: 1,
         text: both((l) => (l === 'de' ? `${ms} g Zucker werden in ${mw} g Wasser gelöst. Wie groß ist der Massenanteil des Zuckers in Prozent?` : `${ms} g of sugar are dissolved in ${mw} g of water. What is the mass fraction of sugar in percent?`)),
         answer: w,
-        tol: 0.01,
+        tol: 0.02,
         unit: '%',
         solution: both((l) => `w = m(${l === 'de' ? 'Zucker' : 'sugar'}) : m(${l === 'de' ? 'Lösung' : 'solution'}) = ${ms} g : ${ms + mw} g = ${num(l, w, 1)} %`),
       };

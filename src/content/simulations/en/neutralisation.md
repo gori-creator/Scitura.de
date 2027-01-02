@@ -45,7 +45,7 @@ Sulfuric acid can give off two H⁺. That is why you need twice as much sodium h
 
 ### Limits of the simulation
 
-- The calculation uses a strong acid and a strong alkali of the same concentration (0.1 mol/L). With weak acids such as acetic acid the equivalence point is not at pH 7.
+- The calculation uses a strong acid and a strong alkali of the same concentration (0.1 mol/L). With weak acids such as acetic acid the solution is not neutral but slightly alkaline when equal amounts of acid and alkali are present (equivalence point).
 - In the particle picture each particle stands for very many real particles; the water molecules of the solution itself are left out.
 - The temperature rise is calculated without heat losses.
 
