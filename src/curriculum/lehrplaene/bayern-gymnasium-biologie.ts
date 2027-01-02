@@ -41,6 +41,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT5 2.3.1",
               title: L("Informationsaufnahme, -verarbeitung und Reaktion", "Receiving and processing information, reacting"),
               summary: L("Sinnesorgane im Überblick, Reiz-Reaktions-Kette, Schutz der Sinne und Einfluss von Suchtmitteln auf die Reaktion.", "Overview of the sense organs, stimulus-response chain, protecting the senses and effects of drugs on reaction."),
+              simulations: ["sinne"],
             },
             {
               code: "NT5 2.3.2",
@@ -142,6 +143,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
               code: "NT6 1.3.4",
               title: L("Informationsaufnahme", "Sensing information"),
               summary: L("Besondere Sinnesleistungen wie Ultraschallortung oder Seitenlinienorgan.", "Special senses such as echolocation or the lateral line organ."),
+              simulations: ["sinne"],
             },
           ],
         },

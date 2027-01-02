@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **118 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **112 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (96)
+## Biologie (90)
 
 ### Baden-Württemberg · Gymnasium (4)
 
@@ -316,35 +316,31 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | 3.4.3.3 | Nervensystem › Sinneszelle und Wahrnehmung | Reizaufnahme und Transduktion sowie Entstehung der Wahrnehmung im Gehirn. Im Leistungsfach zusätzlich: Second-Messenger-Prinzip an der Lichtsinneszelle. |
 | 11/12 | 3.4.5 | Reproduktionsbiologie | Geschlechtliche und ungeschlechtliche Fortpflanzung, Klonen, künstliche Befruchtung, Keimbahntherapie und Pränataldiagnostik bewerten. Im Leistungsfach zusätzlich: Präimplantationsdiagnostik und ein moderner Therapieansatz (etwa bei Krebs oder mit Stammzellen). |
 
-### Bayern · Gymnasium (8)
+### Bayern · Gymnasium (6)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5 | NT5 2.3.1 | Der Mensch als Lebewesen › Informationsaufnahme, -verarbeitung und Reaktion | Sinnesorgane im Überblick, Reiz-Reaktions-Kette, Schutz der Sinne und Einfluss von Suchtmitteln auf die Reaktion. |
 | 6 | NT6 1.2.3 | Samenpflanzen als Lebewesen › Reizbarkeit der Pflanzen | Reaktionen auf Licht wie die Krümmung zum Licht und Vergleich mit der Reiz-Reaktions-Kette. |
 | 6 | NT6 1.3.1 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Aktive Bewegung | Fortbewegung im Wasser, an Land und in der Luft und Übertragung auf Technik. |
 | 6 | NT6 1.3.3 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Fortpflanzung und Individualentwicklung | Befruchtung, Eier, Metamorphose, Jungentypen, Brutpflege und Signale bei der Balz. |
-| 6 | NT6 1.3.4 | Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit › Informationsaufnahme | Besondere Sinnesleistungen wie Ultraschallortung oder Seitenlinienorgan. |
 | 8 | B8 5 | Suchtgefahren und Gesundheit | Genuss und Sucht unterscheiden, Suchtformen und Ursachen, Lebenskompetenzen. |
 | 9 | B9 6 | Ökosystem Boden | Bodeneigenschaften, Nahrungsnetz, Humusbildung, Kohlenstoffkreislauf und Bodenschutz. |
 | 13 | B13 4.3 | Ökologie und Biodiversität › Ökologie der Biosphäre | Zusammenarbeit von Disziplinen und Abwägen von Handlungsoptionen bei globalen Veränderungen. Auf erhöhtem Niveau zusätzlich: Wechselwirkungen von Biomen, Umweltchemikalien, Mikroplastik und invasive Arten. |
 
-### Berlin · Gymnasium (6)
+### Berlin · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | 3.1 | Von den Sinnen zum Messen | Sinnesorgane nehmen Reize auf, aus denen eine Wahrnehmung entsteht; Sinne sind auf bestimmte Reize spezialisiert und haben Grenzen. |
 | 5/6 | 3.2 | Stoffe im Alltag | Stoffe mit den Sinnen nach Aussehen, Geruch und Geschmack wahrnehmen; Kompostierung als Stoffumwandlung durch Lebewesen. |
 | 5/6 | 3.3.2 | Die Sonne als Energiequelle › Wärmeisolation und Sonnenschutz | Wie sich Lebewesen vor Wärmeverlust schützen und wie die Haut auf Sonnenstrahlung reagiert. |
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
 | 9/10 | 3.5.1 | Gesundheit – Krankheit › Bakterien, Viren und Infektionskrankheiten | Merkmale von Bakterien, Bau und Vermehrung von Viren, Antibiotika und Beispiele für Infektionen. |
 | 9/10 | 3.6.3 | Bau und Funktion des Nervensystems › Sucht und Suchtprävention | Legale und illegale Drogen, Wege in die Abhängigkeit und Vorbeugung. |
 
-### Brandenburg · Gymnasium (6)
+### Brandenburg · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | 3.1 | Von den Sinnen zum Messen | Sinnesorgane nehmen Reize auf, aus denen eine Wahrnehmung entsteht; Sinne sind auf bestimmte Reize spezialisiert und haben Grenzen. |
 | 5/6 | 3.2 | Stoffe im Alltag | Stoffe mit den Sinnen nach Aussehen, Geruch und Geschmack wahrnehmen; Kompostierung als Stoffumwandlung durch Lebewesen. |
 | 5/6 | 3.3.2 | Die Sonne als Energiequelle › Wärmeisolation und Sonnenschutz | Wie sich Lebewesen vor Wärmeverlust schützen und wie die Haut auf Sonnenstrahlung reagiert. |
 | 5/6 | 3.7.4 | Körper und Gesundheit › Suchtprävention | Stoffliche und nichtstoffliche Suchtmittel und Strategien, sich gegen Suchtverhalten zu schützen. |
@@ -393,7 +389,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | G.4 | Genetik › Krebs | Im Leistungskurs zusätzlich: Entstehung von Krebs, Onkogene und Therapieansätze. |
 | 11/12 | E.1 | Evolution › Entstehung von Leben | Uratmosphäre, Miller-Urey-Experiment, Endosymbiontentheorie und Vielzeller. Im Leistungskurs zusätzlich: Archaeen. |
 
-### Niedersachsen · Gymnasium (11)
+### Niedersachsen · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -402,7 +398,6 @@ Alle Lernbereiche haben eine Simulation.
 | 5/6 | FW3 | Steuerung und Regelung | Tiere als gleichwarm oder wechselwarm einordnen. |
 | 5/6 | FW4.1 | Stoff- und Energieumwandlung › Bedürfnisse der Pflanzen | Licht, Mineralstoffe und Wasser als wichtige Faktoren für Pflanzen. |
 | 5/6 | FW5.1 | Information und Kommunikation › Verständigung bei Tieren | Artgenossen verständigen sich mit arttypischen Signalen. |
-| 5/6 | FW5.2 | Information und Kommunikation › Wahrnehmungswelten | Unterschiedliche Sinnesleistungen bei Mensch und Tieren. |
 | 5/6 | FW7.3 | Variabilität und Angepasstheit › Anpassung durch Beanspruchung | Organe wie Muskeln verändern sich durch Beanspruchung oder Nichtbenutzung. |
 | 9/10 | FW6.4 | Reproduktion › Gene, Merkmale und Umwelt | Gene als Chromosomenabschnitte mit Bauanleitungen; Gene und Umwelt prägen den Phänotyp. |
 | 12/13 | QP1.1 | Leben und Energie › Energie für Lebensprozesse | Kopplung über ATP/ADP und Wärmeabgabe als Energieentwertung. |
@@ -417,11 +412,10 @@ Alle Lernbereiche haben eine Simulation.
 | 11 | EF.4 | Inhaltsfeld Zellbiologie › Stoffgruppen | Kohlenhydrate, Lipide und Proteine. |
 | 12/13 | Q.4.4 | Inhaltsfeld Genetik und Evolution › Krebs | Im Leistungskurs zusätzlich: Krebszellen, Onkogene, Anti-Onkogene und personalisierte Medizin. |
 
-### Rheinland-Pfalz · Gymnasium (6)
+### Rheinland-Pfalz · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5/6 | TF1 | Themenfeld 1: Von den Sinnen zum Messen (biologischer Anteil) | Sinnesorgane und ihre Grenzen, Wahrnehmung im Gehirn und Gesunderhaltung der Sinne. |
 | 7–10 | TF11 | Themenfeld 11: Biowissenschaften und Gesellschaft | Gentechnik, Gendiagnostik und Reproduktionsmedizin beurteilen. |
 | 12/13 | LT1.W | Leitthema 1: Leben und Energie (Qualifikationsphase) › Wahlpflichtbausteine zu Leben und Energie | Zwei werden gewählt: Vielzeller, Mikroskopie, Chemie, Wasserhaushalt, Energiehaushalt, Atmung und Kreislauf, Ernährung, Sport, Mikroorganismen, Zellverfahren, Biotechnologie. |
 | 12/13 | LT2.W | Leitthema 2: Genetische Grundlagen des Lebens › Wahlpflichtbausteine zur Genetik | Zwei werden gewählt: Meilensteine, Züchtung, Gene und Umwelt, Entwicklung, Altern, Geschlecht, Fortpflanzung, Reproduktionsmedizin, Immunbiologie, Allergien, Diagnostik. |
