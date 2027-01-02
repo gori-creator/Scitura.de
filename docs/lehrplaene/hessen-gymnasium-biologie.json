@@ -402,7 +402,8 @@
             "en": "Blood components, clotting, blood groups, immune defence, vaccination, HIV and AIDS."
           },
           "simulations": [
-            "immunsystem"
+            "immunsystem",
+            "blut"
           ]
         },
         {

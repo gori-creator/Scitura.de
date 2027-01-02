@@ -12024,6 +12024,24 @@ Zweig `bilder/r245-<lauf>`, Steckbrief `docs/biologie/steckbriefe/stickstoffkrei
 2. > One dense healthy tuft of dark green ryegrass, upright narrow blades, no roots, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 3. > One whole soybean plant with three-part leaves and several green pods, no roots, seen from the side, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
 
+## Runde 246 · Biologie: Bilder für `blut` · offen (02.01.2027)
+
+Zweig `bilder/r246-<lauf>`, Steckbrief `docs/biologie/steckbriefe/blut.md`. Sehfeld, Gefäß, Testkarte, Merkmale und Antikörper zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P61 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/blut/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `zentrifuge.webp` | 512 × 384 | transparent | Zentrifuge | gezeichneter Rotor von oben |
+| 2 | `plasmabeutel.webp` | 384 × 512 | transparent | Spenden und empfangen | umgefärbter Blutbeutel |
+| 3 | `schorf.webp` | 512 × 384 | Foto | Wunde schließt sich | Foto mit Pflaster |
+
+**Prompts**
+
+1. > One small laboratory centrifuge with open lid, rotor with six tube holders visible from slightly above, white housing, blank without any writing, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+2. > One blood bank plasma bag filled with clear yellow plasma, blank white label without any writing, short tubing, front view, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+3. > Close-up of a small healing scrape on an adult forearm covered by a dry brown scab, clean skin around it, no blood, soft daylight, photorealistic, sharp, no text
+
 ## Runde 223 · Biologie: Bilder für `biodiversitaet` · offen (01.01.2027)
 
 Zweig `bilder/r223-<lauf>`, Steckbrief `docs/biologie/steckbriefe/biodiversitaet.md`. Landschaft, Teiche und Straßen zeichnet die Simulation selbst, alle anderen Arten sind vorhanden.

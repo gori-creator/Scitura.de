@@ -463,8 +463,9 @@
                 "de": "Aufgaben der Blutbestandteile und AB0-Blutgruppen.",
                 "en": "Functions of blood components and ABO blood groups."
               },
-              "simulations": [],
-              "luecke": "Blut"
+              "simulations": [
+                "blut"
+              ]
             },
             {
               "code": "7.3.2",

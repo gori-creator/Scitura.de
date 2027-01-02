@@ -462,7 +462,8 @@
                 "en": "Blood components, vessels, heart, systemic and pulmonary circulation, pulse, blood pressure, heart health."
               },
               "simulations": [
-                "herz-kreislauf"
+                "herz-kreislauf",
+                "blut"
               ]
             },
             {

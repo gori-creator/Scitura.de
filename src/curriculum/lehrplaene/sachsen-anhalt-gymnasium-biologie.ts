@@ -166,7 +166,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K4.3",
               title: L("Herz, Blut und Kreislauf", "Heart, blood and circulation"),
               summary: L("Stofftransport, Ausscheidung, Puls und Blutdruck.", "Transport, excretion, pulse and blood pressure."),
-              simulations: ["herz-kreislauf"],
+              simulations: ["herz-kreislauf", "blut"],
             },
             {
               code: "K4.4",

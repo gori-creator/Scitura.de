@@ -178,7 +178,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.3.6",
               title: L("Blut und Herz-Kreislauf-System", "Blood and circulatory system"),
               summary: L("Kreislauf, Herz, Blutbestandteile, Blutgruppen und Zusammenwirken der Organsysteme.", "Circulation, heart, blood components, blood groups and interplay of organ systems."),
-              simulations: ["herz-kreislauf"],
+              simulations: ["herz-kreislauf", "blut"],
             },
             {
               code: "2.1.1.3.7",

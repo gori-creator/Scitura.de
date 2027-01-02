@@ -512,7 +512,8 @@
                 "en": "Structure of heart and circulation including diseases, blood components and blood groups; measuring pulse and blood pressure."
               },
               "simulations": [
-                "herz-kreislauf"
+                "herz-kreislauf",
+                "blut"
               ]
             },
             {

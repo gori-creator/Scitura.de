@@ -430,7 +430,8 @@
                 "en": "Blood components, ABO blood groups, heart and circulation, pulse measurements, blood and organ donation."
               },
               "simulations": [
-                "herz-kreislauf"
+                "herz-kreislauf",
+                "blut"
               ]
             },
             {

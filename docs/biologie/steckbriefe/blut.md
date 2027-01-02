@@ -1,4 +1,4 @@
-# Blut und Blutgruppen (blut) – Biologie Nr. 60, Entwurf
+# Blut und Blutgruppen (blut) – Biologie Nr. 60, gebaut 02.01.2027
 
 Klassenstufen: 7–10 · Voraussetzung: `herz-kreislauf`. Verweise: `atmung` (Gasaustausch), `immunsystem` (Abwehr, Antikörper), `osmose` (Blutkörperchen in Salzlösung), `humangenetik`.
 
@@ -21,12 +21,12 @@ Klassenstufen: 7–10 · Voraussetzung: `herz-kreislauf`. Verweise: `atmung` (Ga
 
 ## Ansichten (`mode`)
 
-1. **Zentrifuge** (`trenn`; `t` Zeit, `hk` Zellanteil 30–55 %): Röhrchen einsetzen und drehen, Schichten entstehen; Schicht antippen für Inhalt und Aufgabe.
-2. **Blut unter dem Mikroskop** (`ausstrich`; `x`, `y`, `z` Zählungen): Sehfeld verschieben, Zellen antippen und zählen, Verhältnis berechnen.
-3. **Wunde schließt sich** (`wunde`; `s` Schritt, `plaett` 0/1, `ca` 0/1): verletztes Gefäß; Plättchen oder Calcium wegnehmen und sehen, an welcher Stelle der Vorgang stehen bleibt.
-4. **Blutgruppe bestimmen** (`test`; `person` 1–8, `tropf`): Testflüssigkeiten Anti-A, Anti-B, Anti-D auf drei Felder tropfen; Verklumpung lesen, Gruppe nennen. Darunter die Oberfläche der Zellen in der Lupe.
-5. **Spenden und empfangen** (`spende`; `e` Empfänger, `k` Konserve, `art` zellen/plasma): Beutel anschließen wird nur am Modell geprüft; Antikörper und Merkmale treffen zusammen oder nicht.
-6. **Üben** (`ueben`): mindestens 12 Aufgabenarten, zwei Niveaus.
+1. **Zentrifuge** (`trenn`; `t` 0–10 min, `hk` Zellanteil 30–55 %, `teil` Schicht, `an` läuft): Schichten entstehen im Foto des Röhrchens; Schicht antippen für Inhalt und Aufgabe.
+2. **Blut unter dem Mikroskop** (`ausstrich`; `x`, `y` Lage, `fund` gefundene weiße Zellen, `zelle`): Sehfeld ziehen, Zellen antippen, alle fünf Arten weißer Zellen finden. Gezählt wird nicht, weil im Modell zu viele weiße Zellen liegen.
+3. **Wunde schließt sich** (`wunde`; `s` Schritt, `plaett`, `ca`): vier Schritte; ohne Plättchen endet der Vorgang nach Schritt 1, ohne Calcium nach Schritt 2.
+4. **Blutgruppe bestimmen** (`test`; `probe` 1–8, `tropf`, `tipp`): drei Felder betropfen, Gruppe wählen; erst danach zeigt die Lupe Merkmale und Antikörper.
+5. **Spenden und empfangen** (`spende`; `e`, `k`, `art` zellen/plasma): Beutel und Blut des Empfängers, Anteil passender Spender.
+6. **Üben** (`ueben`): zwölf Aufgabenarten, zwei Niveaus.
 
 ## Prüfwerte
 
@@ -41,10 +41,12 @@ Nachgeschlagen (Suchergebnisse, 01.01.2027):
 
 **Rechnung:** 5 L mit 5 Millionen Zellen je µl sind 25 Billionen rote Blutkörperchen; bei 120 Tagen Lebensdauer entstehen rund 2,4 Millionen je Sekunde.
 
+**Noch zu prüfen:** Weiße Blutkörperchen: Simulation nennt 6000 bis 8000 je µl (Quelle oben), die Lehrbuchspanne ist breiter. Annahmen im Modell: Tempo der Trennung, Blutaustritt je Schritt (100, 55, 15, 2, 0 %), „eine weiße auf 700 rote“ aus den Mittelwerten gerechnet. Kurzbeschreibungen der fünf weißen Zellen sind Lehrbuchwissen. Vor der Veröffentlichung sollte eine Lehrkraft die Ansicht „Spenden und empfangen“ lesen.
+
 ## Grenzen und Ton
 
 Sachlich, kein Spendenaufruf, keine Deutung eigener Werte. Echte Kliniken geben möglichst gleiche Gruppen und testen vorher; weitere Merkmale fehlen hier. Keine Blutentnahme im Unterricht. Kein Zusammenhang von Blutgruppe und Charakter. Kein Vaterschafts-Beispiel mit Familien.
 
 ## Bilder
 
-Geliefert (`incoming/blut`): blut-zentrifugiert in 1 (Endbild), blutausstrich in 2 (Vergleichsfoto, das bewegliche Sehfeld zeichnen), blutbeutel in 5 (leeres Etikett, Gruppe als Text darüber). Vorhanden: blutroehrchen (`uneigentliche-integrale`) in 1 als Startbild, erythrozyt-rund (`proteinbiosynthese`) in 1 und 4, pflaster (`immunsystem`) in 3. Gerinnung und Testkärtchen zeichnen. Titelbild bestellt (P61).
+Eingebaut: 6 Fotos in `src/assets/sims/blut` (Liste in `docs/BILDER.md`). Sehfeld, Gefäß, Rotor, Testkarte, Merkmale und Antikörper sind gezeichnet. Den Plasmabeutel färbt die Simulation aus dem Blutbeutel um. Nachbestellt in Runde 246. Titelbild bestellt (P61).

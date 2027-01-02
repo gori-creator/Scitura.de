@@ -336,7 +336,8 @@
                 "en": "Composition and functions of blood, compatibility of blood groups. Optional: blood and organ donation."
               },
               "simulations": [
-                "herz-kreislauf"
+                "herz-kreislauf",
+                "blut"
               ]
             },
             {

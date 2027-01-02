@@ -220,6 +220,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "7.3.1",
               title: L("Blut", "Blood"),
               summary: L("Aufgaben der Blutbestandteile und AB0-Blutgruppen.", "Functions of blood components and ABO blood groups."),
+              simulations: ["blut"],
             },
             {
               code: "7.3.2",

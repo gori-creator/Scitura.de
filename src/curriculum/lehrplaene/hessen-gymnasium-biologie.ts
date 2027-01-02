@@ -193,7 +193,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
           code: "9.2",
           title: L("Blut und Immunsystem (14 Std.)", "Blood and immune system (14 h)"),
           summary: L("Blutbestandteile, Gerinnung, Blutgruppen, Immunabwehr, Impfung sowie HIV und AIDS.", "Blood components, clotting, blood groups, immune defence, vaccination, HIV and AIDS."),
-          simulations: ["immunsystem"],
+          simulations: ["immunsystem", "blut"],
         },
         {
           code: "9.3",

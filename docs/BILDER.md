@@ -9599,6 +9599,19 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Vier Fotos
 | `stickstoffkreislauf` | `meer` | `src/assets/sims/stickstoffkreislauf/meer.webp` (aus `dichte-auftrieb`) | 512 × 288 | Die ganze Erde, Üben | Name als Text |
 | `stickstoffkreislauf` | `weizenaehren` | `src/assets/sims/stickstoffkreislauf/weizenaehren.webp` (aus `biodiversitaet`) | 256 × 512 | Acker, Üben | Name als Text |
 | `stickstoffkreislauf` | `wurzelknoellchen` | `src/assets/sims/stickstoffkreislauf/wurzelknoellchen.webp` (aus `incoming/stickstoffkreislauf`) | 384 × 512 | Üben (nur der Wurzelteil) | Name als Text |
+
+## Biologie: Blut und Blutgruppen (`blut`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Drei Fotos kommen aus `incoming`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 246.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `blut` | `blut-zentrifugiert` | `src/assets/sims/blut/blut-zentrifugiert.webp` (aus `incoming/blut`) | 384 × 512 | Zentrifuge (Schichten werden gestreckt), Üben | Name als Text |
+| `blut` | `blutausstrich` | `src/assets/sims/blut/blutausstrich.webp` (aus `incoming/blut`) | 512 × 384 | Blut unter dem Mikroskop (Vergleichsfoto), Üben | Name als Text |
+| `blut` | `blutbeutel` | `src/assets/sims/blut/blutbeutel.webp` (aus `incoming/blut`) | 384 × 512 | Spenden und empfangen (für Plasma umgefärbt), Üben | Name als Text |
+| `blut` | `blutroehrchen` | `src/assets/sims/blut/blutroehrchen.webp` (aus `uneigentliche-integrale`) | 512 × 384 | Blutgruppe bestimmen, Üben | Name als Text |
+| `blut` | `erythrozyt-rund` | `src/assets/sims/blut/erythrozyt-rund.webp` (aus `proteinbiosynthese`) | 384 × 384 | Blutgruppe bestimmen, Spenden, Üben | Name als Text |
+| `blut` | `pflaster` | `src/assets/sims/blut/pflaster.webp` (aus `immunsystem`) | 512 × 384 | Wunde, Üben | Name als Text |
 ## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
 
 Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).

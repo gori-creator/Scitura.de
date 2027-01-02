@@ -895,8 +895,9 @@
                 "de": "Bedarf an Blutspenden und wer spenden kann.",
                 "en": "The need for blood donations and who can give."
               },
-              "simulations": [],
-              "luecke": "Blut"
+              "simulations": [
+                "blut"
+              ]
             }
           ]
         },

@@ -207,7 +207,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "6.1",
               title: L("Blut und Herz", "Blood and heart"),
               summary: L("Blutbestandteile, AB0-Blutgruppen, Herz und Kreislauf, Pulsmessungen, Blut- und Organspende.", "Blood components, ABO blood groups, heart and circulation, pulse measurements, blood and organ donation."),
-              simulations: ["herz-kreislauf"],
+              simulations: ["herz-kreislauf", "blut"],
             },
             {
               code: "6.2",
