@@ -315,7 +315,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "EP1.1",
               title: L("Biomembranen und Stofftransport", "Biomembranes and transport"),
               summary: L("Pflanzliche Zelle und Gewebe mikroskopieren, Diffusion, Osmose, Plasmolyse, Bau der Membran, aktiver und passiver Transport.", "Microscopy of plant cells and tissues, diffusion, osmosis, plasmolysis, membrane structure, active and passive transport."),
-              simulations: ["osmose", "zelle-mikroskop"],
+              simulations: ["osmose", "zelle-mikroskop", "biomembran"],
             },
             {
               code: "EP1.2",

@@ -299,6 +299,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.2.3",
               title: L("Allergie", "Allergy"),
               summary: L("Ablauf allergischer Reaktionen, Umgang im Alltag und Notfallmaßnahmen.", "How allergic reactions happen, everyday management and emergency measures."),
+              simulations: ["allergien"],
             },
           ],
         },
@@ -500,6 +501,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "Z.2",
               title: L("Biomembran", "Biomembrane"),
               summary: L("Aufbau, Flüssig-Mosaik-Modell und Funktionen. Im Leistungskurs zusätzlich: Geschichte der Membranmodelle, Glykoproteine und Glykolipide.", "Structure, fluid mosaic model and functions. Advanced course also: history of membrane models, glycoproteins and glycolipids."),
+              simulations: ["biomembran"],
             },
             {
               code: "Z.3",
