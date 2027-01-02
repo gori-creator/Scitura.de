@@ -9205,6 +9205,32 @@ Neue Fotos aus P54 (Abschnitt P54-A) und P55 (Abschnitte P55-B und P55-C), Promp
 | `mutation` | `sonnencreme` | `src/assets/sims/mutation/sonnencreme.webp` (aus `em-spektrum/sonnencreme.webp`) | 270 × 556 | UV mit Lichtschutz, Üben | gezeichnete Tube |
 | `mutation` | `hantel` | `src/assets/sims/mutation/hantel.webp` (aus `bewegung/hantel.webp`) | 512 × 384 | Muskeln | gezeichnete Hantel |
 | `mutation` | `src/assets/vorschau/mutation.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-C |
+## Biologie: Insekten (`insekten`, 01.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Vierzehn Fotos aus den Lieferungen P54 und P55 (`incoming/insekten/`), Prompts dazu in `docs/bilder-pakete/pakete.json`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 234.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `insekten` | `ameise` | `src/assets/sims/insekten/ameise.webp` (aus `bestimmen/ameise.webp`) | 256 × 221 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `bienenkoenigin` | `src/assets/sims/insekten/bienenkoenigin.webp` (aus `bilder/p54`) | 384 × 384 | Königin, Arbeiterin, Drohn | Name als Text |
+| `insekten` | `bienenwabe` | `src/assets/sims/insekten/bienenwabe.webp` (aus `bilder/p55`) | 512 × 384 | Ein Bienenleben | Name als Text |
+| `insekten` | `facettenauge` | `src/assets/sims/insekten/facettenauge.webp` (aus `bilder/p55`) | 512 × 384 | Facettenauge | Name als Text |
+| `insekten` | `heuschrecke-larve` | `src/assets/sims/insekten/heuschrecke-larve.webp` (aus `bilder/p55`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
+| `insekten` | `heuschrecke` | `src/assets/sims/insekten/heuschrecke.webp` (aus `bestimmen/heuschrecke.webp`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `honigbiene` | `src/assets/sims/insekten/honigbiene.webp` (aus `bestimmen/honigbiene.webp`) | 768 × 512 | fast alle Ansichten | Name als Text |
+| `insekten` | `hummel` | `src/assets/sims/insekten/hummel.webp` (aus `bilder/p54`) | 384 × 384 | Nektar, Ordnung, Aufgaben | Name als Text |
+| `insekten` | `libelle` | `src/assets/sims/insekten/libelle.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `maikaefer` | `src/assets/sims/insekten/maikaefer.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `marienkaefer` | `src/assets/sims/insekten/marienkaefer.webp` (aus `bestimmen/marienkaefer.webp`) | 640 × 341 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `sonnenblume` | `src/assets/sims/insekten/sonnenblume.webp` (aus `bestimmen/sonnenblume.webp`) | 384 × 768 | Facettenauge, Ein Bienenleben | Name als Text |
+| `insekten` | `spinne` | `src/assets/sims/insekten/spinne.webp` (aus `bestimmen/spinne.webp`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
+| `insekten` | `stechmuecke` | `src/assets/sims/insekten/stechmuecke.webp` (aus `bilder/p54`) | 384 × 384 | Mundwerkzeuge, Fliegen | Name als Text |
+| `insekten` | `stubenfliege` | `src/assets/sims/insekten/stubenfliege.webp` (aus `bilder/p54`) | 384 × 384 | Mundwerkzeuge, Nektar, Fliegen | Name als Text |
+| `insekten` | `tagpfauenauge-eier` | `src/assets/sims/insekten/tagpfauenauge-eier.webp` (aus `bilder/p55`) | 384 × 384 | Verwandlung | Name als Text |
+| `insekten` | `tagpfauenauge-puppe` | `src/assets/sims/insekten/tagpfauenauge-puppe.webp` (aus `bilder/p55`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
+| `insekten` | `tagpfauenauge-raupe` | `src/assets/sims/insekten/tagpfauenauge-raupe.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Aufgaben | Name als Text |
+| `insekten` | `tagpfauenauge` | `src/assets/sims/insekten/tagpfauenauge.webp` (aus `bilder/p54`) | 384 × 384 | Verwandlung, Mundwerkzeuge, Nektar, Fliegen | Name als Text |
+| `insekten` | `wespe` | `src/assets/sims/insekten/wespe.webp` (aus `bilder/p54`) | 384 × 384 | Welche Ordnung?, Aufgaben | Name als Text |
 ## Biologie: Wirbellose Tiere (`wirbellose`, 02.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 236.

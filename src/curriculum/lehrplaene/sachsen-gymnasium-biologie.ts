@@ -144,6 +144,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.2",
               title: L("Insekten und Bienenstaat", "Insects and the bee colony"),
               summary: L("Insektenordnungen, Metamorphose, Angepasstheiten und Arbeitsteilung bei der Honigbiene.", "Insect orders, metamorphosis, adaptations and division of labour in honeybees."),
+              simulations: ["insekten"],
             },
           ],
         },

@@ -140,6 +140,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K3.2",
               title: L("Insekten", "Insects"),
               summary: L("Fortbewegung, Ernährung, Metamorphose, Honigbiene, Massenvermehrung.", "Movement, feeding, metamorphosis, honeybee, mass outbreaks."),
+              simulations: ["insekten"],
             },
           ],
         },

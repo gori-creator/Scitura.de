@@ -261,6 +261,7 @@
               },
               "simulations": [
                 "bestimmen",
+                "insekten",
                 "wirbellose"
               ]
             },

@@ -110,6 +110,7 @@ export const badenWuerttembergGymnasiumBiologie: StateCurriculum = {
               code: "3.1.7.2",
               title: L("Insekten", "Insects"),
               summary: L("Körperbau im Vergleich zu Wirbeltieren, vollständige und unvollständige Verwandlung, Angepasstheiten und die Beziehung zu Blütenpflanzen.", "Body structure compared with vertebrates, complete and incomplete metamorphosis, adaptations and the relationship with flowering plants."),
+              simulations: ["insekten"],
             },
           ],
         },
