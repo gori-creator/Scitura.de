@@ -289,6 +289,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
           code: "10",
           title: L("Entwicklung des Lebens auf der Erde", "Development of life on Earth"),
           summary: L("Entstehung des Lebens, Erdzeitalter, Fossilbildung und Altersbestimmung.", "Origin of life, geological eras, fossil formation and dating methods."),
+          simulations: ["fossilien"],
         },
         {
           code: "11",
@@ -299,7 +300,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "11.1",
               title: L("Belege und Stammbäume", "Evidence and phylogenetic trees"),
               summary: L("Fossilien, Homologie und Analogie, Mosaikformen, Stammbäume der Wirbeltiere, Landgang.", "Fossils, homology and analogy, mosaic forms, vertebrate phylogeny, the move onto land."),
-              simulations: ["verwandtschaft"],
+              simulations: ["verwandtschaft", "fossilien"],
             },
             {
               code: "11.2",
