@@ -61,6 +61,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.2",
               title: L("Ohr", "The ear"),
               summary: L("Bau des Ohrs und Aufgaben seiner Teile.", "Structure of the ear and the functions of its parts."),
+              simulations: ["ohr"],
             },
             {
               code: "2.1.3",

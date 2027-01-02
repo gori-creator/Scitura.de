@@ -312,7 +312,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.3.2",
               title: L("Sinnesorgan nach Wahl", "A chosen sense organ"),
               summary: L("Auge, Nase, Ohr oder Haut: Bau, Funktion, Störungen und Schutz.", "Eye, nose, ear or skin: structure, function, disorders and protection."),
-              simulations: ["auge"],
+              simulations: ["auge", "ohr"],
             },
           ],
         },

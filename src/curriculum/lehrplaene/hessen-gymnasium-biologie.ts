@@ -178,6 +178,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "9.1.2",
               title: L("Ohr", "Ear"),
               summary: L("Schallleitung, Haarzellen, Gleichgewichtssinn und Schutz.", "Sound conduction, hair cells, sense of balance and protection."),
+              simulations: ["ohr"],
             },
             {
               code: "9.1.3",

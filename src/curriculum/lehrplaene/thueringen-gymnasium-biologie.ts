@@ -155,7 +155,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.3.2",
               title: L("Nervensystem und Sinne", "Nervous system and senses"),
               summary: L("Auge oder Ohr, Reiz-Reaktions-Kette, Nervenzelle, Lernen und Gesunderhaltung.", "Eye or ear, stimulus–response chain, neuron, learning and staying healthy."),
-              simulations: ["auge", "gehirn-lernen"],
+              simulations: ["auge", "gehirn-lernen", "ohr"],
             },
             {
               code: "2.1.1.3.3",
