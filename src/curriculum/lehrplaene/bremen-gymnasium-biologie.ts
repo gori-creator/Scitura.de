@@ -458,7 +458,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q3.3",
               title: L("Genregulation, Epigenetik und Krebs", "Gene regulation, epigenetics and cancer"),
               summary: L("Transkriptionsfaktoren und Methylierung bei Eukaryoten. Im Leistungskurs zusätzlich: Histonmodifikation, Krebsgene, RNA-Interferenz.", "Transcription factors and methylation in eukaryotes. Advanced course additionally: histone modification, cancer genes, RNA interference."),
-              simulations: ["genregulation"],
+              simulations: ["genregulation", "epigenetik"],
             },
             {
               code: "Q3.4",
