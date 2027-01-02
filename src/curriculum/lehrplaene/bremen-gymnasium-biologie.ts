@@ -212,7 +212,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "6.2",
               title: L("Grundlagen der Immunität", "Basics of immunity"),
               summary: L("Barrieren, Übertragungswege, Bakterien und Viren, Immunreaktion, Impfung und Antibiotika.", "Barriers, routes of transmission, bacteria and viruses, immune response, vaccination and antibiotics."),
-              simulations: ["immunsystem"],
+              simulations: ["immunsystem", "bakterien-viren"],
             },
           ],
         },

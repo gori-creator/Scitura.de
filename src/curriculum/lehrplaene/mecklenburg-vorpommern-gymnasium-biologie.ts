@@ -291,6 +291,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "8.2.2",
               title: L("Bakterien und Viren", "Bacteria and viruses"),
               summary: L("Bau und Lebensweise von Bakterien, Antibiotika und Resistenzen, Bau und Vermehrung von Viren.", "Structure and life of bacteria, antibiotics and resistance, structure and replication of viruses."),
+              simulations: ["bakterien-viren"],
             },
             {
               code: "8.2.3",

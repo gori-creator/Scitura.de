@@ -256,7 +256,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B9 2",
           title: L("Mikroorganismen in der Biotechnologie", "Microorganisms in biotechnology"),
           summary: L("Bakterien und Pilze, Vermehrung, Gärungen und Zellatmung, Lebensmittelherstellung und Konservierung.", "Bacteria and fungi, reproduction, fermentation and respiration, food production and preservation."),
-          simulations: ["zellatmung"],
+          simulations: ["zellatmung", "bakterien-viren"],
         },
         {
           code: "B9 3",
@@ -342,7 +342,7 @@ export const bayernGymnasiumBiologie: StateCurriculum = {
           code: "B10 2",
           title: L("Ökosystem Mensch", "The human as an ecosystem"),
           summary: L("Symbionten, Parasiten, Bakterien und Viren, Hygiene, unspezifische und spezifische Abwehr, Impfung und Antibiotikaresistenz.", "Symbionts, parasites, bacteria and viruses, hygiene, innate and adaptive defence, vaccination and antibiotic resistance."),
-          simulations: ["immunsystem"],
+          simulations: ["immunsystem", "bakterien-viren"],
         },
         {
           code: "B10 3",
