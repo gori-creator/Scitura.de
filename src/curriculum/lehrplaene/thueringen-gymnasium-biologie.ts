@@ -405,6 +405,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "4.1.3.2",
               title: L("Populationsökologie (eA)", "Population ecology (advanced)"),
               summary: L("Nur erhöhtes Niveau: Regulationsfaktoren, Wachstumsmodelle, r- und K-Strategie.", "Advanced only: regulating factors, growth models, r and K strategies."),
+              simulations: ["populationswachstum"],
             },
             {
               code: "4.1.3.3",

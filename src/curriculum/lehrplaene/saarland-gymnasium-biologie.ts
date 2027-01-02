@@ -636,7 +636,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "Ö.3",
               title: L("Populationsdynamik", "Population dynamics"),
               summary: L("Im Leistungskurs zusätzlich: Wachstum und Veränderung von Populationen.", "Advanced course also: growth and change of populations."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "Ö.4",

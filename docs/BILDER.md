@@ -9449,3 +9449,17 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder
 | `gewaesser` | `wasserfloh` | `src/assets/sims/gewaesser/wasserfloh.webp` (aus `src/assets/sims/nahrungsnetz/wasserfloh.webp`) | 384 × 384 | Bach, See oder Meer, Aufgaben | Name als Text |
 | `gewaesser` | `wasserlinsen` | `src/assets/sims/gewaesser/wasserlinsen.webp` (aus `incoming/gewaesser/wasserlinsen.webp`) | 512 × 384 | Aufgaben | Name als Text |
 | `gewaesser` | `zuckmueckenlarve` | `src/assets/sims/gewaesser/zuckmueckenlarve.webp` (aus `incoming/gewaesser/zuckmueckenlarve.webp`) | 384 × 384 | Kescherprobe, Aufgaben | Name als Text |
+
+## Biologie: Populationen wachsen (`populationswachstum`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Die Bilder aus `incoming/populationswachstum` stammen aus den Bilderpaketen (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 243.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `populationswachstum` | `elefant` | `src/assets/sims/populationswachstum/elefant.webp` (aus `src/assets/sims/schall/elefant.webp`) | 384 × 384 | Viele oder wenige Junge, Aufgaben | Name als Text |
+| `populationswachstum` | `feldmaus` | `src/assets/sims/populationswachstum/feldmaus.webp` (aus `src/assets/sims/nahrungsnetz/feldmaus.webp`) | 384 × 384 | Viele oder wenige Junge, Aufgaben | Name als Text |
+| `populationswachstum` | `kabeljau` | `src/assets/sims/populationswachstum/kabeljau.webp` (aus `incoming/populationswachstum/kabeljau.webp`) | 512 × 384 | Fischen, Aufgaben | Name als Text |
+| `populationswachstum` | `kaninchen` | `src/assets/sims/populationswachstum/kaninchen.webp` (aus `src/assets/sims/systemdynamik/kaninchen.webp`) | 384 × 384 | Wiesen, Aufgaben | Name als Text |
+| `populationswachstum` | `pantoffeltierchen` | `src/assets/sims/populationswachstum/pantoffeltierchen.webp` (aus `incoming/populationswachstum/pantoffeltierchen.webp`) | 512 × 384 | Aufgaben | Name als Text |
+| `populationswachstum` | `rentier` | `src/assets/sims/populationswachstum/rentier.webp` (aus `incoming/populationswachstum/rentier.webp`) | 512 × 448 | Insel, Aufgaben | Name als Text |
+| `populationswachstum` | `wasserlinsen` | `src/assets/sims/populationswachstum/wasserlinsen.webp` (aus `incoming/populationswachstum/wasserlinsen.webp`) | 512 × 384 | Teich, Aufgaben | Name als Text |

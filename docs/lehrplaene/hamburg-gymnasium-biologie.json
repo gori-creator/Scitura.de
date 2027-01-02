@@ -682,7 +682,8 @@
                 "en": "Competition, parasitism, symbiosis, predator and prey. Advanced level additionally: growth models, r and K strategies."
               },
               "simulations": [
-                "raeuber-beute"
+                "raeuber-beute",
+                "populationswachstum"
               ]
             },
             {
