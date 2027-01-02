@@ -335,7 +335,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "9.1.1",
               title: L("Vielfalt von Ökosystemen", "Diversity of ecosystems"),
               summary: L("Natürliche und vom Menschen geprägte Ökosysteme, Exkursion, Artenkenntnis und Datenerfassung.", "Natural and human-shaped ecosystems, field trip, species identification and data collection."),
-              simulations: ["bestimmen"],
+              simulations: ["bestimmen", "gewaesser"],
             },
             {
               code: "9.1.2",

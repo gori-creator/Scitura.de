@@ -394,6 +394,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.1",
               title: L("Lebensraum See und Verlandung", "The lake habitat and succession"),
               summary: L("Zonierung, Zirkulation, typische Arten, Plankton und Sukzession.", "Zonation, mixing, typical species, plankton and succession."),
+              simulations: ["gewaesser"],
             },
             {
               code: "LB2.2",
@@ -417,6 +418,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.5",
               title: L("Gewässeruntersuchung und Gewässerschutz", "Water study and protection"),
               summary: L("Eutrophierung, Abwasserklärung, Artenschutz; Exkursion mit Messungen und Präsentation.", "Eutrophication, sewage treatment, species protection; field trip with measurements and presentation."),
+              simulations: ["gewaesser"],
             },
           ],
         },

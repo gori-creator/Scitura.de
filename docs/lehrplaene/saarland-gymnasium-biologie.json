@@ -609,8 +609,9 @@
                 "de": "Vielfalt und Vernetzung mariner Lebensräume an Beispielen.",
                 "en": "Diversity and complexity of marine habitats, using examples."
               },
-              "simulations": [],
-              "luecke": "Ökosystem Gewässer"
+              "simulations": [
+                "gewaesser"
+              ]
             },
             {
               "code": "M.3",

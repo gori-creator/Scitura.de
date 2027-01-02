@@ -141,7 +141,7 @@ export const hessenGymnasiumBiologie: StateCurriculum = {
               code: "7.3.1",
               title: L("Lebensraum und Arten erkunden", "Exploring habitat and species"),
               summary: L("Aufbau von Wald oder Gewässer, typische Arten, Exkursion und Überblick über die Reiche.", "Structure of forest or water body, typical species, field trip and overview of the kingdoms."),
-              simulations: ["wald"],
+              simulations: ["wald", "gewaesser"],
             },
             {
               code: "7.3.2",
