@@ -148,7 +148,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF9",
           title: L("Themenfeld 9: Krankheitserreger erkennen und abwehren", "Topic field 9: recognising and fighting pathogens"),
           summary: L("Erregertypen, Immunreaktion, Impfung, Antibiotika und Resistenz.", "Types of pathogens, immune response, vaccination, antibiotics and resistance."),
-          simulations: ["immunsystem"],
+          simulations: ["immunsystem", "bakterien-viren"],
         },
         {
           code: "TF10",

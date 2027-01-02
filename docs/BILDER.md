@@ -9267,3 +9267,23 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Sieben Fot
 | `klimawandel-lebewesen` | `korallen-gesund` | `src/assets/sims/klimawandel-lebewesen/korallen-gesund.webp` (aus `incoming/klimawandel-lebewesen/korallen-gesund.webp`) | 512 × 384 | Korallenbleiche, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `raupe` | `src/assets/sims/klimawandel-lebewesen/raupe.webp` (aus `src/assets/sims/nahrungsnetz/raupe.webp`) | 384 × 384 | Futter zur rechten Zeit, Aufgaben | Name als Text |
 | `klimawandel-lebewesen` | `trauerschnaeper` | `src/assets/sims/klimawandel-lebewesen/trauerschnaeper.webp` (aus `incoming/klimawandel-lebewesen/trauerschnaeper.webp`) | 384 × 384 | Futter zur rechten Zeit, Arten, Aufgaben | Name als Text |
+
+## Biologie: Bakterien und Viren (`bakterien-viren`, 02.01.2027)
+
+Lieferfotos aus `incoming/bakterien-viren/` und Kopien vorhandener Bilder.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik; Prompt |
+|---|---|---|---|---|---|
+| `bakterien-viren` | `rods` | `src/assets/sims/bakterien-viren/staebchen-rem.webp` | 512 × 384 | Bau: Aufnahme im Elektronenmikroskop, Aufgaben | gezeichnete Stäbchen; Prompt: Paket P55-F |
+| `bakterien-viren` | `cocci` | `src/assets/sims/bakterien-viren/kokken-rem.webp` | 512 × 384 | Bau: Aufnahme im Elektronenmikroskop | gezeichnete Kugeln; Prompt: Paket P55-F |
+| `bakterien-viren` | `virus` | `src/assets/sims/bakterien-viren/virusmodell.webp` | 512 × 384 | Bau: Kapsid-Modell, Aufgaben | gezeichnetes Kapsid; Kopie von `platonische-koerper` |
+| `bakterien-viren` | `dish` | `src/assets/sims/bakterien-viren/petrischale-kolonien.webp` | 512 × 384 | Aufgaben zum Wachstum | gezeichnetes Stäbchen; Kopie von `zelle-mikroskop` |
+| `bakterien-viren` | `pills` | `src/assets/sims/bakterien-viren/tabletten.webp` | 487 × 297, transparent | Antibiotikum: Einnahme, Aufgaben | gezeichnete Tabletten; Kopie von `immunsystem` |
+| `bakterien-viren` | `hemm` | `src/assets/sims/bakterien-viren/hemmhof.webp` | 512 × 512, transparent | Antibiotikum: Hemmhof-Test, Aufgaben | gezeichnete Schale; Prompt: Paket P55-A |
+| `bakterien-viren` | `mold` | `src/assets/sims/bakterien-viren/schimmel-penicillium.webp` | 512 × 512, transparent | Antibiotikum: Herkunft des Penicillins | gezeichnete Schale; Prompt: Paket P55-D |
+| `bakterien-viren` | `mask` | `src/assets/sims/bakterien-viren/mund-nasen-schutz.webp` | 384 × 384, transparent | Ausbreitung: Übertragung durch die Luft | gezeichnetes Zeichen; Prompt: Paket P55-A |
+| `bakterien-viren` | `soap` | `src/assets/sims/bakterien-viren/fluessigseife-spender.webp` | 384 × 512, transparent | Ausbreitung: Hände | gezeichnetes Zeichen; Prompt: Paket P55-A |
+| `bakterien-viren` | `tick` | `src/assets/sims/bakterien-viren/zecke.webp` | 384 × 384, transparent | Ausbreitung: Zecke | gezeichnetes Zeichen; Prompt: Paket P58-E |
+| `bakterien-viren` | `mosq` | `src/assets/sims/bakterien-viren/stechmuecke.webp` | 384 × 384, transparent | Ausbreitung: Stechmücke | gezeichnetes Zeichen; Prompt: Paket P54-B |
+| `bakterien-viren` | `yog` | `src/assets/sims/bakterien-viren/joghurt.webp` | 384 × 384 | Nützlich oder nicht: Joghurt, Aufgaben | gezeichnetes Glas; Kopie von `zellatmung` |
+| `bakterien-viren` | `src/assets/vorschau/bakterien-viren.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-I |
