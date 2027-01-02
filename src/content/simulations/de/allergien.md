@@ -7,7 +7,7 @@ Bei einer **Allergie** reagiert die Abwehr auf einen Stoff, der eigentlich harml
 
 Diese Seite behandelt die Allergie vom **Soforttyp**: Die Beschwerden beginnen bald nach dem Kontakt. Andere Formen, etwa eine Kontaktallergie auf der Haut, verlaufen anders.
 
-Wie häufig? Laut Robert Koch-Institut hatten 8,8 % der Kinder und Jugendlichen in zwölf Monaten Heuschnupfen (KiGGS Welle 2). Fast die Hälfte der Erwachsenen ist gegen mindestens ein Allergen aus der Luft sensibilisiert (DEGS1). Sensibilisiert heißt nicht krank.
+Wie häufig? Laut Robert Koch-Institut hatten 8,8 % der Kinder und Jugendlichen in zwölf Monaten Heuschnupfen (KiGGS Welle 2). Fast die Hälfte der Erwachsenen ist gegen mindestens ein Allergen sensibilisiert, etwa ein Drittel gegen Allergene aus der Luft (DEGS1). Sensibilisiert heißt nicht krank.
 
 ## Erster und weiterer Kontakt
 Beim **ersten Kontakt** spürt man nichts. Abwehrzellen nehmen Eiweiße aus dem Pollen auf. Plasmazellen stellen dazu passende Antikörper der Klasse **IgE** her. Diese setzen sich auf **Mastzellen**. Das heißt **Sensibilisierung**.
