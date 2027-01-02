@@ -377,6 +377,22 @@ export const biologie: Subject = {
           },
         ]),
         topic('abwehr', L('Immunsystem', 'Immune system'), [
+          // Nr. 48
+          {
+            id: 'bakterien-viren',
+            status: 'ready',
+            slug: L('bakterien-und-viren', 'bacteria-and-viruses'),
+            title: L('Bakterien und Viren', 'Bacteria and viruses'),
+            summary: L(
+              'Vergleiche Bau und Größe von Bakterium und Virus, lass Bakterien wachsen, verfolge die Vermehrung eines Virus und verschiebe die Anteile mit einem Antibiotikum. Mit Ausbreitung, nützlichen Bakterien und Aufgaben.',
+              'Compare the structure and size of a bacterium and a virus, let bacteria grow, follow how a virus replicates and watch the shares shift under an antibiotic. With spread of infections, useful bacteria and tasks.',
+            ),
+            grades: [7, 10],
+            keywords: L(
+              ['Bakterien', 'Viren', 'Bakterium', 'Virus', 'Zellwand', 'Plasmid', 'Kapsid', 'Zellteilung', 'Verdopplungszeit', 'Wachstumskurve', 'exponentielles Wachstum', 'Wirtszelle', 'Virusvermehrung', 'Antibiotikum', 'Antibiotika', 'Resistenz', 'Selektion', 'Ansteckung', 'R-Wert', 'Reproduktionszahl', 'Herdenschutz', 'Infektionskrankheiten', 'Mikroorganismen', 'Milchsäurebakterien', 'Darmbakterien', 'Knöllchenbakterien', 'Karies', 'Salmonellen'],
+              ['bacteria', 'viruses', 'bacterium', 'virus', 'cell wall', 'plasmid', 'capsid', 'cell division', 'doubling time', 'growth curve', 'exponential growth', 'host cell', 'virus replication', 'antibiotic', 'antibiotics', 'resistance', 'selection', 'infection', 'R value', 'reproduction number', 'herd immunity', 'infectious diseases', 'microorganisms', 'lactic acid bacteria', 'gut bacteria', 'rhizobia', 'tooth decay', 'Salmonella'],
+            ),
+          },
           // Nr. 17
           {
             id: 'immunsystem',
