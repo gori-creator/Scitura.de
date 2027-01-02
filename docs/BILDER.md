@@ -9612,6 +9612,21 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Drei Fotos
 | `blut` | `blutroehrchen` | `src/assets/sims/blut/blutroehrchen.webp` (aus `uneigentliche-integrale`) | 512 × 384 | Blutgruppe bestimmen, Üben | Name als Text |
 | `blut` | `erythrozyt-rund` | `src/assets/sims/blut/erythrozyt-rund.webp` (aus `proteinbiosynthese`) | 384 × 384 | Blutgruppe bestimmen, Spenden, Üben | Name als Text |
 | `blut` | `pflaster` | `src/assets/sims/blut/pflaster.webp` (aus `immunsystem`) | 512 × 384 | Wunde, Üben | Name als Text |
+
+## Biologie: Niere und Haut (`niere`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Fünf Fotos kommen aus `incoming`. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 247.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `niere` | `dialysegeraet` | `src/assets/sims/niere/dialysegeraet.webp` (aus `incoming/niere`) | 384 × 512 | Dialyse, Üben | Name als Text |
+| `niere` | `erythrozyt-rund` | `src/assets/sims/niere/erythrozyt-rund.webp` (aus `proteinbiosynthese`) | 384 × 384 | Filtern, Dialyse, Üben | Name als Text |
+| `niere` | `haut-schweiss` | `src/assets/sims/niere/haut-schweiss.webp` (aus `incoming/niere`) | 512 × 384 | Trinken und Schwitzen, Haut, Üben | Name als Text |
+| `niere` | `nierenmodell` | `src/assets/sims/niere/nierenmodell.webp` (aus `incoming/niere`) | 512 × 512 | Filtern (Nummern zum Antippen), Üben | Name als Text |
+| `niere` | `salz` | `src/assets/sims/niere/salz.webp` (aus `stoffumwandlung`) | 640 × 480 | Zurückholen | Name als Text |
+| `niere` | `urinprobe` | `src/assets/sims/niere/urinprobe.webp` (aus `incoming/niere`) | 384 × 384 | Zurückholen, Trinken und Schwitzen (Füllhöhe und Farbe ändern sich), Üben | Name als Text |
+| `niere` | `wasserglas` | `src/assets/sims/niere/wasserglas.webp` (aus `incoming/niere`) | 384 × 384 | Trinken und Schwitzen, Üben | Name als Text |
+| `niere` | `zuckerwuerfel` | `src/assets/sims/niere/zuckerwuerfel.webp` (aus `blutzucker`) | 400 × 400 | Zurückholen, Üben | Name als Text |
 ## Biologie: Entstehung des Lebens (`entstehung-leben`, 02.01.2027)
 
 Fünf Fotos aus der Lieferung für diese Simulation, `vulkankegel` und `blitz` sind Kopien vorhandener Bilder. Die Stromatolithen und Cyanobakterien zeigen heutige Lebewesen (so im Bild beschriftet), das Foto des Schwarzen Rauchers ist nicht die diskutierte alkalische Quelle (im Bild gesagt).

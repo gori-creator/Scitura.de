@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **73 von 4239** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **72 von 4239** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -305,7 +305,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Biologie (51)
+## Biologie (50)
 
 ### Baden-Württemberg · Gymnasium (3)
 
@@ -424,11 +424,10 @@ Alle Lernbereiche haben eine Simulation.
 | 5–9 | A4.4 | Lebewesen in ihrer Umwelt › Klimawandel und Nachhaltigkeit | Folgen des Klimawandels und nachhaltiges Handeln. |
 | 11 | E1 | Biochemische Grundlagen der Zellbiologie | Kohlenhydrate, Lipide, Proteine und Nukleinsäuren. |
 
-### Thüringen · Gymnasium (3)
+### Thüringen · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | MNT5 | MNT 5/6: Bionik – vom Entdecken zum Erfinden | Natürliche Vorbilder wie Klettfrucht oder Lotusblatt auf technische Lösungen übertragen. |
-| 7/8 | 2.1.1.3.5 | Biologie des Menschen › Ausscheidung | Niere, Haut und Lunge als Ausscheidungsorgane. |
 | 11/12 | 4.1.3.4 | Inhaltsbereich Lebewesen in ihrer Umwelt › Einfluss des Menschen und Exkursion | Ökosystemmanagement, Treibhauseffekt, Arterfassung. Im erhöhten Niveau zusätzlich: Stadtökologie, hormonartige Stoffe, ökologischer Fußabdruck. |
 

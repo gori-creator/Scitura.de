@@ -256,6 +256,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB3.4",
               title: L("Haut, Nieren und Gesunderhaltung", "Skin, kidneys and staying healthy"),
               summary: L("Ausscheidung über Haut und Nieren, Rauchen, Hautkrebs, Dialyse und Organspende.", "Excretion through skin and kidneys, smoking, skin cancer, dialysis and organ donation."),
+              simulations: ["niere"],
             },
           ],
         },
