@@ -485,6 +485,7 @@ export const sachsenAnhaltGymnasiumBiologie: StateCurriculum = {
               code: "K5.3",
               title: L("Populationsentwicklung (eA)", "Population dynamics (advanced)"),
               summary: L("Nur eA: exponentielles und logistisches Wachstum, K- und r-Strategen, Wärmehaushalt der Tiere.", "eA only: exponential and logistic growth, K and r strategists, animal heat balance."),
+              simulations: ["populationswachstum"],
             },
           ],
         },

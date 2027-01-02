@@ -1,4 +1,4 @@
-# Populationen wachsen (populationswachstum) – Biologie Nr. 57, Entwurf
+# Populationen wachsen (populationswachstum) – Biologie Nr. 57, gebaut (02.01.2027)
 
 Klassenstufen: 10–13 · Verweise: `raeuber-beute`, `oekologische-nische` (Konkurrenz im Kulturgefäß), Mathematik `wachstumsmodelle`, `exponentielles-wachstum`, Informatik `systemdynamik`.
 
@@ -23,13 +23,13 @@ Klassenstufen: 10–13 · Verweise: `raeuber-beute`, `oekologische-nische` (Konk
 
 ## Ansichten (`mode`)
 
-1. **Der Teich wird grün** (`teich`; `t` Tage, `d` Verdopplungszeit): Wasserlinsen vermehren sich; vorher tippen, wann der Teich halb voll ist.
-2. **Geburten und Todesfälle** (`raten`; `b0`, `d0`, `n`): zwei Geraden über der Dichte ziehen, Kaninchenwiese daneben; am Schnittpunkt bleibt die Zahl stehen.
-3. **Was trifft wen?** (`faktor`; `fk`, `dichte` dünn/dicht): Kälte, Seuche, Revierkampf, Hochwasser auf zwei gleich große Wiesen loslassen; Anteil der Verluste vergleichen.
-4. **Viele oder wenige Junge** (`strat`; `art` feldmaus/elefant): 100 Neugeborene, Lebenslauf als Überlebenskurve, Schieber „Pflege“ und „Zahl der Jungen“.
-5. **Fischen** (`fang`; `q` Fangquote, `jahr`): als Fischereirat jedes Jahr die Menge festlegen, 30 Jahre, Bestand nur als ungenaue Schätzung sichtbar.
-6. **Rentiere auf der Insel** (`insel`; `jahr` 1944–1966): Zählungen eintragen, Kurve fortsetzen, erst danach die echte Zahl aufdecken.
-7. **Üben** (`ueben`): mindestens 12 Aufgabenarten, zwei Niveaus.
+1. **Der Teich wird grün** (`teich`; `t` Tage, `d` Verdopplungszeit 1–4, `tipp`): Fahne auf den Tipp ziehen, Tage laufen lassen; am Anfang ist 1/1024 bedeckt, voll nach zehn Verdopplungen.
+2. **Geburten und Todesfälle** (`raten`; `n`, `b0` Futter, `d0` Gefahr): Punkt ziehen oder ein Jahr und zehn Jahre weiter; Wiese mit Kaninchen, Kapazität als Schnittpunkt der Geraden.
+3. **Was trifft wen?** (`faktor`; `fk`, `los`, `sag`): fünf Faktoren (Kälte, Seuche, Revierkampf, Hochwasser, Futtermangel) wirken zugleich auf eine dünn und eine dicht besiedelte Wiese; danach als dichteabhängig oder unabhängig zuordnen.
+4. **Viele oder wenige Junge** (`strat`; `j` Zahl, `pfl` Pflege 0–10): Feldmaus, Elefant oder frei einstellen; Überlebenskurve und Zahl der Jungen, die erwachsen werden.
+5. **Fischen** (`fang`; `q` Fang, `log` bisherige Fänge, `blick` Verlauf oder Zuwachs): 30 Jahre, Bestand nur als Schätzung, der wirkliche Bestand erst am Ende.
+6. **Rentiere auf der Insel** (`insel`; `jahr`, `tr` Tipp, `auf`): Zählungen bis 1963, Tipp für 1966 ziehen, aufdecken.
+7. **Üben** (`ueben`): zwölf Aufgabenarten, zwei Niveaus.
 
 ## Prüfwerte
 
@@ -46,10 +46,14 @@ Rechnung Rentiere: 1944 bis 1963 im Mittel r = ln(6000/29)/19 = 0,281 je Jahr, V
 
 **Modell Fang:** N' = N + 0,4 · N · (1 − N/1000) − H. Größter dauerhafter Fang r · K/4 = 100 bei N = 500. Probe H = 64: Bestand geht auf 800; H = 110 ab N = 1000: im 40. Jahr leer.
 
+**Modell Überleben:** 100 · e^(−3 · x^s) mit s = 10^(−0,5 + 0,12 · Pflege), x Anteil der Lebenszeit; erwachsen bei x = 0,3. Feldmaus: Pflege 2, 30 Junge, 6,4 erwachsen. Elefant: Pflege 10, 5 Junge, 5,0 erwachsen.
+
+**Noch zu prüfen (Annahmen im Modell):** Verluste der fünf Faktoren (Kälte 30/30, Seuche 10/60, Revier 10/40, Hochwasser 50/50, Futter 0/50 %), Zahl der Jungen in einem Leben (30 und 5), Form der Überlebenskurven, Unsicherheit der Fischzählung (20 %), Abnahme der Flechten.
+
 ## Grenzen und Ton
 
 Nicht auf Menschen übertragen: keine Aussage zu „Überbevölkerung“. Modellwerte ersetzen keine Bestandsschätzung; Altersaufbau, Beifang und Klima fehlen. r/K ist ein vereinfachtes Schema.
 
 ## Bilder
 
-Geliefert (`incoming/populationswachstum`): wasserlinsen in 1, kabeljau in 5, rentier in 6, pantoffeltierchen in „Üben“. Vorhanden: kaninchen (`systemdynamik`) in 2 und 3, feldmaus (`nahrungsnetz`) und elefant (`schall`) in 4. Wiese, Insel und Meer zeichnen. Titelbild bestellt (P61).
+Eingebaut: 7 Fotos in `src/assets/sims/populationswachstum` (Liste in `docs/BILDER.md`). Teich, Wiese, Meer und Insel zeichnet die Simulation. Nachbestellt in Runde 243. Titelbild bestellt (P61).

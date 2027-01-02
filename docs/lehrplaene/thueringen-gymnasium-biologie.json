@@ -872,8 +872,9 @@
                 "de": "Nur erhöhtes Niveau: Regulationsfaktoren, Wachstumsmodelle, r- und K-Strategie.",
                 "en": "Advanced only: regulating factors, growth models, r and K strategies."
               },
-              "simulations": [],
-              "luecke": "Populationsentwicklung"
+              "simulations": [
+                "populationswachstum"
+              ]
             },
             {
               "code": "4.1.3.3",

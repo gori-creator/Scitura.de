@@ -1156,7 +1156,8 @@
               "simulations": [
                 "oekologische-nische",
                 "nahrungsnetz",
-                "raeuber-beute"
+                "raeuber-beute",
+                "populationswachstum"
               ]
             },
             {

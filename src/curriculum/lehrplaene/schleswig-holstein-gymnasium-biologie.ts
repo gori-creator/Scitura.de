@@ -363,7 +363,7 @@ export const schleswigHolsteinGymnasiumBiologie: StateCurriculum = {
               code: "IB3.2",
               title: L("Beziehungen und Populationsentwicklung", "Interactions and population dynamics"),
               summary: L("Konkurrenz, Parasitismus, Symbiose, Räuber-Beute, Wachstumsmodelle, r- und K-Strategen.", "Competition, parasitism, symbiosis, predation, growth models, r and K strategists."),
-              simulations: ["raeuber-beute"],
+              simulations: ["raeuber-beute", "populationswachstum"],
             },
             {
               code: "IB3.3",
