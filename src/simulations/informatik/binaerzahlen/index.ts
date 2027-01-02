@@ -427,7 +427,8 @@ export default defineSimulation({
       const w = width();
       const before = num();
       const op = applyOp(kind, before, w);
-      const text = opNote(kind, before, op, w);
+      // Verdeckt: Die Sätze zum Schieben nennen die Zahl und würden die Lösung verraten
+      const text = ctx.hidden && (kind === 'shl' || kind === 'shr') ? null : opNote(kind, before, op, w);
       note = text ? { text, role: op.problem === 'lostBit' ? 'compare' : 'error', value: op.value, width: w } : null;
       ctx.set({ n: op.value });
       if (text) ctx.announce(text[ctx.lang]);

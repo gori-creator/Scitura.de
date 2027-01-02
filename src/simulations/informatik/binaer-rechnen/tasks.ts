@@ -209,8 +209,8 @@ function subtractTask(r: Rand): Body {
     options: null,
     answer: s.result,
     solution: T(
-      `−${b} = ${nb(s.neg.negated, 8)}₂. ${nb(patternOf(a, 8), 8)}₂ + ${nb(s.neg.negated, 8)}₂ = ${nb(s.result, 8)}₂ = ${signed(s.stored)}.`,
-      `−${b} = ${nb(s.neg.negated, 8)}₂. ${nb(patternOf(a, 8), 8)}₂ + ${nb(s.neg.negated, 8)}₂ = ${nb(s.result, 8)}₂ = ${signed(s.stored)}.`,
+      `−${b} = ${nb(s.neg.negated, 8)}₂. ${nb(patternOf(a, 8), 8)}₂ + ${nb(s.neg.negated, 8)}₂ = ${nb(s.result, 8)}₂ = ${signed(s.stored)}.${s.add.carry ? ' Die 1 vor den 8 Bit fällt weg.' : ''}`,
+      `−${b} = ${nb(s.neg.negated, 8)}₂. ${nb(patternOf(a, 8), 8)}₂ + ${nb(s.neg.negated, 8)}₂ = ${nb(s.result, 8)}₂ = ${signed(s.stored)}.${s.add.carry ? ' The 1 in front of the 8 bits is dropped.' : ''}`,
     ),
   };
 }

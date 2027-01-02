@@ -160,7 +160,7 @@ Lange Bitfolgen schreibt man oft **hexadezimal**: Vier Bits ergeben eine Ziffer 
 
 <details><summary>Lösung anzeigen</summary>
 
-Von den 2ⁿ Mustern beginnen die Hälfte mit 1 (negativ) und die Hälfte mit 0. Zu den Mustern mit 0 gehört auch die 0 selbst. Daher bleiben 2ⁿ⁻¹ − 1 positive, aber 2ⁿ⁻¹ negative Zahlen.
+Von den 2ⁿ Mustern beginnt die Hälfte mit 1 (negativ) und die Hälfte mit 0. Zu den Mustern mit 0 gehört auch die 0 selbst. Daher bleiben 2ⁿ⁻¹ − 1 positive, aber 2ⁿ⁻¹ negative Zahlen.
 
 </details>
 
