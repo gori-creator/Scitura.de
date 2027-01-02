@@ -25,6 +25,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
           code: "3.1",
           title: L("Von den Sinnen zum Messen", "From the senses to measuring"),
           summary: L("Sinnesorgane nehmen Reize auf, aus denen eine Wahrnehmung entsteht; Sinne sind auf bestimmte Reize spezialisiert und haben Grenzen.", "Sense organs take in stimuli that lead to perception; each sense is specialised for certain stimuli and has limits."),
+          simulations: ["sinne"],
         },
         {
           code: "3.2",
@@ -297,6 +298,7 @@ export const berlinGymnasiumBiologie: StateCurriculum = {
               code: "3.5.1",
               title: L("Bakterien, Viren und Infektionskrankheiten", "Bacteria, viruses and infectious diseases"),
               summary: L("Merkmale von Bakterien, Bau und Vermehrung von Viren, Antibiotika und Beispiele für Infektionen.", "Features of bacteria, structure and reproduction of viruses, antibiotics and examples of infections."),
+              simulations: ["bakterien-viren"],
             },
             {
               code: "3.5.2",

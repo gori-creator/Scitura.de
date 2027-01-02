@@ -25,6 +25,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF1",
           title: L("Themenfeld 1: Von den Sinnen zum Messen (biologischer Anteil)", "Topic field 1: from senses to measuring (biological part)"),
           summary: L("Sinnesorgane und ihre Grenzen, Wahrnehmung im Gehirn und Gesunderhaltung der Sinne.", "Sense organs and their limits, perception in the brain and keeping the senses healthy."),
+          simulations: ["sinne"],
         },
         {
           code: "TF2",
@@ -148,7 +149,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
           code: "TF9",
           title: L("Themenfeld 9: Krankheitserreger erkennen und abwehren", "Topic field 9: recognising and fighting pathogens"),
           summary: L("Erregertypen, Immunreaktion, Impfung, Antibiotika und Resistenz.", "Types of pathogens, immune response, vaccination, antibiotics and resistance."),
-          simulations: ["immunsystem"],
+          simulations: ["immunsystem", "bakterien-viren"],
         },
         {
           code: "TF10",
