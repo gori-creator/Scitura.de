@@ -184,7 +184,8 @@ function whichAnimal(rand: Rand): Body {
     solution: found
       ? both((l) => (l === 'de' ? `Richtig: ${correct.de}.` : `Correct: ${correct.en}.`))
       : txt('Kein Tier ist beweisbar: Für jede Tierart fehlt mindestens ein Merkmal.', 'No animal can be proved: for every kind at least one feature is missing.'),
-    photo: (found ?? 'lupe') as ImageKey,
+    // Kein Tierbild: Es würde die Antwort verraten
+    photo: 'lupe',
   };
 }
 

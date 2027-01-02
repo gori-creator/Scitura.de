@@ -6,7 +6,7 @@ description: Puberty, cycle and pregnancy explained factually. Hormones and uter
 
 In **puberty** the body of a child becomes the body of an adult. The brain gives the signal: the pituitary gland releases the hormones **FSH** and **LH**. Ovaries then make mainly **oestrogen**, testicles mainly **testosterone**. These hormones change the body.
 
-The timing differs from person to person. In Germany half of the girls had their first period by the age of 12.8, and half of the boys had a deep voice by the age of 15.1 (KiGGS study by the Robert Koch Institute). Earlier or later is just as common. Feelings, interests and friendships change too. Some people are born with a body that does not clearly fit one of the two groups.
+The timing differs from person to person. In a large study half of the girls had their first period by the age of 12.8, and half of the boys had a deep voice by the age of 15.1 (KiGGS, Robert Koch Institute). Earlier or later is just as common. Feelings, interests and friendships change too. Some people are born with a body that does not clearly fit one of the two groups.
 
 ### The cycle
 
@@ -46,8 +46,8 @@ The **Pearl index** states how many of 100 couples become pregnant in a year des
 - The drawings are **diagrams**. Colours are chosen, sizes are not to scale. In early weeks the unborn child is drawn strongly enlarged.
 - The hormone curves show the typical course in per cent of the highest value, not measurements of one person.
 - In the model the second half of the cycle always lasts 14 days. Measurements give about 12 to 14 days on average, and ovulation varies. The “fertile days” in the picture are therefore **not suitable for contraception**.
-- Length and mass are rounded averages. Healthy children can be larger or smaller.
-- The figures on contraception are rounded averages, mainly from the USA. Other sources give slightly different values.
+- Length and mass are rounded averages. Up to week 16 the length is given from crown to rump, from week 20 from crown to heel. Healthy children can be larger or smaller.
+- The figures on contraception are rounded averages, mainly from North America. Other sources give slightly different values.
 - The simulation does not replace medical advice.
 
 ## Try it out

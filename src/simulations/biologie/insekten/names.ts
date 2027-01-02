@@ -57,6 +57,8 @@ export const PART_TEXT: Record<Part, BiText> = {
   fuehler: L('Mit den Fühlern tasten und riechen Insekten. Sie haben immer genau zwei.', 'Insects touch and smell with their antennae. They always have exactly two.'),
 };
 export const STAGE_NAMES: Record<StageKey, BiText> = { ei: L('Ei', 'Egg'), larve: L('Larve', 'Larva'), puppe: L('Puppe', 'Pupa'), adult: L('erwachsenes Tier', 'Adult') };
+/** Larven ohne Puppenstufe heißen im Englischen „nymph“ */
+export const stageName = (s: Species, k: StageKey): BiText => (s === 'schrecke' && k === 'larve' ? L('Larve', 'Nymph') : STAGE_NAMES[k]);
 export const SPECIES_NAMES: Record<Species, BiText> = { falter: L('Tagpfauenauge', 'Peacock butterfly'), schrecke: L('Grashüpfer', 'Grasshopper') };
 export const STAGE_TEXT: Record<Species, Partial<Record<StageKey, BiText>>> = {
   falter: {
@@ -66,7 +68,7 @@ export const STAGE_TEXT: Record<Species, Partial<Record<StageKey, BiText>>> = {
     adult: L('Der Falter pumpt seine Flügel auf und fliegt los. Er trinkt Nektar und wächst nicht mehr.', 'The butterfly pumps up its wings and flies off. It drinks nectar and no longer grows.'),
   },
   schrecke: {
-    larve: L('Die Larve sieht dem erwachsenen Tier schon ähnlich. Die Flügel sind noch kurz. Eine Puppe gibt es nicht.', 'The larva already resembles the adult. Its wings are still short. There is no pupa.'),
+    larve: L('Die Larve sieht dem erwachsenen Tier schon ähnlich. Die Flügel sind noch kurz. Eine Puppe gibt es nicht.', 'The nymph (larva) already resembles the adult. Its wings are still short. There is no pupa.'),
     adult: L('Nach der letzten Häutung sind die Flügel fertig. Das Tier wächst nicht mehr. Die Eier überwintern im Boden.', 'After the last moult the wings are complete. The animal no longer grows. The eggs spend the winter in the soil.'),
   },
 };

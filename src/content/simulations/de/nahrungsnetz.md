@@ -65,6 +65,7 @@ Eine **Energiepyramide** steht nie auf dem Kopf. **Biomasse-** und **Zahlenpyram
 - Die Zeichnungen sind nicht maßstäblich.
 - Kein Tier ist „nützlich“ oder „schädlich“. Jede Art hat ihre Stelle im Netz.
 - Der Gedankenversuch ohne Destruenten ist vereinfacht.
+- Auch Pflanzen und Destruenten atmen und geben Kohlenstoffdioxid ab. Das ist im Kreislauf nicht eingezeichnet.
 
 ## Ausprobieren
 

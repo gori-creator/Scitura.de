@@ -366,7 +366,7 @@ const DOUBLES: readonly Fact[] = [
     q: txt('Was passt am besten in zwei getrennte Tabellen?', 'What fits best into two separate tables?'),
     o: [
       txt('Personen und ihre Ausleihen', 'people and their loans'),
-      txt('Titel und Seitenzahl eines Buchs', 'title and page number of a book'),
+      txt('Titel und Seitenzahl eines Buchs', 'title and number of pages of a book'),
       txt('Vorname und Nachname', 'first name and last name'),
       txt('gerade und ungerade Nummern', 'even and odd numbers'),
     ],

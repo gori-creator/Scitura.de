@@ -281,6 +281,12 @@ describe('Aufgaben', () => {
       expect(checkTask(t, String(t.options ? ((t.answer + 1) % 4) + 1 : t.answer + 1))).toBe('wrong');
     });
   });
+  it('Sicherungs-Aufgaben nennen die Sonntage, sonst sind sie nicht lösbar', () => {
+    for (const t of all.filter((x) => x.kind === 10 || x.kind === 11)) {
+      expect(t.question.de, `Nr. ${t.kind}`).toMatch(/Sonntage?\b/);
+      expect(t.question.en, `Nr. ${t.kind}`).toMatch(/Sundays?\b/);
+    }
+  });
   it('Domain-Aufgaben: genau die nach der Plattform gelesene Domain ist richtig', () => {
     for (const t of all.filter((x) => x.kind === 1 || x.kind === 7)) {
       const url = t.question.de.match(/https?:\/\/\S+/)![0];

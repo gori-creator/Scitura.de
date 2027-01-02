@@ -340,6 +340,15 @@ describe('Aufgaben 1 bis 999', () => {
     expect(list.filter((t) => t.level === 'basic')).toHaveLength(6);
   });
 
+  it('nennen als Zentrum einer Gruppe den echten Mittelpunkt', () => {
+    for (let n = 8; n <= 999; n += TASK_COUNT) {
+      const t = makeTask(n);
+      const points = t.table!.rows.map((r) => [Number(r[1]!.de), Number(r[2]!.de)]);
+      const [c] = means(points, points.map(() => 0), [[0, 0]]).centers;
+      expect(t.question.de, `Aufgabe ${n}`).toContain(`(${c![0]} | ${c![1]})`);
+    }
+  });
+
   it('nehmen die Lösung an, haben keine doppelten Antworten und passende Lösungstexte', () => {
     for (let n = 1; n <= 999; n++) {
       const t = makeTask(n);

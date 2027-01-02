@@ -227,6 +227,8 @@ export default defineSimulation({
     function tap(id: string): void {
       const [kind = '', a = ''] = id.split('-');
       const flip = (bits: number[]) => bits.map((b, i) => (i === Number(a) ? 1 - b : b)).join('');
+      // Nach der richtigen Antwort bleibt die Antwort stehen
+      if (qVerdict === 'ok' && mode() === 'ueben' && ['up', 'down', 'opt'].some((k) => id.startsWith(k))) return;
       if (kind === 'in') ctx.set(mode() === 'netz' ? { nx: flip(bitsOf(p.nx, 2)) } : { in: flip(bitsOf(p.in, 3)) });
       else if (kind === 'case') ctx.set({ in: a });
       else if (kind === 'pt') ctx.set(mode() === 'netz' ? { nx: `${Number(a) >> 1}${Number(a) & 1}` } : { pt: a });
@@ -237,7 +239,7 @@ export default defineSimulation({
         all[k] = Math.max(-9, Math.min(9, all[k]! + (kind === 'up' ? 0.5 : -0.5)));
         const next = neuronOf(...all);
         // Weiterstellen nimmt eine alte Rückmeldung weg
-        if (qVerdict !== 'ok') qVerdict = null;
+        qVerdict = null;
         ctx.set({ qa: settingText(next) });
         ctx.announce(`${k < n.w.length ? `w${k + 1}` : 'S'} = ${ctx.fmt.num(all[k]!, 1)}`);
       } else if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });

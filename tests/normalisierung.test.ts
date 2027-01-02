@@ -211,7 +211,7 @@ describe('Einzelne Prüfwerte', () => {
     expect(updated(v)).toBe(false);
     const say1 = (raw: string) => anomalyMessage(tv('de'), { ...anomalyView('kurse', 'aendern', 'eine', raw, false), hidden: false });
     expect(say1('0.2').text).toContain('Noch steht in 1 Zeile');
-    expect(say1('0').text).toContain('Noch stehen in 2 Zeilen');
+    expect(say1('0').text).toContain('Noch steht in 2 Zeilen');
     expect(say1('0.2.3').text).toContain('3 Zeilen für eine einzige Änderung');
     expect(say1('1').text).toContain('Zeile 2 gehört nicht dazu');
   });
@@ -283,6 +283,8 @@ describe('Aufgaben', () => {
       const right = t.options!.map((o) => depOf(e, o.de).from.join() === from.join());
       expect(right.filter(Boolean).length).toBe(1);
       expect(right[t.answer]).toBe(true);
+      // Jede Spalte hängt von sich selbst ab: Sie darf keine „falsche“ Antwort sein
+      expect(t.options!.some((o) => from.includes(o.de))).toBe(false);
     }
   });
   it('Art 7 bis 9: Schema, Normalform und Schlüssel stimmen', () => {

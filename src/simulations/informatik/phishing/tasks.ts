@@ -174,7 +174,7 @@ export const MALWARE_CASES: { story: Txt; kind: number }[] = [
   { kind: 0, story: L('Ein Programmteil hängt an einer Datei und wird aktiv, wenn du sie ausführst.', 'A piece of code is attached to a file and becomes active when you run it.') },
   { kind: 0, story: L('Nach dem Start eines infizierten Programms werden weitere Programme befallen.', 'After starting an infected program, further programs are infected.') },
   { kind: 1, story: L('Ein Programm kopiert sich über das Netz auf andere Rechner, ohne dass jemand klickt.', 'A program copies itself over the network to other computers without any click.') },
-  { kind: 1, story: L('Über eine Lücke erreicht es nachts alle Rechner im Netz.', 'Through a flaw it reaches every computer in the network overnight.') },
+  { kind: 1, story: L('Über eine Lücke befällt ein Programm nachts von allein alle Rechner im Netz.', 'Through a flaw, a program infects every computer in the network overnight, all by itself.') },
   { kind: 2, story: L('Ein „kostenloses Spiel“ liest nebenbei Passwörter aus.', 'A “free game” reads passwords on the side.') },
   { kind: 2, story: L('Ein Werkzeug zum „Akku sparen“ öffnet heimlich einen Zugang für Fremde.', 'A “battery saver” tool secretly opens access for strangers.') },
   { kind: 3, story: L('Alle Dateien sind verschlüsselt und eine Meldung verlangt Geld.', 'All files are encrypted and a message demands money.') },
@@ -307,8 +307,8 @@ export function makeTask(n: number): Task {
         kind,
         level: 'advanced',
         question: L(
-          fill('Jeden Tag entsteht eine neue Datei, gesichert wird abends. Sicherung: {s}. Am Morgen von Tag {d}: {e}. Wie viele Dateien sind noch da (vorher: {m})?', { s: STRATEGY_TEXT[s].de, d: day, e: EVENT_TEXT[e].de, m: day - 1 }),
-          fill('One new file is created every day, backup runs in the evening. Backup: {s}. On the morning of day {d}: {e}. How many files are left (before: {m})?', { s: STRATEGY_TEXT[s].en, d: day, e: EVENT_TEXT[e].en, m: day - 1 }),
+          fill('Jeden Tag entsteht eine neue Datei, gesichert wird abends. Tag 7 und Tag 14 sind Sonntage. Sicherung: {s}. Am Morgen von Tag {d}: {e}. Wie viele Dateien sind noch da (vorher: {m})?', { s: STRATEGY_TEXT[s].de, d: day, e: EVENT_TEXT[e].de, m: day - 1 }),
+          fill('One new file is created every day, backup runs in the evening. Days 7 and 14 are Sundays. Backup: {s}. On the morning of day {d}: {e}. How many files are left (before: {m})?', { s: STRATEGY_TEXT[s].en, d: day, e: EVENT_TEXT[e].en, m: day - 1 }),
         ),
         answer: run.kept.length,
         solution: both(L('Noch da: {k}. Getroffen werden alle Kopien, die der Vorfall erreicht; die Dateien in den übrigen Kopien zählen.', 'Left: {k}. All copies the incident reaches are lost; files in the other copies count.'), { k: run.kept.length }),
@@ -326,7 +326,7 @@ export function makeTask(n: number): Task {
       return {
         kind,
         level: 'advanced',
-        question: both(L('Ein Vorfall am Morgen von Tag {d}. In welchem Fall bleiben alle Dateien erhalten?', 'An incident on the morning of day {d}. In which case do all files survive?'), { d: day }),
+        question: both(L('Ein Vorfall am Morgen von Tag {d}, der letzte Sonntag war Tag 7. In welchem Fall bleiben alle Dateien erhalten?', 'An incident on the morning of day {d}; the last Sunday was day 7. In which case do all files survive?'), { d: day }),
         ...c,
         solution: join(en(right), L('Mindestens eine unberührte Kopie enthält alle Dateien.', 'At least one untouched copy holds all files.'), '. '),
       };

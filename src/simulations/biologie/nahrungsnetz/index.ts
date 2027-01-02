@@ -380,8 +380,9 @@ export default defineSimulation({
         const fresh = source === 'init' || source === 'replace';
         const m = mode();
         // Art aus der Auswahlliste bestimmt den Lebensraum
-        if (source === 'input' && changed.has('art') && !changed.has('ort') && habitatOf(p.art as SpeciesId) !== ort()) ctx.set({ ort: habitatOf(p.art as SpeciesId) });
-        else if (source === 'input' && changed.has('ort') && habitatOf(p.art as SpeciesId) !== ort()) ctx.set({ art: DEFAULT_GONE[ort()], k: '', pf: '' });
+        if (source === 'input' && changed.has('art') && !changed.has('ort') && habitatOf(p.art as SpeciesId) !== ort()) ctx.set({ ort: habitatOf(p.art as SpeciesId), k: '', pf: '' });
+        // Kette und Pfeile gehören zum alten Lebensraum
+        else if (source === 'input' && changed.has('ort')) ctx.set({ k: '', pf: '', ...(habitatOf(p.art as SpeciesId) !== ort() ? { art: DEFAULT_GONE[ort()] } : {}) });
         if (source !== 'sim' && (fresh || changed.has('z'))) prog = p.z / 100;
         const chosen = source === 'input' && (changed.has('art') || changed.has('ort') || changed.has('dest')) && !changed.has('z');
         if (chosen) {

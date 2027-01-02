@@ -41,7 +41,7 @@ export const QUESTIONS: Record<SetId, Record<string, { q: BiText; short: BiText 
     haus: { q: L('Trägt es ein Gehäuse?', 'Does it carry a shell?'), short: L('Gehäuse', 'shell') },
     acht: { q: L('Hat es acht Beine?', 'Does it have eight legs?'), short: L('acht Beine', 'eight legs') },
     fluegel: { q: L('Hat es Flügel?', 'Does it have wings?'), short: L('Flügel', 'wings') },
-    deckel: { q: L('Liegen harte, gewölbte Deckflügel auf dem Rücken?', 'Are there hard, domed wing cases on its back?'), short: L('Deckflügel', 'wing cases') },
+    deckel: { q: L('Liegen harte, gewölbte Deckflügel auf dem Rücken?', 'Are there hard, domed wing cases on its back?'), short: L('harte Deckflügel', 'hard wing cases') },
     sprung: { q: L('Sind die Hinterbeine lange Sprungbeine?', 'Are the hind legs long jumping legs?'), short: L('Sprungbeine', 'jumping legs') },
     schuppen: { q: L('Sind die Flügel groß und voller farbiger Schuppen?', 'Are the wings large and full of coloured scales?'), short: L('Schuppenflügel', 'scaly wings') },
     bunt: { q: L('Ist es auffällig rot gefärbt?', 'Is it strikingly red?'), short: L('rote Farbe', 'red colour') },

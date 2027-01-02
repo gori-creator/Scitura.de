@@ -34,7 +34,7 @@ Aus einer Vorläuferzelle entstehen bei der Spermienbildung **vier** Spermienzel
 
 ### Fehlverteilung (Vertiefung)
 
-Manchmal trennt sich ein Chromosomenpaar in der Meiose I oder ein Chromatidenpaar in der Meiose II nicht. Dann haben Keimzellen ein Chromosom zu viel (n + 1) oder zu wenig (n − 1). Nach der Befruchtung liegt das Chromosom dreifach oder nur einfach vor. Beim Menschen führt ein dreifaches Chromosom 21 zur **Trisomie 21**. Menschen mit Trisomie 21 haben 47 Chromosomen; sie entwickeln sich und leben sehr unterschiedlich. Bei den meisten anderen Chromosomen entwickelt sich ein Embryo mit abweichender Zahl nicht weiter.
+Manchmal trennt sich ein Chromosomenpaar in der Meiose I oder ein Chromatidenpaar in der Meiose II nicht. Dann haben Keimzellen ein Chromosom zu viel (n + 1) oder zu wenig (n − 1). Nach der Befruchtung liegt das Chromosom dreifach oder nur einfach vor. Beim Menschen führt ein dreifaches Chromosom 21 zur **Trisomie 21**. Menschen mit Trisomie 21 haben meist 47 Chromosomen; sie entwickeln sich und leben sehr unterschiedlich. Bei den meisten anderen Chromosomen entwickelt sich ein Embryo mit abweichender Zahl nicht weiter.
 
 ## Bedienung
 

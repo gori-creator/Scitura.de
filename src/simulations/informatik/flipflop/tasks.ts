@@ -288,11 +288,11 @@ function race(r: Rand): Body {
   const kind: GateKind = r() < 0.5 ? 'nor' : 'nand';
   const speed = r() < 0.5 ? ('oben' as const) : ('unten' as const);
   const q = forbiddenRun(kind, '0', 'beide', speed).end.q;
-  const names = kind === 'nor' ? T('S und R gleichzeitig von 1 auf 0', 'S and R go from 1 to 0 at the same time') : T('S̄ und R̄ gleichzeitig von 0 auf 1', 'S̄ and R̄ go from 0 to 1 at the same time');
+  const names = kind === 'nor' ? T('S und R gehen gleichzeitig von 1 auf 0', 'S and R go from 1 to 0 at the same time') : T('S̄ und R̄ gehen gleichzeitig von 0 auf 1', 'S̄ and R̄ go from 0 to 1 at the same time');
   const which = speed === 'oben' ? T('obere (Ausgang Q)', 'upper one (output Q)') : T('untere (Ausgang Q̄)', 'lower one (output Q̄)');
   const o = shuffle([stateText(q), stateText(q ? 0 : 1), T('Q und Q̄ bleiben gleich', 'Q and Q̄ stay equal')], r);
   return {
-    question: T(`${kind.toUpperCase()}-Flipflop im verbotenen Zustand: ${names.de} gehen. Das ${which.de} Gatter ist etwas schneller. Was bleibt?`, `${kind.toUpperCase()} flip-flop in the forbidden state: ${names.en}. The ${which.en} gate is a little faster. What remains?`),
+    question: T(`${kind.toUpperCase()}-Flipflop im verbotenen Zustand: ${names.de}. Das ${which.de} Gatter ist etwas schneller. Was bleibt?`, `${kind.toUpperCase()} flip-flop in the forbidden state: ${names.en}. The ${which.en} gate is a little faster. What remains?`),
     material: { type: 'forbidden', kind, speed },
     options: o.items,
     answer: o.answer,

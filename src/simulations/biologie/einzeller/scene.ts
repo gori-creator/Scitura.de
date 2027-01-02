@@ -197,7 +197,7 @@ export function drawSlipper(v: PanelView, r: Rect, salt: number, stone: boolean,
   tag('Wimpern', 'cilia', cx - len * 0.42, ty1, -0.3, -0.19);
   tag('pulsierende Vakuole', 'contractile vacuole', f.narrow ? u.x + u.w - (v.lang === 'de' ? 74 : 72) : cx + len * 0.3, ty1, 0.33, -0.05);
   tag('Nahrungsbläschen', 'food vacuoles', cx - len * 0.25, ty2, -0.2, 0.08);
-  tag('Mundfeld', 'mouth groove', cx + len * 0.25, ty2, 0.15, 0.1);
+  tag('Mundfeld', 'oral groove', cx + len * 0.25, ty2, 0.15, 0.1);
 
   const c = v.th.series[1]!;
   const every = beatTime(salt);

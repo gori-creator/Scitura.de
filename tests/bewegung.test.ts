@@ -25,7 +25,7 @@ import {
   tricepsPath,
   tricepsRatio,
 } from '../src/simulations/biologie/bewegung/model';
-import { checkTask, KINDS, LEVERS, makeTask, type Level } from '../src/simulations/biologie/bewegung/tasks';
+import { ASK_BONES, checkTask, KINDS, LEVERS, makeTask, type Level } from '../src/simulations/biologie/bewegung/tasks';
 import { STRINGS } from '../src/simulations/biologie/bewegung/strings';
 
 describe('Muskeln und Gelenke: Prüfwerte aus dem Steckbrief', () => {
@@ -142,6 +142,10 @@ describe('Muskeln und Gelenke: Aufgaben', () => {
       }
       if (t.kind === 'sarkomer') expect(t.answer).toBeCloseTo([27, 0.2, 0.4][Number(t.data.which)]!, 10);
     }
+  });
+  it('jeder Knochen kommt einmal dran, auch wenn man nur die Knochen-Aufgaben macht', () => {
+    const asked = all.filter((t) => t.kind === 'knochen').map((t) => t.data.bone);
+    expect(new Set(asked.slice(0, ASK_BONES.length)).size).toBe(ASK_BONES.length);
   });
   it('Ordnen: vom Muskel zur Myofibrille', () => {
     for (const t of all.filter((x) => x.kind === 'folge')) {

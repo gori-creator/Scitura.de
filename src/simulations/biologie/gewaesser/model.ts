@@ -47,6 +47,8 @@ export function mixDepth(month: number, wind: number): number {
   return Math.min(DEPTH, 1.5 + (1.6 * wind) / Math.sqrt(Math.max(d, 1e-4)));
 }
 export const mixed = (month: number, wind: number): boolean => mixDepth(month, wind) >= DEPTH;
+/** oben und unten fast gleich warm: keine Schichten, auch wenn kein Wind mischt */
+export const even = (month: number): boolean => Math.abs(TOP[month - 1]! - LOW[month - 1]!) <= 1;
 export function lake(month: number, wind: number, z: number): { t: number; o2: number } {
   const a = TOP[month - 1]!;
   const b = LOW[month - 1]!;

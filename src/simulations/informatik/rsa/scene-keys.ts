@@ -50,7 +50,7 @@ export function keysMessage(v: Tr, s: KeysState): { text: string; tone: Tone } {
     const i = rowsShown(c, s.step) - 1;
     if (i < 2 || s.hidden) return { text: v.tr('kRowStart', vars), tone: 'info' };
     const [a, b, z] = [run.rows[i - 2]!, run.rows[i - 1]!, run.rows[i]!];
-    const calc = v.tr('kRow', { r0: a.r, q: b.q!, r1: b.r, r: z.r, t0: a.t, t1: b.t < 0 ? `(${v.tr('minus', { x: -b.t })})` : b.t, t: z.t < 0 ? v.tr('minus', { x: -z.t }) : z.t });
+    const calc = v.tr('kRow', { r0: a.r, q: b.q!, r1: b.r, r: z.r, t0: a.t < 0 ? v.tr('minus', { x: -a.t }) : a.t, t1: b.t < 0 ? `(${v.tr('minus', { x: -b.t })})` : b.t, t: z.t < 0 ? v.tr('minus', { x: -z.t }) : z.t });
     return { text: calc, tone: 'info' };
   }
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };

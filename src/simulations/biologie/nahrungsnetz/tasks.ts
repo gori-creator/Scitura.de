@@ -4,7 +4,7 @@
  */
 import { joinThousands, groupThousands, seededRandom } from '../../../sim-core';
 import { cascade, energy, HABITATS, level, preyOf, speciesOf, WEBS, type DecomposerId, type Habitat, type SpeciesId, type Tendency } from './model';
-import { isPlural, NAMES, name, object, subject } from './strings';
+import { isPlural, NAMES, name, object, subject, theEn } from './strings';
 
 export type Loc = { de: string; en: string };
 export type Level = 'grund' | 'erhoeht';
@@ -56,7 +56,7 @@ const nm = (s: SpeciesId | DecomposerId): Loc => L(name(s, 'de'), name(s, 'en'))
 /** „Die Raupe frisst die Eiche.“ */
 const eats = (eater: SpeciesId, food: SpeciesId): Loc =>
   L(`${subject(eater, 'de')} ${isPlural(eater) ? 'fressen' : 'frisst'} ${food === 'eiche' ? 'Teile der Eiche' : object(food, 'de')}.`, `${subject(eater, 'en')} ${isPlural(eater) ? 'eat' : 'eats'} ${food === 'eiche' ? 'parts of the oak' : object(food, 'en')}.`);
-const low = (s: SpeciesId, lang: 'de' | 'en'): string => (lang === 'de' ? NAMES[s][1] : `the ${NAMES[s][3]}`);
+const low = (s: SpeciesId, lang: 'de' | 'en'): string => (lang === 'de' ? NAMES[s][1] : theEn(s));
 const HAB: Record<Habitat, Loc> = { wald: L('Im Wald', 'In the forest'), see: L('Im See', 'In the lake'), wiese: L('Auf der Wiese', 'On the meadow') };
 const ROLE: readonly Loc[] = [L('Produzent', 'producer'), L('Konsument 1. Ordnung', 'primary consumer'), L('Konsument 2. Ordnung', 'secondary consumer'), L('Konsument 3. Ordnung', 'tertiary consumer')];
 const DESTRUENT = L('Destruent', 'decomposer');

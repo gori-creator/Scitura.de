@@ -259,6 +259,7 @@ export const rheinlandPfalzGymnasiumBiologie: StateCurriculum = {
               code: "LT2.W",
               title: L("Wahlpflichtbausteine zur Genetik", "Elective modules on genetics"),
               summary: L("Zwei werden gewählt: Meilensteine, Züchtung, Gene und Umwelt, Entwicklung, Altern, Geschlecht, Fortpflanzung, Reproduktionsmedizin, Immunbiologie, Allergien, Diagnostik.", "Two are chosen: milestones, breeding, genes and environment, development, ageing, sex determination, reproduction, reproductive medicine, immunology, allergies, diagnostics."),
+              simulations: ["klonen"],
             },
             {
               code: "LT2.M",

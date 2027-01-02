@@ -115,8 +115,8 @@ describe('Herz: Aufgaben', () => {
     expect(seen('deutung', 'item')).toBe(6);
     expect(seen('aussage', 'right')).toBe(6);
   });
-  it('Tausendertrennung mit Leerzeichen ist erlaubt', () => {
+  it('Tausendertrennung mit Leerzeichen, Punkt oder Komma ist erlaubt', () => {
     const t = all.find((x) => x.kind === 'tag' && !x.data.v)!;
-    expect(checkTask(t, String(t.answer).replace(/(\d{3})$/, ' $1'))).toBe(true);
+    for (const sep of [' ', '.', ',']) expect(checkTask(t, String(t.answer).replace(/(\d{3})$/, `${sep}$1`))).toBe(true);
   });
 });

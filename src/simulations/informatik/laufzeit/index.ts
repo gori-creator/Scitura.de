@@ -285,7 +285,10 @@ export default defineSimulation({
       else if (kind === 'box') {
         halt();
         ctx.set({ pz: String(searchState().mask ^ (1 << Number(a))) });
-      } else if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
+      } else if (id.startsWith('opt')) {
+        // Nach der richtigen Antwort bleibt die Auswahl stehen
+        if (qVerdict !== 'ok') ctx.set({ qa: id.slice(3) });
+      }
       if (mode() !== 'ueben') ctx.announce(message());
       refresh();
     }

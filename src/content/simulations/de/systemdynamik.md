@@ -99,7 +99,7 @@ Mit 10 Minuten ist der Tee kälter als der Raum. Mit 15 Minuten ist er heißer a
 
 Kleinere Schritte sind genauer, brauchen aber mehr Rechnungen. Für 60 Minuten sind es bei Δt = 0,5 genau 120 Schritte, bei Δt = 15 nur 4.
 
-In der Ansicht kannst du auch Bakterien wählen. Sie wachsen je Minute um 5 %. Nach 30 Minuten sind es genau 448. Mit Δt = 15 Minuten rechnet der Computer nur 306.
+In der Ansicht kannst du auch Bakterien wählen. Sie wachsen je Minute um 5 %. Der genaue Wert nach 30 Minuten ist rund 448. Mit Δt = 15 Minuten rechnet der Computer nur 306.
 
 [Δt = 1](?mode=schritt&es=tee&dt=1) · [Δt = 5](?mode=schritt&es=tee&dt=5) · [Δt = 15](?mode=schritt&es=tee&dt=15) · [Bakterien](?mode=schritt&es=bakterien&dt=15)
 

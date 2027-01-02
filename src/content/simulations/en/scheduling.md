@@ -195,3 +195,5 @@ Write processes on cards (name, arrival, CPU time). One person is “the core”
 **Misconceptions** addressed in “Misconceptions”: one core runs several programs at once; shortest first is always best; smaller time slices are always better; waiting and turnaround time are the same; priority makes programs faster; 100% utilisation means everyone is served quickly.
 
 [Misconception: at once](?mode=irrtum&ir=1) · [shortest first](?mode=irrtum&ir=2) · [small slice](?mode=irrtum&ir=3) · [waiting time](?mode=irrtum&ir=4) · [priority](?mode=irrtum&ir=5) · [utilisation](?mode=irrtum&ir=6)
+
+The basic level manages with the timeline, the states and FCFS, SJF and Round Robin. For upper secondary classes SRTF, response time, switching cost, ageing and the question of estimating CPU times are suitable.

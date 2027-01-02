@@ -12157,3 +12157,20 @@ Zweig `bilder/r260-<lauf>`, Steckbrief `docs/biologie/steckbriefe/allergien.md`.
 1. > A few flowering meadow grass stalks (Dactylis glomerata) with visible pale anthers, isolated on a transparent background, photorealistic, sharp, no text
 2. > A flowering shoot of common mugwort (Artemisia vulgaris) with deeply divided leaves and many tiny yellowish flower heads, isolated on a transparent background, photorealistic, sharp, no text
 3. > A black alder twig in early spring with long hanging male catkins and small woody cones, isolated on a transparent background, photorealistic, sharp, no text
+
+## Runde 258 · Biologie: Bilder für `klonen` · offen (02.01.2027)
+
+Zweig `bilder/r258-<lauf>`, Steckbrief `docs/biologie/steckbriefe/klonen.md`. Zellen, Embryonen, Chromosomen und Waage zeichnet die Simulation selbst. Das Titelbild ist schon in Paket P62 bestellt.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/klonen/<datei>`.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `schaf-lamm.webp` | 384 × 384 | transparent | Klon neben dem älteren Vorbild | verkleinertes Foto des Schafs |
+| 2 | `apfelbaum-reihe.webp` | 512 × 384 | Foto | Abwägen, Fall Apfelsorte | Waage allein |
+
+**Prompts**
+
+1. > One young white-faced lamb standing, side view facing right, clean fleece, isolated on a fully transparent background (real alpha channel), soft daylight, photorealistic, sharp, no text, no shadow
+2. > Row of identical young apple trees with red apples in an orchard, view along the row, soft daylight, photorealistic, sharp, no people, no text
+

@@ -34,7 +34,7 @@ In sperm formation one precursor cell gives **four** sperm cells. In egg formati
 
 ### Nondisjunction (advanced)
 
-Sometimes a pair of chromosomes fails to separate in meiosis I, or a pair of chromatids in meiosis II. Gametes then have one chromosome too many (n + 1) or too few (n − 1). After fertilisation the chromosome is present three times or only once. In humans three copies of chromosome 21 result in **trisomy 21**. People with trisomy 21 have 47 chromosomes; they develop and live in very different ways. With most other chromosomes an embryo with a different number does not continue to develop.
+Sometimes a pair of chromosomes fails to separate in meiosis I, or a pair of chromatids in meiosis II. Gametes then have one chromosome too many (n + 1) or too few (n − 1). After fertilisation the chromosome is present three times or only once. In humans three copies of chromosome 21 result in **trisomy 21**. People with trisomy 21 usually have 47 chromosomes; they develop and live in very different ways. With most other chromosomes an embryo with a different number does not continue to develop.
 
 ## Controls
 
@@ -123,7 +123,7 @@ Meiosis belongs to genetics in secondary school (about years 9 to 12, a draft as
 ## Ideas for teaching
 
 - **Hands-on model:** distribute pipe cleaners in two colours as chromosomes on a sheet with a cell outline; swap pieces for crossing over.
-- **Practical:** look at prepared slides of lily anthers under the microscope and find stages. **Safety:** use prepared slides; staining only by the teacher and according to the school's risk assessment.
+- **Practical:** look at prepared slides of lily anthers under the microscope and find stages. **Safety:** use prepared slides; staining only by the teacher and according to the school's risk assessment. Do not look directly into the microscope lamp.
 - **Sensitivity:** speak about trisomy 21 factually and respectfully; affected people and relatives may be in the class.
 - **Typical misconceptions:**
   - “Meiosis is mitosis twice.” – The first division separates pairs, not chromatids.

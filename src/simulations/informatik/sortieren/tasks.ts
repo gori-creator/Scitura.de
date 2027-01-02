@@ -232,12 +232,12 @@ export function makeTask(n: number): SortTask {
         answer: s.answer,
         solution: txt(
           which === 'bubble'
-            ? `Das größte Element ist nach rechts gewandert und mehrere Nachbarn wurden getauscht: Bubble Sort.`
+            ? `Mehrere Nachbarn wurden getauscht, und das größte Element steht ganz rechts: Bubble Sort.`
             : which === 'selection'
               ? `Nur zwei Plätze haben sich geändert: Das kleinste Element wurde an Platz 0 getauscht: Selection Sort.`
               : `Die ersten beiden Elemente sind jetzt sortiert, der Rest ist unverändert: Insertion Sort.`,
           which === 'bubble'
-            ? `The largest element has moved to the right and several neighbours were swapped: Bubble Sort.`
+            ? `Several neighbours were swapped and the largest element is at the far right: Bubble Sort.`
             : which === 'selection'
               ? `Only two positions changed: the smallest element was swapped to position 0: Selection Sort.`
               : `The first two elements are now sorted, the rest is unchanged: Insertion Sort.`,

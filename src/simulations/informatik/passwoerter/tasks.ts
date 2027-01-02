@@ -169,7 +169,7 @@ export function makeTask(n: number): PwTask {
         ...base,
         question: both((l) => (l === 'de' ? `Zeichenvorrat: ${setName(set, l)}. Ein zufälliges Passwort wird von ${len} auf ${len + 1} Zeichen verlängert. Wievielmal so viele Möglichkeiten gibt es dann?` : `Character set: ${setName(set, l)}. A random password grows from ${len} to ${len + 1} characters. How many times as many possibilities are there?`)),
         answer: z,
-        solution: both((l) => (l === 'de' ? `${powerText(z, len + 1)} : ${powerText(z, len)} = ${z}. Jedes weitere Zeichen vervielfacht mit ${z}.` : `${powerText(z, len + 1)} : ${powerText(z, len)} = ${z}. Every extra character multiplies by ${z}.`)),
+        solution: both((l) => (l === 'de' ? `${powerText(z, len + 1)} : ${powerText(z, len)} = ${z}. Jedes weitere Zeichen vervielfacht mit ${z}.` : `${powerText(z, len + 1)} ÷ ${powerText(z, len)} = ${z}. Every extra character multiplies by ${z}.`)),
       };
     }
     case 8: {
@@ -205,7 +205,7 @@ export function makeTask(n: number): PwTask {
         ...base,
         question: both((l) => (l === 'de' ? `Ein Passwort aus ${z} möglichen Zeichen wird von ${len} auf ${2 * len} Zeichen verlängert. Wievielmal so viele Möglichkeiten gibt es?` : `A password from ${z} possible characters grows from ${len} to ${2 * len} characters. How many times as many possibilities are there?`)),
         ...choice([times(good), times('2'), times(String(z)), times(String(2 * z))], rand),
-        solution: both((l) => (l === 'de' ? `${powerText(z, 2 * len)} : ${good} = ${good} = ${num(possibilities(z, len), l)}. Doppelt so lang ist nicht doppelt so sicher, sondern viel mehr.` : `${powerText(z, 2 * len)} : ${good} = ${good} = ${num(possibilities(z, len), l)}. Twice as long is not twice as safe, it is far more.`)),
+        solution: both((l) => (l === 'de' ? `${powerText(z, 2 * len)} : ${good} = ${good} = ${num(possibilities(z, len), l)}. Doppelt so lang ist nicht doppelt so sicher, sondern viel mehr.` : `${powerText(z, 2 * len)} ÷ ${good} = ${good} = ${num(possibilities(z, len), l)}. Twice as long is not twice as safe, it is far more.`)),
       };
     }
     case 11: {

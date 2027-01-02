@@ -49,7 +49,7 @@ export const WHY: Record<FiveAlgo, Record<Prop, Txt>> = {
     memory: txt('Verschoben wird in der Liste selbst. Nur der neue Wert wird kurz gemerkt.', 'Shifting happens inside the list. Only the new value is stored for a moment.'),
   },
   merge: {
-    best: txt('Halbiert wird immer. Auf jeder Ebene sind mindestens halb so viele Vergleiche nötig wie Werte da sind.', 'The list is always halved. Each level needs at least half as many comparisons as there are values.'),
+    best: txt('Halbiert wird immer. Auf jeder Ebene sind mindestens etwa halb so viele Vergleiche nötig, wie Werte da sind.', 'The list is always halved. Each level needs at least about half as many comparisons as there are values.'),
     avg: txt('Etwa log₂ n Ebenen, auf jeder fast n Vergleiche.', 'About log₂ n levels with almost n comparisons each.'),
     worst: txt('Auch im schlechtesten Fall bleibt es bei etwa log₂ n Ebenen mit weniger als n Vergleichen.', 'Even in the worst case there are only about log₂ n levels with fewer than n comparisons.'),
     stable: txt('Bei Gleichstand kommt der Wert aus dem linken Teil zuerst.', 'In a tie the value from the left part goes first.'),

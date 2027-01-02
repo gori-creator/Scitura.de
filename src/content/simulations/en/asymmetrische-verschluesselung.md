@@ -86,7 +86,7 @@ Sometimes a message is not meant to be secret at all. But Bob wants to be sure t
 1. A short **check number** (hash value) is calculated from the message.
 2. Alice calculates with her **private** key. This gives the signature.
 3. Message and signature are sent together.
-4. Bob calculates the check number of the message received himself.
+4. Bob himself calculates the check number of the message he received.
 5. Bob opens the signature with Alice's **public** key.
 6. If both numbers are equal, the signature is valid.
 

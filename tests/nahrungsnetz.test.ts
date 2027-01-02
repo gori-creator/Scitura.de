@@ -3,7 +3,7 @@ import {
   ALL_SPECIES, cards, cascade, chainSolved, complete, DEFAULT_GONE, energy, formatArrows, formatChain, HABITATS, habitatOf, judge, level, lost, parseArrows, parseChain, place, preyOf, pyramid,
   rightArrows, solvedArrows, solvedChain, speciesOf, trace, WEBS, widths, type Habitat, type SpeciesId,
 } from '../src/simulations/biologie/nahrungsnetz/model';
-import { NAMES, STRINGS } from '../src/simulations/biologie/nahrungsnetz/strings';
+import { NAMES, notEaten, STRINGS, theEn } from '../src/simulations/biologie/nahrungsnetz/strings';
 import { checkTask, FOLLOWS, KINDS, makeTask, type Level } from '../src/simulations/biologie/nahrungsnetz/tasks';
 import { XPOS } from '../src/simulations/biologie/nahrungsnetz/web';
 
@@ -211,4 +211,9 @@ describe('Nahrungsnetz: Aufgaben', () => {
       for (const w of wrong) expect(judge(h, w, s)).not.toBe('richtig');
     }
   });
+});
+
+it('englische Sätze: Gräser und Kräuter mit „and“ statt Komma', () => {
+  for (const s of ALL_SPECIES) expect(theEn(s)).not.toContain(',');
+  expect(notEaten('graeser', 'fuchs', 'en')).toBe('The fox does not eat the grasses and herbs.');
 });

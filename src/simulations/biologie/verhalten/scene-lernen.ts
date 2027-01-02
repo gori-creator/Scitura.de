@@ -139,7 +139,7 @@ export function drawReward(v: PanelView, r: Rect, plan: Reward, stop: boolean, n
   meter(v, a.x + 14, yy, a.w - 28, T(v, 'Zeit bis zum Öffnen', 'time until it opens'), `${v.fmt.num(sec, 0)} s`, v.hide ? null : sec / 60, acc);
   const text = v.hide
     ? T(v, 'Wird die Meise schneller? Vermute zuerst, dann zeichne die Lernkurve.', 'Does the great tit get faster? Guess first, then draw the learning curve.')
-    : stop && n >= STOP
+    : plan !== 'nie' && stop && n >= STOP
       ? T(v, 'Seit Versuch 11 bleibt die Kiste leer. Die Meise öffnet immer langsamer, das Verhalten wird seltener.', 'Since trial 11 the box has stayed empty. The great tit opens it more and more slowly, the behaviour becomes rarer.')
       : plan === 'nie'
         ? T(v, 'Ohne Futter lernt die Meise hier nichts. Die Klappe geht nur zufällig auf.', 'Without food the great tit learns nothing here. The flap only opens by chance.')

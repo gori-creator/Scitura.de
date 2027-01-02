@@ -652,6 +652,22 @@ export const biologie: Subject = {
               ['genetic engineering', 'insulin', 'proinsulin', 'plasmid', 'promoter', 'introns', 'antibiotic resistance', 'bioreactor', 'CRISPR', 'Cas9', 'gene scissors', 'guide RNA', 'PAM', 'reading frame', 'gene therapy', 'sickle cell disease', 'Bt maize', 'corn borer', 'resistance', 'Golden Rice', 'beta-carotene', 'soya', 'transgenic', 'GMO', 'evaluation'],
             ),
           },
+          // Nr. 75
+          {
+            id: 'klonen',
+            status: 'ready',
+            slug: L('klonen', 'cloning'),
+            title: L('Klonen und Fortpflanzung im Labor', 'Cloning and reproduction in the lab'),
+            summary: L(
+              'Vermehre Pflanzen ohne Samen, übertrage beim Klonschaf einen Zellkern, vergleiche Klone, Zwillinge und Geschwister, verfolge eine künstliche Befruchtung und wäge Argumente ab. Mit Aufgaben.',
+              'Propagate plants without seeds, transfer a nucleus for a cloned sheep, compare clones, twins and siblings, follow an in vitro fertilisation and weigh up arguments. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Klonen', 'Klon', 'Dolly', 'Kerntransfer', 'Kernübertragung', 'Leihmutter', 'ungeschlechtliche Vermehrung', 'Ausläufer', 'Knolle', 'Gewebekultur', 'Zwillinge', 'Mitochondrien', 'künstliche Befruchtung', 'In-vitro-Fertilisation', 'IVF', 'ICSI', 'Vorkern', 'Embryo', 'Blastozyste', 'Keimblase', 'Reproduktionsbiologie', 'Abwägen', 'Ethik'],
+              ['cloning', 'clone', 'Dolly', 'nuclear transfer', 'surrogate', 'asexual reproduction', 'runner', 'tuber', 'tissue culture', 'twins', 'mitochondria', 'in vitro fertilisation', 'IVF', 'ICSI', 'pronucleus', 'embryo', 'blastocyst', 'reproductive biology', 'evaluation', 'ethics'],
+            ),
+          },
           // Nr. 24
           {
             id: 'gentechnik',

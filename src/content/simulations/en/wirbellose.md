@@ -11,7 +11,7 @@ description: Explore invertebrates – sort groups, count legs, compare organs, 
 | Group | Feature | Examples |
 |---|---|---|
 | **Cnidarians** | stinging cells, one cavity with a single opening | jellyfish, coral |
-| **Ringed worms** | many similar body rings | earthworm |
+| **Ringed worms** | many similar body rings without legs | earthworm |
 | **Molluscs** | soft body with foot and mantle, often with a shell | snail, mussel, squid |
 | **Arachnids** | eight walking legs, no antennae | garden spider |
 | **Crustaceans** | gills, two pairs of antennae | crayfish, woodlouse |
@@ -31,7 +31,7 @@ Arachnids, crustaceans, myriapods and **insects** together are called **arthropo
 
 ### Earthworm and soil
 
-The earthworm creeps with two kinds of muscle. **Ring muscles** make a ring long and thin, **lengthwise muscles** make it short and thick. Thick rings hold on to the wall of the burrow with **bristles**. The wave runs from head to tail while the worm moves forwards.
+The earthworm creeps with two kinds of muscle. **Circular muscles** make a ring long and thin, **longitudinal muscles** make it short and thick. Thick rings hold on to the wall of the burrow with **bristles**. The wave runs from head to tail while the worm moves forwards.
 
 Earthworms pull leaves into the ground, mix the soil and fertilise it with their casts. Their burrows let in air and water. About 100 to 400 of them live under one square metre of meadow.
 
@@ -115,7 +115,7 @@ Which muscles in ring 12 are contracted right now? Is the ring holding on or mov
 <details>
 <summary>Show solution</summary>
 
-The ring is short and thick. The lengthwise muscles are contracted, and the bristles hold the ring to the wall.
+The ring is short and thick. The longitudinal muscles are contracted, and the bristles hold the ring to the wall.
 
 </details>
 

@@ -9679,3 +9679,16 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung.  Neue Wün
 | `skelett` | `skelettmodell` | `src/assets/sims/skelett/skelettmodell.webp` (Prompt: Paket P62) | 384 × 640 | Knochen finden, Tierskelette, Aufgaben | Nummern und Namen als Text |
 | `skelett` | `vogelskelett` | `src/assets/sims/skelett/vogelskelett.webp` (Prompt: Paket P62) | 384 × 512 | Tierskelette, Aufgaben | Nummern und Namen als Text |
 | `skelett` | `wirbelsaeule` | `src/assets/sims/skelett/wirbelsaeule.webp` (Prompt: Paket P62) | 384 × 640 | Federn, Aufgaben | Nummern und Namen als Text |
+## Biologie: Klonen und Fortpflanzung im Labor (`klonen`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Bilder aus Paket P58/P59. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 258.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `klonen` | `erdbeer-auslaeufer` | `src/assets/sims/klonen/erdbeer-auslaeufer.webp` (aus `incoming/klonen`) | 512 × 384 | Pflanzen, Üben | gezeichnete Form oder Name |
+| `klonen` | `gewebekultur` | `src/assets/sims/klonen/gewebekultur.webp` (aus `incoming/klonen`) | 384 × 512 | Pflanzen, Üben | gezeichnete Form oder Name |
+| `klonen` | `kartoffel-keime` | `src/assets/sims/klonen/kartoffel-keime.webp` (aus `incoming/klonen`) | 384 × 384 | Pflanzen, Üben | gezeichnete Form oder Name |
+| `klonen` | `kartoffel` | `src/assets/sims/klonen/kartoffel.webp` (aus `naehrstoffe`) | 384 × 384 | Üben | gezeichnete Form oder Name |
+| `klonen` | `schaf-schwarzkopf` | `src/assets/sims/klonen/schaf-schwarzkopf.webp` (aus `incoming/klonen`) | 512 × 448 | Klonschaf, Üben | gezeichnete Form oder Name |
+| `klonen` | `schaf-weiss` | `src/assets/sims/klonen/schaf-weiss.webp` (aus `incoming/klonen`) | 512 × 448 | Klonschaf, Vergleich, Üben | gezeichnete Form oder Name |
+| `klonen` | `zellkerntransfer` | `src/assets/sims/klonen/zellkerntransfer.webp` (aus `incoming/klonen`) | 512 × 384 | Üben | gezeichnete Form oder Name |

@@ -6,7 +6,7 @@ description: Pubertät, Zyklus und Schwangerschaft sachlich erklärt. Hormone un
 
 In der **Pubertät** wird aus dem Körper eines Kindes der Körper eines Erwachsenen. Den Anstoß gibt das Gehirn: Die Hirnanhangdrüse gibt die Hormone **FSH** und **LH** ab. Eierstöcke bilden daraufhin vor allem **Östrogen**, Hoden vor allem **Testosteron**. Diese Hormone verändern den Körper.
 
-Der Zeitpunkt ist bei jedem Menschen anders. In Deutschland hatte die Hälfte der Mädchen mit 12,8 Jahren ihre erste Regelblutung, und die Hälfte der Jungen hatte mit 15,1 Jahren eine tiefe Stimme (KiGGS-Studie des Robert Koch-Instituts). Früher oder später ist genauso üblich. Auch Gefühle, Interessen und Freundschaften ändern sich. Manche Menschen werden mit einem Körper geboren, der nicht eindeutig in eine der beiden Gruppen passt.
+Der Zeitpunkt ist bei jedem Menschen anders. In einer großen Studie hatte die Hälfte der Mädchen mit 12,8 Jahren ihre erste Regelblutung, und die Hälfte der Jungen hatte mit 15,1 Jahren eine tiefe Stimme (KiGGS, Robert Koch-Institut). Früher oder später ist genauso üblich. Auch Gefühle, Interessen und Freundschaften ändern sich. Manche Menschen werden mit einem Körper geboren, der nicht eindeutig in eine der beiden Gruppen passt.
 
 ### Der Zyklus
 
@@ -46,8 +46,8 @@ Der **Pearl-Index** gibt an, wie viele von 100 Paaren in einem Jahr trotz einer 
 - Die Zeichnungen sind **Schemata**. Die Farben sind gewählt, Größen sind nicht maßstäblich. Das Ungeborene ist in frühen Wochen stark vergrößert gezeichnet.
 - Die Hormonkurven zeigen den typischen Verlauf in Prozent des Höchstwerts, keine Messwerte einer Person.
 - Die zweite Zyklushälfte dauert im Modell immer 14 Tage. In Messungen sind es im Mittel etwa 12 bis 14 Tage, und der Eisprung schwankt. Die „fruchtbaren Tage“ im Bild eignen sich deshalb **nicht zur Verhütung**.
-- Länge und Masse sind gerundete Durchschnittswerte. Gesunde Kinder können größer oder kleiner sein.
-- Die Zahlen zur Verhütung sind gerundete Durchschnittswerte, vor allem aus den USA. Andere Quellen nennen etwas andere Werte.
+- Länge und Masse sind gerundete Durchschnittswerte. Bis Woche 16 ist die Länge vom Scheitel bis zum Steiß angegeben, ab Woche 20 bis zur Ferse. Gesunde Kinder können größer oder kleiner sein.
+- Die Zahlen zur Verhütung sind gerundete Durchschnittswerte, vor allem aus Nordamerika. Andere Quellen nennen etwas andere Werte.
 - Die Simulation ersetzt keine ärztliche Beratung.
 
 ## Ausprobieren

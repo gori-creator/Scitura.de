@@ -135,7 +135,7 @@ Wie weit vor dem Ende eines Meterstabs liegt der Beginn von Homo sapiens (300 00
 <details>
 <summary>Lösung anzeigen</summary>
 
-300 000 : 4 500 000 000 · 1000 mm ≈ 0,07 mm. Auf dem Meterstab ist das dünner als ein Haar.
+300 000 : 4 500 000 000 · 1000 mm ≈ 0,07 mm. Auf dem Meterstab ist das etwa so dünn wie ein Haar.
 
 </details>
 
