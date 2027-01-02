@@ -48,7 +48,9 @@ export default defineSimulation({
     { key: 'gipfel', type: 'choice', label: L('Gipfelhöhe', 'Height of the summit'), options: PEAKS.map((k) => ({ value: String(k), label: L(`${k} m`, `${k} m`) })), default: '3000', visibleIf: is('berg') },
     { key: 'hitze', type: 'number', label: L('Wasser zu warm um', 'Water too warm by'), unit: '°C', min: 0, max: 3, step: 0.1, default: 1.5, visibleIf: is('riff') },
     { key: 'wochen', type: 'number', label: L('Dauer (Wochen)', 'Duration (weeks)'), min: 0, max: WEEKS, step: 1, default: 3, visibleIf: is('riff') },
+    { key: 'kuehl', type: 'boolean', label: L('Danach kühlt das Wasser ab', 'Then the water cools'), default: false, visibleIf: is('riff') },
     { key: 'trocken', type: 'boolean', label: L('Sommer ist trocken', 'Summer is dry'), default: true, visibleIf: is('kaefer') },
+    { key: 'mix', type: 'boolean', label: L('Mischwald statt Fichtenwald', 'Mixed forest instead of spruce forest'), default: false, visibleIf: is('kaefer') },
     { key: 'stufe', type: 'choice', label: L('Erwärmung', 'Warming'), options: LEVELS.map((k) => ({ value: k, label: LEVEL_NAMES[k] })), default: '1.5', visibleIf: is('arten') },
     ...QUIZ_PARAMS,
   ],
@@ -87,10 +89,11 @@ export default defineSimulation({
     { id: 'bluete', label: L('Blüte mit 1,5 °C mehr', 'Bloom with 1.5 °C more'), values: { mode: 'bluete', plus: 1.5, jahr: 1 } },
     { id: 'niedrig', label: L('Niedriger Berg', 'Low mountain'), values: { mode: 'berg', gipfel: '2500', sommer: 3 } },
     { id: 'hoch', label: L('Hoher Berg', 'High mountain'), values: { mode: 'berg', gipfel: '3500', sommer: 3 } },
-    { id: 'bleiche', label: L('Riff bleicht', 'Reef bleaches'), values: { mode: 'riff', hitze: 1, wochen: 5 } },
-    { id: 'tod', label: L('Lange Hitzewelle', 'Long heatwave'), values: { mode: 'riff', hitze: 2, wochen: 8 } },
-    { id: 'duerre', label: L('Heißer, trockener Sommer', 'Hot, dry summer'), values: { mode: 'kaefer', plus: 3, trocken: true } },
-    { id: 'nass', label: L('Warm, aber feucht', 'Warm but moist'), values: { mode: 'kaefer', plus: 3, trocken: false } },
+    { id: 'bleiche', label: L('Riff bleicht', 'Reef bleaches'), values: { mode: 'riff', hitze: 1, wochen: 5, kuehl: false } },
+    { id: 'tod', label: L('Lange Hitzewelle', 'Long heatwave'), values: { mode: 'riff', hitze: 2, wochen: 8, kuehl: false } },
+    { id: 'duerre', label: L('Heißer, trockener Sommer', 'Hot, dry summer'), values: { mode: 'kaefer', plus: 3, trocken: true, mix: false } },
+    { id: 'mischwald', label: L('Mischwald im heißen Sommer', 'Mixed forest in a hot summer'), values: { mode: 'kaefer', plus: 3, trocken: true, mix: true } },
+    { id: 'nass', label: L('Warm, aber feucht', 'Warm but moist'), values: { mode: 'kaefer', plus: 3, trocken: false, mix: false } },
     { id: 'zwei', label: L('1,5 oder 3,2 °C?', '1.5 or 3.2 °C?'), values: { mode: 'arten', stufe: '3.2' } },
     { id: 'ueben', label: L('Üben', 'Practice'), values: { mode: 'ueben', niv: 'grund', nr: 1 } },
   ],
@@ -124,8 +127,8 @@ export default defineSimulation({
         if (mode === 'zeit') drawTiming(v, r, p.raupen, p.vogel, (k, x) => ctx.set(k === 'food' ? { raupen: x } : { vogel: x }));
         else if (mode === 'bluete') drawBloom(v, r, p.plus, p.jahr);
         else if (mode === 'berg') drawMountain(v, r, p.sommer, Number(p.gipfel), (sommer) => ctx.set({ sommer }));
-        else if (mode === 'riff') drawReef(v, r, p.hitze, p.wochen, (wochen) => ctx.set({ wochen }));
-        else if (mode === 'kaefer') drawBeetles(v, r, p.plus, p.trocken);
+        else if (mode === 'riff') drawReef(v, r, p.hitze, p.wochen, p.kuehl, (wochen) => ctx.set({ wochen }));
+        else if (mode === 'kaefer') drawBeetles(v, r, p.plus, p.trocken, p.mix);
         else drawSpecies(v, r, p.stufe as LevelKey);
       },
     });

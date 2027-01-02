@@ -4,7 +4,7 @@ import { areas, footer, stack, text, titleRow, veilCard, type Message, type View
 import { pitOf, centroid, counts, degrees, edges, facePoints, PLATONIC_IDS, platonic, SCHLAEFLI, solid, type CounterId, type PlatonicId, type Poly } from './model';
 import { COUNTER_NAMES, NAMES } from './names';
 import { drawSolid, radiusOf } from './render';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles, type ImageKey } from './tiles';
 
 export type MarkId = 'keine' | 'f' | 'e' | 'k';

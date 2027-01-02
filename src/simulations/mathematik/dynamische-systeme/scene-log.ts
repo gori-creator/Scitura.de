@@ -4,7 +4,7 @@ import { areas, footer, formulaBox, formulaHeight, legend, titleRow, type Messag
 import { drawChart, sample, type Pt } from './chart';
 import { dot } from './scene-lv';
 import { classify, fixedPoint, logistic, logisticStep, slopeAt, type Behaviour } from './model';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 
 export interface LogState {

@@ -1,8 +1,8 @@
 /** Ansichten: Futter zur rechten Zeit, Apfelblüte, Am Berg, Korallen, Borkenkäfer, Arten. */
 import { mixColor, roundRect, seededRandom, withAlpha, type Rect } from '../../../sim-core';
 import { T, card, cardTitle, chart, chipRow, cover, curve, fit, frame, handle, ink, label, legend, lineIcon, loc, meter, paragraph, photo, plate, split, veil, type PanelView } from '../../../sim-core/bio';
-import { algae, areaLeft, beetles, bell, BLOOM_DAYS, broods, CHICKS, dayTemp, deadTrees, fed, FROST, frostYears, generations, heatWeeks, JULY_LIMIT, KINDS_OF_LIFE, LEVELS, LOSS, lowerEdge, PEAK, PEAKS, reef, SEASON_END, SHIFT_MAX, TREES, WEEKS, year, YEARS, type LevelKey } from './model';
-import { CORAL_LOSS, date, LEVEL_NAMES, LIFE_NAMES, LIFE_PIC, REEF_NAMES, REEF_TEXT } from './names';
+import { algae, areaLeft, beetles, bell, BLOOM_DAYS, broods, CHICKS, dayTemp, deadTrees, fed, FROST, frostYears, generations, heatWeeks, JULY_LIMIT, KINDS_OF_LIFE, LEVELS, LOSS, lowerEdge, PEAK, PEAKS, recovers, reef, SEASON_END, SHIFT_MAX, spruces, TREES, WEEKS, year, YEARS, type LevelKey } from './model';
+import { COOLED, CORAL_LOSS, date, LEVEL_NAMES, LIFE_NAMES, LIFE_PIC, REEF_NAMES, REEF_TEXT } from './names';
 
 type G = CanvasRenderingContext2D;
 const oval = (g: G, x: number, y: number, rx: number, ry: number, color: string, rot = 0): void => {
@@ -297,8 +297,8 @@ export function drawMountain(v: PanelView, r: Rect, plus: number, top: number, s
     : left === 0
       ? T(v, `Auf einem Berg mit ${v.fmt.num(top)} m bleibt kein Platz. Höher ausweichen geht hier nicht.`, `On a mountain of ${v.fmt.num(top)} m no room is left. It is not possible to move higher here.`)
       : T(v, `Das Schneehuhn meidet Gebiete mit mehr als etwa ${JULY_LIMIT} °C im Juli. Je 1 °C rückt die Grenze rund 170 m höher. Oben ist der Berg schmaler: Die Fläche schrumpft schneller als die Höhe.`, `The ptarmigan avoids areas above about ${JULY_LIMIT} °C in July. For each 1 °C the limit moves up about 170 m. The mountain is narrower at the top: the area shrinks faster than the height.`);
-  const h = paragraph(v, text, b.x + 14, y, w, { size: 15, maxH: b.y + b.h - y - (f.narrow ? 8 : 74) });
-  if (!f.narrow && !v.hide) paragraph(v, T(v, 'Gemessen: Auf der Alpensüdseite stieg die mittlere Höhe der Nachweise in 37 Jahren um 147 m.', 'Measured: on the southern side of the Alps the mean height of sightings rose by 147 m in 37 years.'), b.x + 14, Math.max(y + h + 10, b.y + b.h - 70), w, { size: 14, color: v.th.muted, maxH: 62 });
+  const h = paragraph(v, text, b.x + 14, y, w, { size: 15, maxH: b.y + b.h - y - (f.narrow ? 8 : 94) });
+  if (!f.narrow && !v.hide) paragraph(v, T(v, 'Gemessen: Auf der Alpensüdseite stieg die mittlere Höhe der Nachweise in 37 Jahren um 147 m. Das Foto zeigt das Winterkleid.', 'Measured: on the southern side of the Alps the mean height of sightings rose by 147 m in 37 years. The photo shows the winter plumage.'), b.x + 14, Math.max(y + h + 10, b.y + b.h - 90), w, { size: 14, color: v.th.muted, maxH: 82 });
 }
 
 /* ---------- Korallen ---------- */
@@ -336,18 +336,20 @@ function polyp(v: PanelView, cx: number, cy: number, s: number, share: number): 
     }
   }
 }
-export function drawReef(v: PanelView, r: Rect, over: number, weeks: number, set: (w: number) => void): void {
+export function drawReef(v: PanelView, r: Rect, over: number, weeks: number, cooled: boolean, set: (w: number) => void): void {
   const g = v.g;
   const f = frame(r);
   const [a, b] = split(r, f, 0.54, 0.56);
   const dhw = heatWeeks(over, weeks);
   const state = reef(dhw);
-  const col = state === 'gesund' ? v.th.series[2]! : state === 'stress' ? v.th.series[3]! : v.th.series[1]!;
+  const after = cooled ? COOLED[recovers(dhw) ? 'ja' : 'nein'] : null;
+  const back = cooled && recovers(dhw);
+  const col = back || state === 'gesund' ? v.th.series[2]! : state === 'stress' ? v.th.series[3]! : v.th.series[1]!;
   card(v, a, col);
-  const y0 = cardTitle(v, a, v.hide ? T(v, `${weeks} Wochen bei ${signed(v, over)}`, `${weeks} weeks at ${signed(v, over)}`) : `${T(v, 'Riff', 'Reef')}: ${loc(v, REEF_NAMES[state])}`, col);
+  const y0 = cardTitle(v, a, v.hide ? T(v, `${weeks} Wochen bei ${signed(v, over)}`, `${weeks} weeks at ${signed(v, over)}`) : `${T(v, 'Riff', 'Reef')}: ${loc(v, after ? after.name : REEF_NAMES[state])}`, col);
   const th = f.narrow ? 62 : 82;
   const z: Rect = { x: a.x + 12, y: y0, w: a.w - 24, h: a.y + a.h - th - y0 - 8 };
-  const white = clampTo((dhw - 1) / 4, 0, 1);
+  const white = clampTo((dhw - 1) / 4, 0, 1) * (back ? 0.3 : 1);
   cover(v, 'korallen-gesund', z);
   if (!v.hide && white > 0) {
     g.save();
@@ -376,10 +378,10 @@ export function drawReef(v: PanelView, r: Rect, over: number, weeks: number, set
   g.beginPath();
   g.arc(px, py, s * 0.95, 0, Math.PI * 2);
   g.clip();
-  polyp(v, px, py + s * 0.1, s * 0.95, v.hide ? 1 : algae(dhw));
+  polyp(v, px, py + s * 0.1, s * 0.95, v.hide ? 1 : back ? Math.max(0.7, algae(dhw)) : algae(dhw));
   g.restore();
   plate(v, { x: z.x + z.w - 158, y: Math.max(z.y + 6, py - s * 0.95 - 34), w: 150, h: 25 }, T(v, 'Lupe: ein Polyp', 'Magnified: one polyp'), v.th.series[3]!, 13.5);
-  paragraph(v, v.hide ? T(v, 'Berechne die Gradwochen. Wie sieht das Riff dann aus?', 'Work out the degree weeks. What does the reef look like then?') : loc(v, REEF_TEXT[state]), a.x + 14, a.y + a.h - th, a.w - 28, { size: 15, maxH: th - 8 });
+  paragraph(v, v.hide ? T(v, 'Berechne die Gradwochen. Wie sieht das Riff dann aus?', 'Work out the degree weeks. What does the reef look like then?') : loc(v, after ? after.text : REEF_TEXT[state]), a.x + 14, a.y + a.h - th, a.w - 28, { size: 15, maxH: th - 8 });
 
   const c = v.th.series[1]!;
   const ax = chart(v, b, { title: T(v, 'Hitze sammelt sich an', 'Heat adds up'), accent: c, x1: WEEKS, y1: 24, xTicks: [0, 2, 4, 6, 8, 10, 12], yTicks: [0, 4, 8, 12, 16, 20, 24], xLabel: T(v, 'Wochen', 'weeks'), yLabel: T(v, 'Gradwochen (°C · Wochen)', 'degree weeks (°C × weeks)') });
@@ -418,14 +420,21 @@ function spruce(g: G, x: number, y: number, s: number, dead: boolean, dark: bool
     g.fill();
   }
 }
-export function drawBeetles(v: PanelView, r: Rect, plus: number, dry: boolean): void {
+/** Laubbaum: runde Krone aus mehreren Ballen */
+function beech(g: G, x: number, y: number, s: number, dark: boolean, tone: number): void {
+  line(g, [[x, y], [x, y - s * 0.5]], '#7d7466', s * 0.07);
+  const c = mixColor(dark ? '#6f8f3a' : '#8fb04a', '#000000', tone * 0.2);
+  for (const [dx, dy, q] of [[-0.18, 0.5, 0.2], [0.18, 0.5, 0.2], [-0.1, 0.72, 0.2], [0.12, 0.74, 0.19], [0, 0.6, 0.24]] as const) oval(g, x + dx * s, y - dy * s, q * s, q * s * 0.92, mixColor(c, '#ffffff', dy > 0.7 ? 0.12 : 0));
+}
+export function drawBeetles(v: PanelView, r: Rect, plus: number, dry: boolean, mixed: boolean): void {
   const g = v.g;
   const f = frame(r);
   const [a, b] = split(r, f, 0.52, 0.52);
   const n = generations(plus);
-  const dead = deadTrees(plus, dry);
+  const dead = deadTrees(plus, dry, mixed);
+  const stand = spruces(mixed);
   card(v, a, v.th.series[2]!);
-  const y0 = cardTitle(v, a, v.hide ? T(v, 'Fichtenwald im Herbst', 'Spruce forest in autumn') : T(v, `${dead} von ${TREES} Fichten sind abgestorben`, `${dead} of ${TREES} spruces have died`), v.th.series[2]!, T(v, `${dead} von ${TREES} Fichten tot`, `${dead} of ${TREES} spruces dead`));
+  const y0 = cardTitle(v, a, v.hide ? T(v, 'Fichtenwald im Herbst', 'Spruce forest in autumn') : T(v, `${dead} von ${stand} Fichten sind abgestorben`, `${dead} of ${stand} spruces have died`), v.th.series[2]!, T(v, `${dead} von ${stand} Fichten tot`, `${dead} of ${stand} spruces dead`));
   const th = f.narrow ? 62 : 84;
   const all: Rect = { x: a.x + 12, y: y0, w: a.w - 24, h: a.y + a.h - th - y0 - 8 };
   const strip = all.h * 0.3;
@@ -441,9 +450,9 @@ export function drawBeetles(v: PanelView, r: Rect, plus: number, dry: boolean): 
   sky.addColorStop(1, v.th.dark ? (dry ? '#4b432a' : '#2c4a2f') : dry ? '#c5b273' : '#8fb870');
   g.fillStyle = sky;
   g.fillRect(z.x, z.y, z.w, z.h);
-  const order = Array.from({ length: TREES }, (_, i) => i);
+  const order = Array.from({ length: TREES }, (_, i) => i).filter((i) => !mixed || i % 3 === 0);
   const rnd = seededRandom(8);
-  for (let i = TREES - 1; i > 0; i--) {
+  for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1));
     [order[i], order[j]] = [order[j]!, order[i]!];
   }
@@ -454,10 +463,12 @@ export function drawBeetles(v: PanelView, r: Rect, plus: number, dry: boolean): 
     const row = Math.floor(i / cols);
     const s = Math.min(z.h * 0.27, z.w * 0.12) * (0.8 + row * 0.1);
     const x = z.x + z.w * ((i % cols) + 0.5 + (row % 2 ? 0.25 : -0.25) + (rnd() - 0.5) * 0.25) / cols;
-    spruce(g, x, z.y + z.h * (0.27 + row * 0.172), s, sick.has(i), v.th.dark, rnd());
+    const y = z.y + z.h * (0.27 + row * 0.172);
+    if (mixed && i % 3) beech(g, x, y, s, v.th.dark, rnd());
+    else spruce(g, x, y, s, sick.has(i), v.th.dark, rnd());
   }
   g.restore();
-  paragraph(v, v.hide ? T(v, 'Zähle die fertigen Generationen im Diagramm. Was ändert Trockenheit?', 'Count the completed generations in the chart. What does drought change?') : dry ? T(v, 'Trockene Fichten bilden zu wenig Harz. Viele Käfer überleben, jede Generation ist viel größer als die vorige.', 'Dry spruces form too little resin. Many beetles survive, and each generation is much larger than the last.') : T(v, 'Gut mit Wasser versorgte Fichten wehren Käfer mit Harz ab. Die Käfer vermehren sich nur langsam.', 'Spruces with enough water fight off beetles with resin. The beetles multiply only slowly.'), a.x + 14, a.y + a.h - th, a.w - 28, { size: 15, maxH: th - 8 });
+  paragraph(v, v.hide ? T(v, 'Zähle die fertigen Generationen im Diagramm. Was ändert Trockenheit?', 'Count the completed generations in the chart. What does drought change?') : mixed ? T(v, 'Der Buchdrucker befällt vor allem Fichten. Im Mischwald findet er weniger davon, und die Laubbäume bleiben stehen.', 'The spruce bark beetle mainly attacks spruces. In a mixed forest it finds fewer of them, and the broadleaved trees remain.') : dry ? T(v, 'Trockene Fichten bilden zu wenig Harz. Viele Käfer überleben, jede Generation ist viel größer als die vorige.', 'Dry spruces form too little resin. Many beetles survive, and each generation is much larger than the last.') : T(v, 'Gut mit Wasser versorgte Fichten wehren Käfer mit Harz ab. Die Käfer vermehren sich nur langsam.', 'Spruces with enough water fight off beetles with resin. The beetles multiply only slowly.'), a.x + 14, a.y + a.h - th, a.w - 28, { size: 15, maxH: th - 8 });
 
   const c = v.th.series[3]!;
   const list = broods(plus);

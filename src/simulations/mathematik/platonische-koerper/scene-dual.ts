@@ -4,7 +4,7 @@ import { areas, footer, stack, titleRow, veilCard, type Message, type View } fro
 import { centroid, counts, dualScaled, DUAL_OF, edges, faceNormal, facePoints, platonic, scale, type PlatonicId } from './model';
 import { NAMES } from './names';
 import { dotAt, drawSolid, fillFace, line, radiusOf } from './render';
-import { drawTable, tableHeight } from './table';
+import { drawTable, tableHeight } from '../../../sim-core/math-board';
 import { drawTiles } from './tiles';
 
 export interface DualState {

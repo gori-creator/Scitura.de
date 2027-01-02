@@ -1,6 +1,6 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, View3D, type KeyTarget, type Rect, type Vec3 } from '../../../sim-core';
-import { L, type Lang, type Message, type View } from './common';
-import { plain } from './math';
+import { UNITS, L, type Lang, type Message, type View } from './common';
+import { plain } from '../../../sim-core/math-board';
 import { CONSTRAINTS, CONSTRAINT_IDS, constraintOf, FN_IDS, fnOf, FUNCTIONS, R } from './model';
 import { PRESETS } from './presets';
 import { appMessage, appResult, drawApps, type AppState } from './scene-apps';
@@ -373,6 +373,7 @@ export default defineSimulation({
           hit: (id, r, label) => hits.push({ id, r, label }),
           pick: (r, set) => picks.push({ r, set }),
           compact: narrow,
+          units: UNITS,
           veiled: b.veiled,
           image: (k) => ctx.images.get(k) ?? null,
         };

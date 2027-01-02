@@ -4,12 +4,11 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { areas, fitSize, footer, formulaBox, formulaHeight, legend, panel, stack, text, titleRow, veilCard, type Message, type View } from './common';
-import { drawChart, type Pt } from './chart';
+import { drawChart, drawTable, tableHeight, type Pt } from '../../../sim-core/math-board';
 import {
   bounceHeight, bouncePath, bouncePathTotal, bounceTime, bounceTimeTotal, DECIMALS, decimalDigits, decimalFraction, decimalGap, fallTime, G,
   kochArea, kochLength, kochPerimeter, kochPoints, kochSides, type DecId,
 } from './model';
-import { drawTable, tableHeight } from './table';
 import { drawPicture, drawTiles } from './tiles';
 
 export interface BallState {

@@ -43,8 +43,8 @@ Researchers calculated for over 100,000 species where the climate will still fit
 - **Food at the right time:** grab and shift the green curve at the top and the red curve at the bottom.
 - **Apple blossom and frost:** change the warming, compare several years with **Next weather year**.
 - **Ever higher up the mountain:** drag the blue limit, switch the summit.
-- **Coral bleaching:** drag through the weeks in the chart, set the heat.
-- **Bark beetles:** change warmth and drought.
+- **Coral bleaching:** drag through the weeks in the chart, set the heat and then let the water cool.
+- **Bark beetles:** change warmth and drought, compare spruce forest and mixed forest.
 - **How many species are affected?:** switch between the three levels of warming.
 - **Practice:** twelve kinds of tasks at two levels.
 
@@ -52,7 +52,7 @@ Researchers calculated for over 100,000 species where the climate will still fit
 
 - **Chicks and caterpillars:** both curves have the same width and height. Real chicks also get other insects, and caterpillar years vary greatly. The number of well-fed chicks is a model value.
 - **Apple blossom:** the weather years are made up. The model raises all temperatures equally, so the number of frost years changes only a little. Whether the danger rises in nature depends on whether the last frosts disappear as fast as the bloom moves forward.
-- **Mountain:** the mountain is a cone, and only summer warmth counts. In reality snow, food, predators and disturbance by people also matter.
+- **Mountain:** the mountain is a cone, and only summer warmth counts. In reality snow, food, predators and disturbance by people also matter. The decline of the rock ptarmigan also has several causes.
 - **Reef:** coral species differ in sensitivity. The limits at 4 and 8 are values from experience.
 - **Bark beetles:** the 8-fold and 2-fold multiplication and the number of dead trees are model values. They only show the direction.
 - **Species:** what was calculated is the suitable climate, not extinction. Other dangers such as the loss of habitats come on top.

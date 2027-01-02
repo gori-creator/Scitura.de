@@ -30,6 +30,10 @@ export const CORAL_LOSS: Record<LevelKey, BiText> = {
   '2': L('Korallenriffe: mehr als 99 % gehen verloren.', 'Coral reefs: more than 99% are lost.'),
   '3.2': L('Korallenriffe: fast vollständig verloren, schon ab 2 °C.', 'Coral reefs: almost completely lost, already from 2 °C.'),
 };
+export const COOLED = {
+  ja: { name: L('erholt sich', 'is recovering'), text: L('Das Wasser ist wieder kühl. Die Polypen nehmen neue Algen auf, die Farbe kehrt in den nächsten Monaten zurück.', 'The water is cool again. The polyps take up new algae, and the colour returns over the next months.') },
+  nein: { name: L('kaum Erholung', 'hardly any recovery'), text: L('Viele Korallen sind tot und von Algen überwachsen. Bis ein Riff nachgewachsen ist, vergehen oft zehn Jahre und mehr.', 'Many corals are dead and overgrown by algae. It often takes ten years or more until a reef has grown back.') },
+} as const;
 const MONTH = { de: ['Jan.', 'Febr.', 'März', 'April', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'], en: ['Jan', 'Feb', 'March', 'April', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'] };
 const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 /** Tag des Jahres (1 … 365) als Datum */

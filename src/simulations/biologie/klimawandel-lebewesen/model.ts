@@ -73,6 +73,8 @@ export const WEEKS = 12;
 export const heatWeeks = (over: number, weeks: number): number => (over >= 1 - 1e-9 ? over * weeks : 0);
 export type Reef = 'gesund' | 'stress' | 'bleiche' | 'tod';
 export const reef = (dhw: number): Reef => (dhw >= 8 ? 'tod' : dhw >= 4 ? 'bleiche' : dhw > 0 ? 'stress' : 'gesund');
+/** nach dem Abkühlen: ohne Absterben nehmen die Polypen wieder Algen auf */
+export const recovers = (dhw: number): boolean => dhw < 8;
 /** Modell: Anteil der Algen, die noch in den Polypen leben */
 export const algae = (dhw: number): number => Math.max(0.05, 1 - dhw / 6);
 
@@ -113,7 +115,12 @@ export const START_BEETLES = 1000;
 export const beetles = (plus: number, dry: boolean): number => START_BEETLES * factor(dry) ** generations(plus);
 export const TREES = 60;
 /** Modell: 11 000 neue Käfer bringen einen Baum zum Absterben */
-export const deadTrees = (plus: number, dry: boolean): number => Math.min(TREES, Math.floor((beetles(plus, dry) - START_BEETLES) / 11000));
+export const deadTrees = (plus: number, dry: boolean, mixedForest = false): number => {
+  const all = Math.min(TREES, Math.floor((beetles(plus, dry) - START_BEETLES) / 11000));
+  // im Mischwald ist nur jeder dritte Baum eine Fichte, die Käfer finden entsprechend weniger
+  return mixedForest ? Math.floor(all / 3) : all;
+};
+export const spruces = (mixedForest: boolean): number => (mixedForest ? TREES / 3 : TREES);
 
 /* ---------- Arten ---------- */
 export const LEVELS = ['1.5', '2', '3.2'] as const;

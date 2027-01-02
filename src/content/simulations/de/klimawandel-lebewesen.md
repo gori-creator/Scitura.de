@@ -43,8 +43,8 @@ Forschende haben für über 100 000 Arten berechnet, wo das Klima künftig noch 
 - **Futter zur rechten Zeit:** die grüne Kurve oben, die rote Kurve unten anfassen und verschieben.
 - **Apfelblüte und Frost:** die Erwärmung ändern, mit **Nächstes Wetterjahr** mehrere Jahre vergleichen.
 - **Immer höher am Berg:** die blaue Grenze ziehen, den Gipfel wechseln.
-- **Korallenbleiche:** im Diagramm durch die Wochen ziehen, die Hitze einstellen.
-- **Borkenkäfer:** Wärme und Trockenheit ändern.
+- **Korallenbleiche:** im Diagramm durch die Wochen ziehen, die Hitze einstellen und das Wasser danach abkühlen lassen.
+- **Borkenkäfer:** Wärme und Trockenheit ändern, Fichtenwald und Mischwald vergleichen.
 - **Wie viele Arten trifft es?:** zwischen den drei Erwärmungen wechseln.
 - **Üben:** zwölf Arten von Aufgaben auf zwei Niveaus.
 
@@ -52,7 +52,7 @@ Forschende haben für über 100 000 Arten berechnet, wo das Klima künftig noch 
 
 - **Küken und Raupen:** Beide Kurven sind gleich breit und gleich hoch. Echte Küken bekommen auch andere Insekten, und Raupenjahre fallen sehr verschieden aus. Die Zahl der satten Küken ist ein Modellwert.
 - **Apfelblüte:** Die Wetterjahre sind ausgedacht. Das Modell hebt alle Temperaturen gleich stark an, deshalb ändert sich die Zahl der Frostjahre nur wenig. Ob die Gefahr in der Natur steigt, hängt davon ab, ob die letzten Fröste genauso schnell verschwinden, wie die Blüte vorrückt.
-- **Berg:** Der Berg ist ein Kegel, und nur die Sommerwärme zählt. In Wirklichkeit spielen Schnee, Futter, Feinde und Störungen durch Menschen mit.
+- **Berg:** Der Berg ist ein Kegel, und nur die Sommerwärme zählt. In Wirklichkeit spielen Schnee, Futter, Feinde und Störungen durch Menschen mit. Auch der Rückgang des Alpenschneehuhns hat mehrere Gründe.
 - **Riff:** Korallenarten sind verschieden empfindlich. Die Grenzen bei 4 und 8 sind Erfahrungswerte.
 - **Borkenkäfer:** Die Vermehrung um das 8-Fache und das 2-Fache sowie die Zahl toter Bäume sind Modellwerte. Sie zeigen nur die Richtung.
 - **Arten:** Berechnet wurde das passende Klima, nicht das Aussterben. Andere Gefahren wie der Verlust von Lebensräumen kommen hinzu.

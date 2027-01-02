@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkAnswer, type Level } from '../src/sim-core/bio';
-import { areaLeft, beetles, bloomDay, broods, deadTrees, fed, frostYears, generations, heatWeeks, KINDS_OF_LIFE, LEVELS, LOSS, lowerEdge, PEAKS, reef, TREES, year } from '../src/simulations/biologie/klimawandel-lebewesen/model';
+import { areaLeft, beetles, bloomDay, broods, deadTrees, fed, frostYears, generations, heatWeeks, KINDS_OF_LIFE, LEVELS, LOSS, lowerEdge, PEAKS, recovers, reef, spruces, TREES, year } from '../src/simulations/biologie/klimawandel-lebewesen/model';
 import { date } from '../src/simulations/biologie/klimawandel-lebewesen/names';
 import { KINDS, makeTask } from '../src/simulations/biologie/klimawandel-lebewesen/tasks';
 
@@ -38,6 +38,7 @@ describe('klimawandel-lebewesen: Modelle', () => {
     expect(heatWeeks(0.9, 12)).toBe(0);
     expect([0, 3, 4, 7.9, 8].map(reef)).toEqual(['gesund', 'stress', 'bleiche', 'bleiche', 'tod']);
     expect(heatWeeks(2, 3)).toBe(6);
+    expect([7.9, 8].map(recovers)).toEqual([true, false]);
   });
   it('Borkenkäfer: zwei, mit 3 °C mehr drei Generationen; Bruten folgen aufeinander', () => {
     expect([0, 1.5, 2, 3, 4].map(generations)).toEqual([2, 2, 2, 3, 3]);
@@ -48,6 +49,9 @@ describe('klimawandel-lebewesen: Modelle', () => {
       expect(deadTrees(p, true)).toBeLessThanOrEqual(TREES);
     }
     expect(beetles(3, true)).toBe(512000);
+    expect(spruces(true)).toBe(20);
+    for (const p of [0, 2, 4]) expect(deadTrees(p, true, true)).toBeLessThanOrEqual(spruces(true));
+    expect(deadTrees(3, true, true)).toBeLessThan(deadTrees(3, true));
   });
   it('Arten: mehr Erwärmung trifft mehr Arten, Tabelle im Lernmaterial stimmt', () => {
     for (const k of KINDS_OF_LIFE) for (let i = 1; i < LEVELS.length; i++) expect(LOSS[LEVELS[i]!][k]).toBeGreaterThan(LOSS[LEVELS[i - 1]!][k]);

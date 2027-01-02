@@ -26,8 +26,8 @@ Klassenstufen: 7–13 · Verweise: `treibhauseffekt` (Physik, Ursachen), `nahrun
 1. **Futter zur rechten Zeit** (`zeit`; `raupen`, `vogel`)
 2. **Apfelblüte und Frost** (`bluete`; `plus`, `jahr`)
 3. **Immer höher am Berg** (`berg`; `sommer`, `gipfel`)
-4. **Korallenbleiche** (`riff`; `hitze`, `wochen`)
-5. **Borkenkäfer** (`kaefer`; `plus`, `trocken`)
+4. **Korallenbleiche** (`riff`; `hitze`, `wochen`, `kuehl`)
+5. **Borkenkäfer** (`kaefer`; `plus`, `trocken`, `mix`)
 6. **Wie viele Arten trifft es?** (`arten`; `stufe`)
 7. **Üben** (`ueben`): zwölf Aufgabenarten, zwei Niveaus
 
@@ -44,13 +44,15 @@ Klassenstufen: 7–13 · Verweise: `treibhauseffekt` (Physik, Ursachen), `nahrun
 Nachgeschlagen (Suchergebnisse, 01. und 02.01.2027):
 
 - Trauerschnäpper: Both u. a. 2006 (Nature); Raupengipfel 16 Tage, Brut 10 Tage früher als 1985. Der oft genannte Rückgang um 90 % ließ sich nicht bestätigen und fehlt deshalb.
-- Apfelblüte in Deutschland: 1961–1990 um den 8. Mai, 1991–2020 um den 26. April (wetterdienst.de).
+- Apfelblüte in Deutschland: 1961–1990 um den 8. Mai, 1991–2020 um den 26. April (DWD).
 - Gradwochen: NOAA Coral Reef Watch.
 - Arten mit mehr als halbem Gebietsverlust und Korallenriffe: IPCC-Sonderbericht 1,5 °C, Warren u. a. 2018.
 - Borkenkäfer: Baier, Pennerstorfer und Schopf 2007 (PHENIPS).
 - Alpenschneehuhn: +147 m in 37 Jahren auf der Alpensüdseite; selten, wo das Julimittel über 10 bis 12 °C liegt (Schweizerische Vogelwarte, Ala).
 
-**Noch zu prüfen:** ob sich die Mittel der Apfelblüte auf ganz Deutschland beziehen; Frostgrenze offener Apfelblüten bei etwa −2 °C; Untergrenze des Schneehuhn-Lebensraums um 1975 bei 2000 m (gewählt); Abflug der Trauerschnäpper vor allem nach der Tageslänge.
+Aus dem Entwurf der Leitung (01.01.2027): Flug des Buchdruckers ab etwa 16,5 °C, Entwicklung etwa 50 Tage bei 19 °C und 35 Tage bei 24 °C (Waldwissen; die Formel der Simulation gibt 52 und 35 Tage). Arten rücken im Median 11 m je Jahrzehnt höher (Chen 2011). Der Rückgang des Alpenschneehuhns hat weitere Gründe (Vogelwarte).
+
+**Noch zu prüfen:** Frostgrenze offener Apfelblüten bei etwa −2 °C; Untergrenze des Schneehuhn-Lebensraums um 1975 bei 2000 m (gewählt); Erholungszeit eines Riffs von zehn Jahren und mehr; Abflug der Trauerschnäpper vor allem nach der Tageslänge.
 
 ## Bilder
 
