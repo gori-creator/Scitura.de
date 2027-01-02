@@ -9180,3 +9180,17 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Boh
 | `kennzeichen-lebendiges` | `lernroboter` | `src/assets/sims/kennzeichen-lebendiges/lernroboter.webp` (aus `halteproblem/lernroboter.webp`) | 512 × 384 | Lebt das?, Reaktion auf Licht, Aufgaben | Name als Text |
 | `kennzeichen-lebendiges` | `pilze` | `src/assets/sims/kennzeichen-lebendiges/pilze.webp` (aus `biodiversitaet/pilze.webp`) | 384 × 384 | Lebt das?, Aufgaben | Name als Text |
 | `kennzeichen-lebendiges` | `schneckenhaus` | `src/assets/sims/kennzeichen-lebendiges/schneckenhaus.webp` (aus `goldener-schnitt/schneckenhaus.webp`) | 512 × 384 | Lebt das?, Aufgaben | Name als Text |
+
+## Biologie: Die Reaktionen der Fotosynthese (`fotosynthese-reaktionen`, 02.01.2027)
+
+Ablage `src/assets/sims/fotosynthese-reaktionen/`. Jede Stelle hat eine gezeichnete Ersatzgrafik. Membranen, Moleküle, Kreislauf, Diagramme, Chromatogramm und Blattbau zeichnet die Simulation selbst.
+
+| Schlüssel | Datei | Ansicht | Herkunft / Prompt | Ersatzgrafik |
+|---|---|---|---|---|
+| `blatt` | `src/assets/sims/fotosynthese-reaktionen/blatt.webp` | Chloroplast (Stufe Blatt) | Kopie aus `src/assets/sims/fotosynthese-faktoren/blatt.webp`, Prompt dort | gezeichnetes Blatt |
+| `spinat` | `src/assets/sims/fotosynthese-reaktionen/spinat.webp` | Farbstoffe (Ausgangsmaterial des Extrakts) | Prompt: Paket P55-C | gezeichnetes Blatt |
+| `gruen` | `src/assets/sims/fotosynthese-reaktionen/blattextrakt-gruen.webp` | Farbstoffe (Extrakt) | Prompt: Paket P55-C | gezeichnetes Röhrchen |
+| `rot` | `src/assets/sims/fotosynthese-reaktionen/blattextrakt-rot.webp` | Farbstoffe (Extrakt unter UV-Licht) | Prompt: Paket P55-E | gezeichnetes rotes Röhrchen |
+| `mais` | `src/assets/sims/fotosynthese-reaktionen/maispflanze.webp` | C4-Pflanzen | Prompt: Paket P55-C | gezeichnete Pflanze |
+| `weizen` | `src/assets/sims/fotosynthese-reaktionen/aehre-saatweizen.webp` | C4-Pflanzen (C3-Beispiel) | Kopie aus `src/assets/sims/artbildung/aehre-saatweizen.webp`, Prompt dort | gezeichnete Pflanze |
+| `kaktus` | `src/assets/sims/fotosynthese-reaktionen/kaktus-kugel.webp` | C4-Pflanzen (Spalten fast zu: CAM) | Prompt: Paket P57-D | gezeichnete Pflanze |

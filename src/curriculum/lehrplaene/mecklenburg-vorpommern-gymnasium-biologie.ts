@@ -516,6 +516,7 @@ export const mecklenburgVorpommernGymnasiumBiologie: StateCurriculum = {
               code: "S.2",
               title: L("Fotosynthese", "Photosynthesis"),
               summary: L("Chloroplast, lichtabhängige Reaktion und Calvin-Zyklus. Im Leistungskurs zusätzlich: Pigmente, Absorptionsspektren und C4-Pflanzen.", "Chloroplast, light-dependent reactions and Calvin cycle. Advanced course also: pigments, absorption spectra and C4 plants."),
+              simulations: ["fotosynthese-reaktionen"],
             },
             {
               code: "S.3",

@@ -108,6 +108,22 @@ export const biologie: Subject = {
               ['photosynthesis', 'light', 'carbon dioxide', 'CO₂', 'temperature', 'waterweed', 'limiting factor', 'light compensation point', 'light saturation', 'gross', 'net', 'respiration', 'sun leaf', 'shade leaf', 'greenhouse', 'temperature optimum', 'colour of light'],
             ),
           },
+          // Nr. 43
+          {
+            id: 'fotosynthese-reaktionen',
+            status: 'ready',
+            slug: L('reaktionen-der-fotosynthese', 'reactions-of-photosynthesis'),
+            title: L('Die Reaktionen der Fotosynthese', 'The reactions of photosynthesis'),
+            summary: L(
+              'Vom Blatt bis zur Thylakoidmembran: Lichtreaktionen und Calvin-Zyklus mit Bilanz, Herkunft des Sauerstoffs, Blattfarbstoffe, C4-Pflanzen und Aufgaben auf zwei Niveaus.',
+              'From the leaf to the thylakoid membrane: light reactions and Calvin cycle with their balance, origin of the oxygen, leaf pigments, C4 plants and tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Fotosynthese', 'Photosynthese', 'Lichtreaktion', 'Calvin-Zyklus', 'Dunkelreaktion', 'Chloroplast', 'Thylakoid', 'Stroma', 'Fotosystem', 'ATP-Synthase', 'NADPH', 'Protonengradient', 'Wasserspaltung', 'Rubisco', 'Chlorophyll', 'Carotinoide', 'Absorptionsspektrum', 'Wirkungsspektrum', 'Engelmann', 'Chromatografie', 'C4-Pflanzen', 'Tracer', 'Sauerstoff-18'],
+              ['photosynthesis', 'light reactions', 'Calvin cycle', 'dark reaction', 'chloroplast', 'thylakoid', 'stroma', 'photosystem', 'ATP synthase', 'NADPH', 'proton gradient', 'water splitting', 'Rubisco', 'chlorophyll', 'carotenoids', 'absorption spectrum', 'action spectrum', 'Engelmann', 'chromatography', 'C4 plants', 'tracer', 'oxygen-18'],
+            ),
+          },
         ]),
         topic('zellatmung', L('Zellatmung und Gärung', 'Cellular respiration and fermentation'), [
           // Nr. 28
