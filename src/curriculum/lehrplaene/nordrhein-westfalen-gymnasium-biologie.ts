@@ -36,7 +36,7 @@ export const nordrheinWestfalenGymnasiumBiologie: StateCurriculum = {
               code: "IF1.2",
               title: L("Vielfalt der Wirbeltiere", "Diversity of vertebrates"),
               summary: L("Wirbeltierklassen vergleichen; Angepasstheiten von Säugetieren und Vögeln, auch am Knochenbau.", "Comparing vertebrate classes; adaptations of mammals and birds, including bone structure."),
-              simulations: ["wirbeltiere"],
+              simulations: ["wirbeltiere", "vogelflug"],
             },
             {
               code: "IF1.3",

@@ -48,7 +48,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
           code: "LB5",
           title: L("LB 5: Vögel in ihren Lebensräumen", "Area 5: birds in their habitats"),
           summary: L("Federn, Körperbau und Luftsäcke für das Fliegen, Schnabelformen, Fortpflanzung mit Hühnerei, Verhalten und Vogelschutz.", "Feathers, body plan and air sacs for flight, beak shapes, reproduction and the hen’s egg, behaviour and bird protection."),
-          simulations: ["verhalten", "wirbeltiere"],
+          simulations: ["verhalten", "wirbeltiere", "vogelflug"],
         },
         {
           code: "LB6",

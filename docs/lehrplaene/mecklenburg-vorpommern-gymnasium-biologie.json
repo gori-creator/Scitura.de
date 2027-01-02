@@ -92,7 +92,8 @@
             "en": "Body structure and flight, plumage, bird lung, being warm-blooded, egg, brood care, migration and husbandry (approx. 11 lessons)."
           },
           "simulations": [
-            "wirbeltiere"
+            "wirbeltiere",
+            "vogelflug"
           ]
         },
         {
