@@ -502,7 +502,10 @@ export default defineSimulation({
       const w = card(r, t.series[2]!);
       w.line(b.name[ctx.lang], t.text, 700, 12.5);
       w.line(`${b.acid} + H₂O ⇌ ${b.base} + H₃O⁺ · ${pKname()} = ${num(pKa, 2)}`, t.muted, 600, 11);
-      if (hideKey()) return w.done();
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.y += 4;
       w.line(tx('Säure dazu: die Base fängt H₃O⁺ ab', 'Acid added: the base captures H₃O⁺'), t.text, 700, 11.5);
       w.line(`${b.base} + H₃O⁺ → ${b.acid} + H₂O`, p.add === 'hcl' ? t.series[3]! : t.muted, 700, 11.5);

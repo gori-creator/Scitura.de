@@ -562,7 +562,10 @@ export default defineSimulation({
       w.y += 4;
       w.line(tx('Säure = Protonendonator, Base = Protonenakzeptor (Brønsted).', 'Acid = proton donor, base = proton acceptor (Brønsted).'), t.muted, 600, 11);
       w.line(tx('Aus einer Säure wird durch Abgabe von H⁺ ihre korrespondierende Base.', 'Giving up H⁺ turns an acid into its conjugate base.'), t.muted, 500, 11);
-      if (hide()) return w.done();
+      if (hide()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.y += 4;
       w.line(`${pKname()}(${p1.acid}) = ${num(p1.pKa, 2)}`, t.series[0]!, 700, 12);
       w.line(`${pKname()}(${p2.acid}) = ${num(p2.pKa, 2)}`, t.series[1]!, 700, 12);
@@ -948,7 +951,10 @@ export default defineSimulation({
         const a = alphaExact(pr.pKa, c);
         w.line(`${tag}: ${pr.acid} · ${pKname()} ${num(pr.pKa, 2)}${hide() ? '' : ` · pH ${num(acidPH(pr.pKa, c), 2)} · α ${num(a * 100, a < 0.01 ? 2 : 1)} %`}`, color, 700, 11.5);
       }
-      if (hide()) return w.done();
+      if (hide()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.y += 4;
       const pr2 = pairById(p.a2);
       w.line(

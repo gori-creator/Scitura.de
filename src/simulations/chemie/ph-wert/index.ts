@@ -645,7 +645,10 @@ export default defineSimulation({
       const w = card(r, isAcid(s) ? t.series[3]! : t.series[2]!);
       w.line(`${s.name[ctx.lang]}, c₀ = ${sci(c)} mol/L`, t.text, 700, 12.5);
       w.line(s.equation, t.muted, 600, 11.5);
-      if (hideKey()) return w.done();
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.y += 2;
       w.line(`c(H₃O⁺) = ${sci(st.h3o)} mol/L`, t.series[3]!, 700, 12);
       w.line(`c(OH⁻) = ${sci(st.oh)} mol/L`, t.series[2]!, 700, 12);
@@ -777,7 +780,10 @@ export default defineSimulation({
       const w = card(r, t.series[0]!);
       w.line(tx(`${s.name.de}: ${p.n}-mal 1 : 10 verdünnt`, `${s.name.en}: diluted 1 : 10 ${p.n} times`), t.text, 700, 12.5);
       w.line(`c₀ = ${sci(c0())} mol/L → c = ${sci(c)} mol/L`, t.muted, 600, 11.5);
-      if (hideKey()) return w.done();
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.line(`pH = ${num(st.pH, 2)}`, t.series[isAcid(s) ? 3 : 2]!, 700, 13);
       if (p.n > 0) {
         const d = st.pH - dilutionPH(s.id, c0(), p.n - 1);
@@ -844,7 +850,10 @@ export default defineSimulation({
       w.line(tx('Autoprotolyse: Wassermoleküle geben untereinander Protonen weiter.', 'Autoprotolysis: water molecules pass protons among themselves.'), t.muted, 500, 11);
       w.y += 2;
       w.line(`ϑ = ${num(T, 0)} °C · K_W = c(H₃O⁺) · c(OH⁻) = ${sci(kw(T))} mol²/L²`, t.series[1]!, 700, 11.5);
-      if (hideKey()) return w.done();
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.line(`c(H₃O⁺) = c(OH⁻) = ${sci(10 ** -pH)} mol/L`, t.text, 600, 11.5);
       w.line(`pH = ${num(pH, 2)} · pK_W = ${num(pKw(T), 2)}`, t.series[4]!, 700, 13);
       w.y += 2;

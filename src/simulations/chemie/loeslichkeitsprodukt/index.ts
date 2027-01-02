@@ -527,7 +527,10 @@ export default defineSimulation({
       const sw = solubility(s);
       const w = card(r, t.series[0]!);
       w.line(s.name[ctx.lang], t.text, 700, 12.5);
-      if (hideKey()) return w.done();
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.line(equation(s), t.text, 700, 12);
       w.line(`${KL()} = ${kspExpression(s)} = ${sci(s.Ksp)} ${kspUnit(s)}`, t.series[0]!, 700, 11.5);
       w.line(`p${KL()} = ${num(pKsp(s), 2)}`, t.muted, 600, 11);
@@ -644,7 +647,10 @@ export default defineSimulation({
         600,
         11.5,
       );
-      if (hideKey()) return w.done();
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.line(tx(`Löslichkeit: s = ${sci(sc)} mol/L`, `Solubility: s = ${sci(sc)} mol/L`), t.series[0]!, 700, 12);
       w.line(tx(`in reinem Wasser: ${sci(sw)} mol/L`, `in pure water: ${sci(sw)} mol/L`), t.muted, 600, 11);
       const ratio = sw / sc;
@@ -778,7 +784,10 @@ export default defineSimulation({
       w.line(tx(`Fällung aus ${s.cationSource}- und ${s.anionSource}-Lösung`, `Precipitation from ${s.cationSource} and ${s.anionSource} solutions`), t.muted, 600, 11);
       w.y += 4;
       w.line(`c(${s.cation}) = ${sci(ca)} mol/L · c(${s.anion}) = ${sci(cb)} mol/L`, t.text, 600, 11.5);
-      if (hideKey()) return w.done();
+      if (hideKey()) {
+        w.line(tx('Ergebnisse verdeckt: erst selbst überlegen.', 'Results hidden: think for yourself first.'), t.muted);
+        return w.done();
+      }
       w.line(`Q = ${kspExpression(s)} = ${sci(pr.Q)} ${kspUnit(s)}`, t.text, 700, 11.5);
       w.line(
         pr.precipitates
