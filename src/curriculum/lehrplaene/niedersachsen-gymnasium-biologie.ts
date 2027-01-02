@@ -268,7 +268,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "FW6.3",
               title: L("Familienstammbäume", "Family pedigrees"),
               summary: L("Folgen von doppeltem Chromosomensatz und Rekombination an Stammbäumen erklären.", "Explaining the effects of diploidy and recombination using pedigrees."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
             {
               code: "FW6.4",
@@ -405,7 +405,7 @@ export const niedersachsenGymnasiumBiologie: StateCurriculum = {
               code: "QP2.3",
               title: L("Mutationen und Gendiagnostik", "Mutations and genetic diagnosis"),
               summary: L("Genmutationen, Stammbäume, Gentests, Beratung und Gentherapie.", "Gene mutations, pedigrees, genetic tests, counselling and gene therapy."),
-              simulations: ["mutation"],
+              simulations: ["mutation", "humangenetik"],
             },
             {
               code: "QP2.4",

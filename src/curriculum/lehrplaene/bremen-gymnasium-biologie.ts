@@ -131,7 +131,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "2.1",
               title: L("Artenkenntnis und Biodiversität", "Species knowledge and biodiversity"),
               summary: L("Wirbellose, Wirbeltiere und Blütenpflanzen vergleichen; Aufbau eines Bestimmungsschlüssels.", "Comparing invertebrates, vertebrates and flowering plants; how an identification key is built."),
-              simulations: ["biodiversitaet", "bestimmen"],
+              simulations: ["biodiversitaet", "bestimmen", "wirbellose"],
             },
             {
               code: "2.2",
@@ -278,7 +278,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "9.3",
               title: L("Klassische Genetik", "Classical genetics"),
               summary: L("Mendelsche Regeln, Kreuzungsschemata und Stammbaumanalyse.", "Mendel's laws, crossing diagrams and pedigree analysis."),
-              simulations: ["mendel"],
+              simulations: ["mendel", "humangenetik"],
             },
           ],
         },
@@ -464,6 +464,7 @@ export const bremenGymnasiumBiologie: StateCurriculum = {
               code: "Q3.4",
               title: L("Genetik menschlicher Erkrankungen", "Genetics of human diseases"),
               summary: L("Stammbäume, Gentests, Beratung, vorgeburtliche Diagnostik und Gentherapie.", "Pedigrees, genetic tests, counselling, prenatal diagnosis and gene therapy."),
+              simulations: ["humangenetik"],
             },
             {
               code: "Q3.5",

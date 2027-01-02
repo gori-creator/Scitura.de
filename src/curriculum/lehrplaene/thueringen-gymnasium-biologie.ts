@@ -124,6 +124,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.1.1.1.1",
               title: L("Wirbellose als vielfältige Tiergruppe", "Invertebrates as a diverse group"),
               summary: L("Weichtiere, Ringelwürmer und Gliederfüßer, Bedeutung in der Natur und Schutz.", "Molluscs, annelids and arthropods, their role in nature and protection."),
+              simulations: ["wirbellose"],
             },
             {
               code: "2.1.1.1.2",
@@ -289,6 +290,7 @@ export const thueringenGymnasiumBiologie: StateCurriculum = {
               code: "2.3.1.1.5",
               title: L("Humangenetik", "Human genetics"),
               summary: L("Erbkrankheiten, Stammbäume, Trisomie 21 und Pränataldiagnostik.", "Genetic disorders, pedigrees, trisomy 21 and prenatal diagnosis."),
+              simulations: ["humangenetik"],
             },
             {
               code: "2.3.1.1.6",

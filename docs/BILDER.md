@@ -9164,6 +9164,12 @@ Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neue Wüns
 | `haustiere` | `wolf` | `src/assets/sims/haustiere/wolf.webp` (Prompt: Paket P53-K) | 512 × 384 | Wildtier und Haustier | Name als Text |
 | `haustiere` | `ziege` | `src/assets/sims/haustiere/ziege.webp` (aus `ziegenproblem/ziege.webp`) | 500 × 500 | Wildtier und Haustier | Name als Text |
 
+## Biologie: Stammbäume beim Menschen (`humangenetik`, 01.01.2027)
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatz |
+|---|---|---|---|---|
+| `blutroehrchen` | `src/assets/sims/humangenetik/blutroehrchen.webp` | 512 × 384 | Ansicht „Chromosomenbild“, Herkunft der Zellen | gezeichnetes Röhrchen (`draw.ts`); Kopie von `uneigentliche-integrale/blutroehrchen.webp` (Prompt Runde 147 Nr. 12) |
+| `speichelprobe` | `src/assets/sims/humangenetik/speichelprobe.webp` | 384 × 384 | Ansicht „Stammbaum lesen“, Karte zur Person | gezeichnetes Probengefäß (`draw.ts`); Prompt `docs/bilder-pakete/P54.md`, P54-B Feld 3 |
 ## Biologie: Was lebt? Kennzeichen des Lebendigen (`kennzeichen-lebendiges`, 01.01.2027)
 
 Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Virus, Bohnen, Keimling, Topfpflanze, Kieselsteine und Gläser sind gezeichnet. Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 233.
@@ -9199,3 +9205,23 @@ Neue Fotos aus P54 (Abschnitt P54-A) und P55 (Abschnitte P55-B und P55-C), Promp
 | `mutation` | `sonnencreme` | `src/assets/sims/mutation/sonnencreme.webp` (aus `em-spektrum/sonnencreme.webp`) | 270 × 556 | UV mit Lichtschutz, Üben | gezeichnete Tube |
 | `mutation` | `hantel` | `src/assets/sims/mutation/hantel.webp` (aus `bewegung/hantel.webp`) | 512 × 384 | Muskeln | gezeichnete Hantel |
 | `mutation` | `src/assets/vorschau/mutation.webp` | 1280 × 720 | Titelbild der Simulation | `thumb.svg`; Prompt: Paket P60-C |
+## Biologie: Wirbellose Tiere (`wirbellose`, 02.01.2027)
+
+Kopien vorhandener Bilder; Prompts bei der jeweils ersten Verwendung. Neun Fotos aus der Lieferung für diese Simulation (Prompts in `docs/bilder-pakete/pakete.json`). Neue Wünsche: `docs/BILDER-WUNSCHLISTE.md`, Runde 236.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `wirbellose` | `flusskrebs` | `src/assets/sims/wirbellose/flusskrebs.webp` (aus `incoming/wirbellose/flusskrebs.webp`) | 512 × 384 | Gruppen, Beine, Blick ins Innere, Aufgaben | Name als Text |
+| `wirbellose` | `honigbiene` | `src/assets/sims/wirbellose/honigbiene.webp` (aus `src/assets/sims/bestimmen/honigbiene.webp`) | 768 × 512 | Beine zählen, Aufgaben | Name als Text |
+| `wirbellose` | `hundertfuesser` | `src/assets/sims/wirbellose/hundertfuesser.webp` (aus `incoming/wirbellose/hundertfuesser.webp`) | 384 × 384 | Gruppen, Beine, Aufgaben | Name als Text |
+| `wirbellose` | `kalmar` | `src/assets/sims/wirbellose/kalmar.webp` (aus `src/assets/sims/aktionspotenzial/kalmar.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `kellerassel` | `src/assets/sims/wirbellose/kellerassel.webp` (aus `incoming/wirbellose/kellerassel.webp`) | 384 × 384 | Gruppen, Beine, Aufgaben | Name als Text |
+| `wirbellose` | `koralle` | `src/assets/sims/wirbellose/koralle.webp` (aus `src/assets/sims/dynamische-systeme/koralle.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `kreuzspinne` | `src/assets/sims/wirbellose/kreuzspinne.webp` (aus `incoming/wirbellose/kreuzspinne.webp`) | 384 × 384 | Gruppen, Beine, Blick ins Innere, Aufgaben | Name als Text |
+| `wirbellose` | `miesmuschel` | `src/assets/sims/wirbellose/miesmuschel.webp` (aus `incoming/wirbellose/miesmuschel.webp`) | 384 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `qualle` | `src/assets/sims/wirbellose/qualle.webp` (aus `incoming/wirbellose/qualle.webp`) | 384 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `regenwurm` | `src/assets/sims/wirbellose/regenwurm.webp` (aus `src/assets/sims/bestimmen/regenwurm.webp`) | 384 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
+| `wirbellose` | `seeigel` | `src/assets/sims/wirbellose/seeigel.webp` (aus `incoming/wirbellose/seeigel.webp`) | 384 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `seestern` | `src/assets/sims/wirbellose/seestern.webp` (aus `src/assets/sims/goldener-schnitt/seestern.webp`) | 512 × 384 | Gruppen zuordnen, Aufgaben | Name als Text |
+| `wirbellose` | `weinbergschnecke` | `src/assets/sims/wirbellose/weinbergschnecke.webp` (aus `incoming/wirbellose/weinbergschnecke.webp`) | 512 × 384 | Gruppen, Blick ins Innere, Aufgaben | Name als Text |
+| `wirbellose` | `wurmglas` | `src/assets/sims/wirbellose/wurmglas.webp` (aus `incoming/wirbellose/wurmglas.webp`) | 384 × 512 | Regenwurmglas, Aufgabe | Name als Text |
