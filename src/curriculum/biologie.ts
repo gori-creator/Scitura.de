@@ -203,6 +203,22 @@ export const biologie: Subject = {
               ['heart', 'circulation', 'pulmonary circuit', 'systemic circuit', 'atrium', 'ventricle', 'heart valves', 'systole', 'diastole', 'artery', 'vein', 'capillary', 'pulse', 'stroke volume', 'cardiac output', 'blood pressure', 'aorta', 'muscle pump'],
             ),
           },
+          // Nr. 60
+          {
+            id: 'blut',
+            status: 'ready',
+            slug: L('blut-und-blutgruppen', 'blood-and-blood-groups'),
+            title: L('Blut und Blutgruppen', 'Blood and blood groups'),
+            summary: L(
+              'Trenne Blut in der Zentrifuge, suche weiße Blutkörperchen unter dem Mikroskop, schließe eine Wunde Schritt für Schritt, bestimme Blutgruppen mit der Testkarte und prüfe, welche Konserve zu wem passt. Mit Aufgaben.',
+              'Separate blood in a centrifuge, search for white blood cells under the microscope, close a wound step by step, find blood groups with a test card and check which blood bag fits whom. With tasks.',
+            ),
+            grades: [7, 10],
+            keywords: L(
+              ['Blut', 'Blutplasma', 'rote Blutkörperchen', 'Erythrozyten', 'weiße Blutkörperchen', 'Leukozyten', 'Blutplättchen', 'Thrombozyten', 'Hämoglobin', 'Hämatokrit', 'Zentrifuge', 'Blutausstrich', 'Blutgerinnung', 'Wundverschluss', 'Fibrin', 'Thrombin', 'Blutgruppen', 'AB0', 'Rhesusfaktor', 'Antigen', 'Antikörper', 'Blutspende', 'Bluttransfusion', 'Verklumpung'],
+              ['blood', 'blood plasma', 'red blood cells', 'erythrocytes', 'white blood cells', 'leucocytes', 'platelets', 'thrombocytes', 'haemoglobin', 'haematocrit', 'centrifuge', 'blood smear', 'blood clotting', 'wound closure', 'fibrin', 'thrombin', 'blood groups', 'ABO', 'Rhesus factor', 'antigen', 'antibody', 'blood donation', 'blood transfusion', 'agglutination'],
+            ),
+          },
         ]),
         topic('verdauung', L('Ernährung und Verdauung', 'Nutrition and digestion'), [
           // Nr. 45

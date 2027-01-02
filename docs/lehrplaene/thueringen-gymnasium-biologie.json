@@ -381,7 +381,8 @@
                 "en": "Circulation, heart, blood components, blood groups and interplay of organ systems."
               },
               "simulations": [
-                "herz-kreislauf"
+                "herz-kreislauf",
+                "blut"
               ]
             },
             {

@@ -163,7 +163,7 @@ export const hamburgGymnasiumBiologie: StateCurriculum = {
               code: "3.1.2",
               title: L("Blut", "Blood"),
               summary: L("Zusammensetzung und Aufgaben des Blutes, Verträglichkeit der Blutgruppen. Optional: Blut- und Organspende.", "Composition and functions of blood, compatibility of blood groups. Optional: blood and organ donation."),
-              simulations: ["herz-kreislauf"],
+              simulations: ["herz-kreislauf", "blut"],
             },
             {
               code: "3.2.1",

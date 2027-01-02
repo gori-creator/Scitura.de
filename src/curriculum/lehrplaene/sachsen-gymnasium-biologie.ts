@@ -218,7 +218,7 @@ export const sachsenGymnasiumBiologie: StateCurriculum = {
               code: "LB2.1",
               title: L("Blut, Herz und Kreislauf", "Blood, heart and circulation"),
               summary: L("Blutbestandteile, Gefäße, Herz, Körper- und Lungenkreislauf, Puls und Blutdruck, Herzgesundheit.", "Blood components, vessels, heart, systemic and pulmonary circulation, pulse, blood pressure, heart health."),
-              simulations: ["herz-kreislauf"],
+              simulations: ["herz-kreislauf", "blut"],
             },
             {
               code: "LB2.2",

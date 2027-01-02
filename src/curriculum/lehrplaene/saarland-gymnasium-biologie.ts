@@ -421,6 +421,7 @@ export const saarlandGymnasiumBiologie: StateCurriculum = {
               code: "O.2",
               title: L("Blutspende und Blutgruppen", "Blood donation and blood groups"),
               summary: L("Bedarf an Blutspenden und wer spenden kann.", "The need for blood donations and who can give."),
+              simulations: ["blut"],
             },
           ],
         },

@@ -347,7 +347,8 @@
                 "en": "Transport, excretion, pulse and blood pressure."
               },
               "simulations": [
-                "herz-kreislauf"
+                "herz-kreislauf",
+                "blut"
               ]
             },
             {

@@ -378,7 +378,8 @@
               },
               "simulations": [
                 "atmung",
-                "herz-kreislauf"
+                "herz-kreislauf",
+                "blut"
               ]
             },
             {
